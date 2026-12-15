@@ -4942,9 +4942,14 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         concept_findings={"continuous_gtc_ge_5min": "present"},
         chief_complaint_id="cc_dyspnea_respiratory",
     )
+    cc_mood_focus = next(
+        set(c["focus_disease_ids"])
+        for c in cube["explorer_concepts"]["chief_complaints"]
+        if c["complaint_id"] == "cc_mood_suicidal"
+    )
     check("A38", "Chief complaint focuses initial semiology without tunnel vision (out-of-complaint seizure still triggers CSE #1)",
           len(ex_cc_empty["recommended_pool_subjective"]) >= 1
-          and all(set(r["diseases_informed"]).issubset({"major_depressive_disorder", "bipolar_disorder"}) for r in ex_cc_empty["recommended_pool_subjective"])
+          and all(set(r["diseases_informed"]).issubset(cc_mood_focus) for r in ex_cc_empty["recommended_pool_subjective"])
           and ex_cc_tunnel["active_hypotheses"][0]["disease_id"] == "convulsive_status_epilepticus"
           and ex_cc_tunnel["active_hypotheses"][0]["decision"] == "RULED_IN_TREAT")
 
@@ -6253,6 +6258,66 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(a["id"] == "DXGR_RHABDO_STATINS_CLARITHROMYCIN_MYOTOXIC_CONTRAINDICATED" for a in rhabdo_row["rx_coupling"]["alerts"])
           and any(a["id"] == "DXGR_HE_VALPROATE_HYPERAMMONEMIA_CONTRAINDICATED" for a in he_row["rx_coupling"]["alerts"])
           and any(a["id"] == "DXGR_HE_OPIOIDS_BZD_PRECIPITATE_COMA_CONTRAINDICATED" for a in he_row["rx_coupling"]["alerts"]))
+
+    # A88: Ola 3C Neuro + Psiq + Reuma + Infecto P0/P1 (83 -> 95 L4)
+    ex_gbs = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"gbs_ascending_symmetric_limb_weakness_and_areflexia": "present", "gbs_bulbar_weakness_dysphagia_respiratory_fvc_drop": "present"},
+        baseline_drug_ids=["fentanyl"],
+    )
+    gbs_row = next(h for h in ex_gbs["active_hypotheses"] if h["disease_id"] == "guillain_barre_syndrome")
+    ex_aw = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia": "present", "aw_delirium_tremens_hallucinations_severe_agitation": "present"},
+        concept_tests={"ciwa_ar_alcohol_withdrawal_score": 24.0},
+        baseline_drug_ids=["phenytoin"],
+    )
+    aw_row = next(h for h in ex_aw["active_hypotheses"] if h["disease_id"] == "alcohol_withdrawal_delirium_tremens")
+    ex_gca = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"gca_new_headache_age_ge_50_scalp_temporal_tenderness": "present", "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness": "present", "gca_visual_loss_amaurosis_fugax_diplopia_emergency": "present"},
+    )
+    gca_row = next(h for h in ex_gca["active_hypotheses"] if h["disease_id"] == "giant_cell_arteritis")
+    ex_gout = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"gout_podagra_first_mtp_or_rapid_peak_lt_24h": "present"},
+        concept_tests={"synovial_fluid_msu_crystals_neg_birefringent": "positive"},
+        baseline_drug_ids=["clarithromycin"],
+    )
+    gout_row = next(h for h in ex_gout["active_hypotheses"] if h["disease_id"] == "acute_gout_flare")
+    ex_hsv = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy": "present", "hsv_new_onset_focal_or_generalized_febrile_seizures": "present"},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    hsv_row = next(h for h in ex_hsv["active_hypotheses"] if h["disease_id"] == "viral_encephalitis_hsv")
+    ex_hiv = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"hiv_opportunistic_clues_oral_thrush_zoster_pjp_tb": "present"},
+        concept_tests={"hiv_4th_gen_ag_ab_and_viral_load_confirmation": "positive", "cd4_t_cell_count_per_ul": 140.0},
+        baseline_drug_ids=["rifampin", "calcium_carbonate"],
+    )
+    hiv_row = next(h for h in ex_hiv["active_hypotheses"] if h["disease_id"] == "hiv_aids_antiretroviral_core")
+    check("A88", f"Ola 3C Neuro+Psiq+Reuma+Infecto P0/P1 (v3.9): {len(ds)} (>=95) L4, {len(v_run)} (>=285) vignettes, GBS STAT FVC/no-steroid, DT CIWA 24 Thiamine/BZD, GCA STAT steroids, Gout Claritro block, HSV Acyclovir STAT & HIV CD4 140 Rifampin/Ca guardrails",
+          len(ds) >= 95
+          and len(v_run) >= 285
+          and noso_cov.get("p1_verified", 0) >= 19
+          and any(sa["id"] == "gbs_stat_fvc_respiratory_monitoring_icu_and_avoid_succinylcholine" for sa in ex_gbs["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_GBS_OPIOIDS_RESPIRATORY_DEPRESSION_AVOID" for a in gbs_row["rx_coupling"]["alerts"])
+          and any(g["id"] == "DXGR_GBS_CORTICOSTEROIDS_INEFFECTIVE_AVOID" and "H02AB" in g.get("trigger_atc_prefixes", []) for g in ds["guillain_barre_syndrome"]["drug_disease_guardrails"])
+          and aw_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "aw_stat_thiamine_before_dextrose_and_iv_benzodiazepines" for sa in ex_aw["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_AW_PHENYTOIN_INEFFECTIVE_SEIZURES_AVOID" for a in aw_row["rx_coupling"]["alerts"])
+          and gca_row["decision"] == "EMPIRIC_TREAT_AND_TEST"
+          and any(sa["id"] == "gca_stat_high_dose_steroids_before_biopsy_vision_saving" for sa in ex_gca["mandatory_stat_actions"])
+          and gout_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_GOUT_CLARITHROMYCIN_COLCHICINE_FATAL_CONTRAINDICATED" for a in gout_row["rx_coupling"]["alerts"])
+          and hsv_row["decision"] == "EMPIRIC_TREAT_AND_TEST"
+          and any(sa["id"] == "hsv_stat_iv_acyclovir_10mg_kg_before_lp_pcr_and_hydration" for sa in ex_hsv["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_HSV_NSAIDS_ACYCLOVIR_CRYSTAL_AKI_CONTRAINDICATED" for a in hsv_row["rx_coupling"]["alerts"])
+          and hiv_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_HIV_RIFAMPIN_PHENYTOIN_INSTI_FAILURE_AVOID" for a in hiv_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_HIV_CALCIUM_CATIONS_INSTI_CHELATION_CAUTION" for a in hiv_row["rx_coupling"]["alerts"]))
 
     return passed, total
 

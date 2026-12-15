@@ -1,0 +1,679 @@
+{
+  "id": "epilepsy_chronic_seizure",
+  "name_es": "Epilepsia Crónica y Primera Crisis No Provocada (ILAE)",
+  "name_en": "Chronic Epilepsy and Unprovoked Seizures (ILAE)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "8A60",
+      "title_es": "Epilepsia",
+      "title_en": "Epilepsy",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1396037343"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G40.9"
+      ],
+      "snomed_ct": [
+        "84757009"
+      ],
+      "mondo": [
+        "MONDO:0005027"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D004827"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Epilepsia crónica",
+      "Trastorno convulsivo crónico",
+      "Crisis epilépticas recurrentes"
+    ],
+    "synonyms_en": [
+      "Epilepsy",
+      "Seizure disorder"
+    ],
+    "specialties": [
+      "Neurología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Neurológico"
+    ],
+    "etiology_category": "functional_neurological",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Predisposición cerebral persistente a generar crisis epilépticas definida operativamente por la ILAE (Fisher et al., 2014) por cualquiera de 3 criterios: 1) >=2 crisis no provocadas separadas por >24 h; 2) 1 crisis no provocada con probabilidad de recurrencia >=60% a 10 años (lesión epileptógena en RM cerebral o descargas epileptiformes claras en EEG); o 3) diagnóstico de un síndrome epiléptico. SIEMPRE descartar crisis sintomáticas agudas (hipoglucemia, hiponatremia, abstinencia alcohólica, ACV/meningitis) y síncope convulsivo/crisis psicógenas! Selección farmacológica moderna (1.ª línea): LEVETIRACETAM o LAMOTRIGINA (alta eficacia en crisis focales y generalizadas, mínimos efectos inductores CYP y seguros en mujeres en edad fértil!). REGLA TERATOGÉNICA INVIOLABLE: ¡EVITAR ÁCIDO VALPROICO en mujeres con potencial gestacional (riesgo ~10% malformaciones tubo neural y ~30–40% deterioro neurocognitivo fetal)! Alerta PASCAL-Rx letal: MEROPENEM desploma niveles de Valproico >80% en 24 h!",
+    "fisiopatologia_esencial": "Desequilibrio crónico entre excitación glutamatérgica e inhibición GABAérgica en redes corticales/talamocorticales por causa estructural, genética, metabólica, infecciosa o autoinmune.",
+    "epidemiologia_clave": "Afecta a ~50 millones de personas en el mundo (~0.7% prevalencia); ~70% alcanzan libertad de crisis con el primer o segundo fármaco anticrisis bien elegido.",
+    "factores_de_riesgo": [
+      "Lesión estructural previa (ACV, TCE grave, tumor, esclerosis mesial temporal, neurocisticercosis)",
+      "Historia familiar/genética, malformaciones del desarrollo cortical y antecedente de meningitis/encefalitis"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ILAE 2014: Un EEG interictal normal NO descarta epilepsia (sensibilidad de un único EEG estándar ~40–50%); la RM cerebral protocolo epilepsia es obligatoria en todo debut adulto!",
+      "EVITAR Ácido Valproico en mujeres en edad fértil (usar Lamotrigina o Levetiracetam + ácido fólico 0.4–4 mg/d).",
+      "Instruir restricciones de conducción, natación sin supervisión y riesgo de SUDEP (muerte súbita inesperada en epilepsia) enfatizando adherencia estricta."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir síncope vasovagal/cardíaco con sacudidas mioclónicas breves con epilepsia (siempre hacer ECG 12 derivaciones ante 'primera convulsión' para descartar síndrome de QT largo / BAV!).",
+      "Suspender abruptamente un antiepiléptico o administrar Meropenem a un paciente en Valproato -> precipita Estatus Epiléptico!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "convulsive_status_epilepticus",
+        "icd11_code": "8A62",
+        "name_es": "Estatus Epiléptico Convulsivo",
+        "distinguishing_clue": "Crisis continua >=5 min o repetidas sin recuperación basal -> Benzodiacepinas IV STAT!"
+      },
+      {
+        "disease_id": "alcohol_withdrawal_delirium_tremens",
+        "icd11_code": "6C40.4",
+        "name_es": "Crisis por Abstinencia Alcohólica",
+        "distinguishing_clue": "Crisis sintomática aguda en las 6–48 h de cese etílico -> Tiamina + Benzodiacepinas (NO requiere antiepiléptico crónico!)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "epi_two_or_more_unprovoked_seizures_gt_24h",
+      "name": ">=2 crisis epilépticas no provocadas (focales con alteración de conciencia o tónico-clónicas generalizadas) separadas por >24 horas",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "84757009",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "epi_rec",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "narrative_phrases_es": [
+        "epilepsia cronica",
+        "dos crisis convulsivas no provocadas",
+        "convulsiones recurrentes"
+      ],
+      "clinical_pearl": "Por sí solo cumple la definición práctica ILAE 2014 de epilepsia."
+    },
+    {
+      "id": "epi_lateral_tongue_bite_postictal_confusion_stertor",
+      "name": "Mordedura lateral de lengua, período postictal prolongado (confusión/somnolencia >15–30 min), mirada desviada tónica o cianosis ictal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "246545002",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "epi_semi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "narrative_phrases_es": [
+        "mordedura lateral de lengua y confusion postictal",
+        "crisis tonico clonica con postictal"
+      ],
+      "clinical_pearl": "La mordedura LATERAL de lengua (LR+ ~8–10) distingue fuertemente crisis epiléptica de síncope o crisis funcional."
+    },
+    {
+      "id": "epi_focal_aura_deja_vu_epigastric_rising_automatisms",
+      "name": "Aura focal estereotipada (sensación epigástrica ascendente, déjà vu, alucinación olfatoria) o automatismos oromandibulares/manuales",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002384",
+      "snomed_ct": "29753000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.85
+      },
+      "independence_group": "epi_focal",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "narrative_phrases_es": [
+        "epilepsia del lobulo temporal con aura",
+        "automatismos y deja vu"
+      ],
+      "clinical_pearl": "Sugiere fuertemente epilepsia focal del lóbulo temporal."
+    },
+    {
+      "id": "epi_structural_brain_lesion_or_family_hx",
+      "name": "Antecedente de lesión estructural cerebral (ACV previo, TCE grave, tumor, neurocisticercosis) o historia familiar de epilepsia genética",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "84757009",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "epi_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "narrative_phrases_es": [
+        "epilepsia estructural post acv",
+        "antecedente de neurocisticercosis con crisis"
+      ],
+      "clinical_pearl": "Una lesión estructural en RM tras la 1.ª crisis eleva el riesgo de recurrencia >60% -> autoriza iniciar antiepiléptico."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "ILAE 2014: Confirmar criterio de epilepsia (>=2 crisis no provocadas o 1 crisis + lesión RM/descarga EEG) y descartar causas agudas/cardíacas antes de terapia crónica."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 46.0,
+      "ward": 44.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "eeg_epileptiform_discharges_and_mri_epilepsy_protocol",
+      "name": "EEG Interictal (puntas/ondas agudas epileptiformes) + RM Cerebral Protocolo Epilepsia (Estándar ILAE)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma predisposición epileptógena, clasifica tipo de epilepsia (focal vs generalizada) y detecta lesiones estructurales.",
+      "expected_findings": "Descargas epileptiformes en EEG y/o lesión epileptógena (esclerosis hipocampal, cavernoma, tumor) en RM.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "11523-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "epi_diag",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ILAE_EPILEPSY_2014"
+      ],
+      "is_gold_standard": true,
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "EEG con descargas epileptiformes y/o RM cerebral con foco epileptógeno",
+          "phrases": [
+            "eeg con descargas epileptiformes",
+            "puntas y ondas lentas en eeg",
+            "rm con esclerosis mesial temporal"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "EEG seriado y RM cerebral normales (evalúa diagnóstico alternativo como síncope)",
+          "phrases": [
+            "eeg y resonancia cerebral normales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epi_ecg_12_lead_and_metabolic_exclusion",
+      "name": "ECG 12 derivaciones (obligatorio: descarta QT largo/arritmia!) + Glucemia, Na+, Ca2+, Mg2+ y toxicología",
+      "category": "electrophysiology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluye síncope arritmogénico letal y crisis sintomáticas metabólicas agudas.",
+      "expected_findings": "QTc normal y electrolitos/glucemia normales.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "11524-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "epi_excl",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ILAE_EPILEPSY_2014"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "sodium_meq_l"
+      ]
+    },
+    {
+      "id": "epi_video_eeg_monitoring_if_refractory_or_pnes",
+      "name": "Video-EEG Prolongado (estándar de oro en epilepsia farmacorresistente o sospecha de crisis funcionales no epilépticas)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Diferencia definitivamente crisis epilépticas verdaderas de PNES y localiza foco quirúrgico.",
+      "expected_findings": "Correlato electroclínico ictal confirmado.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "11523-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fisher_Epilepsia_ILAE_2014",
+      "turnaround_hours": 72.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "epi_veeg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ILAE_EPILEPSY_2014"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ilae_2014_epilepsy_practical_criteria",
+      "name": "Definición Clínica Práctica ILAE 2014 de Epilepsia",
+      "source_guideline_ref": "ILAE_EPILEPSY_2014",
+      "criteria_type": "additive_score",
+      "summary": ">=2 crisis no provocadas (>24 h) O 1 crisis no provocada + EEG/RM con riesgo de recurrencia >=60%.",
+      "items": [
+        {
+          "id": "epi_c_rec",
+          "label": ">=2 crisis no provocadas separadas por >24 h (+2 pts)",
+          "group": "epi",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "epi_two_or_more_unprovoked_seizures_gt_24h",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "epi_two_or_more_unprovoked_seizures_gt_24h",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "epi_c_eeg_mri",
+          "label": "EEG epileptiforme o RM con lesión estructural epileptógena (+2 pts)",
+          "group": "epi",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "eeg_epileptiform_discharges_and_mri_epilepsy_protocol",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "eeg_epileptiform_discharges_and_mri_epilepsy_protocol",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "EPILEPSY_CONFIRMED_ILAE",
+          "label": "Epilepsia Confirmada ILAE (>=2 pts) — Iniciar Monoterapia Anticrisis (Levetiracetam / Lamotrigina)",
+          "min_score": 2,
+          "max_score": 4,
+          "clinical_action": "Iniciar monoterapia según tipo de crisis, sexo/edad fértil e interacciones."
+        },
+        {
+          "classification": "FIRST_SEIZURE_OBSERVE",
+          "label": "Sin criterios de epilepsia confirmada (0–1 pt) — Completar ECG, RM y EEG",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Descartar síncope/causa metabólica antes de medicar."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Recurrencia convulsiva con riesgo de trauma, estatus epiléptico, deterioro psicosocial y SUDEP.",
+    "expected_course_treated": "~65–70% libres de crisis con 1.º o 2.º fármaco anticrisis bien tolerado.",
+    "response_milestones": [
+      {
+        "timeframe": "4–8 semanas",
+        "expected_markers": "Control de crisis sin somnolencia excesiva, rash (vigilar SSJ con Lamotrigina!) ni irritabilidad (Levetiracetam).",
+        "action_if_no_response": "Ajustar dosis al máximo tolerado o cambiar a 2.ª monoterapia adecuada al síndrome."
+      },
+      {
+        "timeframe": "12–24 meses",
+        "expected_markers": "Libertad sostenida de crisis y calidad de vida plena.",
+        "action_if_no_response": "Si falla >=2 fármacos bien elegidos y tolerados = Epilepsia Farmacorresistente -> derivación temprana a centro de cirugía de epilepsia!"
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Epilepsia focal",
+      "Epilepsia generalizada idiopática",
+      "Epilepsia farmacorresistente (fallo >=2 fármacos)"
+    ],
+    "complications": [
+      {
+        "name": "Estatus epiléptico y SUDEP (muerte súbita inesperada en epilepsia)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Máxima prevención: adherencia estricta y evitar deprivación de sueño/alcohol."
+      },
+      {
+        "name": "Teratogenicidad grave por Ácido Valproico en embarazo",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Prohibir/evitar Valproato en mujeres con potencial reproductivo; usar Lamotrigina/Levetiracetam."
+      }
+    ],
+    "prognosis": "Excelente en la mayoría con monoterapia moderna sin interacciones enzimáticas.",
+    "escalation_or_hospitalization_criteria": [
+      "Crisis >5 min o crisis repetidas sin recuperar conciencia -> Estatus Epiléptico en urgencias"
+    ],
+    "follow_up_and_monitoring": "Control neurológico c/3–6 meses, adherencia, consejería reproductiva y vigilancia de estado de ánimo."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "epilepsy_chronic_ilae_monotherapy",
+      "scenario_label": "Epilepsia Crónica — Monoterapia 1.ª Línea Sin Inducción CYP (Levetiracetam / Lamotrigina)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con epilepsia focal o generalizada",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "epi_1L_levetiracetam_or_lamotrigine",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Amplio Espectro (Seguro en Embarazo y Sin Interacciones CYP): Levetiracetam 500–1500 mg VO c/12 h (o Lamotrigina titulación lenta)",
+          "selection_criteria": "Eficaz en crisis focales y generalizadas; cero inducción CYP3A4 (seguro con DOACs/anticonceptivos/TARV!) y bajo riesgo teratogénico.",
+          "non_pharmacological_measures": [
+            "Adherencia estricta, higiene del sueño, evitar alcohol excesivo, no conducir hasta cumplir período libre de crisis legal y suplementar ácido fólico en edad fértil"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ILAE_EPILEPSY_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Monoterapia moderna (Lamotrigina/Levetiracetam) preferida sobre inductores clásicos y Valproato en mujeres."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levetiracetam VO",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticrisis ligando SV2A (sin inducción CYP)",
+              "rxcui": "114477",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO c/12 h titulando hasta 1000–1500 mg c/12 h según control",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico continuo"
+                },
+                "adjustments": {
+                  "renal": "Ajustar dosis si TFG <80 (250–750 mg c/12 h).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Excelente tolerancia e interacciones mínimas.",
+                  "pregnancy_lactation": "Uno de los anticrisis más seguros en embarazo (junto a Lamotrigina)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Frecuencia de crisis, irritabilidad/ánimo, TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "epilepsy_chronic_1L_broad",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "epi_2L_valproate_men_generalized_only",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Varones con Epilepsia Generalizada Idiopática (EVITAR en Mujeres en Edad Fértil!): Ácido Valproico 500–1500 mg/d",
+          "selection_criteria": "Máxima eficacia en epilepsia generalizada idiopática en varones o mujeres sin potencial reproductivo (PROHIBIDO con Meropenem!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ILAE_EPILEPSY_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Valproato de alta eficacia en crisis generalizadas en varones, restringido estrictamente en mujeres en edad fértil."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ácido Valproico VO (Solo si NO potencial gestacional)",
+              "inn_en": "valproate",
+              "drug_class": "Anticrisis amplio espectro",
+              "rxcui": "40254",
+              "atc": [
+                "N03AG01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO c/12 h titulando según respuesta y niveles séricos (50–100 µg/mL)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico supervisado"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "CONTRAINDICADO en hepatopatía grave/mitocondrial.",
+                  "elderly_frail": "Vigilar temblor/hiperamonemia.",
+                  "pregnancy_lactation": "CONTRAINDICADO en embarazo (teratogénico severo!)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hepatograma, plaquetas, valproemia, peso"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "valproate",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "epilepsy_generalized_male_2L",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_EPILEPSY_MEROPENEM_VALPROATE_CRASH_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_atc_prefixes": [
+        "J01DH"
+      ],
+      "trigger_rx_tags": [
+        "CARBAPENEM"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA PASCAL-Rx: los carbapenémicos (Meropenem) desploman >80% los niveles de Ácido Valproico en 24 horas precipitando estatus epiléptico refractario!",
+      "guideline_ref": "ILAE_EPILEPSY_2014"
+    },
+    {
+      "id": "DXGR_EPILEPSY_FLUOROQUINOLONES_LOWER_THRESHOLD_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE"
+      ],
+      "message": "Precaución en Epilepsia: las fluoroquinolonas (ciprofloxacina/levofloxacina) antagonizan receptores GABA-A y disminuyen el umbral convulsivo — preferir otra clase antibiótica si existe alternativa!",
+      "guideline_ref": "ILAE_EPILEPSY_2014"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ILAE_EPILEPSY_2014"
+    },
+    {
+      "type": "PMID",
+      "id": "24730390",
+      "note": "Fisher et al. ILAE Practical Clinical Definition of Epilepsy (Epilepsia 2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "8A60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "301eeda3221160e5",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

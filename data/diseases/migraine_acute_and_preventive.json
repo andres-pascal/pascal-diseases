@@ -1,0 +1,746 @@
+{
+  "id": "migraine_acute_and_preventive",
+  "name_es": "Migraña — Manejo Agudo y Preventivo (AHS / ICHD-3)",
+  "name_en": "Migraine Acute and Preventive Management (AHS 2021)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "8A80",
+      "title_es": "Migraña",
+      "title_en": "Migraine",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1433991987"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G43.9"
+      ],
+      "snomed_ct": [
+        "37796009"
+      ],
+      "mondo": [
+        "MONDO:0005277"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D008881"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Migraña",
+      "Jaqueca",
+      "Migraña con aura",
+      "Migraña sin aura"
+    ],
+    "synonyms_en": [
+      "Migraine",
+      "Migraine with aura"
+    ],
+    "specialties": [
+      "Neurología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Neurológico"
+    ],
+    "etiology_category": "functional_neurological",
+    "temporal_pattern": "episodic_recurrent",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Cefalea primaria episódica o crónica recurrente (4–72 h) pulsátil, habitualmente unilateral, moderada-severa, agravada por actividad física y acompañada de náuseas/vómitos y fotofobia/fonofobia (Consenso AHS 2021 — Ailani et al.; ICHD-3). Regla mnemotécnica clínica POUND (Pulsatile, 4–72 h, Unilateral, Nausea, Disabling >=4/5: LR+ ~24!). Descartar SIEMPRE banderas rojas SNOOP10 (inicio en trueno -> HSA!, edad >50 -> Arteritis Temporal!, fiebre/rigidez -> Meningitis!, déficit focal fijo -> ACV!). Manejo agudo: 1.ª línea AINEs (Ibuprofeno 400–600 mg) en crisis leves-moderadas y TRIPTANES (Sumatriptán 50–100 mg VO / 6 mg SC) en moderadas-severas (CONTRAINDICADOS en cardiopatía coronaria, ACV o HTA no controlada!). Profilaxis (si >=4 días/mes discapacitantes): Propranolol, Topiramato, Amitriptilina o anticuerpos/gepantes anti-CGRP! PROHIBIDO opioides (empeoran cronificación y cefalea por abuso de medicación!).",
+    "fisiopatologia_esencial": "Activación del sistema trigémino-vascular con liberación de péptido relacionado con el gen de la calcitonina (CGRP), sensibilización meníngea y depresión cortical propagada (aura visual/sensitiva).",
+    "epidemiologia_clave": "Afecta al ~12–15% de la población (3:1 en mujeres); segunda causa global de años vividos con discapacidad.",
+    "factores_de_riesgo": [
+      "Historia familiar, sexo femenino, cambios hormonales, privación de sueño, estrés y ayuno",
+      "Uso excesivo de analgésicos/triptanes (>10–15 d/mes -> cefalea por abuso medicamentoso!)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "AHS 2021: Tratar la crisis PRECOZMENTE mientras el dolor aún es leve aumenta drásticamente la respuesta libre de dolor a 2 horas.",
+      "Limitar triptanes a <10 días/mes y AINEs a <15 días/mes para prevenir Cefalea por Abuso de Medicación (MOH).",
+      "En migraña con aura visual típica en mujeres: los anticonceptivos combinados con estrógenos elevan el riesgo de ACV isquémico -> preferir progestágeno solo!"
+    ],
+    "trampas_diagnosticas": [
+      "Usar triptanes en pacientes con angina, IAM previo, ACV o migraña hemipléjica/de tronco (vasoconstricción coronaria/cerebral -> preferir gepantes/AINEs!).",
+      "Prescribir opioides en guardia para crisis migrañosa: ineficaces a largo plazo y disparan reconsultas y cronificación!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "subarachnoid_hemorrhage",
+        "icd11_code": "8B01.0",
+        "name_es": "Hemorragia Subaracnoidea (HSA)",
+        "distinguishing_clue": "Cefalea en trueno pico <1 min -> TC sin contraste STAT!"
+      },
+      {
+        "disease_id": "giant_cell_arteritis",
+        "icd11_code": "4A44.2",
+        "name_es": "Arteritis de Células Gigantes",
+        "distinguishing_clue": "Cefalea nueva en >50 años + claudicación mandibular/VSG alta -> corticoides STAT!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mig_unilateral_pulsatile_disabling_4_72h",
+      "name": "Cefalea recurrente pulsátil unilateral de intensidad moderada-severa (4–72 h) que empeora con la actividad física rutinaria",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002076",
+      "snomed_ct": "37796009",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "mig_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "narrative_phrases_es": [
+        "migrana",
+        "cefalea pulsatil unilateral",
+        "jaqueca incapacitante"
+      ],
+      "clinical_pearl": "Criterio nuclear ICHD-3 (>=5 episodios previos para migraña sin aura)."
+    },
+    {
+      "id": "mig_nausea_photophobia_phonophobia",
+      "name": "Náuseas/vómitos, fotofobia y fonofobia incapacitantes (necesidad de reposo en cuarto oscuro y silencioso)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000613",
+      "snomed_ct": "37796009",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "mig_assoc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "narrative_phrases_es": [
+        "cefalea con fotofobia fonofobia y nauseas",
+        "migrana con vomitos"
+      ],
+      "clinical_pearl": "Náuseas + fotofobia + discapacidad (ID-Migraine 2/3) tiene LR+ ~3.2 y 3/3 LR+ >10."
+    },
+    {
+      "id": "mig_typical_reversible_visual_aura_5_60min",
+      "name": "Aura visual o sensitiva completamente reversible (escotomas centelleantes/espectros de fortificación que progresan en 5–60 min antes del dolor)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002077",
+      "snomed_ct": "4473006",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.85
+      },
+      "independence_group": "mig_aura",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "narrative_phrases_es": [
+        "migrana con aura visual",
+        "escotomas centelleantes antes de cefalea"
+      ],
+      "clinical_pearl": "A diferencia de un AIT (déficit súbito negativo), el aura migrañosa progresa gradualmente en minutos con fenómenos positivos."
+    },
+    {
+      "id": "mig_normal_neuro_exam_no_snoop_red_flags",
+      "name": "Examen neurológico interictal completamente normal, ausencia de fiebre, inicio gradual (NO trueno) y ausencia de banderas rojas SNOOP10",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "37796009",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "mig_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "narrative_phrases_es": [
+        "cefalea recurrente con examen neurologico normal"
+      ],
+      "clinical_pearl": "Cualquier anomalía focal persistente, papiledema o inicio >50 años obliga a neuroimagen."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": false,
+    "rationale": "AHS 2021 / ICHD-3: Diagnóstico clínico por criterios sin requerir neuroimagen si examen neurológico normal y cero banderas rojas SNOOP10."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.12,
+      "high": 0.25
+    },
+    "emergency": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 26.0,
+      "ward": 24.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ichd3_clinical_criteria_and_snoop10_screen",
+      "name": "Evaluación Estructurada ICHD-3 + Tamizaje Negativo de Banderas Rojas SNOOP10 (Estándar Clínico)",
+      "category": "clinical_scale",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma migraña primaria y excluye cefaleas secundarias peligrosas.",
+      "expected_findings": "Cumple >=5 episodios (o >=2 con aura) con examen neurológico normal.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mig_crit",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHS_MIGRAINE_2021"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Cumple criterios ICHD-3 de migraña con SNOOP10 negativo",
+          "phrases": [
+            "criterios ichd3 migrana positivos",
+            "migrana sin banderas rojas"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Presencia de bandera roja SNOOP10 o no cumple ICHD-3",
+          "phrases": [
+            "bandera roja snoop cefalea secundaria"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headache_diary_and_midas_frequency_audit",
+      "name": "Calendario de Cefaleas y Escala MIDAS (>=4 días/mes discapacitantes indica profilaxis preventiva)",
+      "category": "clinical_scale",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantifica días de migraña/mes, uso de analgésicos (descarta MOH) e indicación de prevención.",
+      "expected_findings": ">=4 días/mes con discapacidad o >=8 días/mes indica iniciar preventivo.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "mig_diary",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHS_MIGRAINE_2021"
+      ]
+    },
+    {
+      "id": "brain_mri_ct_only_if_snoop_red_flag",
+      "name": "Neuroimagen (RM/TC Cerebral) — SOLO si existe bandera roja SNOOP10 (NO indicada en migraña típica con examen normal!)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descarta lesión ocupante, malformación vascular o hemorragia cuando hay signos atípicos.",
+      "expected_findings": "Normal en migraña primaria.",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 2.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "loinc_code": "24590-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ailani_Headache_AHS_2021",
+      "turnaround_hours": 12.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mig_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHS_MIGRAINE_2021"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ichd3_migraine_criteria",
+      "name": "Criterios Clínicos ICHD-3 / POUND de Migraña",
+      "source_guideline_ref": "AHS_MIGRAINE_2021",
+      "criteria_type": "additive_score",
+      "summary": "Cefalea pulsátil unilateral + náuseas/fotofobia + SNOOP10 negativo.",
+      "items": [
+        {
+          "id": "mig_c_pain",
+          "label": "Cefalea pulsátil unilateral 4–72 h discapacitante (+2 pts)",
+          "group": "mig",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "mig_unilateral_pulsatile_disabling_4_72h",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "mig_unilateral_pulsatile_disabling_4_72h",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "mig_c_assoc",
+          "label": "Náuseas/vómitos y fotofobia/fonofobia (+2 pts)",
+          "group": "mig",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "mig_nausea_photophobia_phonophobia",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "mig_nausea_photophobia_phonophobia",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MIGRAINE_CONFIRMED",
+          "label": "Migraña Confirmada (4 pts) — Sumatriptán/AINE agudo + Evaluar Profilaxis si >=4 d/mes",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Tratamiento abortivo precoz sin opioides + calendario de cefaleas."
+        },
+        {
+          "classification": "MIGRAINE_POSSIBLE",
+          "label": "Cefalea primaria probable (2 pts) — Descartar banderas rojas SNOOP10",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evaluar criterios ICHD-3 completos."
+        },
+        {
+          "classification": "MIGRAINE_UNLIKELY",
+          "label": "Migraña improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Considerar cefalea tensional, en racimos o causa secundaria."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Episodios recurrentes altamente discapacitantes con riesgo de progresión a migraña crónica (>=15 días/mes) y cefalea por abuso de analgésicos.",
+    "expected_course_treated": "Alivio libre de dolor en 2 h con triptán/AINE temprano y reducción >=50% de días de migraña/mes con profilaxis adecuada.",
+    "response_milestones": [
+      {
+        "timeframe": "2 horas (crisis aguda)",
+        "expected_markers": "Resolución o alivio significativo del dolor y síntomas asociados sin recurrencia.",
+        "action_if_no_response": "Combinar Sumatriptán + AINE (o antiemético metoclopramida) o rotar a otro triptán / gepante."
+      },
+      {
+        "timeframe": "8–12 semanas (profilaxis)",
+        "expected_markers": "Reducción >=50% de días mensuales de migraña en el diario de cefaleas.",
+        "action_if_no_response": "Escalar a terapias dirigidas anti-CGRP (erenumab/galcanezumab/rimegepant) o toxina botulínica si migraña crónica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Migraña episódica sin aura",
+      "Migraña con aura",
+      "Migraña crónica (>=15 d/mes durante >3 meses)"
+    ],
+    "complications": [
+      {
+        "name": "Cefalea por abuso de medicación (MOH)",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Uso de triptanes >=10 d/mes o AINEs >=15 d/mes -> desintoxicación + profilaxis."
+      },
+      {
+        "name": "Estatus migrañoso (>72 h refractario)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Requiere hidratación IV, antiemético IV (metoclopramida/proclorperazina) + ketorolaco/dexametasona IV."
+      }
+    ],
+    "prognosis": "Excelente control funcional con educación de desencadenantes, abortivos tempranos y prevención sin opioides.",
+    "escalation_or_hospitalization_criteria": [
+      "Estatus migrañoso >72 h con vómitos incoercibles o aparición de cualquier bandera roja SNOOP10 -> urgencias"
+    ],
+    "follow_up_and_monitoring": "Diario de cefaleas mensual y control a las 8–12 semanas tras iniciar profilaxis."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "migraine_ahs_2021_acute_and_preventive",
+      "scenario_label": "Migraña — Abortivo Agudo (Sumatriptán / Ibuprofeno) + Preventivo (Propranolol) (AHS 2021)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con migraña episódica o frecuente",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mig_1L_sumatriptan_or_ibuprofen_acute",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Crisis Aguda (AHS 2021): Sumatriptán 50–100 mg VO (moderada-severa sin riesgo coronario) y/o Ibuprofeno 400–600 mg VO precoz (máx <10 d/mes!)",
+          "selection_criteria": "Administración temprana al inicio de la crisis; evitar triptanes en enfermedad coronaria, ACV o HTA no controlada.",
+          "non_pharmacological_measures": [
+            "Sueño regular, hidratación, control de estrés, evitar ayunos y limitar cafeína",
+            "Llevar diario de cefaleas (control estricto de días de analgésicos <10 d/mes)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHS_MIGRAINE_2021",
+              "recommendation_class": "Level A",
+              "evidence_level": "High",
+              "section_or_note": "Triptanes y AINEs como pilares de 1.ª línea del ataque agudo; proscripción de opioides."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Sumatriptán VO (Abortivo agudo 1.ª línea)",
+              "inn_en": "sumatriptan",
+              "drug_class": "Agonista serotonérgico 5-HT1B/1D (triptán)",
+              "rxcui": "37418",
+              "atc": [
+                "N02CC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "50–100 mg VO al inicio de la crisis",
+                "maintenance_dose": "Repetible tras >=2 h si recurre (máx 200 mg/día; <10 días/mes!)",
+                "route": "oral",
+                "frequency_label": "PRN en crisis aguda",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 10,
+                  "label": "PRN (<10 d/mes)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Evitar en cirrosis grave.",
+                  "elderly_frail": "Evitar si EAC/ACV/HTA no controlada!",
+                  "pregnancy_lactation": "Evitar en lo posible; preferir paracetamol/metoclopramida."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Frecuencia mensual (<10 d/mes), síntomas torácicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "migraine_acute_abortive_1L",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ibuprofeno VO (Crisis leve-moderada o combinado)",
+              "inn_en": "ibuprofen",
+              "drug_class": "AINE",
+              "rxcui": "5640",
+              "atc": [
+                "M01AE01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "400–600 mg VO al inicio de la crisis",
+                "maintenance_dose": "400–600 mg VO PRN (<15 días/mes)",
+                "route": "oral",
+                "frequency_label": "PRN en crisis",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 10,
+                  "label": "PRN (<15 d/mes)"
+                },
+                "adjustments": {
+                  "renal": "Evitar si ERC.",
+                  "hepatic": "Evitar cirrosis.",
+                  "elderly_frail": "Vigilar riesgo GI/renal.",
+                  "pregnancy_lactation": "Evitar >20 sem embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Frecuencia mensual, síntomas GI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ibuprofen",
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "migraine_acute_nsaid",
+                  "indication_criticality": 74,
+                  "relapse_daily_hazard": 0.004
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mig_2L_propranolol_preventive_therapy",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Profilaxis Preventiva (>=4 días/mes discapacitantes): Propranolol 40–160 mg VO/día (o Topiramato / anti-CGRP)",
+          "selection_criteria": "Pacientes con >=4 días de migraña/mes con discapacidad significativa o falla/contraindicación de abortivos (evitar Propranolol en asma!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHS_MIGRAINE_2021",
+              "recommendation_class": "Level A",
+              "evidence_level": "High",
+              "section_or_note": "Betabloqueadores (Propranolol/Metoprolol), Topiramato y terapias anti-CGRP como profilaxis de evidencia A."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Propranolol VO (Profilaxis Migraña)",
+              "inn_en": "propranolol",
+              "drug_class": "Betabloqueador preventivo de migraña",
+              "rxcui": "8787",
+              "atc": [
+                "C07AA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40 mg VO c/12 h titulando hasta 80–160 mg/día (CONTRAINDICADO en asma!)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 60,
+                  "max_days": 365,
+                  "label": "Evaluar a 8–12 semanas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir en cirrosis.",
+                  "elderly_frail": "Vigilar bradicardia/hipotensión.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diario de migraña mensual, FC y PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "migraine_preventive_1L",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MIGRAINE_OPIOIDS_CHRONICITY_MOH_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID"
+      ],
+      "message": "CONTRAINDICADO en Migraña (AHS 2021): los opioides NO deben usarse para crisis migrañosas — inducen sensibilización central, cefalea por abuso de medicación, dependencia y mayor tasa de recaída!",
+      "guideline_ref": "AHS_MIGRAINE_2021"
+    },
+    {
+      "id": "DXGR_MIGRAINE_TRIPTAN_SSRI_SNRI_SEROTONIN_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "venlafaxine",
+        "paroxetine",
+        "linezolid"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX16",
+        "J01XX08"
+      ],
+      "trigger_rx_tags": [
+        "SSRI",
+        "SNRI"
+      ],
+      "message": "Precaución serotonérgica en Migraña: la combinación de Triptanes con ISRS/IRSN (y especialmente Linezolid!) puede potenciar toxicidad serotonérgica — vigilar agitación, clonus o diaforesis.",
+      "guideline_ref": "AHS_MIGRAINE_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHS_MIGRAINE_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "34160823",
+      "note": "Ailani et al. AHS Consensus Statement on Migraine (Headache 2021)"
+    },
+    {
+      "type": "ICD11",
+      "id": "8A80"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "588287c38a2ecc21",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

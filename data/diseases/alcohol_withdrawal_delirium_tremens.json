@@ -1,0 +1,816 @@
+{
+  "id": "alcohol_withdrawal_delirium_tremens",
+  "name_es": "Síndrome de Abstinencia Alcohólica y Delirium Tremens (ASAM 2020)",
+  "name_en": "Alcohol Withdrawal Syndrome and Delirium Tremens (ASAM 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "6C40.4",
+      "title_es": "Abstinencia de alcohol",
+      "title_en": "Alcohol withdrawal",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1451072568"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F10.3",
+        "F10.4"
+      ],
+      "snomed_ct": [
+        "191480000"
+      ],
+      "mondo": [
+        "MONDO:0001061"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000437"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Abstinencia alcohólica",
+      "Delirium tremens",
+      "Síndrome de deprivación alcohólica"
+    ],
+    "synonyms_en": [
+      "Alcohol withdrawal syndrome",
+      "Delirium tremens"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Neurológico / Psiquiátrico"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Hiperexcitabilidad autonómica y del SNC tras la reducción o cese abrupto del consumo intenso de alcohol (Guía ASAM 2020): temblor grueso, diaforesis profusa, taquicardia, HTA y ansiedad (6–24 h) -> alucinosis (12–48 h) -> convulsiones tónico-clónicas (6–48 h) -> DELIRIUM TREMENS (48–96 h: confusión profunda, alucinaciones vívidas, agitación extrema, hipertermia y tormenta adrenérgica con mortalidad 5–15% sin tratamiento UCI!). REGLAS STAT INVIOLABLES (ASAM 2020): 1) BENZODIACEPINAS DE 1.ª LÍNEA guiadas por escala CIWA-Ar (>=8–10 puntos): DIAZEPAM IV/VO (acción larga con autodescenso) o LORAZEPAM IV/VO (DE ELECCIÓN en cirrosis/hepatopatía o ancianos porque no genera metabolitos activos hepáticos!); 2) TIAMINA (Vitamina B1) IV 100–500 mg STAT ANTES O CONJUNTAMENTE CON DEXTROSA para prevenir Encefalopatía de Wernicke irreversible! 3) Reposición agresiva de MAGNESIO y POTASIO! En DT refractario a altas dosis de BZD -> FENOBARBITAL IV o propofol/dexmedetomidina en UCI!",
+    "fisiopatologia_esencial": "El alcohol crónico desensibiliza receptores GABA-A (inhibitorios) y sobreexpresa receptores NMDA glutamatérgicos (excitatorios); al suspenderlo se desencadena una descarga glutamatérgica y noradrenérgica masiva.",
+    "epidemiologia_clave": "Ocurre en hasta ~50% de pacientes con trastorno por uso de alcohol al hospitalizarse; ~3–5% progresan a Delirium Tremens (mortalidad <5% con BZD tempranas en UCI).",
+    "factores_de_riesgo": [
+      "Consumo diario intenso de alcohol con cese súbito (ej. por internación por trauma, neumonía o cirugía)",
+      "Antecedente previo de convulsiones por abstinencia o Delirium Tremens (predictor #1 de recurrencia grave!)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ASAM 2020: La terapia guiada por síntomas (CIWA-Ar >=8–10 -> dosis repetidas de Diazepam/Lorazepam) reduce dosis totales y estancia hospitalaria; usar pauta fija + rescates si antecedente de DT o incapacidad de evaluar CIWA-Ar!",
+      "SIEMPRE administrar TIAMINA IV (500 mg c/8 h si sospecha Wernicke: oftalmoplejía/ataxia/confusión) ANTES de infundir soluciones con dextrosa!",
+      "En cirróticos con abstinencia alcohólica elegir LORAZEPAM u OXAZEPAM (glucuronidación directa — 'LOT': Lorazepam, Oxazepam, Temazepam) evitando Diazepam por acumulación sedante prolongada!"
+    ],
+    "trampas_diagnosticas": [
+      "Tratar las convulsiones por abstinencia alcohólica con Fenitoína: la Fenitoína es INEFICAZ en convulsiones por abstinencia (tratar con Benzodiacepinas IV o Fenobarbital!).",
+      "Tratar la agitación de abstinencia solo con Haloperidol sin Benzodiacepinas: el haloperidol BAJA el umbral convulsivo y NO controla la tormenta autonómica!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "delirium_acute_confusional",
+        "icd11_code": "6D70",
+        "name_es": "Delirium de otra causa orgánica",
+        "distinguishing_clue": "Buscar SIEMPRE sepsis, hematoma subdural o hipoglucemia coexistentes en el paciente etílico!"
+      },
+      {
+        "disease_id": "hepatic_encephalopathy",
+        "icd11_code": "DB99.5",
+        "name_es": "Encefalopatía Hepática",
+        "distinguishing_clue": "En EH hay asterixis y somnolencia (las BZD empeoran la EH!); en abstinencia hay hiperactividad autonómica y temblor."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia",
+      "name": "Hiperactividad autonómica tras cese/reducción de alcohol: temblor fino-grueso de manos, diaforesis profusa, taquicardia (>100–120 lpm), HTA y ansiedad intensa",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001337",
+      "snomed_ct": "191480000",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "aw_auto",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "narrative_phrases_es": [
+        "abstinencia alcoholica",
+        "temblor y sudoracion por abstinencia de alcohol",
+        "ciwa alto"
+      ],
+      "clinical_pearl": "Suele iniciar 6–24 h tras el último trago, incluso con alcoholemia aún detectable si hubo descenso brusco."
+    },
+    {
+      "id": "aw_delirium_tremens_hallucinations_severe_agitation",
+      "name": "DELIRIUM TREMENS (48–96 h): desorientación profunda, alucinaciones visuales/táctiles vívidas (zoopsias), agitación extrema, hipertermia o taquicardia severa",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000738",
+      "snomed_ct": "8635005",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "aw_dt",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "narrative_phrases_es": [
+        "delirium tremens",
+        "alucinaciones y agitacion por abstinencia alcoholica"
+      ],
+      "clinical_pearl": "Emergencia de UCI: exige BZD IV agresivas (y Fenobarbital si refractario) + Tiamina IV 500 mg!"
+    },
+    {
+      "id": "aw_withdrawal_seizures_within_48h_or_prior_dt_hx",
+      "name": "Convulsiones tónico-clónicas en las primeras 6–48 h de abstinencia o antecedente previo de convulsiones/Delirium Tremens",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "191480000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "aw_seiz",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "narrative_phrases_es": [
+        "convulsion por abstinencia alcoholica",
+        "antecedente de delirium tremens"
+      ],
+      "clinical_pearl": "El 30% de pacientes con convulsión por abstinencia progresarán a Delirium Tremens si no reciben carga adecuada de BZD!"
+    },
+    {
+      "id": "aw_heavy_chronic_alcohol_use_abrupt_cessation",
+      "name": "Consumo crónico diario intenso de alcohol con interrupción reciente (<96 h, frecuentemente por hospitalización)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030955",
+      "snomed_ct": "7200002",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "aw_hx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "narrative_phrases_es": [
+        "alcoholismo cronico con suspension reciente"
+      ],
+      "clinical_pearl": "Indagar sistemáticamente consumo etílico en todo ingreso médico o quirúrgico."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "ASAM 2020: Administrar Tiamina IV + Benzodiacepinas (Diazepam/Lorazepam) STAT ante abstinencia moderada-grave para evitar convulsiones, DT y Wernicke."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 3.0,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia",
+      "aw_delirium_tremens_hallucinations_severe_agitation",
+      "aw_withdrawal_seizures_within_48h_or_prior_dt_hx"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "aw_stat_thiamine_before_dextrose_and_iv_benzodiazepines",
+      "name": "Protocolo STAT Abstinencia Alcohólica / Delirium Tremens (ASAM 2020): 1) TIAMINA 500 mg IV ANTES de Dextrosa -> 2) DIAZEPAM o LORAZEPAM IV guiado por CIWA-Ar -> 3) Corregir Mg2+/K+/Glucemia",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia",
+        "aw_delirium_tremens_hallucinations_severe_agitation",
+        "aw_withdrawal_seizures_within_48h_or_prior_dt_hx"
+      ],
+      "reason_es": "ASAM 2020: Tiamina IV previene Encefalopatía de Wernicke irreversible y Benzodiacepinas IV frenan convulsiones y mortalidad por Delirium Tremens.",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ciwa_ar_alcohol_withdrawal_score",
+      "name": "Escala CIWA-Ar (Clinical Institute Withdrawal Assessment for Alcohol — >=8 moderada; >=15–20 grave/alto riesgo DT)",
+      "category": "clinical_scale",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica gravedad de abstinencia y guía titulación objetiva de benzodiacepinas (ASAM 2020).",
+      "expected_findings": "CIWA-Ar >=8–10 indica farmacoterapia activa; >=15–20 riesgo elevado de convulsiones y DT.",
+      "lr_pos": {
+        "low": 15.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "ciwa_lt_8_mild",
+          "label": "CIWA-Ar <8 (Leve / sin abstinencia activa — observación)",
+          "numeric_min": 0.0,
+          "numeric_max": 8.0,
+          "sslr": {
+            "low": 0.05,
+            "high": 0.15
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.88
+        },
+        {
+          "stratum_id": "ciwa_8_to_14_mod",
+          "label": "CIWA-Ar 8–14 (Abstinencia Moderada — Iniciar BZD + Tiamina)",
+          "numeric_min": 8.0,
+          "numeric_max": 15.0,
+          "sslr": {
+            "low": 3.5,
+            "high": 10.0
+          },
+          "p_given_disease": 0.37,
+          "p_given_no_disease": 0.09
+        },
+        {
+          "stratum_id": "ciwa_ge_15_severe",
+          "label": "CIWA-Ar >=15 (Abstinencia GRAVE / Riesgo DT — BZD IV agresivas + UCI)",
+          "numeric_min": 15.0,
+          "numeric_max": 67.0,
+          "sslr": {
+            "low": 14.0,
+            "high": 45.0
+          },
+          "p_given_disease": 0.55,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "aw_ciwa",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASAM_ALCOHOL_WITHDRAWAL_2020"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "CIWA-Ar",
+          "unit": " pts",
+          "prefix_re": "(?:ciwa(?:-?ar)?)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 67
+        }
+      ]
+    },
+    {
+      "id": "aw_electrolytes_mg_k_glucose_liver_panel",
+      "name": "Panel Metabólico Urgente: Glucemia, Magnesio, Potasio, Fósforo, Hepatograma (AST/ALT >2:1), INR y Alcoholemia",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta hipomagnesemia/hipopotasemia arritmogénica, cetoacidosis alcohólica, hipoglucemia y cirrosis (decide Lorazepam vs Diazepam!).",
+      "expected_findings": "Hipomagnesemia, hipokalemia y elevación AST/ALT.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2823-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "aw_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASAM_ALCOHOL_WITHDRAWAL_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    },
+    {
+      "id": "aw_head_ct_if_trauma_focal_or_first_seizure",
+      "name": "TC Craneal sin contraste (si traumatismo craneal, focalidad neurológica o primera convulsión para excluir hematoma subdural)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descarta hemorragia intracraneal oculta muy frecuente en pacientes con consumo crónico de alcohol.",
+      "expected_findings": "Sin sangrado intracraneal.",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 2.0
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASAM_JAddictMed_AWM_2020",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "aw_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASAM_ALCOHOL_WITHDRAWAL_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "asam_2020_ciwa_withdrawal_triage",
+      "name": "Estratificación ASAM 2020 de Abstinencia Alcohólica (CIWA-Ar)",
+      "source_guideline_ref": "ASAM_ALCOHOL_WITHDRAWAL_2020",
+      "criteria_type": "additive_score",
+      "summary": "CIWA-Ar >=8–15 + hiperactividad autonómica/DT -> Tiamina IV + Benzodiacepinas IV/VO.",
+      "items": [
+        {
+          "id": "aw_c_ciwa",
+          "label": "CIWA-Ar >=8 puntos (grave >=15) (+2 pts)",
+          "group": "aw",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ciwa_ar_alcohol_withdrawal_score",
+                  "values": [
+                    "ciwa_8_to_14_mod",
+                    "ciwa_ge_15_severe"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "ciwa_ar_alcohol_withdrawal_score",
+                  "compare": ">=",
+                  "default_cutoff": 8.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ciwa_ar_alcohol_withdrawal_score",
+              "values": [
+                "ciwa_lt_8_mild"
+              ]
+            }
+          }
+        },
+        {
+          "id": "aw_c_dt",
+          "label": "Delirium Tremens o convulsiones por abstinencia (+2 pts)",
+          "group": "aw",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "aw_delirium_tremens_hallucinations_severe_agitation",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "aw_withdrawal_seizures_within_48h_or_prior_dt_hx",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "aw_delirium_tremens_hallucinations_severe_agitation",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "DT_SEVERE_ICU_STAT",
+          "label": "Abstinencia Grave / Delirium Tremens (4 pts) — UCI + Tiamina 500 mg IV + BZD IV agresivas",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Diazepam/Lorazepam IV en carga escalonada (+ Fenobarbital si refractario) + Mg2+/K+."
+        },
+        {
+          "classification": "AW_MODERATE_BZD",
+          "label": "Abstinencia Moderada (2–3 pts) — BZD guiadas por CIWA-Ar + Tiamina",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Monitorizar CIWA-Ar c/1–4 h y corregir electrolitos."
+        },
+        {
+          "classification": "AW_MILD",
+          "label": "Abstinencia leve/inactiva (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Tiamina VO, hidratación y observación."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Convulsiones repetidas, estatus epiléptico, Delirium Tremens con hipertermia, arritmias, colapso circulatorio y mortalidad 15–35%.",
+    "expected_course_treated": "Con BZD tituladas precozmente y Tiamina IV, resolución en 3–7 días con mortalidad <2–5%.",
+    "response_milestones": [
+      {
+        "timeframe": "Primeras 6–12 horas",
+        "expected_markers": "Calmado pero despertable (RASS 0 a -1), descenso de CIWA-Ar <8–10, FC <100 y ausencia de convulsiones.",
+        "action_if_no_response": "Abstinencia resistente a BZD -> añadir FENOBARBITAL IV (130–260 mg IV en bolos) o ingreso UCI para propofol/dexmedetomidina!"
+      },
+      {
+        "timeframe": "3–7 días",
+        "expected_markers": "Resolución autonómica, transición a programa de mantenimiento (Naltrexona o Acamprosato tras desintoxicación).",
+        "action_if_no_response": "Buscar infección oculta, hematoma subdural o encefalopatía de Wernicke (continuar Tiamina IV 500 mg c/8 h!)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Abstinencia leve-moderada (CIWA 8–14)",
+      "Alucinosis / Convulsiones por abstinencia",
+      "Delirium Tremens (48–96 h — UCI)"
+    ],
+    "complications": [
+      {
+        "name": "Encefalopatía de Wernicke / Síndrome de Korsakoff irreversible",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "SIEMPRE dar Tiamina IV antes de glucosa!"
+      },
+      {
+        "name": "Arritmias por hipomagnesemia/hipokalemia y broncoaspiración",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Reponer MgSO4 2 g IV y K+ + vigilar vía aérea bajo BZD altas."
+      }
+    ],
+    "prognosis": "Excelente supervivencia aguda con protocolo BZD + Tiamina; recaída alta sin terapia longitudinal (Naltrexona/Acamprosato/psicoterapia).",
+    "escalation_or_hospitalization_criteria": [
+      "CIWA-Ar >=15, Delirium Tremens, convulsiones, embarazo o comorbilidad médica grave -> internación/UCI"
+    ],
+    "follow_up_and_monitoring": "CIWA-Ar/RASS c/1–4 h, electrolitos/Mg2+ diarios y vinculación ambulatoria para trastorno por uso de alcohol."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "alcohol_withdrawal_asam_2020",
+      "scenario_label": "Abstinencia Alcohólica / Delirium Tremens — Tiamina IV STAT + Diazepam / Lorazepam (ASAM 2020)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con síndrome de abstinencia alcohólica moderada-grave o DT",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "aw_1L_thiamine_iv_plus_diazepam",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (ASAM 2020): Tiamina 500 mg IV ANTES de Dextrosa + Diazepam 5–10 mg IV/VO guiado por CIWA-Ar (autodescenso prolongado)",
+          "selection_criteria": "Pacientes sin cirrosis descompensada ni edad muy avanzada (acción rápida y vida media larga que previene rebote convulsivo).",
+          "non_pharmacological_measures": [
+            "Ambiente tranquilo iluminado suavemente, reposición de MgSO4 2 g IV, K+ y fosfato",
+            "Evaluar escala CIWA-Ar c/1–4 h hasta <8 sostenido por 24 h"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASAM_ALCOHOL_WITHDRAWAL_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Benzodiacepinas de 1.ª línea (Diazepam/Lorazepam) guiadas por síntomas + Tiamina parenteral obligatoria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tiamina (Vitamina B1) IV (ADMINISTRAR ANTES DE GLUCOSA!)",
+              "inn_en": "thiamine",
+              "drug_class": "Vitamina esencial profilaxis/tratamiento Wernicke",
+              "rxcui": "10491",
+              "atc": [
+                "A11DA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500 mg IV lento en 30 min STAT (si confusión/DT) o 100–200 mg IV profiláctico",
+                "maintenance_dose": "500 mg IV c/8 h x 2–3 días si sospecha Wernicke -> 100 mg VO/d",
+                "route": "iv",
+                "frequency_label": "Cada 8–24 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "3–5 d IV -> VO"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Esencial en etilismo/cirrosis.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos oculares/ataxia/confusión"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "alcohol_withdrawal_wernicke_prophylaxis",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Diazepam IV/VO (BZD 1.ª línea sin cirrosis)",
+              "inn_en": "diazepam",
+              "drug_class": "Benzodiacepina acción larga GABA-A",
+              "rxcui": "3322",
+              "atc": [
+                "N05BA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "5–10 mg IV lento (o 10–20 mg VO) si CIWA-Ar >=8–15",
+                "maintenance_dose": "Repetir 5–10 mg IV c/10–15 min en DT hasta calmar (RASS 0 a -1), luego según CIWA-Ar",
+                "route": "iv",
+                "frequency_label": "Guiado por CIWA-Ar",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "3–5 días"
+                },
+                "adjustments": {
+                  "renal": "Precaución ERC.",
+                  "hepatic": "EVITAR en cirrosis avanzada -> usar Lorazepam!",
+                  "elderly_frail": "Preferir Lorazepam en ancianos.",
+                  "pregnancy_lactation": "Solo en emergencia vital materna."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CIWA-Ar, RASS, FR/SpO2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "alcohol_withdrawal_1L_bzd",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "aw_2L_lorazepam_cirrhosis_or_phenobarbital",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Cirrosis o Ancianos (o Refractario): Lorazepam 1–4 mg IV/VO (sin metabolitos hepáticos!) o Fenobarbital IV en UCI",
+          "selection_criteria": "Pacientes con hepatopatía/cirrosis o edad avanzada (evita sobre-sedación acumulativa de diazepam).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASAM_ALCOHOL_WITHDRAWAL_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Lorazepam u Oxazepam preferidos en cirrosis; Fenobarbital en DT resistente a benzodiacepinas."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IV/VO (Elección en Cirrosis/Ancianos)",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina sin metabolitos hepáticos",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2–4 mg IV/VO si CIWA >=8–15",
+                "maintenance_dose": "1–4 mg IV/VO c/1–4 h guiado por CIWA-Ar/RASS",
+                "route": "iv",
+                "frequency_label": "Guiado por CIWA-Ar",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "3–5 días"
+                },
+                "adjustments": {
+                  "renal": "Seguro.",
+                  "hepatic": "ELECCIÓN en cirrosis hepática!",
+                  "elderly_frail": "Preferido en ancianos.",
+                  "pregnancy_lactation": "Solo emergencia vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CIWA-Ar, nivel de conciencia, FR"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "alcohol_withdrawal_cirrhosis_lorazepam",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AW_PHENYTOIN_INEFFECTIVE_SEIZURES_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [],
+      "message": "Alerta en Abstinencia Alcohólica (ASAM 2020): Fenitoína es INEFICAZ para prevenir o tratar convulsiones por abstinencia alcohólica -> administrar Benzodiacepinas IV (o Fenobarbital)!",
+      "guideline_ref": "ASAM_ALCOHOL_WITHDRAWAL_2020"
+    },
+    {
+      "id": "DXGR_AW_ACETAMINOPHEN_HEPATOTOXICITY_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "acetaminophen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01"
+      ],
+      "trigger_rx_tags": [],
+      "message": "Precaución en consumo crónico de alcohol: inducción de CYP2E1 y depleción de glutatión elevan el riesgo de hepatotoxicidad por Paracetamol -> limitar estrictamente a <=2 g/día!",
+      "guideline_ref": "ASAM_ALCOHOL_WITHDRAWAL_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ASAM_ALCOHOL_WITHDRAWAL_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32522851",
+      "note": "ASAM 2020 Clinical Practice Guideline on Alcohol Withdrawal Management (J Addict Med 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "6C40.4"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c6f9553ed4e331be",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

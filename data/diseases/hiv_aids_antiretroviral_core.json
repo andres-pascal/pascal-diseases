@@ -1,0 +1,771 @@
+{
+  "id": "hiv_aids_antiretroviral_core",
+  "name_es": "Infección por VIH / SIDA y Terapia Antirretroviral (IAS-USA / OMS)",
+  "name_en": "HIV/AIDS Diagnosis and Antiretroviral Therapy (IAS-USA 2022)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "1C62",
+      "title_es": "Enfermedad por el virus de la inmunodeficiencia humana (VIH)",
+      "title_en": "Human immunodeficiency virus disease",
+      "chapter_code": "01",
+      "chapter_name_es": "Ciertas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1806740699"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B20",
+        "Z21"
+      ],
+      "snomed_ct": [
+        "86406008"
+      ],
+      "mondo": [
+        "MONDO:0005109"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D015658"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "VIH",
+      "Infección por VIH",
+      "SIDA",
+      "Síndrome de inmunodeficiencia adquirida"
+    ],
+    "synonyms_en": [
+      "HIV infection",
+      "AIDS"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Infeccioso / Inmunitario"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección crónica por retrovirus VIH-1/VIH-2 que destruye progresivamente los linfocitos T CD4+ y, sin terapia antirretroviral (TARV), evoluciona a SIDA (CD4 <200 cél/µL o infección oportunista definitoria; Guía IAS-USA 2022 — Gandhi et al.). PRINCIPIO UNIVERSAL 'TEST AND TREAT' (IAS-USA, AIa): ¡INICIAR TARV RÁPIDO (idealmente el mismo día o <=7 días del diagnóstico, EXCEPTO diferir 2–6 semanas si Meningitis Tuberculosa o Criptocócica activa por riesgo letal de SIRI del SNC!) en TODA persona con VIH con INDEPENDENCIA del recuento de CD4! 1.ª LÍNEA GLOBAL DE ALTA BARRERA GENÉTICA: Inhibidor de Integrasa de 2.ª generación (DOLUTEGRAVIR o BICTEGRAVIR) + 2 ITIAN (Tenofovir TAF/TDF + Emtricitabina/Lamivudina) en 1 comprimido diario! Consenso U=U (Indetectable = Intransmisible): carga viral sostenida <200 copias/mL anula por completo la transmisión sexual! Si CD4 <200 cél/µL -> profilaxis primaria obligatoria de *Pneumocystis jirovecii* (TMP-SMX)! ALERTAS PASCAL-Rx CRÍTICAS: 1) RIFAMPICINA induce UGT1A1/CYP3A4 (contraindica Bictegravir y exige DOBLAR dosis de Dolutegravir a 50 mg c/12 h!); 2) CARBONATO DE CALCIO / HIERRO / MAGNESIO quelan Dolutegravir y Bictegravir (separar horas -> riesgo de fracaso virológico y resistencia!).",
+    "fisiopatologia_esencial": "Infección y depleción progresiva de linfocitos T CD4+ por transcripción inversa e integración proviral -> inmunodeficiencia celular severa, inflamación crónica y vulnerabilidad a infecciones oportunistas (PJP, TB, toxoplasmosis, criptococo, CMV).",
+    "epidemiologia_clave": "~39 millones de personas viven con VIH globalmente; con TARV moderno basado en integrasas la expectativa de vida iguala prácticamente a la de la población general.",
+    "factores_de_riesgo": [
+      "Relaciones sexuales sin protección o sin PrEP/U=U, uso compartido de jeringas y transmisión vertical",
+      "Infecciones de transmisión sexual (sífilis, gonorrea) y tuberculosis activa (tamizar VIH siempre!)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "IAS-USA (AIa): En paciente con VIH recién diagnosticado + síntomas meníngeos o TB pulmonar grave: SIEMPRE descartar Meningitis Criptocócica (CrAg sérico si CD4 <100–200!) y TB antes de iniciar TARV para evitar SIRI mortal!",
+      "Separar Inhibidores de Integrasa (Dolutegravir/Bictegravir) de antiácidos/calcio/hierro >=2 h antes o >=6 h después (o tomar Dolutegravir CON comidas si calcio/hierro).",
+      "En pacientes con VIH + coinfección por Hepatitis B (HBsAg+): SIEMPRE incluir Tenofovir (TDF/TAF) + Emtricitabina/Lamivudina en el esquema (NUNCA usar biterapia sin Tenofovir ni suspenderlo bruscamente -> hepatitis fulminante por rebote VHB!)."
+    ],
+    "trampas_diagnosticas": [
+      "Pasar por alto el síndrome retroviral agudo (fiebre, rash maculopapular, faringitis, linfadenopatías) donde los anticuerpos pueden ser negativos -> pedir prueba de 4.ª generación (Ag p24/Ac) + Carga Viral ARN!",
+      "Combinar Bictegravir con Rifampicina o Fenitoína -> desploma niveles antivirales y genera resistencia permanente a integrasas!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pulmonary_tuberculosis",
+        "icd11_code": "1B10",
+        "name_es": "Tuberculosis Pulmonar / Coinfección TB-VIH",
+        "distinguishing_clue": "Toda persona con TB debe hacerse test de VIH, y toda persona con VIH debe tamizarse para TB antes de TARV!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hiv_acute_retroviral_syndrome_or_persistent_lymphadenopathy",
+      "name": "Síndrome retroviral agudo (fiebre, exantema, odinofagia, úlceras mucosas, adenopatías) o linfadenopatía generalizada persistente / pérdida de peso crónica",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002716",
+      "snomed_ct": "86406008",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "hiv_ars",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "narrative_phrases_es": [
+        "infeccion por vih",
+        "sindrome retroviral agudo",
+        "sospecha de vih sida"
+      ],
+      "clinical_pearl": "La mayoría de infecciones crónicas tempranas son completamente asintomáticas -> ofrecer tamizaje universal!"
+    },
+    {
+      "id": "hiv_opportunistic_clues_oral_thrush_zoster_pjp_tb",
+      "name": "Marcadores clínicos de inmunosupresión celular: candidiasis orofaríngea/esofágica (muguet), leucoplasia vellosa oral, herpes zóster multidermatómico, TB o neumonía por *P. jirovecii*",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002728",
+      "snomed_ct": "62479008",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "hiv_oi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "narrative_phrases_es": [
+        "candidiasis oral muguet con perdida de peso",
+        "infeccion oportunista sida",
+        "herpes zoster recurrente vih"
+      ],
+      "clinical_pearl": "La presencia de muguet en adulto sin antibióticos/corticoides inhalados exige test de VIH inmediato!"
+    },
+    {
+      "id": "hiv_epidemiologic_exposure_or_sti_coinfection",
+      "name": "Exposición de riesgo epidemiológico, diagnóstico de otra ITS (sífilis, gonorrea, EPI) o pareja sexual con VIH sin supresión viral",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002719",
+      "snomed_ct": "86406008",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "hiv_epi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "narrative_phrases_es": [
+        "tamizaje vih por its",
+        "exposicion de riesgo vih"
+      ],
+      "clinical_pearl": "Toda persona con una ITS nueva debe recibir serología VIH y oferta de PrEP si es negativa."
+    },
+    {
+      "id": "hiv_unexplained_cytopenias_thrombocytopenia_lymphopenia",
+      "name": "Citopenias inexplicadas (linfopenia, trombocitopenia inmune) o diarrea crónica >1 mes sin causa clara",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001888",
+      "snomed_ct": "86406008",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "independence_group": "hiv_cyto",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "narrative_phrases_es": [
+        "linfopenia y trombocitopenia por vih"
+      ],
+      "clinical_pearl": "Solicitar test de 4.ª generación ante cualquier citopenia inexplicada en adultos."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "IAS-USA 2022: Confirmación serológica/virológica (4.ª generación + diferenciación VIH-1/2 + Carga Viral) obligatoria antes de TARV crónico (inicio rápido <=7 d una vez confirmado)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 56.0,
+      "ward": 56.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hiv_4th_gen_ag_ab_and_viral_load_confirmation",
+      "name": "Prueba VIH 4.ª Generación (Ag p24 + Ac VIH-1/2) + Inmunoensayo Confirmatorio y Carga Viral ARN VIH-1 (Estándar Definitorio IAS-USA)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma definitivamente infección por VIH (incluye fase aguda por p24/ARN) y establece carga viral basal.",
+      "expected_findings": "4.ª generación reactiva + diferenciación VIH-1/2 positiva y/o ARN VIH-1 detectable.",
+      "lr_pos": {
+        "low": 80.0,
+        "high": 250.0
+      },
+      "lr_neg": {
+        "low": 0.005,
+        "high": 0.04
+      },
+      "result_mode": "binary",
+      "loinc_code": "56888-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "hiv_test",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IAS_USA_HIV_2022"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.98,
+        "high": 0.999
+      },
+      "specificity": {
+        "low": 0.99,
+        "high": 0.999
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Serología VIH 4.ª generación confirmada + Carga Viral ARN detectable",
+          "phrases": [
+            "vih positivo confirmado",
+            "carga viral vih detectable",
+            "elisa cuarta generacion positivo vih"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Serología VIH 4.ª generación y ARN negativos (fuera de ventana)",
+          "phrases": [
+            "serologia vih negativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd4_t_cell_count_per_ul",
+      "name": "Recuento de Linfocitos T CD4+ (células/µL — <200 define SIDA y obliga a profilaxis TMP-SMX contra PJP; <100 tamizar CrAg criptococo!)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Estadifica inmunosupresión, indica profilaxis de oportunistas (<200 TMP-SMX) y evalúa riesgo de SIRI al iniciar TARV.",
+      "expected_findings": "CD4 <200/µL define enfermedad avanzada/SIDA.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "células/µL",
+      "is_gold_standard": false,
+      "strata": [
+        {
+          "stratum_id": "cd4_lt_200_aids",
+          "label": "CD4 <200/µL (SIDA / Inmunosupresión Avanzada — Profilaxis PJP TMP-SMX + CrAg si <100!)",
+          "numeric_min": 0.0,
+          "numeric_max": 200.0,
+          "sslr": {
+            "low": 4.0,
+            "high": 12.0
+          },
+          "p_given_disease": 0.35,
+          "p_given_no_disease": 0.05
+        },
+        {
+          "stratum_id": "cd4_200_to_499",
+          "label": "CD4 200–499/µL (Inmunosupresión Moderada — Iniciar TARV rápido)",
+          "numeric_min": 200.0,
+          "numeric_max": 500.0,
+          "sslr": {
+            "low": 1.2,
+            "high": 2.8
+          },
+          "p_given_disease": 0.4,
+          "p_given_no_disease": 0.2
+        },
+        {
+          "stratum_id": "cd4_ge_500",
+          "label": "CD4 >=500/µL (Inmunidad preservada — Iniciar TARV igual: Test & Treat!)",
+          "numeric_min": 500.0,
+          "numeric_max": 2500.0,
+          "sslr": {
+            "low": 0.25,
+            "high": 0.6
+          },
+          "p_given_disease": 0.25,
+          "p_given_no_disease": 0.75
+        }
+      ],
+      "loinc_code": "24467-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "hiv_cd4",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IAS_USA_HIV_2022"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Linfocitos CD4",
+          "unit": " /µL",
+          "prefix_re": "(?:cd4|linfocitos\\s+cd4)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 2500
+        }
+      ]
+    },
+    {
+      "id": "hiv_baseline_hbv_hcv_syphilis_tb_renal_genotyping",
+      "name": "Panel Pre-TARV Obligatorio: HBsAg (VHB!), Anti-VHC, Sífilis, Creatinina/TFG, Hepatograma, Genotipificación de resistencias y Tamizaje TB (y CrAg si CD4 <100)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Define seguridad de Tenofovir (TDF vs TAF según TFG/hueso), coinfección VHB y exclusión de TB/criptococo antes de TARV.",
+      "expected_findings": "HBsAg, TFG y cribado de infecciones latentes completados.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "5195-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gandhi_JAMA_IASUSA_HIV_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "hiv_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IAS_USA_HIV_2022"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min",
+        "alt_u_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ias_usa_hiv_diagnosis_and_art",
+      "name": "Criterios Diagnósticos y de Inicio de TARV (IAS-USA 2022)",
+      "source_guideline_ref": "IAS_USA_HIV_2022",
+      "criteria_type": "additive_score",
+      "summary": "Prueba VIH 4.ª generación confirmada (+ Carga Viral) -> Inicio rápido TARV (Dolutegravir/Bictegravir + TAF/TDF + FTC/3TC).",
+      "items": [
+        {
+          "id": "hiv_c_confirmed",
+          "label": "Diagnóstico confirmado de VIH (4.ª gen confirmada / ARN VIH-1) (+2 pts)",
+          "group": "hiv",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "hiv_4th_gen_ag_ab_and_viral_load_confirmation",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "hiv_4th_gen_ag_ab_and_viral_load_confirmation",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HIV_CONFIRMED_RAPID_ART",
+          "label": "Infección por VIH Confirmada — Inicio Rápido de TARV (Dolutegravir/Bictegravir) + Profilaxis PJP si CD4 <200",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Iniciar TARV 1.ª línea (diferir solo si meningitis TB o criptocócica activa) y educar U=U."
+        },
+        {
+          "classification": "HIV_NEGATIVE",
+          "label": "Sin confirmación de VIH (0 pts) — Evaluar PrEP si exposición continua",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Repetir tras período ventana si exposición muy reciente o indicar PrEP."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Caída progresiva de CD4 (<200/µL en 7–10 años), infecciones oportunistas mortales (TB, PJP, criptococo, toxoplasmosis), neoplasias definitorias y muerte.",
+    "expected_course_treated": "Supresión virológica (<50 copias/mL) en 8–24 semanas, recuperación inmune de CD4, intransmisibilidad sexual (U=U) y sobrevida casi normal.",
+    "response_milestones": [
+      {
+        "timeframe": "4–8 semanas post-TARV",
+        "expected_markers": "Descenso >=2 log de carga viral ARN hacia indetectabilidad (<50 copias/mL), buena adherencia y función renal estable.",
+        "action_if_no_response": "Auditar adherencia e interacciones (calcio/hierro/rifampicina/anticonvulsivantes!) y solicitar genotipo de resistencia si falla virológica (>200 copias/mL)."
+      },
+      {
+        "timeframe": "6–12 meses",
+        "expected_markers": "Carga viral indetectable sostenida (<50 copias/mL -> U=U!) y ascenso progresivo de CD4 (>200 -> suspender profilaxis PJP).",
+        "action_if_no_response": "Reforzar soporte de adherencia o evaluar esquema de acción prolongada (Cabotegravir/Rilpivirina IM una vez suprimido)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Infección aguda por VIH",
+      "Infección crónica asintomática",
+      "Enfermedad avanzada / SIDA (CD4 <200 o evento definitorio)"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome Inflamatorio de Reconstitución Inmune (SIRI) en meningitis TB o criptocócica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Descartar TB/criptococo antes de iniciar TARV cuando CD4 <100–200!"
+      },
+      {
+        "name": "Fracaso virológico por interacciones medicamentosas ocultas (Rifampicina/Calcio/Fenitoína)",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Auditar TODA co-medicación en Concomitant Pascal antes de prescribir TARV."
+      }
+    ],
+    "prognosis": "Excelente — enfermedad crónica plenamente manejable con expectativa de vida cercana a la población general bajo supresión sostenida.",
+    "escalation_or_hospitalization_criteria": [
+      "CD4 <200 con fiebre, cefalea/meningismo, disnea hipoxémica (PJP) o focalidad neurológica (toxoplasmosis) -> hospitalización urgente"
+    ],
+    "follow_up_and_monitoring": "Carga viral a las 4–8 sem y luego cada 3–6 meses; CD4, función renal, lípidos y cribado de ITS/cáncer anal-cervical."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hiv_ias_usa_2022_first_line_art",
+      "scenario_label": "VIH/SIDA — TARV 1.ª Línea Basado en Inhibidor de Integrasa (Dolutegravir + TDF/TAF + FTC/3TC) (IAS-USA)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con VIH sin meningitis TB/criptocócica activa",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hiv_1L_dolutegravir_plus_tdf_ftc",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Global (IAS-USA / OMS AIa): Dolutegravir 50 mg + Tenofovir (TAF 25 mg o TDF 300 mg) + Emtricitabina/Lamivudina 1 comp VO/día",
+          "selection_criteria": "Alta barrera genética a resistencias, 1 comprimido/día, seguro en embarazo y compatible con coinfección VHB (si incluye Tenofovir) y TB (doblando Dolutegravir a 50 mg c/12 h con Rifampicina!).",
+          "non_pharmacological_measures": [
+            "Consejería de adherencia (>95%), educación U=U (Indetectable = Intransmisible), vacunación y cribado de ITS/TB"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IAS_USA_HIV_2022",
+              "recommendation_class": "AIa (Strong)",
+              "evidence_level": "High",
+              "section_or_note": "InSTI de 2.ª generación (Dolutegravir o Bictegravir) + 2 ITIAN como terapia inicial preferida para casi todos los adultos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dolutegravir VO (Inhibidor de Integrasa 2.ª gen)",
+              "inn_en": "dolutegravir",
+              "drug_class": "Inhibidor de transferencia de cadena de integrasa (InSTI)",
+              "rxcui": "1433868",
+              "atc": [
+                "J05AJ03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "50 mg VO/día (DOBLAR a 50 mg c/12 h si co-administrado con Rifampicina!; separar de calcio/hierro!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (eleva levemente creatinina sérica por bloqueo OCT2 sin dañar TFG real!).",
+                  "hepatic": "Evitar Child C.",
+                  "elderly_frail": "Excelente tolerancia.",
+                  "pregnancy_lactation": "Seguro y recomendado en embarazo (OMS/IAS-USA)!"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Carga viral a 4–8 sem y c/3–6 m, peso, interacciones"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 50.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hiv_1L_insti_core",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            },
+            {
+              "drug_name_es": "Tenofovir Disoproxil / Alafenamida + Emtricitabina VO",
+              "inn_en": "tenofovir_emtricitabine",
+              "drug_class": "Combinación 2 ITIAN (también cubre Hepatitis B!)",
+              "rxcui": "476556",
+              "atc": [
+                "J05AR03"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "TDF 300 mg (o TAF 25 mg si ERC/osteoporosis) + Emtricitabina 200 mg VO una vez al día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Evitar TDF si TFG <60 (preferir TAF hasta TFG >=30!).",
+                  "hepatic": "Activo contra VHB (NUNCA suspender bruscamente si HBsAg+!).",
+                  "elderly_frail": "Preferir TAF por seguridad ósea y renal.",
+                  "pregnancy_lactation": "TDF+FTC seguro y estándar en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG, fósforo/proteinuria si TDF, lípidos si TAF"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hiv_1L_nrti_backbone",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hiv_2L_pjp_prophylaxis_tmp_smx_if_cd4_lt_200",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Profilaxis Primaria Obligatoria si CD4 <200 cél/µL: Trimetoprima-Sulfametoxazol (TMP-SMX) 160/800 mg VO/d (o 3 veces/sem)",
+          "selection_criteria": "Pacientes con inmunosupresión avanzada (CD4 <200/µL o candidiasis orofaríngea) para prevenir neumonía por *P. jirovecii* y toxoplasmosis (CD4 <100).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IAS_USA_HIV_2022",
+              "recommendation_class": "AI (Strong)",
+              "evidence_level": "High",
+              "section_or_note": "Profilaxis primaria con TMP-SMX hasta mantener CD4 >200 durante >=3 meses bajo TARV supresor."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Trimetoprima-Sulfametoxazol (TMP-SMX) VO (Profilaxis PJP/Toxo)",
+              "inn_en": "trimethoprim_sulfamethoxazole",
+              "drug_class": "Sulfonamida profiláctica oportunistas",
+              "rxcui": "10831",
+              "atc": [
+                "J01EE01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "160/800 mg (1 comp DS) VO diario (hasta CD4 >200 x >=3 m bajo TARV)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Hasta recuperación inmune CD4 >200"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar K+ y creatinina.",
+                  "pregnancy_lactation": "Suplementar ácido fólico; evaluar 1T."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma, K+, rash cutáneo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 960.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hiv_aids_pjp_prophylaxis",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HIV_RIFAMPIN_PHENYTOIN_INSTI_FAILURE_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "STRONG_CYP3A4_INDUCER"
+      ],
+      "message": "Interacción crítica PASCAL-Rx en VIH (IAS-USA): Rifampicina y Fenitoína inducen UGT1A1/CYP3A4 y desploman niveles de Integrasas — CONTRAINDICAN Bictegravir y obligan a DOBLAR Dolutegravir a 50 mg c/12 h (o cambiar Fenitoína a Levetiracetam)!",
+      "guideline_ref": "IAS_USA_HIV_2022"
+    },
+    {
+      "id": "DXGR_HIV_CALCIUM_CATIONS_INSTI_CHELATION_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA",
+        "B03AA"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION"
+      ],
+      "message": "Interacción de absorción PASCAL-Rx en VIH: Carbonato de calcio, hierro y antiácidos con aluminio/magnesio QUELAN Dolutegravir/Bictegravir causando fracaso virológico — separar >=2 h antes o >=6 h después (o Dolutegravir con comida)!",
+      "guideline_ref": "IAS_USA_HIV_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IAS_USA_HIV_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "36454551",
+      "note": "Gandhi et al. IAS-USA 2022 Antiretroviral Drugs for HIV in Adults (JAMA 2023)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1C62"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b27df8c8e1decc4b",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  },
+  "definitional_gate": {
+    "criteria_id": "ias_usa_hiv_diagnosis_and_art",
+    "required_item_ids": [
+      "hiv_c_confirmed"
+    ],
+    "blocking_message_es": "El diagnóstico de VIH e inicio de TARV crónico requieren confirmación serológica/virológica documentada."
+  }
+}

@@ -1,0 +1,721 @@
+{
+  "id": "generalized_anxiety_disorder",
+  "name_es": "Trastorno de Ansiedad Generalizada (TAG — DSM-5-TR / GAD-7)",
+  "name_en": "Generalized Anxiety Disorder (DSM-5-TR / GAD-7)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "6B00",
+      "title_es": "Trastorno de ansiedad generalizada",
+      "title_en": "Generalised anxiety disorder",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1841067852"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F41.1"
+      ],
+      "snomed_ct": [
+        "21897009"
+      ],
+      "mondo": [
+        "MONDO:0001942"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001008"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Trastorno de ansiedad generalizada",
+      "TAG",
+      "Ansiedad crónica generalizada"
+    ],
+    "synonyms_en": [
+      "Generalized anxiety disorder",
+      "GAD"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Atención Primaria",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Psiquiátrico / Neurológico"
+    ],
+    "etiology_category": "psychiatric_neurodevelopmental",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Ansiedad y preocupación excesivas, persistentes y difíciles de controlar sobre múltiples dominios (salud, trabajo, familia) durante >=6 meses, acompañadas de >=3 síntomas somáticos/cognitivos (inquietud, fatigabilidad, dificultad de concentración, irritabilidad, tensión muscular o insomnio; DSM-5-TR y Escala GAD-7 — Spitzer et al.). SIEMPRE descartar causas orgánicas imitadoras (hipertiroidismo -> TSH!, abuso de cafeína/estimulantes, abstinencia, cardiopatía) y comorbilidad con Trastorno Depresivo Mayor o Bipolar! Tratamiento de 1.ª línea: Psicoterapia Cognitivo-Conductual (TCC) y/o ISRS/IRSN (Escitalopram, Sertralina, Paroxetina o Venlafaxina XR — explicar inicio de efecto en 2–4 semanas y mantener >=12 meses tras remisión!). REGLA DE SEGURIDAD CRÍTICA: ¡EVITAR BENZODIACEPINAS COMO TRATAMIENTO CRÓNICO (riesgo de dependencia, tolerancia, deterioro cognitivo y caídas — reservar solo uso excepcional ultracorto 2–4 semanas si crisis grave sin abuso de sustancias!).",
+    "fisiopatologia_esencial": "Hiperactividad del circuito amígdala-corteza prefrontal ventromedial con disregulación serotoninérgica, noradrenérgica y gabaérgica.",
+    "epidemiologia_clave": "Prevalencia vitalicia ~5–6% (2:1 en mujeres); altísima comorbilidad (>60%) con Depresión Mayor.",
+    "factores_de_riesgo": [
+      "Historia familiar, eventos vitales estresantes, trauma infantil y sexo femenino",
+      "Comorbilidad con depresión, dolor crónico o trastornos por uso de sustancias"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Spitzer GAD-7: Un puntaje GAD-7 >=10 tiene sensibilidad 89% y especificidad 82% para TAG (5–9 leve, 10–14 moderado, >=15 severo) y sirve para monitorizar respuesta!",
+      "Antes de iniciar ISRS/IRSN: tamizar SIEMPRE historia previa de manía/hipomanía (MDQ) para no desencadenar viraje maníaco en un Trastorno Bipolar oculto!",
+      "Iniciar ISRS a mitad de dosis los primeros 5–7 días en pacientes ansiosos para evitar exacerbación inicial paradójica de nerviosismo."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir alprazolam/clonazepam de forma crónica como monoterapia del TAG: genera dependencia física rápida, empeora ansiedad de rebote y provoca fracturas/delirium en mayores!",
+      "No pedir TSH ante ansiedad nueva con palpitaciones/temblor (hipertiroidismo imitador clásico!)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "graves_hyperthyroidism",
+        "icd11_code": "5A02.0",
+        "name_es": "Hipertiroidismo / Enfermedad de Graves",
+        "distinguishing_clue": "Solicitar TSH sérica siempre en debut de ansiedad con taquicardia o pérdida de peso!"
+      },
+      {
+        "disease_id": "major_depressive_disorder",
+        "icd11_code": "6A70",
+        "name_es": "Trastorno Depresivo Mayor",
+        "distinguishing_clue": "Frecuentemente coexisten; evaluar PHQ-9 e ideación suicida siempre."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "gad_excessive_uncontrollable_worry_ge_6m",
+      "name": "Preocupación y aprensión excesivas, desproporcionadas y difíciles de controlar sobre múltiples áreas cotidianas durante >=6 meses",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000739",
+      "snomed_ct": "21897009",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "gad_worry",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "narrative_phrases_es": [
+        "trastorno de ansiedad generalizada",
+        "preocupacion excesiva incontrolable por meses",
+        "ansiedad cronica tag"
+      ],
+      "clinical_pearl": "Criterio nuclear DSM-5-TR del TAG."
+    },
+    {
+      "id": "gad_somatic_muscle_tension_restlessness_insomnia",
+      "name": "Tensión muscular crónica (cervicalgia/cefalea tensional), inquietud/'nervios de punta', irritabilidad, fatigabilidad fácil o insomnio de conciliación",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000739",
+      "snomed_ct": "48694002",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "gad_som",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "narrative_phrases_es": [
+        "tension muscular con insomnio e inquietud",
+        "nerviosismo constante con dificultad para concentrarse"
+      ],
+      "clinical_pearl": "El DSM-5-TR requiere >=3 de estos 6 síntomas somáticos/cognitivos asociados."
+    },
+    {
+      "id": "gad_functional_impairment_without_mania_or_substance",
+      "name": "Malestar clínicamente significativo o deterioro laboral/social con ausencia de causa endocrina (eutiroideo) ni consumo de estimulantes",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000739",
+      "snomed_ct": "21897009",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "gad_imp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "narrative_phrases_es": [
+        "ansiedad que interfiere en trabajo y sueno"
+      ],
+      "clinical_pearl": "Evaluar siempre riesgo suicida, depresión comórbida y consumo de alcohol/cafeína."
+    },
+    {
+      "id": "gad_autonomic_palpitations_gi_distress_without_panic_only",
+      "name": "Palpitaciones intermitentes, opresión torácica inespecífica o molestias gastrointestinales funcionales asociadas al estrés anticipatorio",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001962",
+      "snomed_ct": "48694002",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "gad_auto",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "narrative_phrases_es": [
+        "palpitaciones por ansiedad cronica"
+      ],
+      "clinical_pearl": "A diferencia del trastorno de pánico aislado, la ansiedad en el TAG es basal y persistente casi todos los días."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": false,
+    "rationale": "DSM-5-TR / GAD-7: Confirmar puntuación GAD-7 >=10, duración >=6 meses y descartar hipertiroidismo/bipolaridad antes de iniciar ISRS/IRSN."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 28.0,
+      "ward": 24.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "gad7_anxiety_scale_score",
+      "name": "Escala GAD-7 (0–21 puntos — >=10 confirma probable TAG moderado-severo; sensibilidad 89%, especificidad 82%)",
+      "category": "clinical_scale",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica severidad de ansiedad generalizada y monitoriza respuesta a TCC/ISRS.",
+      "expected_findings": "GAD-7 >=10 apoya fuertemente TAG moderado (10–14) o severo (>=15).",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "gad7_lt_5_minimal",
+          "label": "GAD-7 0–4 (Ansiedad mínima — descarta TAG activo)",
+          "numeric_min": 0.0,
+          "numeric_max": 5.0,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.14
+          },
+          "p_given_disease": 0.05,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "gad7_5_to_9_mild",
+          "label": "GAD-7 5–9 (Ansiedad leve — psicoeducación / seguimiento)",
+          "numeric_min": 5.0,
+          "numeric_max": 10.0,
+          "sslr": {
+            "low": 0.7,
+            "high": 1.6
+          },
+          "p_given_disease": 0.15,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "gad7_ge_10_mod_sev",
+          "label": "GAD-7 >=10 (TAG Moderado-Severo — TCC + ISRS/IRSN 1.ª línea)",
+          "numeric_min": 10.0,
+          "numeric_max": 22.0,
+          "sslr": {
+            "low": 8.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.8,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "loinc_code": "70274-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gad_scale",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DSM5_TR_2022"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "GAD-7",
+          "unit": " pts",
+          "prefix_re": "(?:gad-?7)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 21
+        }
+      ]
+    },
+    {
+      "id": "gad_tsh_and_organic_mimic_screen",
+      "name": "TSH sérica (excluye hipertiroidismo imitador) + revisión de cafeína/estimulantes y cribado de manía (MDQ) / depresión (PHQ-9)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluye causa orgánica tiroidea y previene viraje maníaco si bipolaridad oculta.",
+      "expected_findings": "TSH normal y MDQ negativo autorizan ISRS/IRSN con seguridad.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "3016-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gad_tsh",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DSM5_TR_2022"
+      ]
+    },
+    {
+      "id": "gad_dsm5_structured_interview_6m",
+      "name": "Entrevista Clínica DSM-5-TR (>=6 meses, >=3 síntomas somáticos y deterioro funcional)",
+      "category": "clinical_scale",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma criterios diagnósticos formales excluyendo trastorno adaptativo transitorio.",
+      "expected_findings": "Cumple duración >=6 meses y exclusión de otros trastornos primarios.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Spitzer_ArchInternMed_GAD7_2006",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gad_dsm",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DSM5_TR_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "dsm5_tr_gad_criteria",
+      "name": "Criterios DSM-5-TR / GAD-7 para Trastorno de Ansiedad Generalizada",
+      "source_guideline_ref": "DSM5_TR_2022",
+      "criteria_type": "additive_score",
+      "summary": "Preocupación incontrolable >=6 meses + GAD-7 >=10 (excluyendo hipertiroidismo/bipolaridad).",
+      "items": [
+        {
+          "id": "gad_c_worry",
+          "label": "Preocupación excesiva incontrolable >=6 meses (+2 pts)",
+          "group": "gad",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "gad_excessive_uncontrollable_worry_ge_6m",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "gad_excessive_uncontrollable_worry_ge_6m",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "gad_c_gad7",
+          "label": "Escala GAD-7 >=10 puntos (+2 pts)",
+          "group": "gad",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "gad7_anxiety_scale_score",
+                  "values": [
+                    "gad7_ge_10_mod_sev"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "gad7_anxiety_scale_score",
+                  "compare": ">=",
+                  "default_cutoff": 10.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "gad7_anxiety_scale_score",
+              "values": [
+                "gad7_lt_5_minimal"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "GAD_CONFIRMED_CBT_SSRI",
+          "label": "TAG Confirmado (4 pts) — TCC + ISRS/IRSN (Venlafaxina XR / Paroxetina / Sertralina)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Iniciar TCC y/o ISRS/IRSN con meta GAD-7 <5; evitar benzodiacepinas crónicas."
+        },
+        {
+          "classification": "GAD_POSSIBLE",
+          "label": "Ansiedad subumbral / sospecha (2 pts) — Aplicar GAD-7 y descartar TSH",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Psicoeducación, higiene de sueño y seguimiento."
+        },
+        {
+          "classification": "NO_GAD",
+          "label": "Sin criterios de TAG (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Seguimiento habitual."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Curso crónico fluctuante con alta discapacidad laboral, insomnio refractario, abuso secundario de alcohol/BZD y depresión mayor.",
+    "expected_course_treated": "Respuesta >60–70% combinando TCC + ISRS/IRSN en 6–12 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "4–6 semanas",
+        "expected_markers": "Descenso >=25–50% en puntaje GAD-7 y mejoría del sueño/tensión muscular.",
+        "action_if_no_response": "Optimizar dosis de ISRS/IRSN o rotar a segundo ISRS/IRSN tras 8 semanas."
+      },
+      {
+        "timeframe": "12 meses post-remisión",
+        "expected_markers": "Remisión sostenida (GAD-7 <5) -> considerar descenso muy lento gradual bajo supervisión.",
+        "action_if_no_response": "Añadir/intensificar TCC o evaluar Pregabalina/Buspirona en ansiedad refractaria."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TAG leve (GAD-7 5–9)",
+      "TAG moderado-severo (GAD-7 >=10)",
+      "TAG comórbido con Depresión Mayor"
+    ],
+    "complications": [
+      {
+        "name": "Dependencia iatrogénica de benzodiacepinas y abuso de alcohol",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Evitar BZD crónicas; ofrecer TCC + ISRS/IRSN."
+      },
+      {
+        "name": "Depresión mayor secundaria e ideación suicida",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Evaluar PHQ-9 e ideación suicida en cada visita."
+      }
+    ],
+    "prognosis": "Muy favorable con terapia cognitivo-conductual y adherencia a ISRS/IRSN.",
+    "escalation_or_hospitalization_criteria": [
+      "Ideación suicida activa con plan -> evaluación psiquiátrica de urgencia inmediata"
+    ],
+    "follow_up_and_monitoring": "GAD-7 c/4 semanas al inicio, vigilancia de activación/riesgo suicida en jóvenes (<25 años) y Na+ en ancianos."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "gad_dsm5_ssri_snri_cbt",
+      "scenario_label": "TAG — ISRS/IRSN 1.ª Línea (Venlafaxina XR / Paroxetina / Sertralina) + TCC (Sin BZD Crónicas)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con TAG moderado-severo (descartado bipolar)",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "gad_1L_venlafaxine_xr_or_ssri",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea: Venlafaxina XR 75–150 mg VO/d (o Escitalopram/Sertralina) + Psicoterapia Cognitivo-Conductual (TCC)",
+          "selection_criteria": "IRSN/ISRS de máxima eficacia comprobada en TAG (iniciar 37.5 mg los primeros 7 días para mejorar tolerabilidad).",
+          "non_pharmacological_measures": [
+            "Psicoterapia Cognitivo-Conductual (TCC) estructurada",
+            "Ejercicio aeróbico regular, reducción de cafeína/alcohol e higiene del sueño"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "DSM5_TR_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "ISRS/IRSN + TCC como primera línea; evitar benzodiacepinas crónicas."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Venlafaxina XR VO (IRSN 1.ª línea TAG)",
+              "inn_en": "venlafaxine",
+              "drug_class": "Inhibidor recaptación serotonina-noradrenalina (IRSN)",
+              "rxcui": "39786",
+              "atc": [
+                "N06AX16"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "37.5 mg VO/d x 7 d -> 75–150 mg VO/día (NUNCA suspender abruptamente!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": ">=12 meses tras remisión"
+                },
+                "adjustments": {
+                  "renal": "Reducir 25–50% si TFG <30.",
+                  "hepatic": "Reducir 50% en cirrosis.",
+                  "elderly_frail": "Vigilar hiponatremia/SIADH y PA.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "GAD-7 a 4–8 sem, PA, Na+ en ancianos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "venlafaxine",
+                "medication_order_template": {
+                  "daily_dose_mg": 75.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "gad_1L_snri",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "gad_2L_paroxetine_or_pregabalin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea: Paroxetina 20–40 mg VO/d (evitar con Tamoxifeno!) o Pregabalina si intolerancia a ISRS/IRSN",
+          "selection_criteria": "Alternativa ISRS eficaz si respuesta parcial o intolerancia a Venlafaxina (vigilar inhibición potente CYP2D6 de Paroxetina!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "DSM5_TR_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Rotar a segundo ISRS o Pregabalina en intolerancia o falta de respuesta."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paroxetina VO (ISRS alternativo TAG)",
+              "inn_en": "paroxetine",
+              "drug_class": "ISRS (inhibidor potente CYP2D6)",
+              "rxcui": "32937",
+              "atc": [
+                "N06AB05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "10 mg VO/d x 7 d -> 20–40 mg VO/día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": ">=12 meses tras remisión"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30.",
+                  "hepatic": "Reducir dosis.",
+                  "elderly_frail": "Evitar en ancianos frágiles por efecto anticolinérgico/SIADH.",
+                  "pregnancy_lactation": "Evitar en 1.er trimestre (preferir Sertralina)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "GAD-7, interacciones CYP2D6 (Tamoxifeno!), Na+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "paroxetine",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "gad_2L_ssri",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_GAD_LINEZOLID_SEROTONIN_SYNDROME_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "linezolid"
+      ],
+      "trigger_atc_prefixes": [
+        "J01XX08"
+      ],
+      "trigger_rx_tags": [
+        "MAOI_LIKE"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA PASCAL-Rx: Linezolid (inhibidor MAO reversible) + ISRS/IRSN (Venlafaxina/Paroxetina) desencadena SÍNDROME SEROTONINÉRGICO LETAL!",
+      "guideline_ref": "DSM5_TR_2022"
+    },
+    {
+      "id": "DXGR_GAD_TAMOXIFEN_PAROXETINE_CYP2D6_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "tamoxifen"
+      ],
+      "trigger_atc_prefixes": [
+        "L02BA01"
+      ],
+      "trigger_rx_tags": [],
+      "message": "CONTRAINDICACIÓN ABSOLUTA PASCAL-Rx: Paroxetina bloquea CYP2D6 e impide la activación de Tamoxifeno a endoxifeno (fracaso oncológico!) -> elegir Venlafaxina o Escitalopram!",
+      "guideline_ref": "DSM5_TR_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "DSM5_TR_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "16717171",
+      "note": "Spitzer et al. Validation of the GAD-7 Scale (Arch Intern Med 2006)"
+    },
+    {
+      "type": "ICD11",
+      "id": "6B00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a9050038f22b0033",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -580,7 +580,8 @@ describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & 
     const exEmpty = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
       chiefComplaintId: "cc_mood_suicidal",
     });
-    const allowedMood = new Set(["major_depressive_disorder", "bipolar_disorder"]);
+    const ccMood = DEFAULT_CUBE_V2.explorer_concepts.chief_complaints.find((c) => c.complaint_id === "cc_mood_suicidal");
+    const allowedMood = new Set(ccMood ? ccMood.focus_disease_ids : ["major_depressive_disorder", "bipolar_disorder"]);
     assert.ok(exEmpty.recommended_pool_subjective.length >= 1);
     assert.ok(
       exEmpty.recommended_pool_subjective.every((r) => r.diseases_informed.every((did) => allowedMood.has(did))),
@@ -2533,5 +2534,52 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
 
     const pCkd = parseClinicalNarrative("Paciente con enfermedad renal cronica y TFG de 34; toma ibuprofeno.", DEFAULT_CUBE_V2);
     assert.equal(pCkd.concept_tests.egfr_ml_min_ckd_epi, 34);
+  });
+
+  it("A88: Ola 3C Neuro+Psiq+Reuma+Infecto P0/P1 — >=95 L4, >=285 vignettes, DT CIWA 24 STAT Thiamine+BZD, GCA STAT steroids, Gout Claritro block, HSV Acyclovir & HIV CD4 140", () => {
+    assert.ok(Object.keys(DS).length >= 95);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 285);
+
+    const pAw = parseClinicalNarrative(
+      "Paciente con temblor diaforesis y taquicardia por abstinencia, alucinaciones con delirium tremens y CIWA-Ar de 24; toma fenitoina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pAw.concept_tests.ciwa_ar_alcohol_withdrawal_score, 24);
+    const exAw = evaluateExplorerPool(DEFAULT_CUBE_V2, "icu", {
+      conceptFindings: pAw.concept_findings,
+      conceptTests: pAw.concept_tests,
+      baselineDrugIds: pAw.baseline_drug_ids,
+    });
+    const awRow = exAw.active_hypotheses.find((h) => h.disease_id === "alcohol_withdrawal_delirium_tremens");
+    assert.ok(awRow && awRow.decision === "RULED_IN_TREAT");
+    assert.ok(exAw.mandatory_stat_actions.some((sa) => sa.id === "aw_stat_thiamine_before_dextrose_and_iv_benzodiazepines"));
+    assert.ok(awRow.rx_coupling.alerts.some((a) => a.id === "DXGR_AW_PHENYTOIN_INEFFECTIVE_SEIZURES_AVOID"));
+
+    const exGca = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: {
+        gca_new_headache_age_ge_50_scalp_temporal_tenderness: "present",
+        gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness: "present",
+        gca_visual_loss_amaurosis_fugax_diplopia_emergency: "present",
+      },
+    });
+    const gcaRow = exGca.active_hypotheses.find((h) => h.disease_id === "giant_cell_arteritis");
+    assert.equal(gcaRow?.decision, "EMPIRIC_TREAT_AND_TEST");
+    assert.ok(exGca.mandatory_stat_actions.some((sa) => sa.id === "gca_stat_high_dose_steroids_before_biopsy_vision_saving"));
+
+    const pHiv = parseClinicalNarrative(
+      "Paciente con candidiasis oral muguet con perdida de peso, VIH positivo confirmado y CD4 de 140; toma rifampicina y carbonato de calcio.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pHiv.concept_tests.cd4_t_cell_count_per_ul, 140);
+    const exHiv = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pHiv.concept_findings,
+      conceptTests: pHiv.concept_tests,
+      baselineDrugIds: pHiv.baseline_drug_ids,
+    });
+    const hivRow = exHiv.active_hypotheses.find((h) => h.disease_id === "hiv_aids_antiretroviral_core");
+    assert.equal(hivRow?.decision, "RULED_IN_TREAT");
+    assert.ok(hivRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HIV_RIFAMPIN_PHENYTOIN_INSTI_FAILURE_AVOID"));
+    assert.ok(hivRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HIV_CALCIUM_CATIONS_INSTI_CHELATION_CAUTION"));
   });
 });

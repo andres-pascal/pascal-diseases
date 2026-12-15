@@ -1,0 +1,751 @@
+{
+  "id": "viral_encephalitis_hsv",
+  "name_es": "Encefalitis Viral por Virus Herpes Simple (VHS — IDSA)",
+  "name_en": "Herpes Simplex Virus Encephalitis (IDSA Guideline)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F00.21",
+      "title_es": "Encefalitis debida a virus del herpes simple",
+      "title_en": "Encephalitis due to herpes simplex virus",
+      "chapter_code": "01",
+      "chapter_name_es": "Ciertas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1200697917"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B00.4"
+      ],
+      "snomed_ct": [
+        "428629004"
+      ],
+      "mondo": [
+        "MONDO:0001063"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D020803"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Encefalitis herpética",
+      "Encefalitis viral por VHS",
+      "Meningoencefalitis herpética"
+    ],
+    "synonyms_en": [
+      "HSV encephalitis",
+      "Herpes simplex encephalitis"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neurología",
+      "Emergentología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Infeccioso / Neurológico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección necrotizante hemorrágica aguda del parénquima cerebral (predilección clásica por LÓBULOS TEMPORALES MEDIALES e ínsula!) causada por VHS-1 (>90%) con mortalidad ~70% sin tratamiento, reducible a <15–20% con ACICLOVIR IV PRECOZ (Guía IDSA Encefalitis — Tunkel et al.). Presentación clave que la distingue de meningitis simple: FIEBRE + ALTERACIÓN AGUDA DEL SENSORIO/CONDUCTA (confusión, psicosis aguda, cambios de personalidad, afasia, alucinaciones olfatorias o convulsiones focales!). REGLA DE ORO STAT (IDSA, A-I): ¡INICIAR ACICLOVIR 10 mg/kg IV C/8 H DE INMEDIATO ante cualquier sospecha de encefalitis viral SIN ESPERAR RM ni PCR de LCR! (y cubrir paralelamente meningitis bacteriana con Ceftriaxona + Vancomicina + Dexametasona hasta descartar!). Confirmación: PCR VHS en LCR (sensibilidad >96%; ¡si es negativa en las primeras 48–72 h pero la sospecha/RM es alta -> MANTENER Aciclovir y REPETIR PL a los 3–7 días!) + RM cerebral con hiperintensidad FLAIR/DWI en lóbulo temporal! Hidratar IV vigorosamente para prevenir nefropatía por cristales de aciclovir!",
+    "fisiopatologia_esencial": "Reactivación retrógrada o primoinfección por VHS-1 a través de nervio trigémino/olfatorio -> necrosis hemorrágica asimétrica del sistema límbico y lóbulos temporales/frontobasales -> edema cerebral y crisis epilépticas.",
+    "epidemiologia_clave": "Causa identificable esporádica #1 de encefalitis viral fatal en adultos inmunocompetentes en todo el mundo (~2–4 casos/millón/año).",
+    "factores_de_riesgo": [
+      "Afecta predominantemente a pacientes INMUNOCOMPETENTES de distribución bimodal (<20 y >50 años)",
+      "Inmunosupresión predispone a formas atípicas difusas (VHS-2/VVZ)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "IDSA (A-I): El retraso >24–48 h en administrar Aciclovir IV es el predictor modificable #1 de muerte y secuela amnésica/epiléptica grave -> administrar 1.ª dosis en la guardia en la 1.ª hora!",
+      "La RM cerebral (FLAIR/DWI) es infinitamente superior a la TC (la TC inicial es normal en >50% de encefalitis herpéticas tempranas!).",
+      "Una PCR VHS inicial negativa dentro de las primeras 72 h puede ser FALSO NEGATIVO -> NUNCA suspender Aciclovir precozmente si hay clínica/RM temporal sugestiva sin repetir PL!"
+    ],
+    "trampas_diagnosticas": [
+      "Descartar encefalitis herpética porque el paciente NO tiene vesículas labiales (herpes labial está ausente en >90% de los casos!) o porque la TC cerebral inicial fue normal!",
+      "Olvidar hidratar IV con Aciclovir o no ajustar por TFG -> precipitación tubular de cristales de aciclovir (LRA aguda) y neurotoxicidad!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_bacterial_meningitis",
+        "icd11_code": "1C1Y",
+        "name_es": "Meningitis Bacteriana Aguda",
+        "distinguishing_clue": "Cubrir AMBAS empíricamente (Ceftriaxona+Vanco+Aciclovir) hasta LCR/PCR; en VHS predominan linfocitos, eritrocitos y glucosa normal!"
+      },
+      {
+        "disease_id": "convulsive_status_epilepticus",
+        "icd11_code": "8A62",
+        "name_es": "Estatus Epiléptico / Encefalitis Autoinmune (anti-NMDAR)",
+        "distinguishing_clue": "Las convulsiones febriles focales obligan a descartar VHS primero (Aciclovir IV) y luego panel autoinmune."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy",
+      "name": "Fiebre asociada a alteración aguda del comportamiento/personalidad, psicosis nueva, confusión/obnubilación o afasia/déficit focal (disfunción parenquimatosa!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "428629004",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.16
+      },
+      "independence_group": "hsv_enc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "narrative_phrases_es": [
+        "encefalitis herpetica",
+        "encefalitis viral vhs",
+        "fiebre con afasia y cambio de conducta",
+        "meningoencefalitis viral"
+      ],
+      "clinical_pearl": "El compromiso cortical/conductual (encefalopatía >24 h + focalidad) diferencia encefalitis de meningitis simple."
+    },
+    {
+      "id": "hsv_new_onset_focal_or_generalized_febrile_seizures",
+      "name": "Convulsiones de reciente comienzo (especialmente crisis focales temporales, alucinaciones olfatorias/gustativas o estatus epiléptico febril)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "428629004",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "hsv_seiz",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "narrative_phrases_es": [
+        "convulsiones febriles focales encefalitis",
+        "alucinaciones olfatorias con fiebre"
+      ],
+      "clinical_pearl": "Ocurren en hasta 50% de los pacientes con encefalitis herpética."
+    },
+    {
+      "id": "hsv_headache_hemiparesis_or_memory_amnesia_acute",
+      "name": "Cefalea intensa, hemiparesia, alteración aguda de memoria anterógrada o disminución del nivel de conciencia (GCS <13)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "428629004",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "hsv_focal",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "narrative_phrases_es": [
+        "fiebre con amnesia aguda y cefalea"
+      ],
+      "clinical_pearl": "Vigilar signos de hipertensión endocraneal y edema temporal con riesgo de herniación uncal."
+    },
+    {
+      "id": "hsv_subacute_prodrome_immunocompetent_adult",
+      "name": "Pródromo febril breve (1–5 días) seguido de deterioro neurológico rápido en adulto inmunocompetente",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "428629004",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "hsv_prod",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "narrative_phrases_es": [
+        "sospecha de encefalitis viral aguda"
+      ],
+      "clinical_pearl": "No requiere inmunosupresión ni herpes labial activo para ocurrir."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "IDSA (A-I): Aciclovir 10 mg/kg IV c/8 h empírico inmediato ante cualquier sospecha de encefalitis sin esperar PCR ni RM."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.035
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 96.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.8,
+      "icu": 3.2,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy",
+      "hsv_new_onset_focal_or_generalized_febrile_seizures",
+      "hsv_headache_hemiparesis_or_memory_amnesia_acute"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hsv_stat_iv_acyclovir_10mg_kg_before_lp_pcr_and_hydration",
+      "name": "Protocolo STAT Encefalitis Herpética (IDSA A-I): ACICLOVIR 10 mg/kg IV c/8 h INMEDIATO (SIN esperar RM ni PCR LCR!) + Hidratación IV (prevenir cristaluria renal) + Cobertura Meningitis Bacteriana hasta descartar",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy",
+        "hsv_new_onset_focal_or_generalized_febrile_seizures",
+        "hsv_headache_hemiparesis_or_memory_amnesia_acute"
+      ],
+      "reason_es": "IDSA (A-I): iniciar Aciclovir IV empírico temprano reduce la mortalidad de >70% a <20% y preserva la función cognitiva.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "csf_hsv_pcr_and_lymphocytic_rbc_pleocytosis",
+      "name": "Punción Lumbar: PCR de VHS-1/VHS-2 en LCR (Estándar Definitorio IDSA — sensibilidad 96%, especificidad 99%; repetir a 3–7 d si inicial <72 h negativa!) + Pleocitosis linfocitaria con eritrocitos y glucosa normal",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma etiología herpética y guía duración completa de 14–21 días de Aciclovir IV.",
+      "expected_findings": "PCR VHS+ en LCR; pleocitosis linfocitaria (10–500 cél), hematíes elevados (necrosis hemorrágica) y glucosa normal.",
+      "lr_pos": {
+        "low": 40.0,
+        "high": 120.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "loinc_code": "49956-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "turnaround_hours": 6.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hsv_pcr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_ENCEPHALITIS_2008"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 0.998
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "PCR VHS en LCR positiva (Encefalitis Herpética confirmada)",
+          "phrases": [
+            "pcr herpes simple positiva en lcr",
+            "pcr vhs positiva en lcr",
+            "encefalitis herpetica confirmada por pcr"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "PCR VHS negativa (>72 h) con estudio alternativo concluyente",
+          "phrases": [
+            "pcr vhs negativa en lcr repetida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brain_mri_temporal_lobe_flair_dwi_hyperintensity",
+      "name": "RM Cerebral con contraste (FLAIR / DWI): Hiperintensidad asimétrica en LÓBULO TEMPORAL MEDIAL, ínsula o corteza frontobasal (sensibilidad >90% — muy superior a TC!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Proporciona confirmación neuroanatómica altamente característica incluso antes de la PCR.",
+      "expected_findings": "Hiperintensidad FLAIR/DWI bitemporal asimétrica con microhemorragias.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "binary",
+      "loinc_code": "24590-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "turnaround_hours": 4.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hsv_mri",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_ENCEPHALITIS_2008"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RM cerebral con hiperintensidad FLAIR/DWI en lóbulo temporal medial",
+          "phrases": [
+            "hiperintensidad lobulo temporal en rm",
+            "rm cerebral compatible con encefalitis herpetica"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "RM cerebral completamente normal sin lesión temporal",
+          "phrases": [
+            "rm cerebral normal sin encefalitis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsv_eeg_temporal_lpds_and_renal_baseline",
+      "name": "EEG (descargas epileptiformes periódicas lateralizadas temporales — LPDs) + Creatinina/TFG basal (obligatorio para Aciclovir IV!)",
+      "category": "electrophysiology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta actividad epileptiforme temporal subclínica y ajusta Aciclovir a función renal.",
+      "expected_findings": "LPDs temporales en EEG y TFG basal.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "11523-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tunkel_CID_IDSA_Encephalitis_2008",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hsv_eeg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_ENCEPHALITIS_2008"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_hsv_encephalitis_criteria",
+      "name": "Criterios Diagnósticos de Encefalitis por VHS (IDSA)",
+      "source_guideline_ref": "IDSA_ENCEPHALITIS_2008",
+      "criteria_type": "additive_score",
+      "summary": "Fiebre + encefalopatía/convulsión/afasia + PCR VHS LCR y/o RM temporal -> Aciclovir IV 14–21 días.",
+      "items": [
+        {
+          "id": "hsv_c_clin",
+          "label": "Fiebre + encefalopatía/cambio conductual/afasia o convulsión (+2 pts)",
+          "group": "hsv",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "hsv_new_onset_focal_or_generalized_febrile_seizures",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "hsv_c_pcr_mri",
+          "label": "PCR VHS+ en LCR o RM hiperintensidad lóbulo temporal (+2 pts)",
+          "group": "hsv",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "csf_hsv_pcr_and_lymphocytic_rbc_pleocytosis",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "brain_mri_temporal_lobe_flair_dwi_hyperintensity",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "csf_hsv_pcr_and_lymphocytic_rbc_pleocytosis",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HSV_ENCEPHALITIS_CONFIRMED",
+          "label": "Encefalitis por VHS Confirmada (4 pts) — Completar Aciclovir 10 mg/kg IV c/8 h x 14–21 días",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Aciclovir IV 14–21 días + hidratación IV + control renal/convulsiones."
+        },
+        {
+          "classification": "HSV_EMPIRIC_STAT",
+          "label": "Sospecha Clínica de Encefalitis (2 pts) — Aciclovir IV STAT sin esperar PCR ni RM!",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Iniciar Aciclovir IV empírico de inmediato + PL + RM cerebral."
+        },
+        {
+          "classification": "HSV_UNLIKELY",
+          "label": "Encefalitis herpética improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar otras causas de síndrome confusional."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad ~70% y secuelas neurológicas devastadoras en >95% de sobrevivientes sin Aciclovir IV.",
+    "expected_course_treated": "Mortalidad reducida a 10–20% con Aciclovir IV precoz; recuperación neurocognitiva progresiva con rehabilitación.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Estabilización neurológica, control de convulsiones, creatinina estable bajo hidratación IV y resultado de PCR/RM.",
+        "action_if_no_response": "Vigilar edema temporal / herniación uncal en UCI y descartar estatus epiléptico no convulsivo con EEG continuo."
+      },
+      {
+        "timeframe": "14–21 días",
+        "expected_markers": "Completar 14–21 días de Aciclovir IV (considerar PL de control al fin en casos graves/inmunosuprimidos); vigilar recaída autoinmune anti-NMDAR post-VHS!",
+        "action_if_no_response": "Si deterioro neuropsiquiátrico 2–6 semanas tras curar VHS con PCR negativa -> sospechar encefalitis autoinmune anti-NMDAR post-herpética!"
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Encefalitis VHS-1 inmunocompetente (lóbulo temporal)",
+      "Encefalitis VHS atípica en inmunosuprimido",
+      "Recaída autoinmune post-VHS (anti-NMDAR)"
+    ],
+    "complications": [
+      {
+        "name": "Nefropatía obstructiva por cristales de Aciclovir IV",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Prevenible con infusión lenta >=1 h + hidratación IV generosa y ajuste estricto por TFG!"
+      },
+      {
+        "name": "Secuelas amnésicas, epilepsia estructural y edema/herniación temporal",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "El inicio de Aciclovir en la primera hora es la clave protectora."
+      }
+    ],
+    "prognosis": "Directamente dependiente del nivel de conciencia (GCS) y el tiempo hasta la primera dosis de Aciclovir IV.",
+    "escalation_or_hospitalization_criteria": [
+      "TODO paciente con sospecha de encefalitis viral requiere internación inmediata (UCI si GCS <=12, convulsiones o edema temporal)"
+    ],
+    "follow_up_and_monitoring": "Creatinina diaria durante Aciclovir IV, EEG/anticrisis si convulsiones y rehabilitación neurocognitiva post-alta."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hsv_encephalitis_idsa_acyclovir",
+      "scenario_label": "Encefalitis Viral por VHS — Aciclovir IV STAT 14–21 d + Control Convulsiones (IDSA)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con encefalitis herpética sospechada o confirmada",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hsv_1L_iv_acyclovir_10mg_kg_q8h",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (IDSA A-I): Aciclovir 10 mg/kg IV (peso ideal en obesidad!) cada 8 horas infundido en >=1 h durante 14–21 días + Hidratación IV",
+          "selection_criteria": "Terapia específica de elección inmediata ante cualquier sospecha de encefalitis viral.",
+          "non_pharmacological_measures": [
+            "Hidratación IV isotónica vigorosa para prevenir precipitación tubular de cristales de aciclovir",
+            "Monitorización neurológica UCI, protección de vía aérea y manejo de hipertensión endocraneal"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ENCEPHALITIS_2008",
+              "recommendation_class": "A-I (Strong)",
+              "evidence_level": "High",
+              "section_or_note": "Aciclovir 10 mg/kg IV c/8 h x 14–21 días iniciado empíricamente de inmediato."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Aciclovir IV (STAT — infundir en >=1 h con hidratación!)",
+              "inn_en": "acyclovir",
+              "drug_class": "Antiviral análogo de nucleósido IV",
+              "rxcui": "281",
+              "atc": [
+                "J05AB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg/kg IV STAT (usar peso ideal en obesidad!)",
+                "maintenance_dose": "10 mg/kg IV cada 8 horas durante 14–21 días",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 21,
+                  "label": "14–21 días IV completos"
+                },
+                "adjustments": {
+                  "renal": "AJUSTAR OBLIGATORIAMENTE si TFG <50 (c/12 h si 25–50; c/24 h si 10–25)!",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar creatinina y neurotoxicidad diariamente.",
+                  "pregnancy_lactation": "Seguro y obligatorio en embarazo (beneficio vital)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina/TFG diaria, balance hídrico, neuroestado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2100.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hsv_encephalitis_1L_stat",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hsv_2L_levetiracetam_seizures_or_foscarnet_resistant",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Manejo de Convulsiones Asociadas (o Foscarnet si resistencia excepcional): Levetiracetam IV/VO (sin inducción CYP)",
+          "selection_criteria": "Control de crisis epilépticas sintomáticas agudas asociadas a encefalitis herpética (no profilaxis primaria rutinaria si nunca convulsionó).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ENCEPHALITIS_2008",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Tratamiento rápido de crisis epilépticas y edema cerebral; Foscarnet IV en VHS resistente a aciclovir en inmunosuprimidos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levetiracetam IV/VO (Control de crisis en Encefalitis)",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticrisis sin interacciones CYP",
+              "rxcui": "114477",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1000–1500 mg IV carga",
+                "maintenance_dose": "500–1000 mg IV/VO cada 12 horas si convulsiones documentadas",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 90,
+                  "label": "Según evolución clínica/EEG"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <80.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "EEG, control de crisis, función renal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hsv_encephalitis_seizure_control",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HSV_NSAIDS_ACYCLOVIR_CRYSTAL_AKI_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB",
+        "M01AH"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICADO con Aciclovir IV en altas dosis (IDSA): los AINEs (ibuprofeno) reducen el flujo renal y potencian drásticamente la NEFROPATÍA POR CRISTALES DE ACICLOVIR y neurotoxicidad por acumulación!",
+      "guideline_ref": "IDSA_ENCEPHALITIS_2008"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_ENCEPHALITIS_2008"
+    },
+    {
+      "type": "PMID",
+      "id": "18582201",
+      "note": "Tunkel et al. IDSA Clinical Practice Guidelines on Management of Encephalitis (CID 2008)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1F00.21"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "297c52eab787286b",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

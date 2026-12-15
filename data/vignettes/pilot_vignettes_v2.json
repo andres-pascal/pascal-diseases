@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "3.1.0-ola3b",
+  "vignettes_version": "3.2.0-ola3c",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -3751,6 +3751,492 @@
       },
       "criteria_answers": {
         "rh_c_ck_high": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "mig_v1_outpatient_classic_ichd3_confirmed_treat",
+      "disease_id": "migraine_acute_and_preventive",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mig_unilateral_pulsatile_disabling_4_72h": "present",
+        "mig_nausea_photophobia_phonophobia": "present"
+      },
+      "test_results": {
+        "ichd3_clinical_criteria_and_snoop10_screen": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "mig_v2_outpatient_unilateral_validate_snoop",
+      "disease_id": "migraine_acute_and_preventive",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mig_unilateral_pulsatile_disabling_4_72h": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "mig_v3_outpatient_snoop_red_flag_excluded",
+      "disease_id": "migraine_acute_and_preventive",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mig_unilateral_pulsatile_disabling_4_72h": "absent",
+        "mig_nausea_photophobia_phonophobia": "absent"
+      },
+      "test_results": {
+        "ichd3_clinical_criteria_and_snoop10_screen": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "epi_v1_outpatient_two_seizures_eeg_confirmed_treat",
+      "disease_id": "epilepsy_chronic_seizure",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "epi_two_or_more_unprovoked_seizures_gt_24h": "present",
+        "epi_lateral_tongue_bite_postictal_confusion_stertor": "present"
+      },
+      "test_results": {
+        "eeg_epileptiform_discharges_and_mri_epilepsy_protocol": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "epi_v2_outpatient_focal_aura_needs_eeg_mri",
+      "disease_id": "epilepsy_chronic_seizure",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "epi_focal_aura_deja_vu_epigastric_rising_automatisms": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "epi_v3_outpatient_no_seizures_normal_eeg_excluded",
+      "disease_id": "epilepsy_chronic_seizure",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "epi_two_or_more_unprovoked_seizures_gt_24h": "absent",
+        "epi_lateral_tongue_bite_postictal_confusion_stertor": "absent"
+      },
+      "test_results": {
+        "eeg_epileptiform_discharges_and_mri_epilepsy_protocol": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gbs_v1_icu_areflexia_csf_emg_confirmed_treat",
+      "disease_id": "guillain_barre_syndrome",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "gbs_ascending_symmetric_limb_weakness_and_areflexia": "present",
+        "gbs_bulbar_weakness_dysphagia_respiratory_fvc_drop": "present"
+      },
+      "test_results": {
+        "emg_nerve_conduction_and_csf_albuminocytologic": "positive",
+        "gbs_bedside_fvc_and_nif_spirometry": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gbs_v2_er_ascending_weakness_areflexia_empiric",
+      "disease_id": "guillain_barre_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "gbs_ascending_symmetric_limb_weakness_and_areflexia": "present",
+        "gbs_bulbar_weakness_dysphagia_respiratory_fvc_drop": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "gbs_v3_ward_normal_reflexes_emg_neg_excluded",
+      "disease_id": "guillain_barre_syndrome",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "gbs_ascending_symmetric_limb_weakness_and_areflexia": "absent",
+        "gbs_bulbar_weakness_dysphagia_respiratory_fvc_drop": "absent"
+      },
+      "test_results": {
+        "emg_nerve_conduction_and_csf_albuminocytologic": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "del_v1_ward_acute_inattention_cam_pos_confirmed",
+      "disease_id": "delirium_acute_confusional",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "delirium_acute_fluctuating_onset_hours_days": "present",
+        "delirium_inattention_distractibility_cardinal": "present"
+      },
+      "test_results": {
+        "cam_confusion_assessment_method_positive": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "del_v2_er_fluctuating_confusion_empiric_workup",
+      "disease_id": "delirium_acute_confusional",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "delirium_acute_fluctuating_onset_hours_days": "present",
+        "delirium_inattention_distractibility_cardinal": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "del_v3_ward_cam_negative_attentive_excluded",
+      "disease_id": "delirium_acute_confusional",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "delirium_acute_fluctuating_onset_hours_days": "absent",
+        "delirium_inattention_distractibility_cardinal": "absent"
+      },
+      "test_results": {
+        "cam_confusion_assessment_method_positive": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aw_v1_icu_dt_ciwa_24_confirmed_treat",
+      "disease_id": "alcohol_withdrawal_delirium_tremens",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia": "present",
+        "aw_delirium_tremens_hallucinations_severe_agitation": "present"
+      },
+      "test_results": {
+        "ciwa_ar_alcohol_withdrawal_score": 24.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aw_v2_er_tremor_heavy_alcohol_empiric_bzd",
+      "disease_id": "alcohol_withdrawal_delirium_tremens",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia": "present",
+        "aw_heavy_chronic_alcohol_use_abrupt_cessation": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "aw_v3_ward_ciwa_2_no_alcohol_excluded",
+      "disease_id": "alcohol_withdrawal_delirium_tremens",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "aw_autonomic_hyperactivity_tremor_diaphoresis_tachycardia": "absent",
+        "aw_heavy_chronic_alcohol_use_abrupt_cessation": "absent"
+      },
+      "test_results": {
+        "ciwa_ar_alcohol_withdrawal_score": 2.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gad_v1_outpatient_worry_gad7_16_confirmed_treat",
+      "disease_id": "generalized_anxiety_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gad_excessive_uncontrollable_worry_ge_6m": "present",
+        "gad_somatic_muscle_tension_restlessness_insomnia": "present"
+      },
+      "test_results": {
+        "gad7_anxiety_scale_score": 16.0,
+        "gad_dsm5_structured_interview_6m": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gad_v2_outpatient_somatic_tension_needs_gad7",
+      "disease_id": "generalized_anxiety_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gad_somatic_muscle_tension_restlessness_insomnia": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "gad_v3_outpatient_gad7_2_no_worry_excluded",
+      "disease_id": "generalized_anxiety_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gad_excessive_uncontrollable_worry_ge_6m": "absent",
+        "gad_somatic_muscle_tension_restlessness_insomnia": "absent"
+      },
+      "test_results": {
+        "gad7_anxiety_scale_score": 2.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gca_v1_er_jaw_claud_visual_biopsy_confirmed_treat",
+      "disease_id": "giant_cell_arteritis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "gca_new_headache_age_ge_50_scalp_temporal_tenderness": "present",
+        "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness": "present",
+        "gca_visual_loss_amaurosis_fugax_diplopia_emergency": "present"
+      },
+      "test_results": {
+        "gca_esr_ge_50_and_crp_markedly_elevated": "positive",
+        "temporal_artery_biopsy_or_halo_sign_us": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gca_v2_er_jaw_claud_amaurosis_empiric_steroids_stat",
+      "disease_id": "giant_cell_arteritis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "gca_new_headache_age_ge_50_scalp_temporal_tenderness": "present",
+        "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness": "present",
+        "gca_visual_loss_amaurosis_fugax_diplopia_emergency": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "gca_v3_outpatient_normal_esr_crp_no_jaw_excluded",
+      "disease_id": "giant_cell_arteritis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gca_new_headache_age_ge_50_scalp_temporal_tenderness": "absent",
+        "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness": "absent"
+      },
+      "test_results": {
+        "gca_esr_ge_50_and_crp_markedly_elevated": "negative",
+        "temporal_artery_biopsy_or_halo_sign_us": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gout_v1_outpatient_podagra_msu_crystals_confirmed",
+      "disease_id": "acute_gout_flare",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gout_podagra_first_mtp_or_rapid_peak_lt_24h": "present",
+        "gout_hyperuricemia_diuretics_alcohol_ckd_risk": "present"
+      },
+      "test_results": {
+        "synovial_fluid_msu_crystals_neg_birefringent": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gout_v2_outpatient_podagra_validate_arthrocentesis",
+      "disease_id": "acute_gout_flare",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gout_podagra_first_mtp_or_rapid_peak_lt_24h": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "gout_v3_outpatient_no_podagra_no_crystals_excluded",
+      "disease_id": "acute_gout_flare",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gout_podagra_first_mtp_or_rapid_peak_lt_24h": "absent",
+        "gout_tophi_or_prior_recurrent_self_limited_flares": "absent"
+      },
+      "test_results": {
+        "synovial_fluid_msu_crystals_neg_birefringent": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ra_v1_outpatient_synovitis_anticcp_confirmed_treat",
+      "disease_id": "rheumatoid_arthritis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ra_symmetric_small_joint_synovitis_mcp_pip_wrists": "present",
+        "ra_morning_stiffness_gt_60min_chronic_ge_6w": "present"
+      },
+      "test_results": {
+        "anti_ccp_and_rheumatoid_factor_serology": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ra_v2_outpatient_morning_stiffness_needs_anticcp",
+      "disease_id": "rheumatoid_arthritis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ra_morning_stiffness_gt_60min_chronic_ge_6w": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ra_v3_outpatient_no_synovitis_sero_neg_excluded",
+      "disease_id": "rheumatoid_arthritis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ra_symmetric_small_joint_synovitis_mcp_pip_wrists": "absent",
+        "ra_morning_stiffness_gt_60min_chronic_ge_6w": "absent"
+      },
+      "test_results": {
+        "anti_ccp_and_rheumatoid_factor_serology": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "cdi_v1_ward_diarrhea_leuk18k_toxin_pos_treat",
+      "disease_id": "clostridioides_difficile_infection",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cdi_watery_diarrhea_ge_3_day_post_antibiotics": "present",
+        "cdi_severe_leukocytosis_ge_15k_or_creatinine_ge_1_5": "present"
+      },
+      "test_results": {
+        "stool_cdiff_gdh_toxin_eia_or_naat": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cdi_v2_icu_fulminant_megacolon_empiric_vanco_metro",
+      "disease_id": "clostridioides_difficile_infection",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "cdi_watery_diarrhea_ge_3_day_post_antibiotics": "present",
+        "cdi_fulminant_hypotension_shock_ileus_megacolon": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "cdi_v3_ward_no_diarrhea_toxin_neg_excluded",
+      "disease_id": "clostridioides_difficile_infection",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cdi_watery_diarrhea_ge_3_day_post_antibiotics": "absent"
+      },
+      "test_results": {
+        "stool_cdiff_gdh_toxin_eia_or_naat": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hsv_v1_icu_temporal_mri_pcr_pos_confirmed_treat",
+      "disease_id": "viral_encephalitis_hsv",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy": "present",
+        "hsv_new_onset_focal_or_generalized_febrile_seizures": "present"
+      },
+      "test_results": {
+        "csf_hsv_pcr_and_lymphocytic_rbc_pleocytosis": "positive",
+        "brain_mri_temporal_lobe_flair_dwi_hyperintensity": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hsv_v2_er_fever_aphasia_seizure_empiric_acyclovir",
+      "disease_id": "viral_encephalitis_hsv",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy": "present",
+        "hsv_new_onset_focal_or_generalized_febrile_seizures": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hsv_v3_ward_pcr_neg_normal_mri_excluded",
+      "disease_id": "viral_encephalitis_hsv",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hsv_fever_plus_acute_behavior_personality_aphasia_encephalopathy": "absent",
+        "hsv_new_onset_focal_or_generalized_febrile_seizures": "absent"
+      },
+      "test_results": {
+        "csf_hsv_pcr_and_lymphocytic_rbc_pleocytosis": "negative",
+        "brain_mri_temporal_lobe_flair_dwi_hyperintensity": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hiv_v1_outpatient_4thgen_confirmed_cd4_140_treat",
+      "disease_id": "hiv_aids_antiretroviral_core",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "hiv_opportunistic_clues_oral_thrush_zoster_pjp_tb": "present"
+      },
+      "test_results": {
+        "hiv_4th_gen_ag_ab_and_viral_load_confirmation": "positive",
+        "cd4_t_cell_count_per_ul": 140.0
+      },
+      "criteria_answers": {
+        "hiv_c_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hiv_v2_outpatient_thrush_awaits_4thgen_gate",
+      "disease_id": "hiv_aids_antiretroviral_core",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "hiv_opportunistic_clues_oral_thrush_zoster_pjp_tb": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "hiv_v3_outpatient_4thgen_negative_excluded",
+      "disease_id": "hiv_aids_antiretroviral_core",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "hiv_opportunistic_clues_oral_thrush_zoster_pjp_tb": "absent"
+      },
+      "test_results": {
+        "hiv_4th_gen_ag_ab_and_viral_load_confirmation": "negative"
+      },
+      "criteria_answers": {
+        "hiv_c_confirmed": "false"
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }

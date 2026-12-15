@@ -1,0 +1,802 @@
+{
+  "id": "giant_cell_arteritis",
+  "name_es": "Arteritis de Células Gigantes / Arteritis Temporal (ACR 2021)",
+  "name_en": "Giant Cell Arteritis (ACR/VF 2021 Guideline)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "4A44.2",
+      "title_es": "Arteritis de células gigantes",
+      "title_en": "Giant cell arteritis",
+      "chapter_code": "04",
+      "chapter_name_es": "Enfermedades del sistema inmunitario",
+      "foundation_uri": "http://id.who.int/icd/entity/1035364465"
+    },
+    "cross_maps": {
+      "icd10": [
+        "M31.6"
+      ],
+      "snomed_ct": [
+        "400130008"
+      ],
+      "mondo": [
+        "MONDO:0007163"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013700"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Arteritis de células gigantes",
+      "ACG",
+      "Arteritis temporal",
+      "Enfermedad de Horton"
+    ],
+    "synonyms_en": [
+      "Giant cell arteritis",
+      "Temporal arteritis"
+    ],
+    "specialties": [
+      "Reumatología",
+      "Oftalmología",
+      "Neurología",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Inmunitario / Vascular / Ocular"
+    ],
+    "etiology_category": "autoimmune_inflammatory",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Vasculitis granulomatosa de grandes vasos que afecta casi exclusivamente a adultos >=50 años y constituye una EMERGENCIA OFTALMOLÓGICA por riesgo de CEGUERA IRREVERSIBLE BILATERAL (neuropatía óptica isquémica anterior — NOIA; Guía ACR/VF 2021 — Maz et al.). Clínica altamente específica: cefalea temporal nueva en >50 años + CLAUDICACIÓN MANDIBULAR (LR+ ~4.2!) + hipersensibilidad del cuero cabelludo/arteria temporal engrosada sin pulso + síntomas de Polimialgia Reumática + pérdida visual transitoria (amaurosis fugax) o diplopía! REGLA INVIOLABLE QUE SALVA LA VISTA (ACR 2021, Strong): ¡INICIAR GLUCOCORTICOIDES EN ALTAS DOSIS DE INMEDIATO ANTES DE ESPERAR LA BIOPSIA DE ARTERIA TEMPORAL! Sin pérdida visual -> PREDNISONA 40–60 mg VO/día STAT; CON cualquier síntoma visual (amaurosis fugax, visión borrosa, diplopía) -> PULSOS DE METILPREDNISOLONA 500–1000 mg IV/día x 3 días STAT para salvar el ojo contralateral! Añadir TOCILIZUMAB (anti-IL-6R) precozmente como ahorrador de corticoides!",
+    "fisiopatologia_esencial": "Inflamación granulomatosa mediada por células T/IL-6 de la lámina elástica interna de ramas craneales de la carótida externa/oftálmica y aorta -> hiperplasia intimal -> oclusión isquémica aguda del nervio óptico.",
+    "epidemiologia_clave": "Vasculitis primaria más frecuente en >50 años (pico 70–80 años, 2–3:1 en mujeres); ~15–20% sufren pérdida visual permanente si se retrasa el corticoide.",
+    "factores_de_riesgo": [
+      "Edad >=50 años (prácticamente inexistente <50 años!)",
+      "Polimialgia reumática coexistente (~40–50% de ACG) y ascendencia europea del norte"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ACR 2021 (Strong): JAMÁS retrasar corticoides esperando la biopsia o ecografía temporal — la biopsia mantiene su sensibilidad diagnóstica al menos 2 semanas después de iniciar prednisona!",
+      "La CLAUDICACIÓN MANDIBULAR (dolor maseterino al masticar que cede al parar) y la arteria temporal engrosada/nodular sin pulso tienen altísimos cocientes de probabilidad para ACG.",
+      "A diferencia de otras vasculitis, la VSG y PCR están marcadamente elevadas en >95% de casos (VSG <50 y PCR normal juntas hacen muy improbable ACG, LR- ~0.05–0.15!)."
+    ],
+    "trampas_diagnosticas": [
+      "Esperar el turno de cirugía vascular para biopsia temporal sin iniciar prednisona: el paciente puede perder la vista de ambos ojos de forma irreversible en 24–48 horas!",
+      "Dar solo AINEs para una cefalea nueva en un adulto de 72 años sin preguntar por claudicación mandibular ni pedir VSG/PCR!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "subarachnoid_hemorrhage",
+        "icd11_code": "8B01.0",
+        "name_es": "Hemorragia Subaracnoidea",
+        "distinguishing_clue": "Inicio explosivo en trueno (<1 min) -> TC craneal STAT."
+      },
+      {
+        "disease_id": "acute_angle_closure_glaucoma",
+        "icd11_code": "9C61.2",
+        "name_es": "Glaucoma Agudo de Ángulo Cerrado",
+        "distinguishing_clue": "Ojo rojo doloroso duro con midriasis fija y halos; en ACG el ojo es blanco/externamente normal con defecto pupilar aferente!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "gca_new_headache_age_ge_50_scalp_temporal_tenderness",
+      "name": "Cefalea temporal nueva en adulto >=50 años con hipersensibilidad del cuero cabelludo al peinarse o arteria temporal engrosada/nodular/sin pulso",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "400130008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "gca_head",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "narrative_phrases_es": [
+        "arteritis temporal",
+        "arteritis de celulas gigantes",
+        "cefalea temporal en mayor de 50 anos",
+        "arteria temporal engrosada dolorosa"
+      ],
+      "clinical_pearl": "Edad >=50 años es condición casi absoluta."
+    },
+    {
+      "id": "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness",
+      "name": "Claudicación mandibular (dolor maseterino al masticar — signo de máxima especificidad!) y/o síntomas de Polimialgia Reumática (rigidez cinturas escapular/pélvica)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000185",
+      "snomed_ct": "400130008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "gca_jaw",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "narrative_phrases_es": [
+        "claudicacion mandibular",
+        "dolor al masticar con cefalea",
+        "polimialgia reumatica con cefalea"
+      ],
+      "clinical_pearl": "Claudicación mandibular tiene LR+ ~4.2–6.0 para biopsia positiva de ACG!"
+    },
+    {
+      "id": "gca_visual_loss_amaurosis_fugax_diplopia_emergency",
+      "name": "EMERGENCIA VISUAL: Pérdida visual aguda indolora (NOIA), amaurosis fugax transitoria o diplopía!",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000572",
+      "snomed_ct": "400130008",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.85
+      },
+      "independence_group": "gca_vis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "narrative_phrases_es": [
+        "amaurosis fugax en mayor de 50 anos",
+        "perdida visual subita arteritis temporal",
+        "diplopia arteritis celulas gigantes"
+      ],
+      "clinical_pearl": "Cualquier síntoma visual exige PULSOS DE METILPREDNISOLONA 1000 mg IV STAT para salvar el ojo contralateral!"
+    },
+    {
+      "id": "gca_constitutional_low_fever_weight_loss_anemia",
+      "name": "Fiebre prolongada de origen desconocido, astenia, pérdida de peso y anemia inflamatoria normocítica en adulto mayor",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001824",
+      "snomed_ct": "400130008",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "gca_const",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "narrative_phrases_es": [
+        "fiebre de origen desconocido en anciano con vsg alta"
+      ],
+      "clinical_pearl": "ACG explica hasta 15% de las fiebres de origen desconocido en >65 años."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "ACR 2021: Corticoides STAT (VO 40–60 mg o Metilprednisolona 1 g IV si síntomas visuales) ANTES de esperar biopsia para prevenir ceguera irreversible."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "outpatient": 90.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 1.6,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.6,
+      "outpatient": 1.5,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 11.0,
+    "acute_instability_red_flag_ids": [
+      "gca_visual_loss_amaurosis_fugax_diplopia_emergency",
+      "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "gca_stat_high_dose_steroids_before_biopsy_vision_saving",
+      "name": "Protocolo STAT Salvamento Visual ACG (ACR 2021): Administrar CORTICOIDES INMEDIATOS SIN ESPERAR BIOPSIA — Metilprednisolona 1000 mg IV si síntoma visual o Prednisona 60 mg VO si sin déficit visual!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "gca_visual_loss_amaurosis_fugax_diplopia_emergency",
+        "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness",
+        "gca_new_headache_age_ge_50_scalp_temporal_tenderness"
+      ],
+      "reason_es": "ACR 2021 (Strong): el retraso de horas en iniciar corticoides en ACG con síntomas visuales puede causar ceguera bilateral permanente.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "temporal_artery_biopsy_or_halo_sign_us",
+      "name": "Biopsia de Arteria Temporal (>=1 cm dentro de 2 sem tras corticoides) o Eco-Doppler Temporal con Signo del Halo (Estándar Definitorio ACR 2021)",
+      "category": "pathology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma vasculitis granulomatosa (células gigantes multinucleadas / edema parietal 'halo') sin haber retrasado los corticoides.",
+      "expected_findings": "Inflamación panarterítica con células gigantes o signo del halo no compresible en eco-Doppler.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "loinc_code": "66110-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "turnaround_hours": 48.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gca_tab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACR_GCA_2021"
+      ],
+      "is_gold_standard": true,
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Biopsia temporal o Eco signo del halo confirma Arteritis de Células Gigantes",
+          "phrases": [
+            "biopsia arteria temporal positiva",
+            "signo del halo en ecografia temporal",
+            "arteritis celulas gigantes confirmada"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Biopsia/ecografía temporal y estudio vascular grandes vasos negativos",
+          "phrases": [
+            "biopsia y eco temporal negativas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gca_esr_ge_50_and_crp_markedly_elevated",
+      "name": "VSG (>=50 mm/h) y PCR marcadamente elevadas + Trombocitosis reactiva (Sensibilidad combinada >96% para rule-out!)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "La normalidad simultánea de VSG Y PCR hace extraordinariamente improbable una ACG activa.",
+      "expected_findings": "VSG >50–100 mm/h, PCR muy elevada y plaquetas >400,000/µL.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "4537-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gca_infl",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACR_GCA_2021"
+      ],
+      "sensitivity": {
+        "low": 0.93,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.68,
+        "high": 0.85
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "VSG (>=50 mm/h) y PCR marcadamente elevadas",
+          "phrases": [
+            "vsg muy alta y pcr elevada",
+            "vsg mayor de 50 con pcr alta"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "VSG y PCR simultáneamente normales (descarta prácticamente ACG)",
+          "phrases": [
+            "vsg y pcr normales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gca_large_vessel_imaging_aorta_cta_pet",
+      "name": "AngioTC / RM / PET-TC de Aorta Torácica y Troncos Supraaórticos (detecta aortitis / riesgo de aneurisma aórtico)",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evalúa compromiso de grandes vasos extracraneales (presente en ~40% de ACG).",
+      "expected_findings": "Engrosamiento parietal circunferencial de aorta o subclavias.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "79092-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maz_ArthritisRheum_ACR_GCA_2021",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "gca_aorta",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACR_GCA_2021"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acr_eular_2022_gca_criteria",
+      "name": "Criterios de Clasificación y Urgencia ACG (ACR 2021)",
+      "source_guideline_ref": "ACR_GCA_2021",
+      "criteria_type": "additive_score",
+      "summary": "Edad >=50 + cefalea/claudicación mandibular/visual + VSG/PCR altas + biopsia/halo -> Corticoides STAT.",
+      "items": [
+        {
+          "id": "gca_c_clin",
+          "label": "Cefalea temporal >=50 años, claudicación mandibular o pérdida visual (+2 pts)",
+          "group": "gca",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "gca_new_headache_age_ge_50_scalp_temporal_tenderness",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "gca_jaw_claudication_or_pmr_shoulder_girdle_stiffness",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "gca_visual_loss_amaurosis_fugax_diplopia_emergency",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "gca_new_headache_age_ge_50_scalp_temporal_tenderness",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "gca_c_lab_tab",
+          "label": "VSG/PCR muy altas y/o Biopsia/Eco Halo positiva (+2 pts)",
+          "group": "gca",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "temporal_artery_biopsy_or_halo_sign_us",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "gca_esr_ge_50_and_crp_markedly_elevated",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "gca_esr_ge_50_and_crp_markedly_elevated",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "GCA_CONFIRMED_STEROIDS_STAT",
+          "label": "ACG Confirmada / Alta Probabilidad (4 pts) — Corticoides STAT + Tocilizumab",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Metilprednisolona 1 g IV (si visual) o Prednisona 60 mg VO + biopsia en <14 d + Tocilizumab."
+        },
+        {
+          "classification": "GCA_SUSPECTED",
+          "label": "Sospecha de ACG (2 pts) — Medir VSG/PCR e iniciar Prednisona si clínica firme",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "No demorar corticoides ante riesgo visual."
+        },
+        {
+          "classification": "GCA_UNLIKELY",
+          "label": "ACG improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Considerar otras cefaleas."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Ceguera irreversible unilateral que progresa al ojo contralateral en días en hasta 30–50%, ACV o disección/aneurisma aórtico.",
+    "expected_course_treated": "Alivio dramático de cefalea y claudicación en 24–72 h tras corticoides; prevención casi total de ceguera contralateral; Tocilizumab reduce recaídas y toxicidad esteroidea.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Desaparición de cefalea y fiebre, estabilización visual y descenso de PCR.",
+        "action_if_no_response": "Reconsiderar diagnóstico si cero respuesta tras 72 h de dosis plena de corticoides."
+      },
+      {
+        "timeframe": "1–12 meses",
+        "expected_markers": "Descenso gradual supervisado de prednisona + Tocilizumab SC semanal + profilaxis de osteoporosis/gastroprotección.",
+        "action_if_no_response": "Recaída clínica/PCR -> re-escalar corticoide y añadir Tocilizumab o Metotrexato."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "ACG craneal sin compromiso visual",
+      "ACG con amenaza visual / NOIA (pulsos IV STAT!)",
+      "ACG de grandes vasos / aortitis"
+    ],
+    "complications": [
+      {
+        "name": "Ceguera permanente por neuropatía óptica isquémica anterior (NOIA)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Urgencia oftalmológica absoluta: pulsos IV 1 g/d x 3 días."
+      },
+      {
+        "name": "Aneurisma/disección de aorta torácica tardía y toxicidad esteroidea (osteoporosis/DM)",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Imagen aórtica basal + calcio/vitamina D/bifosfonato + Tocilizumab ahorrador."
+      }
+    ],
+    "prognosis": "Excelente preservación visual si los corticoides se administran ANTES del infarto óptico.",
+    "escalation_or_hospitalization_criteria": [
+      "Cualquier síntoma visual (amaurosis fugax, diplopía, escotoma) o AIT -> internación inmediata para pulsos de Metilprednisolona IV"
+    ],
+    "follow_up_and_monitoring": "PCR/VSG, síntomas isquémicos, glucemia, PA y densitometría ósea durante descenso de corticoides."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "gca_acr_2021_steroids_and_tocilizumab",
+      "scenario_label": "Arteritis de Células Gigantes — Corticoides STAT (IV si Visual / VO) + Tocilizumab (ACR 2021)",
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos >=50 años con ACG sospechada o confirmada",
+      "default_horizon_days": 180,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "gca_1L_methylprednisolone_iv_or_prednisone_stat",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (ACR 2021): Metilprednisolona 1000 mg IV/d x 3 d (SI SÍNTOMAS VISUALES!) o Prednisona 40–60 mg VO/día (sin déficit visual) ANTES de biopsia!",
+          "selection_criteria": "Inicio inmediato en la primera consulta para prevenir ceguera bilateral.",
+          "non_pharmacological_measures": [
+            "Biopsia de arteria temporal o eco-Doppler dentro de los primeros 14 días (sin suspender corticoides)",
+            "Profilaxis ósea (calcio + vitamina D + bifosfonato), control glucémico y gastroprotección con IBP"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACR_GCA_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Glucocorticoides en altas dosis inmediatos + añadir Tocilizumab (o Metotrexato) como ahorrador de esteroides."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metilprednisolona IV (Pulso Salvamento Visual STAT)",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Glucocorticoide IV en pulsos",
+              "rxcui": "6902",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV STAT ante cualquier síntoma visual (amaurosis/diplopía)",
+                "maintenance_dose": "1000 mg IV c/24 h x 3 días -> transición a Prednisona 60 mg VO/d en descenso lento",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas x 3 días",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "3 días IV -> 6–12 m VO"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar glucemia/PA.",
+                  "elderly_frail": "Vigilar delirium, hiperglucemia e infecciones.",
+                  "pregnancy_lactation": "Evaluar riesgo vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Agudeza visual diaria, PCR/VSG, glucemia, PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "gca_vision_threatening_stat_pulse",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Prednisona VO (Sin síntomas visuales o mantenimiento)",
+              "inn_en": "prednisone",
+              "drug_class": "Glucocorticoide oral",
+              "rxcui": "8640",
+              "atc": [
+                "H02AB07"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "60 mg VO STAT si sin síntomas visuales",
+                "maintenance_dose": "40–60 mg VO/día x 2–4 sem -> descenso gradual supervisado en 6–12 meses",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas matutina",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "6–12 meses en descenso"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar.",
+                  "elderly_frail": "Profilaxis osteoporosis + IBP.",
+                  "pregnancy_lactation": "Usar si imprescindible."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PCR/VSG, síntomas craneales, glucemia, DMO"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 60.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "gca_1L_oral_steroid",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "gca_2L_tocilizumab_steroid_sparing",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Ahorrador de Esteroides (ACR 2021): Tocilizumab 162 mg SC semanal (+ Metotrexato alternativo si no disponible)",
+          "selection_criteria": "Recomendado precozmente en ACG recién diagnosticada o recurrente (ensayo GiACTA: triplica remisión libre de esteroides!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACR_GCA_2021",
+              "recommendation_class": "Conditional",
+              "evidence_level": "High",
+              "section_or_note": "Glucocorticoides + Tocilizumab preferido sobre glucocorticoides solos para reducir dosis acumulada y recaídas."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tocilizumab SC (Anti-IL-6R ahorrador de corticoides)",
+              "inn_en": "tocilizumab",
+              "drug_class": "Anticuerpo monoclonal anti-receptor IL-6",
+              "rxcui": "612865",
+              "atc": [
+                "L04AC07"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "162 mg SC una vez por semana (tamizar TB latente y VHB antes!)",
+                "route": "sc",
+                "frequency_label": "Semanal",
+                "dosing_interval_days": 7.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "12 meses supervisado"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste leve-mod.",
+                  "hepatic": "Vigilar transaminasas.",
+                  "elderly_frail": "Vigilar infecciones ocultas (bloquea PCR/fiebre!).",
+                  "pregnancy_lactation": "Evitar."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma (neutrófilos), transaminasas, lípidos, síntomas clínicos (PCR se suprime artificialmente!)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 23.1,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "gca_steroid_sparing_il6",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_GCA_NSAIDS_STEROID_GI_BLEED_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Alerta en Arteritis de Células Gigantes bajo altas dosis de corticoides: los AINEs (ibuprofeno) multiplican el riesgo de úlcera perforada y hemorragia digestiva alta y NO tratan la vasculitis -> evitar y asegurar gastroprotección con IBP!",
+      "guideline_ref": "ACR_GCA_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACR_GCA_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "34235884",
+      "note": "Maz et al. 2021 ACR/VF Guideline for Giant Cell Arteritis (Arthritis Rheumatol 2021)"
+    },
+    {
+      "type": "ICD11",
+      "id": "4A44.2"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "f62e009ae8370bd4",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

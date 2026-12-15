@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "3.1.0-ola3b",
+  "syndromes_version": "3.2.0-ola3c",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -845,6 +845,68 @@
             "spontaneous_bacterial_peritonitis"
           ],
           "clinical_note_es": "La PBE es el precipitante infeccioso #1 de Encefalopatía Hepática -> realizar paracentesis diagnóstica obligatoria ante todo cirrótico con ascitis y confusión!"
+        }
+      ],
+      "shared_concept_mappings": []
+    },
+    "acute_encephalopathy_confusion_neuropsych_panel": {
+      "syndrome_id": "acute_encephalopathy_confusion_neuropsych_panel",
+      "name_es": "Confusión Aguda / Encefalopatía Febril (Delirium + Abstinencia Alcohólica/DT + Encefalitis Herpética + Meningitis)",
+      "description_es": "Panel neuropsiquiátrico de urgencia: separa delirium no alcohólico (EVITAR BZD!), Delirium Tremens (BZD + Tiamina IV STAT!) y encefalitis/meningitis (Aciclovir + Ceftriaxona IV STAT!).",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "delirium_acute_confusional",
+        "alcohol_withdrawal_delirium_tremens",
+        "viral_encephalitis_hsv",
+        "acute_bacterial_meningitis"
+      ],
+      "cant_miss_disease_ids": [
+        "viral_encephalitis_hsv",
+        "acute_bacterial_meningitis",
+        "alcohol_withdrawal_delirium_tremens"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": []
+    },
+    "acute_monoarthritis_and_headache_rheum_panel": {
+      "syndrome_id": "acute_monoarthritis_and_headache_rheum_panel",
+      "name_es": "Artritis Inflamatoria Aguda/Crónica (Artritis Séptica + Gota Aguda + Artritis Reumatoide)",
+      "description_es": "Panel reumatológico de guardia y consultorio: asegura artrocentesis obligatoria en monoartritis caliente para no pasar por alto Artritis Séptica coexistiendo con Gota o AR!",
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "septic_arthritis",
+        "acute_gout_flare",
+        "rheumatoid_arthritis"
+      ],
+      "cant_miss_disease_ids": [
+        "septic_arthritis"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "septic_arthritis",
+            "acute_gout_flare"
+          ],
+          "clinical_note_es": "¡Los cristales de urato monosódico NO excluyen artritis séptica coexistente! Enviar siempre Gram y cultivo sinovial."
+        },
+        {
+          "diseases": [
+            "septic_arthritis",
+            "rheumatoid_arthritis"
+          ],
+          "clinical_note_es": "La Artritis Reumatoide es uno de los principales factores de riesgo de artritis séptica -> punzar toda monoartritis desproporcionada!"
         }
       ],
       "shared_concept_mappings": []

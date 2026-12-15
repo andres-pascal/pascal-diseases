@@ -1,0 +1,728 @@
+{
+  "id": "delirium_acute_confusional",
+  "name_es": "Delirium / Síndrome Confusional Agudo (CAM / Lancet)",
+  "name_en": "Acute Delirium / Acute Confusional State (Inouye / CAM)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "6D70",
+      "title_es": "Delirium",
+      "title_en": "Delirium",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1024682926"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F05"
+      ],
+      "snomed_ct": [
+        "2776000"
+      ],
+      "mondo": [
+        "MONDO:0001060"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003693"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Delirium",
+      "Síndrome confusional agudo",
+      "Delirium hipoactivo",
+      "Delirium hiperactivo"
+    ],
+    "synonyms_en": [
+      "Delirium",
+      "Acute confusional state"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Geriatría",
+      "Medicina Interna",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Neurológico / Psiquiátrico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno neurocognitivo AGUDO y FLUCTUANTE caracterizado por INATENCIÓN cardinal y pensamiento desorganizado o alteración del nivel de conciencia (Algoritmo CAM; Inouye et al., The Lancet 2014). ¡Es una EMERGENCIA MÉDICA que multiplica la mortalidad hospitalaria y suele ser la ÚNICA manifestación de sepsis, hipoxemia, infarto, hipoglucemia, retención urinaria o toxicidad farmacológica en el adulto mayor! EL DELIRIUM HIPOACTIVO (somnoliento, quieto) es el más frecuente y de peor pronóstico porque pasa desapercibido como 'depresión o demencia'. REGLA DE ORO TERAPÉUTICA: 1) IDENTIFICAR Y CORREGIR LA CAUSA ORGÁNICA SUBYACENTE + RETIRAR FÁRMACOS DELIRIOGÉNICOS (anticolinérgicos, benzodiacepinas, opioides, corticoides!); 2) Medidas NO farmacológicas (reorientación, gafas/audífonos, movilización precoz, sueño sin ruido); 3) RESERVAR antipsicóticos (Haloperidol/Quetiapina dosis mínimas) SOLO para agitación severa con riesgo físico inminente — JAMÁS usar benzodiacepinas salvo en abstinencia alcohólica/BZD!",
+    "fisiopatologia_esencial": "Disrupción aguda de la conectividad cerebral y neurotransmisión (déficit colinérgico + exceso dopaminérgico + neuroinflamación sistémica) en un cerebro vulnerable (edad avanzada/demencia).",
+    "epidemiologia_clave": "Presente en 20–30% de adultos mayores hospitalizados en sala y hasta 50–80% en UCI con ventilación mecánica.",
+    "factores_de_riesgo": [
+      "Edad >=70 años, demencia previa, déficit visual/auditivo y polifarmacia",
+      "Precipitantes: infecciones (ITU/neumonía), hipoxemia, deshidratación, hiponatremia, retención urinaria, dolor y fármacos anticolinérgicos/BZD"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Inouye Lancet 2014: El método CAM (1. Inicio agudo y fluctuante + 2. Inatención + [3. Pensamiento desorganizado O 4. Conciencia alterada]) tiene sensibilidad 94% y especificidad 89%!",
+      "NUNCA asumir 'es su demencia' ante un empeoramiento en horas o días: la demencia progresa en meses/años; el cambio agudo fluctuante es DELIRIUM hasta demostrar lo contrario!",
+      "En enfermedad de Parkinson o Demencia por Cuerpos de Lewy: Haloperidol está CONTRAINDICADO (rigidez catatónica severa -> usar Quetiapina baja dosis si agitación peligrosa!)."
+    ],
+    "trampas_diagnosticas": [
+      "Sedar con benzodiacepinas a un anciano agitado con delirium no alcohólico: las BZD PROLONGAN y EMPEORAN el delirium y disparan las caídas!",
+      "No revisar globo vesical (retención urinaria aguda) ni fecaloma, que son causas triviales y reversibles de agitación severa en el anciano."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "alcohol_withdrawal_delirium_tremens",
+        "icd11_code": "6C40.4",
+        "name_es": "Delirium Tremens (Abstinencia Alcohólica)",
+        "distinguishing_clue": "Exige benzodiacepinas + Tiamina IV STAT (única gran excepción a evitar BZD en delirium!)."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis oculta en el anciano",
+        "distinguishing_clue": "El delirium agudo puede ser el ÚNICO signo de sepsis afebril -> buscar foco infeccioso siempre!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "delirium_acute_fluctuating_onset_hours_days",
+      "name": "Inicio AGUDO (horas a días) con curso FLUCTUANTE a lo largo del día (empeoramiento vespertino/'sundowning' alternando con intervalos lúcidos)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031258",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "del_onset",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "narrative_phrases_es": [
+        "delirium agudo",
+        "sindrome confusional agudo fluctuante",
+        "confuso desde ayer con intervalos lucidos"
+      ],
+      "clinical_pearl": "Criterio 1 obligatorio del CAM: siempre entrevistar a la familia sobre el estado cognitivo basal hace 1 semana!"
+    },
+    {
+      "id": "delirium_inattention_distractibility_cardinal",
+      "name": "INATENCIÓN cardinal (incapacidad de mantener o focalizar la atención: falla en decir meses del año al revés o deletrear 'MUNDO' al revés)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0007018",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "del_attn",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "narrative_phrases_es": [
+        "inatencion marcada y desorientacion aguda",
+        "no logra concentrarse delirium"
+      ],
+      "clinical_pearl": "Criterio 2 obligatorio del CAM: sin inatención no hay delirium."
+    },
+    {
+      "id": "delirium_disorganized_thinking_or_altered_consciousness",
+      "name": "Pensamiento desorganizado (discurso incoherente/alucinaciones visuales) o nivel de conciencia alterado (hiperalerta agitado O hipoactivo somnoliento)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "del_cons",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "narrative_phrases_es": [
+        "delirium hipoactivo somnoliento",
+        "delirium hiperactivo con alucinaciones"
+      ],
+      "clinical_pearl": "El fenotipo hipoactivo es el más frecuente y el que más se confunde con depresión."
+    },
+    {
+      "id": "delirium_medical_trigger_infection_metabolic_or_anticholinergic",
+      "name": "Factor precipitante agudo identificable: infección, hipoxemia, deshidratación/Na+, retención urinaria, postoperatorio o fármaco deliriogénico (BZD/anticolinérgico/opioide)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031258",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "del_trig",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "narrative_phrases_es": [
+        "confusion aguda por infeccion urinaria o farmacos"
+      ],
+      "clinical_pearl": "La revisión de la medicación y búsqueda orgánica es el tratamiento etiológico real."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Lancet 2014: Identificar de inmediato causa médica/metabólica potencialmente letal (glucemia, SpO2, sepsis, retención urinaria, fármacos)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.2
+    },
+    "icu": {
+      "low": 0.15,
+      "high": 0.35
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 84.0,
+      "icu": 88.0,
+      "ward": 80.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.5,
+      "icu": 2.0,
+      "ward": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "delirium_acute_fluctuating_onset_hours_days",
+      "delirium_inattention_distractibility_cardinal"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "delirium_stat_rule_out_hypoxia_hypoglycemia_sepsis_retention",
+      "name": "Protocolo STAT Delirium Agudo: 1) SpO2 + Glucemia capilar + Signos vitales -> 2) Buscar infección/retención urinaria/Na+/K+/fármacos anticolinérgicos-BZD -> 3) Reorientación no farmacológica",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "delirium_acute_fluctuating_onset_hours_days",
+        "delirium_inattention_distractibility_cardinal"
+      ],
+      "reason_es": "El delirium es un síntoma de falla orgánica aguda; descartar hipoxemia, hipoglucemia y sepsis en los primeros minutos salva vidas.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cam_confusion_assessment_method_positive",
+      "name": "Algoritmo CAM (Confusion Assessment Method: Criterios 1 + 2 + [3 ó 4] — Estándar Validado de Cabecera)",
+      "category": "clinical_scale",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma diagnóstico de delirium con altísima sensibilidad (94%) y especificidad (89%).",
+      "expected_findings": "CAM positivo (1 y 2 obligatorios + 3 o 4).",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "del_cam",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "LANCET_DELIRIUM_2014"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Algoritmo CAM positivo (Delirium confirmado)",
+          "phrases": [
+            "cam positivo delirium",
+            "confusion assessment method positivo"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Algoritmo CAM negativo (sin inatención aguda)",
+          "phrases": [
+            "cam negativo sin delirium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delirium_organic_precipitant_lab_ecg_bladder_workup",
+      "name": "Batería Etiológica de Delirium: Glucemia, Oximetría, Electrolitos (Na+/Ca2+), Creatinina, Hemograma, Uroanálisis/Rx tórax, ECG (QTc!) y Ecografía Vesical",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica precipitantes reversibles y verifica QTc antes de cualquier antipsicótico.",
+      "expected_findings": "Detecta hiponatremia, infección, hipoxemia, retención urinaria o QTc prolongado.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2951-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "del_workup",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "LANCET_DELIRIUM_2014"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "qtc_ms",
+        "egfr_ml_min"
+      ]
+    },
+    {
+      "id": "delirium_head_ct_if_focal_trauma_or_anticoagulated",
+      "name": "TC Craneal sin contraste (SOLO si focalidad neurológica, caída/trauma reciente, anticoagulación o causa no aclarada)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Excluye hematoma subdural o ACV agudo en pacientes de riesgo.",
+      "expected_findings": "Sin sangrado ni masa aguda.",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 2.2
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Inouye_Lancet_Delirium_2014",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "del_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "LANCET_DELIRIUM_2014"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "cam_delirium_diagnostic_algorithm",
+      "name": "Algoritmo Diagnóstico CAM de Delirium (Inouye)",
+      "source_guideline_ref": "LANCET_DELIRIUM_2014",
+      "criteria_type": "additive_score",
+      "summary": "Inicio agudo fluctuante + Inatención + (Pensamiento desorganizado o Conciencia alterada).",
+      "items": [
+        {
+          "id": "del_c_onset",
+          "label": "Inicio agudo y curso fluctuante (+2 pts)",
+          "group": "del",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "delirium_acute_fluctuating_onset_hours_days",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "delirium_acute_fluctuating_onset_hours_days",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "del_c_attn",
+          "label": "Inatención cardinal (+2 pts)",
+          "group": "del",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "delirium_inattention_distractibility_cardinal",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "delirium_inattention_distractibility_cardinal",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "DELIRIUM_CONFIRMED_CAM",
+          "label": "Delirium Confirmado (4 pts) — Tratar causa orgánica + Medidas no farmacológicas + Deprescribir BZD/anticolinérgicos",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Búsqueda orgánica + protocolo HELP no farmacológico; antipsicótico solo si agitación peligrosa."
+        },
+        {
+          "classification": "DELIRIUM_POSSIBLE",
+          "label": "Sospecha de Delirium (2 pts) — Aplicar CAM completo",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evaluar inatención y basal familiar."
+        },
+        {
+          "classification": "NO_DELIRIUM",
+          "label": "Sin criterios de delirium (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar demencia basal o trastorno del ánimo."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Estancia prolongada, caídas, broncoaspiración, institucionalización, deterioro cognitivo acelerado y aumento de mortalidad.",
+    "expected_course_treated": "Resolución gradual en días tras corregir precipitantes y retirar fármacos deliriogénicos.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Causa orgánica en tratamiento, retirada de fármacos deliriogénicos y mejoría del ciclo sueño-vigilia.",
+        "action_if_no_response": "Reevaluar infección oculta, dolor no controlado, abstinencia de alcohol/BZD o hematoma subdural."
+      },
+      {
+        "timeframe": "Al alta",
+        "expected_markers": "Suspensión obligatoria de cualquier antipsicótico iniciado temporalmente en sala (NO dejar crónico!).",
+        "action_if_no_response": "Seguimiento geriátrico/cognitivo ambulatorio a 1–3 meses."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Delirium hipoactivo (más frecuente y subdiagnosticado)",
+      "Delirium hiperactivo agitado",
+      "Delirium mixto"
+    ],
+    "complications": [
+      {
+        "name": "Caídas con fractura de cadera y broncoaspiración",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Evitar sujeciones físicas y sondas innecesarias."
+      },
+      {
+        "name": "Prolongación QTc / Torsades de Pointes por antipsicóticos",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Controlar ECG/QTc (<500 ms) y K+/Mg2+ antes de Haloperidol o Quetiapina!"
+      }
+    ],
+    "prognosis": "Variable según reserva cognitiva y rapidez de corrección etiológica.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo delirium agudo de novo requiere evaluación urgente hospitalaria para descartar causa orgánica grave"
+    ],
+    "follow_up_and_monitoring": "Evaluación CAM por turno, conciliación medicamentosa y valoración cognitiva post-alta."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "delirium_nonpharm_and_rescue_antipsychotic",
+      "scenario_label": "Delirium — Manejo Etiológico/No Farmacológico + Antipsicótico Mínimo SOLO si Agitación Peligrosa",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con delirium agudo (NO por abstinencia alcohólica)",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "delirium_1L_haloperidol_low_dose_rescue_only",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (SOLO tras medidas no farmacológicas si riesgo físico grave y sin Parkinson/QTc largo): Haloperidol 0.5–1 mg VO/IM/IV dosis mínima PRN",
+          "selection_criteria": "Reservado exclusivamente para agitación severa con riesgo para el paciente o el equipo tras corregir causa orgánica; EVITAR en Parkinson/Lewy y QTc >500 ms!",
+          "non_pharmacological_measures": [
+            "PRIMERA MEDIDA OBLIGATORIA (HELP): reorientación verbal, gafas/audífonos, presencia familiar, iluminación diurna, sueño nocturno sin interrupciones, retirar sondas y movilizar precozmente",
+            "Suspender benzodiacepinas, anticolinérgicos, antihistamínicos de 1.ª generación y opioides innecesarios"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "LANCET_DELIRIUM_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Intervención multicomponente no farmacológica de 1.ª elección; antipsicótico a mínima dosis y menor duración solo si agitación peligrosa."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Haloperidol (dosis geriátrica mínima PRN — SOLO agitación peligrosa)",
+              "inn_en": "haloperidol",
+              "drug_class": "Antipsicótico de 1.ª generación",
+              "rxcui": "5093",
+              "atc": [
+                "N05AD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "0.5 mg VO/IM dosis inicial baja en ancianos",
+                "maintenance_dose": "0.5–1 mg PRN (máx 2–3 mg/24 h; suspender apenas ceda agitación — NO en Parkinson/Lewy!)",
+                "route": "oral",
+                "frequency_label": "PRN mínima duración",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "1–3 días máximo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Dosis inicial <=0.5 mg; vigilar QTc y extrapiramidalismo!",
+                  "pregnancy_lactation": "Evitar."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc en ECG (<500 ms), K+/Mg2+, rigidez extrapiramidal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "delirium_severe_agitation_rescue",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "delirium_2L_quetiapine_low_dose_parkinson_lewy",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Enfermedad de Parkinson o Demencia por Cuerpos de Lewy (Haloperidol Contraindicado!): Quetiapina 12.5–25 mg VO dosis mínima",
+          "selection_criteria": "Agitación severa en pacientes con parkinsonismo o cuerpos de Lewy donde los antipsicóticos típicos causan rigidez grave.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "LANCET_DELIRIUM_2014",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Low",
+              "section_or_note": "Quetiapina a muy baja dosis como alternativa con menor bloqueo D2 en parkinsonismo/Lewy."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Quetiapina VO (dosis mínima en Parkinson/Lewy)",
+              "inn_en": "quetiapine",
+              "drug_class": "Antipsicótico atípico",
+              "rxcui": "51272",
+              "atc": [
+                "N05AH04"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "12.5 mg VO",
+                "maintenance_dose": "12.5–25 mg VO PRN nocturno (suspender al alta!)",
+                "route": "oral",
+                "frequency_label": "PRN c/12–24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "1–5 días máximo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Iniciar 12.5 mg.",
+                  "elderly_frail": "Vigilar hipotensión ortostática y QTc.",
+                  "pregnancy_lactation": "Evitar."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc, PA ortostática, somnolencia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "quetiapine",
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "delirium_parkinson_lewy_rescue",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DELIRIUM_BENZODIAZEPINES_OPIOIDS_WORSEN_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N05CD",
+        "N02A"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "OPIOID"
+      ],
+      "message": "CONTRAINDICADO en Delirium No Alcohólico (Lancet 2014): las benzodiacepinas y opioides (fentanilo) precipitan y prolongan el delirium y elevan caídas/mortalidad — usar benzodiacepinas ÚNICAMENTE si el origen es abstinencia alcohólica/BZD!",
+      "guideline_ref": "LANCET_DELIRIUM_2014"
+    },
+    {
+      "id": "DXGR_DELIRIUM_QT_PROLONGATION_CLARITHRO_AMIO_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA09"
+      ],
+      "trigger_rx_tags": [
+        "QT_PROLONGING"
+      ],
+      "message": "Alerta QTc PASCAL-Rx: combinar antipsicóticos de rescate (Haloperidol/Quetiapina) con Amiodarona, Claritromicina u Ondansetrón dispara el riesgo de Torsades de Pointes — vigilar QTc <500 ms y corregir K+/Mg2+!",
+      "guideline_ref": "LANCET_DELIRIUM_2014"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "LANCET_DELIRIUM_2014"
+    },
+    {
+      "type": "PMID",
+      "id": "23992774",
+      "note": "Inouye, Westendorp, Saczynski. Delirium in elderly people (Lancet 2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "6D70"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "dd472467358659bb",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}
