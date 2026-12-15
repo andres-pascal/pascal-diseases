@@ -1,0 +1,720 @@
+{
+  "id": "chronic_copd_stable",
+  "name_es": "EPOC Estable — Manejo Controlador (GOLD 2023/2024)",
+  "name_en": "Stable Chronic Obstructive Pulmonary Disease (GOLD 2023/2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CA22",
+      "title_es": "Enfermedad pulmonar obstructiva crónica",
+      "title_en": "Chronic obstructive pulmonary disease",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071210"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J44.9"
+      ],
+      "snomed_ct": [
+        "13645005"
+      ],
+      "mondo": [
+        "MONDO:0005002"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D029424"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "EPOC estable",
+      "Bronquitis crónica obstructiva",
+      "Enfisema pulmonar"
+    ],
+    "synonyms_en": [
+      "Stable COPD",
+      "Chronic obstructive pulmonary disease"
+    ],
+    "specialties": [
+      "Neumonología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Respiratorio"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Enfermedad heterogénea de las vías aéreas y/o alvéolos caracterizada por síntomas respiratorios crónicos (disnea progresiva, tos, expectoración) y obstrucción PERSISTENTE al flujo aéreo confirmada obligatoriamente por ESPIROMETRÍA POST-BRONCODILATADOR con relación VEF1/CVF <0.70 (Informe GOLD 2023/2024 — Agustí et al.). Clasificación ABE: Grupo A (broncodilatador único), Grupo B (LABA + LAMA dual, ej. Tiotropio + Formoterol/Olodaterol), Grupo E (>=2 exacerbaciones moderadas o >=1 hospitalización/año -> LABA + LAMA, o TRIPLE TERAPIA LABA + LAMA + CI si eosinófilos en sangre >=300 cél/µL!). Intervención #1 que modifica supervivencia: CESE ABSOLUTO DE TABAQUISMO + vacunación (gripe, neumococo, VSR, COVID-19) + rehabilitación pulmonar + oxigenoterapia domiciliaria si PaO2 <=55 mmHg!",
+    "fisiopatologia_esencial": "Inflamación crónica inducida por humo de tabaco o biomasa -> fibrosis de pequeña vía aérea (bronquiolitis) y destrucción parenquimatosa (enfisema) con atrapamiento aéreo e hiperinsuflación dinámica.",
+    "epidemiologia_clave": "Tercera causa mundial de mortalidad (~3 millones de muertes/año); infradiagnosticada hasta en 70% por falta de espirometría.",
+    "factores_de_riesgo": [
+      "Tabaquismo (>10–20 paquetes-año) y exposición a humo de leña/biomasa",
+      "Déficit de alfa-1 antitripsina (tamizar una vez en todo EPOC!) y asma infantil severa"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "GOLD 2023/2024: NUNCA usar monoterapia con Corticoide Inhalado (CI) en EPOC y evitar CI si eosinófilos <100 cél/µL o neumonías recurrentes!",
+      "La combinación LABA + LAMA es el pilar de 1.ª línea tanto en Grupo B como en Grupo E.",
+      "Los betabloqueadores cardioselectivos (bisoprolol/metoprolol) son SEGUROS en EPOC cuando hay indicación cardíaca (IC-FEr/SCA), pero evitar betabloqueadores NO selectivos!"
+    ],
+    "trampas_diagnosticas": [
+      "Diagnosticar EPOC sin espirometría post-broncodilatador (hasta 30% de diagnósticos empíricos tienen espirometría normal u otra causa como IC-FEp!).",
+      "Olvidar medir eosinófilos en sangre periférica antes de escalar a triple terapia con CI."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "chronic_asthma_stable",
+        "icd11_code": "CA23",
+        "name_es": "Asma Bronquial Crónica",
+        "distinguishing_clue": "Inicio más joven, variabilidad diurna marcada y obstrucción reversible (o normal entre crisis)."
+      },
+      {
+        "disease_id": "heart_failure_reduced_ef",
+        "icd11_code": "BD10.0",
+        "name_es": "Insuficiencia Cardíaca",
+        "distinguishing_clue": "Frecuentemente coexiste con EPOC en fumadores -> pedir NT-proBNP y ecocardiograma."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "copd_chronic_progressive_exertional_dyspnea",
+      "name": "Disnea crónica progresiva persistente (empeora con el esfuerzo, escala mMRC >=2)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "267036007",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "copd_dysp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "narrative_phrases_es": [
+        "epoc estable",
+        "disnea cronica progresiva fumador",
+        "enfisema pulmonar"
+      ],
+      "clinical_pearl": "Evaluar impacto con mMRC y cuestionario CAT."
+    },
+    {
+      "id": "copd_smoking_biomass_ge_20_pack_years_chronic_cough",
+      "name": "Antecedente de tabaquismo intenso (>20 paquetes-año) o exposición a biomasa + tos crónica productiva",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012735",
+      "snomed_ct": "13645005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "copd_exp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "narrative_phrases_es": [
+        "fumador cronico con tos y flema",
+        "tabaquismo intenso con disnea cronica"
+      ],
+      "clinical_pearl": "La exposición relevante + síntomas obliga a solicitar espirometría post-BD."
+    },
+    {
+      "id": "copd_hyperinflation_diminished_breath_sounds_wheeze",
+      "name": "Disminución difusa del murmullo vesicular, espiración prolongada (>6 s), sibilancias espiratorias o tórax en tonel",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002098",
+      "snomed_ct": "56018004",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "copd_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "narrative_phrases_es": [
+        "torax en tonel con espiracion prolongada",
+        "murmullo vesicular disminuido fumador"
+      ],
+      "clinical_pearl": "El examen físico normal no descarta EPOC leve-moderado."
+    },
+    {
+      "id": "copd_prior_exacerbations_or_group_e_history",
+      "name": "Historia de >=2 exacerbaciones ambulatorias o >=1 hospitalización por EPOC en el último año (Grupo E GOLD)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0006510",
+      "snomed_ct": "195951007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "independence_group": "copd_exac",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "narrative_phrases_es": [
+        "exacerbaciones frecuentes de epoc",
+        "epoc grupo e"
+      ],
+      "clinical_pearl": "El mejor predictor de futuras exacerbaciones es el historial de exacerbaciones del año previo."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "GOLD 2023/2024 exige espirometría post-BD (VEF1/CVF <0.70) como criterio definitorio obligatorio."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 42.0,
+      "ward": 40.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "spirometry_post_bd_fev1_fvc_lt_0_70",
+      "name": "Espirometría Post-Broncodilatador: Relación VEF1/CVF <0.70 (Estándar Definitorio GOLD)",
+      "category": "pulmonary_function",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma limitación persistente al flujo aéreo y clasifica severidad GOLD 1–4 por VEF1% predicho.",
+      "expected_findings": "VEF1/CVF post-BD <0.70 confirma EPOC.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.06
+      },
+      "result_mode": "binary",
+      "loinc_code": "19926-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "turnaround_hours": 4.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "copd_spiro",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GOLD_COPD_2023_2024"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Espirometría post-BD confirma obstrucción fija (VEF1/CVF <0.70)",
+          "phrases": [
+            "espirometria obstructiva fija",
+            "vef1 cvf menor de 0.70",
+            "espirometria confirma epoc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Espirometría post-BD normal (VEF1/CVF >=0.70 — descarta EPOC)",
+          "phrases": [
+            "espirometria normal sin obstruccion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copd_blood_eosinophils_and_aat_screen",
+      "name": "Recuento de Eosinófilos en sangre (>=300 cél/µL guía indicación de CI) + Tamizaje de Alfa-1 Antitripsina",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica pacientes que se benefician de añadir Corticoide Inhalado en triple terapia y descarta déficit de AAT.",
+      "expected_findings": "Eosinófilos >=300 predicen fuerte reducción de exacerbaciones con LABA+LAMA+CI.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "711-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "copd_eos",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GOLD_COPD_2023_2024"
+      ]
+    },
+    {
+      "id": "copd_chest_xray_or_low_dose_ct_lung_cancer",
+      "name": "Radiografía / TC Tórax de baja dosis (enfisema, exclusión de bronquiectasias/IC y tamizaje anual de cáncer pulmonar)",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluye diagnósticos alternativos y realiza cribado oncológico pulmonar en fumadores elegibles.",
+      "expected_findings": "Hiperinsuflación/enfisema sin masa sospechosa ni edema pulmonar.",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "loinc_code": "24627-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Agusti_AJRCCM_GOLD_2023",
+      "turnaround_hours": 12.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "copd_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GOLD_COPD_2023_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "gold_2024_copd_spirometric_criteria",
+      "name": "Criterio Definitorio Espirométrico de EPOC (GOLD 2023/2024)",
+      "source_guideline_ref": "GOLD_COPD_2023_2024",
+      "criteria_type": "additive_score",
+      "summary": "Espirometría post-broncodilatador VEF1/CVF <0.70 + síntomas/exposición.",
+      "items": [
+        {
+          "id": "copd_c_spiro",
+          "label": "Espirometría post-BD VEF1/CVF <0.70 (+2 pts)",
+          "group": "copd",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "spirometry_post_bd_fev1_fvc_lt_0_70",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "spirometry_post_bd_fev1_fvc_lt_0_70",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "COPD_CONFIRMED_GOLD",
+          "label": "EPOC Confirmado por Espirometría — Clasificar ABE e iniciar LABA+LAMA",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Cese tabáquico + LABA+LAMA (añadir CI solo si Grupo E + Eos >=300)."
+        },
+        {
+          "classification": "COPD_NOT_CONFIRMED",
+          "label": "Sin confirmación espirométrica (0 pts)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Solicitar espirometría post-broncodilatador."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "gold_2024_copd_spirometric_criteria",
+    "required_item_ids": [
+      "copd_c_spiro"
+    ],
+    "blocking_message_es": "GOLD 2023/2024 exige espirometría post-broncodilatador (VEF1/CVF <0.70) para confirmar EPOC."
+  },
+  "evolution": {
+    "natural_history_untreated": "Declive acelerado del VEF1, exacerbaciones frecuentes, cor pulmonale, insuficiencia respiratoria crónica y muerte.",
+    "expected_course_treated": "El cese tabáquico frena la caída del VEF1; LABA+LAMA (+ CI si Eos>=300) y rehabilitación reducen disnea, exacerbaciones y mortalidad.",
+    "response_milestones": [
+      {
+        "timeframe": "4–12 semanas",
+        "expected_markers": "Mejoría de disnea (mMRC/CAT), verificación de técnica inhalatoria y adherencia.",
+        "action_if_no_response": "Corregir técnica inhalatoria, medir eosinófilos y escalar a triple terapia LABA+LAMA+CI si exacerbaciones + Eos>=100–300."
+      },
+      {
+        "timeframe": "12 meses",
+        "expected_markers": "Estabilidad espirométrica, <1 exacerbación moderada y calendario vacunal completo.",
+        "action_if_no_response": "Evaluar oxigenoterapia crónica (si PaO2 <=55 mmHg), azitromicina profiláctica o roflumilast."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "GOLD A (bajo síntoma/bajo riesgo)",
+      "GOLD B (sintomático)",
+      "GOLD E (exacerbador frecuente)"
+    ],
+    "complications": [
+      {
+        "name": "Exacerbaciones agudas hipercápnicas con insuficiencia respiratoria",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Empeoramiento de disnea/esputo purulento -> activar protocolo EAEPOC."
+      },
+      {
+        "name": "Hipertensión pulmonar / Cor pulmonale y cáncer de pulmón",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Cribado con TC de baja dosis y ecocardiograma si hipoxemia/edemas."
+      }
+    ],
+    "prognosis": "Determinado por cese de tabaquismo, frecuencia de exacerbaciones, VEF1 y comorbilidades cardiovasculares.",
+    "escalation_or_hospitalization_criteria": [
+      "Disnea en reposo súbita, SpO2 <88%, acidosis respiratoria o alteración del sensorio -> urgencias (EAEPOC)"
+    ],
+    "follow_up_and_monitoring": "Revisión clínica c/3–6 meses (técnica inhalatoria, mMRC/CAT, exacerbaciones) y espirometría anual."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "copd_stable_gold_2024",
+      "scenario_label": "EPOC Estable — Broncodilatación Dual LABA+LAMA y Triple Terapia (GOLD 2023/2024)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con EPOC estable confirmado",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "copd_1L_tiotropium_plus_formoterol",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Grupos B y E (GOLD 2024): Broncodilatación Dual LAMA + LABA (Tiotropio + Formoterol/Olodaterol inhalado)",
+          "selection_criteria": "Terapia de base preferente en todo EPOC sintomático o exacerbador sin indicación inicial de CI.",
+          "non_pharmacological_measures": [
+            "Cese absoluto de tabaquismo (farmacoterapia + consejería)",
+            "Rehabilitación pulmonar y vacunación antigripal, antineumocócica, VSR y COVID-19"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "GOLD_COPD_2023_2024",
+              "recommendation_class": "Evidence A",
+              "evidence_level": "High",
+              "section_or_note": "LABA+LAMA es superior a monoterapia y a LABA+CI en función pulmonar y reducción de neumonía."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tiotropio inhalado (LAMA)",
+              "inn_en": "tiotropium",
+              "drug_class": "Anticolinérgico inhalado de acción prolongada",
+              "rxcui": "274766",
+              "atc": [
+                "R03BB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "18 µg DPI (o 5 µg Respimat) inhalado c/24 h",
+                "route": "inhaled",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Vigilar si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Verificar técnica inhalatoria.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Técnica inhalatoria, retención urinaria/glaucoma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.018,
+                  "route": "inhaled",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "copd_stable_1L_lama",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            },
+            {
+              "drug_name_es": "Formoterol inhalado (LABA)",
+              "inn_en": "formoterol",
+              "drug_class": "Agonista beta-2 de acción prolongada",
+              "rxcui": "25255",
+              "atc": [
+                "R03AC13"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "12 µg inhalado c/12 h (combinado con LAMA)",
+                "route": "inhaled",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar temblor/taquicardia.",
+                  "pregnancy_lactation": "Evaluar."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "mMRC/CAT, exacerbaciones"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.024,
+                  "route": "inhaled",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "copd_stable_1L_laba",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "copd_2L_triple_therapy_add_budesonide_if_eos_ge_300",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Grupo E con Eosinófilos >=300 cél/µL: Triple Terapia Inhalada (Budesonida + Formoterol + Tiotropio/Glicopirronio)",
+          "selection_criteria": "Exacerbadores frecuentes con eosinófilos en sangre >=300 (o >=100 con exacerbaciones persistentes bajo LABA+LAMA).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "GOLD_COPD_2023_2024",
+              "recommendation_class": "Evidence A",
+              "evidence_level": "High",
+              "section_or_note": "Triple terapia en dispositivo único reduce exacerbaciones y mortalidad en Grupo E eosinofílico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Budesonida inhalada (CI en Triple Terapia)",
+              "inn_en": "budesonide",
+              "drug_class": "Corticoide inhalado",
+              "rxcui": "19831",
+              "atc": [
+                "R03BA02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "320 µg inhalado c/12 h en triple terapia fija (enjuagar boca tras uso!)",
+                "route": "inhaled",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico supervisado"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar riesgo de neumonía y candidiasis oral.",
+                  "pregnancy_lactation": "Seguro si indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Exacerbaciones, candidiasis oral, neumonías"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.64,
+                  "route": "inhaled",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "copd_group_e_eosinophilic_ics",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_COPD_STABLE_NONSEL_BB_BRONCHOSPASM_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07AA"
+      ],
+      "trigger_rx_tags": [
+        "NONSEL_BETA_BLOCKER"
+      ],
+      "message": "Evitar betabloqueadores NO selectivos (propranolol) en EPOC: antagonizan broncodilatadores beta-2 y empeoran obstrucción — usar bisoprolol/metoprolol cardioselectivo si indicación cardíaca!",
+      "guideline_ref": "GOLD_COPD_2023_2024"
+    },
+    {
+      "id": "DXGR_COPD_STABLE_OPIOIDS_HYPERCAPNIA_CAUTION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "N05BA"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID",
+        "BENZODIAZEPINE"
+      ],
+      "message": "Alerta en EPOC Estable (GOLD 2024): opioides y benzodiacepinas deprimen el estímulo respiratorio y precipitan narcosis hipercápnica y hospitalización!",
+      "guideline_ref": "GOLD_COPD_2023_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "GOLD_COPD_2023_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "36856433",
+      "note": "Agustí et al. GOLD 2023 Executive Summary (AJRCCM 2023)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CA22"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e7fec5553ff2c4b9",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

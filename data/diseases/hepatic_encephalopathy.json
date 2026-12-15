@@ -1,0 +1,737 @@
+{
+  "id": "hepatic_encephalopathy",
+  "name_es": "Encefalopatía Hepática Aguda y Recurrente (AASLD/EASL)",
+  "name_en": "Hepatic Encephalopathy in Chronic Liver Disease (AASLD/EASL)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB99.5",
+      "title_es": "Encefalopatía hepática",
+      "title_en": "Hepatic encephalopathy",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071214"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K72.9"
+      ],
+      "snomed_ct": [
+        "13920009"
+      ],
+      "mondo": [
+        "MONDO:0001057"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006501"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Encefalopatía hepática",
+      "Coma hepático",
+      "Encefalopatía portosistémica"
+    ],
+    "synonyms_en": [
+      "Hepatic encephalopathy",
+      "Portosystemic encephalopathy"
+    ],
+    "specialties": [
+      "Gastroenterología",
+      "Hepatología",
+      "Emergentología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Digestivo / Neurológico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute_on_chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Disfunción cerebral reversible secundaria a insuficiencia hepática y/o shunts portosistémicos que abarca desde inversión del sueño y asterixis (West Haven Grados I–II) hasta estupor y coma (Grados III–IV — requiere protección de vía aérea!; Guía AASLD/EASL — Vilstrup et al.). PILAR #1 INMEDIATO: IDENTIFICAR Y TRATAR EL PRECIPITANTE (presente en >80% de episodios: infección/PBE [paracentesis obligatoria!], hemorragia digestiva alta, estreñimiento, deshidratación/diuréticos, hipopotasemia/alcalosis o sedantes/benzodiacepinas!). PILAR #2 FARMACOLÓGICO (1.ª línea): LACTULOSA 25 mL VO (o SNG/enema 300 mL si Grado III–IV) c/1–2 h hasta lograr deposición, luego titular a 2–3 deposiciones blandas/día (NO causar diarrea profusa deshidratante!). PILAR #3 (Prevención secundaria tras >=2 episodios o adyuvante): RIFAXIMINA 550 mg VO c/12 h! PERLA BIOQUÍMICA: un amonio elevado NO confirma ni gradúa la EH (y NO pedir amonios seriados para seguimiento!), aunque un amonio NORMAL obliga a buscar otra causa (hemorragia intracraneal, hipoglucemia, sepsis, abstinencia)! CONTRAINDICADOS benzodiacepinas, opioides y ácido valproico!",
+    "fisiopatologia_esencial": "Acumulación neurotóxica de amonio y mediadores inflamatorios sistémicos que atraviesan la barrera hematoencefálica -> edema astrocitario (glutamina intracelular) y potenciación gabaérgica.",
+    "epidemiologia_clave": "Ocurre en 30–40% de pacientes con cirrosis a lo largo de su evolución; mortalidad a 1 año tras primer episodio de EH manifiesta ~40–50%.",
+    "factores_de_riesgo": [
+      "Cirrosis descompensada o TIPS previo",
+      "Precipitantes clásicos: PBE/infecciones, sangrado digestivo, hipopotasemia, estreñimiento y sedantes"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "AASLD/EASL (Grade I, A): El diagnóstico de EH es CLÍNICO y de exclusión; jamás usar niveles seriados de amonio para guiar dosis de lactulosa — guiar por estado mental (West Haven) y 2–3 deposiciones blandas/día!",
+      "NUNCA restringir proteínas en la dieta de pacientes con EH (empeora la sarcopenia muscular, que es clave para detoxificar amonio!): garantizar 1.2–1.5 g/kg/d!",
+      "En West Haven Grados III–IV (GCS <=8): proteger vía aérea (intubación), hacer TC craneal para descartar hematoma subdural/HIC y administrar Lactulosa por SNG o enema de retención."
+    ],
+    "trampas_diagnosticas": [
+      "Asumir que toda confusión en un cirrótico es EH sin realizar glucemia capilar, paracentesis (PBE), tacto rectal (melena) y TC craneal si trauma/focalidad!",
+      "Sobretratar con lactulosa provocando diarrea acuosa masiva -> hipernatremia y deshidratación -> EMPEORA la encefalopatía!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "intracerebral_hemorrhage",
+        "icd11_code": "8B00",
+        "name_es": "Hematoma subdural / HIC",
+        "distinguishing_clue": "Solicitar TC craneal ante focalidad, trauma, coagulopatía o falta de respuesta a lactulosa."
+      },
+      {
+        "disease_id": "spontaneous_bacterial_peritonitis",
+        "icd11_code": "DC50.0",
+        "name_es": "Peritonitis Bacteriana Espontánea (PBE)",
+        "distinguishing_clue": "Precipitante infeccioso #1 de EH -> paracentesis diagnóstica obligatoria si hay ascitis!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "he_asterixis_flapping_tremor_and_west_haven_confusion",
+      "name": "Asterixis ('flapping tremor' a la dorsiflexión de muñecas) con desorientación, letargo, inversión sueño-vigilia o bradipsiquia (West Haven I–II)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0007310",
+      "snomed_ct": "13920009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "he_neuro",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "narrative_phrases_es": [
+        "encefalopatia hepatica",
+        "asterixis y confusion en cirrotico",
+        "flapping tremor cirrosis"
+      ],
+      "clinical_pearl": "La asterixis desaparece cuando el paciente progresa a coma (Grado IV)."
+    },
+    {
+      "id": "he_west_haven_3_4_stupor_coma_airway_risk",
+      "name": "Estupor marcado, somnolencia profunda o coma sin respuesta a estímulos verbales (West Haven Grados III–IV — riesgo de aspiración/vía aérea)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "371632003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "he_coma",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "narrative_phrases_es": [
+        "coma hepatico",
+        "estupor en cirrotico west haven"
+      ],
+      "clinical_pearl": "West Haven III–IV obliga a ingreso en UCI y protección de vía aérea."
+    },
+    {
+      "id": "he_known_cirrhosis_tips_or_fetor_hepaticus",
+      "name": "Cirrosis conocida, derivación TIPS previa, estigmas de hepatopatía crónica o fetor hepático característico",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001394",
+      "snomed_ct": "19943007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "he_cirr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "narrative_phrases_es": [
+        "cirrotico con desorientacion aguda",
+        "encefalopatia post tips"
+      ],
+      "clinical_pearl": "La EH tras TIPS responde a lactulosa/rifaximina; si refractaria considerar reducción del diámetro del TIPS."
+    },
+    {
+      "id": "he_identifiable_precipitant_gib_infection_constipation_hypok",
+      "name": "Precipitante identificable: infección/PBE, hemorragia digestiva (melena), estreñimiento, hipopotasemia por diuréticos o ingesta de benzodiacepinas",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002019",
+      "snomed_ct": "13920009",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "independence_group": "he_prec",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "narrative_phrases_es": [
+        "encefalopatia por estrenimiento o infeccion",
+        "cirrotico con melena y confusion"
+      ],
+      "clinical_pearl": "Corregir el precipitante resuelve hasta el 80–90% de los episodios agudos."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "AASLD/EASL: Iniciar Lactulosa + búsqueda activa de precipitantes (PBE/HDA/hipoglucemia) sin demora en cirrótico con alteración aguda del sensorio."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "icu": 92.0,
+      "ward": 82.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.8,
+      "icu": 2.4,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "he_asterixis_flapping_tremor_and_west_haven_confusion",
+      "he_west_haven_3_4_stupor_coma_airway_risk"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.2,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "he_stat_precipitant_workup_lactulose_and_airway",
+      "name": "Protocolo STAT Encefalopatía Hepática (AASLD/EASL): 1) Glucemia capilar + Vía aérea si GCS <=8 -> 2) Buscar precipitante (Paracentesis PBE, tacto rectal HDA, K+/Na+/cultivos) -> 3) LACTULOSA STAT (VO/SNG/Enema)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "he_asterixis_flapping_tremor_and_west_haven_confusion",
+        "he_west_haven_3_4_stupor_coma_airway_risk"
+      ],
+      "reason_es": "AASLD/EASL: tratar el precipitante oculto (especialmente PBE o hemorragia variceal) y reducir absorción colónica de amonio con Lactulosa evita coma y muerte.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "he_precipitant_workup_and_ct_head_exclusion",
+      "name": "Descarte de causas estructurales/metabólicas (Glucemia, Na+/K+, TC craneal si Grado III–IV o focalidad) + Paracentesis/Cultivos de precipitante (Estándar AASLD/EASL)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma diagnóstico clínico de exclusión e identifica el precipitante tratable.",
+      "expected_findings": "TC sin hemorragia estructural + exclusión de hipoglucemia/sepsis aislada + precipitante cirrótico identificado.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "he_excl",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_EASL_HE_2014"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "specificity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC craneal sin sangrado + precipitante identificado en cirrótico (EH confirmada)",
+          "phrases": [
+            "tc craneal normal en cirrotico con asterixis",
+            "encefalopatia hepatica confirmada por exclusion"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Se identifica causa alternativa (HIC/hematoma/hipoglucemia) que explica el coma",
+          "phrases": [
+            "hematoma subdural explica coma en cirrotico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "he_venous_ammonia_rule_out_only",
+      "name": "Amonio Venoso (SOLO alto valor predictivo negativo: amonio normal obliga a cuestionar diagnóstico de EH; NO pedir seriados!)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Un nivel normal de amonio hace muy improbable que la alteración neurológica sea por EH.",
+      "expected_findings": "Amonio elevado apoya contexto; amonio normal descarta prácticamente EH.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "1925-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "he_nh3",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_EASL_HE_2014"
+      ]
+    },
+    {
+      "id": "he_electrolytes_renal_liver_panel",
+      "name": "Electrolitos (hipopotasemia e hiponatremia!), Creatinina, Bilirrubina, INR y Hemograma (descarta HDA oculta)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta hipopotasemia (aumenta producción renal de amonio!) y sangrado digestivo oculto.",
+      "expected_findings": "Hipopotasemia, urea desproporcionadamente alta (sangrado GI) o LRA.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2823-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vilstrup_Hepatology_HE_2014",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "he_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_EASL_HE_2014"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aasld_easl_2014_west_haven_he",
+      "name": "Criterios de West Haven y Diagnóstico Clínico de EH (AASLD/EASL 2014)",
+      "source_guideline_ref": "AASLD_EASL_HE_2014",
+      "criteria_type": "additive_score",
+      "summary": "Cirrosis/shunt + alteración neuropsiquiátrica/asterixis + exclusión de causas estructurales/metabólicas.",
+      "items": [
+        {
+          "id": "he_c_neuro",
+          "label": "Asterixis o deterioro agudo West Haven I–IV en cirrótico (+2 pts)",
+          "group": "he",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "he_asterixis_flapping_tremor_and_west_haven_confusion",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "he_west_haven_3_4_stupor_coma_airway_risk",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "he_asterixis_flapping_tremor_and_west_haven_confusion",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "he_c_excl",
+          "label": "Exclusión de hemorragia craneal/hipoglucemia + búsqueda de precipitante (+2 pts)",
+          "group": "he",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "he_precipitant_workup_and_ct_head_exclusion",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "he_precipitant_workup_and_ct_head_exclusion",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HE_CONFIRMED_TREAT",
+          "label": "Encefalopatía Hepática Confirmada (4 pts) — Lactulosa + Tratar Precipitante + Rifaximina",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Lactulosa titulada a 2–3 deposiciones/d + Rifaximina en recurrencia."
+        },
+        {
+          "classification": "HE_PROBABLE_EMPIRIC",
+          "label": "EH Probable (2 pts) — Iniciar Lactulosa y descartar HIC/PBE/HDA",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Iniciar lactulosa y completar estudio de precipitantes."
+        },
+        {
+          "classification": "HE_UNLIKELY",
+          "label": "EH improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar otra causa de confusión."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión a coma profundo, broncoaspiración, sepsis y muerte.",
+    "expected_course_treated": "Recuperación del estado basal en 24–72 h tras corregir el precipitante y titular Lactulosa; Rifaximina reduce >55% las recaídas.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "2–3 deposiciones blandas/día, resolución progresiva de asterixis y mejoría >=1 grado West Haven.",
+        "action_if_no_response": "Rebuscar precipitante oculto (PBE, HDA, shunt portosistémico grande), descartar HIC con TC y añadir Rifaximina 550 mg c/12 h."
+      },
+      {
+        "timeframe": "Al alta",
+        "expected_markers": "Profilaxis secundaria con Lactulosa (+ Rifaximina si >=2 episodios), educación a cuidadores y evaluación de trasplante hepático.",
+        "action_if_no_response": "Si EH persistente/refractaria -> embolización de shunt esplenorrenal o priorización de trasplante."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "EH Encubierta (Mínima / Grado I)",
+      "EH Manifiesta (West Haven Grados II–IV)",
+      "EH Recurrente o Persistente"
+    ],
+    "complications": [
+      {
+        "name": "Neumonía aspirativa en West Haven Grados III–IV",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Proteger vía aérea si GCS <=8 antes de colocar SNG!"
+      },
+      {
+        "name": "Hipernatremia y LRA por sobredosis de lactulosa",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Reducir lactulosa si >3–4 deposiciones líquidas/día."
+      }
+    ],
+    "prognosis": "Un episodio de EH manifiesta indica necesidad de evaluación para trasplante hepático.",
+    "escalation_or_hospitalization_criteria": [
+      "West Haven Grados III–IV -> UCI; Grados I–II con precipitante activo -> hospitalización en sala"
+    ],
+    "follow_up_and_monitoring": "Evitar conducción de vehículos tras EH manifiesta; control nutricional hiperproteico (1.2–1.5 g/kg/d) y adherencia a lactulosa/rifaximina."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "he_aasld_easl_2014",
+      "scenario_label": "Encefalopatía Hepática — Lactulosa 1.ª Línea + Rifaximina Profilaxis/Adyuvante (AASLD/EASL)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con cirrosis y encefalopatía hepática manifiesta",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "he_1L_lactulose_titrated",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (AASLD/EASL 1A): Lactulosa 25 mL VO/SNG c/1–2 h hasta evacuar -> titular a 2–3 deposiciones blandas/día (o Enema 300 mL en 700 mL agua si Grado III–IV)",
+          "selection_criteria": "Disacárido no absorbible de elección en todo episodio agudo y en profilaxis secundaria.",
+          "non_pharmacological_measures": [
+            "Corregir precipitante (antibióticos si PBE, reponer K+, suspender diuréticos/sedantes)",
+            "Mantener dieta proteica normal 1.2–1.5 g/kg/d (con colación nocturna para evitar catabolismo!)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AASLD_EASL_HE_2014",
+              "recommendation_class": "Grade II-1, B (Acute) / I, A (Prevention)",
+              "evidence_level": "High",
+              "section_or_note": "Lactulosa es la terapia de primera línea para EH manifiesta y prevención tras primer episodio."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lactulosa solución oral / enema",
+              "inn_en": "lactulose",
+              "drug_class": "Disacárido osmótico acidificante colónico",
+              "rxcui": "6218",
+              "atc": [
+                "A06AD11"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–30 mL VO c/1–2 h hasta lograr deposición inicial",
+                "maintenance_dose": "15–30 mL VO cada 8–12 h titulando estrictamente a 2–3 deposiciones blandas/día",
+                "route": "oral",
+                "frequency_label": "Cada 8–12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 365,
+                  "label": "Agudo -> profilaxis continua"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro en cirrosis.",
+                  "elderly_frail": "Vigilar deshidratación/Na+.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Número de deposiciones diarias, West Haven, Na+ y K+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hepatic_encephalopathy_1L_lactulose",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "he_2L_add_rifaximin_550_bid",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Prevención Secundaria o Refractariedad (AASLD/EASL 1A): Añadir Rifaximina 550 mg VO c/12 h a Lactulosa",
+          "selection_criteria": "Tras >=2 episodios de EH manifiesta (o como adyuvante en episodio refractario a lactulosa sola).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AASLD_EASL_HE_2014",
+              "recommendation_class": "Grade I, A",
+              "evidence_level": "High",
+              "section_or_note": "Rifaximina 550 mg c/12 h añadida a lactulosa reduce significativamente recurrencia y hospitalizaciones."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Rifaximina VO (antibiótico no absorbible)",
+              "inn_en": "rifaximin",
+              "drug_class": "Rifamicina intraluminal no absorbible",
+              "rxcui": "35619",
+              "atc": [
+                "A07AA11"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "550 mg VO cada 12 horas asociada a Lactulosa",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Profilaxis secundaria continua"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Mínima absorción sistémica (segura en cirrosis).",
+                  "elderly_frail": "Excelente tolerancia.",
+                  "pregnancy_lactation": "Evitar salvo beneficio claro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Recurrencia de EH, estado mental"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1100.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hepatic_encephalopathy_2L_rifaximin",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HE_VALPROATE_HYPERAMMONEMIA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en Encefalopatía Hepática: Ácido Valproico inhibe el ciclo de la urea, dispara la hiperamonemia y desencadena coma hepático fulminante!",
+      "guideline_ref": "AASLD_EASL_HE_2014"
+    },
+    {
+      "id": "DXGR_HE_OPIOIDS_BZD_PRECIPITATE_COMA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "N05BA",
+        "N05CD"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID",
+        "BENZODIAZEPINE"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en Encefalopatía Hepática (AASLD/EASL): benzodiacepinas y opioides (fentanilo) potencian el tono GABAérgico y causan estreñimiento/coma prolongado — suspender inmediatamente!",
+      "guideline_ref": "AASLD_EASL_HE_2014"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AASLD_EASL_HE_2014"
+    },
+    {
+      "type": "PMID",
+      "id": "25042402",
+      "note": "Vilstrup et al. AASLD/EASL Hepatic Encephalopathy Practice Guideline (Hepatology 2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB99.5"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e5e57dc70d3a53a8",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

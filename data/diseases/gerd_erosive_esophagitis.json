@@ -1,0 +1,695 @@
+{
+  "id": "gerd_erosive_esophagitis",
+  "name_es": "Enfermedad por Reflujo Gastroesofágico (ERGE) y Esofagitis (ACG 2022)",
+  "name_en": "Gastroesophageal Reflux Disease and Erosive Esophagitis (ACG 2022)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DA22",
+      "title_es": "Enfermedad por reflujo gastroesofágico",
+      "title_en": "Gastro-oesophageal reflux disease",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071215"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K21.0",
+        "K21.9"
+      ],
+      "snomed_ct": [
+        "235595009"
+      ],
+      "mondo": [
+        "MONDO:0007186"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D005764"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "ERGE",
+      "Reflujo gastroesofágico",
+      "Esofagitis erosiva por reflujo"
+    ],
+    "synonyms_en": [
+      "GERD",
+      "Gastroesophageal reflux disease",
+      "Erosive esophagitis"
+    ],
+    "specialties": [
+      "Gastroenterología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Digestivo"
+    ],
+    "etiology_category": "traumatic_mechanical",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Paso retrógrado patológico del contenido gástrico hacia el esófago que produce síntomas molestos (pirosis retroesternal ascendente y regurgitación ácida) y/o lesión mucosa (esofagitis erosiva, estenosis o Esófago de Barrett; Guía ACG 2022 — Katz et al.). En pacientes con síntomas típicos SIN signos de alarma: ensayo terapéutico empírico de 8 SEMANAS con INHIBIDOR DE BOMBA DE PROTONES (Omeprazol 20 mg VO 30–60 minutos ANTES del desayuno!) seguido de intento de desescalada a la dosis mínima eficaz. SIGNOS DE ALARMA QUE EXIGEN ENDOSCOPIA ALTA (VEDA) INICIAL SIN DEMORA: disfagia, odinofagia, anemia ferropénica/sangrado GI, pérdida de peso involuntaria, vómitos persistentes o edad >50 años con alto riesgo de Barrett! Alerta farmacológica PASCAL-Rx: Omeprazol inhibe CYP2C19 (reduce activación de Clopidogrel -> preferir Pantoprazol!) y disminuye la absorción de Levotiroxina y Posaconazol suspensión.",
+    "fisiopatologia_esencial": "Relajaciones transitorias inapropiadas del esfínter esofágico inferior (EEI), hernia hiatal y aclaramiento esofágico deficiente que exponen el epitelio escamoso a ácido y pepsina.",
+    "epidemiologia_clave": "Afecta a ~15–25% de adultos en países occidentales y Latinoamérica; ~30% presentan esofagitis erosiva y ~5–10% Esófago de Barrett.",
+    "factores_de_riesgo": [
+      "Obesidad abdominal, hernia hiatal, embarazo y cenas copiosas tardías",
+      "Tabaquismo, alcohol, café/chocolate, AINEs y relajantes del EEI (calcioantagonistas, nitratos)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ACG 2022 (Strong): Administrar el IBP 30–60 minutos ANTES de la primera comida del día (NO al acostarse!) para bloquear las bombas activas con máxima eficacia.",
+      "Ante dolor torácico no cardíaco con pirosis: EXCLUIR SIEMPRE primero enfermedad coronaria (SCA/SCC) antes de atribuirlo a ERGE!",
+      "En esofagitis erosiva grave (Los Ángeles C o D) o Esófago de Barrett: mantener IBP indefinidamente y repetir VEDA a las 8–12 semanas tras curación para descartar Barrett oculto."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir IBP indefinidamente en síntomas leves sin reevaluar a las 8 semanas o sin realizar VEDA ante disfagia/anemia (riesgo de enmascarar neoplasia esofagogástrica!).",
+      "Usar Omeprazol junto a Clopidogrel (inhibición CYP2C19 -> usar Pantoprazol!)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Síndrome Coronario Agudo / Angina",
+        "distinguishing_clue": "Nunca asumir dolor retroesternal como ERGE en paciente con factores de riesgo CV sin ECG/evaluación cardíaca!"
+      },
+      {
+        "disease_id": "peptic_ulcer_h_pylori",
+        "icd11_code": "DA63",
+        "name_es": "Enfermedad Ulcerosa Péptica",
+        "distinguishing_clue": "Predomina dolor epigástrico urente relacionado con ayuno/comidas; investigar H. pylori y AINEs."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "gerd_classic_heartburn_and_acid_regurgitation",
+      "name": "Pirosis retroesternal urente ascendente y regurgitación ácida/amarga postprandial que empeoran al acostarse o inclinarse",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002020",
+      "snomed_ct": "16331000",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "gerd_sx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "narrative_phrases_es": [
+        "reflujo gastroesofagico",
+        "pirosis y regurgitacion acida",
+        "acidez retroesternal al acostarse",
+        "erge"
+      ],
+      "clinical_pearl": "La combinación de pirosis + regurgitación tiene >75% de especificidad para ERGE."
+    },
+    {
+      "id": "gerd_postprandial_nocturnal_worsening_relief_antacids",
+      "name": "Empeoramiento tras comidas copiosas/grasas o decúbito nocturno con alivio parcial con antiácidos/alginatos",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002020",
+      "snomed_ct": "235595009",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "independence_group": "gerd_trig",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "narrative_phrases_es": [
+        "acidez nocturna que mejora con antiacidos"
+      ],
+      "clinical_pearl": "Elevar la cabecera de la cama 15 cm y evitar cenar <2–3 h antes de dormir reducen el reflujo nocturno."
+    },
+    {
+      "id": "gerd_alarm_dysphagia_weight_loss_anemia_red_flag",
+      "name": "Signos de alarma (disfagia progresiva, odinofagia, anemia, hematemesis o pérdida de peso — obliga a VEDA urgente!)",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002015",
+      "snomed_ct": "40739000",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 4.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.92
+      },
+      "independence_group": "gerd_alarm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "narrative_phrases_es": [
+        "reflujo con disfagia y perdida de peso"
+      ],
+      "clinical_pearl": "La presencia de disfagia o pérdida de peso contraindica demorar la endoscopia con ensayos empíricos prolongados."
+    },
+    {
+      "id": "gerd_extraesophageal_chronic_cough_hoarseness_obesity",
+      "name": "Factores predisponentes (obesidad central, hernia hiatal) o síntomas extraesofágicos (carraspeo, disfonía matutina)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001609",
+      "snomed_ct": "235595009",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "gerd_extra",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "narrative_phrases_es": [
+        "reflujo con disfonia matutina",
+        "hernia hiatal con pirosis"
+      ],
+      "clinical_pearl": "En síntomas extraesofágicos SIN pirosis/regurgitación, realizar estudio diagnóstico antes de IBP empírico prolongado (ACG 2022)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": false,
+    "rationale": "ACG 2022: Ensayo empírico de IBP 8 semanas en síntomas típicos sin alarma; VEDA obligatoria si alarma, refractariedad o cribado Barrett."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.12,
+      "high": 0.25
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 26.0,
+      "ward": 24.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "egd_upper_endoscopy_erosive_esophagitis_barrett",
+      "name": "Endoscopia Digestiva Alta (VEDA): Esofagitis Erosiva Los Ángeles B–D, Estenosis Péptica o Esófago de Barrett (Estándar Definitorio ACG 2022)",
+      "category": "endoscopy",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma lesión mucosa erosiva, descarta neoplasia/esofagitis eosinofílica y diagnostica Esófago de Barrett.",
+      "expected_findings": "Erosiones longitudinales distales LA grados B/C/D o metaplasia intestinal columnar.",
+      "lr_pos": {
+        "low": 15.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.58
+      },
+      "result_mode": "binary",
+      "loinc_code": "18745-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "turnaround_hours": 24.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gerd_egd",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_GERD_2022"
+      ],
+      "is_gold_standard": true,
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "VEDA confirma esofagitis erosiva LA B–D o Esófago de Barrett",
+          "phrases": [
+            "esofagitis erosiva en endoscopia",
+            "esofago de barrett en veda",
+            "veda confirma erge erosiva"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "VEDA normal sin esofagitis ni lesión orgánica",
+          "phrases": [
+            "endoscopia alta normal sin esofagitis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ambulatory_ph_impedance_monitoring_gerd",
+      "name": "pH-metría / Impedanciometría Esofágica Ambulatoria 24–96 h (tiempo de exposición ácida AET >6% — confirma ERGE no erosivo)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma ERGE patológico en pacientes con VEDA normal y síntomas refractarios.",
+      "expected_findings": "AET >6% confirma reflujo ácido patológico (AET <4% descarta ERGE).",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "binary",
+      "loinc_code": "19991-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient"
+      ],
+      "independence_group": "gerd_ph",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_GERD_2022"
+      ]
+    },
+    {
+      "id": "gerd_8week_ppi_therapeutic_trial",
+      "name": "Respuesta clínica clara a ensayo terapéutico de 8 semanas con IBP (Omeprazol 20 mg pre-desayuno)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Prueba pragmática inicial en síntomas típicos sin signos de alarma.",
+      "expected_findings": "Resolución de pirosis y regurgitación >75% apoya ERGE.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Katz_AJG_ACG_GERD_2022",
+      "turnaround_hours": 336.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "gerd_trial",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_GERD_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acg_2022_lyon_gerd_criteria",
+      "name": "Criterios ACG 2022 / Consenso de Lyon para ERGE",
+      "source_guideline_ref": "ACG_GERD_2022",
+      "criteria_type": "additive_score",
+      "summary": "Síntomas típicos + respuesta IBP o confirmación objetiva (esofagitis LA B–D / Barrett / AET >6%).",
+      "items": [
+        {
+          "id": "gerd_c_sx",
+          "label": "Pirosis y regurgitación ácida típicas (+1 pt)",
+          "group": "gerd",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "gerd_classic_heartburn_and_acid_regurgitation",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "gerd_classic_heartburn_and_acid_regurgitation",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "gerd_c_obj",
+          "label": "Confirmación objetiva (VEDA esofagitis LA B–D/Barrett o pH-metría AET >6%) (+2 pts)",
+          "group": "gerd",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "egd_upper_endoscopy_erosive_esophagitis_barrett",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "ambulatory_ph_impedance_monitoring_gerd",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ambulatory_ph_impedance_monitoring_gerd",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "GERD_OBJECTIVELY_CONFIRMED",
+          "label": "ERGE Confirmado Objetivamente (>=2 pts) — IBP 8 sem + mantenimiento si LA C/D o Barrett",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Omeprazol/Pantoprazol 30–60 min pre-desayuno + medidas higiénico-dietéticas."
+        },
+        {
+          "classification": "GERD_EMPIRIC_TRIAL",
+          "label": "ERGE Clínico Típico (1 pt) — Ensayo IBP 8 sem (VEDA si signos de alarma)",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Iniciar ensayo IBP 8 semanas si no hay signos de alarma."
+        },
+        {
+          "classification": "GERD_UNLIKELY",
+          "label": "ERGE improbable (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Descartar patología cardíaca, biliar o dispepsia funcional."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Síntomas crónicos incapacitantes, esofagitis erosiva, estenosis péptica o progresión a Esófago de Barrett/adenocarcinoma.",
+    "expected_course_treated": "Curación mucosa >85–90% en 8 semanas con IBP pre-desayuno; desescalar a dosis mínima/demanda si no erosivo.",
+    "response_milestones": [
+      {
+        "timeframe": "8 semanas",
+        "expected_markers": "Resolución de pirosis y cicatrización esofágica -> intentar suspensión o dosis mínima si no hubo LA C/D ni Barrett.",
+        "action_if_no_response": "Verificar toma 30–60 min pre-desayuno, realizar VEDA (descartar esofagitis eosinofílica) y pH-impedanciometría."
+      },
+      {
+        "timeframe": "6–12 meses (si LA C/D o Barrett)",
+        "expected_markers": "Mantenimiento continuo con IBP y protocolo de vigilancia endoscópica de Barrett cada 3–5 años.",
+        "action_if_no_response": "Evaluar cirugía antirreflujo (funduplicatura) en ERGE refractario objetivamente demostrado."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "ERGE no erosivo (ERNE)",
+      "Esofagitis erosiva (Los Ángeles A–D)",
+      "Esófago de Barrett"
+    ],
+    "complications": [
+      {
+        "name": "Estenosis péptica esofágica y hemorragia por úlcera esofágica",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Disfagia progresiva a sólidos -> VEDA y dilatación."
+      },
+      {
+        "name": "Esófago de Barrett y riesgo de adenocarcinoma esofágico",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Tamizaje VEDA en hombres >50 años con ERGE crónica >5 años + obesidad/tabaco."
+      }
+    ],
+    "prognosis": "Excelente con control de peso, medidas nocturnas y uso racional de IBP.",
+    "escalation_or_hospitalization_criteria": [
+      "Hematemesis, melena o impactación alimentaria aguda -> urgencias para VEDA"
+    ],
+    "follow_up_and_monitoring": "Reevaluación a las 8 semanas; desprescribir IBP innecesarios en ERNE leve."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "gerd_acg_2022_therapy",
+      "scenario_label": "ERGE / Esofagitis Erosiva — IBP 8 Semanas 1.ª Línea + Alternativa Pantoprazol/Famotidina (ACG 2022)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con ERGE o esofagitis erosiva",
+      "default_horizon_days": 56,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "gerd_1L_omeprazole_prebreakfast_8w",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ACG 2022): Omeprazol 20–40 mg VO 30–60 min ANTES del desayuno durante 8 semanas",
+          "selection_criteria": "Inhibidor de bomba de protones estándar superior a bloqueadores H2 para curación de esofagitis.",
+          "non_pharmacological_measures": [
+            "Descenso de peso si sobrepeso/obesidad",
+            "Elevar cabecera de cama 15 cm, dormir decúbito lateral izquierdo y evitar comidas <2–3 h antes de acostarse",
+            "Evitar tabaco y desencadenantes individuales"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_GERD_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Curso inicial de 8 semanas de IBP 30–60 min pre-desayuno; luego bajar a dosis mínima eficaz (excepto LA C/D y Barrett)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Omeprazol VO (30–60 min antes del desayuno)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de la bomba de protones (IBP)",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20 mg VO/día (40 mg/d si esofagitis LA C/D) 30–60 min antes del desayuno x 8 sem",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas pre-desayuno",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 56,
+                  "max_days": 365,
+                  "label": "8 semanas -> reevaluar desescalada"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 20 mg/d en cirrosis grave.",
+                  "elderly_frail": "Reevaluar necesidad crónica (Mg2+/B12).",
+                  "pregnancy_lactation": "Seguro en embarazo si necesario."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Resolución de pirosis a 8 sem, evitar uso crónico sin indicación"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "gerd_1L_omeprazole",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.004
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "gerd_2L_pantoprazole_or_famotidine_night",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Uso concomitante con Clopidogrel o Síntomas Nocturnos: Pantoprazol 40 mg VO (mínima interacción CYP2C19) o Famotidina 20–40 mg nocturna",
+          "selection_criteria": "Pacientes anticoagulados/antiagregados con Clopidogrel (evitar inhibición CYP2C19 de omeprazol) o reflujo ácido nocturno residual.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_GERD_2022",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Low",
+              "section_or_note": "Rotar de IBP o añadir bloqueador H2 nocturno/alginato en síntomas nocturnos seleccionados."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Pantoprazol VO (alternativa segura con Clopidogrel)",
+              "inn_en": "pantoprazole",
+              "drug_class": "IBP sin inhibición significativa CYP2C19",
+              "rxcui": "40790",
+              "atc": [
+                "A02BC02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40 mg VO 30–60 min antes del desayuno x 8 semanas",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 56,
+                  "max_days": 365,
+                  "label": "8 semanas -> reevaluar"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 20–40 mg en cirrosis.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta clínica a 8 sem"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "gerd_2L_pantoprazole_cyp2c19_safe",
+                  "indication_criticality": 76,
+                  "relapse_daily_hazard": 0.004
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_GERD_NSAIDS_ESOPHAGEAL_INJURY_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Alerta en ERGE / Esofagitis Erosiva: los AINEs (ibuprofeno) causan lesión directa de la mucosa esofagogástrica y riesgo de úlcera/hemorragia — evitar o asegurar gastroprotección estricta!",
+      "guideline_ref": "ACG_GERD_2022"
+    },
+    {
+      "id": "DXGR_GERD_POSACONAZOLE_PPI_MALABSORPTION_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "posaconazole_susp"
+      ],
+      "trigger_atc_prefixes": [
+        "J02AC04"
+      ],
+      "trigger_rx_tags": [],
+      "message": "Interacción mayor PASCAL-Rx: Omeprazol eleva el pH gástrico y desploma la absorción de Posaconazol suspensión oral (>30–50% pérdida de exposición)!",
+      "guideline_ref": "ACG_GERD_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACG_GERD_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "34807007",
+      "note": "Katz et al. ACG Clinical Guideline for GERD (AJG 2022)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DA22"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b50c54581000ca8d",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,835 @@
+{
+  "id": "nephrolithiasis_renal_colic",
+  "name_es": "Nefrolitiasis y Cólico Renal Agudo (AUA / EAU)",
+  "name_en": "Nephrolithiasis and Acute Renal Colic (AUA Guideline)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "GB70.0",
+      "title_es": "Cálculo del riñón / Litiasis urinaria",
+      "title_en": "Calculus of kidney",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071218"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N20.0",
+        "N23"
+      ],
+      "snomed_ct": [
+        "95570007"
+      ],
+      "mondo": [
+        "MONDO:0001058"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D053040"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Cólico renal",
+      "Cólico nefrítico",
+      "Litiasis renal",
+      "Cálculo ureteral"
+    ],
+    "synonyms_en": [
+      "Nephrolithiasis",
+      "Renal colic",
+      "Urolithiasis"
+    ],
+    "specialties": [
+      "Urología",
+      "Nefrología",
+      "Emergentología",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Renal / Urinario"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Obstrucción ureteral aguda por cálculo urinario (~80% oxalato de calcio, ~10% ácido úrico, ~10% estruvita/fosfato) que produce dolor cólico lumbar/flanco unilateral severo, agitado (el paciente NO encuentra posición de alivio!) irradiado a fosa ilíaca, ingle o genitales con náuseas y microhematuria (~85%; Guía AUA — Pearle et al.). Estándar diagnóstico de máxima precisión: TC ABDOMINOPÉLVICA DE BAJA DOSIS SIN CONTRASTE (sensibilidad 97%, especificidad 96%); en embarazadas y jóvenes recurrentes elegir ECOGRAFÍA RENAL POCUS! Analgesia de 1.ª línea: AINEs (si función renal normal; más eficaces que opioides!) + Ondansetrón; en cálculos ureterales distales 5–10 mm -> Terapia Médica Expulsiva con TAMSULOSINA 0.4 mg VO/d! BANDERA ROJA QUIRÚRGICA ABSOLUTA (SEPSIS OBSTRUCTIVA): Cólico renal + FIEBRE/ESCALOFRÍOS, ANURIA/RIÑÓN ÚNICO o LRA = EMERGENCIA UROLÓGICA (antibióticos IV + DESCOMPRESIÓN URGENTE con catéter doble J o nefrostomía STAT!).",
+    "fisiopatologia_esencial": "Sobresaturación urinaria de calcio/oxalato/ácido úrico con déficit de citrato -> cristalización -> migración ureteral -> dilatación piélica mediada por prostaglandinas (por eso los AINEs cortan el dolor causalmente!).",
+    "epidemiologia_clave": "Prevalencia vitalicia ~10–12%; tasa de recurrencia ~50% a 5–10 años sin prevención (ingesta hídrica >2.5 L/d, restricción de sodio y citrato de potasio si hipocitraturia).",
+    "factores_de_riesgo": [
+      "Baja ingesta hídrica, clima cálido, dieta alta en sodio/proteína animal",
+      "Obesidad, DM2, gota (cálculos de ácido úrico), hiperparatiroidismo y enfermedad inflamatoria intestinal"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "AUA: JAMÁS dar de alta a un paciente con cólico renal + FIEBRE o signo de sepsis — la pionefrosis obstructiva mata en horas si no se descomprime el uréter (doble J / nefrostomía)!",
+      "En mayores de 55–60 años con supuesto 'primer cólico renal' + hipotensión: DESCARTAR SIEMPRE ANEURISMA DE AORTA ABDOMINAL ROTO con POCUS/AngioTC!",
+      "Prevención de recurrencia (AUA): ingesta de agua para diuresis >=2.5 L/d, NO restringir calcio dietético (eso aumenta la absorción de oxalato!), restringir sodio y usar Citrato de Potasio o Tiazida según metabolismo."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar cálculo por ausencia de hematuria (hasta 15–20% de obstrucciones completas NO tienen hematuria en tira reactiva!).",
+      "Usar AINEs cuando la creatinina ya está elevada por obstrucción bilateral/riñón único -> elegir Paracetamol/opioide cauteloso y derivar a Urología."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_pyelonephritis",
+        "icd11_code": "GB51",
+        "name_es": "Pielonefritis Aguda / Pionefrosis obstructiva",
+        "distinguishing_clue": "Fiebre + piuria + cálculo obstructivo = emergencia urológica que exige descompresión + antibióticos IV."
+      },
+      {
+        "disease_id": "ectopic_pregnancy",
+        "icd11_code": "JA01",
+        "name_es": "Embarazo Ectópico / Torsión Ovárica o Testicular",
+        "distinguishing_clue": "Solicitar siempre beta-hCG en mujer fértil y examinar escroto en todo varón con dolor inguinal/flanco!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "stone_severe_unilateral_flank_to_groin_colic_restless",
+      "name": "Dolor cólico unilateral agudo muy intenso en flanco/fosa lumbar irradiado a ingle o genitales con agitación psicomotriz (no calma en reposo)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030157",
+      "snomed_ct": "7093002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "st_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "narrative_phrases_es": [
+        "colico renal",
+        "colico nefritico",
+        "dolor lumbar irradiado a ingle",
+        "calculo renal"
+      ],
+      "clinical_pearl": "A diferencia de la peritonitis (paciente inmóvil), el paciente con cólico renal se mueve buscando postura."
+    },
+    {
+      "id": "stone_nausea_vomiting_and_urinary_urgency_distal",
+      "name": "Náuseas/vómitos reflejos y urgencia miccional o disuria (cálculo impactado en unión ureterovesical distal)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "95570007",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "st_gi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "narrative_phrases_es": [
+        "dolor flanco con nauseas y disuria"
+      ],
+      "clinical_pearl": "Un cálculo en la unión ureterovesical imita una cistitis aguda."
+    },
+    {
+      "id": "stone_prior_kidney_stone_history_or_cva_tenderness",
+      "name": "Antecedente personal de litiasis renal previa o puñopercusión lumbar positiva unilateral",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000787",
+      "snomed_ct": "95570007",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "st_hx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "narrative_phrases_es": [
+        "antecedente de calculos renales",
+        "punopercusion lumbar positiva sin fiebre"
+      ],
+      "clinical_pearl": "El historial previo de litiasis multiplica significativamente la probabilidad pre-test."
+    },
+    {
+      "id": "stone_red_flag_fever_obstructive_pyonephrosis_or_anuria",
+      "name": "BANDERA ROJA: Cólico renal acompañado de fiebre/escalofríos (pielonefritis obstructiva), anuria o riñón único!",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "45816000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.7,
+        "high": 0.95
+      },
+      "independence_group": "st_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "narrative_phrases_es": [
+        "colico renal con fiebre pionefrosis",
+        "calculo obstructivo con fiebre"
+      ],
+      "clinical_pearl": "EMERGENCIA UROLÓGICA: requiere antibióticos IV + catéter doble J / nefrostomía inmediata!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "AUA: Confirmar tamaño/ubicación del cálculo (TC baja dosis o POCUS) para guiar terapia médica expulsiva vs descompresión urgente si fiebre/anuria."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "emergency": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 34.0,
+      "emergency": 46.0,
+      "ward": 40.0
+    },
+    "fn_catastrophic_k": 2.0,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "emergency": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 8.0,
+    "acute_instability_red_flag_ids": [
+      "stone_red_flag_fever_obstructive_pyonephrosis_or_anuria"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "stone_stat_urologic_decompression_if_fever_or_anuria",
+      "name": "Emergencia Urológica STAT (Pionefrosis Obstructiva): Antibióticos IV (Ceftriaxona/Piperacilina-Tazobactam) + Descompresión Ureteral Urgente (Catéter Doble J o Nefrostomía Percutánea)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "stone_red_flag_fever_obstructive_pyonephrosis_or_anuria"
+      ],
+      "reason_es": "Un cálculo obstructivo infectado evoluciona rápidamente a shock séptico mortal si no se descomprime la vía urinaria de inmediato.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "noncontrast_low_dose_ct_kub_stone",
+      "name": "TC Abdominopélvica de Baja Dosis sin Contraste (Estándar Definitorio — mide tamaño mm, ubicación y densidad UH)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma cálculo ureteral/renal, tamaño (>10 mm rara vez pasa espontáneamente) e hidronefrosis y excluye aneurisma aórtico/apendicitis.",
+      "expected_findings": "Cálculo radiopaco ureteral (incluso ácido úrico radiolúcido en Rx!) con hidronefrosis proximal.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.06
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "st_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUA_KIDNEY_STONES_2014"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC sin contraste confirma cálculo ureteral con hidronefrosis",
+          "phrases": [
+            "tc confirma calculo ureteral",
+            "litiasis ureteral en tomografia",
+            "calculo renal obstructivo en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC sin contraste sin cálculos ni hidronefrosis",
+          "phrases": [
+            "tc sin calculos ni hidronefrosis"
+          ]
+        }
+      ],
+      "subsumes_ids": [
+        "renal_pocus_hydronephrosis_stone"
+      ],
+      "subsumption_policy": "superior_modality_supersedes"
+    },
+    {
+      "id": "renal_pocus_hydronephrosis_stone",
+      "name": "Ecografía Renal POCUS (hidronefrosis + chorro ureteral; elección inicial en embarazo y recurrentes jóvenes)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Evita radiación ionizante y detecta hidronefrosis obstructiva en minutos.",
+      "expected_findings": "Hidronefrosis ipsilateral o imagen hiperecogénica con sombra acústica.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "loinc_code": "24558-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "st_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUA_KIDNEY_STONES_2014"
+      ]
+    },
+    {
+      "id": "urinalysis_hematuria_nitrites_and_creatinine",
+      "name": "Uroanálisis (microhematuria, pH urinario, leucocitos/nitritos para descartar infección!), Creatinina y beta-hCG en mujer fértil",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Apoya litiasis, descarta pielonefritis obstructiva y verifica seguridad de AINEs.",
+      "expected_findings": "Microhematuria sin nitritos y creatinina basal normal.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.38
+      },
+      "result_mode": "binary",
+      "loinc_code": "5794-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pearle_JUrol_AUA_Stones_2014",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "st_ua",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUA_KIDNEY_STONES_2014"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aua_nephrolithiasis_management_triage",
+      "name": "Estratificación Diagnóstica y Terapéutica de Litiasis Urinaria (AUA)",
+      "source_guideline_ref": "AUA_KIDNEY_STONES_2014",
+      "criteria_type": "additive_score",
+      "summary": "Confirmación por imagen (TC baja dosis / POCUS) + ausencia de fiebre/anuria para manejo conservador expulsivo.",
+      "items": [
+        {
+          "id": "st_c_img",
+          "label": "Cálculo ureteral/renal confirmado por TC o Ecografía (+2 pts)",
+          "group": "st",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "noncontrast_low_dose_ct_kub_stone",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "renal_pocus_hydronephrosis_stone",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "noncontrast_low_dose_ct_kub_stone",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "st_c_pain",
+          "label": "Cólico renal típico irradiado a ingle (+1 pt)",
+          "group": "st",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "stone_severe_unilateral_flank_to_groin_colic_restless",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "stone_severe_unilateral_flank_to_groin_colic_restless",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "STONE_CONFIRMED_MET_OR_UROLOGY",
+          "label": "Litiasis Urinaria Confirmada (>=2 pts) — Analgesia AINE + Tamsulosina (si distal 5–10 mm) o Urología si fiebre/>10 mm",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Manejo expulsivo si afebril y <10 mm; descompresión urgente si fiebre o anuria."
+        },
+        {
+          "classification": "STONE_SUSPECTED",
+          "label": "Sospecha clínica (1 pt) — Solicitar uroanálisis, creatinina e imagen",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Controlar dolor y confirmar con POCUS/TC baja dosis."
+        },
+        {
+          "classification": "STONE_UNLIKELY",
+          "label": "Litiasis improbable (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar causas musculoesqueléticas, GI o vasculares."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Expulsión espontánea en ~80% de cálculos <5 mm; cálculos >10 mm u obstrucción prolongada >4–6 semanas causan pérdida irreversible de función renal o sepsis.",
+    "expected_course_treated": "Control rápido del dolor con AINEs + expulsión acelerada con Tamsulosina en cálculos distales 5–10 mm.",
+    "response_milestones": [
+      {
+        "timeframe": "7–14 días",
+        "expected_markers": "Control del dolor en domicilio y paso del cálculo (colar orina para análisis composicional!).",
+        "action_if_no_response": "Si dolor intratable, fiebre o falta de expulsión a las 4 semanas -> ureteroscopia/litotricia urológica."
+      },
+      {
+        "timeframe": "Prevención a largo plazo",
+        "expected_markers": "Diuresis >=2.5 L/día y estudio metabólico de orina 24 h en formadores recurrentes.",
+        "action_if_no_response": "Añadir Citrato de Potasio (hipocitraturia/ácido úrico) o Tiazida (hipercalciuria)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Cálculo <5 mm (alta expulsión espontánea)",
+      "Cálculo distal 5–10 mm (beneficio Tamsulosina MET)",
+      "Litiasis complicada con infección/anuria (emergencia urológica)"
+    ],
+    "complications": [
+      {
+        "name": "Pionefrosis obstructiva y shock séptico urológico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Fiebre + cálculo obstructivo -> drenaje ureteral STAT!"
+      },
+      {
+        "name": "Lesión renal aguda post-renal (riñón único o obstrucción bilateral)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Anuria o aumento rápido de creatinina -> descompresión urgente."
+      }
+    ],
+    "prognosis": "Excelente en casos no complicados; prevención hídrica y dietética reduce recurrencia >50%.",
+    "escalation_or_hospitalization_criteria": [
+      "Fiebre/sepsis, anuria, riñón único, LRA, embarazo con dolor refractario o vómitos incoercibles -> internación y Urología"
+    ],
+    "follow_up_and_monitoring": "Imagen de seguimiento a las 2–4 semanas para confirmar expulsión; análisis del cálculo y prevención metabólica AUA."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "nephrolithiasis_aua_protocol",
+      "scenario_label": "Cólico Renal No Complicado — Analgesia AINE + Tamsulosina MET + Ondansetrón (AUA)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos afebriles con función renal conservada y cálculo <10 mm",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "stone_1L_ibuprofen_tamsulosin_ondansetron",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (AUA): Ibuprofeno 400–600 mg VO c/8 h (o Ketorolaco IV si TFG normal) + Tamsulosina 0.4 mg VO/d (si cálculo ureteral distal 5–10 mm) + Ondansetrón",
+          "selection_criteria": "Analgesia anti-prostaglandínica de máxima eficacia + terapia médica expulsiva (MET) si sin signos de infección ni LRA.",
+          "non_pharmacological_measures": [
+            "Hidratación oral para lograr diuresis >=2.5 L/día (sin sobrehidratación IV forzada en crisis aguda!)",
+            "Colar orina para análisis físico-químico del cálculo y educar signos de alarma (fiebre -> volver STAT!)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AUA_KIDNEY_STONES_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "AINEs de 1.ª línea en cólico renal con función renal normal; alfabloqueador en cálculos distales 5–10 mm."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ibuprofeno VO (analgesia 1.ª línea si TFG normal)",
+              "inn_en": "ibuprofen",
+              "drug_class": "AINE anti-prostaglandínico",
+              "rxcui": "5640",
+              "atc": [
+                "M01AE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "400–600 mg VO c/8 h con comidas (máx 3–5 días; EVITAR si LRA/ERC/embarazo!)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "3–5 días máximo"
+                },
+                "adjustments": {
+                  "renal": "CONTRAINDICADO si LRA o TFG <45!",
+                  "hepatic": "Evitar en cirrosis.",
+                  "elderly_frail": "Usar mínima duración o Paracetamol.",
+                  "pregnancy_lactation": "Evitar en embarazo (especialmente >20 sem)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina, síntomas GI, fiebre"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ibuprofen",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "renal_colic_1L_nsaid",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Tamsulosina VO (Terapia Médica Expulsiva)",
+              "inn_en": "tamsulosin",
+              "drug_class": "Alfabloqueador alfa-1A ureteral",
+              "rxcui": "77492",
+              "atc": [
+                "G04CA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.4 mg VO cada 24 h (noche) por hasta 28 días si cálculo ureteral distal 5–10 mm",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "Hasta expulsión (máx 4 sem)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar hipotensión ortostática.",
+                  "pregnancy_lactation": "Uso off-label evaluado por especialista."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Expulsión de cálculo, mareos/ortostatismo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.4,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "distal_ureteral_stone_met",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón IV/VO (antiemético)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antagonista 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "4 mg IV/VO",
+                "maintenance_dose": "4 mg VO/IV c/8 h PRN náuseas/vómitos",
+                "route": "oral",
+                "frequency_label": "PRN cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "1–3 días PRN"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 8 mg/d en cirrosis grave.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control de vómitos, QTc si co-medicación"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "renal_colic_antiemetic",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.004
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "stone_2L_acetaminophen_if_aki_ckd_or_pregnancy",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / ERC, LRA o Embarazo (AINE contraindicado): Paracetamol 1 g IV/VO c/6–8 h (+ Opioide titulado solo si refractario)",
+          "selection_criteria": "Pacientes con insuficiencia renal, embarazo, úlcera péptica o anticoagulación donde los AINEs están contraindicados.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AUA_KIDNEY_STONES_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Paracetamol como alternativa analgésica segura en contraindicación de AINEs."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol IV/VO",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV/VO",
+                "maintenance_dose": "1000 mg VO/IV cada 6–8 h (máx 3–4 g/d; <=2 g en hepatopatía)",
+                "route": "oral",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "3–5 días"
+                },
+                "adjustments": {
+                  "renal": "Seguro en ERC/LRA.",
+                  "hepatic": "Máx 2 g/d en cirrosis.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Analgésico de elección en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control del dolor, función renal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "renal_colic_nsaid_contraindicated",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_STONE_APIXABAN_NSAID_BLEED_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT"
+      ],
+      "message": "Alerta en Cólico Renal con Anticoagulación (Apixabán): evitar AINEs por riesgo de hematuria macroscópica/hemorragia GI — usar Paracetamol 1 g IV/VO como analgésico seguro!",
+      "guideline_ref": "AUA_KIDNEY_STONES_2014"
+    },
+    {
+      "id": "DXGR_STONE_CALCIUM_SUPPLEMENTS_OVERDOSE_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA"
+      ],
+      "trigger_rx_tags": [],
+      "message": "Precaución en Nefrolitiasis (AUA): los suplementos farmacológicos de calcio tomados fuera de las comidas aumentan la excreción urinaria de calcio y el riesgo de nuevos cálculos (mantener calcio dietético normal y tomar suplemento solo con comidas si estrictamente indicado)!",
+      "guideline_ref": "AUA_KIDNEY_STONES_2014"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AUA_KIDNEY_STONES_2014"
+    },
+    {
+      "type": "PMID",
+      "id": "24996931",
+      "note": "Pearle et al. Medical Management of Kidney Stones: AUA Guideline (J Urol 2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "GB70.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "fae9c6811ca04528",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

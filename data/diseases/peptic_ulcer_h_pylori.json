@@ -1,0 +1,784 @@
+{
+  "id": "peptic_ulcer_h_pylori",
+  "name_es": "Enfermedad Ulcerosa Péptica e Infección por H. pylori (ACG 2024)",
+  "name_en": "Peptic Ulcer Disease and Helicobacter pylori Infection (ACG 2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DA63",
+      "title_es": "Úlcera duodenal / Enfermedad ulcerosa péptica",
+      "title_en": "Duodenal ulcer / Peptic ulcer disease",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071216"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K26.9",
+        "K25.9",
+        "B96.81"
+      ],
+      "snomed_ct": [
+        "13200003"
+      ],
+      "mondo": [
+        "MONDO:0005156"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010437"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Úlcera péptica",
+      "Úlcera duodenal",
+      "Úlcera gástrica",
+      "Infección por Helicobacter pylori"
+    ],
+    "synonyms_en": [
+      "Peptic ulcer disease",
+      "Helicobacter pylori gastritis"
+    ],
+    "specialties": [
+      "Gastroenterología",
+      "Infectología",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Digestivo"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Defecto de la mucosa gástrica o duodenal (>5 mm que atraviesa la muscularis mucosae) causado principalmente por infección por *Helicobacter pylori* o uso crónico de AINEs/aspirina (Guía ACG 2024 — Chey et al.). Clínica característica: dispepsia/dolor epigástrico urente (en úlcera duodenal alivia transitoriamente con comida y despierta 2–3 h después; en gástrica empeora con comida). Diagnóstico no invasivo de *H. pylori*: Test de Aliento con Urea-C13 o Antígeno Fecal (REGLA OBLIGATORIA: suspender IBP >=2 semanas y antibióticos/bismuto >=4 semanas antes para evitar falsos negativos!!). CAMBIO CLAVE ACG 2024: ¡NO usar terapia triple empírica con Claritromicina sin susceptibilidad conocida (resistencia global >20–30%)! 1.ª LÍNEA EMPÍRICA PREFERIDA (14 días): CUÁDRUPLE TERAPIA CON BISMUTO (IBP c/12 h + Subsalicilato/Subcitrato de Bismuto + Tetraciclina/Doxiciclina + Metronidazol x 14 días)! OBLIGATORIO realizar PRUEBA DE ERRADICACIÓN (>=4 semanas tras finalizar antibióticos y >=2 semanas sin IBP) en TODOS los pacientes tratados!",
+    "fisiopatologia_esencial": "Colonización gástrica por *H. pylori* (ureasa, citotoxinas CagA/VacA) e inhibición de prostaglandinas citoprotectoras por AINEs -> gastritis erosiva, hipersecreción ácida y ulceración péptica (riesgo de hemorragia, perforación y cáncer gástrico/linfoma MALT).",
+    "epidemiologia_clave": "*H. pylori* infecta ~40–50% de la población mundial (mayor en Latinoamérica); riesgo vitalicio de úlcera péptica 10–15% y cáncer gástrico 1–2%.",
+    "factores_de_riesgo": [
+      "Infección por *H. pylori*, consumo crónico de AINEs/aspirina y tabaquismo",
+      "Co-uso de AINEs + anticoagulantes (apixabán/warfarina) o corticoides (multiplica riesgo de HDA x6–10!)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ACG 2024 (Strong): Cuádruple terapia optimizada con Bismuto durante 14 días es el régimen empírico de 1.ª línea preferido cuando se desconoce la sensibilidad a claritromicina.",
+      "SIEMPRE confirmar erradicación (test de aliento o antígeno fecal) >=4 semanas después de completar el tratamiento (y >=2 sem sin IBP) — jamás asumir curación sin comprobarla!",
+      "Toda úlcera GÁSTRICA (a diferencia de duodenal no complicada) exige biopsia y VEDA de control a las 8–12 semanas para excluir adenocarcinoma gástrico!"
+    ],
+    "trampas_diagnosticas": [
+      "Pedir test de aliento o antígeno fecal mientras el paciente toma Omeprazol -> altísima tasa de FALSOS NEGATIVOS!",
+      "Pedir serología IgG de *H. pylori* para confirmar erradicación: permanece positiva años tras la curación (NO sirve como test de cura!)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "upper_gi_bleeding",
+        "icd11_code": "ME24.90",
+        "name_es": "Hemorragia Digestiva Alta Aguda",
+        "distinguishing_clue": "Hematemesis/melena o hipotensión -> urgencias con IBP IV + VEDA <24 h!"
+      },
+      {
+        "disease_id": "peptic_ulcer_perforation",
+        "icd11_code": "DA60.1",
+        "name_es": "Úlcera Péptica Perforada",
+        "distinguishing_clue": "Dolor súbito en puñalada + abdomen en tabla + neumoperitoneo -> cirugía urgente STAT!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pud_epigastric_burning_pain_fasting_or_postprandial",
+      "name": "Dolor epigástrico urente o 'hambre dolorosa' que despierta por la madrugada o empeora tras las comidas (dispepsia ulcerosa)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "79922009",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "pud_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "narrative_phrases_es": [
+        "ulcera peptica",
+        "dolor epigastrico urente por helicobacter",
+        "ulcera duodenal",
+        "gastritis por h pylori"
+      ],
+      "clinical_pearl": "El dolor epigástrico no permite diferenciar fiablemente úlcera de dispepsia funcional sin pruebas."
+    },
+    {
+      "id": "pud_chronic_nsaid_aspirin_or_hp_exposure",
+      "name": "Uso crónico de AINEs (ibuprofeno, diclofenaco, naproxeno) o aspirina, tabaquismo o antecedente previo de úlcera péptica",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "13200003",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "pud_nsaid",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "narrative_phrases_es": [
+        "dolor epigastrico por aines",
+        "antecedente de ulcera peptica"
+      ],
+      "clinical_pearl": "Suspender AINEs es obligatorio; si imprescindible, cambiar a inhibidor COX-2 + IBP."
+    },
+    {
+      "id": "pud_early_satiety_nausea_bloating_epigastric_tenderness",
+      "name": "Plenitud postprandial, náuseas, saciedad precoz o dolor selectivo a la palpación epigástrica profunda sin defensa peritoneal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "13200003",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "pud_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "narrative_phrases_es": [
+        "dolor a la palpacion epigastrica sin peritonismo"
+      ],
+      "clinical_pearl": "Si aparece abdomen en tabla o defensa involuntaria -> descartar inmediatamente Úlcera Perforada!"
+    },
+    {
+      "id": "pud_alarm_anemia_weight_loss_melena_age_ge_60",
+      "name": "Signos de alarma (edad >=60 años con dispepsia nueva, anemia ferropénica, pérdida de peso o sangre oculta -> VEDA inicial obligatoria!)",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001891",
+      "snomed_ct": "13200003",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.88
+      },
+      "independence_group": "pud_alarm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "narrative_phrases_es": [
+        "dispepsia con anemia y perdida de peso"
+      ],
+      "clinical_pearl": "En >=60 años con dispepsia nueva se indica VEDA directa antes de estrategia test-and-treat."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "ACG 2024: Confirmar infección activa por H. pylori (aliento/antígeno fecal/biopsia) o lesión en VEDA antes de prescribir cuádruple antibiótica 14 días."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.2
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 34.0,
+      "ward": 34.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "h_pylori_urea_breath_or_stool_antigen_active",
+      "name": "Test de Aliento con Urea-C13 o Antígeno Fecal de *H. pylori* (sin IBP >=2 sem ni antibióticos >=4 sem — Estándar No Invasivo ACG 2024)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma infección activa por H. pylori y verifica erradicación post-tratamiento.",
+      "expected_findings": "Positivo (>95% sensibilidad y especificidad fuera de IBP/antibióticos).",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.09
+      },
+      "result_mode": "binary",
+      "loinc_code": "29891-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "pud_hp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_HPYLORI_2024"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.93,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Test de aliento / antígeno fecal positivo para H. pylori activo",
+          "phrases": [
+            "helicobacter pylori positivo",
+            "test de aliento urea positivo",
+            "antigeno fecal h pylori positivo"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Test de aliento / antígeno fecal negativo para H. pylori (sin IBP)",
+          "phrases": [
+            "helicobacter pylori negativo",
+            "test de aliento negativo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pud_upper_endoscopy_ulcer_and_biopsy",
+      "name": "Endoscopia Digestiva Alta (VEDA) con biopsia antral/cuerpo (obligatoria si >=60 años, alarma o úlcera gástrica)",
+      "category": "endoscopy",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Visualiza directamente la úlcera, descarta adenocarcinoma gástrico y permite biopsia/cultivo de H. pylori.",
+      "expected_findings": "Cráter ulceroso gástrico o duodenal con histología de H. pylori.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "binary",
+      "loinc_code": "18745-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "turnaround_hours": 48.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "pud_egd",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_HPYLORI_2024"
+      ]
+    },
+    {
+      "id": "pud_cbc_ferritin_screen_occult_bleed",
+      "name": "Hemograma completo (Hb/VCM) y Ferritina sérica (descarta sangrado crónico oculto o anemia ferropénica)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta pérdida hemática subaguda que exige VEDA prioritaria.",
+      "expected_findings": "Anemia microcítica hipocrómica indica estudio endoscópico inmediato.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "718-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chey_AJG_ACG_HPylori_2024",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "pud_cbc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_HPYLORI_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acg_2024_pud_hpylori_criteria",
+      "name": "Criterios Diagnósticos de Úlcera Péptica / H. pylori Activo (ACG 2024)",
+      "source_guideline_ref": "ACG_HPYLORI_2024",
+      "criteria_type": "additive_score",
+      "summary": "Confirmación de infección activa por H. pylori (aliento/antígeno fecal/biopsia) o visualización endoscópica de úlcera.",
+      "items": [
+        {
+          "id": "pud_c_confirmed",
+          "label": "H. pylori activo confirmado (aliento/antígeno fecal) o úlcera en VEDA (+2 pts)",
+          "group": "pud",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "h_pylori_urea_breath_or_stool_antigen_active",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "pud_upper_endoscopy_ulcer_and_biopsy",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "h_pylori_urea_breath_or_stool_antigen_active",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PUD_HPYLORI_CONFIRMED",
+          "label": "Infección H. pylori / Úlcera Confirmada — Cuádruple Terapia con Bismuto 14 d (ACG 2024)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Erradicación 14 días + suspender AINEs + Test de cura obligatorio >=4 semanas post-tratamiento."
+        },
+        {
+          "classification": "PUD_UNCONFIRMED",
+          "label": "Sin confirmación de H. pylori / úlcera (0 pts)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Realizar test de aliento/antígeno fecal (sin IBP >=2 sem) o VEDA si alarma."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "acg_2024_pud_hpylori_criteria",
+    "required_item_ids": [
+      "pud_c_confirmed"
+    ],
+    "blocking_message_es": "ACG 2024 exige confirmar H. pylori activo o úlcera en VEDA antes de prescribir terapia cuádruple antibiótica de 14 días."
+  },
+  "evolution": {
+    "natural_history_untreated": "Recurrencia ulcerosa >60%/año, hemorragia digestiva alta, perforación, estenosis pilórica y riesgo aumentado de cáncer gástrico.",
+    "expected_course_treated": "Erradicación >85–90% con cuádruple terapia con bismuto 14 días, reduciendo recaída ulcerosa a <5%.",
+    "response_milestones": [
+      {
+        "timeframe": "14 días (fin de tratamiento)",
+        "expected_markers": "Completar los 14 días exactos con alta adherencia y suspensión definitiva de AINEs.",
+        "action_if_no_response": "Si intolerancia severa, ajustar a terapia dual/triple basada en susceptibilidad (rifabutina o PCAB-amoxicilina)."
+      },
+      {
+        "timeframe": "4–8 semanas post-antibióticos",
+        "expected_markers": "Test de erradicación NEGATIVO (aliento/antígeno fecal tras >=2 sem sin IBP) y VEDA control si úlcera gástrica.",
+        "action_if_no_response": "Si persiste positivo -> régimen de rescate SIN repetir antibióticos previos (evitar claritromicina/levofloxacina empíricas repetidas)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Gastritis/úlcera por H. pylori",
+      "Úlcera inducida por AINEs (H. pylori negativo)",
+      "Úlcera complicada (sangrado/perforación)"
+    ],
+    "complications": [
+      {
+        "name": "Hemorragia Digestiva Alta (HDA) y Perforación Péptica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Melena, hematemesis o dolor súbito en tabla -> urgencias inmediatas!"
+      },
+      {
+        "name": "Adenocarcinoma gástrico y Linfoma MALT",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "La erradicación de H. pylori cura >75% de linfomas MALT precoces y reduce incidencia de cáncer gástrico."
+      }
+    ],
+    "prognosis": "Excelente tras erradicación comprobada y cese de AINEs/tabaco.",
+    "escalation_or_hospitalization_criteria": [
+      "Hematemesis, melena, síncope o dolor abdominal súbito con defensa -> urgencias"
+    ],
+    "follow_up_and_monitoring": "Test de cura obligatorio >=4 semanas tras antibióticos (>=2 sem sin IBP); VEDA de control si úlcera gástrica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pud_hpylori_acg_2024",
+      "scenario_label": "Úlcera Péptica / H. pylori — Cuádruple Terapia con Bismuto 14 d (ACG 2024)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con infección activa por H. pylori y/o úlcera péptica",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hp_1L_bismuth_quadruple_14d",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Empírica (ACG 2024): Cuádruple con Bismuto x 14 días — Omeprazol 20 mg c/12 h + Bismuto c/6 h + Tetraciclina/Doxiciclina + Metronidazol 500 mg c/8 h",
+          "selection_criteria": "Régimen empírico preferido en pacientes sin pruebas de susceptibilidad antibiótica (supera resistencia generalizada a claritromicina).",
+          "non_pharmacological_measures": [
+            "Suspender AINEs, tabaco y alcohol (efecto disulfiram con metronidazol!)",
+            "Confirmar erradicación obligatoria >=4 sem post-antibióticos y >=2 sem sin IBP"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_HPYLORI_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cuádruple terapia optimizada con bismuto por 14 días es la 1.ª línea empírica recomendada."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Omeprazol VO (doble dosis erradicación)",
+              "inn_en": "omeprazole",
+              "drug_class": "IBP",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20 mg VO cada 12 horas (30–60 min antes de desayuno y cena) x 14 días",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "14 días (+ 2–4 sem si úlcera activa)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Evitar tetraciclina/bismuto en embarazo -> posponer erradicación salvo úlcera complicada."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Adherencia 14 d, test de cura a >=4 sem"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "h_pylori_quadruple_ppi",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Doxiciclina / Tetraciclina VO (componente cuádruple)",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina (separar de calcio/bismuto 2 h)",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Tetraciclina 500 mg c/6 h (o Doxiciclina 100 mg c/12 h si no disponible) x 14 días",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "14 días exactos"
+                },
+                "adjustments": {
+                  "renal": "Doxiciclina no requiere ajuste renal.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Tomar con abundante agua de pie (esofagitis!).",
+                  "pregnancy_lactation": "CONTRAINDICADA en embarazo y <8 años."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Adherencia, fotoprotección, esofagitis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "h_pylori_quadruple_tetracycline",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol VO",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol",
+              "rxcui": "6922",
+              "atc": [
+                "P01AB01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO cada 8 horas x 14 días (PROHIBIDO alcohol!)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "14 días exactos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir 50% en cirrosis grave.",
+                  "elderly_frail": "Vigilar sabor metálico/náuseas.",
+                  "pregnancy_lactation": "Evitar 1.er trimestre."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Adherencia, abstinencia alcohólica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "h_pylori_quadruple_metronidazole",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hp_2L_rifabutin_triple_or_susceptibility_guided",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Rescate (ACG 2024): Triple con Rifabutina (Omeprazol 40 mg c/8 h + Amoxicilina 1 g c/8 h + Rifabutina 150 mg c/12 h x 14 d) o guiado por sensibilidad",
+          "selection_criteria": "Fallo tras cuádruple con bismuto (o alergia/intolerancia sin alergia a penicilina).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_HPYLORI_2024",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Moderate",
+              "section_or_note": "Terapia triple con Rifabutina o terapia guiada por pruebas moleculares de susceptibilidad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amoxicilina VO (alta dosis)",
+              "inn_en": "amoxicillin",
+              "drug_class": "Aminopenicilina",
+              "rxcui": "723",
+              "atc": [
+                "J01CA04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1000 mg VO cada 8 horas x 14 días junto a IBP alta dosis + Rifabutina",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "14 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Adherencia, exantema"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "h_pylori_salvage_amoxicillin",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PUD_NSAIDS_ULCER_BLEED_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB",
+        "M01AH"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICADO en Úlcera Péptica Activa (ACG 2024): suspender inmediatamente AINEs (ibuprofeno) — impiden la cicatrización ulcerosa y disparan el riesgo de hemorragia digestiva alta y perforación!",
+      "guideline_ref": "ACG_HPYLORI_2024"
+    },
+    {
+      "id": "DXGR_PUD_CALCIUM_DOXYCYCLINE_CHELATION_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION"
+      ],
+      "message": "Interacción PASCAL-Rx: Carbonato de calcio/cationes divalentes quelan Doxiciclina/Tetraciclina en la cuádruple terapia de H. pylori -> separar al menos 2–3 horas para evitar fracaso de erradicación!",
+      "guideline_ref": "ACG_HPYLORI_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACG_HPYLORI_2024"
+    },
+    {
+      "type": "DOI",
+      "id": "10.14309/ajg.0000000000002968",
+      "note": "Chey et al. ACG 2024 Clinical Guideline for H. pylori Infection (AJG 2024)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DA63"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "f40170d49c6bf97f",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

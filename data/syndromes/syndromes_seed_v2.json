@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "3.0.0-ola3a",
+  "syndromes_version": "3.1.0-ola3b",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -784,6 +784,67 @@
             "severe_hyponatremia_siadh"
           ],
           "clinical_note_es": "La combinación simultánea de HIPONATREMIA + HIPERPOTASEMIA obliga a descartar de inmediato Crisis Suprarrenal (administrar Hidrocortisona IV!)."
+        }
+      ],
+      "shared_concept_mappings": []
+    },
+    "chronic_obstructive_airways_outpatient_panel": {
+      "syndrome_id": "chronic_obstructive_airways_outpatient_panel",
+      "name_es": "Vías Aéreas Crónicas en Consultorio (EPOC Estable GOLD + Asma Crónica GINA + ERGE)",
+      "description_es": "Panel ambulatorio de Neumonología (P1) para diferenciar obstrucción fija (EPOC post-BD <0.70) de obstrucción variable reversible (Asma GINA Track 1) y tos crónica por ERGE.",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "chronic_copd_stable",
+        "chronic_asthma_stable",
+        "gerd_erosive_esophagitis"
+      ],
+      "cant_miss_disease_ids": [
+        "chronic_copd_stable",
+        "chronic_asthma_stable"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "chronic_asthma_stable",
+            "gerd_erosive_esophagitis"
+          ],
+          "clinical_note_es": "El ERGE es un desencadenante frecuente de asma mal controlada; evaluar ambos sin abusar de IBP empíricos prolongados si no hay pirosis."
+        }
+      ],
+      "shared_concept_mappings": []
+    },
+    "cirrhosis_decompensation_hepatology_panel": {
+      "syndrome_id": "cirrhosis_decompensation_hepatology_panel",
+      "name_es": "Cirrosis Descompensada Completa (Ascitis + Encefalopatía Hepática + Peritonitis Bacteriana Espontánea)",
+      "description_es": "Panel integrado de Hepatología (P0+P1): evalúa simultáneamente ascitis cirrótica (GASA >=1.1), PBE oculta (PMN >=250) y encefalopatía hepática (West Haven + Lactulosa/Rifaximina) con bloqueo estricto de AINEs, sedantes y valproato.",
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "candidate_disease_ids": [
+        "decompensated_cirrhosis_ascites",
+        "hepatic_encephalopathy",
+        "spontaneous_bacterial_peritonitis"
+      ],
+      "cant_miss_disease_ids": [
+        "spontaneous_bacterial_peritonitis",
+        "hepatic_encephalopathy"
+      ],
+      "other_causes_prior_weight": 0.2,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "hepatic_encephalopathy",
+            "spontaneous_bacterial_peritonitis"
+          ],
+          "clinical_note_es": "La PBE es el precipitante infeccioso #1 de Encefalopatía Hepática -> realizar paracentesis diagnóstica obligatoria ante todo cirrótico con ascitis y confusión!"
         }
       ],
       "shared_concept_mappings": []

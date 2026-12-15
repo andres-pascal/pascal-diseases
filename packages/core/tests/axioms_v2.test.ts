@@ -2498,4 +2498,40 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok(exHk.mandatory_stat_actions.some((sa) => sa.id === "hyperk_stat_calcium_gluconate_insulin_dextrose_ecg"));
     assert.ok(hkRow.rx_coupling.alerts.some((a) => a.id === "DXGR_HYPERK_SPIRONOLACTONE_MRA_CONTRAINDICATED"));
   });
+
+  it("A87: Ola 3B Neumo+Gastro+Nefro P0/P1 — >=83 L4, >=249 vignettes, Empyema POCUS>CXR (0.0 drift), CKD eGFR 34, Rhabdo CK 24k STAT & HE Valproate block", () => {
+    assert.ok(Object.keys(DS).length >= 83);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 249);
+
+    const empBoth = evaluateHypothesisV2(
+      DS.pleural_effusion_empyema, "ward",
+      { pleural_pocus_ultrasound_effusion_septations: "positive", pleural_chest_xray_blunting: "negative" },
+      { findingResults: { pleural_dullness_absent_breath_sounds_decreased_fremitus: "present" } },
+    );
+    const empPocus = evaluateHypothesisV2(
+      DS.pleural_effusion_empyema, "ward",
+      { pleural_pocus_ultrasound_effusion_septations: "positive" },
+      { findingResults: { pleural_dullness_absent_breath_sounds_decreased_fremitus: "present" } },
+    );
+    assert.ok(Math.abs(empBoth.posterior_mid - empPocus.posterior_mid) < 1e-12);
+
+    const pRhab = parseClinicalNarrative(
+      "Paciente con mialgias intensas con orina oscura color coca cola y CK de 24000; toma simvastatina y claritromicina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pRhab.concept_tests.serum_creatine_kinase_ck_u_l, 24000);
+    const exRhab = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pRhab.concept_findings,
+      conceptTests: pRhab.concept_tests,
+      baselineDrugIds: pRhab.baseline_drug_ids,
+    });
+    const rhabRow = exRhab.active_hypotheses.find((h) => h.disease_id === "rhabdomyolysis");
+    assert.ok(rhabRow && (rhabRow.decision === "RULED_IN_TREAT" || rhabRow.decision === "EMPIRIC_TREAT_AND_TEST"));
+    assert.ok(exRhab.mandatory_stat_actions.some((sa) => sa.id === "rhabdo_stat_isotonic_iv_fluids_and_ecg_potassium"));
+    assert.ok(rhabRow.rx_coupling.alerts.some((a) => a.id === "DXGR_RHABDO_STATINS_CLARITHROMYCIN_MYOTOXIC_CONTRAINDICATED"));
+
+    const pCkd = parseClinicalNarrative("Paciente con enfermedad renal cronica y TFG de 34; toma ibuprofeno.", DEFAULT_CUBE_V2);
+    assert.equal(pCkd.concept_tests.egfr_ml_min_ckd_epi, 34);
+  });
 });

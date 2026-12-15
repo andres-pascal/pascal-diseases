@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "3.0.0-ola3a",
+  "vignettes_version": "3.1.0-ola3b",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -3313,6 +3313,444 @@
       },
       "criteria_answers": {
         "hyperk_c_k_high": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "copd_s_v1_outpatient_spirometry_confirmed_treat",
+      "disease_id": "chronic_copd_stable",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "copd_chronic_progressive_exertional_dyspnea": "present",
+        "copd_smoking_biomass_ge_20_pack_years_chronic_cough": "present"
+      },
+      "test_results": {
+        "spirometry_post_bd_fev1_fvc_lt_0_70": "positive"
+      },
+      "criteria_answers": {
+        "copd_c_spiro": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "copd_s_v2_outpatient_smoker_awaits_spirometry_gate",
+      "disease_id": "chronic_copd_stable",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "copd_chronic_progressive_exertional_dyspnea": "present",
+        "copd_smoking_biomass_ge_20_pack_years_chronic_cough": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "copd_s_v3_outpatient_normal_spirometry_excluded",
+      "disease_id": "chronic_copd_stable",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "copd_chronic_progressive_exertional_dyspnea": "absent"
+      },
+      "test_results": {
+        "spirometry_post_bd_fev1_fvc_lt_0_70": "negative"
+      },
+      "criteria_answers": {
+        "copd_c_spiro": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "asthma_c_v1_outpatient_reversibility_confirmed_treat",
+      "disease_id": "chronic_asthma_stable",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "asthma_c_variable_wheeze_nocturnal_cough_chest_tightness": "present",
+        "asthma_c_atopy_allergic_rhinitis_eczema_or_family_hx": "present"
+      },
+      "test_results": {
+        "spirometry_bronchodilator_reversibility_asthma": "positive"
+      },
+      "criteria_answers": {
+        "asthma_c_sx": "true",
+        "asthma_c_reversibility": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "asthma_c_v2_outpatient_wheeze_awaits_reversibility_gate",
+      "disease_id": "chronic_asthma_stable",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "asthma_c_variable_wheeze_nocturnal_cough_chest_tightness": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "asthma_c_v3_outpatient_no_reversibility_excluded",
+      "disease_id": "chronic_asthma_stable",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "asthma_c_variable_wheeze_nocturnal_cough_chest_tightness": "absent",
+        "asthma_c_expiratory_polyphonic_wheezing_on_exam": "absent"
+      },
+      "test_results": {
+        "spirometry_bronchodilator_reversibility_asthma": "negative"
+      },
+      "criteria_answers": {
+        "asthma_c_reversibility": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "empyema_v1_ward_pocus_ph_lt_7_20_confirmed_treat",
+      "disease_id": "pleural_effusion_empyema",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "pleural_dullness_absent_breath_sounds_decreased_fremitus": "present",
+        "pleural_persistent_fever_pleuritic_pain_nonresponding_pneumonia": "present"
+      },
+      "test_results": {
+        "pleural_pocus_ultrasound_effusion_septations": "positive",
+        "pleural_fluid_ph_lt_7_20_pus_or_light_exudate": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "empyema_v2_er_septic_nonresponding_pneumonia_empiric",
+      "disease_id": "pleural_effusion_empyema",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "pleural_dullness_absent_breath_sounds_decreased_fremitus": "present",
+        "pleural_persistent_fever_pleuritic_pain_nonresponding_pneumonia": "present"
+      },
+      "test_results": {
+        "pleural_pocus_ultrasound_effusion_septations": "positive"
+      },
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "empyema_v3_ward_pocus_negative_transudate_excluded",
+      "disease_id": "pleural_effusion_empyema",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "pleural_dullness_absent_breath_sounds_decreased_fremitus": "absent",
+        "pleural_persistent_fever_pleuritic_pain_nonresponding_pneumonia": "absent"
+      },
+      "test_results": {
+        "pleural_pocus_ultrasound_effusion_septations": "negative",
+        "pleural_fluid_ph_lt_7_20_pus_or_light_exudate": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "cirr_v1_ward_saag_ge_1_1_confirmed_treat",
+      "disease_id": "decompensated_cirrhosis_ascites",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cirr_ascites_shifting_dullness_flank_bulging": "present",
+        "cirr_stigmata_spider_angiomas_palmar_erythema_jaundice": "present"
+      },
+      "test_results": {
+        "paracentesis_saag_ge_1_1_and_pmn_screen": "positive"
+      },
+      "criteria_answers": {
+        "cirr_c_saag": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cirr_v2_outpatient_ascites_awaits_paracentesis_gate",
+      "disease_id": "decompensated_cirrhosis_ascites",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "cirr_ascites_shifting_dullness_flank_bulging": "present",
+        "cirr_stigmata_spider_angiomas_palmar_erythema_jaundice": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "cirr_v3_ward_low_saag_no_stigmata_excluded",
+      "disease_id": "decompensated_cirrhosis_ascites",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cirr_stigmata_spider_angiomas_palmar_erythema_jaundice": "absent"
+      },
+      "test_results": {
+        "paracentesis_saag_ge_1_1_and_pmn_screen": "negative"
+      },
+      "criteria_answers": {
+        "cirr_c_saag": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "he_v1_ward_asterixis_ct_excl_confirmed_treat",
+      "disease_id": "hepatic_encephalopathy",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "he_asterixis_flapping_tremor_and_west_haven_confusion": "present",
+        "he_known_cirrhosis_tips_or_fetor_hepaticus": "present"
+      },
+      "test_results": {
+        "he_precipitant_workup_and_ct_head_exclusion": "positive",
+        "he_venous_ammonia_rule_out_only": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "he_v2_er_cirrhotic_asterixis_empiric_lactulose",
+      "disease_id": "hepatic_encephalopathy",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "he_asterixis_flapping_tremor_and_west_haven_confusion": "present",
+        "he_known_cirrhosis_tips_or_fetor_hepaticus": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "he_v3_ward_normal_ammonia_alt_cause_excluded",
+      "disease_id": "hepatic_encephalopathy",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "he_asterixis_flapping_tremor_and_west_haven_confusion": "absent",
+        "he_known_cirrhosis_tips_or_fetor_hepaticus": "absent"
+      },
+      "test_results": {
+        "he_precipitant_workup_and_ct_head_exclusion": "negative",
+        "he_venous_ammonia_rule_out_only": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gerd_v1_outpatient_heartburn_egd_confirmed_treat",
+      "disease_id": "gerd_erosive_esophagitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gerd_classic_heartburn_and_acid_regurgitation": "present",
+        "gerd_postprandial_nocturnal_worsening_relief_antacids": "present"
+      },
+      "test_results": {
+        "egd_upper_endoscopy_erosive_esophagitis_barrett": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gerd_v2_outpatient_typical_heartburn_validate_or_trial",
+      "disease_id": "gerd_erosive_esophagitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gerd_classic_heartburn_and_acid_regurgitation": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "gerd_v3_outpatient_normal_ph_no_heartburn_excluded",
+      "disease_id": "gerd_erosive_esophagitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gerd_classic_heartburn_and_acid_regurgitation": "absent",
+        "gerd_postprandial_nocturnal_worsening_relief_antacids": "absent"
+      },
+      "test_results": {
+        "ambulatory_ph_impedance_monitoring_gerd": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pud_v1_outpatient_ubt_positive_confirmed_treat",
+      "disease_id": "peptic_ulcer_h_pylori",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pud_epigastric_burning_pain_fasting_or_postprandial": "present",
+        "pud_chronic_nsaid_aspirin_or_hp_exposure": "present"
+      },
+      "test_results": {
+        "h_pylori_urea_breath_or_stool_antigen_active": "positive"
+      },
+      "criteria_answers": {
+        "pud_c_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pud_v2_outpatient_epigastric_awaits_ubt_gate",
+      "disease_id": "peptic_ulcer_h_pylori",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pud_epigastric_burning_pain_fasting_or_postprandial": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "pud_v3_outpatient_ubt_negative_excluded",
+      "disease_id": "peptic_ulcer_h_pylori",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pud_epigastric_burning_pain_fasting_or_postprandial": "absent"
+      },
+      "test_results": {
+        "h_pylori_urea_breath_or_stool_antigen_active": "negative"
+      },
+      "criteria_answers": {
+        "pud_c_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ckd_v1_outpatient_egfr_34_confirmed_treat",
+      "disease_id": "chronic_kidney_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ckd_known_dm_htn_proteinuria_foamy_urine_chronic": "present"
+      },
+      "test_results": {
+        "egfr_ml_min_ckd_epi": 34.0,
+        "urine_acr_albuminuria_ge_30_mg_g": "positive"
+      },
+      "criteria_answers": {
+        "ckd_c_egfr_or_acr": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ckd_v2_outpatient_foamy_urine_awaits_egfr_gate",
+      "disease_id": "chronic_kidney_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ckd_known_dm_htn_proteinuria_foamy_urine_chronic": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ckd_v3_outpatient_egfr_98_no_acr_excluded",
+      "disease_id": "chronic_kidney_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ckd_known_dm_htn_proteinuria_foamy_urine_chronic": "absent"
+      },
+      "test_results": {
+        "egfr_ml_min_ckd_epi": 98.0,
+        "urine_acr_albuminuria_ge_30_mg_g": "negative"
+      },
+      "criteria_answers": {
+        "ckd_c_egfr_or_acr": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "stone_v1_er_colic_ct_confirmed_treat",
+      "disease_id": "nephrolithiasis_renal_colic",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "stone_severe_unilateral_flank_to_groin_colic_restless": "present",
+        "stone_nausea_vomiting_and_urinary_urgency_distal": "present"
+      },
+      "test_results": {
+        "noncontrast_low_dose_ct_kub_stone": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "stone_v2_outpatient_flank_pain_validate_imaging",
+      "disease_id": "nephrolithiasis_renal_colic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "stone_severe_unilateral_flank_to_groin_colic_restless": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "stone_v3_er_ct_negative_no_colic_excluded",
+      "disease_id": "nephrolithiasis_renal_colic",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "stone_severe_unilateral_flank_to_groin_colic_restless": "absent",
+        "stone_prior_kidney_stone_history_or_cva_tenderness": "absent"
+      },
+      "test_results": {
+        "noncontrast_low_dose_ct_kub_stone": "negative",
+        "urinalysis_hematuria_nitrites_and_creatinine": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "rhabdo_v1_er_ck_24000_dark_urine_confirmed_treat",
+      "disease_id": "rhabdomyolysis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rhabdo_severe_myalgias_muscle_swelling_weakness": "present",
+        "rhabdo_dark_tea_colored_urine_myoglobinuria": "present"
+      },
+      "test_results": {
+        "serum_creatine_kinase_ck_u_l": 24000.0
+      },
+      "criteria_answers": {
+        "rh_c_ck_high": "true",
+        "rh_c_myog": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "rhabdo_v2_er_crush_dark_urine_empiric_fluids",
+      "disease_id": "rhabdomyolysis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rhabdo_severe_myalgias_muscle_swelling_weakness": "present",
+        "rhabdo_dark_tea_colored_urine_myoglobinuria": "present",
+        "rhabdo_precipitant_crush_long_lie_seizure_statin_cyp3a4": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "rhabdo_v3_er_normal_ck_180_excluded",
+      "disease_id": "rhabdomyolysis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rhabdo_severe_myalgias_muscle_swelling_weakness": "absent",
+        "rhabdo_dark_tea_colored_urine_myoglobinuria": "absent"
+      },
+      "test_results": {
+        "serum_creatine_kinase_ck_u_l": 180.0
+      },
+      "criteria_answers": {
+        "rh_c_ck_high": "false"
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }

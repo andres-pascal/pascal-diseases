@@ -6210,6 +6210,50 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(a["id"] == "DXGR_HYPERK_SPIRONOLACTONE_MRA_CONTRAINDICATED" for a in hyperk_row["rx_coupling"]["alerts"])
           and any(sa["id"] == "ali_stat_iv_heparin_and_vascular_revascularization" for sa in ex_ali["mandatory_stat_actions"]))
 
+    # A87: Ola 3B Neumo + Gastro + Nefro P0/P1 (73 -> 83 L4)
+    emp_both = evaluate_hypothesis_v2(
+        ds["pleural_effusion_empyema"], "ward",
+        {"pleural_pocus_ultrasound_effusion_septations": "positive", "pleural_chest_xray_blunting": "negative"},
+        {"pleural_dullness_absent_breath_sounds_decreased_fremitus": "present"},
+    )
+    emp_pocus = evaluate_hypothesis_v2(
+        ds["pleural_effusion_empyema"], "ward",
+        {"pleural_pocus_ultrasound_effusion_septations": "positive"},
+        {"pleural_dullness_absent_breath_sounds_decreased_fremitus": "present"},
+    )
+    ex_ckd = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"ckd_known_dm_htn_proteinuria_foamy_urine_chronic": "present"},
+        concept_tests={"egfr_ml_min_ckd_epi": 34.0},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    ckd_row = next(h for h in ex_ckd["active_hypotheses"] if h["disease_id"] == "chronic_kidney_disease")
+    ex_rhabdo = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"rhabdo_severe_myalgias_muscle_swelling_weakness": "present", "rhabdo_dark_tea_colored_urine_myoglobinuria": "present"},
+        concept_tests={"serum_creatine_kinase_ck_u_l": 24000.0},
+        baseline_drug_ids=["simvastatin", "clarithromycin", "ibuprofen"],
+    )
+    rhabdo_row = next(h for h in ex_rhabdo["active_hypotheses"] if h["disease_id"] == "rhabdomyolysis")
+    ex_he = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"he_asterixis_flapping_tremor_and_west_haven_confusion": "present", "he_known_cirrhosis_tips_or_fetor_hepaticus": "present"},
+        baseline_drug_ids=["valproate", "fentanyl"],
+    )
+    he_row = next(h for h in ex_he["active_hypotheses"] if h["disease_id"] == "hepatic_encephalopathy")
+    check("A87", f"Ola 3B Neumo+Gastro+Nefro P0/P1 (v3.8): {len(ds)} (>=83) L4, {len(v_run)} (>=249) vignettes, Empyema POCUS>CXR (0.0 drift), CKD eGFR 34 + NSAID block, Rhabdo CK 24k STAT + Statin/Claritro block & HE Valproate/Fentanyl block",
+          len(ds) >= 83
+          and len(v_run) >= 249
+          and noso_cov.get("p1_verified", 0) >= 13
+          and abs(emp_both["posterior_mid"] - emp_pocus["posterior_mid"]) < 1e-12
+          and ckd_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_CKD_NSAIDS_NEPHROTOXIC_CONTRAINDICATED" for a in ckd_row["rx_coupling"]["alerts"])
+          and rhabdo_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "rhabdo_stat_isotonic_iv_fluids_and_ecg_potassium" for sa in ex_rhabdo["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_RHABDO_STATINS_CLARITHROMYCIN_MYOTOXIC_CONTRAINDICATED" for a in rhabdo_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_HE_VALPROATE_HYPERAMMONEMIA_CONTRAINDICATED" for a in he_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_HE_OPIOIDS_BZD_PRECIPITATE_COMA_CONTRAINDICATED" for a in he_row["rx_coupling"]["alerts"]))
+
     return passed, total
 
 

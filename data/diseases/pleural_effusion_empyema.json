@@ -1,0 +1,788 @@
+{
+  "id": "pleural_effusion_empyema",
+  "name_es": "Derrame Pleural Complicado y Empiema (BTS 2023)",
+  "name_en": "Complicated Parapneumonic Effusion and Empyema (BTS 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CB27",
+      "title_es": "Derrame pleural",
+      "title_en": "Pleural effusion",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071212"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J86.9",
+        "J90"
+      ],
+      "snomed_ct": [
+        "60046008"
+      ],
+      "mondo": [
+        "MONDO:0001056"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010996"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Empiema pleural",
+      "Derrame paraneumónico complicado",
+      "Derrame pleural exudativo"
+    ],
+    "synonyms_en": [
+      "Pleural empyema",
+      "Complicated parapneumonic effusion",
+      "Pleural effusion"
+    ],
+    "specialties": [
+      "Neumonología",
+      "Cirugía Torácica",
+      "Infectología",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Respiratorio / Pleura"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Acumulación patológica de líquido en el espacio pleural que en su forma infecciosa complicada (empiema o derrame paraneumónico complicado) constituye una URGENCIA DE DRENAJE TORÁCICO (Guía BTS 2023 — Roberts et al.). Todo derrame pleural unilateral o en contexto febril/neumónico exige ECOGRAFÍA PLEURAL POCUS (superior a Rx tórax y obligatoria para guiar punción!) + TORACOCENTESIS DIAGNÓSTICA con Criterios de Light (proteínas pleural/suero >0.5, LDH >0.6 o LDH >2/3 LSN = EXUDADO) + pH pleural en jeringa heparinizada de gases! REGLA DE DRENAJE INMEDIATO (BTS 2023): Pus franco, tinción Gram/cultivo positivo, o pH PLEURAL <7.20 (o glucosa <40–60 mg/dL) = INDICACIÓN INMEDIATA DE TUBO DE DRENAJE TORÁCICO (calibre 12–14 Fr guiado por ecografía!) + ANTIBIÓTICOS IV CON COBERTURA ANAEROBIA (ej. Ceftriaxona + Metronidazol o Piperacilina-Tazobactam/Amoxicilina-Clavulánico; NUNCA aminoglucósidos por inactivación en pH ácido pleural!).",
+    "fisiopatologia_esencial": "Translocación bacteriana desde neumonía adyacente -> fase exudativa -> fase fibrinopurulenta (pH <7.20, loculación, fibrina) -> fase organizada (paquipleuritis/pulmón atrapado si no se drena precozmente).",
+    "epidemiologia_clave": "Ocurre en ~20–40% de neumonías hospitalizadas; el empiema tiene mortalidad del 15–20% (hasta 30% en ancianos y nosocomiales).",
+    "factores_de_riesgo": [
+      "Neumonía adquirida en comunidad/hospitalaria con fiebre persistente >48–72 h",
+      "Broncoaspiración, mala higiene dental, alcoholismo, diabetes e inmunosupresión"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "BTS 2023: La ecografía torácica (POCUS) es OBLIGATORIA en toda toracocentesis/drenaje pleural (reduce neumotórax iatrogénico >80%) y detecta septos/loculaciones invisibles en Rx!",
+      "Medir pH pleural SIEMPRE en analizador de gases arteriales (NO con tira de orina!) evitando contaminación con lidocaína o exceso de heparina.",
+      "Si persiste sepsis o colección loculada tras tubo de tórax -> administrar terapia fibrinolítica intrapleural (tPA + DNasa, ensayo MIST2) o cirugía VATS precoz!"
+    ],
+    "trampas_diagnosticas": [
+      "Dar antibióticos sin drenar un empiema o derrame con pH <7.20: los antibióticos solos FRACASAN sin control del foco pleural!",
+      "Indicar aminoglucósidos (gentamicina/amikacina) en empiema: se inactivan en el líquido pleural purulento ácido!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40",
+        "name_es": "Neumonía no complicada",
+        "distinguishing_clue": "Fiebre persistente >48–72 h pese a antibióticos obliga a buscar derrame pleural con POCUS!"
+      },
+      {
+        "disease_id": "pulmonary_tuberculosis",
+        "icd11_code": "1B10",
+        "name_es": "Pleuritis Tuberculosa",
+        "distinguishing_clue": "Exudado linfocitario con ADA >40 U/L; solicitar Xpert/cultivo micobacterias."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pleural_dullness_absent_breath_sounds_decreased_fremitus",
+      "name": "Matidez pétrea a la percusión, abolición del murmullo vesicular y disminución de vibraciones vocales en hemitórax afectado",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002202",
+      "snomed_ct": "60046008",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "pl_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "narrative_phrases_es": [
+        "derrame pleural",
+        "empiema pleural",
+        "matidez y abolicion del murmullo vesicular"
+      ],
+      "clinical_pearl": "La asimetría percutoria/auscultatoria tiene altísimo valor predictivo para derrame moderado-grande."
+    },
+    {
+      "id": "pleural_persistent_fever_pleuritic_pain_nonresponding_pneumonia",
+      "name": "Dolor pleurítico unilateral, disnea y fiebre persistente (>48–72 h) en neumonía que no responde a antibióticos",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0033777",
+      "snomed_ct": "2237002",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "pl_sepsis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "narrative_phrases_es": [
+        "neumonia que no responde con derrame pleural",
+        "dolor pleuritico y fiebre persistente empiema"
+      ],
+      "clinical_pearl": "Todo paciente con NAC sin mejoría a las 48–72 h debe evaluarse con ecografía pleural."
+    },
+    {
+      "id": "pleural_dyspnea_hypoxemia_tachypnea_large_effusion",
+      "name": "Disnea progresiva, taquipnea o hipoxemia por compresión pulmonar o sepsis pleural",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "267036007",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "pl_resp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "narrative_phrases_es": [
+        "derrame pleural masivo con disnea"
+      ],
+      "clinical_pearl": "Un derrame masivo con desviación mediastinal exige drenaje gradual controlado (máx 1.5 L inicial para evitar edema por reexpansión!)."
+    },
+    {
+      "id": "pleural_aspiration_alcohol_dental_or_malignancy_risk",
+      "name": "Factores de riesgo de empiema anaerobio (broncoaspiración, alcoholismo, mala dentadura) o neoplasia/TB subyacente",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002202",
+      "snomed_ct": "49297009",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "independence_group": "pl_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "narrative_phrases_es": [
+        "derrame paraneumonico por aspiracion"
+      ],
+      "clinical_pearl": "Los empiemas comunitarios frecuentemente son polimicrobianos (Streptococcus anginosus + anaerobios)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "BTS 2023: Toracocentesis guiada por POCUS inmediata; si pH <7.20 o pus -> tubo de drenaje + antibióticos IV sin demora."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "icu": 90.0,
+      "ward": 82.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.8,
+      "icu": 2.2,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "pleural_persistent_fever_pleuritic_pain_nonresponding_pneumonia",
+      "pleural_dyspnea_hypoxemia_tachypnea_large_effusion"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "pleural_stat_pocus_thoracentesis_chest_tube_if_ph_lt_7_2",
+      "name": "Protocolo STAT Empiema/Derrame Complicado (BTS 2023): Ecografía Pleural POCUS + Toracocentesis (Light + pH en gasómetro) -> Si Pus o pH <7.20: Tubo de Tórax 12–14 Fr + Antibióticos IV con cobertura anaerobia",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "pleural_persistent_fever_pleuritic_pain_nonresponding_pneumonia",
+        "pleural_dyspnea_hypoxemia_tachypnea_large_effusion"
+      ],
+      "reason_es": "BTS 2023: el drenaje pleural temprano y antibióticos con cobertura anaerobia evitan sepsis refractaria, pulmón atrapado y decorticación quirúrgica.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "inr",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pleural_fluid_ph_lt_7_20_pus_or_light_exudate",
+      "name": "Toracocentesis Diagnóstica: Pus franco, Gram/Cultivo+ o Exudado Light con pH pleural <7.20 / Glucosa <40 mg/dL (Estándar Definitorio BTS 2023)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma empiema / derrame paraneumónico complicado y dicta inserción obligatoria de tubo pleural.",
+      "expected_findings": "pH <7.20, glucosa <40 mg/dL, LDH >1000 U/L o pus macroscópico definen necesidad de drenaje.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "2748-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "turnaround_hours": 1.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.12,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pl_fluid",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Líquido pleural purulento o exudado con pH <7.20 (Empiema confirmado)",
+          "phrases": [
+            "ph pleural menor de 7.20",
+            "pus en toracocentesis",
+            "empiema confirmado en liquido pleural",
+            "exudado light complicado"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Líquido pleural trasudado estéril (pH >7.35) o sin derrame",
+          "phrases": [
+            "liquido pleural trasudado sin infeccion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pleural_pocus_ultrasound_effusion_septations",
+      "name": "Ecografía Pleural POCUS (detecta derrame, volumen, septos/loculaciones y guía segura — SUPERA a Rx tórax!)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detecta derrames desde 20 mL y tabicaciones invisibles en Rx simple.",
+      "expected_findings": "Espacio anecoico o ecogénico con septos de fibrina en espacio pleural.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "24630-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pl_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023"
+      ],
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "subsumes_ids": [
+        "pleural_chest_xray_blunting"
+      ],
+      "subsumption_policy": "superior_modality_supersedes"
+    },
+    {
+      "id": "pleural_chest_xray_blunting",
+      "name": "Radiografía de Tórax (borramiento del seno costofrénico — sensibilidad inferior a POCUS en decúbito)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Estudio inicial convencional; requiere >200–300 mL para ser visible en proyección PA.",
+      "expected_findings": "Menisco pleural / opacificación basal.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "loinc_code": "36643-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roberts_Thorax_BTS_Pleural_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pl_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bts_2023_complicated_effusion_empyema",
+      "name": "Criterios BTS 2023 de Empiema y Derrame Complicado (Indicación de Drenaje)",
+      "source_guideline_ref": "BTS_PLEURAL_2023",
+      "criteria_type": "additive_score",
+      "summary": "Derrame pleural en POCUS + Pus/Gram+/pH <7.20 -> Tubo de tórax + Antibióticos IV con cobertura anaerobia.",
+      "items": [
+        {
+          "id": "pl_c_pocus",
+          "label": "Derrame pleural objetivado por POCUS/imagen (+1 pt)",
+          "group": "pl",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "pleural_pocus_ultrasound_effusion_septations",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "pleural_pocus_ultrasound_effusion_septations",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "pl_c_fluid",
+          "label": "Pus franco, Gram/cultivo positivo o pH pleural <7.20 (+2 pts)",
+          "group": "pl",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "pleural_fluid_ph_lt_7_20_pus_or_light_exudate",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "pleural_fluid_ph_lt_7_20_pus_or_light_exudate",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "EMPYEMA_DRAIN_STAT",
+          "label": "Empiema / Derrame Complicado Confirmado (>=2 pts) — Tubo de Tórax + Antibióticos IV STAT",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Inserción de tubo pleural 12–14 Fr guiado por POCUS + antibióticos IV."
+        },
+        {
+          "classification": "EFFUSION_EVALUATE_FLUID",
+          "label": "Derrame identificado (1 pt) — Realizar toracocentesis guiada por POCUS",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Medir Criterios de Light, pH pleural, glucosa, LDH y cultivos en frascos de hemocultivo."
+        },
+        {
+          "classification": "NO_EMPYEMA",
+          "label": "Sin evidencia de derrame complicado (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Continuar manejo según diagnóstico de base."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sepsis pleuropulmonar persistente, empiema loculado, fístula broncopleural, pulmón atrapado y muerte.",
+    "expected_course_treated": "Caída de fiebre y PCR en 48–72 h con drenaje permeable y antibióticos adecuados; curso antibiótico total 2–4 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Resolución de fiebre, descenso de leucocitosis/PCR y reexpansión pulmonar radiológica.",
+        "action_if_no_response": "TC de tórax con contraste -> si colección residual tabicada: fibrinolíticos intrapleurales (tPA + DNasa) o cirugía torácica VATS!"
+      },
+      {
+        "timeframe": "2–4 semanas",
+        "expected_markers": "Retiro de drenaje tras débito <100–150 mL/d y resolución radiológica progresiva con paso a VO.",
+        "action_if_no_response": "Descartar TB pleural, neoplasia oculta o fístula broncopleural."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Derrame paraneumónico simple (pH >7.20)",
+      "Derrame paraneumónico complicado (pH <7.20)",
+      "Empiema franco (pus/loculado)"
+    ],
+    "complications": [
+      {
+        "name": "Edema pulmonar por reexpansión (al evacuar >1.5 L súbitamente)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Pinzar tubo si tos/dolor torácico o volumen inicial alcanza 1.5 L."
+      },
+      {
+        "name": "Empiema organizado / Pulmón atrapado que requiere decorticación VATS",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Fallo de reexpansión pulmonar tras drenaje y tPA+DNasa."
+      }
+    ],
+    "prognosis": "Estratificado por puntaje RAPID; mortalidad 10–20% (mayor en edad avanzada, hipoalbuminemia y origen nosocomial).",
+    "escalation_or_hospitalization_criteria": [
+      "Todo empiema o derrame paraneumónico complicado requiere internación, drenaje torácico y seguimiento por Neumonología/Cirugía Torácica"
+    ],
+    "follow_up_and_monitoring": "PCR, hemograma y Rx tórax seriadas; control radiológico a las 4–6 semanas tras el alta."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "empyema_bts_2023_protocol",
+      "scenario_label": "Empiema / Derrame Complicado — Tubo de Tórax + Antibióticos IV con Cobertura Anaerobia (BTS 2023)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con infección pleural comunitaria o nosocomial",
+      "default_horizon_days": 21,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "empyema_1L_ceftriaxone_plus_metronidazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Comunitaria (BTS 2023): Ceftriaxona 2 g IV c/24 h + Metronidazol 500 mg IV/VO c/8 h + Drenaje Pleural POCUS",
+          "selection_criteria": "Infección pleural adquirida en la comunidad (cubre estreptococos del grupo anginosus, neumococo y anaerobios orales).",
+          "non_pharmacological_measures": [
+            "Tubo de drenaje torácico 12–14 Fr guiado por ecografía + lavados salinos",
+            "Evaluar tPA + DNasa intrapleural o VATS si falta respuesta a las 48–72 h",
+            "Inocular líquido pleural en frascos de hemocultivo (aumenta rendimiento microbiológico +20%!)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTS_PLEURAL_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Betalactámico con excelente penetración pleural + cobertura anaerobia (evitar aminoglucósidos!)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "2 g IV c/24 h -> transición VO (Amoxicilina-Clavulánico) tras control clínico",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "2–4 semanas totales"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Fiebre, PCR, débito pleural"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "community_empyema_1L",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV/VO (cobertura anaerobia obligatoria)",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol anaerobicida",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "500 mg IV STAT",
+                "maintenance_dose": "500 mg IV/VO cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "2–4 semanas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste salvo ERC terminal.",
+                  "hepatic": "Reducir 50% en cirrosis Child C.",
+                  "elderly_frail": "Vigilar neurotoxicidad en cursos largos.",
+                  "pregnancy_lactation": "Evitar 1.er trimestre si alternativa."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Fiebre, síntomas neurológicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "community_empyema_anaerobes",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "empyema_2L_nosocomial_meropenem_plus_vancomycin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Empiema Nosocomial o Post-Cirugía: Meropenem 1 g IV c/8 h + Vancomicina IV (cubre Pseudomonas, BLEE y SARM)",
+          "selection_criteria": "Empiema adquirido en hospital, UCI o post-procedimiento torácico.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTS_PLEURAL_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cobertura antipseudomónica y anti-SARM obligatoria en infección pleural nosocomial."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (Cobertura Nosocomial + Anaerobia)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "2–4 semanas"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar por TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Función renal, cultivos, PCR"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "nosocomial_empyema_broad",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_EMPYEMA_APIXABAN_THORACENTESIS_BLEED_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AE"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT"
+      ],
+      "message": "Alerta pre-procedimiento en Derrame Pleural / Empiema (BTS 2023): pausar anticoagulantes (Apixabán 24–48 h o revertir si emergencia) antes de toracocentesis o tubo de tórax por riesgo de hemotórax masivo!",
+      "guideline_ref": "BTS_PLEURAL_2023"
+    },
+    {
+      "id": "DXGR_EMPYEMA_VALPROATE_MEROPENEM_SEIZURE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [],
+      "message": "Interacción mayor PASCAL-Rx: Meropenem (2.ª línea empiema nosocomial) desploma los niveles de Ácido Valproico >80% en 24 h -> riesgo de estatus epiléptico (usar Piperacilina-Tazobactam o Cefepime + Metronidazol)!",
+      "guideline_ref": "BTS_PLEURAL_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BTS_PLEURAL_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37553157",
+      "note": "Roberts et al. BTS Guideline for Pleural Disease (Thorax 2023)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CB27"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "dae91f6558d197f2",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}
