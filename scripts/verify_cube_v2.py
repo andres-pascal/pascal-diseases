@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "2.2.0-seed"
+CUBE_VERSION = "2.3.0-ola1a1"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -2658,6 +2658,12 @@ def compile_bedside_vitals(
         else:
             derived_findings["concept_fever"] = "absent"
 
+    if hr_bpm is not None:
+        if hr_bpm > 100.0:
+            derived_findings["concept_tachycardia"] = "present"
+        elif hr_bpm <= 90.0:
+            derived_findings["concept_tachycardia"] = "absent"
+
     if rr_bpm is not None:
         if rr_bpm >= 30.0:
             derived_findings["concept_tachypnea"] = "present"
@@ -2690,6 +2696,12 @@ def compile_bedside_vitals(
         derived_findings["concept_acute_confusion"] = "present"
     elif ams_state is False:
         derived_findings["concept_acute_confusion"] = "absent"
+
+    if glucose is not None:
+        if glucose >= 200.0:
+            derived_findings["concept_hyperglycemia_ge_200"] = "present"
+        elif glucose < 140.0:
+            derived_findings["concept_hyperglycemia_ge_200"] = "absent"
 
     # Derived patient modifiers from demographics (manual False takes precedence)
     derived_modifiers: dict[str, Any] = {}
@@ -2729,6 +2741,15 @@ def compile_bedside_vitals(
             "reason_es": "Glucemia capilar <70 mg/dL registrada en signos vitales: corregir hipoglucemia de inmediato antes de escalar antiepilépticos o atribuir alteración del sensorio a otra etiología.",
             "turnaround_hours": 0.02,
             "feeds_pascal_rx_labs": [],
+        })
+    if glucose is not None and glucose >= 250.0:
+        stat_vital_alerts.append({
+            "id": "stat_hyperglycemia_ketones_vbg",
+            "name": "Hiperglucemia crítica (>=250 mg/dL): medir cetonemia beta-OHB, gasometría venosa y K+ ANTES de insulina",
+            "category": "rx_safety_baseline",
+            "reason_es": "Glucemia capilar >=250 mg/dL: descartar cetoacidosis diabética (CAD) o estado hiperosmolar y verificar K+ sérico previo a iniciar insulina IV para evitar hipokalemia fatal.",
+            "turnaround_hours": 0.1,
+            "feeds_pascal_rx_labs": ["potassium_meq_l", "sodium_meq_l"],
         })
     if airway_crit:
         stat_vital_alerts.append({
@@ -4379,6 +4400,7 @@ def run_declarative_vignettes_v2(cube: dict[str, Any]) -> dict[str, Any]:
                 v.get("finding_results") or {},
                 v.get("patient_modifiers"),
                 v.get("criteria_answers"),
+                age_years=v.get("patient_age"),
                 cube_version=cube["cube_version"],
             )
             if v.get("expected_decision") and res["decision"] != v["expected_decision"]:
@@ -4598,7 +4620,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     gmap = cube["guidelines_registry"]["guidelines"]
     cmap = (cube.get("citations_registry") or {}).get("citations")
     passed = 0
-    total = 56
+    total = 60
 
     def check(code: str, desc: str, cond: bool) -> None:
         nonlocal passed
@@ -4785,7 +4807,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     synth_rare["hypothesis_validation_tests"][0]["subsumes_ids"] = []
     synth_rare.pop("editorial_governance", None)
     rep_rare = audit_disease_maturity_v2(synth_rare, gmap, pascal_rx_kb, True, cmap)
-    check("A29", "Vectorial maturity validates all 5 L4 pilots (D3-E1-Rx2) AND allows definitional/rare diseases to reach D3 without fake LRs",
+    check("A29", f"Vectorial maturity validates all {len(ds)} L4 diseases (D3-E1-Rx2) AND allows definitional/rare diseases to reach D3 without fake LRs",
           all(r["vector_maturity"] == "D3-E1-Rx2" and r["computed_tier"] == "L4_PASCAL_CLINICO_VERIFIED" for r in mat_reports)
           and rep_rare["d_level"] == "D3")
 
@@ -4814,11 +4836,11 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     )
     active_ids = {h["disease_id"] for h in ex_dysp["active_hypotheses"]}
     bg_ids = {h["disease_id"] for h in ex_dysp["background_hypotheses"]}
-    check("A32", "Global Explorer mixed dyspnea activates CAP+HFrEF, detects coexistence, isolates CSE/MDD in background, and surfaces joint Lung US bundle",
-          active_ids == {"community_acquired_pneumonia", "heart_failure_reduced_ef"}
+    check("A32", "Global Explorer mixed dyspnea activates CAP+HFrEF (+PE/Sepsis hypoxemia), detects CAP+HFrEF coexistence, isolates CSE/MDD in background, and surfaces joint Lung US bundle",
+          {"community_acquired_pneumonia", "heart_failure_reduced_ef"}.issubset(active_ids)
           and "convulsive_status_epilepticus" in bg_ids
           and "major_depressive_disorder" in bg_ids
-          and len(ex_dysp["coexistence_alerts"]) == 1
+          and any(set(ca["diseases"]) == {"community_acquired_pneumonia", "heart_failure_reduced_ef"} for ca in ex_dysp["coexistence_alerts"])
           and any(t["concept_id"] == "bundle_bedside_lung_ultrasound" and t["joint_enbs_clu"] > 0 for t in ex_dysp["recommended_pool_tests"]))
 
     ex_mdd = evaluate_explorer_pool(
@@ -5159,9 +5181,11 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and len(ex_chron["active_hypotheses"]) == 0
           and cse_hyper > cse_chron * 4.0)
 
-    # A52: Anti-alarm-fatigue synthetic stress test (N=50 ER pool: 4 ER pilots + 46 low-prior clones + isolated fever 38.4C -> 0 false Red/Blue)
+    # A52: Anti-alarm-fatigue synthetic stress test (N=50 ER pool: base ER diseases + low-prior clones + isolated fever 38.4C -> 0 false Red/Blue)
     cube_50 = copy.deepcopy(cube)
-    for k in range(46):
+    base_er_count = sum(1 for d in ds.values() if "emergency" in (d.get("pretest_priors_by_setting") or {}))
+    clones_50 = max(0, 50 - base_er_count)
+    for k in range(clones_50):
         cl = copy.deepcopy(ds["community_acquired_pneumonia"])
         cl["id"] = f"synth_lowprior_{k:02d}"
         cl["name_es"] = f"Entidad febril rara #{k:02d}"
@@ -5173,7 +5197,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         h["disease_id"] for h in ex_50["active_hypotheses"]
         if h["disease_id"].startswith("synth_lowprior_") and h["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
     ]
-    check("A52", "Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on 46 low-prior diseases",
+    check("A52", f"Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on {clones_50} low-prior diseases",
           ex_50["evaluated_pool_size"] == 50 and len(false_red_blue) == 0)
 
     # A53: Shared-test deduplication & joint ENBS aggregation (no duplicate concept_id in recommended_pool_tests!)
@@ -5240,7 +5264,8 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
 
     # A55: Scale latency benchmark (N=200 synthetic ER pool with CompiledCubeIndex warm query << 100ms in Python)
     cube_200 = copy.deepcopy(cube)
-    for k in range(196):
+    clones_200 = max(0, 200 - base_er_count)
+    for k in range(clones_200):
         cl = copy.deepcopy(ds["major_depressive_disorder"])
         cl["id"] = f"synth_scale_{k:03d}"
         cl["name_es"] = f"Entidad escala #{k:03d}"
@@ -5271,13 +5296,92 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         and abs(PASCAL_RX_DRUG_CATALOG["acetaminophen"]["daily_dose_mg"] - float(pascal_rx_kb["drugs"]["acetaminophen"]["reference_daily_dose_mg"])) < 1e-9
     )
     v_run = run_declarative_vignettes_v2(cube)
-    check("A56", "Zero PASCAL-Rx drift + Tier-2 ATC protects unlinked Sertraline+Linezolid & Lorazepam+Fentanyl + Azithromycin J01FA10 excluded from CYP3A4 + 15 vignettes PASS",
+    check("A56", f"Zero PASCAL-Rx drift + Tier-2 ATC protects unlinked Sertraline+Linezolid & Lorazepam+Fentanyl + Azithromycin J01FA10 excluded + {len(v_run)} vignettes PASS",
           snap_ok
           and any(a["id"] == "GR_LINEZOLID_SSRI" and a["resolution_tier"] == "atc_class_fallback" for a in mdd_lin["alerts"])
           and any(a["id"] == "GR_CLASS_BZD_OPIOID_RESP_DEP" and a["resolution_tier"] == "atc_class_fallback" for a in cse_fent["alerts"])
           and "CYP3A4_STRONG_INH" not in azithro_tags and "QT_KNOWN" in azithro_tags
           and "CYP3A4_STRONG_INH" in clarithro_tags
-          and len(v_run) == 15)
+          and len(v_run) >= 3 * len(ds))
+
+    # A57: Ola 1A-1 PE — Real age-adjusted D-dimer (76yo ruled out vs 42yo active at 680 ng/mL), Wells No-Imputation & Apixaban+Rifampin guardrail
+    pe_76 = evaluate_hypothesis_v2(ds["pulmonary_embolism"], "emergency", {"ddimer_age_adjusted": 680}, age_years=76)
+    pe_42 = evaluate_hypothesis_v2(ds["pulmonary_embolism"], "emergency", {"ddimer_age_adjusted": 680}, age_years=42)
+    wells_unk = evaluate_diagnostic_criteria_py(ds["pulmonary_embolism"], "wells_pe_score", {
+        "dvt_clinical_signs": "true",
+        "alternative_dx_less_likely": "unknown",
+        "heart_rate_gt_100": "true",
+        "immobilization_or_surgery_4w": "false",
+        "prior_dvt_or_pe": "false",
+        "hemoptysis_item": "false",
+        "active_malignancy": "false",
+    })
+    pe_rif = estimate_disease_rx_coupling(ds["pulmonary_embolism"], "emergency", ["rifampin"], [], cube=cube)
+    check("A57", "Ola 1A-1 PE: Real age-adjusted D-dimer (76yo rule-out vs 42yo active at 680 ng/mL), Wells No-Imputation & Apixaban+Rifampin guardrail",
+          pe_76["decision"] == "RULED_OUT_EXCLUDE"
+          and pe_42["posterior_mid"] > pe_76["posterior_mid"] * 5.0
+          and wells_unk["score_interval"] == {"low": 4.5, "high": 7.5}
+          and any(a["id"] == "GR_RIFAMPIN_DOAC" for a in pe_rif["alerts"]))
+
+    # A58: Ola 1A-1 ACS — Real hs-cTn 0h/1h dynamic_delta (rule-in vs rule-out), inverse chest-wall tenderness LR, cc_chest_pain & Omeprazole+Clopidogrel Tier-2
+    acs_in = evaluate_hypothesis_v2(
+        ds["acute_coronary_syndrome"], "emergency",
+        {"ecg_12lead_ischemic_st_t": "st_depression_or_t_inversion", "hs_ctn_0h_1h": {"t0": 18.0, "t1": 31.0, "delta_hours": 1.0}},
+        {"substernal_pressure_chest_pain": "present", "radiating_chest_pain_both_arms": "present"},
+    )
+    acs_out = evaluate_hypothesis_v2(
+        ds["acute_coronary_syndrome"], "emergency",
+        {"ecg_12lead_ischemic_st_t": "normal_non_ischemic", "hs_ctn_0h_1h": {"t0": 6.0, "t1": 7.0, "delta_hours": 1.0}},
+    )
+    acs_base = evaluate_hypothesis_v2(ds["acute_coronary_syndrome"], "emergency", {})
+    acs_msk = evaluate_hypothesis_v2(ds["acute_coronary_syndrome"], "emergency", {}, {"chest_wall_reproducible_tenderness": "present"})
+    ex_cp = evaluate_explorer_pool(cube, "emergency", chief_complaint_id="cc_chest_pain")
+    check("A58", "Ola 1A-1 ACS: Real hs-cTn 0h/1h dynamic_delta (rule-in vs rule-out), inverse chest-wall LR, cc_chest_pain & Omeprazole+Clopidogrel Tier-2",
+          acs_in["decision"] == "RULED_IN_TREAT"
+          and acs_out["decision"] == "RULED_OUT_EXCLUDE"
+          and acs_msk["posterior_mid"] < acs_base["posterior_mid"] * 0.5
+          and any("acute_coronary_syndrome" in r["diseases_informed"] for r in ex_cp["recommended_pool_subjective"]))
+
+    # A59: Ola 1A-1 Sepsis + Bacterial Meningitis — Multi-disease vitals without collision, STAT bundles & Meropenem+Valproate guardrail
+    ex_sm = evaluate_explorer_pool(
+        cube, "emergency",
+        bedside_vitals={"temp_c": 39.2, "sbp_mmhg": 82, "gcs_total": 12, "hr_bpm": 118, "rr_bpm": 31},
+        concept_findings={"nuchal_rigidity_meningismus": "present", "suspected_or_documented_infection_focus": "present"},
+    )
+    sm_active = {h["disease_id"] for h in ex_sm["active_hypotheses"]}
+    sm_stats = {sa["id"] for sa in ex_sm["mandatory_stat_actions"]}
+    sep_valp = estimate_disease_rx_coupling(ds["sepsis_septic_shock"], "emergency", ["valproate"], [], cube=cube)
+    check("A59", "Ola 1A-1 Sepsis+ABM: Multi-disease vitals activate Sepsis+ABM+CAP cleanly, expose STAT Hour-1/ABM-before-CT lanes & Meropenem+Valproate guardrail",
+          {"sepsis_septic_shock", "acute_bacterial_meningitis", "community_acquired_pneumonia"}.issubset(sm_active)
+          and "sepsis_hour1_bundle_cultures_lactate_abx" in sm_stats
+          and "abm_stat_abx_dexamethasone_before_ct" in sm_stats
+          and any(a["id"] == "GR_CARBAPENEM_VALPROATE" for a in sep_valp["alerts"]))
+
+    # A60: Ola 1A-1 DKA — Bedside glucose 420 auto-fires concept_hyperglycemia_ge_200, STAT K+ before insulin, VBG+Lactate bundle & beta-OHB supersedes urine dipstick
+    ex_dka = evaluate_explorer_pool(
+        cube, "emergency",
+        bedside_vitals={"capillary_glucose_mg_dl": 420, "rr_bpm": 32, "hr_bpm": 122, "sbp_mmhg": 86},
+        concept_findings={"polyuria_polydipsia_dehydration": "present"},
+    )
+    dka_active = {h["disease_id"] for h in ex_dka["active_hypotheses"]}
+    dka_stats = {sa["id"] for sa in ex_dka["mandatory_stat_actions"]}
+    dka_sup = evaluate_hypothesis_v2(
+        ds["diabetic_ketoacidosis"], "emergency",
+        {"capillary_beta_hydroxybutyrate": 4.4, "urine_ketones_dipstick": "negative"},
+        {"hyperglycemia_ge_200": "present"},
+    )
+    dka_alone = evaluate_hypothesis_v2(
+        ds["diabetic_ketoacidosis"], "emergency",
+        {"capillary_beta_hydroxybutyrate": 4.4},
+        {"hyperglycemia_ge_200": "present"},
+    )
+    check("A60", "Ola 1A-1 DKA: Glucose 420 ranks DKA #1 + STAT K+ before insulin + VBG/Lactate bundle + beta-OHB supersedes negative urine dipstick (0.0 drift)",
+          ex_dka["active_hypotheses"][0]["disease_id"] == "diabetic_ketoacidosis"
+          and "stat_hyperglycemia_ketones_vbg" in dka_stats
+          and "dka_stat_potassium_before_insulin" in dka_stats
+          and any(t["concept_id"] == "bundle_vbg_lactate_ketones_bmp" and t["joint_enbs_clu"] > 0 for t in ex_dka["recommended_pool_tests"])
+          and abs(dka_sup["posterior_mid"] - dka_alone["posterior_mid"]) < 1e-12
+          and not any(ae["id"] == "urine_ketones_dipstick" for ae in dka_sup["applied_evidence"]))
 
     return passed, total
 

@@ -59,7 +59,7 @@ const DS = DEFAULT_CUBE_V2.diseases;
 const GMAP = DEFAULT_CUBE_V2.guidelines_registry.guidelines;
 const CMAP = DEFAULT_CUBE_V2.citations_registry?.citations ?? null;
 
-describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling Axioms (A01–A56)", () => {
+describe("@pascal-dx/core v2.2.0 — 60 Formal Clinical, Statistical, Scaling & Ola 1A-1 Axioms (A01–A60)", () => {
   // ---------------------------------------------------------------------------
   // A01–A04: Cube & Provenance Integrity
   // ---------------------------------------------------------------------------
@@ -73,15 +73,15 @@ describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling A
     assert.equal(skel.chapters.length, 26);
   });
 
-  it("A03: Seed diseases (>=5) span >=5 chapters and >=2 paradigms (bayesian + criteria_driven)", () => {
-    assert.ok(Object.keys(DS).length >= 5);
+  it("A03: Seed diseases (>=10) span >=6 chapters and >=2 paradigms (bayesian + criteria_driven)", () => {
+    assert.ok(Object.keys(DS).length >= 10);
     const chapters = new Set(Object.values(DS).map((d) => d.taxonomy.icd11.chapter_code));
-    assert.ok(chapters.size >= 5);
+    assert.ok(chapters.size >= 6);
     const paradigms = new Set(Object.values(DS).map((d) => d.diagnostic_paradigm));
     assert.ok(paradigms.has("bayesian_probabilistic") && paradigms.has("criteria_driven"));
     assert.equal(getDiseaseByIcd11(DEFAULT_CUBE_V2, "1F20.0")?.id, "invasive_pulmonary_aspergillosis");
     assert.equal(getSyndromePanel(DEFAULT_CUBE_V2, "acute_dyspnea_adult")?.syndrome_id, "acute_dyspnea_adult");
-    assert.equal(queryCube(DEFAULT_CUBE_V2, { chapterCode: "11" }).length, 1);
+    assert.ok(queryCube(DEFAULT_CUBE_V2, { chapterCode: "11" }).length >= 3);
   });
 
   it("A04: Anti-hallucination gate rejects Grade A test without source_ref", () => {
@@ -478,10 +478,15 @@ describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling A
     });
     const activeIds = new Set(ex.active_hypotheses.map((h) => h.disease_id));
     const bgIds = new Set(ex.background_hypotheses.map((h) => h.disease_id));
-    assert.deepEqual(activeIds, new Set(["community_acquired_pneumonia", "heart_failure_reduced_ef"]));
+    assert.ok(activeIds.has("community_acquired_pneumonia"));
+    assert.ok(activeIds.has("heart_failure_reduced_ef"));
     assert.ok(bgIds.has("convulsive_status_epilepticus"));
     assert.ok(bgIds.has("major_depressive_disorder"));
-    assert.equal(ex.coexistence_alerts.length, 1);
+    assert.ok(
+      ex.coexistence_alerts.some(
+        (ca) => ca.diseases.includes("community_acquired_pneumonia") && ca.diseases.includes("heart_failure_reduced_ef"),
+      ),
+    );
     assert.ok(
       ex.recommended_pool_tests.some((t) => t.concept_id === "bundle_bedside_lung_ultrasound" && t.joint_enbs_clu > 0),
     );
@@ -972,9 +977,11 @@ describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling A
     assert.ok(cseH > cseC * 4.0);
   });
 
-  it("A52: Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on 46 low-prior diseases", () => {
+  it("A52: Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on low-prior synthetic diseases", () => {
     const cube50 = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, Record<string, unknown>> };
-    for (let k = 0; k < 46; k++) {
+    const baseErCount = Object.values(DS).filter((d) => Boolean(d.pretest_priors_by_setting?.emergency)).length;
+    const clones50 = Math.max(0, 50 - baseErCount);
+    for (let k = 0; k < clones50; k++) {
       const cl = structuredClone(DS.community_acquired_pneumonia) as unknown as Record<string, unknown>;
       const id = `synth_lowprior_${String(k).padStart(2, "0")}`;
       cl.id = id;
@@ -1051,7 +1058,9 @@ describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling A
 
   it("A55: Synthetic N=1,000 diseases CompiledCubeIndex warm Explorer query meets < 10 ms interactive SLA", () => {
     const cube1000 = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, Record<string, unknown>> };
-    for (let k = 0; k < 996; k++) {
+    const baseErCount = Object.values(DS).filter((d) => Boolean(d.pretest_priors_by_setting?.emergency)).length;
+    const clones1000 = Math.max(0, 1000 - baseErCount);
+    for (let k = 0; k < clones1000; k++) {
       const cl = structuredClone(DS.major_depressive_disorder) as unknown as Record<string, unknown>;
       const id = `synth_scale_${String(k).padStart(4, "0")}`;
       cl.id = id;
@@ -1086,7 +1095,7 @@ describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling A
     assert.ok(medianMs < 10.0, `Expected N=1,000 warm query < 10 ms, got median=${medianMs.toFixed(2)} ms`);
   });
 
-  it("A56: Zero PASCAL-Rx drift + Tier-2 ATC protects unlinked Sertraline+Linezolid & Lorazepam+Fentanyl + Azithromycin J01FA10 excluded from CYP3A4 + 15 vignettes PASS", () => {
+  it("A56: Zero PASCAL-Rx drift + Tier-2 ATC protects unlinked Sertraline+Linezolid & Lorazepam+Fentanyl + Azithromycin J01FA10 excluded from CYP3A4 + >=30 vignettes PASS", () => {
     const mddLin = estimateDiseaseRxCoupling(DS.major_depressive_disorder, "outpatient", ["linezolid"], [], { cube: DEFAULT_CUBE_V2 });
     const cseFent = estimateDiseaseRxCoupling(DS.convulsive_status_epilepticus, "emergency", ["fentanyl"], [], { cube: DEFAULT_CUBE_V2 });
     const azithroTags = inferTagsFromAtc(["J01FA10"]);
@@ -1105,7 +1114,96 @@ describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling A
       );
     }
     const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
-    assert.equal(vFile.vignettes.length, 15);
+    assert.ok(vFile.vignettes.length >= 3 * Object.keys(DS).length);
+  });
+
+  it("A57: Ola 1A-1 PE — Real age-adjusted D-dimer (76yo rule-out vs 42yo active at 680 ng/mL), Wells No-Imputation & Apixaban+Rifampin guardrail", () => {
+    const pe76 = evaluateHypothesisV2(DS.pulmonary_embolism, "emergency", { ddimer_age_adjusted: 680 }, { ageYears: 76 });
+    const pe42 = evaluateHypothesisV2(DS.pulmonary_embolism, "emergency", { ddimer_age_adjusted: 680 }, { ageYears: 42 });
+    const wellsUnk = evaluateDiagnosticCriteria(DS.pulmonary_embolism, "wells_pe_score", {
+      dvt_clinical_signs: "true",
+      alternative_dx_less_likely: "unknown",
+      heart_rate_gt_100: "true",
+      immobilization_or_surgery_4w: "false",
+      prior_dvt_or_pe: "false",
+      hemoptysis_item: "false",
+      active_malignancy: "false",
+    });
+    const peRif = estimateDiseaseRxCoupling(DS.pulmonary_embolism, "emergency", ["rifampin"], [], { cube: DEFAULT_CUBE_V2 });
+    assert.equal(pe76.decision, "RULED_OUT_EXCLUDE");
+    assert.ok(pe42.posterior_mid > pe76.posterior_mid * 5.0);
+    assert.deepEqual(wellsUnk.score_interval, { low: 4.5, high: 7.5 });
+    assert.ok(peRif.alerts.some((a) => a.id === "GR_RIFAMPIN_DOAC"));
+  });
+
+  it("A58: Ola 1A-1 ACS — Real hs-cTn 0h/1h dynamic_delta (rule-in vs rule-out), inverse chest-wall LR & cc_chest_pain", () => {
+    const acsIn = evaluateHypothesisV2(
+      DS.acute_coronary_syndrome,
+      "emergency",
+      { ecg_12lead_ischemic_st_t: "st_depression_or_t_inversion", hs_ctn_0h_1h: { t0: 18.0, t1: 31.0, delta_hours: 1.0 } },
+      { findingResults: { substernal_pressure_chest_pain: "present", radiating_chest_pain_both_arms: "present" } },
+    );
+    const acsOut = evaluateHypothesisV2(DS.acute_coronary_syndrome, "emergency", {
+      ecg_12lead_ischemic_st_t: "normal_non_ischemic",
+      hs_ctn_0h_1h: { t0: 6.0, t1: 7.0, delta_hours: 1.0 },
+    });
+    const acsBase = evaluateHypothesisV2(DS.acute_coronary_syndrome, "emergency", {});
+    const acsMsk = evaluateHypothesisV2(
+      DS.acute_coronary_syndrome,
+      "emergency",
+      {},
+      { findingResults: { chest_wall_reproducible_tenderness: "present" } },
+    );
+    const exCp = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { chiefComplaintId: "cc_chest_pain" });
+    assert.equal(acsIn.decision, "RULED_IN_TREAT");
+    assert.equal(acsOut.decision, "RULED_OUT_EXCLUDE");
+    assert.ok(acsMsk.posterior_mid < acsBase.posterior_mid * 0.5);
+    assert.ok(exCp.recommended_pool_subjective.some((r) => r.diseases_informed.includes("acute_coronary_syndrome")));
+  });
+
+  it("A59: Ola 1A-1 Sepsis+ABM — Multi-disease vitals activate Sepsis+ABM+CAP cleanly, expose STAT lanes & Meropenem+Valproate guardrail", () => {
+    const exSm = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      bedsideVitals: { temp_c: 39.2, sbp_mmhg: 82, gcs_total: 12, hr_bpm: 118, rr_bpm: 31 },
+      conceptFindings: { nuchal_rigidity_meningismus: "present", suspected_or_documented_infection_focus: "present" },
+    });
+    const smActive = new Set(exSm.active_hypotheses.map((h) => h.disease_id));
+    const smStats = new Set(exSm.mandatory_stat_actions.map((sa) => sa.id));
+    const sepValp = estimateDiseaseRxCoupling(DS.sepsis_septic_shock, "emergency", ["valproate"], [], { cube: DEFAULT_CUBE_V2 });
+    assert.ok(smActive.has("sepsis_septic_shock"));
+    assert.ok(smActive.has("acute_bacterial_meningitis"));
+    assert.ok(smActive.has("community_acquired_pneumonia"));
+    assert.ok(smStats.has("sepsis_hour1_bundle_cultures_lactate_abx"));
+    assert.ok(smStats.has("abm_stat_abx_dexamethasone_before_ct"));
+    assert.ok(sepValp.alerts.some((a) => a.id === "GR_CARBAPENEM_VALPROATE"));
+  });
+
+  it("A60: Ola 1A-1 DKA — Glucose 420 auto-activates DKA + STAT K+ before insulin + VBG/Lactate bundle + beta-OHB supersedes urine dipstick", () => {
+    const exDka = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      bedsideVitals: { capillary_glucose_mg_dl: 420, rr_bpm: 32, hr_bpm: 122, sbp_mmhg: 86 },
+      conceptFindings: { polyuria_polydipsia_dehydration: "present" },
+    });
+    const dkaActive = new Set(exDka.active_hypotheses.map((h) => h.disease_id));
+    const dkaStats = new Set(exDka.mandatory_stat_actions.map((sa) => sa.id));
+    const dkaSup = evaluateHypothesisV2(
+      DS.diabetic_ketoacidosis,
+      "emergency",
+      { capillary_beta_hydroxybutyrate: 4.4, urine_ketones_dipstick: "negative" },
+      { findingResults: { hyperglycemia_ge_200: "present" } },
+    );
+    const dkaAlone = evaluateHypothesisV2(
+      DS.diabetic_ketoacidosis,
+      "emergency",
+      { capillary_beta_hydroxybutyrate: 4.4 },
+      { findingResults: { hyperglycemia_ge_200: "present" } },
+    );
+    assert.equal(exDka.active_hypotheses[0]?.disease_id, "diabetic_ketoacidosis");
+    assert.ok(dkaStats.has("stat_hyperglycemia_ketones_vbg"));
+    assert.ok(dkaStats.has("dka_stat_potassium_before_insulin"));
+    assert.ok(
+      exDka.recommended_pool_tests.some((t) => t.concept_id === "bundle_vbg_lactate_ketones_bmp" && t.joint_enbs_clu > 0),
+    );
+    assert.ok(Math.abs(dkaSup.posterior_mid - dkaAlone.posterior_mid) < 1e-12);
+    assert.ok(!dkaSup.applied_evidence.some((ae) => ae.id === "urine_ketones_dipstick"));
   });
 });
 

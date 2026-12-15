@@ -1,7 +1,7 @@
 {
-  "vignettes_version": "2.2.0",
+  "vignettes_version": "2.3.0-ola1a1",
   "last_updated": "2026-12-15",
-  "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
+  "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
     {
       "vignette_id": "cap_v1_er_lus_confirmed",
@@ -143,6 +143,193 @@
       "line_id": "mdd_1L_sertraline",
       "baseline_drug_ids": ["linezolid"],
       "expected_alert_ids": ["DXGR_MDD_LINEZOLID_SEROTONIN", "GR_LINEZOLID_SSRI"]
+    },
+    {
+      "vignette_id": "pe_v1_er_ctpa_confirmed",
+      "disease_id": "pulmonary_embolism",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "unilateral_leg_swelling_dvt_signs": "present",
+        "tachycardia_gt_100": "present",
+        "hypoxemia_spo2_lt_92": "present"
+      },
+      "test_results": { "ctpa_pulmonary_angiography": "positive" },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pe_v2_age_adjusted_ddimer_ruleout",
+      "disease_id": "pulmonary_embolism",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "patient_age": 76,
+      "finding_results": {},
+      "test_results": { "ddimer_age_adjusted": 680 },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pe_v3_rx_rifampin_apixaban",
+      "disease_id": "pulmonary_embolism",
+      "kind": "concomitant_bridge",
+      "scenario_id": "pe_low_intermediate_risk_anticoag",
+      "line_id": "pe_1L_apixaban_single_drug",
+      "baseline_drug_ids": ["rifampin"],
+      "expected_alert_ids": ["DXGR_PE_STRONG_CYP3A4_IND_DOAC", "GR_RIFAMPIN_DOAC"]
+    },
+    {
+      "vignette_id": "acs_v1_er_hscnt_dynamic_delta_rulein",
+      "disease_id": "acute_coronary_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "substernal_pressure_chest_pain": "present",
+        "radiating_chest_pain_both_arms": "present"
+      },
+      "test_results": {
+        "ecg_12lead_ischemic_st_t": "st_depression_or_t_inversion",
+        "hs_ctn_0h_1h": { "t0": 18.0, "t1": 31.0, "delta_hours": 1.0 }
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "acs_v2_er_hscnt_0h1h_ruleout",
+      "disease_id": "acute_coronary_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {},
+      "test_results": {
+        "ecg_12lead_ischemic_st_t": "normal_non_ischemic",
+        "hs_ctn_0h_1h": { "t0": 6.0, "t1": 7.0, "delta_hours": 1.0 }
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "acs_v3_rx_omeprazole_clopidogrel_tier2",
+      "disease_id": "acute_coronary_syndrome",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acs_acute_reperfusion_and_dapt",
+      "line_id": "acs_1L_alt_clopidogrel_rosuvastatin",
+      "baseline_drug_ids": ["omeprazole"],
+      "expected_alert_ids": ["DXGR_ACS_OMEPRAZOLE_CLOPIDOGREL", "GR_CLASS_OMEPRAZOLE_CLOPIDOGREL_2C19"]
+    },
+    {
+      "vignette_id": "sepsis_v1_er_shock_lactate_confirmed",
+      "disease_id": "sepsis_septic_shock",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "suspected_or_documented_infection_focus": "present",
+        "hypotension_sbp_lt_90": "present",
+        "acute_confusion": "present"
+      },
+      "test_results": {
+        "serum_lactate_mmol": 4.8,
+        "sofa_organ_panel_labs": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sepsis_v2_elderly_afebrile_pitfall",
+      "disease_id": "sepsis_septic_shock",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "fever_gt_38": "absent",
+        "hypotension_sbp_lt_90": "present",
+        "acute_confusion": "present"
+      },
+      "test_results": {},
+      "patient_modifiers": { "age_ge_75_or_frail": true },
+      "expected_decision_not": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sepsis_v3_rx_meropenem_valproate",
+      "disease_id": "sepsis_septic_shock",
+      "kind": "concomitant_bridge",
+      "scenario_id": "sepsis_adult_emergency_icu",
+      "line_id": "sepsis_1L_meropenem_vancomycin_norepi",
+      "baseline_drug_ids": ["valproate"],
+      "expected_alert_ids": ["DXGR_SEPSIS_CARBAPENEM_VALPROATE", "GR_CARBAPENEM_VALPROATE"]
+    },
+    {
+      "vignette_id": "abm_v1_er_csf_gram_pcr_confirmed",
+      "disease_id": "acute_bacterial_meningitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "fever_gt_38": "present",
+        "nuchal_rigidity_meningismus": "present",
+        "acute_confusion": "present"
+      },
+      "test_results": { "csf_gram_stain_and_pcr": "positive" },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "abm_v2_prior_abx_negative_gram_pitfall",
+      "disease_id": "acute_bacterial_meningitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "fever_gt_38": "present",
+        "nuchal_rigidity_meningismus": "present",
+        "acute_confusion": "present"
+      },
+      "test_results": {
+        "csf_cytochemistry_profile": "bacterial_pmn_low_glucose",
+        "csf_gram_stain_and_pcr": "negative"
+      },
+      "patient_modifiers": { "prior_antimicrobial_or_antifungal": true },
+      "expected_decision_not": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "abm_v3_rx_meropenem_valproate",
+      "disease_id": "acute_bacterial_meningitis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "abm_adult_empiric_emergency",
+      "line_id": "abm_1L_alt_meropenem_meningeal_vanc",
+      "baseline_drug_ids": ["valproate"],
+      "expected_alert_ids": ["DXGR_ABM_MEROPENEM_VALPROATE", "GR_CARBAPENEM_VALPROATE"]
+    },
+    {
+      "vignette_id": "dka_v1_er_triad_confirmed",
+      "disease_id": "diabetic_ketoacidosis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyperglycemia_ge_200": "present",
+        "tachypnea_ge_30": "present"
+      },
+      "test_results": {
+        "capillary_beta_hydroxybutyrate": 4.6,
+        "vbg_ph_bicarbonate_anion_gap": "severe_dka_acidosis"
+      },
+      "criteria_answers": {
+        "dka_ketonemia_ge_3": "true",
+        "dka_metabolic_acidosis": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "dka_v2_euglycemic_pregnancy_pitfall",
+      "disease_id": "diabetic_ketoacidosis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyperglycemia_ge_200": "absent",
+        "nausea_vomiting_abdominal_pain_dka": "present"
+      },
+      "test_results": { "capillary_beta_hydroxybutyrate": 4.2 },
+      "patient_modifiers": { "pregnancy": true },
+      "expected_decision_not": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "dka_v3_rx_furosemide_insulin_tier2",
+      "disease_id": "diabetic_ketoacidosis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "dka_adult_acute_protocol_2024",
+      "line_id": "dka_1L_fluids_insulin_iv_potassium",
+      "baseline_drug_ids": ["furosemide"],
+      "expected_alert_ids": ["DXGR_DKA_LOOP_DIURETIC_HYPOKALEMIA", "GR_CLASS_INSULIN_LOOP_HYPOKALEMIA"]
     }
   ]
 }

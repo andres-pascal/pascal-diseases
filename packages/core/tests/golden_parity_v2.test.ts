@@ -319,7 +319,7 @@ describe("@pascal-dx/core v2.2.0 — Exact Python <-> TypeScript Golden & SHA-25
     assertDeepParity(tsGv9, GOLDEN.gv9_sprint12_propedeutics_and_rx_coupling, "gv9");
   });
 
-  it("gv10_declarative_vignettes: exact <1e-9 & SHA-256 parity across all 15 declarative clinical vignettes (3 per L4 disease)", () => {
+  it("gv10_declarative_vignettes: exact <1e-9 & SHA-256 parity across all declarative clinical vignettes (3 per L4 disease)", () => {
     const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as {
       vignettes: Array<{
         vignette_id: string;
@@ -330,6 +330,7 @@ describe("@pascal-dx/core v2.2.0 — Exact Python <-> TypeScript Golden & SHA-25
         test_results?: Record<string, TestResultInput>;
         patient_modifiers?: PatientModifiers;
         criteria_answers?: Record<string, CriteriaItemAnswer>;
+        patient_age?: number;
         scenario_id?: string;
         line_id?: string;
         baseline_drug_ids?: string[];
@@ -343,6 +344,7 @@ describe("@pascal-dx/core v2.2.0 — Exact Python <-> TypeScript Golden & SHA-25
           findingResults: v.finding_results ?? {},
           patientModifiers: v.patient_modifiers,
           criteriaAnswers: v.criteria_answers,
+          ageYears: v.patient_age,
           cubeVersion: DEFAULT_CUBE_V2.cube_version,
         });
         tsGv10[v.vignette_id] = {

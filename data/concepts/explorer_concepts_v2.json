@@ -6,23 +6,39 @@
     {
       "complaint_id": "cc_dyspnea_respiratory",
       "label_es": "Disnea / falta de aire / hipoxemia",
-      "subtitle_es": "Evalúa causas respiratorias y cardiológicas agudas, detectando coexistencia.",
+      "subtitle_es": "Evalúa causas respiratorias, tromboembólicas y cardiológicas agudas, detectando coexistencia.",
       "focus_disease_ids": [
         "community_acquired_pneumonia",
         "heart_failure_reduced_ef",
+        "pulmonary_embolism",
+        "acute_coronary_syndrome",
         "invasive_pulmonary_aspergillosis"
       ],
       "focus_domains": ["respiratorio", "cardiovascular", "infeccioso", "imagenes", "laboratorio_y_biomarcadores"]
     },
     {
-      "complaint_id": "cc_fever_infection",
-      "label_es": "Fiebre / tos / sospecha infecciosa",
-      "subtitle_es": "Prioriza interrogatorio respiratorio, estado inmunitario y riesgo de neumonía o micosis invasiva.",
+      "complaint_id": "cc_chest_pain",
+      "label_es": "Dolor torácico agudo / opresión precordial / puntada",
+      "subtitle_es": "Prioriza causas de máxima morbimortalidad (SCA/IAM, TEP, neumonía), ECG <=10 min y biomarcadores 0h/1h o Dímero-D ajustado.",
       "focus_disease_ids": [
+        "acute_coronary_syndrome",
+        "pulmonary_embolism",
         "community_acquired_pneumonia",
         "invasive_pulmonary_aspergillosis"
       ],
-      "focus_domains": ["infeccioso", "respiratorio", "imagenes", "laboratorio_y_biomarcadores"]
+      "focus_domains": ["cardiovascular", "respiratorio", "imagenes", "laboratorio_y_biomarcadores"]
+    },
+    {
+      "complaint_id": "cc_fever_infection",
+      "label_es": "Fiebre / sospecha de infección / sepsis / meningitis",
+      "subtitle_es": "Prioriza signos de disfunción orgánica (sepsis), meningismo, foco respiratorio y estado inmunitario.",
+      "focus_disease_ids": [
+        "sepsis_septic_shock",
+        "acute_bacterial_meningitis",
+        "community_acquired_pneumonia",
+        "invasive_pulmonary_aspergillosis"
+      ],
+      "focus_domains": ["infeccioso", "neurologico", "respiratorio", "imagenes", "laboratorio_y_biomarcadores"]
     },
     {
       "complaint_id": "cc_edema_congestion",
@@ -35,13 +51,16 @@
     },
     {
       "complaint_id": "cc_seizure_altered_mental",
-      "label_es": "Convulsión / alteración aguda del sensorio",
-      "subtitle_es": "Prioriza carril STAT neurológico (glucemia minuto 0) y causas metabólicas/infecciosas de confusión.",
+      "label_es": "Convulsión / alteración aguda del sensorio / acidosis",
+      "subtitle_es": "Prioriza carril STAT neurológico (glucemia minuto 0), estatus epiléptico, meningitis bacteriana, sepsis y CAD.",
       "focus_disease_ids": [
         "convulsive_status_epilepticus",
+        "acute_bacterial_meningitis",
+        "sepsis_septic_shock",
+        "diabetic_ketoacidosis",
         "community_acquired_pneumonia"
       ],
-      "focus_domains": ["neurologico", "respiratorio", "escalas_y_neurofisiologia", "imagenes"]
+      "focus_domains": ["neurologico", "infeccioso", "endocrino_metabolico", "respiratorio", "escalas_y_neurofisiologia", "imagenes"]
     },
     {
       "complaint_id": "cc_mood_suicidal",
@@ -283,14 +302,84 @@
       "target_propagation": {
         "invasive_pulmonary_aspergillosis": "bidirectional"
       }
+    },
+    {
+      "concept_id": "concept_tachycardia",
+      "label_es": "Taquicardia sinusal sostenida (FC >100 lpm)",
+      "kind": "finding",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "cardiovascular",
+      "exam_technique": "vital_measurement",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "loinc_code": "8867-4",
+      "matches_native_finding_ids": ["tachycardia_gt_100", "tachycardia"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_hyperglycemia_ge_200",
+      "label_es": "Hiperglucemia capilar o venosa (>=200 mg/dL)",
+      "kind": "finding",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "abcde_general",
+      "exam_technique": "vital_measurement",
+      "domain": "endocrino_metabolico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003074",
+      "snomed_ct": "80394007",
+      "loinc_code": "2339-0",
+      "matches_native_finding_ids": ["hyperglycemia_ge_200"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_pleuritic_chest_pain",
+      "label_es": "Dolor torácico pleurítico agudo (puntada de costado)",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "respiratorio",
+      "is_red_flag": false,
+      "hpo_id": "HP:0033777",
+      "snomed_ct": "2237002",
+      "matches_native_finding_ids": ["pleuritic_chest_pain"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_hemoptysis",
+      "label_es": "Hemoptisis (expectoración con sangre)",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "respiratorio",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002105",
+      "snomed_ct": "66857006",
+      "matches_native_finding_ids": ["hemoptysis"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
     }
   ],
   "concept_aliases": {
     "fever_gt_38": "concept_fever",
     "hypothermia_lt_36": "concept_hypothermia",
     "tachypnea_ge_30": "concept_tachypnea",
+    "tachycardia_gt_100": "concept_tachycardia",
     "hypotension_sbp_lt_90": "concept_hypotension",
-    "acute_confusion": "concept_acute_confusion"
+    "acute_confusion": "concept_acute_confusion",
+    "hyperglycemia_ge_200": "concept_hyperglycemia_ge_200",
+    "pleuritic_chest_pain": "concept_pleuritic_chest_pain",
+    "hemoptysis": "concept_hemoptysis"
   },
   "concept_relations": {
     "implies": [
@@ -304,8 +393,18 @@
     "concept_fever": "abcde_general",
     "concept_hypothermia": "abcde_general",
     "concept_hypotension": "cardiovascular",
+    "concept_tachycardia": "cardiovascular",
+    "concept_hyperglycemia_ge_200": "abcde_general",
     "concept_tachypnea": "respiratory",
     "concept_acute_confusion": "neurological",
+    "unilateral_leg_swelling_dvt_signs": "perfusion_abdomen_skin",
+    "diaphoresis_autonomic": "abcde_general",
+    "chest_wall_reproducible_tenderness": "cardiovascular",
+    "mottled_skin_cap_refill_gt_3s": "perfusion_abdomen_skin",
+    "nuchal_rigidity_meningismus": "neurological",
+    "petechial_purpuric_rash": "perfusion_abdomen_skin",
+    "kernig_or_brudzinski_sign": "neurological",
+    "focal_neuro_deficit_or_new_seizure": "neurological",
     "fever_gt_38": "abcde_general",
     "hypothermia_lt_36": "abcde_general",
     "hypotension_sbp_lt_90": "cardiovascular",
@@ -326,8 +425,18 @@
     "concept_fever": "vital_measurement",
     "concept_hypothermia": "vital_measurement",
     "concept_hypotension": "vital_measurement",
+    "concept_tachycardia": "vital_measurement",
+    "concept_hyperglycemia_ge_200": "vital_measurement",
     "concept_tachypnea": "vital_measurement",
     "concept_acute_confusion": "neuro_focal",
+    "unilateral_leg_swelling_dvt_signs": "palpation",
+    "diaphoresis_autonomic": "inspection",
+    "chest_wall_reproducible_tenderness": "palpation",
+    "mottled_skin_cap_refill_gt_3s": "inspection",
+    "nuchal_rigidity_meningismus": "bedside_maneuver",
+    "petechial_purpuric_rash": "inspection",
+    "kernig_or_brudzinski_sign": "bedside_maneuver",
+    "focal_neuro_deficit_or_new_seizure": "neuro_focal",
     "fever_gt_38": "vital_measurement",
     "hypothermia_lt_36": "vital_measurement",
     "hypotension_sbp_lt_90": "vital_measurement",
@@ -351,6 +460,27 @@
     "concept_hypothermia": ["hipotermia", "frio", "temperatura baja", "sepsis fria"],
     "concept_tachypnea": ["taquipnea", "respiracion rapida", "fr", "polipnea", "agitacion respiratoria"],
     "concept_hypotension": ["hipotension", "presion baja", "shock", "ta baja", "hipotenso"],
+    "concept_tachycardia": ["taquicardia", "pulso rapido", "fc alta", "palpitaciones"],
+    "concept_hyperglycemia_ge_200": ["hiperglucemia", "glucemia alta", "azucar alto", "hgt alto", "cetoacidosis"],
+    "concept_pleuritic_chest_pain": ["puntada de costado", "dolor al respirar", "dolor pleuritico"],
+    "concept_hemoptysis": ["tos con sangre", "esputo hemoptoico", "hemoptisis"],
+    "unilateral_leg_swelling_dvt_signs": ["tvp", "pierna hinchada", "pantorrilla", "trombosis venosa"],
+    "substernal_pressure_chest_pain": ["dolor pecho", "opresion precordial", "angina", "infarto", "dolor toracico"],
+    "radiating_chest_pain_both_arms": ["irradia brazo", "mandibula", "cuello", "hombro"],
+    "diaphoresis_autonomic": ["sudoracion fria", "transpiracion", "diaforesis"],
+    "mottled_skin_cap_refill_gt_3s": ["livideces", "relleno capilar", "piel moteada", "hipoperfusion"],
+    "nuchal_rigidity_meningismus": ["rigidez de nuca", "cuello duro", "meningismo"],
+    "severe_acute_headache_photophobia": ["cefalea", "dolor de cabeza", "fotofobia"],
+    "petechial_purpuric_rash": ["petequias", "purpura", "manchas rojas", "meningococo"],
+    "polyuria_polydipsia_dehydration": ["mucha sed", "orina mucho", "poliuria", "polidipsia", "deshidratacion"],
+    "ddimer_age_adjusted": ["dimero d", "d-dimer", "tep"],
+    "ctpa_pulmonary_angiography": ["angiotac", "angio tc", "ctpa", "tep"],
+    "hs_ctn_0h_1h": ["troponina", "hscnt", "infarto", "iam"],
+    "ecg_12lead_ischemic_st_t": ["ecg", "electrocardiograma", "supradesnivel st", "iamcest"],
+    "serum_lactate_mmol": ["lactato", "acido lactico", "sepsis", "shock"],
+    "csf_cytochemistry_profile": ["puncion lumbar", "lcr", "liquido cefalorraquideo"],
+    "capillary_beta_hydroxybutyrate": ["cetonemia", "beta hidroxibutirato", "cetonas", "cad"],
+    "vbg_ph_bicarbonate_anion_gap": ["gasometria", "eag", "ebv", "acidosis", "bicarbonato"],
     "concept_acute_confusion": ["confusion", "delirium", "desorientado", "obnubilado", "sensorio alterado", "encefalopatia"],
     "focal_crackles_or_consolidation": ["rales", "crepitantes", "soplo tubario", "matidez", "egofonia", "condensacion"],
     "pulmonary_crackles": ["rales bilaterales", "crepitantes bibasales", "encharcado", "edema pulmonar"],
@@ -393,6 +523,17 @@
       "disease_targets": {
         "community_acquired_pneumonia": "lung_ultrasound_consolidation",
         "heart_failure_reduced_ef": "lung_ultrasound_b_lines"
+      }
+    },
+    {
+      "bundle_id": "bundle_vbg_lactate_ketones_bmp",
+      "label_es": "Panel metabólico STAT: Gasometría venosa (pH/HCO3/AG) + Lactato sérico",
+      "domain": "laboratorio_y_biomarcadores",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "disease_targets": {
+        "sepsis_septic_shock": "serum_lactate_mmol",
+        "diabetic_ketoacidosis": "vbg_ph_bicarbonate_anion_gap"
       }
     }
   ]

@@ -225,6 +225,57 @@ const EXPLORER_PRESETS = [
     allergies: [],
     criteria: {},
   },
+  {
+    id: "pe_76_ddimer",
+    label: "Demo: TEP 76a + Dímero-D 680",
+    setting: "emergency",
+    chiefComplaintId: "cc_chest_pain",
+    onsetTempo: "hyperacute_min",
+    step: "tests",
+    demographics: { age_years: 76, sex: "female", weight_kg: 70, height_cm: 162 },
+    bedsideVitals: { hr_bpm: 96, rr_bpm: 20, sbp_mmhg: 128, dbp_mmhg: 76, spo2_pct: 95 },
+    abcdeFlags: {},
+    findings: { concept_pleuritic_chest_pain: "present" },
+    tests: { ddimer_age_adjusted: 680 },
+    modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["rifampin"],
+    allergies: [],
+    criteria: {},
+  },
+  {
+    id: "acs_hscnt_0h1h",
+    label: "Demo: SCA hs-cTn 0h/1h + Omeprazol",
+    setting: "emergency",
+    chiefComplaintId: "cc_chest_pain",
+    onsetTempo: "hyperacute_min",
+    step: "tests",
+    demographics: { age_years: 63, sex: "male", weight_kg: 84, height_cm: 175 },
+    bedsideVitals: { hr_bpm: 92, rr_bpm: 20, sbp_mmhg: 138, dbp_mmhg: 84, spo2_pct: 96 },
+    abcdeFlags: {},
+    findings: { substernal_pressure_chest_pain: "present", radiating_chest_pain_both_arms: "present" },
+    tests: { ecg_12lead_ischemic_st_t: "st_depression_or_t_inversion", hs_ctn_0h_1h: { t0: 18, t1: 31, delta_hours: 1 } },
+    modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["omeprazole"],
+    allergies: [],
+    criteria: {},
+  },
+  {
+    id: "dka_420_stat",
+    label: "Demo: CAD Glucemia 420 + K+ STAT",
+    setting: "emergency",
+    chiefComplaintId: "cc_seizure_altered_mental",
+    onsetTempo: "acute_hours_days",
+    step: "tests",
+    demographics: { age_years: 29, sex: "female", weight_kg: 62, height_cm: 165 },
+    bedsideVitals: { temp_c: 37.2, hr_bpm: 122, rr_bpm: 32, sbp_mmhg: 86, dbp_mmhg: 54, spo2_pct: 98, capillary_glucose_mg_dl: 420 },
+    abcdeFlags: { circulation_shock_or_hypoperfusion: true },
+    findings: { polyuria_polydipsia_dehydration: "present", nausea_vomiting_abdominal_pain_dka: "present" },
+    tests: { capillary_beta_hydroxybutyrate: 4.6 },
+    modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["furosemide"],
+    allergies: [],
+    criteria: {},
+  },
 ];
 
 function createEmptyPatientState() {
@@ -405,6 +456,14 @@ function matchesConceptQuery(c, normQ) {
 function resolveMatchedStratumId(c, val) {
   if (val === undefined || val === null || val === "not_done") return null;
   if (typeof val === "string") return val;
+  if (typeof val === "object" && val !== null && typeof val.t0 === "number" && c.result_mode === "dynamic_delta") {
+    const t0 = val.t0;
+    const t1 = typeof val.t1 === "number" ? val.t1 : null;
+    const absDelta = t1 !== null ? Math.abs(t1 - t0) : null;
+    if (t0 < 5.0 || (t1 !== null && t0 < 12.0 && absDelta < 3.0)) return "rule_out_0h1h";
+    if (t0 >= 52.0 || (t1 !== null && absDelta >= 5.0)) return "rule_in_0h1h";
+    return "observe_zone";
+  }
   if (typeof val === "number" && c.strata && c.strata.length > 0) {
     if (c.concept_id === "nt_probnp" && (state.setting === "outpatient" || state.demographics.age_years != null)) {
       const ruleOut = state.setting === "outpatient" ? 125.0 : 300.0;
@@ -414,6 +473,13 @@ function resolveMatchedStratumId(c, val) {
       if (val < ageCut) return "300_to_age_cutoff";
       if (val < 5000.0) return "age_cutoff_to_5000";
       return "gt_5000";
+    }
+    if (c.concept_id === "ddimer_age_adjusted") {
+      const age = state.demographics.age_years;
+      const effCut = age != null && age >= 50 ? Math.max(500.0, age * 10.0) : 500.0;
+      if (val < effCut) return "below_age_cutoff";
+      if (val >= 2000.0) return "ge_2000";
+      return "above_age_cutoff";
     }
     for (let i = 0; i < c.strata.length; i++) {
       const st = c.strata[i];
@@ -548,7 +614,37 @@ function renderTestControlBlock(c) {
                 : "900 (50–75a)"
             : "900 (sin edad)"
         }</span>`
-      : "";
+      : c.concept_id === "ddimer_age_adjusted"
+        ? `<span class="small muted">Corte ajustado por edad (ADJUST-PE): ${
+            state.demographics.age_years != null && state.demographics.age_years >= 50
+              ? `<${Math.round(Math.max(500, state.demographics.age_years * 10))} ng/mL (${state.demographics.age_years}a × 10)`
+              : "<500 ng/mL (<=50a o sin edad)"
+          }</span>`
+        : "";
+
+  if (c.result_mode === "dynamic_delta") {
+    const t0Val = typeof val === "object" && val !== null && val.t0 != null ? String(val.t0) : "";
+    const t1Val = typeof val === "object" && val !== null && val.t1 != null ? String(val.t1) : "";
+    return `
+      <div style="margin-top:7px;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <input type="number" inputmode="decimal" step="any" class="num-input" style="max-width:105px;padding:7px 9px;font-size:0.84rem;" placeholder="t0 (ng/L)" value="${esc(t0Val)}" data-delta-t0="${esc(c.concept_id)}" />
+          <input type="number" inputmode="decimal" step="any" class="num-input" style="max-width:105px;padding:7px 9px;font-size:0.84rem;" placeholder="t1 1h (ng/L)" value="${esc(t1Val)}" data-delta-t1="${esc(c.concept_id)}" />
+          <button class="btn btn-sm btn-primary" data-apply-delta-test="${esc(c.concept_id)}">Aplicar 0h/1h</button>
+          <span class="pill pill-blue">Delta 0h/1h</span>
+          ${isSet ? `<button class="btn btn-sm" data-test="${esc(c.concept_id)}" data-val="not_done">Limpiar</button>` : ""}
+        </div>
+        <div class="stratum-row">
+          ${c.strata
+            .map(
+              (st) =>
+                `<button class="stratum-btn ${matchedStratum === st.stratum_id ? "active" : ""}" data-test="${esc(c.concept_id)}" data-val="${esc(st.stratum_id)}">${esc(st.label)}</button>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
 
   return `
     <div style="margin-top:7px;display:flex;flex-direction:column;gap:6px;">
@@ -2622,6 +2718,28 @@ function bindEvents() {
       const cid = btn.dataset.applyNumTest;
       const inp = root.querySelector(`[data-num-test="${cid}"]`);
       if (inp) applyNumericTestInput(cid, inp.value);
+    });
+  });
+
+  // Dynamic delta (0h/1h hs-cTn) test input
+  root.querySelectorAll("[data-apply-delta-test]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cid = btn.dataset.applyDeltaTest;
+      const inp0 = root.querySelector(`[data-delta-t0="${cid}"]`);
+      const inp1 = root.querySelector(`[data-delta-t1="${cid}"]`);
+      const s0 = String(inp0?.value ?? "").trim().replace(",", ".");
+      const s1 = String(inp1?.value ?? "").trim().replace(",", ".");
+      if (!s0) {
+        delete state.conceptTests[cid];
+      } else {
+        const t0 = Number(s0);
+        const t1 = s1 ? Number(s1) : null;
+        if (Number.isFinite(t0)) {
+          state.conceptTests[cid] =
+            t1 !== null && Number.isFinite(t1) ? { t0, t1, delta_hours: 1.0 } : { t0 };
+        }
+      }
+      render();
     });
   });
 

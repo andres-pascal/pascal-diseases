@@ -521,6 +521,10 @@ export function compileBedsideVitals(
     else if (tempC < 36.0) derivedFindings.concept_hypothermia = "present";
     else derivedFindings.concept_fever = "absent";
   }
+  if (hrBpm !== null) {
+    if (hrBpm > 100.0) derivedFindings.concept_tachycardia = "present";
+    else if (hrBpm <= 90.0) derivedFindings.concept_tachycardia = "absent";
+  }
   if (rrBpm !== null) {
     if (rrBpm >= 30.0) derivedFindings.concept_tachypnea = "present";
     else if (rrBpm < 20.0) derivedFindings.concept_tachypnea = "absent";
@@ -549,6 +553,10 @@ export function compileBedsideVitals(
   }
   if (amsState === true) derivedFindings.concept_acute_confusion = "present";
   else if (amsState === false) derivedFindings.concept_acute_confusion = "absent";
+  if (glucose !== null) {
+    if (glucose >= 200.0) derivedFindings.concept_hyperglycemia_ge_200 = "present";
+    else if (glucose < 140.0) derivedFindings.concept_hyperglycemia_ge_200 = "absent";
+  }
 
   const derivedModifiers: Record<string, boolean | string | undefined> = {};
   if (ageYears !== null && ageYears >= 75.0 && mods.age_ge_75_or_frail === undefined) {
@@ -587,6 +595,17 @@ export function compileBedsideVitals(
         "Glucemia capilar <70 mg/dL registrada en signos vitales: corregir hipoglucemia de inmediato antes de escalar antiepilépticos o atribuir alteración del sensorio a otra etiología.",
       turnaround_hours: 0.02,
       feeds_pascal_rx_labs: [],
+    });
+  }
+  if (glucose !== null && glucose >= 250.0) {
+    statVitalAlerts.push({
+      id: "stat_hyperglycemia_ketones_vbg",
+      name: "Hiperglucemia crítica (>=250 mg/dL): medir cetonemia beta-OHB, gasometría venosa y K+ ANTES de insulina",
+      category: "rx_safety_baseline",
+      reason_es:
+        "Glucemia capilar >=250 mg/dL: descartar cetoacidosis diabética (CAD) o estado hiperosmolar y verificar K+ sérico previo a iniciar insulina IV para evitar hipokalemia fatal.",
+      turnaround_hours: 0.1,
+      feeds_pascal_rx_labs: ["potassium_meq_l", "sodium_meq_l"],
     });
   }
   if (airwayCrit) {
