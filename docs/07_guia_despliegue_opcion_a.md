@@ -37,6 +37,48 @@ Elegí el proveedor donde ya alojás `drugsconcomitant.com` (todos funcionan gra
 
 ---
 
+## Paso 2B — Alternativa en Hetzner con Docker (`Dockerfile` + `docker-compose.yml`)
+
+Si alojás *Concomitant Pascal* en **Hetzner con Docker** y Cloudflare como DNS/Proxy:
+
+1. En **Cloudflare → `drugsconcomitant.com` → DNS**, creá un registro `A` (o `CNAME` a `drugsconcomitant.com`):
+   - **Name:** `clinico` · **Target:** la IP de tu servidor Hetzner · **Proxy status:** Proxied (nube naranja).
+2. En tu servidor **Hetzner (SSH)**:
+   ```bash
+   git clone https://github.com/andres-pascal/pascal-diseases.git /opt/pascal-diseases
+   cd /opt/pascal-diseases
+   docker compose up -d --build
+   curl -fsS http://127.0.0.1:8088/healthz
+   ```
+3. En tu **reverse proxy de Hetzner** (el mismo que sirve `drugsconcomitant.com`), agregá el enrutamiento para `clinico.drugsconcomitant.com` hacia `http://127.0.0.1:8088`:
+   - **Nginx:**
+     ```nginx
+     server {
+         listen 80;
+         server_name clinico.drugsconcomitant.com;
+         location / {
+             proxy_pass http://127.0.0.1:8088;
+             proxy_set_header Host $host;
+             proxy_set_header X-Real-IP $remote_addr;
+             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+             proxy_set_header X-Forwarded-Proto $scheme;
+         }
+     }
+     ```
+   - **Caddy:**
+     ```caddy
+     clinico.drugsconcomitant.com {
+         reverse_proxy 127.0.0.1:8088
+     }
+     ```
+   - **Traefik (labels en `docker-compose.yml`):** conectar el servicio `pascal-clinico` a tu red Docker de Traefik con regla ``Host(`clinico.drugsconcomitant.com`)``.
+4. Para futuras actualizaciones (ej. nuevas enfermedades `L4`):
+   ```bash
+   cd /opt/pascal-diseases && git pull && docker compose up -d --build
+   ```
+
+---
+
 ## Paso 3 — Recepción del puente en `drugsconcomitant.com` (opcional, 12 líneas)
 
 Cuando el médico pulsa **"Abrir en Concomitant Pascal ↗"** desde una línea terapéutica en *Pascal Clínico*, se abre:
