@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.3.0-ola2c"
+CUBE_VERSION = "3.4.0-ola2d"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -6007,6 +6007,49 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and sbp_row["decision"] == "RULED_IN_TREAT"
           and any(a["id"] == "DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED" for a in sbp_row["rx_coupling"]["alerts"])
           and "tropical_hemorrhagic_febrile_syndrome" in syn_map)
+
+    # A81: Ola 2D Endocrine/Anaphylaxis/Tox Closure (v3.4.0-ola2d) — 46 L4, 138 vignettes, Cap. 04 & Cap. 22 live (12 chapters), Anaphylaxis STAT IM Epi + BB/Glucagon guardrail, APAP 4h >=300 high-risk NAC + APAP duplicate block, Adrenal Crisis STAT Hydrocortisone + Rifampin guardrail, Hypoglycemia <54 STAT, Thyroid Storm Amiodarone/AAS block
+    anaph_bb = compile_treatment_line_for_pascal_rx_py(
+        ds["anaphylaxis_acute"], "anaphylaxis_wao_2020_protocol", "anaph_1L_im_epinephrine_and_crystalloid",
+        baseline_orders=[{
+            "drug_id": "propranolol", "atc": ["C07AA05"], "daily_dose_mg": 80.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 90,
+            "loading_dose_given": False, "indication": "HTN", "indication_criticality": 50, "relapse_daily_hazard": 0.01,
+        }],
+        cube=cube,
+    )
+    ex_apap = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"apap_toxic_ingestion_history_ge_10g": "present"},
+        concept_tests={"acetaminophen_4h_level_mcg_ml": 340},
+        baseline_drug_ids=["acetaminophen"],
+    )
+    apap_row = next(h for h in ex_apap["active_hypotheses"] if h["disease_id"] == "acetaminophen_overdose")
+    ex_ac = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"adrenal_crisis_refractory_shock_vasopressors": "present", "adrenal_crisis_hyponatremia_hyperkalemia_hypoglycemia_triad": "present"},
+        baseline_drug_ids=["rifampin"],
+    )
+    ac_row = next(h for h in ex_ac["active_hypotheses"] if h["disease_id"] == "adrenal_crisis")
+    ex_hypo = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"hypoglycemia_neuroglycopenia_coma_seizure_focal": "present"},
+        concept_tests={"capillary_glucose_hypoglycemia_mg_dl": 38},
+    )
+    hypo_row = next(h for h in ex_hypo["active_hypotheses"] if h["disease_id"] == "severe_hypoglycemia")
+    check("A81", f"Ola 2D Endocrine/Anaphylaxis/Tox Closure (v3.4): {len(ds)} (>=46) L4, {len(v_run)} (>=138) vignettes, Cap. 04 & 22 shards live, Anaphylaxis BB/Glucagon, APAP 340 NAC & duplicate block, Adrenal Crisis STAT + Rifampin, Hypo 38 mg/dL",
+          len(ds) >= 46
+          and len(v_run) >= 138
+          and "04" in mf_v3["chapters"]
+          and "22" in mf_v3["chapters"]
+          and any(a["id"] == "DXGR_ANAPHYLAXIS_BETA_BLOCKER_GLUCAGON_PATHWAY" for a in anaph_bb["disease_drug_alerts"])
+          and apap_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_APAP_DUPLICATE_ACETAMINOPHEN_CONTRAINDICATED" for a in apap_row["rx_coupling"]["alerts"])
+          and any(sa["id"] == "adrenal_crisis_stat_hydrocortisone_100mg_and_ns" for sa in ex_ac["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_ADRENAL_CYP3A4_INDUCER_RIFAMPIN_CRISIS" for a in ac_row["rx_coupling"]["alerts"])
+          and hypo_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "hypoglycemia_stat_iv_dextrose_or_glucagon_min0" for sa in ex_hypo["mandatory_stat_actions"])
+          and "hyperglycemic_and_endocrine_crises" in syn_map)
 
     return passed, total
 

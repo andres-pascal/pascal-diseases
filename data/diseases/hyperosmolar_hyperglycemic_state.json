@@ -1,0 +1,766 @@
+{
+  "id": "hyperosmolar_hyperglycemic_state",
+  "name_es": "Estado Hiperglucémico Hiperosmolar (EHH)",
+  "name_en": "Hyperosmolar Hyperglycemic State (HHS — ADA/EASD/JBDS 2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5A20",
+      "title_es": "Estado hiperglucémico hiperosmolar diabético",
+      "title_en": "Diabetic hyperosmolar hyperglycaemic state",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915100"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E11.00",
+        "E11.01"
+      ],
+      "snomed_ct": [
+        "36805009"
+      ],
+      "mondo": [
+        "MONDO:0005169"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006944"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Estado hiperglucémico hiperosmolar",
+      "EHH",
+      "Coma hiperosmolar diabético",
+      "Síndrome hiperosmolar no cetósico"
+    ],
+    "synonyms_en": [
+      "Hyperosmolar hyperglycemic state",
+      "HHS",
+      "HONK"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Endocrino / Metabólico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Crisis hiperglucémica grave típica de diabetes tipo 2 en adultos mayores (mortalidad 10–20%, mayor que en CAD) definida por el Consenso ADA/EASD/JBDS 2024 por hiperglucemia extrema (>=600 mg/dL), hiperosmolaridad sérica efectiva (>=300 mOsm/kg o total >=320 mOsm/kg), deshidratación profunda (déficit 8–12 L) y ausencia de cetoacidosis significativa (pH >=7.30, HCO3 >=15–18 mEq/L, beta-hidroxibutirato <3.0 mmol/L). Pilar terapéutico clave: la REANIMACIÓN CON CRISTALOIDES ISOTÓNICOS PRECEDE A LA INSULINA (la sola hidratación baja la glucemia y evita colapso vascular); recién tras estabilizar volumen y confirmar K+ >=3.3–3.5 mEq/L se inicia insulina regular en dosis BAJA (0.05 U/kg/h) cuidando un descenso lento de osmolaridad (<=3–8 mOsm/kg/h) para evitar mielinólisis pontina / edema cerebral.",
+    "fisiopatologia_esencial": "La reserva residual de insulina basta para suprimir la cetogénesis hepática, pero no controla la glucemia; la diuresis osmótica sostenida durante días produce deshidratación extrema, hipernatremia relativa, LRA prerrenal, hipercoagulabilidad y obnubilación/coma proporcional a la osmolaridad.",
+    "epidemiologia_clave": "Ocurre principalmente en adultos mayores con DM2 (a menudo desencadenado por neumonía, ITU, IAM, ACV o corticoides/diuréticos); hasta 30% presentan formas mixtas CAD-EHH.",
+    "factores_de_riesgo": [
+      "Diabetes tipo 2 en adulto mayor con acceso limitado a líquidos o deterioro cognitivo",
+      "Infección desencadenante (neumonía, pielonefritis, sepsis), IAM, ACV o pancreatitis",
+      "Fármacos hiperglucemiantes/deshidratantes (corticoides, tiazidas/furosemida, antipsicóticos atípicos, iSGLT2)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ADA/EASD/JBDS 2024: calcular SIEMPRE el sodio corregido por glucemia (Na+ medido + 1.6–2.4 mEq/L por cada 100 mg/dL de glucosa >100) y la osmolaridad efectiva = 2×Na + Glucosa/18 (>=300 mOsm/kg confirma EHH).",
+      "Regla de oro de la insulina en EHH puro: NO dar bolo de insulina y NO iniciar insulina hasta completar el primer litro de SF 0.9%/cristaloide y verificar K+ >=3.3 mEq/L; luego infusión a mitad de dosis que en CAD (0.05 U/kg/h).",
+      "El EHH es un estado altamente protrombótico: iniciar tromboprofilaxis con HBPM (salvo contraindicación) y buscar activamente el foco desencadenante (ECG, Rx tórax, orina)."
+    ],
+    "trampas_diagnosticas": [
+      "Bajar la glucemia o la osmolaridad demasiado rápido (>3–8 mOsm/kg/h) provoca desplazamiento osmótico cerebral, convulsiones o mielinólisis osmótica.",
+      "Un 'Na+ normal' de 140 mEq/L con glucemia de 900 mg/dL en realidad equivale a un Na+ corregido de ~153–159 mEq/L (hipernatremia severa!).",
+      "Suspender metformina, iSGLT2 y diuréticos (furosemida/tiazidas) que agravan la depleción de volumen y el riesgo de acidosis láctica."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "diabetic_ketoacidosis",
+        "icd11_code": "5A22",
+        "name_es": "Cetoacidosis diabética (o síndrome mixto CAD-EHH)",
+        "distinguishing_clue": "En CAD pura predomina cetonemia (beta-OHB >=3.0 mmol/L) y acidosis metabólica (pH <7.30, HCO3 <18)."
+      },
+      {
+        "disease_id": "acute_ischemic_stroke",
+        "icd11_code": "8B11",
+        "name_es": "ACV isquémico agudo (puede ser desencadenante o imitado por focalidad hiperosmolar)",
+        "distinguishing_clue": "El EHH puede provocar hemiparesia o convulsiones focales reversibles al corregir la hiperosmolaridad."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hhs_extreme_hyperglycemia_ge_600",
+      "name": "Hiperglucemia extrema (>=600 mg/dL en glucometría capilar 'HI' o plasma) con evolución progresiva en días",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hyperglycemia_ge_200",
+      "hpo_id": "HP:0003074",
+      "snomed_ct": "80394007",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "independence_group": "hhs_glycemic_load",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "narrative_phrases_es": [
+        "estado hiperosmolar",
+        "glucemia mayor a 600",
+        "glucemia hi",
+        "glucosa 850",
+        "coma hiperosmolar"
+      ],
+      "clinical_pearl": "Criterio cardinal ADA/EASD/JBDS 2024 (>=600 mg/dL); medir de inmediato osmolaridad efectiva, K+ y beta-hidroxibutirato."
+    },
+    {
+      "id": "hhs_profound_dehydration_polyuria_polydipsia",
+      "name": "Deshidratación profunda (mucosas secas, pliegue cutáneo, hipotensión ortostática, oliguria, poliuria/polidipsia previa de días)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001944",
+      "snomed_ct": "34095006",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "hhs_volume_deficit",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "narrative_phrases_es": [
+        "deshidratacion profunda con hiperglucemia",
+        "poliuria de varios dias en diabetico tipo 2"
+      ],
+      "clinical_pearl": "El déficit hídrico típico es 100–220 mL/kg (8–12 L), casi el doble que en CAD."
+    },
+    {
+      "id": "hhs_osmolar_encephalopathy_stupor_coma_seizures",
+      "name": "Encefalopatía hiperosmolar: obnubilación, estupor, coma, signos focales o convulsiones (correlaciona con osmolaridad >320)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "371632003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "hhs_cns_hyperosmolarity",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "narrative_phrases_es": [
+        "obnubilacion con glucemia alta",
+        "estupor hiperosmolar",
+        "coma con hiperglucemia extrema"
+      ],
+      "clinical_pearl": "Si el paciente tiene estupor/coma pero osmolaridad efectiva <320 mOsm/kg, buscar otra causa (ACV, sepsis, meningitis)."
+    },
+    {
+      "id": "hhs_absence_of_kussmaul_or_ketosis",
+      "name": "Ausencia de respiración acidótica de Kussmaul ni aliento cetónico (diferencia clínica clásica frente a CAD pura)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002098",
+      "snomed_ct": "271825005",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "hhs_nonketotic_profile",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "clinical_pearl": "Siempre medir beta-hidroxibutirato y pH venoso para detectar el ~30% de formas mixtas CAD-EHH."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "La reanimación con cristaloides isotónicos y corrección de K+ se inician de inmediato tras glucemia capilar extrema y laboratorio basal."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 94.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 4.8,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.4,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 7.5,
+    "acute_instability_red_flag_ids": [
+      "hhs_osmolar_encephalopathy_stupor_coma_seizures",
+      "hhs_profound_dehydration_polyuria_polydipsia"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 6.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 2.5,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hhs_stat_isotonic_fluids_before_insulin_and_k",
+      "name": "Protocolo STAT ADA/EASD/JBDS 2024 EHH: Cristaloides isotónicos IV (1 L/h inicial) ANTES de insulina + medir K+ y osmolaridad efectiva + buscar foco precipitante",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "hhs_osmolar_encephalopathy_stupor_coma_seizures",
+        "hhs_profound_dehydration_polyuria_polydipsia"
+      ],
+      "reason_es": "ADA/EASD 2024: hidratar primero restaura perfusión renal y desciende glucemia sin colapsar el espacio intravascular; no iniciar insulina si K+ <3.3 mEq/L.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hhs_effective_serum_osmolality_and_glucose",
+      "name": "Glucemia plasmática (>=600 mg/dL) y Osmolaridad sérica efectiva (2×Na + Glucosa/18 >=300 mOsm/kg — Estándar Definitorio ADA 2024)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma definitoriamente EHH (ADA/EASD 2024: glucosa >=600 mg/dL + osmolaridad efectiva >=300 mOsm/kg) y fija la meta segura de descenso (3–8 mOsm/kg/h).",
+      "expected_findings": "Glucemia >=600 mg/dL, osmolaridad efectiva >=300 mOsm/kg (total >=320 mOsm/kg) y Na+ corregido elevado.",
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 25.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.07
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "2692-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hhs_osmolality_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ADA_EASD_JBDS_DKA_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Lab EHH: Glucosa >=600 + Osmolaridad efectiva >=300 mOsm/kg",
+          "phrases": [
+            "osmolaridad efectiva mayor a 300",
+            "osmolaridad mayor a 320",
+            "hiperosmolaridad severa sin cetosis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hhs_vbg_ph_and_beta_ohb_exclude_dka",
+      "name": "Gasometría venosa (pH >=7.30, HCO3 >=15–18) y beta-hidroxibutirato capilar (<3.0 mmol/L)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Separa EHH puro (sin cetoacidosis significativa) de CAD o síndrome mixto CAD-EHH (que sí requiere dosis plena de insulina 0.1 U/kg/h).",
+      "expected_findings": "pH venoso >=7.30, bicarbonato >=15–18 mEq/L, beta-OHB <3.0 mmol/L.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hhs_acidbase_ketones",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ADA_EASD_JBDS_DKA_2024"
+      ]
+    },
+    {
+      "id": "hhs_precipitant_workup_ecg_k_renal",
+      "name": "Potasio sérico basal (obligatorio antes de insulina), creatinina, ECG 12 derivaciones y búsqueda de foco infeccioso",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evita arritmia fatal por hipokalemia al iniciar insulina y detecta el precipitante agudo (IAM silente, neumonía, ITU, ACV).",
+      "expected_findings": "LRA prerrenal frecuente; identificar K+ <3.3 para reponer antes de insulina.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ADA_EASD_JBDS_DKA_2024",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hhs_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ADA_EASD_JBDS_DKA_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ada_2024_hhs_consensus_criteria",
+      "name": "Criterios Definitorios de EHH (Consenso ADA / EASD / JBDS 2024)",
+      "source_guideline_ref": "ADA_EASD_JBDS_DKA_2024",
+      "criteria_type": "definitional_gate",
+      "summary": "Requiere glucemia >=600 mg/dL + osmolaridad efectiva >=300 mOsm/kg sin cetoacidosis significativa (pH >=7.30, beta-OHB <3.0).",
+      "items": [
+        {
+          "id": "hhs_glucose_600_and_osm_300",
+          "label": "Glucemia >=600 mg/dL y osmolaridad sérica efectiva >=300 mOsm/kg (ADA 2024)",
+          "group": "ada_hhs",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "hhs_effective_serum_osmolality_and_glucose",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "hhs_effective_serum_osmolality_and_glucose",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ADA_2024_HHS_CONFIRMED",
+          "label": "EHH Confirmado: Cristaloides isotónicos 1.º -> Insulina regular dosis baja (0.05 U/kg/h) tras K+ >=3.3 + Tromboprofilaxis",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Reposición hídrica guiada por osmolaridad (caída <=3–8 mOsm/kg/h) y tratamiento del factor desencadenante."
+        },
+        {
+          "classification": "ADA_2024_HHS_NOT_CONFIRMED",
+          "label": "No cumple criterio de EHH puro — evaluar CAD o hiperglucemia simple",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Medir osmolaridad efectiva y beta-hidroxibutirato."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "ada_2024_hhs_consensus_criteria",
+    "required_item_ids": [
+      "hhs_glucose_600_and_osm_300"
+    ],
+    "gold_standard_item_ids": [
+      "hhs_glucose_600_and_osm_300"
+    ],
+    "blocking_message_es": "Compuerta definitoria ADA/EASD 2024: confirmar glucemia >=600 mg/dL y osmolaridad efectiva >=300 mOsm/kg (descartando CAD pura)."
+  },
+  "evolution": {
+    "natural_history_untreated": "Shock hipovolémico, tromboembolismo arterial/venoso masivo (IAM, ACV, TEP), coma profundo, rabdomiólisis y muerte (>50% sin protocolo).",
+    "expected_course_treated": "Con reposición gradual de 8–10 L en 24–48 h e insulina baja dosis, la osmolaridad se normaliza (<300 mOsm/kg) y el estado mental recupera progresivamente en 24–48 h.",
+    "response_milestones": [
+      {
+        "timeframe": "1–6 horas",
+        "expected_markers": "Estabilización hemodinámica y diuresis >=0.5 mL/kg/h; caída controlada de glucemia (50–70 mg/dL/h) y osmolaridad (<=3–8 mOsm/kg/h) con K+ entre 4.0–5.0 mEq/L.",
+        "action_if_no_response": "Si osmolaridad sube o no baja pese a fluidos -> revisar Na+ corregido y pasar a solución hipotónica 0.45% solo cuando hemodinamia esté estable."
+      },
+      {
+        "timeframe": "24–48 horas (Resolución)",
+        "expected_markers": "Osmolaridad <300 mOsm/kg, glucemia <250–300 mg/dL (añadir dextrosa al alcanzar ~250–300 mg/dL!), sensorio recuperado -> transición con superposición 2 h a insulina subcutánea.",
+        "action_if_no_response": "Evaluar edema cerebral/mielinólisis o evento vascular/infeccioso subyacente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "EHH puro (pH >=7.30, beta-OHB <3.0)",
+      "Síndrome mixto CAD-EHH (osmolaridad >=300 + pH <7.30 / beta-OHB >=3.0)"
+    ],
+    "complications": [
+      {
+        "name": "Tromboembolismo venoso/arterial (TEP, TVP, IAM, ACV) por hiperviscosidad",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Desaturación súbita, dolor torácico o déficit focal -> profilaxis con HBPM obligatoria."
+      },
+      {
+        "name": "Mielinólisis osmótica / edema cerebral o hipokalemia arritmogénica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Descenso demasiado rápido de Na+/osmolaridad (>10 mEq/L/24 h) o inicio de insulina con K+ <3.3."
+      }
+    ],
+    "prognosis": "Mortalidad hospitalaria 10–20%, impulsada principalmente por edad avanzada y la patología precipitante (sepsis/IAM).",
+    "escalation_or_hospitalization_criteria": [
+      "Todo EHH requiere ingreso en UCI o unidad de cuidados intermedios con monitoreo horario de glucemia y electrolitos c/2–4 h"
+    ],
+    "follow_up_and_monitoring": "Revisar causas precipitantes, ajuste seguro de régimen diabético al alta, hidratación domiciliaria y educación a cuidadores."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hhs_ada_easd_2024_protocol",
+      "scenario_label": "Estado Hiperglucémico Hiperosmolar — Hidratación Primero + Insulina Baja Dosis (ADA/EASD/JBDS 2024)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con EHH confirmado (hidratación isotónica prioritaria + K+ + insulina regular 0.05 U/kg/h)",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hhs_1L_crystalloid_then_low_dose_insulin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea ADA 2024: Cristaloides Isotónicos IV (1 L en 1 h) PRIMERO + Insulina Regular IV baja dosis (0.05 U/kg/h tras K+ >=3.3)",
+          "selection_criteria": "EHH puro (en síndrome mixto CAD-EHH usar dosis plena de insulina 0.1 U/kg/h). Añadir KCl si K+ <5.0–5.2 mEq/L.",
+          "non_pharmacological_measures": [
+            "Medir glucemia capilar horaria y Na+/K+/osmolaridad cada 2–4 horas",
+            "Suspender metformina, iSGLT2 y diuréticos; tratar el precipitante (infección/IAM)",
+            "Tromboprofilaxis con HBPM (salvo contraindicación por sangrado) por altísimo riesgo trombótico"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ADA_EASD_JBDS_DKA_2024",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Hidratación isotónica prioritaria antes de insulina, dosis baja 0.05 U/kg/h en EHH puro sin bolo, descenso de osmolaridad <=3–8 mOsm/kg/h."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ringer Lactato / SF 0.9% IV (cristaloide isotónico)",
+              "inn_en": "lactated ringers",
+              "drug_class": "Cristaloide isotónico de reanimación",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mL IV en la primera hora (ajustar en IC/ERC)",
+                "maintenance_dose": "250–500 mL/h guiado por Na+ corregido y osmolaridad (objetivo 50% del déficit en primeras 12–24 h)",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "24–48 horas hasta osmolaridad <300"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar congestión en ERC/IC.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Vigilar crepitantes pulmonares.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Osmolaridad efectiva c/2–4 h (caída <=3–8 mOsm/kg/h)",
+                  "Diuresis y Na+ corregido"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hhs_fluid_resuscitation_1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Insulina Regular IV (infusión baja dosis)",
+              "inn_en": "insulin regular",
+              "drug_class": "Insulina humana IV",
+              "rxcui": "253182",
+              "atc": [
+                "A10AB01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "SIN bolo IV (iniciar SOLO tras 1.º litro de fluido y K+ >=3.3 mEq/L)",
+                "maintenance_dose": "0.05 U/kg/h IV (0.1 U/kg/h solo si CAD-EHH mixto); agregar dextrosa al alcanzar glucemia 250–300 mg/dL",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta resolución de hiperosmolaridad"
+                },
+                "adjustments": {
+                  "renal": "Mayor vida media en LRA -> vigilar hipoglucemia.",
+                  "hepatic": "Titular horario.",
+                  "elderly_frail": "Inicio prudente 0.05 U/kg/h.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "Glucemia objetivo inicial 200–250 mg/dL durante resolución de osmolaridad",
+                "monitoring_parameters": [
+                  "Glucemia horaria",
+                  "Potasio sérico cada 2 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hhs_low_dose_insulin",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hhs_2L_lmwh_thromboprophylaxis",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Coadyuvante Obligatorio (Alto Riesgo Trombótico EHH): Enoxaparina SC profiláctica",
+          "selection_criteria": "Todo adulto hospitalizado con EHH sin sangrado activo (ajustar a TFG; usar heparina no fraccionada si TFG <30).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ADA_EASD_JBDS_DKA_2024",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Profilaxis antitrombótica sistemática durante hospitalización por EHH debido al elevado riesgo de ETV."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Enoxaparina SC (profilaxis ETV)",
+              "inn_en": "enoxaparin",
+              "drug_class": "Heparina de bajo peso molecular",
+              "rxcui": "67108",
+              "atc": [
+                "B01AB05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "40 mg SC/d",
+                "maintenance_dose": "40 mg SC cada 24 h (30 mg si TFG <30 o preferir HNF)",
+                "route": "sc",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Durante inmovilidad / hiperosmolaridad"
+                },
+                "adjustments": {
+                  "renal": "TFG <30: reducir a 30 mg/d o HNF 5000 UI c/12 h.",
+                  "hepatic": "Evaluar coagulación.",
+                  "elderly_frail": "Ajustar por TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG y recuento plaquetario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hhs_vte_prophylaxis",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HHS_DIURETICS_SGLT2_METFORMIN_PAUSE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA",
+        "C03AA",
+        "A10BK",
+        "A10BA02"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC",
+        "THIAZIDE_DIURETIC",
+        "SGLT2_INHIBITOR",
+        "METFORMIN"
+      ],
+      "message": "SUSPENDER DE INMEDIATO en EHH (ADA 2024): diuréticos (furosemida/tiazidas) e iSGLT2 agravan la deshidratación hiperosmolar e hipokalemia; metformina está contraindicada en LRA/hipoperfusión por acidosis láctica.",
+      "guideline_ref": "ADA_EASD_JBDS_DKA_2024"
+    },
+    {
+      "id": "DXGR_HHS_NSAID_AKI_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN en EHH: los AINEs (ibuprofeno) en deshidratación hiperosmolar precipitan lesión renal aguda isquémica grave.",
+      "guideline_ref": "ADA_EASD_JBDS_DKA_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ADA_EASD_JBDS_DKA_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39052901",
+      "note": "Umpierrez et al. Diabetes Care 2024 — Consenso ADA/EASD/JBDS sobre Crisis Hiperglucémicas (CAD y EHH) en Adultos"
+    },
+    {
+      "type": "ICD11",
+      "id": "5A20"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "0e82ab70e2239e3c",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

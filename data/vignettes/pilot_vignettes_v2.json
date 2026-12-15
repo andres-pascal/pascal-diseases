@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "2.3.0-ola1a1",
+  "vignettes_version": "2.8.0-ola2d",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -8,8 +8,13 @@
       "disease_id": "community_acquired_pneumonia",
       "kind": "hypothesis",
       "setting": "emergency",
-      "finding_results": { "fever_gt_38": "present", "focal_crackles_or_consolidation": "present" },
-      "test_results": { "lung_ultrasound_consolidation": "positive" },
+      "finding_results": {
+        "fever_gt_38": "present",
+        "focal_crackles_or_consolidation": "present"
+      },
+      "test_results": {
+        "lung_ultrasound_consolidation": "positive"
+      },
       "expected_decision": "RULED_IN_TREAT"
     },
     {
@@ -17,9 +22,15 @@
       "disease_id": "community_acquired_pneumonia",
       "kind": "hypothesis",
       "setting": "emergency",
-      "finding_results": { "fever_gt_38": "absent", "acute_confusion": "present", "tachypnea_ge_30": "present" },
+      "finding_results": {
+        "fever_gt_38": "absent",
+        "acute_confusion": "present",
+        "tachypnea_ge_30": "present"
+      },
       "test_results": {},
-      "patient_modifiers": { "age_ge_75_or_frail": true },
+      "patient_modifiers": {
+        "age_ge_75_or_frail": true
+      },
       "expected_decision_not": "RULED_OUT_EXCLUDE"
     },
     {
@@ -28,17 +39,29 @@
       "kind": "concomitant_bridge",
       "scenario_id": "cap_outpatient_adult",
       "line_id": "cap_out_1L_clarithromycin",
-      "baseline_drug_ids": ["simvastatin"],
-      "expected_alert_ids": ["DXGR_CAP_SIMVASTATIN_CLARITHROMYCIN"]
+      "baseline_drug_ids": [
+        "simvastatin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_CAP_SIMVASTATIN_CLARITHROMYCIN"
+      ]
     },
     {
       "vignette_id": "hfref_v1_outpatient_echo_confirmed",
       "disease_id": "heart_failure_reduced_ef",
       "kind": "hypothesis",
       "setting": "outpatient",
-      "finding_results": { "orthopnea": "present", "elevated_jvp_hepatojugular": "present" },
-      "test_results": { "nt_probnp": 2400, "transthoracic_echocardiogram": "positive" },
-      "criteria_answers": { "lvef_le_40": "true" },
+      "finding_results": {
+        "orthopnea": "present",
+        "elevated_jvp_hepatojugular": "present"
+      },
+      "test_results": {
+        "nt_probnp": 2400,
+        "transthoracic_echocardiogram": "positive"
+      },
+      "criteria_answers": {
+        "lvef_le_40": "true"
+      },
       "expected_decision": "RULED_IN_TREAT"
     },
     {
@@ -47,8 +70,12 @@
       "kind": "hypothesis",
       "setting": "outpatient",
       "finding_results": {},
-      "test_results": { "nt_probnp": "lt_300" },
-      "patient_modifiers": { "obesity_bmi_ge_30": true },
+      "test_results": {
+        "nt_probnp": "lt_300"
+      },
+      "patient_modifiers": {
+        "obesity_bmi_ge_30": true
+      },
       "expected_decision_not": "RULED_OUT_EXCLUDE"
     },
     {
@@ -57,16 +84,24 @@
       "kind": "concomitant_bridge",
       "scenario_id": "hfref_chronic_and_decongestion",
       "line_id": "hfref_1L_gdmt_four_pillars",
-      "baseline_drug_ids": ["ibuprofen"],
-      "expected_alert_ids": ["DXGR_HFREF_NSAIDS_HARM"]
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_HFREF_NSAIDS_HARM"
+      ]
     },
     {
       "vignette_id": "ipa_v1_ward_hrct_empiric",
       "disease_id": "invasive_pulmonary_aspergillosis",
       "kind": "hypothesis",
       "setting": "ward",
-      "finding_results": { "fever_refractory_antibiotics": "present" },
-      "test_results": { "hrct_chest": "positive" },
+      "finding_results": {
+        "fever_refractory_antibiotics": "present"
+      },
+      "test_results": {
+        "hrct_chest": "positive"
+      },
       "expected_decision": "EMPIRIC_TREAT_AND_TEST"
     },
     {
@@ -74,9 +109,14 @@
       "disease_id": "invasive_pulmonary_aspergillosis",
       "kind": "hypothesis",
       "setting": "icu",
-      "finding_results": { "nonproductive_cough": "present", "progressive_hypoxemia": "present" },
+      "finding_results": {
+        "nonproductive_cough": "present",
+        "progressive_hypoxemia": "present"
+      },
       "test_results": {},
-      "patient_modifiers": { "host_immune_status": "immunocompetent" },
+      "patient_modifiers": {
+        "host_immune_status": "immunocompetent"
+      },
       "expected_decision": "RULED_OUT_EXCLUDE"
     },
     {
@@ -85,15 +125,21 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ipa_primary_adult_ward_icu",
       "line_id": "ipa_1L_voriconazole",
-      "baseline_drug_ids": ["rifampin"],
-      "expected_alert_ids": ["DXGR_IPA_STRONG_CYP3A4_INDUCER"]
+      "baseline_drug_ids": [
+        "rifampin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_IPA_STRONG_CYP3A4_INDUCER"
+      ]
     },
     {
       "vignette_id": "cse_v1_er_active_urgent",
       "disease_id": "convulsive_status_epilepticus",
       "kind": "hypothesis",
       "setting": "emergency",
-      "finding_results": { "continuous_gtc_ge_5min": "present" },
+      "finding_results": {
+        "continuous_gtc_ge_5min": "present"
+      },
       "test_results": {},
       "expected_decision": "RULED_IN_TREAT"
     },
@@ -112,17 +158,28 @@
       "kind": "concomitant_bridge",
       "scenario_id": "cse_adult_stepped_emergency_icu",
       "line_id": "cse_2L_valproate",
-      "baseline_drug_ids": ["meropenem"],
-      "expected_alert_ids": ["DXGR_CSE_CARBAPENEM_VALPROATE"]
+      "baseline_drug_ids": [
+        "meropenem"
+      ],
+      "expected_alert_ids": [
+        "DXGR_CSE_CARBAPENEM_VALPROATE"
+      ]
     },
     {
       "vignette_id": "mdd_v1_interview_confirmed",
       "disease_id": "major_depressive_disorder",
       "kind": "hypothesis",
       "setting": "outpatient",
-      "finding_results": { "depressed_mood_2w": "present" },
-      "test_results": { "structured_clinical_interview_dsm_icd": "positive" },
-      "criteria_answers": { "duration_2w_and_impairment": "true", "no_prior_mania_or_organic": "true" },
+      "finding_results": {
+        "depressed_mood_2w": "present"
+      },
+      "test_results": {
+        "structured_clinical_interview_dsm_icd": "positive"
+      },
+      "criteria_answers": {
+        "duration_2w_and_impairment": "true",
+        "no_prior_mania_or_organic": "true"
+      },
       "expected_decision": "RULED_IN_TREAT"
     },
     {
@@ -131,8 +188,13 @@
       "kind": "hypothesis",
       "setting": "outpatient",
       "finding_results": {},
-      "test_results": { "structured_clinical_interview_dsm_icd": "positive" },
-      "criteria_answers": { "duration_2w_and_impairment": "true", "no_prior_mania_or_organic": "false" },
+      "test_results": {
+        "structured_clinical_interview_dsm_icd": "positive"
+      },
+      "criteria_answers": {
+        "duration_2w_and_impairment": "true",
+        "no_prior_mania_or_organic": "false"
+      },
       "expected_decision": "RULED_OUT_EXCLUDE"
     },
     {
@@ -141,8 +203,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "mdd_moderate_severe_adult",
       "line_id": "mdd_1L_sertraline",
-      "baseline_drug_ids": ["linezolid"],
-      "expected_alert_ids": ["DXGR_MDD_LINEZOLID_SEROTONIN", "GR_LINEZOLID_SSRI"]
+      "baseline_drug_ids": [
+        "linezolid"
+      ],
+      "expected_alert_ids": [
+        "DXGR_MDD_LINEZOLID_SEROTONIN",
+        "GR_LINEZOLID_SSRI"
+      ]
     },
     {
       "vignette_id": "pe_v1_er_ctpa_confirmed",
@@ -154,7 +221,9 @@
         "tachycardia_gt_100": "present",
         "hypoxemia_spo2_lt_92": "present"
       },
-      "test_results": { "ctpa_pulmonary_angiography": "positive" },
+      "test_results": {
+        "ctpa_pulmonary_angiography": "positive"
+      },
       "expected_decision": "RULED_IN_TREAT"
     },
     {
@@ -164,7 +233,9 @@
       "setting": "emergency",
       "patient_age": 76,
       "finding_results": {},
-      "test_results": { "ddimer_age_adjusted": 680 },
+      "test_results": {
+        "ddimer_age_adjusted": 680
+      },
       "expected_decision": "RULED_OUT_EXCLUDE"
     },
     {
@@ -173,8 +244,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "pe_low_intermediate_risk_anticoag",
       "line_id": "pe_1L_apixaban_single_drug",
-      "baseline_drug_ids": ["rifampin"],
-      "expected_alert_ids": ["DXGR_PE_STRONG_CYP3A4_IND_DOAC", "GR_RIFAMPIN_DOAC"]
+      "baseline_drug_ids": [
+        "rifampin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PE_STRONG_CYP3A4_IND_DOAC",
+        "GR_RIFAMPIN_DOAC"
+      ]
     },
     {
       "vignette_id": "acs_v1_er_hscnt_dynamic_delta_rulein",
@@ -187,7 +263,11 @@
       },
       "test_results": {
         "ecg_12lead_ischemic_st_t": "st_depression_or_t_inversion",
-        "hs_ctn_0h_1h": { "t0": 18.0, "t1": 31.0, "delta_hours": 1.0 }
+        "hs_ctn_0h_1h": {
+          "t0": 18.0,
+          "t1": 31.0,
+          "delta_hours": 1.0
+        }
       },
       "expected_decision": "RULED_IN_TREAT"
     },
@@ -199,7 +279,11 @@
       "finding_results": {},
       "test_results": {
         "ecg_12lead_ischemic_st_t": "normal_non_ischemic",
-        "hs_ctn_0h_1h": { "t0": 6.0, "t1": 7.0, "delta_hours": 1.0 }
+        "hs_ctn_0h_1h": {
+          "t0": 6.0,
+          "t1": 7.0,
+          "delta_hours": 1.0
+        }
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     },
@@ -209,8 +293,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acs_acute_reperfusion_and_dapt",
       "line_id": "acs_1L_alt_clopidogrel_rosuvastatin",
-      "baseline_drug_ids": ["omeprazole"],
-      "expected_alert_ids": ["DXGR_ACS_OMEPRAZOLE_CLOPIDOGREL", "GR_CLASS_OMEPRAZOLE_CLOPIDOGREL_2C19"]
+      "baseline_drug_ids": [
+        "omeprazole"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ACS_OMEPRAZOLE_CLOPIDOGREL",
+        "GR_CLASS_OMEPRAZOLE_CLOPIDOGREL_2C19"
+      ]
     },
     {
       "vignette_id": "sepsis_v1_er_shock_lactate_confirmed",
@@ -239,7 +328,9 @@
         "acute_confusion": "present"
       },
       "test_results": {},
-      "patient_modifiers": { "age_ge_75_or_frail": true },
+      "patient_modifiers": {
+        "age_ge_75_or_frail": true
+      },
       "expected_decision_not": "RULED_OUT_EXCLUDE"
     },
     {
@@ -248,8 +339,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "sepsis_adult_emergency_icu",
       "line_id": "sepsis_1L_meropenem_vancomycin_norepi",
-      "baseline_drug_ids": ["valproate"],
-      "expected_alert_ids": ["DXGR_SEPSIS_CARBAPENEM_VALPROATE", "GR_CARBAPENEM_VALPROATE"]
+      "baseline_drug_ids": [
+        "valproate"
+      ],
+      "expected_alert_ids": [
+        "DXGR_SEPSIS_CARBAPENEM_VALPROATE",
+        "GR_CARBAPENEM_VALPROATE"
+      ]
     },
     {
       "vignette_id": "abm_v1_er_csf_gram_pcr_confirmed",
@@ -261,7 +357,9 @@
         "nuchal_rigidity_meningismus": "present",
         "acute_confusion": "present"
       },
-      "test_results": { "csf_gram_stain_and_pcr": "positive" },
+      "test_results": {
+        "csf_gram_stain_and_pcr": "positive"
+      },
       "expected_decision": "RULED_IN_TREAT"
     },
     {
@@ -278,7 +376,9 @@
         "csf_cytochemistry_profile": "bacterial_pmn_low_glucose",
         "csf_gram_stain_and_pcr": "negative"
       },
-      "patient_modifiers": { "prior_antimicrobial_or_antifungal": true },
+      "patient_modifiers": {
+        "prior_antimicrobial_or_antifungal": true
+      },
       "expected_decision_not": "RULED_OUT_EXCLUDE"
     },
     {
@@ -287,8 +387,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "abm_adult_empiric_emergency",
       "line_id": "abm_1L_alt_meropenem_meningeal_vanc",
-      "baseline_drug_ids": ["valproate"],
-      "expected_alert_ids": ["DXGR_ABM_MEROPENEM_VALPROATE", "GR_CARBAPENEM_VALPROATE"]
+      "baseline_drug_ids": [
+        "valproate"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ABM_MEROPENEM_VALPROATE",
+        "GR_CARBAPENEM_VALPROATE"
+      ]
     },
     {
       "vignette_id": "dka_v1_er_triad_confirmed",
@@ -318,8 +423,12 @@
         "hyperglycemia_ge_200": "absent",
         "nausea_vomiting_abdominal_pain_dka": "present"
       },
-      "test_results": { "capillary_beta_hydroxybutyrate": 4.2 },
-      "patient_modifiers": { "pregnancy": true },
+      "test_results": {
+        "capillary_beta_hydroxybutyrate": 4.2
+      },
+      "patient_modifiers": {
+        "pregnancy": true
+      },
       "expected_decision_not": "RULED_OUT_EXCLUDE"
     },
     {
@@ -328,8 +437,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "dka_adult_acute_protocol_2024",
       "line_id": "dka_1L_fluids_insulin_iv_potassium",
-      "baseline_drug_ids": ["furosemide"],
-      "expected_alert_ids": ["DXGR_DKA_LOOP_DIURETIC_HYPOKALEMIA", "GR_CLASS_INSULIN_LOOP_HYPOKALEMIA"]
+      "baseline_drug_ids": [
+        "furosemide"
+      ],
+      "expected_alert_ids": [
+        "DXGR_DKA_LOOP_DIURETIC_HYPOKALEMIA",
+        "GR_CLASS_INSULIN_LOOP_HYPOKALEMIA"
+      ]
     },
     {
       "vignette_id": "ais_v1_er_fast_ct_no_bleed_confirmed",
@@ -373,8 +487,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ais_hyperacute_reperfusion",
       "line_id": "ais_1L_iv_thrombolysis_alteplase",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_AIS_THROMBOLYSIS_ON_DOAC", "GR_CLASS_THROMBOLYTIC_DOAC_BLEED"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_AIS_THROMBOLYSIS_ON_DOAC",
+        "GR_CLASS_THROMBOLYTIC_DOAC_BLEED"
+      ]
     },
     {
       "vignette_id": "ich_v1_er_ct_confirmed_parenchymal_blood",
@@ -415,8 +534,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ich_acute_neurocritical_bundle",
       "line_id": "ich_1L_iv_bp_control_and_reversal",
-      "baseline_drug_ids": ["apixaban", "phenytoin"],
-      "expected_alert_ids": ["DXGR_ICH_ANTICOAGULANTS_CONTRAINDICATED", "DXGR_ICH_PHENYTOIN_PROPHYLAXIS_HARM"]
+      "baseline_drug_ids": [
+        "apixaban",
+        "phenytoin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ICH_ANTICOAGULANTS_CONTRAINDICATED",
+        "DXGR_ICH_PHENYTOIN_PROPHYLAXIS_HARM"
+      ]
     },
     {
       "vignette_id": "aecopd_v1_er_hypercapnic_acidosis_confirmed",
@@ -454,8 +579,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "aecopd_moderate_severe_acute",
       "line_id": "aecopd_1L_saba_prednisone_doxycycline",
-      "baseline_drug_ids": ["calcium_carbonate", "fentanyl"],
-      "expected_alert_ids": ["DXGR_AECOPD_DOXY_CATION_CHELATION", "DXGR_AECOPD_OPIOID_BZD_RESP_DEPRESSION"]
+      "baseline_drug_ids": [
+        "calcium_carbonate",
+        "fentanyl"
+      ],
+      "expected_alert_ids": [
+        "DXGR_AECOPD_DOXY_CATION_CHELATION",
+        "DXGR_AECOPD_OPIOID_BZD_RESP_DEPRESSION"
+      ]
     },
     {
       "vignette_id": "hfpef_v1_outpatient_echo_confirmed",
@@ -488,7 +619,9 @@
       "test_results": {
         "nt_probnp": "lt_300"
       },
-      "patient_modifiers": { "obesity_bmi_ge_30": true },
+      "patient_modifiers": {
+        "obesity_bmi_ge_30": true
+      },
       "expected_decision_not": "RULED_OUT_EXCLUDE"
     },
     {
@@ -497,8 +630,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "hfpef_gdmt_and_decongestion",
       "line_id": "hfpef_1L_sglt2i_and_furosemide",
-      "baseline_drug_ids": ["ibuprofen"],
-      "expected_alert_ids": ["DXGR_HFPEF_NSAIDS_HARM"]
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_HFPEF_NSAIDS_HARM"
+      ]
     },
     {
       "vignette_id": "bipolar_v1_outpatient_mania_dsm_confirmed",
@@ -541,8 +678,15 @@
       "kind": "concomitant_bridge",
       "scenario_id": "bipolar_acute_and_maintenance",
       "line_id": "bipolar_1L_quetiapine_and_lithium",
-      "baseline_drug_ids": ["ibuprofen", "venlafaxine"],
-      "expected_alert_ids": ["DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH", "DXGR_BIPOLAR_LITHIUM_NSAID_TOXICITY", "GR_CLASS_LITHIUM_NSAID_TOXICITY"]
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "venlafaxine"
+      ],
+      "expected_alert_ids": [
+        "DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH",
+        "DXGR_BIPOLAR_LITHIUM_NSAID_TOXICITY",
+        "GR_CLASS_LITHIUM_NSAID_TOXICITY"
+      ]
     },
     {
       "vignette_id": "pyelo_v1_er_fever_cva_nitrite_positive_confirmed",
@@ -557,7 +701,10 @@
       "test_results": {
         "urinalysis_nitrite_leukocyte_esterase": "both_nitrite_and_leukocyte_positive"
       },
-      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+      "expected_decision_in": [
+        "RULED_IN_TREAT",
+        "EMPIRIC_TREAT_AND_TEST"
+      ]
     },
     {
       "vignette_id": "pyelo_v2_outpatient_afebrile_clean_sediment_excluded",
@@ -579,8 +726,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "pyelonephritis_inpatient_and_outpatient",
       "line_id": "pyelo_1L_oral_ciprofloxacin",
-      "baseline_drug_ids": ["calcium_carbonate", "ibuprofen"],
-      "expected_alert_ids": ["DXGR_PYELO_FQ_CATION_CHELATION", "DXGR_PYELO_NSAIDS_AKI_RISK"]
+      "baseline_drug_ids": [
+        "calcium_carbonate",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PYELO_FQ_CATION_CHELATION",
+        "DXGR_PYELO_NSAIDS_AKI_RISK"
+      ]
     },
     {
       "vignette_id": "ugib_v1_er_melena_hematemesis_hypotension_action",
@@ -595,7 +748,10 @@
       "test_results": {
         "hemoglobin_and_bun_creatinine_ratio": "severe_anemia_or_bun_cr_gt_30"
       },
-      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+      "expected_decision_in": [
+        "RULED_IN_TREAT",
+        "EMPIRIC_TREAT_AND_TEST"
+      ]
     },
     {
       "vignette_id": "ugib_v2_er_no_melena_no_hematemesis_egd_negative_excluded",
@@ -617,8 +773,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ugib_nonvariceal_and_variceal",
       "line_id": "ugib_1L_pantoprazole_iv",
-      "baseline_drug_ids": ["ibuprofen", "apixaban"],
-      "expected_alert_ids": ["DXGR_UGIB_NSAIDS_CONTRAINDICATED", "DXGR_UGIB_ANTICOAGULANT_ACTIVE_BLEED"]
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_UGIB_NSAIDS_CONTRAINDICATED",
+        "DXGR_UGIB_ANTICOAGULANT_ACTIVE_BLEED"
+      ]
     },
     {
       "vignette_id": "af_v1_er_irregular_pulse_ecg_confirmed_treat",
@@ -660,8 +822,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "af_acute_rate_rhythm_and_oac",
       "line_id": "af_1L_metoprolol_and_apixaban",
-      "baseline_drug_ids": ["rifampin", "ibuprofen"],
-      "expected_alert_ids": ["DXGR_AF_DOAC_STRONG_INDUCER_FAILURE", "DXGR_AF_NSAID_BLEED_AND_FLUID"]
+      "baseline_drug_ids": [
+        "rifampin",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_AF_DOAC_STRONG_INDUCER_FAILURE",
+        "DXGR_AF_NSAID_BLEED_AND_FLUID"
+      ]
     },
     {
       "vignette_id": "asthma_v1_er_known_asthma_wheeze_pef_40_confirmed",
@@ -677,7 +845,10 @@
       "test_results": {
         "peak_expiratory_flow_pef_pct": 40
       },
-      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+      "expected_decision_in": [
+        "RULED_IN_TREAT",
+        "EMPIRIC_TREAT_AND_TEST"
+      ]
     },
     {
       "vignette_id": "asthma_v2_outpatient_no_asthma_normal_pef_excluded",
@@ -699,8 +870,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_severe_asthma_gina_2024",
       "line_id": "asthma_1L_saba_ipratropium_prednisone",
-      "baseline_drug_ids": ["fentanyl", "ibuprofen"],
-      "expected_alert_ids": ["DXGR_ASTHMA_SEDATIVE_OPIOID_RESP_DEPRESSION", "DXGR_ASTHMA_NSAID_AERD_BRONCHOSPASM"]
+      "baseline_drug_ids": [
+        "fentanyl",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ASTHMA_SEDATIVE_OPIOID_RESP_DEPRESSION",
+        "DXGR_ASTHMA_NSAID_AERD_BRONCHOSPASM"
+      ]
     },
     {
       "vignette_id": "panc_v1_er_epigastric_back_pain_lipase_1200_atlanta_confirmed",
@@ -744,8 +921,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_pancreatitis_acg_2024_waterfall",
       "line_id": "pancreatitis_1L_moderate_rl_fentanyl_ondansetron",
-      "baseline_drug_ids": ["valproate", "ibuprofen"],
-      "expected_alert_ids": ["DXGR_PANCREATITIS_VALPROATE_DRUG_INDUCED", "DXGR_PANCREATITIS_NSAID_AKI_HYPOVOLEMIA"]
+      "baseline_drug_ids": [
+        "valproate",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PANCREATITIS_VALPROATE_DRUG_INDUCED",
+        "DXGR_PANCREATITIS_NSAID_AKI_HYPOVOLEMIA"
+      ]
     },
     {
       "vignette_id": "app_v1_er_rlq_migration_ct_confirmed_treat",
@@ -782,8 +965,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_appendicitis_wses_2020",
       "line_id": "app_1L_ceftriaxone_plus_metronidazole",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_APP_ANTICOAGULANT_PREOP_BLEED"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_APP_ANTICOAGULANT_PREOP_BLEED"
+      ]
     },
     {
       "vignette_id": "ssti_v1_er_necrotizing_bullae_hypotension_action",
@@ -796,7 +983,10 @@
         "hypotension_sbp_lt_90": "present"
       },
       "test_results": {},
-      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+      "expected_decision_in": [
+        "RULED_IN_TREAT",
+        "EMPIRIC_TREAT_AND_TEST"
+      ]
     },
     {
       "vignette_id": "ssti_v2_outpatient_no_erythema_pocus_negative_excluded",
@@ -817,8 +1007,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ssti_cellulitis_and_nsti",
       "line_id": "ssti_2L_necrotizing_meropenem_plus_linezolid",
-      "baseline_drug_ids": ["valproate", "venlafaxine"],
-      "expected_alert_ids": ["GR_CARBAPENEM_VALPROATE", "GR_LINEZOLID_SSRI"]
+      "baseline_drug_ids": [
+        "valproate",
+        "venlafaxine"
+      ],
+      "expected_alert_ids": [
+        "GR_CARBAPENEM_VALPROATE",
+        "GR_LINEZOLID_SSRI"
+      ]
     },
     {
       "vignette_id": "dvt_v1_er_asymmetric_leg_compression_us_positive_treat",
@@ -855,8 +1051,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "dvt_ash_2020_doac_first_line",
       "line_id": "dvt_1L_apixaban_direct_oral",
-      "baseline_drug_ids": ["rifampin", "ibuprofen"],
-      "expected_alert_ids": ["DXGR_DVT_DOAC_STRONG_INDUCER_CONTRAINDICATED", "DXGR_DVT_NSAID_BLEED_RISK"]
+      "baseline_drug_ids": [
+        "rifampin",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_DVT_DOAC_STRONG_INDUCER_CONTRAINDICATED",
+        "DXGR_DVT_NSAID_BLEED_RISK"
+      ]
     },
     {
       "vignette_id": "htn_v1_er_bp_220_encephalopathy_tod_confirmed_treat",
@@ -901,8 +1103,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "hypertensive_emergency_esc_2024",
       "line_id": "htn_emerg_1L_alt_nitroglycerin_eap_and_amlodipine_transition",
-      "baseline_drug_ids": ["simvastatin", "ibuprofen"],
-      "expected_alert_ids": ["DXGR_HTN_EMERG_AMLODIPINE_SIMVASTATIN_MYOPATHY", "DXGR_HTN_EMERG_NSAIDS_BLUNT_CONTROL"]
+      "baseline_drug_ids": [
+        "simvastatin",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_HTN_EMERG_AMLODIPINE_SIMVASTATIN_MYOPATHY",
+        "DXGR_HTN_EMERG_NSAIDS_BLUNT_CONTROL"
+      ]
     },
     {
       "vignette_id": "aki_v1_ward_oliguria_cr_4_5_kdigo_confirmed_treat",
@@ -944,8 +1152,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "aki_kdigo_volume_and_overload_support",
       "line_id": "aki_1L_balanced_crystalloid_prerenal",
-      "baseline_drug_ids": ["ibuprofen", "spironolactone"],
-      "expected_alert_ids": ["DXGR_AKI_NSAIDS_CONTRAINDICATED", "DXGR_AKI_RAAS_MRA_HYPERKALEMIA_PAUSE"]
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "spironolactone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_AKI_NSAIDS_CONTRAINDICATED",
+        "DXGR_AKI_RAAS_MRA_HYPERKALEMIA_PAUSE"
+      ]
     },
     {
       "vignette_id": "biliary_v1_er_murphy_jaundice_us_positive_treat",
@@ -984,8 +1198,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_biliary_infection_tg18",
       "line_id": "biliary_1L_ceftriaxone_metronidazole",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_BILIARY_ANTICOAGULANT_ERCP_BLEED"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_BILIARY_ANTICOAGULANT_ERCP_BLEED"
+      ]
     },
     {
       "vignette_id": "aortic_v1_er_tearing_pain_pulse_diff_cta_positive_treat",
@@ -1022,8 +1240,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_aortic_dissection_anti_impulse_2022",
       "line_id": "aortic_1L_beta_blocker_plus_fentanyl",
-      "baseline_drug_ids": ["apixaban", "amlodipine"],
-      "expected_alert_ids": ["DXGR_AORTIC_ANTICOAGULANT_CONTRAINDICATED", "DXGR_AORTIC_VASODILATOR_BEFORE_BB"]
+      "baseline_drug_ids": [
+        "apixaban",
+        "amlodipine"
+      ],
+      "expected_alert_ids": [
+        "DXGR_AORTIC_ANTICOAGULANT_CONTRAINDICATED",
+        "DXGR_AORTIC_VASODILATOR_BEFORE_BB"
+      ]
     },
     {
       "vignette_id": "ptx_v1_er_shock_absent_sounds_pocus_supersedes_cxr_treat",
@@ -1060,8 +1284,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "tension_pneumothorax_bts_2023",
       "line_id": "ptx_1L_decompression_fentanyl_acetaminophen",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_PTX_ANTICOAGULANT_PLEURAL_BLEED"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PTX_ANTICOAGULANT_PLEURAL_BLEED"
+      ]
     },
     {
       "vignette_id": "peri_v1_er_positional_pain_rub_ecg_echo_positive_treat",
@@ -1099,7 +1327,11 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_pericarditis_esc_2015",
       "line_id": "peri_1L_ibuprofen_colchicine_omeprazole",
-      "baseline_drug_ids": ["clarithromycin", "apixaban", "furosemide"],
+      "baseline_drug_ids": [
+        "clarithromycin",
+        "apixaban",
+        "furosemide"
+      ],
       "expected_alert_ids": [
         "GR_CLASS_COLCHICINE_STRONG_3A4_PGP",
         "DXGR_TAMPONADE_ANTICOAGULANT_HEMOPERICARDIUM",
@@ -1142,8 +1374,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "acute_sbo_wses_bologna_2018",
       "line_id": "sbo_1L_crystalloid_ondansetron_fentanyl",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_SBO_ORAL_ABSORPTION_AND_ANTICOAG_PREOP"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_SBO_ORAL_ABSORPTION_AND_ANTICOAG_PREOP"
+      ]
     },
     {
       "vignette_id": "pe_ob_v1_er_severe_preeclampsia_hellp_confirmed_treat",
@@ -1185,8 +1421,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "preeclampsia_eclampsia_acog_2020",
       "line_id": "pe_1L_mgso4_plus_labetalol_iv",
-      "baseline_drug_ids": ["ibuprofen"],
-      "expected_alert_ids": ["DXGR_PREECLAMPSIA_NSAID_DUCTUS_HTN_CONTRAINDICATED"]
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PREECLAMPSIA_NSAID_DUCTUS_HTN_CONTRAINDICATED"
+      ]
     },
     {
       "vignette_id": "ectopic_v1_er_bhcg_pos_tvus_extrauterine_treat",
@@ -1228,8 +1468,13 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ectopic_pregnancy_acog_2018",
       "line_id": "ectopic_1L_methotrexate_im_unruptured",
-      "baseline_drug_ids": ["ibuprofen"],
-      "expected_alert_ids": ["GR_CLASS_MTX_NSAID_TOXICITY", "DXGR_ECTOPIC_NSAID_WITH_MTX_CONTRAINDICATED"]
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "GR_CLASS_MTX_NSAID_TOXICITY",
+        "DXGR_ECTOPIC_NSAID_WITH_MTX_CONTRAINDICATED"
+      ]
     },
     {
       "vignette_id": "pph_v1_ward_atony_qbl_positive_shock_treat",
@@ -1266,8 +1511,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "pph_emotive_woman_bundle",
       "line_id": "pph_1L_oxytocin_txa_ringer",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_PPH_ANTICOAGULANT_BLEED_CONTRAINDICATED"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PPH_ANTICOAGULANT_BLEED_CONTRAINDICATED"
+      ]
     },
     {
       "vignette_id": "pid_v1_outpatient_chandelier_discharge_tvus_treat",
@@ -1304,8 +1553,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "pid_cdc_2021_regimens",
       "line_id": "pid_1L_ceftriaxone_doxy_metronidazole_cdc2021",
-      "baseline_drug_ids": ["calcium_carbonate"],
-      "expected_alert_ids": ["DXGR_PID_DOXY_CATION_CHELATION"]
+      "baseline_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PID_DOXY_CATION_CHELATION"
+      ]
     },
     {
       "vignette_id": "torsion_v1_er_sudden_pain_cyst_whirlpool_laparoscopy_treat",
@@ -1342,8 +1595,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ovarian_torsion_perioperative_acog",
       "line_id": "torsion_1L_fentanyl_ondansetron_acetaminophen",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["DXGR_TORSION_ANTICOAGULANT_PREOP_BLEED"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_TORSION_ANTICOAGULANT_PREOP_BLEED"
+      ]
     },
     {
       "vignette_id": "ie_v1_ward_fever_murmur_bc_tee_supersedes_tte_treat",
@@ -1382,8 +1639,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "ie_empiric_esc_2023",
       "line_id": "ie_2L_prosthetic_or_mrsa_vancomycin_gentamicin",
-      "baseline_drug_ids": ["furosemide", "ibuprofen"],
-      "expected_alert_ids": ["GR_CLASS_AMINOGLYCOSIDE_LOOP_OTONEPHRO", "DXGR_IE_NEPHROTOXIN_NSAID_AKI"]
+      "baseline_drug_ids": [
+        "furosemide",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "GR_CLASS_AMINOGLYCOSIDE_LOOP_OTONEPHRO",
+        "DXGR_IE_NEPHROTOXIN_NSAID_AKI"
+      ]
     },
     {
       "vignette_id": "dengue_v1_er_warning_signs_hemoconc_ns1_positive_treat",
@@ -1421,8 +1684,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "dengue_paho_who_2022",
       "line_id": "dengue_1L_ringer_lactate_plus_acetaminophen",
-      "baseline_drug_ids": ["ibuprofen", "apixaban"],
-      "expected_alert_ids": ["DXGR_DENGUE_NSAIDS_ASPIRIN_CONTRAINDICATED", "DXGR_DENGUE_STEROIDS_AND_ANTICOAG_ALERT"]
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_DENGUE_NSAIDS_ASPIRIN_CONTRAINDICATED",
+        "DXGR_DENGUE_STEROIDS_AND_ANTICOAG_ALERT"
+      ]
     },
     {
       "vignette_id": "malaria_v1_er_travel_cerebral_smear_positive_treat",
@@ -1457,8 +1726,14 @@
       "kind": "concomitant_bridge",
       "scenario_id": "malaria_falciparum_who_2023",
       "line_id": "malaria_2L_oral_act_artemether_lumefantrine",
-      "baseline_drug_ids": ["rifampin", "amiodarone"],
-      "expected_alert_ids": ["DXGR_MALARIA_ACT_STRONG_3A4_IND_FAILURE", "DXGR_MALARIA_LUMEFANTRINE_QT_STACK"]
+      "baseline_drug_ids": [
+        "rifampin",
+        "amiodarone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_MALARIA_ACT_STRONG_3A4_IND_FAILURE",
+        "DXGR_MALARIA_LUMEFANTRINE_QT_STACK"
+      ]
     },
     {
       "vignette_id": "tb_v1_outpatient_chronic_cough_xpert_supersedes_afb_treat",
@@ -1496,8 +1771,12 @@
       "kind": "concomitant_bridge",
       "scenario_id": "pulmonary_tb_ats_who_ripe",
       "line_id": "tb_1L_ripe_hrze_intensive",
-      "baseline_drug_ids": ["apixaban"],
-      "expected_alert_ids": ["GR_RIFAMPIN_DOAC"]
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "GR_RIFAMPIN_DOAC"
+      ]
     },
     {
       "vignette_id": "sbp_v1_ward_cirrhosis_ascites_pmn_620_confirmed_treat",
@@ -1539,8 +1818,281 @@
       "kind": "concomitant_bridge",
       "scenario_id": "sbp_aasld_2021_treatment",
       "line_id": "sbp_1L_ceftriaxone_plus_albumin",
-      "baseline_drug_ids": ["ibuprofen"],
-      "expected_alert_ids": ["DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED"]
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "hhs_v1_er_glucose_860_osm_335_confirmed_treat",
+      "disease_id": "hyperosmolar_hyperglycemic_state",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hhs_extreme_hyperglycemia_ge_600": "present",
+        "hhs_profound_dehydration_polyuria_polydipsia": "present",
+        "hhs_osmolar_encephalopathy_stupor_coma_seizures": "present"
+      },
+      "test_results": {
+        "hhs_effective_serum_osmolality_and_glucose": "positive",
+        "hhs_vbg_ph_and_beta_ohb_exclude_dka": "positive"
+      },
+      "criteria_answers": {
+        "hhs_glucose_600_and_osm_300": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hhs_v2_er_normoglycemic_osm_normal_excluded",
+      "disease_id": "hyperosmolar_hyperglycemic_state",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hhs_extreme_hyperglycemia_ge_600": "absent"
+      },
+      "test_results": {
+        "hhs_effective_serum_osmolality_and_glucose": "negative"
+      },
+      "criteria_answers": {
+        "hhs_glucose_600_and_osm_300": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hhs_v3_rx_furosemide_ibuprofen_contraindicated",
+      "disease_id": "hyperosmolar_hyperglycemic_state",
+      "kind": "concomitant_bridge",
+      "scenario_id": "hhs_ada_easd_2024_protocol",
+      "line_id": "hhs_1L_crystalloid_then_low_dose_insulin",
+      "baseline_drug_ids": [
+        "furosemide",
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_HHS_DIURETICS_SGLT2_METFORMIN_PAUSE",
+        "DXGR_HHS_NSAID_AKI_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "hypo_v1_er_coma_glucose_36_confirmed_treat",
+      "disease_id": "severe_hypoglycemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hypoglycemia_neuroglycopenia_coma_seizure_focal": "present",
+        "hypoglycemia_insulin_sulfonylurea_or_aki_exposure": "present"
+      },
+      "test_results": {
+        "capillary_glucose_hypoglycemia_mg_dl": 36
+      },
+      "criteria_answers": {
+        "hypo_glucose_lt_70_documented": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hypo_v2_er_glucose_118_excluded",
+      "disease_id": "severe_hypoglycemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hypoglycemia_neuroglycopenia_coma_seizure_focal": "absent"
+      },
+      "test_results": {
+        "capillary_glucose_hypoglycemia_mg_dl": 118
+      },
+      "criteria_answers": {
+        "hypo_glucose_lt_70_documented": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hypo_v3_rx_levofloxacin_dysglycemia_avoid",
+      "disease_id": "severe_hypoglycemia",
+      "kind": "concomitant_bridge",
+      "scenario_id": "severe_hypoglycemia_endocrine_2023",
+      "line_id": "hypo_1L_iv_dextrose_or_glucagon",
+      "baseline_drug_ids": [
+        "levofloxacin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_HYPO_INSULIN_FLUOROQUINOLONE_DYSGLYCEMIA"
+      ]
+    },
+    {
+      "vignette_id": "storm_v1_er_bwps_high_tsh_suppressed_treat",
+      "disease_id": "thyroid_storm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "thyroid_storm_hyperpyrexia_ge_39": "present",
+        "thyroid_storm_extreme_tachycardia_af_hf": "present",
+        "thyroid_storm_cns_agitation_delirium_coma": "present"
+      },
+      "test_results": {
+        "tsh_suppressed_and_free_t4_t3_elevated": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "storm_v2_er_euthyroid_tsh_normal_excluded",
+      "disease_id": "thyroid_storm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "thyroid_storm_hyperpyrexia_ge_39": "absent",
+        "thyroid_storm_extreme_tachycardia_af_hf": "absent"
+      },
+      "test_results": {
+        "tsh_suppressed_and_free_t4_t3_elevated": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "storm_v3_rx_amiodarone_iodine_load_contraindicated",
+      "disease_id": "thyroid_storm",
+      "kind": "concomitant_bridge",
+      "scenario_id": "thyroid_storm_ata_2016_multimodal",
+      "line_id": "storm_1L_ptu_propranolol_hydrocortisone",
+      "baseline_drug_ids": [
+        "amiodarone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_THYROID_STORM_AMIODARONE_IODINE_LOAD_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "adrenal_v1_er_shock_triad_cortisol_low_treat",
+      "disease_id": "adrenal_crisis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "adrenal_crisis_refractory_shock_vasopressors": "present",
+        "adrenal_crisis_hyponatremia_hyperkalemia_hypoglycemia_triad": "present",
+        "adrenal_crisis_hyperpigmentation_or_steroid_withdrawal": "present"
+      },
+      "test_results": {
+        "serum_cortisol_and_acth_pre_steroid_or_cosyntropin": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "adrenal_v2_er_cortisol_normal_no_shock_excluded",
+      "disease_id": "adrenal_crisis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "adrenal_crisis_refractory_shock_vasopressors": "absent",
+        "adrenal_crisis_hyponatremia_hyperkalemia_hypoglycemia_triad": "absent"
+      },
+      "test_results": {
+        "serum_cortisol_and_acth_pre_steroid_or_cosyntropin": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "adrenal_v3_rx_rifampin_spironolactone_guardrails",
+      "disease_id": "adrenal_crisis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "adrenal_crisis_endocrine_2016",
+      "line_id": "ac_1L_hydrocortisone_iv_and_saline",
+      "baseline_drug_ids": [
+        "rifampin",
+        "spironolactone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ADRENAL_CYP3A4_INDUCER_RIFAMPIN_CRISIS",
+        "DXGR_ADRENAL_SPIRONOLACTONE_HYPERKALEMIA"
+      ]
+    },
+    {
+      "vignette_id": "anaph_v1_er_urticaria_stridor_shock_treat",
+      "disease_id": "anaphylaxis_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "anaphylaxis_mucocutaneous_urticaria_angioedema": "present",
+        "anaphylaxis_airway_stridor_bronchospasm_hypoxemia": "present",
+        "anaphylaxis_distributive_shock_syncope": "present",
+        "anaphylaxis_allergen_exposure_or_severe_gi_cramps": "present"
+      },
+      "test_results": {},
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "anaph_v2_er_no_airway_no_shock_no_rash_excluded",
+      "disease_id": "anaphylaxis_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "anaphylaxis_mucocutaneous_urticaria_angioedema": "absent",
+        "anaphylaxis_airway_stridor_bronchospasm_hypoxemia": "absent",
+        "anaphylaxis_distributive_shock_syncope": "absent"
+      },
+      "test_results": {},
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "anaph_v3_rx_ibuprofen_cofactor_avoid",
+      "disease_id": "anaphylaxis_acute",
+      "kind": "concomitant_bridge",
+      "scenario_id": "anaphylaxis_wao_2020_protocol",
+      "line_id": "anaph_1L_im_epinephrine_and_crystalloid",
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ANAPHYLAXIS_NSAID_COFACTOR_AVOID"
+      ]
+    },
+    {
+      "vignette_id": "apap_v1_er_4h_level_260_rumack_treat_nac",
+      "disease_id": "acetaminophen_overdose",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "apap_toxic_ingestion_history_ge_10g": "present"
+      },
+      "test_results": {
+        "acetaminophen_4h_level_mcg_ml": 260
+      },
+      "criteria_answers": {
+        "apap_above_rumack_150_line": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "apap_v2_er_4h_level_40_below_line_excluded",
+      "disease_id": "acetaminophen_overdose",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "apap_stage2_ruq_pain_tender_hepatomegaly": "absent"
+      },
+      "test_results": {
+        "acetaminophen_4h_level_mcg_ml": 40
+      },
+      "criteria_answers": {
+        "apap_above_rumack_150_line": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "apap_v3_rx_duplicate_acetaminophen_and_rifampin",
+      "disease_id": "acetaminophen_overdose",
+      "kind": "concomitant_bridge",
+      "scenario_id": "apap_overdose_us_can_2023",
+      "line_id": "apap_1L_iv_nac_two_bag_protocol",
+      "baseline_drug_ids": [
+        "acetaminophen",
+        "rifampin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_APAP_DUPLICATE_ACETAMINOPHEN_CONTRAINDICATED",
+        "DXGR_APAP_CYP2E1_HEPATOTOXIC_INDUCERS"
+      ]
     }
   ]
 }

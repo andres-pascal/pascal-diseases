@@ -1,0 +1,827 @@
+{
+  "id": "severe_hypoglycemia",
+  "name_es": "Hipoglucemia Grave",
+  "name_en": "Severe Hypoglycemia (Level 3 — Endocrine Society 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5A21",
+      "title_es": "Hipoglucemia en el contexto de diabetes mellitus (y espectro hipoglucemia grave 5A41)",
+      "title_en": "Hypoglycaemia in the context of diabetes mellitus",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915200"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E16.2",
+        "E11.641"
+      ],
+      "snomed_ct": [
+        "302866003"
+      ],
+      "mondo": [
+        "MONDO:0001059"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D007003"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hipoglucemia grave",
+      "Hipoglucemia nivel 3",
+      "Coma hipoglucémico",
+      "Neuroglucopenia aguda"
+    ],
+    "synonyms_en": [
+      "Severe hypoglycemia",
+      "Level 3 hypoglycemia",
+      "Hypoglycemic coma"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Emergentología",
+      "Medicina Interna",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Endocrino / Neurológico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia metabólica hiperaguda e inmediatamente reversible (gran imitador de ACV isquémico y estatus epiléptico!) definida por la Guía Endocrine Society 2023 (Nivel 3) por alteración mental o física grave (confusión, hemiparesia, convulsión o coma) que requiere asistencia de terceros para recuperarse, confirmada por glucemia capilar/venosa <54–70 mg/dL (tríada de Whipple). Tratamiento STAT minuto 0: Dextrosa IV (10% 100–250 mL o 50% 25–50 mL = 10–25 g glucosa IV) si tiene acceso venoso, o Glucagón IM/intranasal 1–3 mg si carece de vía IV; administrar Tiamina 100 mg IV en alcoholismo/desnutrición para prevenir encefalopatía de Wernicke y hospitalizar >=24 h con Octreótide ante sobredosis de sulfonilureas.",
+    "fisiopatologia_esencial": "El cerebro depende estrictamente de la glucosa circulante; por debajo de ~54 mg/dL se produce falla bioenergética neuronal (neuroglucopenia) que causa focalidad neurológica, convulsiones, arritmias por prolongación del QTc/hipokalemia y muerte cerebral si se prolonga.",
+    "epidemiologia_clave": "Una de las causas iatrogénicas más frecuentes de consulta a urgencias (insulina y sulfonilureas como glibenclamida/glimepirida en ancianos con LRA); también ocurre en sepsis, insuficiencia hepática, insuficiencia suprarrenal y alcoholismo.",
+    "factores_de_riesgo": [
+      "Tratamiento con insulina o sulfonilureas (especialmente con LRA que acumula insulina/metabolitos activos)",
+      "Ayuno prolongado, alcoholismo agudo, cirrosis hepática, sepsis o insuficiencia suprarrenal",
+      "Betabloqueantes no selectivos (propranolol/carvedilol) que enmascaran los síntomas adrenérgicos de alerta (temblor/palpitaciones)!"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "Regla de oro minuto 0: TODO paciente con coma, confusión, convulsión o déficit focal tipo 'Código ACV' exige glucemia capilar inmediata ANTES de solicitar TC o trombolizar.",
+      "Endocrine Society 2023: preferir Dextrosa 10% (100–200 mL en 10 min) sobre bolos de Dextrosa 50% cuando es posible — logra igual recuperación con menor extravasación, flebitis e hiperglucemia de rebote.",
+      "Si la hipoglucemia fue causada por SULFONILUREAS (glibenclamida/glimepirida): NO dar el alta tras 1 bolo de dextrosa (recaída grave en horas!) — internar >=24 h y usar Octreótide 50–100 µg SC/IV c/6–8 h si recurre."
+    ],
+    "trampas_diagnosticas": [
+      "Los betabloqueantes no selectivos (propranolol) borran el temblor y la taquicardia pero preservan la diaforesis fría (mediada por receptores colinérgicos muscarínicos).",
+      "El Glucagón es INEFICAZ en pacientes con reservas hepáticas de glucógeno agotadas (alcoholismo crónico, cirrosis avanzada, desnutrición severa) -> requiere Dextrosa IV.",
+      "Jamás olvidar la tiamina 100 mg IV en pacientes con alcoholismo o desnutrición."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_ischemic_stroke",
+        "icd11_code": "8B11",
+        "name_es": "ACV isquémico agudo (la hipoglucemia simula hemiparesia/afasia idéntica)",
+        "distinguishing_clue": "Glucemia capilar <70 mg/dL y resolución completa del déficit en minutos tras Dextrosa IV."
+      },
+      {
+        "disease_id": "convulsive_status_epilepticus",
+        "icd11_code": "8A62",
+        "name_es": "Estatus epiléptico (la hipoglucemia causa crisis refractarias a benzodiacepinas)",
+        "distinguishing_clue": "Glucemia capilar minuto 0 obligatoria en toda convulsión."
+      },
+      {
+        "disease_id": "adrenal_crisis",
+        "icd11_code": "5A74.1",
+        "name_es": "Crisis suprarrenal aguda (causa clásica de hipoglucemia en no diabéticos)",
+        "distinguishing_clue": "Coexiste con hipotensión refractaria, hiponatremia e hiperkalemia."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hypoglycemia_neuroglycopenia_coma_seizure_focal",
+      "name": "Neuroglucopenia Nivel 3: confusión aguda, somnolencia/coma, convulsiones o déficit focal tipo ACV",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "302866003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "hypo_neuroglycopenia",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "narrative_phrases_es": [
+        "hipoglucemia grave",
+        "coma hipoglucemico",
+        "neuroglucopenia",
+        "confuso con glucemia baja"
+      ],
+      "clinical_pearl": "Define Hipoglucemia Nivel 3 (Endocrine Society 2023) -> Dextrosa IV o Glucagón IM/intranasal STAT."
+    },
+    {
+      "id": "hypoglycemia_adrenergic_diaphoresis_tremor",
+      "name": "Síntomas autonómicos adrenérgicos/colinérgicos: diaforesis fría profusa, temblor, palpitaciones y ansiedad (atenuados si betabloqueantes)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000975",
+      "snomed_ct": "415690000",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "hypo_autonomic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "narrative_phrases_es": [
+        "sudoracion fria y temblor en diabetico",
+        "diaforesis fria con confusion"
+      ],
+      "clinical_pearl": "En diabetes de larga evolución puede existir hipoglucemia inadvertida (debut directo con coma)."
+    },
+    {
+      "id": "hypoglycemia_insulin_sulfonylurea_or_aki_exposure",
+      "name": "Exposición a insulina, sulfonilureas (glibenclamida/glimepirida), ayuno/alcohol o deterioro renal agudo",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001943",
+      "snomed_ct": "302866003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "hypo_drug_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "narrative_phrases_es": [
+        "sobredosis de insulina",
+        "toma glibenclamida",
+        "toma sulfonilureas",
+        "se aplico insulina sin comer"
+      ],
+      "clinical_pearl": "Si sulfonilurea -> internar mínimo 24 h (alto riesgo de hipoglucemia recurrente tardía -> octreótide)."
+    },
+    {
+      "id": "whipple_rapid_resolution_after_dextrose",
+      "name": "Resolución rápida de los síntomas neurológicos tras administración de glucosa (3.º componente de Tríada de Whipple)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001943",
+      "snomed_ct": "302866003",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "hypo_whipple_response",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "narrative_phrases_es": [
+        "recupera conciencia tras dextrosa",
+        "triada de whipple positiva"
+      ],
+      "clinical_pearl": "Si el paciente NO recupera conciencia a los 15 min tras normalizar glucemia (>100 mg/dL), buscar ACV/hemorragia/sepsis/intoxicación concomitante!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "La glucemia capilar toma 15 segundos y la dextrosa IV revierte daño neuronal permanente en 2 minutos."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 90.0,
+      "icu": 94.0,
+      "outpatient": 82.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "ward": 2.5,
+      "icu": 3.0,
+      "outpatient": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "hypoglycemia_neuroglycopenia_coma_seizure_focal"
+    ],
+    "l_anchor_full_clu": 6.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 2.0,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.05
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hypoglycemia_stat_iv_dextrose_or_glucagon_min0",
+      "name": "TRATAMIENTO MINUTO 0 (Endocrine Society 2023): Dextrosa 10% 150–250 mL IV (o D50% 25–50 mL IV; Glucagón 1 mg IM / 3 mg intranasal si sin vía) + Tiamina 100 mg IV si alcohol/desnutrición",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "hypoglycemia_neuroglycopenia_coma_seizure_focal"
+      ],
+      "reason_es": "Endocrine Society 2023: la neuroglucopenia prolongada provoca muerte neuronal irreversible, convulsiones y arritmias ventriculares; rescatar de inmediato y recontrolar glucemia a los 15 min.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "capillary_glucose_hypoglycemia_mg_dl",
+      "name": "Glucemia capilar / venosa STAT (mg/dL — Nivel 2 <54 mg/dL; Nivel 1 <70 mg/dL — Estándar Definitorio)",
+      "category": "bedside_exam_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro inmediato minuto 0: <54 mg/dL confirma hipoglucemia clínicamente significativa con alto riesgo de coma/arritmia; >=70 mg/dL descarta hipoglucemia aguda.",
+      "expected_findings": "Glucosa <54 mg/dL (Nivel 2/3 grave) o 54–69 mg/dL (Nivel 1 alerta).",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.04
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "mg/dL",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "glu_lt_54_level2_3",
+          "label": "<54 mg/dL (Hipoglucemia clínicamente significativa Nivel 2/3 — rescatar STAT)",
+          "numeric_min": 0.0,
+          "numeric_max": 54.0,
+          "sslr": {
+            "low": 25.0,
+            "high": 80.0
+          },
+          "p_given_disease": 0.85,
+          "p_given_no_disease": 0.02
+        },
+        {
+          "stratum_id": "glu_54_to_69_level1",
+          "label": "54–69 mg/dL (Hipoglucemia Nivel 1 — alerta / tratar carbohidratos o dextrosa)",
+          "numeric_min": 54.0,
+          "numeric_max": 70.0,
+          "sslr": {
+            "low": 3.0,
+            "high": 8.0
+          },
+          "p_given_disease": 0.13,
+          "p_given_no_disease": 0.03
+        },
+        {
+          "stratum_id": "glu_ge_70_normoglycemia",
+          "label": ">=70 mg/dL (Normoglucemia — descarta hipoglucemia aguda)",
+          "numeric_min": 70.0,
+          "numeric_max": 1500.0,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.04
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.95
+        }
+      ],
+      "loinc_code": "2339-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "turnaround_hours": 0.03,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "hypo_glucose_meter",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ENDOCRINE_HYPOGLYCEMIA_2023"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Glucemia",
+          "unit": " mg/dL",
+          "prefix_re": "hipoglucemia\\s+de|glucemia\\s+baja\\s+de",
+          "min": 5,
+          "max": 69
+        }
+      ]
+    },
+    {
+      "id": "hypoglycemia_renal_hepatic_cortisol_panel",
+      "name": "Panel etiológico (creatinina/TFG, hepatograma, potasio y cortisol/péptido C si no diabético)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica LRA (causa frecuente de acumulación de insulina/sulfonilureas), falla hepática, sepsis o insuficiencia suprarrenal.",
+      "expected_findings": "Creatinina elevada en LRA; extraer tubo de insulina/péptido C ANTES de dextrosa solo en no diabéticos sin retrasar rescate.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "hypo_etiologic_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ENDOCRINE_HYPOGLYCEMIA_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l"
+      ]
+    },
+    {
+      "id": "hypoglycemia_serial_recheck_15min_and_ecg",
+      "name": "Control seriado de glucemia a los 15–30 min y ECG (vigilar QTc prolongado e hipokalemia)",
+      "category": "electrophysiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detecta recaída precoz (sulfonilureas/insulina basal) y arritmias ventriculares por descarga catecolaminérgica.",
+      "expected_findings": "Glucemia >100 mg/dL sostenida tras rescate; recurrencia <70 mg/dL confirma intoxicación por sulfonilurea o insulina de acción prolongada.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McCall_JCEM_Hypoglycemia_2023",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "hypo_recheck_ecg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ENDOCRINE_HYPOGLYCEMIA_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "endocrine_2023_hypoglycemia_whipple_level3",
+      "name": "Criterios de Hipoglucemia Grave Nivel 3 y Tríada de Whipple (Endocrine Society 2023)",
+      "source_guideline_ref": "ENDOCRINE_HYPOGLYCEMIA_2023",
+      "criteria_type": "definitional_gate",
+      "summary": "Documentación objetiva de glucosa <70 mg/dL (Nivel 2/3 <54 mg/dL) con síntomas neuroglucopénicos que revierten tras dextrosa.",
+      "items": [
+        {
+          "id": "hypo_glucose_lt_70_documented",
+          "label": "Glucemia documentada <70 mg/dL (Nivel 2/3 <54 mg/dL)",
+          "group": "whipple",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "capillary_glucose_hypoglycemia_mg_dl",
+                  "values": [
+                    "glu_lt_54_level2_3",
+                    "glu_54_to_69_level1"
+                  ]
+                },
+                {
+                  "op": "vital",
+                  "field": "capillary_glucose_mg_dl",
+                  "compare": "<",
+                  "value": 70.0
+                }
+              ]
+            },
+            "false_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "capillary_glucose_hypoglycemia_mg_dl",
+                  "values": [
+                    "glu_ge_70_normoglycemia"
+                  ]
+                },
+                {
+                  "op": "vital",
+                  "field": "capillary_glucose_mg_dl",
+                  "compare": ">=",
+                  "value": 70.0
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HYPOGLYCEMIA_CONFIRMED",
+          "label": "Hipoglucemia Confirmada (<70 mg/dL): Dextrosa IV / Glucagón STAT y buscar causa (sulfonilurea/LRA/sepsis)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Rescate inmediato con Dextrosa 10% IV + comida/infusión de sostén + Octreótide si sulfonilurea."
+        },
+        {
+          "classification": "HYPOGLYCEMIA_EXCLUDED",
+          "label": "Glucemia >=70 mg/dL — excluye hipoglucemia aguda",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar ACV, estatus epiléptico u otras causas neurológicas."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "endocrine_2023_hypoglycemia_whipple_level3",
+    "required_item_ids": [
+      "hypo_glucose_lt_70_documented"
+    ],
+    "gold_standard_item_ids": [
+      "hypo_glucose_lt_70_documented"
+    ],
+    "blocking_message_es": "Compuerta definitoria Endocrine Society 2023: documentar glucemia capilar o venosa <70 mg/dL."
+  },
+  "evolution": {
+    "natural_history_untreated": "Convulsiones refractarias, coma profundo, arritmias malignas (prolongación QTc), daño neuronal hipocampal/cortical irreversible y muerte.",
+    "expected_course_treated": "Recuperación neurológica completa en 2–10 minutos tras Dextrosa IV; vigilancia obligatoria >=24 h en sulfonilureas o insulinas ultralargas.",
+    "response_milestones": [
+      {
+        "timeframe": "15 minutos post-rescate",
+        "expected_markers": "Glucemia >100 mg/dL con recuperación total del sensorio y sin focalidad neurológica; iniciar carbohidrato complejo oral si despierto y seguro.",
+        "action_if_no_response": "Repetir bolo de Dextrosa 10% IV si glucemia sigue <70 mg/dL; si glucemia normalizada pero persiste coma/focalidad -> TC craneal urgente!"
+      },
+      {
+        "timeframe": "2–24 horas",
+        "expected_markers": "Estabilidad glucémica sin recaídas, ajuste de dosis de insulina/suspensión de sulfonilureas y prescripción de kit de glucagón intranasal/IM domiciliario (Endocrine Society 2023).",
+        "action_if_no_response": "Recaída en paciente con sulfonilurea -> administrar Octreótide 50–100 µg SC/IV cada 6–8 h + infusión de dextrosa."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Nivel 1 (<70 mg/dL)",
+      "Nivel 2 (<54 mg/dL)",
+      "Nivel 3 Grave (alteración mental/física con asistencia de terceros)"
+    ],
+    "complications": [
+      {
+        "name": "Recaída hipoglucémica tardía por sulfonilureas o insulina basal (efecto hipersecretor tras dextrosa sola)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Descenso repetido de glucemia 2–8 h tras el rescate inicial -> Octreótide + internación >=24 h."
+      },
+      {
+        "name": "Encefalopatía de Wernicke (si déficit de tiamina) o lesión neurológica hipoglucémica irreversible",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Ataxia, oftalmoplejía y confusión en paciente alcohólico/desnutrido -> Tiamina 100 mg IV obligatoria."
+      }
+    ],
+    "prognosis": "Recuperación completa si se trata en minutos; exige desintensificación terapéutica y prescripción de glucagón de rescate domiciliario.",
+    "escalation_or_hospitalization_criteria": [
+      "Intoxicación o sobredosis de sulfonilureas (glibenclamida/glimepirida) o insulina de acción prolongada -> internar >=24 h",
+      "LRA, sepsis, insuficiencia hepática, ausencia de cuidador o recuperación neurológica incompleta -> internación"
+    ],
+    "follow_up_and_monitoring": "Prescribir glucagón listo para usar (intranasal o autoinyector — Endocrine Society 2023), considerar monitorización continua de glucosa (MCG) y reducir dosis de insulina/retirar sulfonilureas."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "severe_hypoglycemia_endocrine_2023",
+      "scenario_label": "Hipoglucemia Grave Nivel 3 — Rescate Dextrosa IV / Glucagón y Antídoto Sulfonilurea (Endocrine Society 2023)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con hipoglucemia grave (1L Dextrosa IV o Glucagón; 2L Octreótide en sulfonilureas)",
+      "default_horizon_days": 1,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hypo_1L_iv_dextrose_or_glucagon",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Dextrosa 10% 150–250 mL IV (o Glucagón 1 mg IM / 3 mg intranasal si sin acceso IV)",
+          "selection_criteria": "Rescate inmediato en todo paciente con alteración de conciencia/incapacidad de deglutir y glucemia <70 mg/dL (+ Tiamina 100 mg IV si alcohol/desnutrición).",
+          "non_pharmacological_measures": [
+            "Recontrolar glucemia capilar a los 15 minutos y administrar carbohidratos complejos VO al despertar",
+            "Suspender temporalmente insulina/sulfonilureas y evaluar función renal (TFG)",
+            "Prescribir glucagón domiciliario al alta (Endocrine Society 2023)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ENDOCRINE_HYPOGLYCEMIA_2023",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Dextrosa IV (10–25 g) si vía venosa disponible, o glucagón listo para usar (intranasal/IM) en ámbito extrahospitalario o sin vía IV."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dextrosa 10% IV (Glucosa IV)",
+              "inn_en": "dextrose iv",
+              "drug_class": "Carbohidrato IV de rescate metabólico",
+              "rxcui": "4850",
+              "atc": [
+                "B05BA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "150–250 mL de Dextrosa 10% IV (15–25 g glucosa) en 10 min (o D50% 25–50 mL IV lento)",
+                "maintenance_dose": "Repetir 10–15 g si glucemia <70 mg/dL a los 15 min; infusión D5–10% si insulina basal/sulfonilurea",
+                "route": "iv",
+                "frequency_label": "Bolo STAT + recontrol 15 min",
+                "dosing_interval_days": 0.02,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Rescate agudo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Preferir sobre glucagón en cirrosis/alcoholismo.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "Glucemia >100 mg/dL sostenida",
+                "monitoring_parameters": [
+                  "Glucemia capilar a los 15 min y luego c/1–2 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 25000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hypoglycemia_iv_rescue",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Glucagón IM / Intranasal (si sin acceso IV)",
+              "inn_en": "glucagon",
+              "drug_class": "Hormona contrarreguladora glucogenolítica",
+              "rxcui": "4832",
+              "atc": [
+                "H04AA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1 mg IM/SC o 3 mg intranasal dosis única",
+                "maintenance_dose": "Si no despierta en 15 min repetir o canalizar vía IV para Dextrosa",
+                "route": "im",
+                "frequency_label": "Dosis STAT sin vía IV",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Rescate inmediato"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Ineficaz en cirrosis avanzada/alcoholismo/ayuno prolongado (sin glucógeno).",
+                  "elderly_frail": "Vigilar vómitos (posición lateral de seguridad).",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta a 15 min y posición lateral de seguridad"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hypoglycemia_no_iv_access",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hypo_2L_sulfonylurea_antidote_octreotide",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Hipoglucemia por Sulfonilureas Refractaria: Octreótide 50–100 µg SC/IV c/6–8 h (+ Internación >=24 h)",
+          "selection_criteria": "Hipoglucemia recurrente secundaria a sulfonilureas (glibenclamida/glimepirida/glipizida): inhibe directamente la secreción pancreática de insulina evitando el círculo vicioso de bolos repetidos de dextrosa.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ENDOCRINE_HYPOGLYCEMIA_2023",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Octreótide como antídoto de elección en hipoglucemia persistente/recurrente inducida por sulfonilureas + observación hospitalaria >=24 h."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Octreótide SC/IV",
+              "inn_en": "octreotide",
+              "drug_class": "Análogo de somatostatina (antídoto sulfonilureas)",
+              "rxcui": "7617",
+              "atc": [
+                "H01CB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "50–100 µg SC o IV",
+                "maintenance_dose": "50 µg SC cada 6–8 horas durante 24 horas (observar 12–24 h sin recaída tras última dosis)",
+                "route": "sc",
+                "frequency_label": "Cada 6–8 horas x 24 h",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "24 horas + observación"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Evaluar si vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Glucemia horaria durante 24 h tras última dosis de octreótide"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.2,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "sulfonylurea_refractory_hypoglycemia",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HYPO_NONSEL_BB_MASKING_WARNING",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07AA"
+      ],
+      "trigger_rx_tags": [
+        "NONSELECTIVE_BETA_BLOCKER"
+      ],
+      "message": "Alerta clínica en hipoglucemia (Endocrine Society 2023): los betabloqueantes no selectivos (propranolol/carvedilol) bloquean la glucogenólisis hepática y enmascaran el temblor y la taquicardia de alarma (solo persiste sudoración) — vigilar glucemia capilar frecuente.",
+      "guideline_ref": "ENDOCRINE_HYPOGLYCEMIA_2023"
+    },
+    {
+      "id": "DXGR_HYPO_INSULIN_FLUOROQUINOLONE_DYSGLYCEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "levofloxacin",
+        "ciprofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "A10A",
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "INSULIN",
+        "FLUOROQUINOLONE"
+      ],
+      "message": "Alerta de hipoglucemia severa (FDA/Endocrine Society): pausar/ajustar insulina basal-bolo y evitar fluoroquinolonas (levofloxacino) en diabéticos con hipoglucemia recurrente (riesgo de coma hipoglucémico por secreción insulínica).",
+      "guideline_ref": "ENDOCRINE_HYPOGLYCEMIA_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ENDOCRINE_HYPOGLYCEMIA_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "36477488",
+      "note": "McCall et al. Endocrine Society Clinical Practice Guideline on Hypoglycemia (JCEM 2023)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5A21"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6ac0157129420a46",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

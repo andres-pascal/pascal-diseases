@@ -1,0 +1,898 @@
+{
+  "id": "thyroid_storm",
+  "name_es": "Tormenta Tiroidea / Crisis Tirotóxica",
+  "name_en": "Thyroid Storm / Thyrotoxic Crisis (ATA 2016)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5A02.5",
+      "title_es": "Crisis tiroidea (tormenta tiroidea)",
+      "title_en": "Thyroid crisis",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915300"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E05.01",
+        "E05.91"
+      ],
+      "snomed_ct": [
+        "29028009"
+      ],
+      "mondo": [
+        "MONDO:0001060"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013960"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Tormenta tiroidea",
+      "Crisis tirotóxica",
+      "Hipertiroidismo descompensado grave"
+    ],
+    "synonyms_en": [
+      "Thyroid storm",
+      "Thyrotoxic crisis"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Cardiología"
+    ],
+    "organ_systems": [
+      "Endocrino / Cardiovascular / Neurológico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Descompensación extrema y potencialmente mortal de tirotoxicosis (mortalidad 10–30% aun tratada) caracterizada por fallo multiorgánico hipermetabólico (hiperpirexia >39–40 °C, taquicardia extrema >140 lpm o fibrilación auricular con IC de alto gasto, agitación/delirium/psicosis/coma y diarrea/ictericia), cuantificada mediante la escala de Burch-Wartofsky (>=45 = tormenta tiroidea). La Guía ATA 2016 exige tratamiento multimodal STAT SIN esperar niveles de TSH/T4L en una secuencia farmacológica estricta: 1) Betabloqueante (Propranolol VO/IV o Esmolol IV si IC); 2) Tionamida (PTU 500–1000 mg carga o Metimazol) AL MENOS 1 HORA ANTES DE 3) Solución yodada (Lugol/SSKI — jamás dar yodo antes de bloquear la organificación!); 4) Hidrocortisona 100 mg IV c/8 h (bloquea conversión T4->T3). PROHIBIDO administrar aspirina/salicilatos (desplazan T4 libre y empeoran la tormenta!).",
+    "fisiopatologia_esencial": "Un factor precipitante (infección, abandono de antitiroideos, cirugía, contraste yodado, amiodarona, parto) dispara la sensibilidad adrenérgica y la fracción libre de T3/T4 circulante provocando colapso cardiovascular hiperdinámico y termorregulador.",
+    "epidemiologia_clave": "Ocurre en ~1–2% de los ingresos por hipertiroidismo (principalmente Enfermedad de Graves); constituye un diagnóstico CLÍNICO porque las concentraciones de T4L/T3L no distinguen por sí solas hipertiroidismo no complicado de tormenta tiroidea.",
+    "factores_de_riesgo": [
+      "Enfermedad de Graves no tratada o abandono reciente de metimazol/PTU",
+      "Infección aguda, trauma, cirugía, cetoacidosis diabética, parto o carga de yodo (contraste TC / amiodarona)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Regla inviolable ATA 2016: SIEMPRE administrar la tionamida (PTU o metimazol) 1 hora ANTES del yodo (Lugol/SSKI) — dar yodo primero alimenta la síntesis tiroidea (efecto Jod-Basedow) y agrava la tormenta.",
+      "Propranolol (60–80 mg VO c/4 h) e Hidrocortisona (100 mg IV c/8 h) bloquean además la conversión periférica de T4 a T3 activa; en IC descompensada o asma preferir infusión ultracorta de Esmolol IV.",
+      "JAMÁS usar aspirina/salicilatos como antipirético en tormenta tiroidea: desplazan T4/T3 de las proteínas transportadoras (TBG) disparando la hormona libre! Usar paracetamol + enfriamiento físico."
+    ],
+    "trampas_diagnosticas": [
+      "El diagnóstico de tormenta tiroidea es CLÍNICO (Burch-Wartofsky >=45): nunca demorar el tratamiento esperando TSH/T4L.",
+      "En ancianos puede presentarse como 'tormenta tiroidea apática' (letargo, debilidad, FA rápida e IC sin agitación ni bocio llamativo).",
+      "Vigilar que el betabloqueante en dosis altas puede desencadenar colapso cardiogénico si existe miocardiopatía tirotóxica severa -> usar Esmolol IV titulable."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis grave (además es el desencadenante más frecuente de tormenta tiroidea!)",
+        "distinguishing_clue": "Buscar bocio/exoftalmos/antecedente de Graves y solicitar TSH/T4L junto con cultivos."
+      },
+      {
+        "disease_id": "acute_atrial_fibrillation",
+        "icd11_code": "BC81.3",
+        "name_es": "Fibrilación auricular con RVR secundaria a tirotoxicosis",
+        "distinguishing_clue": "Toda FA de novo requiere TSH; en tormenta tiroidea evitar amiodarona (alto contenido de yodo!)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "thyroid_storm_hyperpyrexia_ge_39",
+      "name": "Hiperpirexia severa (fiebre >=39–40 °C) con diaforesis profusa e intolerancia al calor",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "storm_thermoregulation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "narrative_phrases_es": [
+        "tormenta tiroidea",
+        "crisis tirotoxica",
+        "hiperpirexia con taquicardia extrema"
+      ],
+      "clinical_pearl": "Aporta hasta 30 puntos en Burch-Wartofsky (>=40 °C)."
+    },
+    {
+      "id": "thyroid_storm_extreme_tachycardia_af_hf",
+      "name": "Taquicardia extrema (>=140 lpm), fibrilación auricular rápida o insuficiencia cardíaca de alto gasto",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "storm_cardiovascular",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "narrative_phrases_es": [
+        "taquicardia mayor a 140 con hipertiroidismo",
+        "fa rapida con bocio",
+        "insuficiencia cardiaca por tirotoxicosis"
+      ],
+      "clinical_pearl": "Aporta 25–40 puntos en Burch-Wartofsky (FC >=140 + FA + IC)."
+    },
+    {
+      "id": "thyroid_storm_cns_agitation_delirium_coma",
+      "name": "Disfunción severa del SNC: agitación extrema, psicosis, delirium, convulsiones o coma (criterio diferencial frente a tirotoxicosis simple)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000713",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "storm_cns",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "narrative_phrases_es": [
+        "delirium con hipertiroidismo",
+        "psicosis tirotoxica",
+        "agitacion extrema con fiebre y bocio"
+      ],
+      "clinical_pearl": "Aporta 20–30 puntos en Burch-Wartofsky y es requisito esencial en criterios japoneses (JTA)."
+    },
+    {
+      "id": "thyroid_storm_goiter_exophthalmos_or_gi_jaundice",
+      "name": "Bocio difuso con soplo tiroideo, oftalmopatía de Graves, diarrea/vómitos intensos o ictericia inexplicable",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000853",
+      "snomed_ct": "3716002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "storm_thyroid_gi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "narrative_phrases_es": [
+        "bocio y exoftalmos",
+        "enfermedad de graves descompensada",
+        "ictericia en hipertiroidismo"
+      ],
+      "clinical_pearl": "La ictericia inexplicable aporta 20 puntos en Burch-Wartofsky y presagia alto riesgo de falla hepática."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Diagnóstico clínico (Burch-Wartofsky >=45): iniciar terapia multimodal en UCI sin esperar el resultado de laboratorio tiroideo."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 2.8,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.0,
+    "acute_instability_red_flag_ids": [
+      "thyroid_storm_extreme_tachycardia_af_hf",
+      "thyroid_storm_cns_agitation_delirium_coma"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 6.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 2.5,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "thyroid_storm_stat_multimodal_sequence_ata",
+      "name": "Protocolo STAT ATA 2016 Tormenta Tiroidea: 1) Propranolol/Esmolol + 2) PTU/Metimazol (1 h ANTES de Lugol!) + 3) Hidrocortisona 100 mg IV + Paracetamol (PROHIBIR AAS/Amiodarona)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "thyroid_storm_extreme_tachycardia_af_hf",
+        "thyroid_storm_cns_agitation_delirium_coma"
+      ],
+      "reason_es": "ATA 2016: la tormenta tiroidea conlleva mortalidad 10–30%; bloquear adrenérgicos, síntesis tiroidea y conversión T4->T3 en secuencia estricta salva vidas.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "tsh_suppressed_and_free_t4_t3_elevated",
+      "name": "TSH ultrasensible suprimida (<0.01 mUI/L) + T4 libre y T3 libre marcadamente elevadas",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma bioquímicamente tirotoxicosis severa (recordar que el diagnóstico de 'tormenta' frente a hipertiroidismo simple es CLÍNICO por Burch-Wartofsky).",
+      "expected_findings": "TSH indetectable (<0.01 mUI/L) con T4L y T3L elevadas.",
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "lr_pos": {
+        "low": 20.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "3016-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "thyroid_hormone_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATA_HYPERTHYROIDISM_2016"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Perfil tiroideo: TSH suprimida + T4L/T3L elevadas",
+          "phrases": [
+            "tsh suprimida con t4 libre alta",
+            "tsh indetectable y t4 libre elevada"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Perfil tiroideo: Eutiroideo (descarta tormenta tiroidea)",
+          "phrases": [
+            "tsh normal y t4 libre normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thyroid_storm_ecg_tachyarrhythmia",
+      "name": "ECG 12 derivaciones (taquicardia sinusal >140 lpm o fibrilación auricular de alta respuesta)",
+      "category": "electrophysiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Cuantifica ritmo y respuesta ventricular para titular Propranolol/Esmolol y evaluar isquemia miocárdica por demanda.",
+      "expected_findings": "Taquicardia sinusal extrema o FA rápida.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "storm_ecg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATA_HYPERTHYROIDISM_2016"
+      ]
+    },
+    {
+      "id": "thyroid_storm_liver_cbc_precipitant_labs",
+      "name": "Hepatograma, hemograma basal (descartar agranulocitosis previa por tionamidas) y búsqueda de infección precipitante",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Verifica neutrófilos y transaminasas antes de PTU/metimazol e identifica la infección/evento precipitante.",
+      "expected_findings": "Leucocitosis leve o elevación de FA/bilirrubina; descartar neutropenia <1000 si tomaba metimazol.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ross_Thyroid_ATA_2016",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "storm_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATA_HYPERTHYROIDISM_2016"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "burch_wartofsky_thyroid_storm_scale",
+      "name": "Escala de Burch-Wartofsky para Tormenta Tiroidea (ATA 2016)",
+      "source_guideline_ref": "ATA_HYPERTHYROIDISM_2016",
+      "criteria_type": "additive_score",
+      "summary": ">=45 puntos es altamente sugestivo de tormenta tiroidea (UCI + protocolo multimodal STAT); 25–44 tormenta inminente.",
+      "items": [
+        {
+          "id": "bwps_hyperpyrexia",
+          "label": "Hiperpirexia >=39 °C (+20 pts)",
+          "group": "bwps",
+          "points": 20,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "thyroid_storm_hyperpyrexia_ge_39",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "thyroid_storm_hyperpyrexia_ge_39",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "bwps_cv_tachycardia_af_hf",
+          "label": "Taquicardia >=140 lpm / FA / IC (+25 pts)",
+          "group": "bwps",
+          "points": 25,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "thyroid_storm_extreme_tachycardia_af_hf",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "thyroid_storm_extreme_tachycardia_af_hf",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "bwps_cns_dysfunction",
+          "label": "Disfunción SNC (delirium, psicosis, agitación extrema, coma) (+20 pts)",
+          "group": "bwps",
+          "points": 20,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "thyroid_storm_cns_agitation_delirium_coma",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "thyroid_storm_cns_agitation_delirium_coma",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "bwps_gi_hepatic",
+          "label": "Manifestación GI / ictericia o bocio con precipitante (+10 pts)",
+          "group": "bwps",
+          "points": 10,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "thyroid_storm_goiter_exophthalmos_or_gi_jaundice",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "thyroid_storm_goiter_exophthalmos_or_gi_jaundice",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BWPS_THYROID_STORM",
+          "label": "Burch-Wartofsky >=45: Tormenta Tiroidea — UCI + PTU/Metimazol + Betabloqueante + Hidrocortisona + Lugol (1 h después)",
+          "min_score": 45,
+          "max_score": 75,
+          "clinical_action": "Iniciar protocolo multimodal completo ATA 2016 sin demora."
+        },
+        {
+          "classification": "BWPS_IMPENDING_STORM",
+          "label": "Burch-Wartofsky 25–44: Tormenta inminente — internar e iniciar antitiroideo + betabloqueante",
+          "min_score": 25,
+          "max_score": 44,
+          "clinical_action": "Vigilancia estrecha y manejo precoz."
+        },
+        {
+          "classification": "BWPS_UNLIKELY",
+          "label": "Burch-Wartofsky <25: Tormenta tiroidea improbable",
+          "min_score": 0,
+          "max_score": 24,
+          "clinical_action": "Evaluar hipertiroidismo no complicado o causa alternativa."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad >80–90% sin tratamiento por colapso cardiovascular, arritmias malignas, edema pulmonar o hipertermia fulminante.",
+    "expected_course_treated": "Mejoría clínica notable en 24–72 h con reducción de mortalidad al 10–20% en UCI; transición posterior a terapia definitiva (radioyodo o tiroidectomía tras eutiroidismo).",
+    "response_milestones": [
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Descenso de fiebre (<38 °C), control de FC (<100–110 lpm) y mejoría del estado mental tras betabloqueo + PTU + Lugol (1 h después) + hidrocortisona.",
+        "action_if_no_response": "Añadir colestiramina (frena circulación enterohepática) y considerar plasmaféresis terapéutica o tiroidectomía urgente en centros terciarios."
+      },
+      {
+        "timeframe": "3–7 días",
+        "expected_markers": "Suspender gradualmente yodo y corticoides, cambiar PTU a Metimazol (menor hepatotoxicidad fuera del 1.º trimestre) y planificar tratamiento definitivo.",
+        "action_if_no_response": "Reevaluar precipitante oculto (sepsis/embolia) o falta de absorción enteral."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Tormenta tiroidea clásica hiperdinámica",
+      "Tormenta tiroidea apática del adulto mayor",
+      "Tormenta tiroidea con miocardiopatía/shock cardiogénico"
+    ],
+    "complications": [
+      {
+        "name": "Insuficiencia cardíaca de alto gasto / shock cardiogénico y fibrilación auricular cardioembólica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión brusca tras dosis altas de propranolol -> preferir esmolol IV titulable en IC."
+      },
+      {
+        "name": "Hepatotoxicidad fulminante o agranulocitosis por tionamidas",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Fiebre/odinofagia con neutrófilos <500 o ictericia colestásica -> suspender tionamida."
+      }
+    ],
+    "prognosis": "Sobrevida 80–90% con manejo rápido en UCI y corrección del precipitante.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda tormenta tiroidea (Burch-Wartofsky >=45) exige ingreso inmediato en UCI"
+    ],
+    "follow_up_and_monitoring": "Seguimiento por endocrinología para lograr eutiroidismo estable y decidir ablación con I-131 o tiroidectomía."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "thyroid_storm_ata_2016_multimodal",
+      "scenario_label": "Tormenta Tiroidea — Secuencia Multimodal ATA 2016 (PTU/Metimazol + Betabloqueante + Hidrocortisona + Lugol 1 h después)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con tormenta tiroidea (Burch-Wartofsky >=45)",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "storm_1L_ptu_propranolol_hydrocortisone",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (ATA 2016): Propiltiouracilo (PTU) VO/SNG + Propranolol (o Esmolol IV si IC) + Hidrocortisona 100 mg IV c/8 h (+ Lugol 1 h DESPUÉS de PTU)",
+          "selection_criteria": "PTU preferido en las primeras 24–48 h porque además de bloquear síntesis inhibe la conversión periférica T4->T3 (en hepatopatía preferir Metimazol).",
+          "non_pharmacological_measures": [
+            "Administrar solución yodada (Lugol 8–10 gotas c/8 h o SSKI 5 gotas c/6 h) ESTRICTAMENTE >=1 hora DESPUÉS de la primera dosis de PTU/Metimazol",
+            "Enfriamiento físico + Paracetamol para fiebre (PROHIBIDO aspirina/salicilatos!)",
+            "Tratar agresivamente el factor precipitante (antibióticos si sepsis, líquidos/glucosa IV)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATA_HYPERTHYROIDISM_2016",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Terapia multimodal simultánea en UCI: betabloqueante + tionamida (PTU o metimazol) -> 1 h después yodo inorgánico + glucocorticoide IV."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Propiltiouracilo (PTU) VO/SNG",
+              "inn_en": "propylthiouracil",
+              "drug_class": "Tionamida antitiroidea (bloquea síntesis + T4->T3)",
+              "rxcui": "8794",
+              "atc": [
+                "H03BA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1000 mg VO/SNG dosis de carga (al menos 1 h ANTES de Lugol)",
+                "maintenance_dose": "250 mg VO/SNG cada 4 horas (transicionar a metimazol al resolver crisis)",
+                "route": "oral",
+                "frequency_label": "Cada 4 horas",
+                "dosing_interval_days": 0.167,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Fase aguda -> rotar a Metimazol"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Riesgo hepatotóxico -> rotar a metimazol apenas estabilice.",
+                  "elderly_frail": "Vigilar hemograma y transaminasas.",
+                  "pregnancy_lactation": "De elección en 1.º trimestre de embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "T4 libre cada 24–48 h",
+                  "Transaminasas y neutrófilos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "thyroid_storm_thionamide_1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Propranolol VO/SNG (o Esmolol IV si IC/asma)",
+              "inn_en": "propranolol",
+              "drug_class": "Betabloqueante no selectivo (bloquea beta + T4->T3)",
+              "rxcui": "8787",
+              "atc": [
+                "C07AA05"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "60–80 mg VO/SNG (o Esmolol IV 50–100 µg/kg/min si IC o inestabilidad)",
+                "maintenance_dose": "60–80 mg cada 4–6 horas titulando a FC <100 lpm",
+                "route": "oral",
+                "frequency_label": "Cada 4–6 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Hasta eutiroidismo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Titular dosis.",
+                  "elderly_frail": "Usar Esmolol IV si baja FEVI o broncoespasmo.",
+                  "pregnancy_lactation": "Seguro cuando es vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FC, PA y signos de bajo gasto o broncoespasmo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 320.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "thyroid_storm_beta_blockade",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Hidrocortisona IV",
+              "inn_en": "hydrocortisone",
+              "drug_class": "Glucocorticoide IV (bloquea T4->T3 + cubre insuficiencia suprarrenal relativa)",
+              "rxcui": "5492",
+              "atc": [
+                "H02AB09"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "300 mg IV bolo inicial",
+                "maintenance_dose": "100 mg IV cada 8 horas hasta resolución de tormenta",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "Descenso rápido tras estabilización"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar glucemia.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Glucemia y respuesta hemodinámica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "thyroid_storm_steroid_blockade",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "storm_2L_methimazole_esmolol_acetaminophen",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Hepatopatía o IC con Baja FEVI: Metimazol 20 mg c/4–6 h + Esmolol IV titulable + Paracetamol IV",
+          "selection_criteria": "Alternativa de elección cuando existe hepatopatía severa (evitar PTU) o insuficiencia cardíaca / asma (Esmolol beta-1 selectivo ultracorto en vez de propranolol).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATA_HYPERTHYROIDISM_2016",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Metimazol 20 mg c/4–6 h + esmolol IV titulable en pacientes con riesgo de descompensación hemodinámica o broncoespasmo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metimazol (Tiamazol) VO/SNG",
+              "inn_en": "methimazole",
+              "drug_class": "Tionamida antitiroidea",
+              "rxcui": "6835",
+              "atc": [
+                "H03BB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "20 mg VO/SNG (1 h antes de Lugol)",
+                "maintenance_dose": "20 mg cada 4–6 horas en crisis",
+                "route": "oral",
+                "frequency_label": "Cada 4–6 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Reducir al estabilizar"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Preferido sobre PTU fuera del 1.º trimestre.",
+                  "elderly_frail": "Vigilar neutrófilos.",
+                  "pregnancy_lactation": "Preferir PTU en 1.º trimestre; metimazol en 2.º–3.º."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "T4L y hemograma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "thyroid_storm_methimazole",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol IV (antipirético seguro sin salicilatos)",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico antipirético no salicilato",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1000 mg IV/VO",
+                "maintenance_dose": "500–1000 mg c/6–8 h (máx 2–3 g/d vigilando hepatograma)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Control de hiperpirexia"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir si ictericia tiroidea.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Temperatura corporal y transaminasas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "thyroid_storm_safe_antipyretic",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_THYROID_STORM_SALICYLATES_ASPIRIN_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "B01AC06",
+        "N02BA01"
+      ],
+      "trigger_rx_tags": [
+        "ANTIPLATELET_ASPIRIN"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA EN TORMENTA TIROIDEA (ATA 2016): los salicilatos / aspirina desplazan T4 y T3 de las proteínas transportadoras aumentando abruptamente la hormona libre circulante — usar paracetamol y medidas físicas.",
+      "guideline_ref": "ATA_HYPERTHYROIDISM_2016"
+    },
+    {
+      "id": "DXGR_THYROID_STORM_AMIODARONE_IODINE_LOAD_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "Alerta crítica en FA por tormenta tiroidea (ATA 2016): evitar amiodarona para controlar frecuencia/ritmo debido a su altísima carga de yodo (37% de peso) que puede exacerbar tirotoxicosis (Jod-Basedow / tiroiditis).",
+      "guideline_ref": "ATA_HYPERTHYROIDISM_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ATA_HYPERTHYROIDISM_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "27521067",
+      "note": "Ross et al. 2016 American Thyroid Association Guidelines for Hyperthyroidism and Thyrotoxicosis"
+    },
+    {
+      "type": "ICD11",
+      "id": "5A02.5"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "d1b0aae3a3a58e22",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

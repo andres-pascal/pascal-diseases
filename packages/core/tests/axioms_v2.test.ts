@@ -2257,4 +2257,60 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(sbpRow?.decision, "RULED_IN_TREAT");
     assert.ok(sbpRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED"));
   });
+
+  it("A81: Ola 2D Endocrine/Anaphylaxis/Tox Closure (v3.4) — >=46 L4, Cap. 04 & 22 shards, Anaphylaxis BB/Glucagon, APAP 340 NAC, Adrenal Crisis + Rifampin, Hypo 38 & Narrative E2E", () => {
+    assert.ok(Object.keys(DS).length >= 46);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok("04" in mfRaw.chapters);
+    assert.ok("22" in mfRaw.chapters);
+
+    const anaphBb = compileTreatmentLineForPascalRx(
+      DS.anaphylaxis_acute,
+      "anaphylaxis_wao_2020_protocol",
+      "anaph_1L_im_epinephrine_and_crystalloid",
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "propranolol",
+            atc: ["C07AA05"],
+            daily_dose_mg: 80,
+            route: "oral",
+            infusion_mode: "bolus",
+            therapy_status: "chronic",
+            days_on_therapy: 90,
+            loading_dose_given: false,
+            indication: "HTN",
+            indication_criticality: 50,
+            relapse_daily_hazard: 0.01,
+          },
+        ],
+      },
+    );
+    assert.ok(anaphBb.disease_drug_alerts.some((a) => a.id === "DXGR_ANAPHYLAXIS_BETA_BLOCKER_GLUCAGON_PATHWAY"));
+
+    const exApap = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { apap_toxic_ingestion_history_ge_10g: "present" },
+      conceptTests: { acetaminophen_4h_level_mcg_ml: 340 },
+      baselineDrugIds: ["acetaminophen"],
+    });
+    const apapRow = exApap.active_hypotheses.find((h) => h.disease_id === "acetaminophen_overdose");
+    assert.equal(apapRow?.decision, "RULED_IN_TREAT");
+    assert.ok(apapRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_APAP_DUPLICATE_ACETAMINOPHEN_CONTRAINDICATED"));
+
+    const pAnaph = parseClinicalNarrative(
+      "Mujer de 28 años tras picadura de avispa con urticaria generalizada y angioedema, estridor laríngeo y shock anafiláctico.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pAnaph.concept_findings.anaphylaxis_mucocutaneous_urticaria_angioedema, "present");
+    assert.equal(pAnaph.concept_findings.anaphylaxis_airway_stridor_bronchospasm_hypoxemia, "present");
+    assert.equal(pAnaph.concept_findings.anaphylaxis_distributive_shock_syncope, "present");
+
+    const pApap = parseClinicalNarrative(
+      "Joven de 22 años con sobredosis de paracetamol y paracetamol a las 4 horas de 240.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pApap.concept_findings.apap_toxic_ingestion_history_ge_10g, "present");
+    assert.equal(pApap.concept_tests.acetaminophen_4h_level_mcg_ml, 240);
+  });
 });

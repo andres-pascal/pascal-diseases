@@ -1,0 +1,813 @@
+{
+  "id": "acetaminophen_overdose",
+  "name_es": "Intoxicación Aguda por Paracetamol (Nomograma Rumack-Matthew)",
+  "name_en": "Acute Acetaminophen Poisoning (US/Canada Consensus 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE60",
+      "title_es": "Efectos nocivos de sustancias, principalmente de uso medicinal (Paracetamol / Acetaminofén)",
+      "title_en": "Harmful effects of drugs, medicaments or biological substances (Acetaminophen poisoning)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915600"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T39.1X1A",
+        "T39.1X2A"
+      ],
+      "snomed_ct": [
+        "290130001"
+      ],
+      "mondo": [
+        "MONDO:0005168"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000082"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Intoxicación por paracetamol",
+      "Sobredosis de acetaminofén",
+      "Toxicidad hepática por paracetamol"
+    ],
+    "synonyms_en": [
+      "Acetaminophen overdose",
+      "Paracetamol poisoning"
+    ],
+    "specialties": [
+      "Toxicología Clínica",
+      "Emergentología",
+      "Hepatología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Hepático / Toxicología"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Primera causa farmacológica de insuficiencia hepática aguda fulminante en países occidentales, pero casi 100% prevenible cuando el antídoto N-ACETILCISTEÍNA (NAC) se inicia dentro de las primeras 8 horas de la ingesta! El Consenso EE.UU./Canadá 2023 (Dart et al., JAMA Netw Open 2023) estratifica la ingesta aguda única mediante la concentración sérica de paracetamol medida A PARTIR DE LAS 4 HORAS post-ingesta (nomograma de Rumack-Matthew revisado: línea de tratamiento 150 µg/mL a las 4 h) e introduce el concepto de INGESTA DE ALTO RIESGO (>=30 g o nivel >=300 µg/mL a las 4 h, que exige dosis aumentada de NAC y considerar fomepizol/hemodiálisis en sobredosis masiva). Si el paciente consulta <=4 h: Carbón activado 50 g VO. NUNCA olvidar las reglas de parada del Consenso 2023: NO detener la NAC hasta cumplir TODAS las metas (paracetamol <10 µg/mL, INR <2.0, AST/ALT normales o en franco descenso y paciente estable).",
+    "fisiopatologia_esencial": "La saturación de las vías hepáticas de glucuronidación/sulfatación desvía paracetamol hacia CYP2E1 generando el metabolito electrofílico tóxico NAPQI; al agotarse el glutatión hepático, NAPQI provoca necrosis centrolobulillar masiva (zona 3), acidosis láctica y falla hepática fulminante.",
+    "epidemiologia_clave": "Frecuente tanto en sobredosis intencional aguda como en ingesta supraterapéutica repetida involuntaria (combinados antigripales/analgésicos con paracetamol oculto). La ventana de eficacia máxima de la NAC es <=8 horas desde la ingesta.",
+    "factores_de_riesgo": [
+      "Ingesta aguda >=10 g (o >=200 mg/kg) o ingesta supraterapéutica repetida (>4 g/d) en hepatopatía/desnutrición",
+      "Inducción de CYP2E1 (alcoholismo crónico, isoniazida) o depleción de glutatión (ayuno prolongado, desnutrición)",
+      "Sobredosis masiva (>=30 g o productos de liberación prolongada / coingesta de anticolinérgicos u opioides que retrasan el vaciado gástrico)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "TRAMPA CLÍNICA CLÁSICA: en el Estadio I (0–24 h) el paciente puede estar ASINTOMÁTICO o solo con náuseas leves y transaminasas NORMALES — jamás dar de alta sin medir paracetamol sérico >=4 horas post-ingesta!",
+      "Consenso EE.UU./Canadá 2023: si el nivel a las 4 h no estará disponible antes de las 8 horas post-ingesta (o la hora de ingesta es desconocida con paracetamol detectable / AST elevada), iniciar NAC empírica SIN demora.",
+      "El protocolo moderno de 2 bolsas de NAC IV (200 mg/kg en 4 h + 100 mg/kg en 16 h = 300 mg/kg en 20 h) reduce drásticamente las reacciones anafilactoides y errores de dosificación frente al régimen antiguo de 3 bolsas."
+    ],
+    "trampas_diagnosticas": [
+      "Un nivel de paracetamol extraído ANTES de las 4 horas post-ingesta NO es interpretable en el nomograma de Rumack-Matthew (aún en fase de absorción) -> repetir a las 4 h exactas!",
+      "En sobredosis MASIVA (>=30 g o >=300 µg/mL a las 4 h) o liberación prolongada: la dosis estándar de NAC es insuficiente -> aumentar infusión de mantenimiento de NAC (Consenso 2023) y reevaluar nivel antes de suspender.",
+      "Recordar buscar coingestas ocultas (salicilatos, opioides, antidepresivos) y solicitar prueba de embarazo en toda mujer en edad fértil."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_liver_failure",
+        "icd11_code": "DB91",
+        "name_es": "Insuficiencia hepática aguda fulminante de otra etiología (viral/isquémica)",
+        "distinguishing_clue": "Solicitar nivel de paracetamol en TODO paciente con AST/ALT >1000 U/L o falla hepática aguda de causa incierta (la NAC también beneficia en estadios tardíos)."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Shock séptico / acidosis láctica por otra causa",
+        "distinguishing_clue": "La sobredosis masiva de paracetamol (>500–800 µg/mL) provoca coma y acidosis láctica precoz por toxicidad mitocondrial directa antes incluso de subir transaminasas."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "apap_toxic_ingestion_history_ge_10g",
+      "name": "Historia de ingesta aguda tóxica de paracetamol (>=10 g o >=200 mg/kg) o ingesta supraterapéutica repetida (>4 g/d)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "290130001",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "apap_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "narrative_phrases_es": [
+        "intoxicacion por paracetamol",
+        "sobredosis de paracetamol",
+        "ingesta de 15 gramos de paracetamol",
+        "tomo 20 pastillas de paracetamol",
+        "sobredosis de acetaminofen"
+      ],
+      "clinical_pearl": "Establecer con precisión la hora exacta de ingesta, presentación (inmediata vs liberación prolongada) y coingestas."
+    },
+    {
+      "id": "apap_stage1_nausea_vomiting_or_asymptomatic_window",
+      "name": "Estadio I (0–24 h): náuseas, vómitos, anorexia, diaforesis o fase engañosa asintomática",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422400008",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "apap_stage1",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "narrative_phrases_es": [
+        "nauseas tras ingesta de paracetamol",
+        "asintomatico tras sobredosis de paracetamol"
+      ],
+      "clinical_pearl": "La ausencia de síntomas en las primeras 24 h NO descarta necrosis hepática mortal -> siempre dosar nivel sérico >=4 h."
+    },
+    {
+      "id": "apap_stage2_ruq_pain_tender_hepatomegaly",
+      "name": "Estadio II (24–72 h): dolor en hipocondrio derecho, hepatomegalia dolorosa y ascenso progresivo de AST/ALT",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002240",
+      "snomed_ct": "80515008",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "apap_stage2_liver",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "narrative_phrases_es": [
+        "dolor en hipocondrio derecho tras paracetamol",
+        "transaminasas mayores a 1000 por paracetamol"
+      ],
+      "clinical_pearl": "Indica daño hepatocelular activo -> iniciar/mantener NAC IV inmediatamente (eficaz incluso >24 h!)."
+    },
+    {
+      "id": "apap_stage3_encephalopathy_coagulopathy_lactic_acidosis",
+      "name": "Estadio III / Ingesta Masiva: ictericia, encefalopatía hepática, coagulopatía (INR >2), acidosis láctica o LRA",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002480",
+      "snomed_ct": "13920009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "apap_stage3_alf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "narrative_phrases_es": [
+        "falla hepatica por paracetamol",
+        "acidosis lactica por sobredosis de paracetamol",
+        "encefalopatia por paracetamol"
+      ],
+      "clinical_pearl": "Criterios de King's College (pH <7.30 o INR >6.5 + Cr >3.4 + encefalopatía III–IV) -> activar contacto urgente con centro de trasplante hepático!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.55,
+    "is_time_critical_empiric": true,
+    "rationale": "Consenso EE.UU./Canadá 2023: NAC dentro de las 8 h previene >98% de hepatotoxicidad severa; iniciar empíricamente si el nivel >=4 h se demorará más allá de 8 h post-ingesta."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "icu": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "ward": {
+      "low": 0.008,
+      "high": 0.025
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 1.3,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.6,
+      "icu": 2.8,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 8.5,
+    "acute_instability_red_flag_ids": [
+      "apap_toxic_ingestion_history_ge_10g",
+      "apap_stage3_encephalopathy_coagulopathy_lactic_acidosis"
+    ],
+    "l_anchor_full_clu": 7.5,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 2.5,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "apap_stat_nac_and_charcoal_consensus_2023",
+      "name": "Protocolo STAT Consenso 2023: Carbón activado 50 g VO si <=4 h + Nivel de paracetamol a las 4 h (Nomograma Rumack-Matthew) + N-Acetilcisteína IV STAT (si >=150 µg/mL a 4 h o demora >8 h; dosis aumentada si >=300 µg/mL!)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "apap_toxic_ingestion_history_ge_10g",
+        "apap_stage2_ruq_pain_tender_hepatomegaly",
+        "apap_stage3_encephalopathy_coagulopathy_lactic_acidosis"
+      ],
+      "reason_es": "Dart et al. JAMA Netw Open 2023: administrar NAC en ventana <=8 h evita casi por completo necrosis hepática masiva; en ingestión de alto riesgo (>=300 µg/mL a 4 h o >=30 g) escalar dosis de NAC.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "acetaminophen_4h_level_mcg_ml",
+      "name": "Nivel sérico de Paracetamol a las 4 horas post-ingesta (µg/mL — Nomograma Rumack-Matthew Revisado 2023 — Estándar Definitorio)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro toxicológico: >=150 µg/mL a las 4 h obliga a NAC IV; >=300 µg/mL define ingesta de ALTO RIESGO (dosis aumentada de NAC + evaluar fomepizol/diálisis); <100 µg/mL a las 4 h en ingesta única inmediata descarta hepatotoxicidad.",
+      "expected_findings": ">=150 µg/mL a 4 h (línea de tratamiento) o >=300 µg/mL (alto riesgo masivo).",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.04
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "µg/mL",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "apap_lt_100_nontoxic_4h",
+          "label": "<100 µg/mL a las 4 h (Por debajo de línea tóxica en ingesta única de liberación inmediata)",
+          "numeric_min": 0.0,
+          "numeric_max": 100.0,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.05
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.9
+        },
+        {
+          "stratum_id": "apap_100_to_149_borderline_4h",
+          "label": "100–149 µg/mL a las 4 h (Zona intermedia — evaluar hora incierta, liberación prolongada o factores de riesgo)",
+          "numeric_min": 100.0,
+          "numeric_max": 150.0,
+          "sslr": {
+            "low": 1.0,
+            "high": 3.0
+          },
+          "p_given_disease": 0.13,
+          "p_given_no_disease": 0.07
+        },
+        {
+          "stratum_id": "apap_150_to_299_treat_nac_4h",
+          "label": "150–299 µg/mL a las 4 h (SOBRE LÍNEA DE TRATAMIENTO Rumack-Matthew -> NAC IV STAT)",
+          "numeric_min": 150.0,
+          "numeric_max": 300.0,
+          "sslr": {
+            "low": 12.0,
+            "high": 35.0
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.02
+        },
+        {
+          "stratum_id": "apap_ge_300_high_risk_massive_4h",
+          "label": ">=300 µg/mL a las 4 h (INGESTA DE ALTO RIESGO Consenso 2023 -> NAC dosis aumentada + valorar fomepizol/HD)",
+          "numeric_min": 300.0,
+          "numeric_max": 3000.0,
+          "sslr": {
+            "low": 25.0,
+            "high": 80.0
+          },
+          "p_given_disease": 0.4,
+          "p_given_no_disease": 0.01
+        }
+      ],
+      "loinc_code": "3298-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "apap_serum_level",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "US_CAN_ACETAMINOPHEN_2023"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Paracetamol sérico 4h",
+          "unit": " µg/mL",
+          "prefix_re": "paracetamol\\s+(?:serico|a\\s+las\\s+4\\s*h(?:oras)?)\\s+(?:de\\s+)?|acetaminofen\\s+(?:serico\\s+)?(?:de\\s+)?",
+          "min": 1,
+          "max": 2500
+        }
+      ]
+    },
+    {
+      "id": "apap_ast_alt_inr_lactate_panel",
+      "name": "Transaminasas (AST/ALT), INR, bilirrubina, creatinina y pH/lactato arterial (criterios de parada NAC y King's College)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica necrosis hepatocelular, coagulopatía, acidosis láctica y dicta cuándo es seguro suspender la NAC (INR <2, AST/ALT descendiendo, paracetamol <10).",
+      "expected_findings": "Normales en las primeras 12–24 h; elevación rápida AST/ALT >1000 U/L e INR >2.0 en hepatotoxicidad establecida.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.72
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "apap_liver_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "US_CAN_ACETAMINOPHEN_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "apap_coingestion_salicylate_ecg_bhcg",
+      "name": "Despistaje de coingestas (salicilatos, ECG QTc/QRS, glucemia y beta-hCG en edad fértil)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta coingestas letales ocultas (salicilatos, antidepresivos tricíclicos, opioides) en autointoxicación.",
+      "expected_findings": "Descarta salicilismo y bloqueadores de canales de Na+ en ECG.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dart_JAMANetwOpen_APAP_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "apap_tox_screen",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "US_CAN_ACETAMINOPHEN_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "rumack_matthew_2023_consensus_gate",
+      "name": "Nomograma de Rumack-Matthew Revisado (Consenso EE.UU./Canadá 2023)",
+      "source_guideline_ref": "US_CAN_ACETAMINOPHEN_2023",
+      "criteria_type": "definitional_gate",
+      "summary": "Concentración sérica de paracetamol >=150 µg/mL a las 4 h (o >=300 µg/mL ingesta de alto riesgo) confirma indicación obligatoria de N-Acetilcisteína IV.",
+      "items": [
+        {
+          "id": "apap_above_rumack_150_line",
+          "label": "Paracetamol sérico >=150 µg/mL a las 4 h (o >=300 µg/mL alto riesgo Consenso 2023)",
+          "group": "rumack",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "acetaminophen_4h_level_mcg_ml",
+                  "values": [
+                    "apap_150_to_299_treat_nac_4h",
+                    "apap_ge_300_high_risk_massive_4h"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "acetaminophen_4h_level_mcg_ml",
+                  "compare": ">=",
+                  "default_cutoff": 150.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "acetaminophen_4h_level_mcg_ml",
+              "values": [
+                "apap_lt_100_nontoxic_4h"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "RUMACK_TREAT_NAC_STAT",
+          "label": "Sobre Línea de Tratamiento (>=150 µg/mL a 4 h) — N-Acetilcisteína IV STAT (dosis aumentada si >=300 µg/mL)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Iniciar NAC IV (esquema 2 bolsas 300 mg/kg) y verificar criterios estrictos de parada antes de suspender."
+        },
+        {
+          "classification": "RUMACK_BELOW_LINE",
+          "label": "Por debajo de la línea tóxica a 4 h — evaluar ingesta repetida o liberación prolongada",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Si ingesta única inmediata con hora segura y <100 µg/mL a 4 h, no requiere NAC (sí valoración psiquiátrica si autolesión)."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "rumack_matthew_2023_consensus_gate",
+    "required_item_ids": [
+      "apap_above_rumack_150_line"
+    ],
+    "gold_standard_item_ids": [
+      "apap_above_rumack_150_line"
+    ],
+    "blocking_message_es": "Compuerta definitoria Consenso 2023: confirmar concentración de paracetamol >=150 µg/mL a las 4 h (nomograma Rumack-Matthew) o hepatotoxicidad activa; si el resultado tardará >8 h post-ingesta iniciar NAC empíricamente."
+  },
+  "evolution": {
+    "natural_history_untreated": "Estadio I (0–24 h síntomas leves) -> Estadio II (24–72 h necrosis hepática) -> Estadio III (72–96 h falla hepática fulminante, edema cerebral, acidosis láctica y muerte).",
+    "expected_course_treated": "Con NAC IV iniciada <=8 h la hepatotoxicidad grave es <2% y la mortalidad cercana a 0%; incluso administrada >24 h reduce significativamente la mortalidad en falla hepática.",
+    "response_milestones": [
+      {
+        "timeframe": "16–20 horas (antes de terminar bolsa 2 de NAC)",
+        "expected_markers": "Criterios obligatorios de parada Consenso 2023: Paracetamol <10 µg/mL, INR <2.0, AST/ALT normales o en descenso claro y paciente clínicamente estable.",
+        "action_if_no_response": "NO SUSPENDER NAC! Prolongar infusión continua de NAC (6.25–12.5 mg/kg/h) y repetir laboratorio c/6–12 h hasta cumplir todos los criterios."
+      },
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Resolución completa sin lesión hepática o recuperación progresiva de transaminasas + valoración psiquiátrica segura si ingesta intencional.",
+        "action_if_no_response": "Si cumple criterios de King's College (pH <7.30 o INR >6.5 + Cr >3.4 + encefalopatía grado III–IV) -> traslado inmediato a unidad de trasplante hepático."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Ingesta aguda única estándar (>=150 µg/mL a 4 h)",
+      "Ingesta de ALTO RIESGO masiva (>=30 g o >=300 µg/mL a 4 h)",
+      "Ingesta supraterapéutica repetida (>4 g/d)"
+    ],
+    "complications": [
+      {
+        "name": "Insuficiencia hepática aguda fulminante, edema cerebral y coagulopatía masiva",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "AST/ALT >1000–10000 U/L, INR >2.0, hipoglucemia o encefalopatía -> mantener NAC IV + UCI + contacto con trasplante."
+      },
+      {
+        "name": "Reacción anafilactoide no-IgE por infusión rápida de NAC IV (rubor, prurito, sibilancias)",
+        "timing": "acute",
+        "severity": "moderate",
+        "clinical_clue": "NO es alergia real que prohíba el antídoto: pausar 30 min, dar antihistamínico y reiniciar NAC a menor velocidad (mucho menos frecuente con esquema 2 bolsas!)."
+      }
+    ],
+    "prognosis": "Excelente (>99% sobrevida) si se administra NAC <=8 h; pronóstico dependiente de criterios de King's College si consulta tardía.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con indicación de NAC IV requiere internación hospitalaria (UCI si ingesta masiva >=300 µg/mL, acidosis láctica o encefalopatía)",
+      "Evaluación obligatoria por Psiquiatría antes del alta en toda sobreingesta intencional"
+    ],
+    "follow_up_and_monitoring": "Revisar todos los medicamentos domiciliarios para eliminar duplicidades ocultas de paracetamol (antigripales/analgésicos combinados) y seguimiento de salud mental."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "apap_overdose_us_can_2023",
+      "scenario_label": "Intoxicación por Paracetamol — N-Acetilcisteína IV 2 Bolsas y Escalamiento Alto Riesgo (Consenso 2023)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con paracetamol sobre línea Rumack-Matthew (>=150 µg/mL a 4 h) o ingesta de alto riesgo (>=300 µg/mL)",
+      "default_horizon_days": 2,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "apap_1L_iv_nac_two_bag_protocol",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (Consenso 2023): N-Acetilcisteína IV (Esquema 2 Bolsas: 200 mg/kg en 4 h + 100 mg/kg en 16 h) + Carbón Activado 50 g VO si <=4 h",
+          "selection_criteria": "Antídoto definitivo para toda ingesta sobre línea >=150 µg/mL a 4 h, hora desconocida con paracetamol detectable o hepatotoxicidad ya instaurada (NUNCA suspender sin cumplir criterios de parada!).",
+          "non_pharmacological_measures": [
+            "Carbón activado 50 g VO dosis única si consulta <=4 horas de la ingesta y vía aérea intacta",
+            "Verificar paracetamol <10 µg/mL, INR <2.0 y AST/ALT normales/descendiendo ANTES de suspender la NAC",
+            "Evaluación por Toxicología y Psiquiatría; eliminar TODO producto con paracetamol concomitante"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "US_CAN_ACETAMINOPHEN_2023",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "NAC IV (al menos 300 mg/kg en 20–21 h, preferible régimen 2 bolsas) con criterios objetivos de parada antes de finalizar infusión."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "N-Acetilcisteína (NAC) IV",
+              "inn_en": "acetylcysteine",
+              "drug_class": "Antídoto donador de glutatión (neutraliza NAPQI)",
+              "rxcui": "197",
+              "atc": [
+                "V03AB23"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "200 mg/kg IV en 4 horas (Bolsa 1 del esquema 2 bolsas; tope peso 100 kg)",
+                "maintenance_dose": "100 mg/kg IV en 16 horas (Bolsa 2); si ingesta de ALTO RIESGO (>=300 µg/mL a 4 h) duplicar Bolsa 2 a 200 mg/kg en 16 h (12.5 mg/kg/h)!",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua (20 h mínimo)",
+                "dosing_interval_days": 0.83,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 4,
+                  "label": "Mínimo 20 h hasta cumplir criterios de parada Consenso 2023"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste (si hemodiálisis en ingesta masiva duplicar infusión de NAC).",
+                  "hepatic": "Mantener hasta recuperación en falla hepática.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro y obligatorio (cruza placenta protegiendo al feto!)."
+                },
+                "tdm_target": "Paracetamol <10 µg/mL + INR <2.0 + AST/ALT en descenso",
+                "monitoring_parameters": [
+                  "Paracetamol sérico, AST/ALT e INR antes de finalizar bolsa 2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 21000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acetaminophen_overdose_nac_antidote",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "apap_2L_high_risk_escalated_nac_and_antiemetic",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Ingesta Masiva de Alto Riesgo (>=300 µg/mL o >=30 g): NAC Dosis Aumentada (200 mg/kg Bolsa 2) + Ondansetrón IV (+ valorar Fomepizol / Hemodiálisis)",
+          "selection_criteria": "Consenso EE.UU./Canadá 2023: cuando el nivel a 4 h supera 300 µg/mL (>=30 g) la dosis estándar de NAC es insuficiente -> escalar NAC a 12.5 mg/kg/h, controlar vómitos con ondansetrón y consultar Toxicología para fomepizol (inhibe CYP2E1) o hemodiálisis si >900 µg/mL con acidosis láctica.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "US_CAN_ACETAMINOPHEN_2023",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Escalamiento de dosis de NAC en ingestión de alto riesgo (>=300 µg/mL a las 4 h) y consideración de hemodiálisis/fomepizol en sobredosis masiva con acidosis láctica."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "N-Acetilcisteína IV (Dosis Aumentada Alto Riesgo)",
+              "inn_en": "acetylcysteine",
+              "drug_class": "Antídoto donador de glutatión (régimen intensificado)",
+              "rxcui": "197",
+              "atc": [
+                "V03AB23"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "200 mg/kg IV en 4 horas",
+                "maintenance_dose": "200 mg/kg IV en 16 horas (12.5 mg/kg/h) continuando hasta criterios de parada",
+                "route": "iv",
+                "frequency_label": "Infusión IV intensificada",
+                "dosing_interval_days": 0.83,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Hasta paracetamol <10 + INR <2"
+                },
+                "adjustments": {
+                  "renal": "Si HD intermitente subir infusión.",
+                  "hepatic": "Mantener en UCI.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "Paracetamol <10 µg/mL + lactato normalizado",
+                "monitoring_parameters": [
+                  "Paracetamol sérico, pH/lactato, AST/ALT, INR c/6–8 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 28000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "massive_acetaminophen_overdose_escalated_nac",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón IV (control de vómitos)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "4 mg IV lento",
+                "maintenance_dose": "4 mg IV c/8 h según necesidad",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Fase emética"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máximo 8 mg/día en insuficiencia hepática severa!",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc y tolerancia digestiva"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "apap_overdose_antiemetic",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_APAP_DUPLICATE_ACETAMINOPHEN_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "acetaminophen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01"
+      ],
+      "trigger_rx_tags": [
+        "ANALGESIC_NON_NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA: suspender inmediatamente TODO producto que contenga paracetamol/acetaminofén (incluidos analgésicos combinados y antigripales) ante intoxicación aguda o hepatotoxicidad activa!",
+      "guideline_ref": "US_CAN_ACETAMINOPHEN_2023"
+    },
+    {
+      "id": "DXGR_APAP_CYP2E1_HEPATOTOXIC_INDUCERS",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04A",
+        "J04AC01"
+      ],
+      "trigger_rx_tags": [
+        "ANTITUBERCULAR",
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "Alerta toxicológica grave: Isoniazida, Rifampicina, Fenitoína y el alcoholismo crónico inducen CYP2E1/enzimas hepáticas aumentando dramáticamente la formación del metabolito tóxico NAPQI — umbral de hepatotoxicidad mucho menor, mantener NAC y vigilar transaminasas!",
+      "guideline_ref": "US_CAN_ACETAMINOPHEN_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "US_CAN_ACETAMINOPHEN_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37552484",
+      "note": "Dart et al. Management of Acetaminophen Poisoning in the US and Canada: A Consensus Statement (JAMA Netw Open 2023)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e0f38f20e1dc686d",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

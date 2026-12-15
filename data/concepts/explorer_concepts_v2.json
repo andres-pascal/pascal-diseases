@@ -1,5 +1,5 @@
 {
-  "concepts_version": "2.7.0-ola2c",
+  "concepts_version": "2.8.0-ola2d",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -19,7 +19,8 @@
         "tension_pneumothorax",
         "acute_pericarditis_tamponade",
         "pulmonary_tuberculosis",
-        "invasive_pulmonary_aspergillosis"
+        "invasive_pulmonary_aspergillosis",
+        "anaphylaxis_acute"
       ],
       "focus_domains": ["respiratorio", "cardiovascular", "infeccioso", "imagenes", "laboratorio_y_biomarcadores"]
     },
@@ -78,11 +79,15 @@
       "subtitle_es": "Prioriza carril STAT neurológico (glucemia minuto 0), estatus epiléptico, meningitis bacteriana, sepsis y CAD.",
       "focus_disease_ids": [
         "convulsive_status_epilepticus",
+        "severe_hypoglycemia",
+        "diabetic_ketoacidosis",
+        "hyperosmolar_hyperglycemic_state",
+        "adrenal_crisis",
+        "thyroid_storm",
         "acute_ischemic_stroke",
         "intracerebral_hemorrhage",
         "acute_bacterial_meningitis",
         "sepsis_septic_shock",
-        "diabetic_ketoacidosis",
         "community_acquired_pneumonia"
       ],
       "focus_domains": ["neurologico", "infeccioso", "endocrino_metabolico", "respiratorio", "escalas_y_neurofisiologia", "imagenes"]
@@ -153,6 +158,21 @@
         "acute_appendicitis"
       ],
       "focus_domains": ["genitourinario", "digestivo", "cardiovascular", "imagenes", "laboratorio_y_biomarcadores"]
+    },
+    {
+      "complaint_id": "cc_endocrine_allergy_tox",
+      "label_es": "Emergencia Endocrina, Alergia / Anafilaxia o Toxicología Aguda",
+      "subtitle_es": "Prioriza hipoglucemia minuto 0, EHH, CAD, tormenta tiroidea, crisis suprarrenal, anafilaxia (Adrenalina IM) e intoxicaciones con antídoto (Paracetamol/NAC).",
+      "focus_disease_ids": [
+        "anaphylaxis_acute",
+        "severe_hypoglycemia",
+        "diabetic_ketoacidosis",
+        "hyperosmolar_hyperglycemic_state",
+        "thyroid_storm",
+        "adrenal_crisis",
+        "acetaminophen_overdose"
+      ],
+      "focus_domains": ["endocrino_metabolico", "inmunologico", "trauma_toxicologia", "laboratorio_y_biomarcadores"]
     },
     {
       "complaint_id": "cc_open_pool",
@@ -1067,7 +1087,13 @@
     "dengue_warning_abdominal_pain_vomiting": ["dengue", "signos de alarma", "ns1", "hemoconcentracion"],
     "malaria_cerebral_coma_seizures_prostration": ["malaria", "paludismo", "plasmodium", "gota gruesa", "artesunato"],
     "tb_chronic_cough_ge_2_3_weeks": ["tuberculosis", "tb", "xpert", "baciloscopia", "caverna"],
-    "ascitic_fluid_pmn_count": ["pbe", "peritonitis bacteriana espontanea", "paracentesis", "pmn ascitis", "cirrosis"]
+    "ascitic_fluid_pmn_count": ["pbe", "peritonitis bacteriana espontanea", "paracentesis", "pmn ascitis", "cirrosis"],
+    "hhs_extreme_hyperglycemia_ge_600": ["ehh", "estado hiperosmolar", "coma hiperosmolar", "glucemia hi"],
+    "hypoglycemia_neuroglycopenia_coma_seizure_focal": ["hipoglucemia", "neuroglucopenia", "coma hipoglucemico", "glucemia baja"],
+    "thyroid_storm_hyperpyrexia_ge_39": ["tormenta tiroidea", "crisis tirotoxica", "burch wartofsky", "graves"],
+    "adrenal_crisis_refractory_shock_vasopressors": ["crisis suprarrenal", "addison", "insuficiencia suprarrenal", "cortisol"],
+    "anaphylaxis_mucocutaneous_urticaria_angioedema": ["anafilaxia", "shock anafilactico", "angioedema", "urticaria", "adrenalina"],
+    "apap_toxic_ingestion_history_ge_10g": ["paracetamol", "acetaminofen", "rumack matthew", "nac", "acetilcisteina"]
   },
   "modality_bundles": [
     {

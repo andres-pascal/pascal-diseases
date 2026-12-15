@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "2.7.0-ola2c",
+  "syndromes_version": "2.8.0-ola2d",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -480,6 +480,57 @@
             "severe_dengue": "dengue_acute_fever_retroorbital_myalgia_rash",
             "malaria_falciparum_severe": "malaria_endemic_travel_fever_chills_rigors",
             "sepsis_septic_shock": "fever_or_hypothermia_sepsis"
+          }
+        }
+      ]
+    },
+    "hyperglycemic_and_endocrine_crises": {
+      "syndrome_id": "hyperglycemic_and_endocrine_crises",
+      "name_es": "Emergencias Endocrino-Metabólicas Agudas (CAD + EHH + Hipoglucemia Grave + Crisis Suprarrenal + Tormenta Tiroidea)",
+      "description_es": "Panel sindrómico endocrino de urgencias: garantiza glucemia capilar minuto 0, separación CAD vs EHH por beta-hidroxibutirato y osmolaridad efectiva, Hidrocortisona STAT en shock refractario/hiponatremia-hiperkalemia y secuencia estricta ATA en tormenta tiroidea.",
+      "care_settings": ["emergency", "icu", "ward"],
+      "candidate_disease_ids": [
+        "diabetic_ketoacidosis",
+        "hyperosmolar_hyperglycemic_state",
+        "severe_hypoglycemia",
+        "adrenal_crisis",
+        "thyroid_storm"
+      ],
+      "cant_miss_disease_ids": [
+        "severe_hypoglycemia",
+        "adrenal_crisis",
+        "thyroid_storm",
+        "diabetic_ketoacidosis",
+        "hyperosmolar_hyperglycemic_state"
+      ],
+      "other_causes_prior_weight": 0.20,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["diabetic_ketoacidosis", "hyperosmolar_hyperglycemic_state"],
+          "clinical_note_es": "Hasta 30% de las crisis hiperglucémicas presentan síndrome mixto CAD-EHH (osmolaridad >=300 + pH <7.30 / beta-OHB >=3.0), requiriendo hidratación isotónica agresiva e insulina regular 0.1 U/kg/h."
+        },
+        {
+          "diseases": ["severe_hypoglycemia", "adrenal_crisis"],
+          "clinical_note_es": "La hipoglucemia grave en paciente no diabético con hipotensión o hiponatremia obliga a descartar y tratar crisis suprarrenal aguda (Hidrocortisona 100 mg IV STAT)."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_hyperglycemia_ge_200",
+          "label_es": "Hiperglucemia aguda (>=200–600 mg/dL)",
+          "kind": "finding",
+          "disease_targets": {
+            "diabetic_ketoacidosis": "hyperglycemia_ge_200_or_euglycemic_sglt2",
+            "hyperosmolar_hyperglycemic_state": "hhs_extreme_hyperglycemia_ge_600"
+          }
+        },
+        {
+          "concept_id": "concept_fever",
+          "label_es": "Fiebre / Hiperpirexia (>=38–39 °C)",
+          "kind": "finding",
+          "disease_targets": {
+            "thyroid_storm": "thyroid_storm_hyperpyrexia_ge_39"
           }
         }
       ]
