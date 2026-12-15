@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "3.2.0-ola3c",
+  "syndromes_version": "4.0.0-ola3d",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -909,6 +909,61 @@
           "clinical_note_es": "La Artritis Reumatoide es uno de los principales factores de riesgo de artritis séptica -> punzar toda monoartritis desproporcionada!"
         }
       ],
+      "shared_concept_mappings": []
+    },
+    "acute_hematologic_microangiopathy_dic_panel": {
+      "syndrome_id": "acute_hematologic_microangiopathy_dic_panel",
+      "name_es": "Trombocitopenia Crítica y Coagulopatía Microangiopática (PTT/SHU vs CID vs Sepsis)",
+      "description_es": "Panel hematológico de emergencia UCI: separa PTT (coagulograma NORMAL + esquistocitos + NO plaquetas -> PEX STAT!) de CID (TP prolongado + fibrinógeno bajo -> tratar foco + Crioprecipitado!).",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "ttp_hus_microangiopathy",
+        "disseminated_intravascular_coagulation",
+        "sepsis_septic_shock"
+      ],
+      "cant_miss_disease_ids": [
+        "ttp_hus_microangiopathy",
+        "disseminated_intravascular_coagulation",
+        "sepsis_septic_shock"
+      ],
+      "other_causes_prior_weight": 0.2,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "sepsis_septic_shock",
+            "disseminated_intravascular_coagulation"
+          ],
+          "clinical_note_es": "La sepsis es el principal detonante de CID -> erradicar el foco séptico es el tratamiento definitivo de la CID."
+        }
+      ],
+      "shared_concept_mappings": []
+    },
+    "acute_ophthalmic_red_eye_blindness_panel": {
+      "syndrome_id": "acute_ophthalmic_red_eye_blindness_panel",
+      "name_es": "Emergencia Oftalmológica con Riesgo de Ceguera (Glaucoma Agudo de Ángulo Cerrado vs Celulitis Orbitaria vs Arteritis Temporal)",
+      "description_es": "Panel oftalmológico/neuro-oftalmológico de guardia: protege la visión separando hipertensión ocular aguda (PIO >40 + pupila fija -> Acetazolamida/Timolol STAT), infección post-septal (proptosis/oftalmoplejía -> Vanco+Ceftriaxona STAT) e isquemia óptica arterítica (ACG >50a -> Metilprednisolona STAT).",
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "acute_angle_closure_glaucoma",
+        "orbital_cellulitis",
+        "giant_cell_arteritis"
+      ],
+      "cant_miss_disease_ids": [
+        "acute_angle_closure_glaucoma",
+        "orbital_cellulitis",
+        "giant_cell_arteritis"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [],
       "shared_concept_mappings": []
     }
   }

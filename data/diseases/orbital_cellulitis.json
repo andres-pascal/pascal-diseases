@@ -1,0 +1,781 @@
+{
+  "id": "orbital_cellulitis",
+  "name_es": "Celulitis Orbitaria Post-Septal (Estadificación Chandler)",
+  "name_en": "Post-Septal Orbital Cellulitis (Chandler Staging)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "9A21",
+      "title_es": "Celulitis orbitaria",
+      "title_en": "Orbital cellulitis",
+      "chapter_code": "09",
+      "chapter_name_es": "Enfermedades del sistema visual",
+      "foundation_uri": "http://id.who.int/icd/entity/1378903130"
+    },
+    "cross_maps": {
+      "icd10": [
+        "H05.01"
+      ],
+      "snomed_ct": [
+        "231821000"
+      ],
+      "mondo": [
+        "MONDO:0001053"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009916"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Celulitis orbitaria",
+      "Celulitis post-septal",
+      "Absceso subperióstico orbitario"
+    ],
+    "synonyms_en": [
+      "Orbital cellulitis",
+      "Post-septal cellulitis"
+    ],
+    "specialties": [
+      "Oftalmología",
+      "Otorrinolaringología",
+      "Infectología",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "Visual / Infeccioso / ORL"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección bacteriana grave de los tejidos blandos **POSTERIORES AL SEPTUM ORBITARIO** (90% secundaria a **sinusitis etmoidal aguda**; *S. aureus*/SAMR, *Streptococcus* spp., anaerobios — Revisión *Survey of Ophthalmology* 2018, Tsirouki et al.). **CLAVE SEMIOLÓGICA SALVAVIDAS (Diferenciación Celulitis Orbitaria vs Preseptal benigna):** la presencia de CUALQUIERA de los **4 SIGNOS ORBITARIOS** descarta preseptal simple y exige **HOSPITALIZACIÓN + ANTIBIÓTICOS IV STAT + TC DE ÓRBITAS Y SENOS PARANASALES CON CONTRASTE**: 1) **Oftalmoplejía / dolor intenso a los movimientos oculares**; 2) **Proptosis (exoftalmos)**; 3) **Disminución de agudeza visual o Defecto Pupilar Aferente Relativo (DPAR)**; 4) **Quemosis conjuntival severa**! **TRATAMIENTO EMPÍRICO IV INMEDIATO:** **Vancomicina IV** (cubre SAMR!) + **Ceftriaxona 2 g IV** (o Ampicilina-Sulbactam) + **Metronidazol IV** (si sospecha odontógena/anaerobios/intracraneal) + interconsulta urgente de **Oftalmología y ORL** para drenaje quirúrgico si absceso subperióstico (Chandler III) o deterioro visual! Riesgo sin tratamiento rápido: ceguera irreversible, **trombosis del seno cavernoso** y meningitis/absceso cerebral!",
+    "fisiopatologia_esencial": "Propagación contigua de bacterias desde el seno etmoidal a través de la delgada lámina papirácea hacia el espacio orbitario post-septal -> edema, compresión del nervio óptico, absceso subperióstico/orbitario y propagación retrógrada por venas oftálmicas sin válvulas hacia el seno cavernoso.",
+    "epidemiologia_clave": "Más frecuente en niños y adolescentes (sinusitis etmoidal), pero potencialmente más agresiva/polimicrobiana en adultos e inmunosuprimidos (descartar Mucormicosis en cetoacidosis diabética!).",
+    "factores_de_riesgo": [
+      "Sinusitis etmoidal aguda (causa en ~80–90% de casos)",
+      "Trauma orbitario/fractura, infección dental maxilar, cirugía ocular reciente y diabetes/cetoacidosis (pensar en Mucormicosis si escara nasal negra!)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Tsirouki 2018: ¡JAMÁS dar de alta con Amoxicilina oral a un paciente con edema palpebral si tiene dolor al mover el ojo, diplopía, proptosis o baja de visión -> eso es CELULITIS ORBITARIA hasta demostrar lo contrario con TC!",
+      "En pacientes con Cetoacidosis Diabética o neutropenia febril + celulitis orbitaria rápidamente progresiva + escara necrótica nasal/palatina -> sospechar MUCORMICOSIS RINO-ORBITO-CEREBRAL (Anfotericina B liposomal + desbridamiento STAT)!",
+      "Indicaciones de drenaje quirúrgico ORL/Oftalmológico inmediato: pérdida de visión/DPAR, absceso subperióstico grande o ausencia de mejoría tras 24–48 h de antibióticos IV!"
+    ],
+    "trampas_diagnosticas": [
+      "Confundir celulitis orbitaria con celulitis preseptal y enviar a casa con antibiótico oral -> progresa en 24–48 h a ceguera permanente o trombosis del seno cavernoso!",
+      "Administrar corticoides sistémicos ANTES de cubrir empíricamente con antibióticos IV y excluir infección fúngica (mucormicosis)!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_angle_closure_glaucoma",
+        "icd11_code": "9C61",
+        "name_es": "Glaucoma Agudo de Ángulo Cerrado",
+        "distinguishing_clue": "PIO >40 mmHg con pupila midriática fija y córnea opaca, sin proptosis ni sinusitis etmoidal purulenta."
+      },
+      {
+        "disease_id": "acute_bacterial_meningitis",
+        "icd11_code": "1C11",
+        "name_es": "Meningitis Bacteriana / Trombosis Seno Cavernoso",
+        "distinguishing_clue": "Puede aparecer como complicación intracraneal directa si aparece rigidez de nuca o parálisis craneales bilaterales!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "orb_painful_ophthalmoplegia_restricted_eom_diplopia",
+      "name": "Oftalmoplejía dolorosa: dolor marcado al mover los ojos, limitación de los movimientos extraoculares y/o diplopía (signo post-septal cardinal!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000597",
+      "snomed_ct": "231821000",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 38.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "orb_eom",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "narrative_phrases_es": [
+        "celulitis orbitaria",
+        "dolor al mover el ojo con edema palpebral",
+        "oftalmoplejia dolorosa y diplopia"
+      ],
+      "clinical_pearl": "Diferencia inmediatamente celulitis orbitaria (post-septal) de preseptal benigna!"
+    },
+    {
+      "id": "orb_proptosis_chemosis_visual_loss_or_rapd",
+      "name": "Proptosis (exoftalmos unilateral), quemosis conjuntival intensa y/o disminución de la agudeza visual / Defecto Pupilar Aferente Relativo (DPAR — emergencia óptica!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000520",
+      "snomed_ct": "231821000",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "orb_prop",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "narrative_phrases_es": [
+        "proptosis con ojo rojo y perdida visual",
+        "exoftalmos y quemosis celulitis orbitaria"
+      ],
+      "clinical_pearl": "El DPAR o pérdida de visión exige descompresión quirúrgica de emergencia!"
+    },
+    {
+      "id": "orb_periorbital_erythema_edema_plus_acute_sinusitis",
+      "name": "Eritema y edema palpebral agudo unilateral intenso asociado a sinusitis aguda (cefalea frontal, rinorrea purulenta) o infección dental maxilar",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0100539",
+      "snomed_ct": "231821000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "orb_sinus",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "narrative_phrases_es": [
+        "edema palpebral severo tras sinusitis"
+      ],
+      "clinical_pearl": "80–90% nacen de una sinusitis etmoidal contigua."
+    },
+    {
+      "id": "orb_bilateral_progression_or_meningismus_cavernous_sinus",
+      "name": "Bandera roja intracraneal: progresión bilateral rápida, parálisis del VI par, cefalea severa o alteración del sensorio (sospecha de Trombosis del Seno Cavernoso!)",
+      "kind": "sign",
+      "frequency": "rare",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "231821000",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.85,
+        "high": 0.98
+      },
+      "independence_group": "orb_cst",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "narrative_phrases_es": [
+        "celulitis orbitaria bilateral trombosis seno cavernoso"
+      ],
+      "clinical_pearl": "Exige Angio-RM/Venografía cerebral urgente y UCI!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Tsirouki 2018: Ante signos post-septales (proptosis/oftalmoplejía/baja visual), iniciar Vancomicina + Ceftriaxona IV STAT sin esperar TC y estadificar con TC contrastada de órbitas!"
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 2.8,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "orb_painful_ophthalmoplegia_restricted_eom_diplopia",
+      "orb_proptosis_chemosis_visual_loss_or_rapd",
+      "orb_bilateral_progression_or_meningismus_cavernous_sinus"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.2,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "orbital_stat_iv_vanco_ceftriaxone_contrast_ct_and_ent_ophtho",
+      "name": "Protocolo STAT Celulitis Orbitaria: 1) Vancomicina IV + Ceftriaxona 2 g IV (+ Metronidazol) ANTES de imagen -> 2) TC de Órbitas y Senos Paranasales con Contraste (Chandler) -> 3) Oftalmología + ORL URGENTE si DPAR o absceso!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "orb_painful_ophthalmoplegia_restricted_eom_diplopia",
+        "orb_proptosis_chemosis_visual_loss_or_rapd",
+        "orb_bilateral_progression_or_meningismus_cavernous_sinus"
+      ],
+      "reason_es": "Previene ceguera irreversible por neuropatía óptica compresiva, trombosis del seno cavernoso y meningitis!",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "orbital_sinus_ct_with_contrast_chandler",
+      "name": "TC de Órbitas y Senos Paranasales con Contraste IV (Estadificación de Chandler II–V: infiltración post-septal, absceso subperióstico/orbitario — Estándar de Oro!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma extensión post-septal vs preseptal, detecta absceso subperióstico drenable y evalúa seno cavernoso.",
+      "expected_findings": "Infiltración grasa post-septal, engrosamiento de músculos extraoculares o colección/absceso subperióstico junto a etmoiditis.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "orb_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ORBITAL_CELLULITIS_SURV_2018"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC con contraste: celulitis post-septal / absceso subperióstico orbitario (Chandler II–IV)",
+          "phrases": [
+            "tc confirma celulitis orbitaria post septal",
+            "absceso subperiostico en tc orbitaria"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC sin infiltración post-septal (limitada a celulitis preseptal)",
+          "phrases": [
+            "tc muestra solo celulitis preseptal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbital_ophthalmology_visual_acuity_rapd_pupils_exam",
+      "name": "Examen Oftalmológico Completo Urgente (Agudeza visual, reflejos pupilares/DPAR, visión cromática rojo y motilidad ocular)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica compromiso del nervio óptico (indicación de drenaje quirúrgico de emergencia!).",
+      "expected_findings": "DPAR positivo, pérdida de visión cromática o restricción severa de la motilidad ocular.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "loinc_code": "28615-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "orb_oph",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ORBITAL_CELLULITIS_SURV_2018"
+      ]
+    },
+    {
+      "id": "orbital_blood_cultures_cbc_crp_and_renal_panel",
+      "name": "Hemocultivos (2 sets previos a ATB sin retrasarlos), Hemograma, PCR y Creatinina/TFG (ajuste Vancomicina)",
+      "category": "microbiology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica bacteriemia y monitoriza función renal bajo Vancomicina IV.",
+      "expected_findings": "Leucocitosis, PCR elevada y TFG basal.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tsirouki_SurvOphthalmol_Orbital_2018",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "orb_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ORBITAL_CELLULITIS_SURV_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "chandler_orbital_cellulitis_criteria",
+      "name": "Criterios Diagnósticos y Estadificación de Chandler (Celulitis Orbitaria)",
+      "source_guideline_ref": "ORBITAL_CELLULITIS_SURV_2018",
+      "criteria_type": "additive_score",
+      "summary": "Signos post-septales (oftalmoplejía/proptosis/DPAR) + TC con contraste -> Vancomicina + Ceftriaxona IV STAT + Cirugía si absceso/DPAR.",
+      "items": [
+        {
+          "id": "orb_c_signs",
+          "label": "Signos post-septales presentes (oftalmoplejía dolorosa, proptosis, quemosis o baja visual/DPAR) (+2 pts)",
+          "group": "orb",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "orb_painful_ophthalmoplegia_restricted_eom_diplopia",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "orb_proptosis_chemosis_visual_loss_or_rapd",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "orb_painful_ophthalmoplegia_restricted_eom_diplopia",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "orb_c_ct",
+          "label": "TC de Órbitas con contraste confirma compromiso post-septal / absceso (Chandler II–V) (+2 pts)",
+          "group": "orb",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "orbital_sinus_ct_with_contrast_chandler",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "orbital_sinus_ct_with_contrast_chandler",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ORBITAL_CELLULITIS_CONFIRMED",
+          "label": "Celulitis Orbitaria Confirmada (4 pts) — Vancomicina + Ceftriaxona IV STAT + Oftalmo/ORL",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Hospitalizar con ATB IV de amplio espectro y evaluar drenaje quirúrgico."
+        },
+        {
+          "classification": "ORBITAL_CELLULITIS_SUSPECTED",
+          "label": "Alta sospecha Post-Septal (2–3 pts) — Iniciar ATB IV STAT y realizar TC de Órbitas urgente",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "No dar alta con terapia oral hasta descartar compromiso post-septal en TC."
+        },
+        {
+          "classification": "PRESEPTAL_OR_UNLIKELY",
+          "label": "Celulitis orbitaria improbable (0–1 pt) — Evaluar celulitis preseptal o conjuntivitis",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Vigilar signos de alarma post-septales en 24 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Compresión del nervio óptico (ceguera permanente), absceso subperióstico/orbitario, trombosis séptica del seno cavernoso, meningitis y muerte.",
+    "expected_course_treated": "Estabilización visual y disminución del edema/oftalmoplejía en 24–48 h de ATB IV (más drenaje endoscópico si absceso grande); completar 2–3 semanas totales (IV -> VO).",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Agudeza visual estable/mejorando, descenso de fiebre/eritema y mayor rango de motilidad ocular.",
+        "action_if_no_response": "Drenaje quirúrgico urgente por ORL/Oftalmología y repetir TC/RM para descartar absceso creciente o trombosis seno cavernoso!"
+      },
+      {
+        "timeframe": "5–7 días",
+        "expected_markers": "Afebril >=48 h y resolución sustancial de proptosis/edema -> transición a antibiótico oral dirigido hasta completar 14–21 d.",
+        "action_if_no_response": "Re-evaluar microbiología (SAMR/anaerobios/hongos) y adherencia."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Chandler II (Celulitis orbitaria difusa)",
+      "Chandler III (Absceso subperióstico)",
+      "Chandler IV (Absceso orbitario)",
+      "Chandler V (Trombosis del seno cavernoso)"
+    ],
+    "complications": [
+      {
+        "name": "Ceguera irreversible por neuropatía óptica isquémica/compresiva",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Evaluar agudeza visual y DPAR cada 4–6 h en las primeras 48 h!"
+      },
+      {
+        "name": "Trombosis del seno cavernoso, empiema subdural y meningitis",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Compromiso contralateral, rigidez de nuca o parálisis III/IV/VI -> RM cerebral STAT!"
+      }
+    ],
+    "prognosis": "Excelente preservación visual si se inician antibióticos IV y drenaje quirúrgico oportuno antes del daño óptico.",
+    "escalation_or_hospitalization_criteria": [
+      "HOSPITALIZACIÓN OBLIGATORIA en el 100% de los casos de celulitis orbitaria post-septal"
+    ],
+    "follow_up_and_monitoring": "Agudeza visual, pupilas (DPAR) y motilidad ocular seriadas cada 4–6 h durante las primeras 48 h; niveles valle/AUC de Vancomicina."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "orbital_cellulitis_iv_empiric_vanco_ceftriaxone",
+      "scenario_label": "Celulitis Orbitaria — Vancomicina + Ceftriaxona (+ Metronidazol) IV STAT + Drenaje si Absceso",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos y niños con celulitis orbitaria post-septal",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "orbital_1L_vancomycin_plus_ceftriaxone_iv",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Empírica IV STAT: Vancomicina 15–20 mg/kg IV c/8–12 h (cubre SAMR!) + Ceftriaxona 2 g IV c/12–24 h (cubre *Streptococcus*/*H. influenzae* y penetra SNC!)",
+          "selection_criteria": "Cobertura empírica inicial inmediata en todo paciente hospitalizado con celulitis orbitaria (añadir Metronidazol 500 mg IV c/8 h si origen odontógeno, adulto o extensión intracraneal).",
+          "non_pharmacological_measures": [
+            "Evaluación urgente conjunta Oftalmología + ORL para drenaje quirúrgico si DPAR, deterioro visual o absceso subperióstico grande",
+            "Cabecera elevada 30° y descongestionante nasal breve (oximetazolina <=3 d)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ORBITAL_CELLULITIS_SURV_2018",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Antibioticoterapia IV de amplio espectro cubriendo SAMR, estreptococos y anaerobios de forma inmediata."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina IV (Cobertura SAMR — AUC/MIC guiado)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glicopéptido bactericida anti-SAMR",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25 mg/kg IV dosis de carga STAT",
+                "maintenance_dose": "15–20 mg/kg IV cada 8–12 h ajustado por TFG/AUC durante fase IV",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "IV hasta mejoría franca -> completar 14–21 d VO"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo por TFG y monitorizar AUC/creatinina (evitar AINEs!).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar nefrotoxicidad.",
+                  "pregnancy_lactation": "Seguro si beneficio vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria, AUC Vancomicina, agudeza visual"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "orbital_1L_vancomycin",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ceftriaxona IV (2 g — excelente penetración SNC/senos)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación IV",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "2 g IV cada 12–24 horas",
+                "route": "iv",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "Hasta transición oral tras mejoría clínica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal mayor.",
+                  "hepatic": "Precaución biliar.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Agudeza visual, fiebre, PCR"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "orbital_1L_ceftriaxone",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "orbital_2L_add_metronidazole_anaerobes_or_stepdown",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Cobertura Anaerobia (adultos, absceso o foco odontógeno/intracraneal): Añadir Metronidazol 500 mg IV c/8 h",
+          "selection_criteria": "Imprescindible en adultos con sinusitis crónica, infección odontógena o absceso subperióstico/intracraneal.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ORBITAL_CELLULITIS_SURV_2018",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cobertura anaerobia esencial en adultos y abscesos orbitarios/intracraneales."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metronidazol IV (Cobertura Anaerobia + SNC)",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol bactericida anaerobio",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mg IV STAT",
+                "maintenance_dose": "500 mg IV cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir 50% en cirrosis grave.",
+                  "elderly_frail": "Vigilar neurotoxicidad prolongada.",
+                  "pregnancy_lactation": "Seguro tras 1T si indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Mejoría clínica, interacción Warfarina!"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "orbital_2L_metronidazole",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.025
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ORBITAL_ORAL_AMOXICILLIN_MONOTHERAPY_INADEQUATE_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amoxicillin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01CA04"
+      ],
+      "trigger_rx_tags": [
+        "PENICILLIN"
+      ],
+      "message": "ALERTA CRÍTICA en Celulitis Orbitaria Post-Septal: la monoterapia ambulatoria con Amoxicilina oral NO cubre SAMR ni penetra adecuadamente el absceso orbitario -> riesgo de ceguera y trombosis del seno cavernoso (hospitalizar con Vancomicina + Ceftriaxona IV STAT)!",
+      "guideline_ref": "ORBITAL_CELLULITIS_SURV_2018"
+    },
+    {
+      "id": "DXGR_ORBITAL_NSAIDS_VANCOMYCIN_NEPHROTOXICITY_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Precaución PASCAL-Rx bajo Vancomicina IV: los AINEs (ibuprofeno) potencian la nefrotoxicidad aguda de Vancomicina -> usar Paracetamol para dolor/fiebre!",
+      "guideline_ref": "ORBITAL_CELLULITIS_SURV_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ORBITAL_CELLULITIS_SURV_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "29248536",
+      "note": "Tsirouki et al. Orbital Cellulitis (Survey of Ophthalmology 2018)"
+    },
+    {
+      "type": "ICD11",
+      "id": "9A21"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b7b77f4f03d6d8ca",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

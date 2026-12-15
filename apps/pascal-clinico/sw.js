@@ -5,13 +5,13 @@
  * Returns structured JSON 503 (never HTML!) when a /data/* or .json request fails offline.
  */
 
-const CACHE_NAME = "pascal-clinico-v3.5.0-63L4";
+const CACHE_NAME = "pascal-clinico-v4.0.0-108L4";
 
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=3.5.0",
-  "./app.js?v=3.5.0",
+  "./styles.css?v=4.0.0",
+  "./app.js?v=4.0.0",
   "./pascal_mascot.js",
   "./manifest.json",
   "./icons/pascal-icon.svg",

@@ -1,0 +1,829 @@
+{
+  "id": "ttp_hus_microangiopathy",
+  "name_es": "Púrpura Trombocitopénica Trombótica (PTT) y Microangiopatía Trombótica (ISTH 2020)",
+  "name_en": "Thrombotic Thrombocytopenic Purpura — TTP / TMA (ISTH 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "3B64.14",
+      "title_es": "Púrpura trombocitopénica trombótica",
+      "title_en": "Thrombotic thrombocytopenic purpura",
+      "chapter_code": "03",
+      "chapter_name_es": "Enfermedades de la sangre o de los órganos hematopoyéticos",
+      "foundation_uri": "http://id.who.int/icd/entity/1386242248"
+    },
+    "cross_maps": {
+      "icd10": [
+        "M31.1"
+      ],
+      "snomed_ct": [
+        "78129009"
+      ],
+      "mondo": [
+        "MONDO:0019340"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011697"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "PTT",
+      "Púrpura trombocitopénica trombótica",
+      "Microangiopatía trombótica",
+      "SHU"
+    ],
+    "synonyms_en": [
+      "TTP",
+      "Thrombotic thrombocytopenic purpura",
+      "TMA"
+    ],
+    "specialties": [
+      "Hematología",
+      "Medicina Intensiva",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "Hematológico / Vascular"
+    ],
+    "etiology_category": "autoimmune_inflammatory",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia hematológica mortal caracterizada por anemia hemolítica microangiopática (AHMA: esquistocitos >=1% en frotis, LDH muy elevada, haptoglobina indetectable, Coombs directo NEGATIVO!) + trombocitopenia severa (`<30,000/µL`) con TP/TTPa/fibrinógeno NORMALES causada por deficiencia grave de la proteasa ADAMTS13 (`<10%`; Guía ISTH 2020 — Zheng et al.). ¡NUNCA ESPERAR LA PÉNTADA CLÁSICA (presente en <10% de casos) NI EL RESULTADO DE ADAMTS13 PARA TRATAR! Score **PLASMIC >=6/7** identifica probabilidad >90% de deficiencia severa de ADAMTS13! MANEJO SALVAVIDAS INMEDIATO (ISTH 2020, Strong): **RECAMBIO PLASMÁTICO TERAPÉUTICO (PLASMAFÉRESIS / PEX) URGENTE** (extraer muestra de ADAMTS13 ANTES del primer plasma!) + **CORTICOIDES EN ALTAS DOSIS** (Metilprednisolona 1 g IV/d x 3 d o Prednisona 1 mg/kg/d) + añadir **Rituximab** y **Caplacizumab** (anticuerpo anti-vWF)! Mortalidad sin PEX: ~90%; con PEX inmediato: <10–15%! REGLA MORTAL DE SEGURIDAD: **¡EVITAR TRANSFUSIÓN PROFILÁCTICA DE PLAQUETAS EN PTT!** ('echa gasolina al fuego trombótico microvascular' — precipita ACV e IAM fatales; solo en hemorragia letal inminente!).",
+    "fisiopatologia_esencial": "Autoanticuerpos contra ADAMTS13 impiden clivar multímeros ultralargos del factor von Willebrand -> agregación plaquetaria masiva en arteriolas -> microtrombos ricos en plaquetas -> destrucción mecánica de eritrocitos (esquistocitos) e isquemia cerebral/cardíaca/renal.",
+    "epidemiologia_clave": "Incidencia ~3–6 casos/millón/año; predominio femenino 2:1 (30–50 años); emergencia hematológica de máxima prioridad.",
+    "factores_de_riesgo": [
+      "Enfermedades autoinmunes (LES), embarazo/puerperio, VIH e infecciones",
+      "Fármacos asociados a MAT (inhibidores de calcineurina, quinina, clopidogrel/ticlopidina, gemcitabina)"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ISTH 2020: ¡NO esperes a que vuelva el dosaje de ADAMTS13 (tarda días)! Si hay AHMA + plaquetas <30k + Score PLASMIC >=5–6 -> extraer tubo para ADAMTS13 e iniciar PLASMAFÉRESIS + Metilprednisolona INMEDIATAMENTE (si se retrasa >4–6 h, infundir PFC puente mientras llega el equipo de aféresis!).",
+      "Pedir Troponina y ECG en TODA PTT: la isquemia miocárdica silente es la principal causa de muerte súbita intrahospitalaria!",
+      "Diferenciar PTT de SHU típico (diarrea sanguinolenta por E. coli O157:H7 — donde NO dar antibióticos!) y de CID (donde TP/INR están prolongados y fibrinógeno está bajo!)."
+    ],
+    "trampas_diagnosticas": [
+      "Transfundir plaquetas de rutina en un paciente con PTT y 8,000 plaquetas SIN sangrado mayor -> desencadena trombosis cerebral/coronaria mortal!",
+      "Esperar la péntada clásica (fiebre + fallo renal + neuro + anemia + plaquetas): aparece en <10% y retrasar el diagnóstico cuesta la vida!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "disseminated_intravascular_coagulation",
+        "icd11_code": "3B20",
+        "name_es": "Coagulación Intravascular Diseminada (CID)",
+        "distinguishing_clue": "La CID presenta TP/TTPa prolongados y fibrinógeno bajo, mientras que la PTT tiene coagulograma basal NORMAL!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia",
+      "name": "Anemia hemolítica microangiopática (esquistocitos >=1%, LDH muy alta, haptoglobina indetectable, Coombs directo NEGATIVO) + Trombocitopenia severa (<30,000/µL) con INR normal",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001937",
+      "snomed_ct": "78129009",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "ttp_maha",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "narrative_phrases_es": [
+        "purpura trombocitopenica trombotica",
+        "esquistocitos con plaquetas muy bajas y coombs negativo",
+        "anemia hemolitica microangiopatica",
+        "sospecha de ptt"
+      ],
+      "clinical_pearl": "Esta díada con coagulograma normal es suficiente para activar plasmaféresis urgente!"
+    },
+    {
+      "id": "ttp_fluctuating_neuro_deficits_headache_confusion_seizure",
+      "name": "Síntomas neurológicos agudos o fluctuantes: cefalea intensa, confusión, afasia transitoria, déficit focal, visión borrosa o convulsiones",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "78129009",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ttp_neuro",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "narrative_phrases_es": [
+        "trombocitopenia con confusion y esquistocitos",
+        "deficit neurologico fluctuante ptt"
+      ],
+      "clinical_pearl": "Refleja microtrombos cerebrales reversibles si se inicia PEX sin demora."
+    },
+    {
+      "id": "ttp_petechiae_purpura_gi_pain_or_cardiac_ischemia",
+      "name": "Petequias/equimosis mucocutáneas, dolor abdominal/náuseas o elevación de troponina (isquemia miocárdica silente por microtrombos)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000967",
+      "snomed_ct": "78129009",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ttp_card",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "narrative_phrases_es": [
+        "petequias con anemia hemolitica",
+        "ptt con troponina elevada"
+      ],
+      "clinical_pearl": "Medir troponina basal a todos los pacientes con MAT sospechada."
+    },
+    {
+      "id": "ttp_mild_renal_dysfunction_cr_lt_2_without_dic",
+      "name": "Función renal conservada o elevación leve (Creatinina <2.0 mg/dL — típico de PTT vs SHU donde predomina LRA grave!) sin coagulopatía de consumo",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001937",
+      "snomed_ct": "78129009",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "ttp_ren",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "narrative_phrases_es": [
+        "creatinina menor de 2 con esquistocitos y trombocitopenia"
+      ],
+      "clinical_pearl": "Creatinina <2.0 mg/dL + plaquetas <30k suman puntos clave en el Score PLASMIC."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "ISTH 2020: Ante PLASMIC >=5–6 (o AHMA + plaquetas <30k), iniciar PEX + Corticoides EMPÍRICOS sin esperar resultado de ADAMTS13!"
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 99.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.2,
+      "icu": 3.8,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia",
+      "ttp_fluctuating_neuro_deficits_headache_confusion_seizure"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ttp_stat_urgent_plasma_exchange_steroids_and_avoid_platelets",
+      "name": "Protocolo STAT PTT (ISTH 2020): 1) Extraer ADAMTS13 ANTES de transfundir -> 2) Iniciar PLASMAFÉRESIS (PEX) URGENTE (o PFC puente si demora!) + Metilprednisolona IV -> 3) ¡NO TRANSFUNDIR PLAQUETAS salvo hemorragia letal!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia",
+        "ttp_fluctuating_neuro_deficits_headache_confusion_seizure"
+      ],
+      "reason_es": "ISTH 2020: el recambio plasmático urgente reduce la mortalidad de ~90% a <15% y evitar plaquetas previene trombosis cerebral/coronaria fatal.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "plasmic_score_ttp",
+      "name": "Score PLASMIC (0–7 pts: Plaquetas <30k, Hemólisis, No cáncer, No trasplante, VCM <90, INR <1.5, Cr <2.0 — >=6 pts = Alto riesgo ADAMTS13 <10%!)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estratifica probabilidad inmediata de deficiencia severa de ADAMTS13 mientras llega el ensayo confirmatorio.",
+      "expected_findings": "PLASMIC 6–7 puntos predice ADAMTS13 <10% con ~75–90% de probabilidad.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.15
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": false,
+      "strata": [
+        {
+          "stratum_id": "plasmic_0_to_4_low",
+          "label": "PLASMIC 0–4 puntos (Bajo riesgo PTT -> buscar SHU, CID, sepsis o fármacos)",
+          "numeric_min": 0.0,
+          "numeric_max": 5.0,
+          "sslr": {
+            "low": 0.02,
+            "high": 0.1
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "plasmic_5_intermediate",
+          "label": "PLASMIC 5 puntos (Riesgo intermedio -> PEX urgente y esperar ADAMTS13)",
+          "numeric_min": 5.0,
+          "numeric_max": 6.0,
+          "sslr": {
+            "low": 0.6,
+            "high": 1.8
+          },
+          "p_given_disease": 0.16,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "plasmic_6_to_7_high",
+          "label": "PLASMIC 6–7 puntos (Alto riesgo PTT -> PEX + Corticoides STAT!)",
+          "numeric_min": 6.0,
+          "numeric_max": 8.0,
+          "sslr": {
+            "low": 10.0,
+            "high": 30.0
+          },
+          "p_given_disease": 0.8,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "777-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ttp_plasmic",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ISTH_TTP_2020"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Score PLASMIC",
+          "unit": " pts",
+          "prefix_re": "(?:score\\s+plasmic|plasmic)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "id": "adamts13_activity_lt_10_pct_and_inhibitor",
+      "name": "Actividad de ADAMTS13 <10% (+ Inhibidor/Autoanticuerpos anti-ADAMTS13 — Estándar de Oro Confirmatorio ISTH; extraer ANTES de PEX!)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma definitivamente PTT inmune y guía continuación de PEX, Rituximab y Caplacizumab.",
+      "expected_findings": "Actividad de ADAMTS13 <10% es diagnóstica de PTT.",
+      "lr_pos": {
+        "low": 80.0,
+        "high": 200.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.06
+      },
+      "result_mode": "binary",
+      "loinc_code": "53622-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ttp_adamts",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ISTH_TTP_2020"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.99,
+        "high": 0.998
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Actividad ADAMTS13 <10% con autoanticuerpo positivo (PTT confirmada)",
+          "phrases": [
+            "adamts13 menor de 10",
+            "deficiencia severa adamts13",
+            "ptt confirmada"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Actividad ADAMTS13 >20% (descarta PTT -> evaluar SHU atípico/CID)",
+          "phrases": [
+            "adamts13 normal",
+            "adamts13 mayor de 20"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peripheral_smear_schistocytes_coombs_neg_ldh_haptoglobin",
+      "name": "Frotis Periférico (>=1% esquistocitos) + Coombs Directo NEGATIVO + LDH >500 + Haptoglobina indetectable + Troponina",
+      "category": "pathology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Confirma AHMA no inmune inmediatamente en urgencias para decidir inicio de PEX en minutos.",
+      "expected_findings": "Esquistocitos >=1% + hemólisis intravascular + Coombs negativo.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "58407-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Zheng_JTH_ISTH_TTP_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ttp_smear",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ISTH_TTP_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "isth_2020_ttp_criteria",
+      "name": "Criterios Diagnósticos y de Acción Urgente en PTT (ISTH 2020)",
+      "source_guideline_ref": "ISTH_TTP_2020",
+      "criteria_type": "additive_score",
+      "summary": "AHMA + Trombocitopenia (<30k) + PLASMIC >=5–6 -> PEX + Corticoides STAT; ADAMTS13 <10% confirma PTT.",
+      "items": [
+        {
+          "id": "ttp_c_maha",
+          "label": "AHMA (esquistocitos/Coombs-) + Trombocitopenia severa (+2 pts)",
+          "group": "ttp",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "peripheral_smear_schistocytes_coombs_neg_ldh_haptoglobin",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "ttp_c_plasmic_adamts",
+          "label": "Score PLASMIC >=6 o ADAMTS13 <10% (+2 pts)",
+          "group": "ttp",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "plasmic_score_ttp",
+                  "values": [
+                    "plasmic_6_to_7_high"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "adamts13_activity_lt_10_pct_and_inhibitor",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "adamts13_activity_lt_10_pct_and_inhibitor",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TTP_HIGH_OR_CONFIRMED",
+          "label": "PTT Confirmada / Alta Probabilidad (4 pts) — PEX Diario + Corticoides + Rituximab/Caplacizumab",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "PEX urgente + Metilprednisolona IV; NO transfundir plaquetas profilácticas!"
+        },
+        {
+          "classification": "TMA_WORKUP",
+          "label": "MAT en estudio (2–3 pts) — Completar PLASMIC y ADAMTS13 urgente",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evaluar SHU atípico (complemento/eculizumab), CID o hipertensión maligna."
+        },
+        {
+          "classification": "TTP_UNLIKELY",
+          "label": "PTT improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Descartar otras causas de trombocitopenia."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad ~90% por microtrombosis masiva cerebral y miocárdica en días.",
+    "expected_course_treated": "Con PEX diario + corticoides + Rituximab/Caplacizumab, normalización plaquetaria (>150k) en 3–7 días y sobrevida >85–95%.",
+    "response_milestones": [
+      {
+        "timeframe": "3–5 días de PEX diario",
+        "expected_markers": "Ascenso progresivo de plaquetas (>150,000/µL x 2 días consecutivos) y descenso rápido de LDH.",
+        "action_if_no_response": "Intensificar inmunosupresión (Rituximab/Caplacizumab) y evaluar PEX 2 veces/día en PTT refractaria."
+      },
+      {
+        "timeframe": "Post-remisión (mensual)",
+        "expected_markers": "Recuperación de actividad ADAMTS13 >20% para prevenir recaídas (frecuentes en primeros 1–2 años!).",
+        "action_if_no_response": "Rituximab profiláctico preventivo si ADAMTS13 cae <10–20% en seguimiento."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "PTT inmune adquirida (aTTP — 95%)",
+      "PTT congénita (cTTP — mutación ADAMTS13)",
+      "SHU típico (STEC) / SHU atípico mediado por complemento"
+    ],
+    "complications": [
+      {
+        "name": "Infarto agudo de miocardio y muerte súbita arrítmica por microtrombos coronarios",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Monitorización telemetría UCI y troponina seriada obligatorias!"
+      },
+      {
+        "name": "Empeoramiento trombótico catastrófico post-transfusión de plaquetas",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "¡Contraindicada transfusión profiláctica de plaquetas en PTT!"
+      }
+    ],
+    "prognosis": "Sobrevida >85–95% con PEX + inmunosupresión temprana; vigilar recaídas midiendo ADAMTS13.",
+    "escalation_or_hospitalization_criteria": [
+      "Hospitalización inmediata en UCI con capacidad de aféresis 24/7 (traslado urgente si el centro no dispone de PEX — iniciar PFC puente!)"
+    ],
+    "follow_up_and_monitoring": "Plaquetas, LDH y troponina diarias durante fase aguda; ADAMTS13 trimestral tras remisión."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ttp_isth_2020_pex_steroids_rituximab",
+      "scenario_label": "PTT Aguda — Plasmaféresis (PEX) + Corticoides Altas Dosis + Rituximab/Caplacizumab (ISTH 2020)",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con PTT inmune sospechada (PLASMIC >=5–6) o confirmada",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ttp_1L_pex_plus_high_dose_corticosteroids",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (ISTH 2020 Strong): Recambio Plasmático Diario (1–1.5 volúmenes plasmáticos con PFC) + Metilprednisolona 1 g IV/d x 3 d (luego Prednisona 1 mg/kg/d)",
+          "selection_criteria": "Iniciar de inmediato ante sospecha clínica/PLASMIC alta tras extraer muestra basal de ADAMTS13.",
+          "non_pharmacological_measures": [
+            "Colocación de catéter venoso central de aféresis por operador experto (sin transfusión profiláctica de plaquetas!)",
+            "Monitorización cardíaca UCI y suplementación con Ácido Fólico"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ISTH_TTP_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Recomendación fuerte a favor de añadir glucocorticoides al recambio plasmático terapéutico en episodio agudo de PTT inmune."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Plasma Fresco Congelado para Recambio Plasmático (PEX)",
+              "inn_en": "fresh_frozen_plasma_pex",
+              "drug_class": "Recambio plasmático terapéutico (repone ADAMTS13 y remueve autoanticuerpos)",
+              "rxcui": "237648",
+              "atc": [
+                "B05AX03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1.5 volúmenes plasmáticos IV por aféresis STAT (o PFC 30 mL/kg puente si demora PEX)",
+                "maintenance_dose": "1.0 volumen plasmático/día hasta plaquetas >150k x 2 días consecutivos",
+                "route": "iv",
+                "frequency_label": "Diario (aféresis)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Hasta 2 días después de plaquetas >150k"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Vigilar hipocalcemia por citrato.",
+                  "pregnancy_lactation": "Seguro y salvavidas en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas y LDH diarias, calcio iónico, troponina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ttp_1L_plasma_exchange",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metilprednisolona IV / Prednisona (Inmunosupresión 1.ª línea ISTH)",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Glucocorticoide sistémico altas dosis",
+              "rxcui": "6902",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "1000 mg IV/día x 3 días (después de cada sesión de PEX!)",
+                "maintenance_dose": "Prednisona 1 mg/kg/día VO con descenso gradual tras remisión",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas (post-PEX)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 35,
+                  "label": "3–5 semanas con descenso"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar glucemia.",
+                  "elderly_frail": "Vigilar delirio/glucemia.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Glucemia, PA, recuento plaquetario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ttp_1L_corticosteroid",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ttp_2L_rituximab_and_caplacizumab",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Adición Temprana (ISTH 2020 Conditional): Rituximab 375 mg/m² IV semanal x 4 dosis (previene recaídas!) + Caplacizumab 10 mg SC/d",
+          "selection_criteria": "Recomendado añadir tempranamente (siempre post-PEX del día!) para erradicar clones B anti-ADAMTS13 y acelerar normalización plaquetaria.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ISTH_TTP_2020",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Moderate",
+              "section_or_note": "Rituximab reduce drásticamente las recaídas (tamizar VHB antes!); Caplacizumab acelera recuperación plaquetaria y reduce mortalidad/refractariedad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Rituximab IV (Anti-CD20 — post-PEX!)",
+              "inn_en": "rituximab",
+              "drug_class": "Anticuerpo monoclonal anti-CD20",
+              "rxcui": "121191",
+              "atc": [
+                "L01FA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "375 mg/m² IV tras completar sesión de PEX (tamizar HBsAg/anti-HBc antes!)",
+                "maintenance_dose": "375 mg/m² IV semanal durante 4 semanas",
+                "route": "iv",
+                "frequency_label": "Semanal x 4",
+                "dosing_interval_days": 7.0,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 28,
+                  "label": "4 dosis semanales"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Tamizar VHB obligatoriamente (riesgo de reactivación fulminante!).",
+                  "elderly_frail": "Infusión lenta supervisada.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Serología VHB previa, ADAMTS13, hemograma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 700.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ttp_2L_rituximab",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TTP_NSAIDS_ANTIPLATELETS_SEVERE_THROMBOCYTOPENIA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "clopidogrel",
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "B01AC04",
+        "B01AF"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "ANTIPLATELET",
+        "DOAC"
+      ],
+      "message": "CONTRAINDICADO en PTT aguda (ISTH 2020): Clopidogrel (puede ser incluso el fármaco desencadenante de MAT!), AINEs y DOACs disparan hemorragia severa con plaquetas <30,000/µL -> suspender de inmediato y recordar: ¡NO TRANSFUNDIR PLAQUETAS PROFILÁCTICAS!",
+      "guideline_ref": "ISTH_TTP_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ISTH_TTP_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32914582",
+      "note": "Zheng et al. ISTH Guidelines for Diagnosis and Treatment of TTP (JTH 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "3B64.14"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "95d8902a64249177",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

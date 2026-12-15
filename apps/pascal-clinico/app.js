@@ -397,6 +397,21 @@ const NARRATIVE_EXAMPLES = {
     setting: "emergency",
     text: "Varón de 60 años con quimioterapia hace 10 días, fiebre tras quimioterapia de 38.9 °C y RAN de 120; toma ibuprofeno.",
   },
+  glaucoma: {
+    label: "Ej: Glaucoma Agudo (PIO 62)",
+    setting: "emergency",
+    text: "Mujer de 66 años con dolor ocular intenso con halos y vómitos, pupila midriática fija y córnea opaca y PIO de 62; toma paroxetina y quetiapina.",
+  },
+  ttp: {
+    label: "Ej: PTT Hemato (PLASMIC 7)",
+    setting: "emergency",
+    text: "Mujer de 42 años con esquistocitos con plaquetas muy bajas y Coombs negativo, trombocitopenia con confusión y esquistocitos y score PLASMIC de 7; toma ibuprofeno.",
+  },
+  geriatricFalls: {
+    label: "Ej: Caídas / Beers (TUG 22 s)",
+    setting: "outpatient",
+    text: "Varón de 79 años con caídas recurrentes en adulto mayor, hipotensión ortostática en adulto mayor, polifarmacia con benzodiazepinas y caídas y TUG de 22; toma quetiapina, paroxetina y furosemida.",
+  },
 };
 
 function createEmptyNarrativeOwned() {

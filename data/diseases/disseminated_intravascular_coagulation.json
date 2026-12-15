@@ -1,0 +1,780 @@
+{
+  "id": "disseminated_intravascular_coagulation",
+  "name_es": "Coagulación Intravascular Diseminada — CID (ISTH)",
+  "name_en": "Disseminated Intravascular Coagulation — DIC (ISTH)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "3B20",
+      "title_es": "Coagulación intravascular diseminada",
+      "title_en": "Disseminated intravascular coagulation",
+      "chapter_code": "03",
+      "chapter_name_es": "Enfermedades de la sangre o de los órganos hematopoyéticos",
+      "foundation_uri": "http://id.who.int/icd/entity/1251660855"
+    },
+    "cross_maps": {
+      "icd10": [
+        "D65"
+      ],
+      "snomed_ct": [
+        "67406007"
+      ],
+      "mondo": [
+        "MONDO:0001056"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D004211"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "CID",
+      "Coagulopatía de consumo",
+      "Coagulación intravascular diseminada"
+    ],
+    "synonyms_en": [
+      "DIC",
+      "Disseminated intravascular coagulation"
+    ],
+    "specialties": [
+      "Hematología",
+      "Medicina Intensiva",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "Hematológico / Coagulación"
+    ],
+    "etiology_category": "hematologic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome adquirido secundario a activación sistémica descontrolada de la coagulación que genera simultáneamente trombosis microvascular (fallo multiorgánico) y hemorragia difusa por consumo masivo de plaquetas y factores de coagulación (Guía ISTH 2013 — Wada et al.). REGLA DE ORO DIAGNÓSTICA: ¡La CID NUNCA es una enfermedad primaria — SIEMPRE existe un detonante subyacente (sepsis/shock séptico, trauma grave, complicaciones obstétricas como desprendimiento placentario/embolia amniótica o leucemia promielocítica aguda LPA)! Diagnóstico con Score ISTH de CID manifiesta (`>=5 puntos`: plaquetas bajas + Dímero D marcadamente elevado + TP prolongado + fibrinógeno `<100 mg/dL`). PILAR TERAPÉUTICO #1 (ISTH): ¡TRATAR INMEDIATAMENTE LA CAUSA SUBYACENTE! Transfundir hemoderivados (plaquetas si `<50,000` con sangrado activo o `<10–20k` profiláctico; Crioprecipitado si fibrinógeno `<150 mg/dL` con sangrado; PFC si sangrado + TP/TTPa >1.5x) SOLO cuando haya hemorragia activa o procedimiento invasivo! En CID sin sangrado en UCI: mantener profilaxis antitrombótica (HBPM/HNF)! CONTRAINDICADOS DOACs/Warfarina/AINEs en CID hemorrágica y Ácido Tranexámico en CID séptica/trombótica!",
+    "fisiopatologia_esencial": "Exposición masiva de factor tisular (sepsis/obstetricia/trauma/LPA) -> generación descontrolada de trombina -> microtrombos de fibrina + consumo de plaquetas/fibrinógeno/factores + hiperfibrinólisis secundaria.",
+    "epidemiologia_clave": "Presente en ~30–50% de pacientes con shock séptico en UCI y hasta 10–15% de politraumatismos graves; duplica la mortalidad en sepsis.",
+    "factores_de_riesgo": [
+      "Sepsis / shock séptico (causa más frecuente)",
+      "Complicaciones obstétricas (desprendimiento placentario, preeclampsia/HELLP, embolia amniótica), trauma masivo y LPA (M3)"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ISTH 2013: Un score ISTH >=5 confirma CID manifiesta, pero SIEMPRE repetir el panel en 6–12 h porque la tendencia descendente de plaquetas y fibrinógeno define evolución dinámica!",
+      "En CID con sangrado y fibrinógeno <150 mg/dL (especialmente obstétrica o LPA): reponer FIBRINÓGENO (Crioprecipitado o concentrado de fibrinógeno) de inmediato!",
+      "Diferenciar CID de PTT/SHU y hepatopatía crónica: en PTT el TP/TTPa y el fibrinógeno son NORMALES (a diferencia de la CID donde TP está prolongado y fibrinógeno cae!)."
+    ],
+    "trampas_diagnosticas": [
+      "Transfundir PFC o plaquetas profilácticamente solo por números alterados en CID SIN sangrado: empeora sobrecarga de volumen/TRALI sin mejorar sobrevida!",
+      "Dar Ácido Tranexámico en CID secundaria a sepsis (predominio trombótico) -> precipita necrosis cortical renal e isquemia multiorgánica!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "ttp_hus_microangiopathy",
+        "icd11_code": "3B64.14",
+        "name_es": "Púrpura Trombocitopénica Trombótica (PTT)",
+        "distinguishing_clue": "En PTT el TP, TTPa y fibrinógeno son NORMALES y hay abundantes esquistocitos + hemólisis severa!"
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis / Shock Séptico (causa subyacente)",
+        "distinguishing_clue": "La sepsis es el principal detonante de CID -> tratar el foco séptico es el tratamiento definitivo de la CID!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "dic_mucocutaneous_oozing_venipuncture_bleeding",
+      "name": "Sangrado difuso en sábana por sitios de venopunción, catéteres, mucosas, equimosis extensas o púrpura fulminans en paciente crítico",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001892",
+      "snomed_ct": "67406007",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "dic_bleed",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "narrative_phrases_es": [
+        "coagulacion intravascular diseminada",
+        "sangrado por sitios de puncion",
+        "coagulopatia de consumo",
+        "purpura fulminans"
+      ],
+      "clinical_pearl": "El rezumado persistente por catéteres y venopunciones en sepsis/obstetricia es la pista clínica cardinal."
+    },
+    {
+      "id": "dic_underlying_trigger_sepsis_obstetric_trauma_apl",
+      "name": "Condición desencadenante mayor obligatoria presente: sepsis/shock séptico, complicación obstétrica grave, trauma mayor o malignidad hematológica (LPA)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100806",
+      "snomed_ct": "67406007",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "dic_trig",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "narrative_phrases_es": [
+        "sepsis con coagulopatia",
+        "desprendimiento placentario con sangrado difuso"
+      ],
+      "clinical_pearl": "Sin patología desencadenante subyacente, el score ISTH NO debe aplicarse!"
+    },
+    {
+      "id": "dic_microvascular_thrombosis_acrocyanosis_organ_failure",
+      "name": "Isquemia microvascular: acrocianosis distal, necrosis digital/cutánea o disfunción multiorgánica rápida (LRA, distrés respiratorio, encefalopatía)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001939",
+      "snomed_ct": "67406007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "dic_throm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "narrative_phrases_es": [
+        "acrocianosis y fallo multiorganico por cid",
+        "trombosis microvascular cid"
+      ],
+      "clinical_pearl": "La CID mata tanto por microtrombosis visceral como por hemorragia."
+    },
+    {
+      "id": "dic_consumptive_coagulopathy_falling_platelets_fibrinogen",
+      "name": "Caída aguda de plaquetas (<100,000/µL) asociada a prolongación de TP/INR y consumo de fibrinógeno",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001873",
+      "snomed_ct": "67406007",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "dic_cons",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "narrative_phrases_es": [
+        "trombocitopenia con tp prolongado y fibrinogeno bajo",
+        "plaquetas bajas y dimero d alto"
+      ],
+      "clinical_pearl": "La combinación de TP prolongado + fibrinógeno bajo + Dímero D muy alto distingue CID de PTT."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": true,
+    "rationale": "ISTH 2013: Score ISTH >=5 confirma CID manifiesta; tratar causa detonante de inmediato y reponer hemoderivados guiados por sangrado/fibrinógeno."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.08,
+      "high": 0.2
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 3.0,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "dic_mucocutaneous_oozing_venipuncture_bleeding",
+      "dic_microvascular_thrombosis_acrocyanosis_organ_failure"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "dic_stat_treat_underlying_cause_and_targeted_blood_products",
+      "name": "Protocolo STAT CID (ISTH 2013): 1) Tratar detonante subyacente INMEDIATAMENTE (antibióticos sepsis/control obstétrico/ATRA si LPA) -> 2) Crioprecipitado si Fibrinógeno <150 + sangrado -> 3) Plaquetas si <50k con sangrado activo y PFC si INR >1.5 con hemorragia",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "dic_mucocutaneous_oozing_venipuncture_bleeding",
+        "dic_microvascular_thrombosis_acrocyanosis_organ_failure",
+        "dic_consumptive_coagulopathy_falling_platelets_fibrinogen"
+      ],
+      "reason_es": "ISTH: controlar el foco causal y corregir hipofibrinogenemia hemorrágica revierte la coagulopatía de consumo.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "inr"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "isth_overt_dic_score",
+      "name": "Score ISTH de CID Manifiesta (0–8 pts: Plaquetas + Dímero D + Prolongación TP + Fibrinógeno — >=5 puntos confirma CID manifiesta!)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica la coagulopatía de consumo estandarizada por ISTH y guía reposición y seguimiento seriado.",
+      "expected_findings": "Score ISTH >=5 puntos en presencia de desencadenante compatible confirma CID manifiesta.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "isth_dic_lt_3_unlikely",
+          "label": "ISTH <3 puntos (CID improbable)",
+          "numeric_min": 0.0,
+          "numeric_max": 3.0,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.08
+          },
+          "p_given_disease": 0.03,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "isth_dic_3_to_4_nonovert",
+          "label": "ISTH 3–4 puntos (CID No Manifiesta / Precoz — repetir en 6–12 h!)",
+          "numeric_min": 3.0,
+          "numeric_max": 5.0,
+          "sslr": {
+            "low": 0.5,
+            "high": 1.6
+          },
+          "p_given_disease": 0.12,
+          "p_given_no_disease": 0.15
+        },
+        {
+          "stratum_id": "isth_dic_ge_5_overt",
+          "label": "ISTH >=5 puntos (CID Manifiesta Confirmada!)",
+          "numeric_min": 5.0,
+          "numeric_max": 9.0,
+          "sslr": {
+            "low": 10.0,
+            "high": 28.0
+          },
+          "p_given_disease": 0.85,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "loinc_code": "5902-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dic_isth",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ISTH_DIC_2013"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Score ISTH CID",
+          "unit": " pts",
+          "prefix_re": "(?:score\\s+isth|isth\\s+cid|isth)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 8
+        }
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "inr"
+      ]
+    },
+    {
+      "id": "dic_coag_panel_ddimer_pt_fibrinogen_low",
+      "name": "Panel de Coagulación Consumptivo: Dímero D >5x LSN + TP prolongado (>3 s) + Fibrinógeno <100–150 mg/dL + Plaquetas <100k",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Diferencia CID consumptiva de PTT (TP/fibrinógeno normales) y hepatopatía (Factor VIII normal/alto en cirrosis vs bajo en CID).",
+      "expected_findings": "Dímero D masivo + TP prolongado + fibrinógeno bajo + trombocitopenia.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "3255-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dic_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ISTH_DIC_2013"
+      ],
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Coagulopatía de consumo (TP prolongado, Dímero D muy alto, fibrinógeno bajo)",
+          "phrases": [
+            "fibrinogeno bajo y dimero d muy alto",
+            "coagulograma compatible con cid"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Coagulograma normal (TP, fibrinógeno y Dímero D normales)",
+          "phrases": [
+            "coagulograma normal sin consumo"
+          ]
+        }
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "inr"
+      ]
+    },
+    {
+      "id": "dic_peripheral_smear_schistocytes_and_trigger_workup",
+      "name": "Frotis de Sangre Periférica (esquistocitos moderados; descartar promielocitos de LPA!) + Cultivos/Foco desencadenante",
+      "category": "pathology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica leucemia promielocítica aguda (urgencia ATRA!) y diferencia grado de hemólisis frente a PTT.",
+      "expected_findings": "Esquistocitos o blastos promielocíticos si LPA.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "58407-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wada_JTH_ISTH_DIC_2013",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dic_smear",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ISTH_DIC_2013"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "isth_overt_dic_criteria",
+      "name": "Criterios ISTH de CID Manifiesta (>=5 puntos con causa subyacente)",
+      "source_guideline_ref": "ISTH_DIC_2013",
+      "criteria_type": "additive_score",
+      "summary": "Desencadenante conocido + Score ISTH >=5 puntos -> CID Manifiesta.",
+      "items": [
+        {
+          "id": "dic_c_isth",
+          "label": "Score ISTH >=5 puntos o coagulopatía consumptiva confirmada (+2 pts)",
+          "group": "dic",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "isth_overt_dic_score",
+                  "values": [
+                    "isth_dic_ge_5_overt"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "dic_coag_panel_ddimer_pt_fibrinogen_low",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "isth_overt_dic_score",
+              "values": [
+                "isth_dic_lt_3_unlikely"
+              ]
+            }
+          }
+        },
+        {
+          "id": "dic_c_trig",
+          "label": "Condición desencadenante subyacente identificada (+2 pts)",
+          "group": "dic",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "dic_underlying_trigger_sepsis_obstetric_trauma_apl",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "dic_underlying_trigger_sepsis_obstetric_trauma_apl",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "OVERT_DIC_CONFIRMED",
+          "label": "CID Manifiesta Confirmada (4 pts) — Tratar causa detonante STAT + Soporte hemoderivados dirigido",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Tratar causa primaria + reposición dirigida por sangrado/fibrinógeno."
+        },
+        {
+          "classification": "DIC_SUSPECTED",
+          "label": "Sospecha de CID (2–3 pts) — Completar ISTH seriado cada 6–12 h",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Monitorizar tendencia de plaquetas, TP y fibrinógeno."
+        },
+        {
+          "classification": "DIC_UNLIKELY",
+          "label": "CID improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar PTT, hepatopatía o deficiencia de vitamina K."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Hemorragia catastrófica (SNC/digestiva), trombosis microvascular multiorgánica y mortalidad >60–80%.",
+    "expected_course_treated": "Resolución progresiva de la coagulopatía en 24–72 h tras erradicar o controlar la causa subyacente.",
+    "response_milestones": [
+      {
+        "timeframe": "6–12 horas",
+        "expected_markers": "Control del sangrado activo, fibrinógeno >150 mg/dL y estabilización de plaquetas/TP tras control del foco.",
+        "action_if_no_response": "Re-evaluar foco séptico no drenado, retención placentaria o LPA no diagnosticada."
+      },
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Descenso sostenido del score ISTH (<5) y normalización progresiva de INR y recuento plaquetario.",
+        "action_if_no_response": "Descartar HIT, PTT/SHU o insuficiencia hepática aguda superpuesta."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "CID fenotipo hemorrágico/hiperfibrinolítico (obstetricia/LPA/trauma)",
+      "CID fenotipo trombótico/microvascular (sepsis/cáncer)"
+    ],
+    "complications": [
+      {
+        "name": "Hemorragia intracraneal o gastrointestinal masiva",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Mantener fibrinógeno >150 mg/dL y plaquetas >50k si sangrado activo!"
+      },
+      {
+        "name": "Púrpura fulminans y fallo renal/multiorgánico isquémico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Frecuente en meningococcemia/sepsis grave -> antibióticos STAT y soporte UCI."
+      }
+    ],
+    "prognosis": "Dependiente directamente de la velocidad con la que se revierte la causa subyacente.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con CID manifiesta requiere UCI / vigilancia continua con acceso inmediato a banco de sangre"
+    ],
+    "follow_up_and_monitoring": "Plaquetas, TP/INR, TTPa, fibrinógeno y Dímero D seriados cada 6–12 h hasta resolución."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "dic_isth_2013_management",
+      "scenario_label": "CID Manifiesta — Control Causal + Hemoderivados Dirigidos / Profilaxis Heparina si No Sangra (ISTH 2013)",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos críticos con CID manifiesta",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "dic_1L_targeted_blood_products_and_cause_control",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ISTH 2013): Tratar causa detonante + Crioprecipitado (si Fibrinógeno <150 mg/dL con sangrado) + Plaquetas (<50k con sangrado) + PFC (15–30 mL/kg si sangrado + INR >1.5)",
+          "selection_criteria": "Reposición dirigida EXCLUSIVAMENTE en presencia de sangrado activo o alto riesgo hemorrágico (NO tratar números aislados!).",
+          "non_pharmacological_measures": [
+            "Erradicación urgente de la causa subyacente (sepsis, control obstétrico, trauma o ATRA en LPA)",
+            "Suspender todo anticoagulante oral y antiagregante si hay sangrado activo"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ISTH_DIC_2013",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "El tratamiento de la patología subyacente es la piedra angular; transfundir solo por hemorragia activa o procedimiento invasivo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Plasma Fresco Congelado / Crioprecipitado IV (Dirigido por sangrado/fibrinógeno)",
+              "inn_en": "fresh_frozen_plasma_cryoprecipitate",
+              "drug_class": "Reposición de fibrinógeno y factores de coagulación",
+              "rxcui": "237648",
+              "atc": [
+                "B05AX03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Crioprecipitado 10 U (o Concentrado Fibrinógeno 2–4 g) si Fibrinógeno <150 + sangrado",
+                "maintenance_dose": "PFC 15–30 mL/kg IV si sangrado activo + INR >1.5 (re-evaluar en 6 h)",
+                "route": "iv",
+                "frequency_label": "Guiado por sangrado y laboratorio",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Hasta cese de hemorragia y control causal"
+                },
+                "adjustments": {
+                  "renal": "Vigilar sobrecarga de volumen/TACO.",
+                  "hepatic": "Útil en coagulopatía asociada.",
+                  "elderly_frail": "Vigilar TACO/TRALI.",
+                  "pregnancy_lactation": "Esencial en CID obstétrica (mantener fibrinógeno >200 mg/dL!)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Fibrinógeno, INR, plaquetas c/6 h, diuresis/SpO2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "dic_1L_targeted_replacement",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "dic_2L_prophylactic_heparin_nonbleeding_thrombotic",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / CID No Hemorrágica con Predominio Trombótico (ISTH): Profilaxis Antitrombótica con Enoxaparina/HNF (terapéutica si trombosis franca)",
+          "selection_criteria": "Pacientes críticos con CID SIN sangrado activo y plaquetas >20–30k (previene TEV y trombosis microvascular!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ISTH_DIC_2013",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Profilaxis con HBPM/HNF recomendada en pacientes críticos con CID no hemorrágica."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Enoxaparina SC / Heparina No Fraccionada (Profilaxis en CID no sangrante)",
+              "inn_en": "enoxaparin",
+              "drug_class": "Heparina de bajo peso molecular",
+              "rxcui": "67108",
+              "atc": [
+                "B01AB05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Enoxaparina 40 mg SC c/24 h (o HNF 5000 U SC c/8–12 h si TFG <30) SOLO si NO hay sangrado activo!",
+                "route": "sc",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Mientras persista inmovilidad/CID no sangrante"
+                },
+                "adjustments": {
+                  "renal": "Usar HNF si TFG <30 o alto riesgo hemorrágico.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar sangrado.",
+                  "pregnancy_lactation": "Enoxaparina segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas diarias, signos de sangrado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "dic_2L_thromboprophylaxis",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DIC_ORAL_ANTICOAGULANTS_NSAIDS_BLEEDING_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban",
+        "warfarin",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "M01AE"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST",
+        "NSAID"
+      ],
+      "message": "CONTRAINDICADO en CID aguda con sangrado (ISTH 2013): Apixaban, Warfarina y AINEs agravan catastróficamente la hemorragia consumptiva -> suspender de inmediato!",
+      "guideline_ref": "ISTH_DIC_2013"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ISTH_DIC_2013"
+    },
+    {
+      "type": "PMID",
+      "id": "23432749",
+      "note": "Wada et al. ISTH Harmonized Guidance for Diagnosis and Treatment of DIC (JTH 2013)"
+    },
+    {
+      "type": "ICD11",
+      "id": "3B20"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "d326dd2ff36bff87",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

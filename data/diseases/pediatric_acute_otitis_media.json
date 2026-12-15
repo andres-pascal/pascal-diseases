@@ -1,0 +1,660 @@
+{
+  "id": "pediatric_acute_otitis_media",
+  "name_es": "Otitis Media Aguda Pediátrica — OMA (AAP)",
+  "name_en": "Pediatric Acute Otitis Media — AOM (AAP)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "AB00",
+      "title_es": "Otitis media aguda",
+      "title_en": "Acute otitis media",
+      "chapter_code": "10",
+      "chapter_name_es": "Enfermedades del oído o de la apófisis mastoides",
+      "foundation_uri": "http://id.who.int/icd/entity/1197408628"
+    },
+    "cross_maps": {
+      "icd10": [
+        "H66.9"
+      ],
+      "snomed_ct": [
+        "3110003"
+      ],
+      "mondo": [
+        "MONDO:0005619"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010033"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Otitis media aguda",
+      "OMA",
+      "Infección aguda del oído medio"
+    ],
+    "synonyms_en": [
+      "Acute otitis media",
+      "AOM"
+    ],
+    "specialties": [
+      "Pediatría",
+      "Otorrinolaringología",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Oído / ORL / Pediátrico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección aguda del oído medio en niños caracterizada por inicio rápido de otalgia/irritabilidad y derrame purulento retrotimpánico (*S. pneumoniae*, *H. influenzae* no tipificable, *M. catarrhalis*; Guía AAP — Lieberthal et al.). **HALLAZGO OTOSCÓPICO REY (AAP Key Action Statement 1A — LR+ >20!):** **ABOMBAMIENTO MODERADO A SEVERO DE LA MEMBRANA TIMPÁNICA** (o nueva otorrea no atribuible a otitis externa) — ¡el simple enrojecimiento timpánico en un niño llorando SIN abombamiento ni derrame NO es OMA! **PILAR #1 SIEMPRE (AAP Strong):** ¡**ANALGESIA OBLIGATORIA** (Ibuprofeno o Paracetamol) independientemente de prescribir antibiótico o no! **DECISIÓN ANTIBIÓTICA ESTRATIFICADA (AAP):** Antibiótico inmediato en: `<6 meses`, OMA grave (otalgia >=48 h o fiebre >=39°C), o OMA bilateral en `<24 meses`; en niños `>=6 meses` con OMA no grave unilateral (o bilateral `>=24 m`) -> opción de **OBSERVACIÓN ACTIVA 48–72 horas** (receta diferida!). **1.ª LÍNEA ANTIBIÓTICA (AAP Strong):** **AMOXICILINA ALTAS DOSIS (80–90 mg/kg/día dividido c/12 h)**! **2.ª LÍNEA** (amoxicilina en últimos 30 d, conjuntivitis purulenta simultánea o falla a 48–72 h): **AMOXICILINA-CLAVULÁNICO (90 mg/kg/día)**! EVITAR fluoroquinolonas sistémicas y macrólidos (alta resistencia neumocócica!).",
+    "fisiopatologia_esencial": "Disfunción de la trompa de Eustaquio tras infección viral respiratoria alta -> presión negativa en oído medio -> aspiración y proliferación bacteriana (*S. pneumoniae*, *H. influenzae*) -> derrame purulento a tensión y abombamiento timpánico.",
+    "epidemiologia_clave": "Primera causa de prescripción antibiótica en pediatría ambulatoria; pico entre los 6 y 24 meses de edad.",
+    "factores_de_riesgo": [
+      "Edad 6–24 meses, asistencia a guardería y exposición a humo de tabaco",
+      "Ausencia de vacunación antineumocócica conjugada (PCV) o alimentación en decúbito"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "AAP Key Action Statement 1A: El ABOMBAMIENTO de la membrana timpánica (pérdida de relieves óseos + opacidad/hipomovilidad neumática) es el signo más específico de OMA; el eritema aislado por llanto o fiebre NO justifica antibióticos!",
+      "Si un niño presenta OMA + conjuntivitis purulenta simultánea ('síndrome otitis-conjuntivitis'), el patógeno probable es *H. influenzae* productor de beta-lactamasa -> iniciar directo AMOXICILINA-CLAVULÁNICO!",
+      "Si aparecen dolor/eritema retroauricular y desplazamiento anterior del pabellón auricular -> sospechar MASTOIDITIS AGUDA (urgencia hospitalaria IV + TC!)."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir Azitromicina o Claritromicina como 1.ª línea en OMA sin alergia grave: >30–40% de *S. pneumoniae* son resistentes a macrólidos!",
+      "Olvidar prescribir analgesia pautada (ibuprofeno/paracetamol) las primeras 48 h: los antibióticos NO alivian el dolor en las primeras 24 horas!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pediatric_bronchiolitis_rsv",
+        "icd11_code": "CA41.0",
+        "name_es": "Bronquiolitis Aguda Viral",
+        "distinguishing_clue": "La OMA puede coexistir como complicación bacteriana secundaria de una infección viral respiratoria."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "aom_moderate_severe_tympanic_bulging_or_new_otorrhea",
+      "name": "Otoscopia: ABOMBAMIENTO moderado a severo de la membrana timpánica (pérdida del mango del martillo, opacidad amarillenta) o nueva otorrea sin otitis externa",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000388",
+      "snomed_ct": "3110003",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "aom_oto",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "narrative_phrases_es": [
+        "otitis media aguda",
+        "membrana timpanica abombada",
+        "abombamiento timpanico oma",
+        "otorrea aguda nino"
+      ],
+      "clinical_pearl": "El abombamiento timpánico es el signo más discriminativo de OMA verdadera (AAP)."
+    },
+    {
+      "id": "aom_acute_otalgia_ear_tugging_night_crying_lt_48h",
+      "name": "Otalgia aguda (llanto inconsolable nocturno, tracción/frote del oído en lactantes o dolor intenso <48 h) tras resfriado reciente",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030766",
+      "snomed_ct": "3110003",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "aom_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "narrative_phrases_es": [
+        "dolor de oido agudo nino",
+        "otalgia intensa con llanto nocturno"
+      ],
+      "clinical_pearl": "Exige analgesia pautada inmediata con ibuprofeno o paracetamol."
+    },
+    {
+      "id": "aom_severe_fever_ge_39_or_bilateral_lt_24m",
+      "name": "Criterios AAP de antibiótico inmediato: fiebre >=39°C, otalgia grave/prolongada >=48 h, edad <6 meses o OMA bilateral en <24 meses",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000388",
+      "snomed_ct": "3110003",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "aom_sev",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "narrative_phrases_es": [
+        "otitis media bilateral menor de 2 anos",
+        "oma grave con fiebre alta"
+      ],
+      "clinical_pearl": "Define cuándo iniciar Amoxicilina inmediata vs observación activa 48–72 h."
+    },
+    {
+      "id": "aom_retroauricular_mastoiditis_red_flag",
+      "name": "Bandera roja de complicación: dolor/edema/eritema retroauricular con desplazamiento anterior del pabellón (sospecha de Mastoiditis Aguda!)",
+      "kind": "sign",
+      "frequency": "rare",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000265",
+      "snomed_ct": "3110003",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.85,
+        "high": 0.98
+      },
+      "independence_group": "aom_mast",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "narrative_phrases_es": [
+        "eritema retroauricular mastoiditis"
+      ],
+      "clinical_pearl": "Exige derivación urgente a guardia para antibióticos IV y TC de peñascos!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": false,
+    "rationale": "AAP 2013: Otoscopia neumática confirmando abombamiento timpánico/derrame es indispensable para diagnosticar OMA y evitar sobreuso antibiótico."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.1,
+      "high": 0.24
+    },
+    "emergency": {
+      "low": 0.06,
+      "high": 0.16
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 28.0,
+      "ward": 28.0,
+      "emergency": 28.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pneumatic_otoscopy_bulging_immobile_tm",
+      "name": "Otoscopia Neumática: Abombamiento timpánico + Pérdida de movilidad de la membrana timpánica / derrame retrotimpánico (Estándar AAP!)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma derrame en oído medio + inflamación aguda diferenciando OMA de otitis media con efusión (OME) o miringitis leve.",
+      "expected_findings": "Membrana timpánica abombada, opaca e inmóvil a la insuflación neumática.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "32425-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "aom_pneu",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_AOM_2013"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Otoscopia neumática: membrana timpánica abombada e inmóvil (OMA confirmada)",
+          "phrases": [
+            "otoscopia neumatica abombamiento e inmovilidad timpanica",
+            "timpano abombado purulento"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Membrana timpánica translúcida, móvil y sin abombamiento (descarta OMA)",
+          "phrases": [
+            "membrana timpanica normal y movil",
+            "otoscopia normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tympanometry_flat_type_b_curve",
+      "name": "Timpanometría (Curva Plana Tipo B — confirma derrame en oído medio cuando la otoscopia es equívoca)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Documenta objetivamente presencia de líquido en oído medio.",
+      "expected_findings": "Timpanograma plano tipo B.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "loinc_code": "89019-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "aom_tymp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_AOM_2013"
+      ]
+    },
+    {
+      "id": "aom_mastoid_ct_only_if_retroauricular_red_flag",
+      "name": "TC de Peñascos/Hueso Temporal con contraste (SOLO si signos de mastoiditis, parálisis facial o meningismo!)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descarta mastoiditis coalescente, absceso subperióstico o trombosis de seno lateral ante banderas rojas.",
+      "expected_findings": "Opacificación mastoidea con destrucción de celdillas óseas.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "24727-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lieberthal_Pediatrics_AAP_AOM_2013",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency"
+      ],
+      "independence_group": "aom_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_AOM_2013"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aap_2013_aom_criteria",
+      "name": "Criterios Diagnósticos y de Indicación Antibiótica en OMA (AAP 2013)",
+      "source_guideline_ref": "AAP_AOM_2013",
+      "criteria_type": "additive_score",
+      "summary": "Abombamiento timpánico moderado-severo (u otorrea aguda) -> Analgesia obligatoria + Amoxicilina altas dosis o Observación 48–72 h.",
+      "items": [
+        {
+          "id": "aom_c_bulge",
+          "label": "Otoscopia positiva (abombamiento timpánico moderado-severo / inmovilidad u otorrea aguda) (+2 pts)",
+          "group": "aom",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "aom_moderate_severe_tympanic_bulging_or_new_otorrhea",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "pneumatic_otoscopy_bulging_immobile_tm",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "pneumatic_otoscopy_bulging_immobile_tm",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AOM_CONFIRMED",
+          "label": "OMA Confirmada (2 pts) — Analgesia SIEMPRE + Amoxicilina 80–90 mg/kg/d (o observación 48–72 h si no grave)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Ibuprofeno/Paracetamol + Amoxicilina altas dosis según edad y gravedad."
+        },
+        {
+          "classification": "AOM_UNLIKELY",
+          "label": "OMA no confirmada (0 pts) — NO prescribir antibióticos!",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar otitis externa, OME serosa o dolor referido faríngeo."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Resolución espontánea en ~70–80% de OMA no graves en 48–72 h; riesgo infrecuente de perforación timpánica o mastoiditis.",
+    "expected_course_treated": "Alivio del dolor con analgésicos en horas y mejoría de fiebre/síntomas en 48–72 h; derrame seroso residual puede durar 4–12 semanas (sin requerir más antibióticos!).",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Resolución de fiebre y disminución marcada de otalgia e irritabilidad.",
+        "action_if_no_response": "Si falla observación -> iniciar Amoxicilina 80–90 mg/kg/d; si falla Amoxicilina -> escalar a Amoxicilina-Clavulánico 90 mg/kg/d (o Ceftriaxona IM 3 d)!"
+      },
+      {
+        "timeframe": "4–8 semanas (si recurrente)",
+        "expected_markers": "Resolución de síntomas y audición conservada.",
+        "action_if_no_response": "Si >=3 OMA en 6 meses o >=4 en 12 meses -> derivar a ORL para evaluar tubos de timpanostomía."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "OMA no grave (candidata a observación 48–72 h en >=6 m unilateral / >=24 m)",
+      "OMA grave / <6 meses / bilateral <24 m (antibiótico inmediato)",
+      "Síndrome otitis-conjuntivitis (Amoxicilina-Clavulánico directo!)"
+    ],
+    "complications": [
+      {
+        "name": "Mastoiditis aguda y extensión intracraneal",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Dolor/eritema retroauricular + despegamiento del pabellón -> urgencias IV!"
+      },
+      {
+        "name": "Otitis media con efusión persistente e hipoacusia conductiva transitoria",
+        "timing": "subacute",
+        "severity": "moderate",
+        "clinical_clue": "NO dar antibióticos repetidos por líquido seroso asintomático post-OMA!"
+      }
+    ],
+    "prognosis": "Excelente; curación completa sin secuelas auditivas.",
+    "escalation_or_hospitalization_criteria": [
+      "Signos de mastoiditis, aspecto tóxico, intolerancia oral persistente o lactante febril <3 meses -> urgencias"
+    ],
+    "follow_up_and_monitoring": "Reevaluación clínica a las 48–72 h si no mejora o si se optó por conducta expectante."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "aom_aap_2013_amoxicillin_high_dose_and_analgesia",
+      "scenario_label": "OMA Pediátrica — Amoxicilina Altas Dosis 1.ª Línea / Amoxicilina-Clavulánico 2.ª Línea + Analgesia (AAP)",
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "patient_population": "Niños con OMA confirmada con criterio antibiótico",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "aom_1L_high_dose_amoxicillin_plus_analgesia",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (AAP Strong): Amoxicilina 80–90 mg/kg/día VO dividido c/12 h (10 d si <2 años o grave; 5–7 d si >=2 años no grave) + Ibuprofeno/Paracetamol",
+          "selection_criteria": "Primera línea cuando NO recibió amoxicilina en los últimos 30 días, sin conjuntivitis purulenta y sin alergia a penicilina.",
+          "non_pharmacological_measures": [
+            "Analgesia pautada obligatoria primeras 48 h",
+            "Vacunación antineumocócica/antigripal al día y ambiente libre de humo de tabaco"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAP_AOM_2013",
+              "recommendation_class": "Strong",
+              "evidence_level": "B",
+              "section_or_note": "Amoxicilina altas dosis 80–90 mg/kg/d es el antibiótico de primera elección en OMA."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amoxicilina VO Altas Dosis (80–90 mg/kg/día)",
+              "inn_en": "amoxicillin",
+              "drug_class": "Aminopenicilina bactericida 1.ª línea OMA",
+              "rxcui": "723",
+              "atc": [
+                "J01CA04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "80–90 mg/kg/día VO dividido cada 12 horas (máx 3 g/d) x 5–10 días",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "10 d (<2 a / grave) o 5–7 d (>=2 a)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si ERC severa.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Población pediátrica.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Mejoría clínica a las 48–72 h, diarrea/rash"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aom_1L_high_dose_amox",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "aom_2L_amoxicillin_clavulanate_high_dose",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Fracaso a 48–72 h, Amoxicilina <30 d u Otitis-Conjuntivitis (AAP Strong): Amoxicilina-Clavulánico (90 mg/kg/día de amoxicilina, ratio 14:1) VO c/12 h",
+          "selection_criteria": "Cubre *H. influenzae* y *M. catarrhalis* productores de beta-lactamasa.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAP_AOM_2013",
+              "recommendation_class": "Strong",
+              "evidence_level": "B",
+              "section_or_note": "Amoxicilina-clavulánico altas dosis (90/6.4 mg/kg/d) ante uso reciente de amoxicilina, conjuntivitis purulenta o falla a 48–72 h."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amoxicilina-Clavulánico VO (90/6.4 mg/kg/día)",
+              "inn_en": "amoxicillin_clavulanate",
+              "drug_class": "Aminopenicilina + inhibidor de beta-lactamasas",
+              "rxcui": "19711",
+              "atc": [
+                "J01CR02"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "90 mg/kg/día (componente amoxicilina) VO dividido c/12 h x 7–10 días",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 10,
+                  "label": "7–10 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30.",
+                  "hepatic": "Vigilar hepatotoxicidad rara.",
+                  "elderly_frail": "Población pediátrica.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta clínica 48–72 h, tolerancia GI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1750.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aom_2L_amox_clav",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AOM_CIPROFLOXACIN_PEDIATRIC_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin",
+        "clarithromycin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA",
+        "J01FA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE",
+        "MACROLIDE"
+      ],
+      "message": "Alerta AAP en OMA Pediátrica: ¡EVITAR fluoroquinolonas sistémicas (ciprofloxacina/levofloxacino) en niños para OMA y NO usar macrólidos (claritromicina/azitromicina) como 1.ª línea por alta resistencia de *S. pneumoniae* (>30%) — elegir Amoxicilina 80–90 mg/kg/d!",
+      "guideline_ref": "AAP_AOM_2013"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AAP_AOM_2013"
+    },
+    {
+      "type": "PMID",
+      "id": "23435673",
+      "note": "Lieberthal et al. AAP Clinical Practice Guideline: Acute Otitis Media (Pediatrics 2013)"
+    },
+    {
+      "type": "ICD11",
+      "id": "AB00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "87a2ef9c4ad91358",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

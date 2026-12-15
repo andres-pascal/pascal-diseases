@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.5.0-ola2-complete"
+CUBE_VERSION = "4.0.0-ola3-specialty-catalog"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -6318,6 +6318,76 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and hiv_row["decision"] == "RULED_IN_TREAT"
           and any(a["id"] == "DXGR_HIV_RIFAMPIN_PHENYTOIN_INSTI_FAILURE_AVOID" for a in hiv_row["rx_coupling"]["alerts"])
           and any(a["id"] == "DXGR_HIV_CALCIUM_CATIONS_INSTI_CHELATION_CAUTION" for a in hiv_row["rx_coupling"]["alerts"]))
+
+    # A89: Ola 3D — Opening Cap. 03, 09, 10, 14 + ALL 16/16 clinical specialties
+    ex_ttp = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia": "present", "ttp_fluctuating_neuro_deficits_headache_confusion_seizure": "present"},
+        concept_tests={"plasmic_score_ttp": 7.0},
+        baseline_drug_ids=["ibuprofen", "apixaban"],
+    )
+    ttp_row = next(h for h in ex_ttp["active_hypotheses"] if h["disease_id"] == "ttp_hus_microangiopathy")
+    ex_sjs = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"sjsten_painful_dusky_skin_blisters_positive_nikolsky": "present", "sjsten_severe_erosive_mucositis_ge_2_sites": "present"},
+        concept_tests={"scorten_severity_score_sjsten": 4.0},
+        baseline_drug_ids=["phenytoin"],
+    )
+    sjs_row = next(h for h in ex_sjs["active_hypotheses"] if h["disease_id"] == "stevens_johnson_ten")
+    ex_aacg = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"aacg_severe_unilateral_eye_pain_halos_nausea_vomiting": "present", "aacg_fixed_mid_dilated_pupil_hazy_cornea_ciliary_flush": "present"},
+        concept_tests={"intraocular_pressure_iop_mmhg": 62.0},
+        baseline_drug_ids=["paroxetine", "quetiapine"],
+    )
+    aacg_row = next(h for h in ex_aacg["active_hypotheses"] if h["disease_id"] == "acute_angle_closure_glaucoma")
+    ex_co = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"co_enclosed_combustion_source_or_cohabitants_ill": "present", "co_syncope_confusion_seizure_coma_or_pregnancy": "present"},
+        concept_tests={"carboxyhemoglobin_cohb_pct": 32.0},
+    )
+    co_row = next(h for h in ex_co["active_hypotheses"] if h["disease_id"] == "carbon_monoxide_poisoning")
+    ex_bronch = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"bronch_infant_lt_24m_uri_prodrome_wheeze_crackles": "present", "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90": "present"},
+        baseline_drug_ids=["clarithromycin"],
+    )
+    bronch_row = next(h for h in ex_bronch["active_hypotheses"] if h["disease_id"] == "pediatric_bronchiolitis_rsv")
+    ex_falls = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"falls_recurrent_falls_ge_2_yr_or_injurious_fall": "present", "falls_polypharmacy_frids_benzos_anticholinergics_opioids": "present"},
+        concept_tests={"timed_up_and_go_tug_seconds": 22.0},
+        baseline_drug_ids=["quetiapine", "fentanyl", "furosemide"],
+    )
+    falls_row = next(h for h in ex_falls["active_hypotheses"] if h["disease_id"] == "geriatric_falls_frailty")
+    check("A89", "Ola 3D Hemato/Peds/Derm/Oftalmo/Gine/Tox/Geriatría: Caps. 03/09/10/14 live, TTP PLASMIC 7 STAT PEX, SJS/TEN SCORTEN 4 Phenytoin block, Glaucoma PIO 62 Paroxetine block, CO COHb 32 STAT O2, Bronchiolitis stewardship & Geriatric Falls TUG 22 Beers FRIDs",
+          {"03", "09", "10", "14"}.issubset(set(mf_v3["chapters"].keys()))
+          and ttp_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "ttp_stat_urgent_plasma_exchange_steroids_and_avoid_platelets" for sa in ex_ttp["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_TTP_NSAIDS_ANTIPLATELETS_SEVERE_THROMBOCYTOPENIA_CONTRAINDICATED" for a in ttp_row["rx_coupling"]["alerts"])
+          and sjs_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "sjsten_stat_stop_culprit_drug_burn_unit_and_ophtho_24h" for sa in ex_sjs["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_SJSTEN_CULPRIT_DRUGS_REEXPOSURE_FATAL_CONTRAINDICATED" for a in sjs_row["rx_coupling"]["alerts"])
+          and aacg_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "aacg_stat_acetazolamide_timolol_pilocarpine_and_laser_iridotomy" for sa in ex_aacg["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_AACG_ANTICHOLINERGICS_TCAS_MYDRIATICS_BLINDNESS_CONTRAINDICATED" for a in aacg_row["rx_coupling"]["alerts"])
+          and co_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "co_stat_100pct_nonrebreather_oxygen_cooximetry_ecg_and_hbo2_eval" for sa in ex_co["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_BRONCH_NO_ALBUTEROL_STEROIDS_ANTIBIOTICS_AVOID" for a in bronch_row["rx_coupling"]["alerts"])
+          and falls_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_FALLS_FRIDS_BEERS_ANTICHOLINERGICS_OPIOIDS_BZD_AVOID" for a in falls_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_FALLS_LOOP_DIURETICS_ORTHOSTATISM_CAUTION" for a in falls_row["rx_coupling"]["alerts"]))
+
+    # A90: FULL OLA 3 CLOSURE (v4.0 — Specialty-Catalog Hybrid A+B across ALL 16/16 Clinical Specialties)
+    active_specs = sum(1 for s in mf_v3.get("specialty_catalog", []) if s.get("l4_verified", 0) >= 1)
+    check("A90", f"FULL OLA 3 CLOSURE (v4.0): {len(ds)} (>=108) L4 (D3-E1-Rx2), {len(v_run)} (>=324) vignettes, {len(mf_v3['chapters'])} (>=17) ICD-11 shards, {active_specs}/16 active clinical specialties, P0={noso_cov.get('p0_verified',0)} + P1={noso_cov.get('p1_verified',0)} & {mf_v3['compression_ratio']*100:.1f}% compact core",
+          len(ds) >= 108
+          and len(v_run) >= 324
+          and len(mf_v3["chapters"]) >= 17
+          and active_specs == 16
+          and noso_cov.get("p0_verified", 0) >= 84
+          and noso_cov.get("p1_verified", 0) >= 24
+          and mf_v3["compression_ratio"] < 0.40)
 
     return passed, total
 

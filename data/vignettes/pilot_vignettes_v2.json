@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "3.2.0-ola3c",
+  "vignettes_version": "4.0.0-ola3d",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -4237,6 +4237,534 @@
       },
       "criteria_answers": {
         "hiv_c_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "dic_v1_icu_sepsis_oozing_isth_6_confirmed_treat",
+      "disease_id": "disseminated_intravascular_coagulation",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "dic_mucocutaneous_oozing_venipuncture_bleeding": "present",
+        "dic_underlying_trigger_sepsis_obstetric_trauma_apl": "present"
+      },
+      "test_results": {
+        "isth_overt_dic_score": 6.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "dic_v2_er_oozing_consumptive_empiric_support",
+      "disease_id": "disseminated_intravascular_coagulation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "dic_mucocutaneous_oozing_venipuncture_bleeding": "present",
+        "dic_consumptive_coagulopathy_falling_platelets_fibrinogen": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "dic_v3_ward_isth_1_no_bleeding_excluded",
+      "disease_id": "disseminated_intravascular_coagulation",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "dic_mucocutaneous_oozing_venipuncture_bleeding": "absent",
+        "dic_consumptive_coagulopathy_falling_platelets_fibrinogen": "absent"
+      },
+      "test_results": {
+        "isth_overt_dic_score": 1.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ttp_v1_icu_maha_plasmic_7_adamts_pos_confirmed",
+      "disease_id": "ttp_hus_microangiopathy",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia": "present",
+        "ttp_fluctuating_neuro_deficits_headache_confusion_seizure": "present"
+      },
+      "test_results": {
+        "plasmic_score_ttp": 7.0,
+        "peripheral_smear_schistocytes_coombs_neg_ldh_haptoglobin": "positive",
+        "adamts13_activity_lt_10_pct_and_inhibitor": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ttp_v2_er_maha_neuro_empiric_pex_stat",
+      "disease_id": "ttp_hus_microangiopathy",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia": "present",
+        "ttp_fluctuating_neuro_deficits_headache_confusion_seizure": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "ttp_v3_ward_plasmic_2_adamts_normal_excluded",
+      "disease_id": "ttp_hus_microangiopathy",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "ttp_maha_schistocytes_hemolysis_severe_thrombocytopenia": "absent"
+      },
+      "test_results": {
+        "plasmic_score_ttp": 2.0,
+        "adamts13_activity_lt_10_pct_and_inhibitor": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ida_v1_outpatient_ferritin_9_confirmed_treat",
+      "disease_id": "iron_deficiency_anemia",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ida_fatigue_exertional_dyspnea_pallor_microcytic": "present",
+        "ida_heavy_menstrual_or_occult_gi_bleeding_nsaids": "present"
+      },
+      "test_results": {
+        "serum_ferritin_ng_ml": 9.0
+      },
+      "criteria_answers": {
+        "ida_c_ferr": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ida_v2_outpatient_microcytic_awaits_ferritin_gate",
+      "disease_id": "iron_deficiency_anemia",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ida_fatigue_exertional_dyspnea_pallor_microcytic": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ida_v3_outpatient_ferritin_180_no_anemia_excluded",
+      "disease_id": "iron_deficiency_anemia",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ida_fatigue_exertional_dyspnea_pallor_microcytic": "absent"
+      },
+      "test_results": {
+        "serum_ferritin_ng_ml": 180.0
+      },
+      "criteria_answers": {
+        "ida_c_ferr": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "bronch_v1_er_infant_wheeze_spo2_lt90_confirmed",
+      "disease_id": "pediatric_bronchiolitis_rsv",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "bronch_infant_lt_24m_uri_prodrome_wheeze_crackles": "present",
+        "bronch_tachypnea_retractions_nasal_flaring_grunting": "present",
+        "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90": "present"
+      },
+      "test_results": {
+        "bronch_bedside_pulse_oximetry_and_respiratory_score": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "bronch_v2_er_infant_retractions_apnea_empiric_o2",
+      "disease_id": "pediatric_bronchiolitis_rsv",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "bronch_infant_lt_24m_uri_prodrome_wheeze_crackles": "present",
+        "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "bronch_v3_ward_clear_lungs_normal_ox_excluded",
+      "disease_id": "pediatric_bronchiolitis_rsv",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "bronch_infant_lt_24m_uri_prodrome_wheeze_crackles": "absent",
+        "bronch_tachypnea_retractions_nasal_flaring_grunting": "absent"
+      },
+      "test_results": {
+        "bronch_bedside_pulse_oximetry_and_respiratory_score": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "kaw_v1_ward_fever5d_strawberry_echo_pos_treat",
+      "disease_id": "kawasaki_disease",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "kaw_fever_ge_5d_irritable_pediatric": "present",
+        "kaw_bilateral_nonexudative_conjunctivitis_and_strawberry_tongue": "present",
+        "kaw_polymorphous_rash_and_extremity_edema_erythema": "present"
+      },
+      "test_results": {
+        "kawasaki_transthoracic_echocardiogram_coronary_zscore": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "kaw_v2_er_fever5d_conjunctivitis_empiric_ivig",
+      "disease_id": "kawasaki_disease",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "kaw_fever_ge_5d_irritable_pediatric": "present",
+        "kaw_bilateral_nonexudative_conjunctivitis_and_strawberry_tongue": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "kaw_v3_ward_no_fever_no_muco_excluded",
+      "disease_id": "kawasaki_disease",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "kaw_fever_ge_5d_irritable_pediatric": "absent",
+        "kaw_bilateral_nonexudative_conjunctivitis_and_strawberry_tongue": "absent",
+        "kaw_polymorphous_rash_and_extremity_edema_erythema": "absent"
+      },
+      "test_results": {
+        "kawasaki_supplemental_lab_panel_crp_esr_sterile_pyuria": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aom_v1_outpatient_bulging_tm_pneumatic_confirmed",
+      "disease_id": "pediatric_acute_otitis_media",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "aom_moderate_severe_tympanic_bulging_or_new_otorrhea": "present",
+        "aom_acute_otalgia_ear_tugging_night_crying_lt_48h": "present"
+      },
+      "test_results": {
+        "pneumatic_otoscopy_bulging_immobile_tm": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aom_v2_outpatient_ear_pain_needs_pneumatic_otoscopy",
+      "disease_id": "pediatric_acute_otitis_media",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "aom_acute_otalgia_ear_tugging_night_crying_lt_48h": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "aom_v3_outpatient_normal_mobile_tm_excluded",
+      "disease_id": "pediatric_acute_otitis_media",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "aom_moderate_severe_tympanic_bulging_or_new_otorrhea": "absent"
+      },
+      "test_results": {
+        "pneumatic_otoscopy_bulging_immobile_tm": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sjs_v1_icu_nikolsky_mucositis_biopsy_scorten4_treat",
+      "disease_id": "stevens_johnson_ten",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "sjsten_painful_dusky_skin_blisters_positive_nikolsky": "present",
+        "sjsten_severe_erosive_mucositis_ge_2_sites": "present",
+        "sjsten_culprit_drug_exposure_4_to_28_days": "present"
+      },
+      "test_results": {
+        "scorten_severity_score_sjsten": 4.0,
+        "skin_biopsy_full_thickness_epidermal_necrosis_sjsten": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sjs_v2_er_nikolsky_mucositis_empiric_stop_drug",
+      "disease_id": "stevens_johnson_ten",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sjsten_painful_dusky_skin_blisters_positive_nikolsky": "present",
+        "sjsten_severe_erosive_mucositis_ge_2_sites": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "sjs_v3_ward_no_nikolsky_biopsy_neg_excluded",
+      "disease_id": "stevens_johnson_ten",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "sjsten_painful_dusky_skin_blisters_positive_nikolsky": "absent",
+        "sjsten_severe_erosive_mucositis_ge_2_sites": "absent"
+      },
+      "test_results": {
+        "skin_biopsy_full_thickness_epidermal_necrosis_sjsten": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ad_v1_outpatient_flexural_pruritus_aad_confirmed",
+      "disease_id": "atopic_dermatitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ad_chronic_relapsing_pruritus_flexural_eczema": "present",
+        "ad_xerosis_lichenification_atopic_triad_history": "present"
+      },
+      "test_results": {
+        "aad_clinical_diagnostic_exam_and_easi_score": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ad_v2_outpatient_xerosis_validate_exam",
+      "disease_id": "atopic_dermatitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ad_xerosis_lichenification_atopic_triad_history": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ad_v3_outpatient_no_flexural_aad_neg_excluded",
+      "disease_id": "atopic_dermatitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ad_chronic_relapsing_pruritus_flexural_eczema": "absent"
+      },
+      "test_results": {
+        "aad_clinical_diagnostic_exam_and_easi_score": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aacg_v1_er_fixed_pupil_iop_62_confirmed_treat",
+      "disease_id": "acute_angle_closure_glaucoma",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aacg_severe_unilateral_eye_pain_halos_nausea_vomiting": "present",
+        "aacg_fixed_mid_dilated_pupil_hazy_cornea_ciliary_flush": "present"
+      },
+      "test_results": {
+        "intraocular_pressure_iop_mmhg": 62.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aacg_v2_er_fixed_pupil_halos_empiric_stat_iop",
+      "disease_id": "acute_angle_closure_glaucoma",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aacg_severe_unilateral_eye_pain_halos_nausea_vomiting": "present",
+        "aacg_fixed_mid_dilated_pupil_hazy_cornea_ciliary_flush": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "aacg_v3_er_iop_14_normal_pupil_excluded",
+      "disease_id": "acute_angle_closure_glaucoma",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aacg_fixed_mid_dilated_pupil_hazy_cornea_ciliary_flush": "absent"
+      },
+      "test_results": {
+        "intraocular_pressure_iop_mmhg": 14.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "orb_v1_er_proptosis_ophthalmoplegia_ct_confirmed",
+      "disease_id": "orbital_cellulitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "orb_painful_ophthalmoplegia_restricted_eom_diplopia": "present",
+        "orb_proptosis_chemosis_visual_loss_or_rapd": "present"
+      },
+      "test_results": {
+        "orbital_sinus_ct_with_contrast_chandler": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "orb_v2_er_proptosis_painful_eom_empiric_iv_abx",
+      "disease_id": "orbital_cellulitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "orb_painful_ophthalmoplegia_restricted_eom_diplopia": "present",
+        "orb_proptosis_chemosis_visual_loss_or_rapd": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "orb_v3_er_preseptal_ct_neg_normal_eom_excluded",
+      "disease_id": "orbital_cellulitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "orb_painful_ophthalmoplegia_restricted_eom_diplopia": "absent",
+        "orb_proptosis_chemosis_visual_loss_or_rapd": "absent"
+      },
+      "test_results": {
+        "orbital_sinus_ct_with_contrast_chandler": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gdm_v1_outpatient_ogtt1h_204_confirmed_treat",
+      "disease_id": "gestational_diabetes_mellitus",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gdm_pregnancy_24_28w_high_risk_obesity_prior_gdm": "present",
+        "gdm_elevated_capillary_fasting_ge_95_or_postprandial": "present"
+      },
+      "test_results": {
+        "gdm_ogtt_1h_glucose_mg_dl": 204.0
+      },
+      "criteria_answers": {
+        "gdm_c_ogtt": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gdm_v2_outpatient_obesity_26w_awaits_ogtt_gate",
+      "disease_id": "gestational_diabetes_mellitus",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gdm_pregnancy_24_28w_high_risk_obesity_prior_gdm": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "gdm_v3_outpatient_ogtt1h_112_normal_excluded",
+      "disease_id": "gestational_diabetes_mellitus",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gdm_elevated_capillary_fasting_ge_95_or_postprandial": "absent"
+      },
+      "test_results": {
+        "gdm_ogtt_1h_glucose_mg_dl": 112.0
+      },
+      "criteria_answers": {
+        "gdm_c_ogtt": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "co_v1_er_heater_syncope_cohb_32_confirmed_treat",
+      "disease_id": "carbon_monoxide_poisoning",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "co_enclosed_combustion_source_or_cohabitants_ill": "present",
+        "co_syncope_confusion_seizure_coma_or_pregnancy": "present"
+      },
+      "test_results": {
+        "carboxyhemoglobin_cohb_pct": 32.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "co_v2_er_cohabitants_syncope_empiric_100pct_o2",
+      "disease_id": "carbon_monoxide_poisoning",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "co_enclosed_combustion_source_or_cohabitants_ill": "present",
+        "co_syncope_confusion_seizure_coma_or_pregnancy": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "co_v3_er_no_exposure_cohb_1_excluded",
+      "disease_id": "carbon_monoxide_poisoning",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "co_enclosed_combustion_source_or_cohabitants_ill": "absent"
+      },
+      "test_results": {
+        "carboxyhemoglobin_cohb_pct": 1.2
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "falls_v1_outpatient_recurrent_tug_22s_confirmed",
+      "disease_id": "geriatric_falls_frailty",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "falls_recurrent_falls_ge_2_yr_or_injurious_fall": "present",
+        "falls_polypharmacy_frids_benzos_anticholinergics_opioids": "present"
+      },
+      "test_results": {
+        "timed_up_and_go_tug_seconds": 22.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "falls_v2_outpatient_orthostasis_needs_tug",
+      "disease_id": "geriatric_falls_frailty",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "falls_orthostatic_hypotension_drop_sbp_20_or_dbp_10": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "falls_v3_outpatient_no_falls_tug_8s_excluded",
+      "disease_id": "geriatric_falls_frailty",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "falls_recurrent_falls_ge_2_yr_or_injurious_fall": "absent",
+        "falls_gait_balance_impairment_sarcopenia_frailty": "absent"
+      },
+      "test_results": {
+        "timed_up_and_go_tug_seconds": 8.0
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }

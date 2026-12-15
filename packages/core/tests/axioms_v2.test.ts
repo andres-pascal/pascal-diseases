@@ -2582,4 +2582,69 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok(hivRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HIV_RIFAMPIN_PHENYTOIN_INSTI_FAILURE_AVOID"));
     assert.ok(hivRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HIV_CALCIUM_CATIONS_INSTI_CHELATION_CAUTION"));
   });
+
+  it("A89: Ola 3D Hemato/Peds/Derm/Oftalmo/Gine/Tox/Geriatría — Caps. 03/09/10/14 live, TTP PLASMIC 7, Glaucoma PIO 62, COHb 32, Geriatric Falls TUG 22 & Zero-Code Narrative", () => {
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    for (const ch of ["03", "09", "10", "14"]) {
+      assert.ok(mfRaw.chapters[ch], `Chapter ${ch} shard must be active`);
+    }
+
+    const pGlauc = parseClinicalNarrative(
+      "Mujer de 66 anos con dolor ocular intenso con halos y vomitos, pupila midriatica fija y cornea opaca y PIO de 62; toma paroxetina y quetiapina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pGlauc.concept_tests.intraocular_pressure_iop_mmhg, 62);
+    const exGlauc = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pGlauc.concept_findings,
+      conceptTests: pGlauc.concept_tests,
+      baselineDrugIds: pGlauc.baseline_drug_ids,
+    });
+    const glaucRow = exGlauc.active_hypotheses.find((h) => h.disease_id === "acute_angle_closure_glaucoma");
+    assert.equal(glaucRow?.decision, "RULED_IN_TREAT");
+    assert.ok(exGlauc.mandatory_stat_actions.some((sa) => sa.id === "aacg_stat_acetazolamide_timolol_pilocarpine_and_laser_iridotomy"));
+    assert.ok(glaucRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_AACG_ANTICHOLINERGICS_TCAS_MYDRIATICS_BLINDNESS_CONTRAINDICATED"));
+
+    const pTtp = parseClinicalNarrative(
+      "Mujer de 42 anos con esquistocitos con plaquetas muy bajas y coombs negativo, trombocitopenia con confusion y esquistocitos y score PLASMIC de 7; toma ibuprofeno.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pTtp.concept_tests.plasmic_score_ttp, 7);
+    const exTtp = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pTtp.concept_findings,
+      conceptTests: pTtp.concept_tests,
+      baselineDrugIds: pTtp.baseline_drug_ids,
+    });
+    const ttpRow = exTtp.active_hypotheses.find((h) => h.disease_id === "ttp_hus_microangiopathy");
+    assert.ok(ttpRow && (ttpRow.decision === "RULED_IN_TREAT" || ttpRow.decision === "EMPIRIC_TREAT_AND_TEST"));
+    assert.ok(exTtp.mandatory_stat_actions.some((sa) => sa.id === "ttp_stat_urgent_plasma_exchange_steroids_and_avoid_platelets"));
+    assert.ok(ttpRow.rx_coupling.alerts.some((a) => a.id === "DXGR_TTP_NSAIDS_ANTIPLATELETS_SEVERE_THROMBOCYTOPENIA_CONTRAINDICATED"));
+
+    const pFalls = parseClinicalNarrative(
+      "Varon de 79 anos con caidas recurrentes en adulto mayor, polifarmacia con benzodiazepinas y caidas y TUG de 22; toma quetiapina, fentanilo y furosemida.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pFalls.concept_tests.timed_up_and_go_tug_seconds, 22);
+    const exFalls = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pFalls.concept_findings,
+      conceptTests: pFalls.concept_tests,
+      baselineDrugIds: pFalls.baseline_drug_ids,
+    });
+    const fallsRow = exFalls.active_hypotheses.find((h) => h.disease_id === "geriatric_falls_frailty");
+    assert.equal(fallsRow?.decision, "RULED_IN_TREAT");
+    assert.ok(fallsRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_FALLS_FRIDS_BEERS_ANTICHOLINERGICS_OPIOIDS_BZD_AVOID"));
+    assert.ok(fallsRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_FALLS_LOOP_DIURETICS_ORTHOSTATISM_CAUTION"));
+  });
+
+  it("A90: FULL OLA 3 CLOSURE (v4.0) — >=108 L4 (D3-E1-Rx2), >=324 vignettes, >=17 ICD-11 shards, ALL 16/16 clinical specialties active & <40% core", () => {
+    assert.ok(Object.keys(DS).length >= 108);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 324);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(Object.keys(mfRaw.chapters).length >= 17);
+    const activeSpecs = (mfRaw.specialty_catalog as Array<{ l4_verified: number }>).filter((s) => s.l4_verified >= 1).length;
+    assert.equal(activeSpecs, 16, "ALL 16/16 clinical specialties must have >=1 L4 disease");
+    assert.ok((mfRaw.nosology_coverage?.p0_verified ?? 0) >= 84);
+    assert.ok((mfRaw.nosology_coverage?.p1_verified ?? 0) >= 24);
+    assert.ok(mfRaw.compression_ratio < 0.40);
+  });
 });

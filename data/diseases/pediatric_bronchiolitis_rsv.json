@@ -1,0 +1,712 @@
+{
+  "id": "pediatric_bronchiolitis_rsv",
+  "name_es": "Bronquiolitis Aguda Viral / VSR Pediátrica (AAP)",
+  "name_en": "Acute Viral Bronchiolitis / RSV in Infants (AAP)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CA41.0",
+      "title_es": "Bronquiolitis aguda por virus respiratorio sincitial",
+      "title_en": "Acute bronchiolitis due to respiratory syncytial virus",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1721066380"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J21.0"
+      ],
+      "snomed_ct": [
+        "4120002"
+      ],
+      "mondo": [
+        "MONDO:0005168"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001988"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Bronquiolitis aguda",
+      "Bronquiolitis VSR",
+      "Síndrome bronquiolítico del lactante"
+    ],
+    "synonyms_en": [
+      "Acute bronchiolitis",
+      "RSV bronchiolitis"
+    ],
+    "specialties": [
+      "Pediatría",
+      "Neumonología Pediátrica",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "Respiratorio / Pediátrico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección respiratoria viral aguda de vías aéreas inferiores en lactantes `<24 meses` (pico 2–6 meses), causada predominantemente por Virus Respiratorio Sincitial (VSR; Guía AAP — Ralston et al.). Diagnóstico **ESTRICTAMENTE CLÍNICO** (pródromo catarral nasal 2–3 días -> taquipnea, tiraje subcostal/intercostal, aleteo nasal, sibilancias difusas y crepitantes finos variables; riesgo crítico de **APNEA** en lactantes `<2 meses` o prematuros!). **PRINCIPIO DE ORO AAP (Choosing Wisely — Strong Against):** ¡NO solicitar radiografía de tórax ni laboratorio de rutina en bronquiolitis típica! **TERAPIA DE SOPORTE EXCLUSIVA (AAP Strong):** aspiración nasal suave, **OXÍGENO SUPLEMENTARIO** si `SpO2 <90%` persistente (o cánula nasal de alto flujo CNAF si dificultad respiratoria severa) e **HIDRATACIÓN** (vía oral fraccionada, SNG o IV isotónica si rechazo alimentario)! **PROHIBICIONES BASADAS EN EVIDENCIA (AAP Strong Against):** ¡NO administrar **Salbutamol/Albuterol**, NO administrar **Corticoides sistémicos** y NO administrar **Antibióticos de rutina** (salvo sobreinfección bacteriana demostrada)! Prevención moderna con Nirsevimab (anticuerpo anti-VSR) o vacuna materna!",
+    "fisiopatologia_esencial": "Infección viral (VSR) del epitelio bronquiolar -> necrosis celular, edema submucoso y tapones de moco/detritos -> obstrucción dinámica de vías aéreas pequeñas, hiperinsuflación y atelectasias en parches.",
+    "epidemiologia_clave": "Primera causa de hospitalización en lactantes <1 año durante meses de otoño-invierno; curso autolimitado con pico de gravedad días 3–5.",
+    "factores_de_riesgo": [
+      "Edad <2–3 meses o prematuridad (<35 semanas EG) — alto riesgo de apnea!",
+      "Cardiopatía congénita hemodinámicamente significativa, displasia broncopulmonar o inmunodeficiencia"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "AAP (Strong): El umbral de oxigenoterapia en bronquiolitis es SpO2 <90% sostenida (NO sobrecargar con O2 si el lactante satura >=90% y está confortable!).",
+      "Las pruebas terapéuticas con Salbutamol (albuterol) y los corticoides sistémicos NO reducen ingresos ni estancia hospitalaria (AAP recomienda EN CONTRA!).",
+      "En lactantes <2 meses o prematuros con VSR: la APNEA puede ser el primer signo clínico incluso antes de sibilancias francas -> monitorización hospitalaria obligatoria!"
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir Salbutamol nebulizado, Dexametasona y Amoxicilina de rutina en un lactante de 4 meses con bronquiolitis viral pura -> polifarmacia dañina sin beneficio!",
+      "Pedir Rx de tórax de rutina en bronquiolitis leve -> las atelectasias virales se malinterpretan como neumonía bacteriana y disparan antibióticos innecesarios!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40",
+        "name_es": "Neumonía Bacteriana Pediátrica",
+        "distinguishing_clue": "Fiebre alta sostenida, focalidad auscultatoria fija, aspecto tóxico y consolidación lobar (no sibilancias/crepitantes difusos cambiantes)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "bronch_infant_lt_24m_uri_prodrome_wheeze_crackles",
+      "name": "Lactante <24 meses con pródromo catarral nasal (rinorrea 2–3 d) seguido de sibilancias espiratorias difusas y/o crepitantes finos cambiantes",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0011950",
+      "snomed_ct": "4120002",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "bronch_ausc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "narrative_phrases_es": [
+        "bronquiolitis aguda",
+        "lactante con sibilancias y crepitantes",
+        "bronquiolitis por vsr"
+      ],
+      "clinical_pearl": "El diagnóstico de bronquiolitis es puramente clínico por edad (<24 m) y patrón bronquiolar."
+    },
+    {
+      "id": "bronch_tachypnea_retractions_nasal_flaring_grunting",
+      "name": "Trabajo respiratorio aumentado: taquipnea (>60 rpm en lactante), tiraje subcostal/intercostal/supraesternal, aleteo nasal o quejido espiratorio",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "4120002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "bronch_wob",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "narrative_phrases_es": [
+        "lactante con tiraje subcostal y taquipnea",
+        "aleteo nasal y dificultad respiratoria lactante"
+      ],
+      "clinical_pearl": "Dicta necesidad de CNAF/ingreso y alimentación por SNG/IV para evitar aspiración."
+    },
+    {
+      "id": "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90",
+      "name": "Bandera roja crítica: episodios de APNEA (especialmente <2 meses o prematuros), cianosis, hipoxemia SpO2 <90% o rechazo alimentario con deshidratación",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002104",
+      "snomed_ct": "4120002",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "bronch_red",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "narrative_phrases_es": [
+        "lactante con apnea y bronquiolitis",
+        "rechazo alimentario y saturacion menor de 90 lactante"
+      ],
+      "clinical_pearl": "Indicación absoluta de hospitalización inmediata y soporte ventilatorio/hidratación!"
+    },
+    {
+      "id": "bronch_winter_epidemic_exposure_siblings_daycare",
+      "name": "Contexto epidemiológico estacional (otoño-invierno) o contacto con hermanos/guardería con cuadro respiratorio viral",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012384",
+      "snomed_ct": "4120002",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "bronch_epi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "narrative_phrases_es": [
+        "brote invernal vsr lactante"
+      ],
+      "clinical_pearl": "Los síntomas suelen empeorar hasta el día 3–5 antes de mejorar progresivamente."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "AAP: Diagnóstico clínico directo sin Rx/lab rutinarios; iniciar soporte STAT (O2 si SpO2 <90%, aspiración, hidratación) ante dificultad respiratoria o apnea."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.12,
+      "high": 0.28
+    },
+    "ward": {
+      "low": 0.15,
+      "high": 0.32
+    },
+    "icu": {
+      "low": 0.08,
+      "high": 0.2
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 84.0,
+      "icu": 92.0,
+      "ward": 78.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.8,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90",
+      "bronch_tachypnea_retractions_nasal_flaring_grunting"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.6,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "bronch_stat_nasal_suction_o2_hfnc_hydration_and_no_albuterol_abx",
+      "name": "Protocolo STAT Bronquiolitis (AAP): 1) Aspiración nasal suave + O2 suplementario (si SpO2 <90%) o CNAF -> 2) Hidratación SNG/IV isotónica si FR >60–70 o rechazo oral -> 3) ¡EVITAR Salbutamol, Corticoides y Antibióticos innecesarios!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90",
+        "bronch_tachypnea_retractions_nasal_flaring_grunting"
+      ],
+      "reason_es": "AAP: el soporte respiratorio/hídrico oportuno previene fallo respiratorio y apnea sin los daños de terapias farmacológicas ineficaces.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": []
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bronch_bedside_pulse_oximetry_and_respiratory_score",
+      "name": "Oximetría de Pulso (SpO2 <90% umbral AAP!) + Evaluación Clínica de Trabajo Respiratorio (Estándar Clínico AAP — sin Rx de rutina!)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Define necesidad de ingreso, O2/CNAF e hidratación SNG/IV sin radiación innecesaria.",
+      "expected_findings": "SpO2 <90% o dificultad respiratoria moderada-severa en lactante <24 m.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "result_mode": "binary",
+      "loinc_code": "59408-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "bronch_ox",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_BRONCHIOLITIS_2014"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.95
+      },
+      "specificity": {
+        "low": 0.88,
+        "high": 0.95
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Oximetría <90% y clínica bronquiolar típica (AAP)",
+          "phrases": [
+            "bronquiolitis con spo2 menor de 90",
+            "dificultad respiratoria moderada bronquiolitis"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Lactante eupneico sin dificultad respiratoria ni hallazgos bronquiolares",
+          "phrases": [
+            "auscultacion limpia y saturacion normal lactante"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bronch_nasopharyngeal_rsv_viral_pcr_cohorting",
+      "name": "Test Rápido / PCR Nasofaríngea de VSR (útil solo para cohorte/aislamiento hospitalario — NO obligatorio en ambulatorio!)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma etiología VSR para aislamiento de contacto en planta pediátrica.",
+      "expected_findings": "Detección de antígeno o ARN de Virus Respiratorio Sincitial.",
+      "lr_pos": {
+        "low": 15.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "92142-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "bronch_rsv",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_BRONCHIOLITIS_2014"
+      ]
+    },
+    {
+      "id": "bronch_capillary_blood_gas_only_if_severe_fatigue",
+      "name": "Gasometría Capilar/Venosa (SOLO si fatiga ventilatoria, apnea o ingreso a UCIP — evalúa hipercapnia PCO2 >55 mmHg)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta claudicación respiratoria hipercápnica que exige CPAP/VM en UCIP.",
+      "expected_findings": "Acidosis respiratoria con hipercapnia progresiva.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "24336-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ralston_Pediatrics_AAP_Bronchiolitis_2014",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "bronch_bg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_BRONCHIOLITIS_2014"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aap_bronchiolitis_severity_support",
+      "name": "Estratificación de Gravedad y Soporte en Bronquiolitis Aguda (AAP)",
+      "source_guideline_ref": "AAP_BRONCHIOLITIS_2014",
+      "criteria_type": "additive_score",
+      "summary": "Clínica bronquiolar en <24 m + criterios de ingreso (SpO2 <90%, apnea, tiraje severo o deshidratación) -> Soporte O2/hidratación sin broncodilatadores.",
+      "items": [
+        {
+          "id": "br_c_clin",
+          "label": "Lactante <24 m con clínica bronquiolar típica (sibilancias/crepitantes + pródromo viral) (+2 pts)",
+          "group": "br",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "bronch_infant_lt_24m_uri_prodrome_wheeze_crackles",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "bronch_infant_lt_24m_uri_prodrome_wheeze_crackles",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "br_c_sev",
+          "label": "Criterio de hospitalización (SpO2 <90%, apnea, tiraje severo o rechazo oral) (+2 pts)",
+          "group": "br",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "bronch_apnea_young_infant_lt_2m_or_spo2_lt_90",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "bronch_bedside_pulse_oximetry_and_respiratory_score",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "bronch_bedside_pulse_oximetry_and_respiratory_score",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BRONCHIOLITIS_HOSPITALIZE_SUPPORT",
+          "label": "Bronquiolitis con Criterio de Ingreso (4 pts) — O2/CNAF + Hidratación SNG/IV (NO Salbutamol/Corticoides!)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Hospitalizar con soporte O2 para SpO2 >=90% e hidratación; monitorizar apneas."
+        },
+        {
+          "classification": "BRONCHIOLITIS_MILD_HOME",
+          "label": "Bronquiolitis Leve (2–3 pts) — Lavados nasales, tomas fraccionadas y signos de alarma",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Alta segura con control en 24–48 h (evitar fármacos ineficaces)."
+        },
+        {
+          "classification": "BRONCHIOLITIS_UNLIKELY",
+          "label": "Bronquiolitis improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar neumonía, aspiración de cuerpo extraño o cardiopatía congénita."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Resolución espontánea en la mayoría, pero en lactantes pequeños/prematuros puede progresar a hipoxemia severa, deshidratación, apnea o agotamiento ventilatorio.",
+    "expected_course_treated": "Pico de síntomas días 3–5 seguido de mejoría gradual; tos residual hasta 2–3 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "2–4 horas post-O2/CNAF y aspiración",
+        "expected_markers": "SpO2 >=90%, descenso de FR y menor tiraje intercostal.",
+        "action_if_no_response": "Escalar a CNAF 2 L/kg/min o CPAP/UCIP si persiste hipercapnia, apnea o fatiga."
+      },
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Destete de oxígeno, buena tolerancia oral y ausencia de apneas >24 h.",
+        "action_if_no_response": "Descartar sobreinfección bacteriana (OMA/neumonía secundaria) o cardiopatía oculta."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Bronquiolitis leve ambulatoria",
+      "Bronquiolitis moderada-grave hipoxémica",
+      "Bronquiolitis con apneas del lactante pequeño (<2 m)"
+    ],
+    "complications": [
+      {
+        "name": "Apnea central y paro respiratorio en lactantes <2 meses o prematuros",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Monitorización continua cardiorrespiratoria en menores de 2 meses!"
+      },
+      {
+        "name": "Deshidratación / hiponatremia (si fluidos hipotónicos!) y fatiga ventilatoria",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Usar SIEMPRE líquidos IV isotónicos (Solución Salina 0.9% + dextrosa) si requiere vía IV!"
+      }
+    ],
+    "prognosis": "Excelente con soporte oportuno (mortalidad <0.1% en lactantes previamente sanos).",
+    "escalation_or_hospitalization_criteria": [
+      "SpO2 <90% persistente, apnea, FR >60–70 con tiraje marcado, rechazo alimentario, edad <2 meses o comorbilidad cardiopulmonar"
+    ],
+    "follow_up_and_monitoring": "Evaluación clínica repetida de trabajo respiratorio, hidratación y saturación; educar prevención VSR."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "bronchiolitis_aap_supportive_stewardship",
+      "scenario_label": "Bronquiolitis Aguda Pediátrica — Oxigenoterapia/CNAF e Hidratación Isotónica (AAP Choosing Wisely)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Lactantes <24 meses con bronquiolitis aguda",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "bronch_1L_oxygen_and_nasal_saline_support",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (AAP Strong): Oxígeno Suplementario (cánula nasal o CNAF 1–2 L/kg/min para SpO2 >=90%) + Aspiración Nasal Suave",
+          "selection_criteria": "Única terapia respiratoria con beneficio demostrado en bronquiolitis hipoxémica o con dificultad respiratoria severa.",
+          "non_pharmacological_measures": [
+            "Aspiración nasal suave con solución fisiológica antes de tomas/sueño",
+            "Aislamiento de contacto y lavado de manos estricto; evitar humo de tabaco"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAP_BRONCHIOLITIS_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Oxigenoterapia si SpO2 <90%; recomendación FUERTE EN CONTRA de salbutamol, adrenalina nebulizada, corticoides y antibióticos rutinarios."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Oxígeno Medicinal (Cánula Nasal / CNAF — meta SpO2 >=90%)",
+              "inn_en": "medical_oxygen",
+              "drug_class": "Oxigenoterapia de soporte respiratorio",
+              "rxcui": "7806",
+              "atc": [
+                "V03AN01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Titular flujo para lograr SpO2 >=90% (CNAF 1–2 L/kg/min si tiraje severo)",
+                "maintenance_dose": "Destetar progresivamente al estabilizar SpO2 >=90% y trabajo respiratorio",
+                "route": "inhaled",
+                "frequency_label": "Continuo titulado",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Hasta destete con SpO2 >=90% aire ambiente"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Población pediátrica <24 m.",
+                  "pregnancy_lactation": "No aplica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2, FR, tiraje, ausencia de apneas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "inhaled",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "bronchiolitis_1L_oxygen",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "bronch_2L_isotonic_iv_hydration_if_poor_feeding",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Rechazo Alimentario o FR >60–70 (AAP Strong): Hidratación por SNG o Solución Isotónica IV (NaCl 0.9% + Dextrosa 5% — ¡evitar fluidos hipotónicos!)",
+          "selection_criteria": "Lactantes incapaces de mantener hidratación oral segura por taquipnea severa o fatiga.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAP_BRONCHIOLITIS_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Administrar líquidos por SNG o IV (soluciones isotónicas para evitar hiponatremia por SIADH!)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Solución Salina Isotónica 0.9% con Dextrosa IV (Hidratación pediátrica segura)",
+              "inn_en": "isotonic_saline_iv",
+              "drug_class": "Cristaloide isotónico de mantenimiento pediátrico",
+              "rxcui": "313002",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Volumen de mantenimiento pediátrico (Holliday-Segar) en solución ISOTÓNICA IV (o alimentación por SNG)",
+                "route": "iv",
+                "frequency_label": "Infusión continua",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 4,
+                  "label": "Hasta recuperar succión oral segura"
+                },
+                "adjustments": {
+                  "renal": "Vigilar balance hídrico y natremia (riesgo SIADH!).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Población pediátrica.",
+                  "pregnancy_lactation": "No aplica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Natremia, diuresis, peso diario, tolerancia oral"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "bronchiolitis_2L_hydration",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BRONCH_NO_ALBUTEROL_STEROIDS_ANTIBIOTICS_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "clarithromycin",
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "R03AC02",
+        "H02AB",
+        "J01CA",
+        "J01FA"
+      ],
+      "trigger_rx_tags": [
+        "SABA",
+        "SYSTEMIC_CORTICOSTEROID",
+        "PENICILLIN",
+        "MACROLIDE"
+      ],
+      "message": "Alerta AAP Choosing Wisely en Bronquiolitis Viral: ¡EVITAR Salbutamol, Corticoides sistémicos y Antibióticos rutinarios (macrólidos/penicilinas/quinolonas) en bronquiolitis típica — NO acortan hospitalización y aumentan eventos adversos y resistencia!",
+      "guideline_ref": "AAP_BRONCHIOLITIS_2014"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AAP_BRONCHIOLITIS_2014"
+    },
+    {
+      "type": "PMID",
+      "id": "25349312",
+      "note": "Ralston et al. AAP Clinical Practice Guideline: Bronchiolitis (Pediatrics 2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CA41.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "735a83842cf05174",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}
