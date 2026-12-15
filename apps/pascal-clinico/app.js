@@ -713,7 +713,7 @@ function renderCredalBar(hyp) {
   `;
 }
 
-function renderHypothesisCard(hyp, idx, isCompact = false) {
+function renderHypothesisCard(hyp, idx, isCompact = false, poolRes = null) {
   const b = hyp.pascal_badge;
   const ebl = hyp.evidence_by_layer;
   const dObj = CUBE.diseases[hyp.disease_id];
@@ -723,13 +723,27 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
       f.kind === "symptom" ? "Subjetiva" : f.kind === "vital_sign" ? "Vitales" : "Ex. Físico",
     ]),
   );
+  const evNameById = new Map();
+  for (const f of dObj?.signs_and_symptoms ?? []) evNameById.set(f.id, f.name);
+  for (const t of dObj?.hypothesis_validation_tests ?? []) evNameById.set(t.id, t.name);
+
+  const defItemById = new Map();
+  for (const crit of dObj?.diagnostic_criteria ?? []) {
+    for (const it of crit.items ?? []) {
+      defItemById.set(it.id, {
+        label: it.label,
+        criteriaName: crit.name,
+        guidelineRef: crit.source_guideline_ref ?? null,
+      });
+    }
+  }
 
   const urgentTag = b.is_urgent_confirmed ? `<span class="pill pill-red">URGENTE · ACTUAR YA</span>` : "";
   const rfTag =
     b.active_red_flags.length > 0 ? `<span class="pill pill-red">Bandera roja (${b.active_red_flags.length})</span>` : "";
   const defTag =
     b.missing_definitional_items.length > 0
-      ? `<span class="pill pill-amber">Falta criterio definitorio: ${esc(b.missing_definitional_items.join(", "))}</span>`
+      ? `<span class="pill pill-amber">Faltan ${b.missing_definitional_items.length} criterio(s) definitorio(s)</span>`
       : "";
 
   const hasTests = ebl.diagnostic_test > 0;
@@ -819,10 +833,23 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
           : ev.id.startsWith("hpi_temporal_course:")
             ? "ALICIA"
             : fLayerById.get(ev.id) ?? "Signo";
+      const displayName = ev.id.startsWith("hpi_temporal_course:")
+        ? `Curso temporal (${ev.id.split(":")[1] ?? ev.state})`
+        : evNameById.get(ev.id) ?? ev.id;
+      const stateLabel =
+        ev.state === "present"
+          ? "Presente"
+          : ev.state === "absent"
+            ? "Ausente"
+            : ev.state === "positive"
+              ? "Positivo"
+              : ev.state === "negative"
+                ? "Negativo"
+                : ev.state;
       return `
       <tr>
         <td><span class="pill pill-slate">${esc(layerTxt)}</span></td>
-        <td><code>${esc(ev.id)}</code> (${esc(ev.state)})</td>
+        <td><strong>${esc(displayName)}</strong> <span class="small muted">(${esc(stateLabel)})</span></td>
         <td>${esc(ev.independence_group)}</td>
         <td class="mono">${fmtIntervalLr(ev.lr_used)}</td>
         <td class="mono">${ev.weight_euler.toFixed(2)}</td>
@@ -833,7 +860,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
   const subsumedNote =
     hyp.subsumed_evidence.length > 0
       ? `<p class="small muted" style="margin:6px 0 0;">Subsumidos sin doble conteo: ${hyp.subsumed_evidence
-          .map((s) => `<code>${esc(s.id)}</code> ← <code>${esc(s.subsumed_by)}</code>`)
+          .map((s) => `<strong>${esc(evNameById.get(s.id) ?? s.id)}</strong> ← <strong>${esc(evNameById.get(s.subsumed_by) ?? s.subsumed_by)}</strong>`)
           .join(", ")}</p>`
       : "";
 
@@ -844,20 +871,176 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
           .join(", ")}</p>`
       : "";
 
-  const defGateActions =
-    b.missing_definitional_items.length > 0
-      ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-          <span class="small muted"><strong>Confirmar criterio definitorio:</strong></span>
+  // Clear clinical roadmap: "Qué se requiere para elevar la sospecha o confirmar"
+  let requirementsPanelHtml = "";
+  if (!isCompact && hyp.decision !== "RULED_OUT_EXCLUDE") {
+    const pMidPct = Number((hyp.posterior_mid * 100).toFixed(1));
+    const tConfPct = b.threshold_markers_pct.conf;
+    const tEmpPct = b.threshold_markers_pct.emp;
+    const gapToConf = Math.max(0, Number((tConfPct - pMidPct).toFixed(1)));
+    const hasMissingDef = b.missing_definitional_items.length > 0;
+
+    // 1. Distance to confirmation / empiric cut in plain Spanish
+    let gapSummaryHtml = "";
+    if (hyp.decision === "RULED_IN_TREAT") {
+      gapSummaryHtml = `Diagnóstico confirmado (<strong>${pMidPct.toFixed(1)}%</strong> &ge; corte <strong>${tConfPct.toFixed(1)}%</strong>). Revisá batería basal de seguridad y pasá a esquemas terapéuticos.`;
+    } else if (hasMissingDef && pMidPct >= tConfPct) {
+      gapSummaryHtml = `La probabilidad actual (<strong>${pMidPct.toFixed(1)}%</strong>) <strong>ya supera</strong> el corte de confirmación (<strong>&ge; ${tConfPct.toFixed(1)}%</strong>), pero el motor exige validar el criterio definitorio obligatorio antes de confirmar.`;
+    } else if (hyp.decision === "EMPIRIC_TREAT_AND_TEST") {
+      gapSummaryHtml = `Sospecha actual <strong>${pMidPct.toFixed(1)}%</strong> supera el corte empírico (${tEmpPct !== null ? `&ge; ${tEmpPct.toFixed(1)}%` : "activo"}): iniciar conducta empírica hoy y completar el estudio confirmatorio (meta <strong>&ge; ${tConfPct.toFixed(1)}%</strong>${hasMissingDef ? " + criterio definitorio" : ""}).`;
+    } else {
+      const empChunk = tEmpPct !== null && pMidPct < tEmpPct ? ` · corte empírico: <strong>&ge; ${tEmpPct.toFixed(1)}%</strong>` : "";
+      gapSummaryHtml = `Sospecha actual <strong>${pMidPct.toFixed(1)}%</strong> · meta de confirmación: <strong>&ge; ${tConfPct.toFixed(1)}%</strong>${gapToConf > 0 ? ` (faltan <strong>+${gapToConf.toFixed(1)} pts</strong>)` : ""}${empChunk}.`;
+    }
+
+    // 2. Missing definitional criteria (full clinical Spanish labels + 1-tap confirm buttons)
+    const defItemsHtml = hasMissingDef
+      ? `<div class="req-block">
+          <div class="req-block-title">1. Criterio(s) definitorio(s) obligatorio(s) (${esc(defItemById.get(b.missing_definitional_items[0])?.criteriaName ?? "Criterio guía")})</div>
           ${b.missing_definitional_items
-            .map(
-              (itemId) => `
-            <button class="btn btn-sm" data-def-disease="${esc(hyp.disease_id)}" data-def-item="${esc(itemId)}" data-def-val="true">✓ ${esc(itemId)} = Sí</button>
-            <button class="btn btn-sm" data-def-disease="${esc(hyp.disease_id)}" data-def-item="${esc(itemId)}" data-def-val="false">✗ ${esc(itemId)} = No</button>
-          `,
-            )
+            .map((itemId) => {
+              const info = defItemById.get(itemId);
+              const labelEs = info?.label ?? itemId;
+              return `
+                <div class="req-item-row">
+                  <div class="req-item-text">
+                    <strong>${esc(labelEs)}</strong>
+                  </div>
+                  <div class="req-item-actions">
+                    <button class="btn btn-sm btn-primary" data-def-disease="${esc(hyp.disease_id)}" data-def-item="${esc(itemId)}" data-def-val="true">✓ Sí, cumple</button>
+                    <button class="btn btn-sm" data-def-disease="${esc(hyp.disease_id)}" data-def-item="${esc(itemId)}" data-def-val="false">✗ No cumple</button>
+                  </div>
+                </div>`;
+            })
             .join("")}
         </div>`
       : "";
+
+    // 3. Highest-impact diagnostic test(s) or battery for THIS disease
+    const testSpecById = new Map((dObj?.hypothesis_validation_tests ?? []).map((t) => [t.id, t]));
+    const appliedIds = new Set(hyp.applied_evidence.map((e) => e.id));
+    const subsumedIds = new Set(hyp.subsumed_evidence.map((e) => e.id));
+    let recTestsForDisease = (poolRes?.recommended_pool_tests ?? [])
+      .filter((t) => (t.diseases_informed ?? []).includes(hyp.disease_id))
+      .slice(0, 2);
+
+    // Fallback: if VoI list didn't include undone confirmatory tests (e.g., awaiting definitional gate), surface top undone diagnostic test directly
+    if (recTestsForDisease.length === 0 && hyp.decision !== "RULED_IN_TREAT") {
+      const undone = (dObj?.hypothesis_validation_tests ?? [])
+        .filter((t) => t.role !== "baseline_before_rx" && !appliedIds.has(t.id) && !subsumedIds.has(t.id))
+        .sort((a, z) => (z.is_gold_standard ? 1 : 0) - (a.is_gold_standard ? 1 : 0))
+        .slice(0, 2);
+      recTestsForDisease = undone.map((t) => ({
+        concept_id: t.id,
+        label_es: t.name,
+        joint_enbs_clu: 0,
+        is_modality_bundle: false,
+        turnaround_hours: t.turnaround_hours,
+        _nativeTestId: t.id,
+      }));
+    }
+
+    const recTestsHtml =
+      hyp.decision !== "RULED_IN_TREAT" && recTestsForDisease.length > 0
+        ? `<div class="req-block">
+            <div class="req-block-title">${hasMissingDef ? "2." : "1."} Examen o batería diagnóstica que más eleva / confirma la sospecha</div>
+            ${recTestsForDisease
+              .map((rt) => {
+                const catEntry = CATALOG_BY_ID.get(rt.concept_id);
+                const nativeTid = rt._nativeTestId ?? catEntry?.disease_targets?.[hyp.disease_id] ?? rt.concept_id;
+                const tSpec = testSpecById.get(nativeTid);
+                const jumpCid = rt.is_modality_bundle
+                  ? Object.values(BUNDLE_BY_ID.get(rt.concept_id)?.disease_targets ?? {})[0] ?? rt.concept_id
+                  : rt.concept_id;
+                const purpose = tSpec?.hypothesis_purpose
+                  ? `<div class="small muted" style="margin-top:2px;">${esc(tSpec.hypothesis_purpose)}</div>`
+                  : "";
+                const badges = [
+                  tSpec?.is_gold_standard ? `<span class="pill pill-blue">Estándar de oro</span>` : "",
+                  rt.is_modality_bundle ? `<span class="pill pill-teal">Batería compartida</span>` : "",
+                  tSpec?.turnaround_hours != null ? `<span class="pill pill-slate">~${tSpec.turnaround_hours} h</span>` : "",
+                  rt.joint_enbs_clu > 0 ? `<span class="pill pill-teal">Impacto +${rt.joint_enbs_clu.toFixed(1)}</span>` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+                return `
+                  <div class="req-item-row">
+                    <div class="req-item-text">
+                      <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:2px;">
+                        <strong>${esc(rt.label_es)}</strong> ${badges}
+                      </div>
+                      ${purpose}
+                    </div>
+                    <div class="req-item-actions">
+                      <button class="btn btn-sm btn-primary" data-jump-test="${esc(jumpCid)}">Registrar resultado →</button>
+                    </div>
+                  </div>`;
+              })
+              .join("")}
+          </div>`
+        : "";
+
+    // 4. Highest-impact pending semiology findings (anamnesis / exam / vitals) with 1-tap buttons
+    const recFindingsForDisease =
+      hyp.decision !== "RULED_IN_TREAT"
+        ? (poolRes?.recommended_pool_findings ?? [])
+            .filter((f) => (f.diseases_informed ?? []).includes(hyp.disease_id))
+            .slice(0, 2)
+        : [];
+    const recFindingsHtml =
+      recFindingsForDisease.length > 0
+        ? `<div class="req-block">
+            <div class="req-block-title">${(hasMissingDef ? 1 : 0) + (recTestsForDisease.length > 0 ? 1 : 0) + 1}. Semiología pendiente que más aporta (responder aquí)</div>
+            ${recFindingsForDisease
+              .map((rf) => {
+                const layerName =
+                  rf.semiology_layer === "subjective_anamnesis"
+                    ? "Anamnesis"
+                    : rf.semiology_layer === "objective_vitals"
+                      ? "Vitales"
+                      : "Ex. Físico";
+                return `
+                  <div class="req-item-row">
+                    <div class="req-item-text">
+                      <span class="pill pill-slate" style="margin-right:4px;">${esc(layerName)}</span>
+                      <strong>${esc(rf.label_es)}</strong>
+                    </div>
+                    <div class="req-item-actions">
+                      <button class="btn btn-sm" data-finding="${esc(rf.concept_id)}" data-val="present">+ Sí</button>
+                      <button class="btn btn-sm" data-finding="${esc(rf.concept_id)}" data-val="absent">− No</button>
+                    </div>
+                  </div>`;
+              })
+              .join("")}
+          </div>`
+        : "";
+
+    // 5. Baseline safety / STAT battery (feeds Concomitant Pascal)
+    const baselineLabs = (dObj?.hypothesis_validation_tests ?? []).filter((t) => t.role === "baseline_before_rx");
+    const baselineHtml =
+      baselineLabs.length > 0
+        ? `<div class="req-block req-block-baseline">
+            <div class="req-block-title">🧪 Batería basal de seguridad antes de tratar (Concomitant Pascal)</div>
+            ${baselineLabs
+              .map((bl) => `<div class="small"><strong>${esc(bl.name)}</strong>${bl.hypothesis_purpose ? ` — ${esc(bl.hypothesis_purpose)}` : ""}</div>`)
+              .join("")}
+          </div>`
+        : "";
+
+    if (defItemsHtml || recTestsHtml || recFindingsHtml || baselineHtml) {
+      requirementsPanelHtml = `
+        <div class="req-panel ${hyp.decision === "RULED_IN_TREAT" ? "req-panel-confirmed" : ""}">
+          <div class="req-panel-head">
+            <span>${hyp.decision === "RULED_IN_TREAT" ? "✓ Requisitos cumplidos · Batería de seguridad" : "🎯 Qué se requiere para elevar la sospecha o confirmar"}</span>
+          </div>
+          <div class="req-gap-note">${gapSummaryHtml}</div>
+          ${defItemsHtml}
+          ${recTestsHtml}
+          ${recFindingsHtml}
+          ${baselineHtml}
+        </div>`;
+    }
+  }
 
   return `
     <article class="hyp-card" style="border-color:${b.color_hex}44;">
@@ -869,6 +1052,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
             <span class="pill pill-teal mono">${esc(hyp.icd11_code)}</span>
             ${urgentTag}
             ${rfTag}
+            ${defTag}
           </div>
           <h3 class="hyp-name">${esc(hyp.name_es)}</h3>
           <div class="hyp-badge-title" style="color:${b.color_hex};">${esc(b.title_es)} · <span style="font-weight:600;color:var(--text-muted);">${esc(b.subtitle_es)}</span></div>
@@ -882,8 +1066,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
       ${layerChips}
       ${trajectoryHtml}
       ${rxBannerHtml}
-      ${defTag ? `<div style="margin-bottom:6px;">${defTag}</div>` : ""}
-      ${defGateActions}
+      ${requirementsPanelHtml}
       ${renderCredalBar(hyp)}
 
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
@@ -1682,7 +1865,7 @@ function renderExplorerView() {
                 <strong>Inicio limpio · Zero-Evidence Guardrail activo (0 hallazgos ingresados):</strong><br/>
                 Elegí contexto y motivo de consulta en <strong>1. Antec. y Motivo</strong>, cargá signos vitales/examen en <strong>3. Objetiva</strong>, o probá un caso <strong>Demo</strong> arriba.
               </div>`
-            : res.active_hypotheses.map((h, i) => renderHypothesisCard(h, i, false)).join("")
+            : res.active_hypotheses.map((h, i) => renderHypothesisCard(h, i, false, res)).join("")
         }
 
         ${
@@ -1690,7 +1873,7 @@ function renderExplorerView() {
             ? `<details open>
                 <summary>Descartados por la evidencia ingresada (${res.ruled_out_hypotheses.length})</summary>
                 <div style="margin-top:10px;">
-                  ${res.ruled_out_hypotheses.map((h) => renderHypothesisCard(h, null, true)).join("")}
+                  ${res.ruled_out_hypotheses.map((h) => renderHypothesisCard(h, null, true, res)).join("")}
                 </div>
               </details>`
             : ""
@@ -2674,6 +2857,28 @@ function bindEvents() {
       }
     });
   }
+
+  // Jump directly from a Hypothesis Card requirement row to Step 4 (Tests) and focus the target test
+  root.querySelectorAll("[data-jump-test]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cid = btn.dataset.jumpTest;
+      state.explorerStep = "tests";
+      state.conceptSearch = "";
+      render();
+      const targetEl =
+        document.querySelector(`[data-test="${cid}"]`) ||
+        document.querySelector(`[data-num-test="${cid}"]`) ||
+        document.querySelector(`[data-delta-t0="${cid}"]`);
+      const row = targetEl?.closest(".concept-row") ?? document.getElementById("explorer-steps-panel");
+      if (row) {
+        row.scrollIntoView({ behavior: "smooth", block: "center" });
+        row.style.outline = "2.5px solid #0f766e";
+        setTimeout(() => {
+          row.style.outline = "";
+        }, 1800);
+      }
+    });
+  });
 
   // Finding toggles
   root.querySelectorAll("[data-finding]").forEach((btn) => {

@@ -1784,10 +1784,22 @@ def evaluate_hypothesis_v2(
     is_urgent_confirmed = (decision == "RULED_IN_TREAT") and (stakes["delay_rate_per_hour"] >= 0.05 or stakes["has_acute_instability"] > 0.5)
 
     top_next = next_tests_raw[0]["name"] if next_tests_raw else (next_findings_raw[0]["name"] if next_findings_raw else None)
+    def_gate = disease.get("definitional_gate") or {}
+    def_crit_id = def_gate.get("criteria_id")
+    def_label_by_id: dict[str, str] = {}
+    for c_spec in disease.get("diagnostic_criteria") or []:
+        if c_spec.get("id") == def_crit_id:
+            for it in c_spec.get("items") or []:
+                if it.get("id") and it.get("label"):
+                    def_label_by_id[str(it["id"])] = str(it["label"])
+    missing_def_sorted = sorted(missing_definitional)
+    missing_def_labels = [def_label_by_id.get(mid, mid) for mid in missing_def_sorted]
+
     if reason_code == "ZERO_EVIDENCE_INITIAL_WORKUP":
         action_summary = f"Ingresá signos o estudios iniciales (próximo paso sugerido: {top_next or 'examen clínico'})."
     elif reason_code == "AWAITING_DEFINITIONAL_CRITERION":
-        action_summary = f"Alta sospecha [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%], pero requiere criterio definitorio ({', '.join(missing_definitional)}) antes de confirmar."
+        extra_next = f" · Estudio sugerido: {top_next}" if top_next else ""
+        action_summary = f"Alta sospecha [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%], pero requiere confirmar criterio(s) definitorio(s): {'; '.join(missing_def_labels)}{extra_next}."
     elif decision == "RULED_OUT_EXCLUDE":
         action_summary = f"Probabilidad [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%] bajo corte CLU ({t_test_pct:.1f}%): explorar diferenciales."
     elif decision == "RULED_IN_TREAT":
@@ -1796,7 +1808,7 @@ def evaluate_hypothesis_v2(
     elif decision == "EMPIRIC_TREAT_AND_TEST":
         action_summary = f"Asimetría de Pascal [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%]: iniciar empírico hoy y confirmar con {top_next or 'estudio confirmatorio'}."
     else:
-        action_summary = f"Zona de validación [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%]: próximo paso con mayor ENBS -> {top_next or 'reevaluación clínica'}."
+        action_summary = f"Zona de validación [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%] (meta confirmación >= {t_conf_pct:.1f}%): próximo paso de mayor impacto -> {top_next or 'reevaluación clínica'}."
 
     pascal_badge = {
         "level_id": spec["level_id"],

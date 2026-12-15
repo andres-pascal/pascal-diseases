@@ -1377,11 +1377,24 @@ export function evaluateHypothesisV2(
         ? nextFindingsRaw[0].name
         : null;
 
+  const defCritId = disease.definitional_gate?.criteria_id;
+  const defLabelById = new Map<string, string>();
+  for (const cSpec of disease.diagnostic_criteria ?? []) {
+    if (cSpec.id === defCritId) {
+      for (const it of cSpec.items ?? []) {
+        if (it.id && it.label) defLabelById.set(it.id, it.label);
+      }
+    }
+  }
+  const missingDefSorted = missingDefinitional.slice().sort(cmpAscii);
+  const missingDefLabels = missingDefSorted.map((mid) => defLabelById.get(mid) ?? mid);
+
   let actionSummary: string;
   if (reasonCode === "ZERO_EVIDENCE_INITIAL_WORKUP") {
     actionSummary = `Ingresá signos o estudios iniciales (próximo paso sugerido: ${topNext ?? "examen clínico"}).`;
   } else if (reasonCode === "AWAITING_DEFINITIONAL_CRITERION") {
-    actionSummary = `Alta sospecha [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%], pero requiere criterio definitorio (${missingDefinitional.join(", ")}) antes de confirmar.`;
+    const extraNext = topNext ? ` · Estudio sugerido: ${topNext}` : "";
+    actionSummary = `Alta sospecha [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%], pero requiere confirmar criterio(s) definitorio(s): ${missingDefLabels.join("; ")}${extraNext}.`;
   } else if (decision === "RULED_OUT_EXCLUDE") {
     actionSummary = `Probabilidad [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%] bajo corte CLU (${tTestPct.toFixed(1)}%): explorar diferenciales.`;
   } else if (decision === "RULED_IN_TREAT") {
@@ -1390,7 +1403,7 @@ export function evaluateHypothesisV2(
   } else if (decision === "EMPIRIC_TREAT_AND_TEST") {
     actionSummary = `Asimetría de Pascal [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%]: iniciar empírico hoy y confirmar con ${topNext ?? "estudio confirmatorio"}.`;
   } else {
-    actionSummary = `Zona de validación [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%]: próximo paso con mayor ENBS -> ${topNext ?? "reevaluación clínica"}.`;
+    actionSummary = `Zona de validación [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%] (meta confirmación >= ${tConfPct.toFixed(1)}%): próximo paso de mayor impacto -> ${topNext ?? "reevaluación clínica"}.`;
   }
 
   const pascalBadge: PascalClinicalBadgeV2 = {
