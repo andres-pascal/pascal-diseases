@@ -1,0 +1,840 @@
+{
+  "id": "chronic_coronary_syndrome",
+  "name_es": "Síndrome Coronario Crónico / Angina Estable (ESC 2024)",
+  "name_en": "Chronic Coronary Syndrome / Stable Angina (ESC 2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BA80",
+      "title_es": "Cardiopatía isquémica crónica",
+      "title_en": "Chronic ischaemic heart disease",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071204"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I25.1",
+        "I20.8"
+      ],
+      "snomed_ct": [
+        "53741008"
+      ],
+      "mondo": [
+        "MONDO:0005010"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003324"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Angina estable",
+      "Cardiopatía isquémica crónica",
+      "Enfermedad coronaria crónica"
+    ],
+    "synonyms_en": [
+      "Chronic coronary syndrome",
+      "Stable angina pectoris"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Isquemia miocárdica reversible inducida por esfuerzo o estrés emocional causada por enfermedad coronaria obstructiva aterosclerótica o disfunción microvascular (Guía ESC 2024 — Vrints et al.). Presentación clásica: angina típica retroesternal opresiva que aparece con el esfuerzo y cede en <5–10 min con reposo o nitratos sublinguales. El diagnóstico se estructura por probabilidad clínica pre-test (RF-CL): AngioTC coronaria (CCTA) en probabilidad baja-intermedia (regla-out excelente!) y pruebas funcionales de isquemia (ecoestrés, SPECT/PET, RM de estrés) en probabilidad intermedia-alta. Pilares terapéuticos ESC 2024: 1) Prevención de eventos (Aspirina 75–100 mg/d o Clopidogrel + Estatina de alta intensidad Atorvastatina 40–80 mg o Rosuvastatina 20–40 mg con meta LDL-C <55 mg/dL + IECA/SGLT2i si comorbilidad); 2) Control antianginoso (Betabloqueador o Calcioantagonista + Nitroglicerina SL de rescate).",
+    "fisiopatologia_esencial": "Estenosis epicárdica fija (>=50–70%) o disfunción microvascular/vasoespasmo que limita la reserva de flujo coronario ante aumentos de demanda miocárdica de O2.",
+    "epidemiologia_clave": "Primera causa global de morbimortalidad cardiovascular crónica; prevalencia ~5–12% en adultos >60 años.",
+    "factores_de_riesgo": [
+      "Dislipidemia (LDL elevado), diabetes mellitus, HTA, tabaquismo e historia familiar prematura",
+      "ERC y enfermedades inflamatorias crónicas"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ESC 2024: Meta estricta de LDL-C <55 mg/dL (<1.4 mmol/L) Y reducción >=50% del basal mediante estatina de alta intensidad (Atorvastatina/Rosuvastatina) + Ezetimiba si no alcanza meta.",
+      "Si la angina aparece en reposo, es de reciente comienzo acelerado o dura >20 min: reclasificar de inmediato como Síndrome Coronario Agudo (Urgencias + ECG + hs-cTn!).",
+      "NUNCA combinar Nitratos (nitroglicerina/isosorbida) con inhibidores de PDE-5 (sildenafilo/tadalafilo): hipotensión severa potencialmente fatal!"
+    ],
+    "trampas_diagnosticas": [
+      "Un ECG basal en reposo normal NO descarta enfermedad coronaria crónica obstructiva (normal en >50% de pacientes con angina estable!).",
+      "En mujeres, diabéticos y ancianos puede manifestarse como 'equivalente anginoso' (disnea de esfuerzo sin dolor torácico)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Síndrome Coronario Agudo",
+        "distinguishing_clue": "Dolor en reposo/prolongado >20 min, cambios dinámicos ECG o delta de troponina."
+      },
+      {
+        "disease_id": "aortic_stenosis",
+        "icd11_code": "BB70",
+        "name_es": "Estenosis Aórtica Grave",
+        "distinguishing_clue": "Soplo sistólico eyectivo irradiado a carótidas + síncope/disnea; confirmar por ecocardiograma."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ccs_typical_exertional_angina_relieved_by_rest_nitrates",
+      "name": "Angina típica de esfuerzo (opresión retroesternal provocada por esfuerzo/estrés que alivia en <5–10 min con reposo o nitratos SL)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001681",
+      "snomed_ct": "233819005",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.45
+      },
+      "independence_group": "ccs_angina",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "narrative_phrases_es": [
+        "angina estable de esfuerzo",
+        "dolor precordial al caminar que cede con reposo",
+        "angina tipica cronica",
+        "opresion toracica con el esfuerzo"
+      ],
+      "clinical_pearl": "Las 3 características definen angina típica; 2 = atípica; 0–1 = dolor no anginoso."
+    },
+    {
+      "id": "ccs_exertional_dyspnea_anginal_equivalent",
+      "name": "Disnea de esfuerzo reproducible (equivalente anginoso) con múltiples factores de riesgo aterosclerótico (DM2, tabaquismo, dislipidemia)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002875",
+      "snomed_ct": "60845006",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.75
+      },
+      "independence_group": "ccs_equiv",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "narrative_phrases_es": [
+        "disnea de esfuerzo equivalente anginoso",
+        "antecedente de cardiopatia isquemica cronica"
+      ],
+      "clinical_pearl": "ESC 2024 incluye la disnea de esfuerzo dentro del modelo RF-CL de probabilidad pre-test."
+    },
+    {
+      "id": "ccs_resting_ecg_q_waves_or_st_t_ischemic_changes",
+      "name": "Ondas Q patológicas previas o alteraciones ST-T isquémicas en reposo sin dinámica aguda ni elevación de troponina",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012246",
+      "snomed_ct": "164934002",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.9
+      },
+      "independence_group": "ccs_ecg",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "narrative_phrases_es": [
+        "ondas q antiguas en ecg",
+        "isquemia cronica en ecg basal"
+      ],
+      "clinical_pearl": "Un ECG normal en reposo NO descarta enfermedad coronaria crónica."
+    },
+    {
+      "id": "ccs_prior_mi_revascularization_or_pad_history",
+      "name": "Antecedente conocido de IAM previo, angioplastia/stent, cirugía bypass (CABG) o enfermedad arterial periférica",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001658",
+      "snomed_ct": "399211009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "ccs_hx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "narrative_phrases_es": [
+        "antecedente de infarto previo",
+        "stent coronario previo",
+        "bypass coronario"
+      ],
+      "clinical_pearl": "La enfermedad aterosclerótica previa eleva sustancialmente la probabilidad clínica pre-test."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "ESC 2024: Confirmar anatomía coronaria (CCTA) o isquemia inducible (imagen de estrés) según probabilidad pre-test RF-CL."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.2
+    },
+    "ward": {
+      "low": 0.1,
+      "high": 0.22
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 52.0,
+      "ward": 50.0
+    },
+    "fn_catastrophic_k": 2.2,
+    "fp_catastrophic_k": 1.3,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.14
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "coronary_cta_or_stress_imaging_ccs",
+      "name": "AngioTC Coronaria (CCTA, estenosis >=50%) o Prueba de Imagen de Estrés Positiva para Isquemia (Estándar ESC 2024)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma o descarta enfermedad coronaria obstructiva / isquemia miocárdica inducible.",
+      "expected_findings": "Placa obstructiva >=50% en CCTA o defecto reversible de perfusión / asinergia inducible en ecoestrés/RM/SPECT.",
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.82,
+        "high": 0.92
+      },
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "79092-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "ccs_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_CCS_2024"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "AngioTC coronaria / prueba de estrés positiva para isquemia coronaria",
+          "phrases": [
+            "angiotc coronaria con estenosis",
+            "ecoestres positivo para isquemia",
+            "prueba de esfuerzo positiva isquemia"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "AngioTC coronaria sin estenosis / estrés negativo",
+          "phrases": [
+            "angiotc coronaria normal",
+            "ecoestres negativo para isquemia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ccs_lipid_panel_hba1c_renal_baseline",
+      "name": "Perfil lipídico (LDL-C basal), HbA1c, creatinina/TFG y ecocardiograma basal (FEVI)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Define meta de LDL-C (<55 mg/dL), tamiza diabetes y evalúa función sistólica ventricular.",
+      "expected_findings": "LDL-C basal para titular estatina alta intensidad + ezetimiba.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "13457-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "ccs_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_CCS_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "alt_u_l",
+        "egfr_ml_min"
+      ]
+    },
+    {
+      "id": "ccs_resting_echocardiogram_lvef_wall_motion",
+      "name": "Ecocardiograma Transtorácico en reposo (FEVI, motilidad parietal y exclusión de valvulopatía/MCH)",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evalúa función sistólica ventricular y excluye causas no coronarias de angina.",
+      "expected_findings": "FEVI conservada o hipocinesia segmentaria en territorio coronario.",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "loinc_code": "18083-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vrints_EHJ_ESC_CCS_2024",
+      "turnaround_hours": 4.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "ccs_echo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_CCS_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esc_2024_ccs_workup_criteria",
+      "name": "Evaluación Diagnóstica de Síndrome Coronario Crónico (ESC 2024)",
+      "source_guideline_ref": "ESC_CCS_2024",
+      "criteria_type": "additive_score",
+      "summary": "Síntomas anginosos compatibles + demostración anatómica (CCTA/CCG) o funcional (imagen de estrés) de enfermedad coronaria.",
+      "items": [
+        {
+          "id": "ccs_c_angina",
+          "label": "Angina típica de esfuerzo o equivalente anginoso (+1 pt)",
+          "group": "ccs",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "ccs_typical_exertional_angina_relieved_by_rest_nitrates",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "ccs_typical_exertional_angina_relieved_by_rest_nitrates",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "ccs_c_imaging",
+          "label": "AngioTC coronaria con estenosis >=50% o imagen de estrés positiva (+2 pts)",
+          "group": "ccs",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "coronary_cta_or_stress_imaging_ccs",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "coronary_cta_or_stress_imaging_ccs",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CCS_CONFIRMED_ESC2024",
+          "label": "Síndrome Coronario Crónico Confirmado (>=2 pts) — Terapia médica óptima + prevención secundaria",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Antiagregación + Estatina alta intensidad (meta LDL <55) + Antianginoso."
+        },
+        {
+          "classification": "CCS_SUSPECTED",
+          "label": "Sospecha de SCC (1 pt) — Solicitar CCTA o imagen de estrés",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Estudio anatómico/funcional según probabilidad clínica RF-CL."
+        },
+        {
+          "classification": "CCS_LOW",
+          "label": "Baja probabilidad de SCC (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Investigar causas no coronarias de dolor torácico."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión aterosclerótica con riesgo de ruptura de placa (IAM), muerte súbita o miocardiopatía isquémica.",
+    "expected_course_treated": "Con terapia médica óptima (TMO) y control estricto de LDL/PA/tabaco, la mayoría logra remisión de angina y marcada reducción de infarto.",
+    "response_milestones": [
+      {
+        "timeframe": "4–8 semanas",
+        "expected_markers": "Control de frecuencia anginal y descenso de LDL-C >=50% hacia <55 mg/dL.",
+        "action_if_no_response": "Añadir Ezetimiba (o iPCSK9) para LDL y asociar 2.º antianginoso o evaluar revascularización si anatomía de alto riesgo."
+      },
+      {
+        "timeframe": "6–12 meses",
+        "expected_markers": "Ausencia de angina limitante (CCS clase I), LDL <55 mg/dL sostenido y adherencia plena.",
+        "action_if_no_response": "Evaluación por Heart Team para coronariografía invasiva con FFR/iFR."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "SCC obstructivo estable",
+      "ANOCA / INOCA (isquemia sin estenosis obstructiva)",
+      "Post-SCA >12 meses"
+    ],
+    "complications": [
+      {
+        "name": "Inestabilización a Síndrome Coronario Agudo",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Angina de reposo o in crescendo -> urgencias inmediatamente."
+      },
+      {
+        "name": "Miocardiopatía isquémica e insuficiencia cardíaca crónica",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Disnea progresiva o caída de FEVI en seguimiento ecocardiográfico."
+      }
+    ],
+    "prognosis": "Excelente en enfermedad estable de 1–2 vasos con FEVI preservada bajo TMO intensiva.",
+    "escalation_or_hospitalization_criteria": [
+      "Angina refractaria a TMO o sospecha de tronco coronario izquierdo / enfermedad multivaso de alto riesgo -> coronariografía"
+    ],
+    "follow_up_and_monitoring": "Perfil lipídico a 4–8 semanas tras cambio de estatina; control clínico anual y ECG."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ccs_esc2024_omt",
+      "scenario_label": "SCC Estable — Prevención Secundaria + Control Antianginoso (ESC 2024)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con síndrome coronario crónico",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ccs_1L_atorvastatin_aspirin_bisoprolol",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ESC 2024): Atorvastatina 40–80 mg VO + Aspirina 75–100 mg VO + Bisoprolol 2.5–10 mg VO (o Amlodipino)",
+          "selection_criteria": "Prevención de eventos (estatina alta intensidad + antiagregante) + control antianginoso inicial.",
+          "non_pharmacological_measures": [
+            "Cese absoluto de tabaquismo, rehabilitación cardíaca, dieta mediterránea y control estricto de DM/HTA"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_CCS_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "Aspirina 75–100 mg/d (o Clopidogrel 75 mg/d) + Estatina de alta intensidad + Betabloqueador o BCC."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Atorvastatina VO (Alta Intensidad)",
+              "inn_en": "atorvastatin",
+              "drug_class": "Estatina inhibidora HMG-CoA reductasa",
+              "rxcui": "83367",
+              "atc": [
+                "C10AA05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40–80 mg VO una vez al día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Evitar en hepatopatía activa descompensada.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Contraindicada en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "LDL-C a 4–8 sem (meta <55 mg/dL), transaminasas basales, mialgias"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "atorvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ccs_secondary_prevention_high_intensity_statin",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.012
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ácido Acetilsalicílico (Aspirina) VO",
+              "inn_en": "aspirin",
+              "drug_class": "Antiagregante plaquetario",
+              "rxcui": "1191",
+              "atc": [
+                "B01AC06"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "75–100 mg VO/día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución si varices/sangrado.",
+                  "elderly_frail": "Asociar IBP si alto riesgo GI.",
+                  "pregnancy_lactation": "Dosis baja evaluada por especialista."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos de sangrado GI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ccs_antiplatelet_1L",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.012
+                }
+              }
+            },
+            {
+              "drug_name_es": "Bisoprolol VO (Antianginoso)",
+              "inn_en": "bisoprolol",
+              "drug_class": "Betabloqueador beta-1 selectivo",
+              "rxcui": "19484",
+              "atc": [
+                "C07AB07"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "2.5–10 mg VO/día (meta FC reposo 55–60 lpm)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <20.",
+                  "hepatic": "Ajustar en cirrosis severa.",
+                  "elderly_frail": "Titular lentamente.",
+                  "pregnancy_lactation": "Usar con monitorización fetal si imprescindible."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FC reposo, PA, síntomas de bradicardia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ccs_antianginal_beta_blocker",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ccs_2L_rosuvastatin_amlodipine",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Alternativa Antianginosa o Interacción CYP3A4: Rosuvastatina 20–40 mg VO + Amlodipino 5–10 mg VO",
+          "selection_criteria": "Si intolerancia a betabloqueador (asma/bradicardia) o co-medicación inhibidora potente de CYP3A4 (claritromicina/azoles) que contraindique estatinas CYP3A4.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_CCS_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "BCC dihidropiridínico (Amlodipino) como antianginoso de 1.ª/2.ª línea y Rosuvastatina (no CYP3A4) para LDL <55."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Rosuvastatina VO",
+              "inn_en": "rosuvastatin",
+              "drug_class": "Estatina alta intensidad (no CYP3A4)",
+              "rxcui": "301542",
+              "atc": [
+                "C10AA07"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg VO/día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Máx 10 mg si TFG <30.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Contraindicada en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "LDL-C a 4–8 sem"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "rosuvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ccs_high_intensity_statin_non_cyp3a4",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Amlodipino VO",
+              "inn_en": "amlodipine",
+              "drug_class": "Calcioantagonista dihidropiridínico",
+              "rxcui": "17767",
+              "atc": [
+                "C08CA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5–10 mg VO/día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir dosis inicial.",
+                  "elderly_frail": "Iniciar 2.5–5 mg.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA, angina, edema maleolar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amlodipine",
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ccs_antianginal_ccb",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.006
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CCS_NSAIDS_CV_THROMBOTIC_RISK_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB",
+        "M01AH"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Alerta en Síndrome Coronario Crónico (ESC 2024): los AINEs (ibuprofeno) antagonizan el efecto antiagregante de la aspirina, elevan el riesgo de infarto/muerte CV y aumentan el sangrado digestivo!",
+      "guideline_ref": "ESC_CCS_2024"
+    },
+    {
+      "id": "DXGR_CCS_CLARITHROMYCIN_SIMVASTATIN_MYOPATHY_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "clarithromycin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01FA09"
+      ],
+      "trigger_rx_tags": [
+        "STRONG_CYP3A4_INHIBITOR"
+      ],
+      "message": "Interacción mayor en SCC con estatinas CYP3A4: Claritromicina inhibe potentemente CYP3A4 y dispara el riesgo de rabdomiólisis con simvastatina/atorvastatina — usar azitromicina o suspender/cambiar a rosuvastatina!",
+      "guideline_ref": "ESC_CCS_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_CCS_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39210710",
+      "note": "Vrints et al. 2024 ESC Guidelines for Chronic Coronary Syndromes (EHJ 2024)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BA80"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c2cd5ccd12c9c555",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

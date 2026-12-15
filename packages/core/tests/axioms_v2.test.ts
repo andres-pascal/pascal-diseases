@@ -2468,4 +2468,34 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(sumL4, liveIds.length);
     assert.ok((mfRaw.nosology_coverage?.p0_p1_total ?? 0) >= 750);
   });
+
+  it("A86: Ola 3A Cardio+Endocrino P0/P1 — >=73 L4, >=219 vignettes, P1 HTA ABPM gate, DM2 HbA1c 8.4, HyperK 7.1 STAT & Zero-Code Narrative", () => {
+    assert.ok(Object.keys(DS).length >= 73);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 219);
+
+    const exHtn = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: { htn_repeated_office_bp_ge_140_90: "present" },
+      baselineDrugIds: ["ibuprofen"],
+    });
+    const htnRow = exHtn.active_hypotheses.find((h) => h.disease_id === "essential_hypertension");
+    assert.equal(htnRow?.decision, "TEST_TO_VALIDATE");
+    assert.ok(htnRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HTN_NSAIDS_BLUNT_ANTIHYPERTENSIVES_AVOID"));
+
+    const pDm2 = parseClinicalNarrative("Paciente con poliuria y polidipsia cronica y HbA1c de 8.4%; toma ciprofloxacina.", DEFAULT_CUBE_V2);
+    assert.equal(pDm2.concept_tests.hba1c_percent_t2d, 8.4);
+    assert.deepEqual(pDm2.baseline_drug_ids, ["ciprofloxacin"]);
+
+    const pHk = parseClinicalNarrative("Paciente con ondas t picudas en ecg y potasio serico de 7.1; toma espironolactona e ibuprofeno.", DEFAULT_CUBE_V2);
+    assert.equal(pHk.concept_tests.serum_potassium_meq_l, 7.1);
+    const exHk = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pHk.concept_findings,
+      conceptTests: pHk.concept_tests,
+      baselineDrugIds: pHk.baseline_drug_ids,
+    });
+    const hkRow = exHk.active_hypotheses.find((h) => h.disease_id === "severe_hyperkalemia");
+    assert.ok(hkRow && (hkRow.decision === "RULED_IN_TREAT" || hkRow.decision === "EMPIRIC_TREAT_AND_TEST"));
+    assert.ok(exHk.mandatory_stat_actions.some((sa) => sa.id === "hyperk_stat_calcium_gluconate_insulin_dextrose_ecg"));
+    assert.ok(hkRow.rx_coupling.alerts.some((a) => a.id === "DXGR_HYPERK_SPIRONOLACTONE_MRA_CONTRAINDICATED"));
+  });
 });

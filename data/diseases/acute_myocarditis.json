@@ -1,0 +1,759 @@
+{
+  "id": "acute_myocarditis",
+  "name_es": "Miocarditis Aguda y Fulminante (AHA 2020)",
+  "name_en": "Acute and Fulminant Myocarditis (AHA 2020 Scientific Statement)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BC42",
+      "title_es": "Miocarditis",
+      "title_en": "Myocarditis",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071205"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I40.9"
+      ],
+      "snomed_ct": [
+        "50920009"
+      ],
+      "mondo": [
+        "MONDO:0004496"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009205"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Miocarditis aguda",
+      "Miocarditis fulminante",
+      "Miopericarditis"
+    ],
+    "synonyms_en": [
+      "Acute myocarditis",
+      "Fulminant myocarditis"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Medicina Intensiva",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "autoimmune_inflammatory",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Inflamación aguda del miocardio (viral, autoinmune, eosinofílica, de células gigantes o por inhibidores de checkpoint inmunitario) que puede imitar un IAMCEST o evolucionar en horas a SHOCK CARDIOGÉNICO y arritmias ventriculares letales (Declaración AHA 2020 — Kociol et al.). Presentación típica: paciente joven/adulto con pródromo viral reciente, dolor torácico, elevación marcada de troponina hs-cTn con coronarias angiográficamente normales, y en forma fulminante: hipotensión, disfunción biventricular aguda o bloqueo AV/TV. Diagnóstico no invasivo de elección: Resonancia Magnética Cardíaca (Criterios Lake Louise: edema T2 + realce tardío subepicárdico/intramiocárdico); en forma fulminante con shock/arritmias refractarias: Biopsia Endomiocárdica (EMB) temprana para descartar miocarditis de células gigantes/eosinofílica/ICI que exige METILPREDNISOLONA IV + inmunosupresión urgente! Alerta Rx crítica: CONTRAINDICADOS los AINEs (empeoran necrosis miocárdica e IC) y reposo deportivo estricto 3–6 meses!",
+    "fisiopatologia_esencial": "Lesión viral directa e infiltración inflamatoria mediada por linfocitos T/citocinas -> necrosis de cardiomiocitos, edema miocárdico, disfunción sistólica aguda y sustrato arritmogénico.",
+    "epidemiologia_clave": "Causa principal de muerte súbita cardíaca en adultos jóvenes (<35 años) y atletas; mortalidad de la forma fulminante 25–40% sin soporte circulatorio mecánico oportuno.",
+    "factores_de_riesgo": [
+      "Infección viral respiratoria/entérica reciente (1–3 semanas)",
+      "Inmunoterapia oncológica (inhibidores de checkpoint PD-1/CTLA-4) o enfermedades autoinmunes sistémicas"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "AHA 2020: En miocarditis fulminante con shock cardiogénico, derivar PRECOZMENTE a un centro con soporte circulatorio mecánico (VA-ECMO / Impella) — la recuperación miocárdica tras el puente suele ser excelente!",
+      "Descartar siempre enfermedad coronaria obstructiva (coronariografía o AngioTC) antes de asumir miocarditis cuando hay elevación de ST y troponina.",
+      "PROHIBIDO el ejercicio competitivo durante 3–6 meses tras miocarditis aguda hasta normalización de troponina, FEVI y ausencia de inflamación/arritmias."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir AINEs (ibuprofeno/indometacina) como si fuera una pericarditis pura: en miocarditis con compromiso ventricular los AINEs agravan la inflamación miocárdica y la insuficiencia cardíaca!",
+      "Pasar por alto miocarditis por inhibidores de checkpoint inmunitario (nivolumab/pembrolizumab): mortalidad >40% si no se administra Metilprednisolona 1 g IV STAT!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Síndrome Coronario Agudo (IAMCEST/IAMSEST)",
+        "distinguishing_clue": "Coronarias normales + patrón de realce tardío no isquémico (subepicárdico/mesocárdico) en RM."
+      },
+      {
+        "disease_id": "acute_pericarditis_tamponade",
+        "icd11_code": "BB20",
+        "name_es": "Pericarditis Aguda",
+        "distinguishing_clue": "En pericarditis aislada la troponina es normal/mínima y no hay disfunción sistólica ni arritmias ventriculares."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "myo_viral_prodrome_chest_pain_elevated_troponin_young",
+      "name": "Dolor torácico agudo tras pródromo viral reciente (1–3 sem) en paciente sin alto riesgo coronario, con elevación de troponina o cambios ECG difusos",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0100749",
+      "snomed_ct": "29857009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "myo_prodrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "narrative_phrases_es": [
+        "miocarditis aguda",
+        "dolor toracico tras cuadro viral con troponina alta",
+        "sospecha de miocarditis",
+        "miocarditis por inmunoterapia"
+      ],
+      "clinical_pearl": "Si el paciente recibió inhibidores de checkpoint (ICI), la miocarditis puede asociar miositis/miastenia (síndrome triple M)!"
+    },
+    {
+      "id": "myo_fulminant_shock_new_lvef_drop_or_vt_av_block",
+      "name": "Deterioro hemodinámico rápido (shock cardiogénico, disfunción ventricular aguda, bloqueo AV avanzado o arritmias ventriculares)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001635",
+      "snomed_ct": "89138009",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "myo_fulminant",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "narrative_phrases_es": [
+        "miocarditis fulminante",
+        "shock cardiogenico tras cuadro viral",
+        "disfuncion ventricular aguda por miocarditis"
+      ],
+      "clinical_pearl": "Exige UCI cardíaca, telemetría continua y evaluación inmediata de soporte mecánico (ECMO/Impella) y biopsia endomiocárdica."
+    },
+    {
+      "id": "myo_sinus_tachycardia_out_of_proportion_or_s3_gallop",
+      "name": "Taquicardia sinusal desproporcionada a la temperatura, galope S3, ingurgitación yugular o signos de IC aguda de novo",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "11092001",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "myo_ic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "narrative_phrases_es": [
+        "taquicardia desproporcionada con insuficiencia cardiaca aguda",
+        "galope s3 en paciente joven"
+      ],
+      "clinical_pearl": "La taquicardia persistente inexplicable en un joven febril puede ser la primera pista de miocarditis."
+    },
+    {
+      "id": "myo_immune_checkpoint_inhibitor_or_autoimmune_exposure",
+      "name": "Exposición reciente a inhibidores de checkpoint inmunitario (ICI: nivolumab, pembrolizumab, ipilimumab) o enfermedad autoinmune sistémica",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012819",
+      "snomed_ct": "416118004",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.7,
+        "high": 0.92
+      },
+      "independence_group": "myo_ici",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "narrative_phrases_es": [
+        "inmunoterapia pembrolizumab nivolumab",
+        "miocarditis por inhibidores de checkpoint"
+      ],
+      "clinical_pearl": "Requiere suspensión definitiva del ICI + Metilprednisolona 1 g IV STAT!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "AHA 2020: En miocarditis fulminante con shock/bloqueo AV/ICI, estabilización hemodinámica y exclusión coronaria/corticoides IV no admiten demora."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.045
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.05
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 94.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.8,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.6,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "myo_fulminant_shock_new_lvef_drop_or_vt_av_block"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 5.0,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "myo_stat_telemetry_echo_exclude_acs_and_mcs_transfer",
+      "name": "Protocolo STAT Miocarditis Fulminante (AHA 2020): Monitorización UCI + Eco bedside + Descartar oclusión coronaria (CCG) + Evaluar VA-ECMO/Impella y Metilprednisolona IV si sospecha ICI/Células Gigantes",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "myo_fulminant_shock_new_lvef_drop_or_vt_av_block"
+      ],
+      "reason_es": "AHA 2020: la progresión a colapso biventricular o TV/FV puede ocurrir en minutos; la derivación temprana a centro con MCS salva vidas.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cmr_lake_louise_or_emb_myocarditis",
+      "name": "Resonancia Magnética Cardíaca (Criterios Lake Louise: edema T2 + LGE subepicárdico) o Biopsia Endomiocárdica (Estándar Definitorio)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma inflamación miocárdica no isquémica (RM) o histología específica de células gigantes/eosinofílica (EMB).",
+      "expected_findings": "Realce tardío de gadolinio (LGE) subepicárdico/intramiocárdico + edema miocárdico en T2/T1 mapping.",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "specificity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.17
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "79091-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "turnaround_hours": 12.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "myo_cmr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_FULMINANT_MYOCARDITIS_2020"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RM cardíaca Lake Louise positiva (edema T2 + realce subepicárdico)",
+          "phrases": [
+            "resonancia cardiaca lake louise positiva",
+            "realce subepicardico en rm cardiaca",
+            "biopsia endomiocardica miocarditis"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "RM cardíaca sin inflamación ni edema miocárdico",
+          "phrases": [
+            "resonancia cardiaca normal sin miocarditis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myo_troponin_and_normal_coronaries_screen",
+      "name": "Troponina cardíaca (hs-cTn) marcadamente elevada + exclusión de enfermedad coronaria obstructiva (CCG/CCTA) y ecocardiograma",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Demuestra injuria miocárdica aguda y excluye infarto obstructivo epicárdico.",
+      "expected_findings": "hs-cTn elevada + coronarias sin estenosis crítica + edema/hipocinesia difusa en eco.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "loinc_code": "89579-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "myo_trop",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_FULMINANT_MYOCARDITIS_2020"
+      ]
+    },
+    {
+      "id": "myo_bedside_tte_biventricular_function_effusion",
+      "name": "Ecocardiograma Transtorácico Bedside (disfunción VI/VD aguda, aumento de espesor parietal por edema y derrame pericárdico)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Cuantifica FEVI de emergencia, descarta taponamiento y detecta compromiso fulminante.",
+      "expected_findings": "Paredes engrosadas por edema (miocarditis fulminante) con caída súbita de FEVI y cavidad aún no dilatada.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "18083-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kociol_Circ_AHA_Myocarditis_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "myo_tte",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_FULMINANT_MYOCARDITIS_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aha_2020_myocarditis_criteria",
+      "name": "Criterios Clínico-Imagenológicos de Miocarditis Aguda (AHA 2020 / Lake Louise)",
+      "source_guideline_ref": "AHA_FULMINANT_MYOCARDITIS_2020",
+      "criteria_type": "additive_score",
+      "summary": "Síndrome clínico + injuria miocárdica con exclusión coronaria + RM cardíaca (Lake Louise) o EMB confirmatoria.",
+      "items": [
+        {
+          "id": "myo_c_cmr_or_emb",
+          "label": "RM cardíaca Lake Louise o Biopsia Endomiocárdica positiva (+2 pts)",
+          "group": "myo",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "cmr_lake_louise_or_emb_myocarditis",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cmr_lake_louise_or_emb_myocarditis",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "myo_c_clinical",
+          "label": "Cuadro agudo con troponina elevada y coronarias sin obstrucción (+1 pt)",
+          "group": "myo",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "myo_troponin_and_normal_coronaries_screen",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "myo_troponin_and_normal_coronaries_screen",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MYOCARDITIS_CONFIRMED",
+          "label": "Miocarditis Confirmada (>=2 pts) — GDMT IC + Reposo deportivo 3–6 m (o Corticoides IV si ICI/Fulminante)",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evitar AINEs; terapia de IC y soporte UCI si disfunción."
+        },
+        {
+          "classification": "MYOCARDITIS_SUSPECTED",
+          "label": "Sospecha de Miocarditis (1 pt) — Solicitar RM cardíaca / excluir EAC",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Telemetría y confirmación por RM."
+        },
+        {
+          "classification": "MYOCARDITIS_LOW",
+          "label": "Miocarditis improbable (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Considerar otros diagnósticos de dolor torácico."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Puede resolver espontáneamente en casos leves, o progresar a shock cardiogénico refractario, muerte súbita o miocardiopatía dilatada crónica.",
+    "expected_course_treated": "Con soporte hemodinámico/GDMT óptimo (y MCS/inmunosupresión en fulminante), >60–75% recupera función ventricular.",
+    "response_milestones": [
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Estabilidad eléctrica/hemodinámica y curva descendente de troponina.",
+        "action_if_no_response": "Biopsia endomiocárdica urgente y escalamiento a soporte mecánico (VA-ECMO/Impella)."
+      },
+      {
+        "timeframe": "3–6 meses",
+        "expected_markers": "Recuperación de FEVI, normalización de troponina y resolución de edema T2 en RM de control.",
+        "action_if_no_response": "Mantener GDMT de IC-FEr y evaluar CDI si persiste FEVI <=35% o cicatriz extensa arritmogénica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Miocarditis aguda no complicada",
+      "Miocarditis fulminante (shock/arritmias)",
+      "Miocarditis por inhibidores de checkpoint (ICI) / células gigantes"
+    ],
+    "complications": [
+      {
+        "name": "Shock cardiogénico y tormenta arrítmica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión + lactato en ascenso -> UCI cardíaca/MCS inmediato."
+      },
+      {
+        "name": "Miocardiopatía dilatada inflamatoria crónica o muerte súbita durante ejercicio precoz",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Prohibición absoluta de deporte competitivo durante 3–6 meses."
+      }
+    ],
+    "prognosis": "Bueno en casos leves con FEVI preservada; reservado en miocarditis de células gigantes o por ICI sin inmunosupresión precoz.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda miocarditis aguda con troponina elevada, cambios ECG o disfunción VI exige internación con telemetría"
+    ],
+    "follow_up_and_monitoring": "RM cardíaca y Holter/prueba de esfuerzo a los 3–6 meses antes de autorizar retorno a actividad física competitiva."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "myocarditis_aha_2020_protocol",
+      "scenario_label": "Miocarditis Aguda / Fulminante — Soporte IC + Corticoides IV en Fulminante/ICI (AHA 2020)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con miocarditis aguda o fulminante",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "myo_1L_gdmt_hf_and_support",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (AHA 2020): Soporte Hemodinámico + GDMT de Insuficiencia Cardíaca (Furosemida si congestión + Enalapril/Betabloqueador tras estabilización) + Reposo deportivo 3–6 m",
+          "selection_criteria": "Manejo estándar de miocarditis aguda viral/linfocítica una vez estabilizada la hemodinamia.",
+          "non_pharmacological_measures": [
+            "Telemetría continua en UCI/UCO",
+            "PROHIBICIÓN estricta de ejercicio competitivo 3–6 meses",
+            "Evaluación precoz de VA-ECMO/Impella si shock cardiogénico"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_FULMINANT_MYOCARDITIS_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Terapia guiada por guías de IC + soporte hemodinámico/MCS precoz y prohibición de AINEs."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Furosemida IV/VO (si congestión pulmonar)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg IV/VO c/12–24 h según congestión",
+                "route": "iv",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Hasta euvolemia"
+                },
+                "adjustments": {
+                  "renal": "Ajustar según respuesta.",
+                  "hepatic": "Vigilar electrolitos.",
+                  "elderly_frail": "Titular suavemente.",
+                  "pregnancy_lactation": "Solo si sobrecarga."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Balance hídrico, K+, creatinina, PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_myocarditis_decongestion",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            },
+            {
+              "drug_name_es": "Enalapril VO (GDMT cardioprotector al estabilizar PA)",
+              "inn_en": "enalapril",
+              "drug_class": "IECA",
+              "rxcui": "3827",
+              "atc": [
+                "C09AA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "2.5–10 mg VO c/12 h una vez estable hemodinámicamente",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 180,
+                  "label": "GDMT hasta recuperación FEVI"
+                },
+                "adjustments": {
+                  "renal": "Vigilar TFG/K+.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Titular lentamente.",
+                  "pregnancy_lactation": "Contraindicado en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA, creatinina, K+, FEVI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_myocarditis_gdmt",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "myo_2L_methylprednisolone_pulse_ici_or_giant_cell",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Inmunoterapia (ICI), Células Gigantes o Eosinofílica Fulminante: Metilprednisolona 1000 mg IV/día x 3 días",
+          "selection_criteria": "Miocarditis por inhibidores de checkpoint inmunitario (suspender ICI inmediatamente!) o fulminante con biopsia de células gigantes/eosinofílica.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_FULMINANT_MYOCARDITIS_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Pulsos de Metilprednisolona 1 g IV/día en miocarditis por ICI, eosinofílica o de células gigantes (tras descartar/controlar infección activa)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metilprednisolona IV (Pulso Inmunosupresor)",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Glucocorticoide IV de alta dosis",
+              "rxcui": "6902",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV STAT",
+                "maintenance_dose": "1000 mg IV c/24 h por 3 días -> descenso oral guiado",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "Pulso 3 días + pauta descendente"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar glucemia.",
+                  "elderly_frail": "Vigilar hiperglucemia/delirium.",
+                  "pregnancy_lactation": "Evaluar riesgo vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Troponina diaria, ECG, glucemia, FEVI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "fulminant_ici_giant_cell_myocarditis",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MYOCARDITIS_NSAIDS_EXACERBATE_NECROSIS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB",
+        "M01AH"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICADO en Miocarditis Aguda (AHA 2020): los AINEs (ibuprofeno) empeoran la inflamación/necrosis miocárdica, aumentan la mortalidad en modelos clínicos y precipitan insuficiencia cardíaca aguda!",
+      "guideline_ref": "AHA_FULMINANT_MYOCARDITIS_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_FULMINANT_MYOCARDITIS_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "31902242",
+      "note": "Kociol et al. AHA Scientific Statement on Fulminant Myocarditis (Circulation 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BC42"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "aa3eae830dd4b19c",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

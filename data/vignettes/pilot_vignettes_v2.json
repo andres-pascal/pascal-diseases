@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "2.10.0-ola2-complete",
+  "vignettes_version": "3.0.0-ola3a",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -2879,6 +2879,442 @@
       "expected_alert_ids": [
         "DXGR_OP_OPIOIDS_AND_QT_DRUGS_AVOID"
       ]
+    },
+    {
+      "vignette_id": "htn_v1_outpatient_abpm_confirmed_treat",
+      "disease_id": "essential_hypertension",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "htn_repeated_office_bp_ge_140_90": "present",
+        "htn_chronic_hmod_retinopathy_or_lvh_signs": "present"
+      },
+      "test_results": {
+        "abpm_or_hbpm_hypertension_confirmation": "positive"
+      },
+      "criteria_answers": {
+        "htn_c_abpm_confirmed": "true",
+        "htn_c_office_repeated": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "htn_v2_outpatient_office_only_awaits_abpm_gate",
+      "disease_id": "essential_hypertension",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "htn_repeated_office_bp_ge_140_90": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "htn_v3_outpatient_normal_abpm_white_coat_ruled_out",
+      "disease_id": "essential_hypertension",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "htn_repeated_office_bp_ge_140_90": "absent"
+      },
+      "test_results": {
+        "abpm_or_hbpm_hypertension_confirmation": "negative"
+      },
+      "criteria_answers": {
+        "htn_c_abpm_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ccs_v1_outpatient_angina_ccta_positive_treat",
+      "disease_id": "chronic_coronary_syndrome",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ccs_typical_exertional_angina_relieved_by_rest_nitrates": "present",
+        "ccs_resting_ecg_q_waves_or_st_t_ischemic_changes": "present"
+      },
+      "test_results": {
+        "coronary_cta_or_stress_imaging_ccs": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ccs_v2_outpatient_typical_angina_needs_ccta_test",
+      "disease_id": "chronic_coronary_syndrome",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ccs_typical_exertional_angina_relieved_by_rest_nitrates": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ccs_v3_outpatient_no_angina_normal_ccta_ruled_out",
+      "disease_id": "chronic_coronary_syndrome",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ccs_typical_exertional_angina_relieved_by_rest_nitrates": "absent",
+        "ccs_exertional_dyspnea_anginal_equivalent": "absent"
+      },
+      "test_results": {
+        "coronary_cta_or_stress_imaging_ccs": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "as_v1_outpatient_murmur_vmax_4_5_confirmed_treat",
+      "disease_id": "aortic_stenosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "as_systolic_ejection_murmur_radiating_carotids_parvus_tardus": "present",
+        "as_exertional_syncope_angina_or_dyspnea_triad": "present"
+      },
+      "test_results": {
+        "tte_aortic_valve_vmax_m_s": 4.5
+      },
+      "criteria_answers": {
+        "as_c_echo_confirmed": "true",
+        "as_c_symptoms": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "as_v2_outpatient_murmur_awaits_tte_gate",
+      "disease_id": "aortic_stenosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "as_systolic_ejection_murmur_radiating_carotids_parvus_tardus": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "as_v3_outpatient_normal_vmax_1_3_ruled_out",
+      "disease_id": "aortic_stenosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "as_systolic_ejection_murmur_radiating_carotids_parvus_tardus": "absent"
+      },
+      "test_results": {
+        "tte_aortic_valve_vmax_m_s": 1.3
+      },
+      "criteria_answers": {
+        "as_c_echo_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "myo_v1_icu_fulminant_cmr_positive_confirmed_treat",
+      "disease_id": "acute_myocarditis",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "myo_viral_prodrome_chest_pain_elevated_troponin_young": "present",
+        "myo_fulminant_shock_new_lvef_drop_or_vt_av_block": "present"
+      },
+      "test_results": {
+        "cmr_lake_louise_or_emb_myocarditis": "positive",
+        "myo_troponin_and_normal_coronaries_screen": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "myo_v2_er_fulminant_shock_empiric_treat",
+      "disease_id": "acute_myocarditis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "myo_viral_prodrome_chest_pain_elevated_troponin_young": "present",
+        "myo_fulminant_shock_new_lvef_drop_or_vt_av_block": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "myo_v3_ward_normal_cmr_and_troponin_ruled_out",
+      "disease_id": "acute_myocarditis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "myo_viral_prodrome_chest_pain_elevated_troponin_young": "absent",
+        "myo_fulminant_shock_new_lvef_drop_or_vt_av_block": "absent"
+      },
+      "test_results": {
+        "cmr_lake_louise_or_emb_myocarditis": "negative",
+        "myo_troponin_and_normal_coronaries_screen": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ali_v1_er_rutherford2b_cta_positive_confirmed_treat",
+      "disease_id": "acute_limb_ischemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ali_six_ps_acute_pain_pallor_cold_pulseless_limb": "present",
+        "ali_rutherford_2b_sensory_loss_or_motor_paralysis": "present"
+      },
+      "test_results": {
+        "cta_or_angiography_acute_limb_ischemia": "positive",
+        "bedside_handheld_doppler_ali": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ali_v2_er_six_ps_stat_heparin_empiric",
+      "disease_id": "acute_limb_ischemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ali_six_ps_acute_pain_pallor_cold_pulseless_limb": "present",
+        "ali_rutherford_2b_sensory_loss_or_motor_paralysis": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "ali_v3_er_normal_pulses_normal_doppler_cta_ruled_out",
+      "disease_id": "acute_limb_ischemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ali_six_ps_acute_pain_pallor_cold_pulseless_limb": "absent",
+        "ali_rutherford_2b_sensory_loss_or_motor_paralysis": "absent"
+      },
+      "test_results": {
+        "bedside_handheld_doppler_ali": "negative",
+        "cta_or_angiography_acute_limb_ischemia": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "t2d_v1_outpatient_hba1c_8_4_confirmed_treat",
+      "disease_id": "type2_diabetes_mellitus",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "t2d_polyuria_polydipsia_fatigue_or_metabolic_risk": "present"
+      },
+      "test_results": {
+        "hba1c_percent_t2d": 8.4
+      },
+      "criteria_answers": {
+        "t2d_c_hba1c_ge_6_5": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "t2d_v2_outpatient_polyuria_awaits_hba1c_gate",
+      "disease_id": "type2_diabetes_mellitus",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "t2d_polyuria_polydipsia_fatigue_or_metabolic_risk": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "t2d_v3_outpatient_hba1c_5_1_ruled_out",
+      "disease_id": "type2_diabetes_mellitus",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "t2d_polyuria_polydipsia_fatigue_or_metabolic_risk": "absent"
+      },
+      "test_results": {
+        "hba1c_percent_t2d": 5.1
+      },
+      "criteria_answers": {
+        "t2d_c_hba1c_ge_6_5": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hypo_v1_outpatient_tsh_28_confirmed_treat",
+      "disease_id": "primary_hypothyroidism",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "hypo_fatigue_cold_intolerance_dry_skin_constipation": "present",
+        "hypo_delayed_reflex_relaxation_bradycardia_goiter": "present"
+      },
+      "test_results": {
+        "serum_tsh_miu_l_hypothyroidism": 28.0
+      },
+      "criteria_answers": {
+        "hypo_c_tsh_high": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hypo_v2_outpatient_fatigue_awaits_tsh_gate",
+      "disease_id": "primary_hypothyroidism",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "hypo_fatigue_cold_intolerance_dry_skin_constipation": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "hypo_v3_outpatient_normal_tsh_2_1_ruled_out",
+      "disease_id": "primary_hypothyroidism",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "hypo_fatigue_cold_intolerance_dry_skin_constipation": "absent"
+      },
+      "test_results": {
+        "serum_tsh_miu_l_hypothyroidism": 2.1
+      },
+      "criteria_answers": {
+        "hypo_c_tsh_high": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "graves_v1_outpatient_orbitopathy_trab_pos_treat",
+      "disease_id": "graves_hyperthyroidism",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "graves_weight_loss_palpitations_heat_intolerance_tremor": "present",
+        "graves_diffuse_goiter_or_orbitopathy_exophthalmos": "present"
+      },
+      "test_results": {
+        "suppressed_tsh_high_ft4_and_positive_trab": "positive"
+      },
+      "criteria_answers": {
+        "graves_c_bio_trab": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "graves_v2_outpatient_tremor_awaits_tsh_trab_gate",
+      "disease_id": "graves_hyperthyroidism",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "graves_weight_loss_palpitations_heat_intolerance_tremor": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "graves_v3_outpatient_normal_tsh_trab_neg_ruled_out",
+      "disease_id": "graves_hyperthyroidism",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "graves_weight_loss_palpitations_heat_intolerance_tremor": "absent"
+      },
+      "test_results": {
+        "suppressed_tsh_high_ft4_and_positive_trab": "negative"
+      },
+      "criteria_answers": {
+        "graves_c_bio_trab": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hyponat_v1_er_na_114_seizure_confirmed_treat",
+      "disease_id": "severe_hyponatremia_siadh",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyponat_severe_neuro_seizure_coma_obtundation_vomiting": "present",
+        "hyponat_moderate_confusion_nausea_gait_instability_or_siadh_risk": "present"
+      },
+      "test_results": {
+        "serum_sodium_meq_l": 114.0
+      },
+      "criteria_answers": {
+        "hyponat_c_na_low": "true",
+        "hyponat_c_severe_sx": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hyponat_v2_er_neuro_sx_empiric_before_lab",
+      "disease_id": "severe_hyponatremia_siadh",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyponat_severe_neuro_seizure_coma_obtundation_vomiting": "present",
+        "hyponat_moderate_confusion_nausea_gait_instability_or_siadh_risk": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hyponat_v3_er_normal_na_140_ruled_out",
+      "disease_id": "severe_hyponatremia_siadh",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyponat_severe_neuro_seizure_coma_obtundation_vomiting": "absent"
+      },
+      "test_results": {
+        "serum_sodium_meq_l": 140.0
+      },
+      "criteria_answers": {
+        "hyponat_c_na_low": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hyperk_v1_er_k_7_1_ecg_confirmed_treat",
+      "disease_id": "severe_hyperkalemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave": "present",
+        "hyperk_ascending_weakness_bradycardia_ckd_raas_context": "present"
+      },
+      "test_results": {
+        "serum_potassium_meq_l": 7.1
+      },
+      "criteria_answers": {
+        "hyperk_c_k_high": "true",
+        "hyperk_c_ecg": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hyperk_v2_er_peaked_t_empiric_calcium_stat",
+      "disease_id": "severe_hyperkalemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave": "present",
+        "hyperk_ascending_weakness_bradycardia_ckd_raas_context": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hyperk_v3_er_normal_k_4_3_ruled_out",
+      "disease_id": "severe_hyperkalemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave": "absent"
+      },
+      "test_results": {
+        "serum_potassium_meq_l": 4.3
+      },
+      "criteria_answers": {
+        "hyperk_c_k_high": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
     }
   ]
 }

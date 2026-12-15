@@ -1,0 +1,917 @@
+{
+  "id": "severe_hyperkalemia",
+  "name_es": "Hiperpotasemia Grave / Emergencia Electrolítica (KDIGO 2020)",
+  "name_en": "Severe Hyperkalaemia (KDIGO 2020 Dyskalemia Consensus)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5C76",
+      "title_es": "Hiperpotasemia",
+      "title_en": "Hyperkalaemia",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071209"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E87.5"
+      ],
+      "snomed_ct": [
+        "14140009"
+      ],
+      "mondo": [
+        "MONDO:0001055"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006947"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hiperpotasemia grave",
+      "Hiperkalemia severa",
+      "Emergencia hiperpotasémica"
+    ],
+    "synonyms_en": [
+      "Severe hyperkalemia",
+      "Hyperkalaemia"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Nefrología",
+      "Emergentología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Metabólico / Renal / Cardiovascular"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Elevación potencialmente letal del potasio sérico (K+ >=6.0–6.5 mEq/L o >=5.5 mEq/L con cambios en el ECG) que despolariza el miocardio y puede precipitar PARO CARDÍACO (FV / asistolia) en minutos (Consenso KDIGO 2020 — Clase et al.). PROTOCOLO TRIPLE STAT INMEDIATO: 1) ESTABILIZACIÓN DE MEMBRANA MIOCÁRDICA (<1–3 min): GLUCONATO DE CALCIO 10% 10 mL (1 g) IV lento en 2–5 min ante cualquier cambio ECG (ondas T picudas, PR prolongado, pérdida de onda P, QRS ancho, patrón sinusoidal) o K+ >=6.5! (OJO: el calcio NO baja el K+, solo protege el corazón durante 30–60 min!); 2) REDISTRIBUCIÓN INTRACELULAR (15–30 min): INSULINA REGULAR 10 UI IV + DEXTROSA 50% 50 mL (25 g; vigilar hipoglucemia a las 1–4 h, usar 5 UI si ERC grave!) + Salbutamol nebulizado 10–20 mg; 3) ELIMINACIÓN REAL DEL POTASIO CORPORAL: Furosemida IV (si diuresis conservada), Ciclosilicato de sodio y circonio (SZC) / Patiromer, o HEMODIÁLISIS URGENTE si anuria/refractaria! Suspender inmediatamente Espironolactona, IECA/ARA-II y AINEs.",
+    "fisiopatologia_esencial": "Disminución de excreción renal (LRA, ERC, hipoaldosteronismo, IECA/ARA-II/MRA, AINEs) o liberación masiva celular (rabdomiólisis, lisis tumoral, acidosis) -> eleva el potencial de reposo -> bloqueos de conducción, QRS ancho, patrón sinusoidal y asistolia/FV.",
+    "epidemiologia_clave": "Ocurre en hasta 10% de hospitalizados con ERC/IC; mortalidad aguda >20–30% si hay ensanchamiento del QRS sin calcio IV inmediato.",
+    "factores_de_riesgo": [
+      "ERC avanzada o LRA oligúrica",
+      "Combinación de IECA/ARA-II + Espironolactona + AINEs o TMP-SMX, acidosis metabólica, rabdomiólisis"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "KDIGO 2020: Un ECG normal NO excluye hiperpotasemia grave letal (puede pasar de ECG normal a asistolia súbita con K+ >7.0!) — actuar rápido ante K+ >=6.5 incluso sin cambios ECG.",
+      "NUNCA dar insulina IV sin dextrosa (salvo glucemia >250 mg/dL) y medir glucemia capilar a los 30, 60, 120 y 180 min (en ERC la insulina se aclara lentamente -> alto riesgo de hipoglucemia tardía!).",
+      "Evitar Sulfonato de Poliestireno Sódico (Kayexalate) con sorbitol por riesgo documentado de NECROSIS COLÓNICA -> preferir SZC (Lokelma), Patiromer, diuréticos de asa o hemodiálisis."
+    ],
+    "trampas_diagnosticas": [
+      "Pseudohiperpotasemia por hemólisis de muestra, torniquete prolongado o trombocitosis/leucocitosis extrema: si el ECG es totalmente normal y no hay factor de riesgo, repetir muestra sin torniquete (pero JAMÁS demorar calcio IV si hay cambios ECG!).",
+      "Usar bicarbonato de sodio solo si existe acidosis metabólica concomitante (no es eficaz de forma aislada sin acidosis)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_kidney_injury",
+        "icd11_code": "GB60",
+        "name_es": "Lesión Renal Aguda (LRA)",
+        "distinguishing_clue": "Causa principal precipitante -> suele coexistir y dictar hemodiálisis urgente."
+      },
+      {
+        "disease_id": "adrenal_crisis",
+        "icd11_code": "5A74.1",
+        "name_es": "Crisis Suprarrenal",
+        "distinguishing_clue": "Hiperpotasemia + hiponatremia + shock refractario -> requiere Hidrocortisona IV."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave",
+      "name": "Cambios electrocardiográficos de hiperpotasemia: ondas T altas picudas en tienda, PR prolongado, aplanamiento de P, QRS ancho o patrón sinusoidal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002153",
+      "snomed_ct": "14140009",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.65
+      },
+      "independence_group": "hyperk_ecg",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "narrative_phrases_es": [
+        "hiperpotasemia grave",
+        "ondas t picudas en ecg",
+        "qrs ancho por hiperpotasemia",
+        "hiperkalemia con cambios en ecg"
+      ],
+      "clinical_pearl": "Cualquier cambio ECG obliga a Gluconato de Calcio 10% 10 mL IV en <2–3 minutos!"
+    },
+    {
+      "id": "hyperk_ascending_weakness_bradycardia_ckd_raas_context",
+      "name": "Debilidad muscular ascendente/parestesias, bradicardia o contexto de ERC/oliguria con uso de IECA/Espironolactona/AINEs",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001324",
+      "snomed_ct": "26544005",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "hyperk_ctx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "narrative_phrases_es": [
+        "debilidad muscular por hiperpotasemia",
+        "hiperpotasemia en insuficiencia renal"
+      ],
+      "clinical_pearl": "La hiperpotasemia grave suele ser silente hasta que ocurre arritmia maligna o parálisis flácida."
+    },
+    {
+      "id": "hyperk_severe_oliguria_anuria_or_rhabdomyolysis_lysis",
+      "name": "Oliguria/anuria en ERC/LRA o destrucción tisular masiva (rabdomiólisis, síndrome de lisis tumoral, isquemia mesentérica/reperfusión)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000107",
+      "snomed_ct": "83128009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "hyperk_ren",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "narrative_phrases_es": [
+        "hiperpotasemia con anuria",
+        "hiperpotasemia por rabdomiolisis"
+      ],
+      "clinical_pearl": "En paciente anúrico los diuréticos no eliminan K+ -> coordinar hemodiálisis urgente desde el minuto 0!"
+    },
+    {
+      "id": "hyperk_palpitations_conduction_block_hypotension",
+      "name": "Bloqueo AV agudo, bradicardia extrema, ritmo idioventricular lento o inestabilidad hemodinámica",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001662",
+      "snomed_ct": "48867003",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "independence_group": "hyperk_arr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "narrative_phrases_es": [
+        "bradicardia extrema por hiperpotasemia",
+        "ritmo sinusoidal hiperkalemia"
+      ],
+      "clinical_pearl": "Ante bradicardia inexplicable en paciente con ERC/DM: hacer ECG + gasometría STAT y dar Calcio IV si K+ alto!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "KDIGO 2020: Gluconato de Calcio IV + Insulina/Dextrosa STAT ante K+ >=6.0–6.5 o cambios ECG sin ninguna demora."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 96.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 5.2,
+    "fp_catastrophic_k": 1.6,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "icu": 3.2,
+      "ward": 2.2
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave",
+      "hyperk_ascending_weakness_bradycardia_ckd_raas_context"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hyperk_stat_calcium_gluconate_insulin_dextrose_ecg",
+      "name": "Protocolo STAT Hiperpotasemia Grave (KDIGO 2020): 1) ECG continuo -> 2) GLUCONATO DE CALCIO 10% 10 mL IV en 2–5 min -> 3) INSULINA REGULAR 10 UI IV + DEXTROSA 25 g IV + Salbutamol -> 4) Furosemida / Quelante / Diálisis",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave",
+        "hyperk_ascending_weakness_bradycardia_ckd_raas_context"
+      ],
+      "reason_es": "KDIGO 2020: estabilizar la membrana miocárdica con Calcio IV en <3 minutos previene FV/asistolia súbita mientras Insulina+Dextrosa desciende K+ en 15–30 min.",
+      "turnaround_hours": 0.1,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "serum_potassium_meq_l",
+      "name": "Potasio Sérico / Gasometría (K+, mEq/L) — Estándar Definitorio KDIGO 2020",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica la severidad de hiperpotasemia (leve 5.5–5.9, moderada 6.0–6.4, severa >=6.5 mEq/L).",
+      "expected_findings": "K+ >=6.0–6.5 mEq/L define emergencia hiperpotasémica.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.04
+      },
+      "result_mode": "continuous_cutoffs",
+      "is_gold_standard": true,
+      "loinc_code": "2823-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hyperk_k",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KDIGO_DYSKALEMIA_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l"
+      ],
+      "unit": "mEq/L",
+      "strata": [
+        {
+          "stratum_id": "k_normal",
+          "label": "K+ <5.5 mEq/L (Sin hiperpotasemia significativa)",
+          "numeric_min": 1.5,
+          "numeric_max": 5.5,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.04
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.92
+        },
+        {
+          "stratum_id": "k_mild",
+          "label": "K+ 5.5–5.9 mEq/L (Hiperpotasemia leve)",
+          "numeric_min": 5.5,
+          "numeric_max": 6.0,
+          "sslr": {
+            "low": 4.0,
+            "high": 12.0
+          },
+          "p_given_disease": 0.33,
+          "p_given_no_disease": 0.06
+        },
+        {
+          "stratum_id": "k_severe",
+          "label": "K+ >=6.0 mEq/L (Hiperpotasemia Moderada-Grave / Emergencia)",
+          "numeric_min": 6.0,
+          "numeric_max": 12.0,
+          "sslr": {
+            "low": 25.0,
+            "high": 80.0
+          },
+          "p_given_disease": 0.65,
+          "p_given_no_disease": 0.02
+        }
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Potasio sérico",
+          "unit": " mEq/L",
+          "prefix_re": "(?:potasio(?:\\s+serico)?|kalemia)\\s+(?:de\\s+)?",
+          "min": 1.5,
+          "max": 11.0
+        }
+      ]
+    },
+    {
+      "id": "hyperk_creatinine_vbg_glucose_panel",
+      "name": "Creatinina/TFG, Gasometría venosa (bicarbonato/pH) y Glucemia capilar seriada (control post-insulina)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica LRA/acidosis precipitante y previene hipoglucemia iatrogénica tras Insulina+Dextrosa.",
+      "expected_findings": "Acidosis metabólica o LRA definen necesidad de bicarbonato o hemodiálisis urgente.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hyperk_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KDIGO_DYSKALEMIA_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    },
+    {
+      "id": "hyperk_12_lead_ecg_toxicity_assessment",
+      "name": "ECG de 12 derivaciones STAT (ondas T picudas, PR prolongado, pérdida de onda P, QRS ancho, patrón sinusoidal)",
+      "category": "electrophysiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detecta toxicidad miocárdica inminente que dicta Gluconato de Calcio IV en <2–3 minutos.",
+      "expected_findings": "Ensanchamiento de QRS o pérdida de onda P señalan riesgo inmediato de FV/asistolia.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "11524-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Clase_KI_KDIGO_Potassium_2020",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hyperk_ecg_test",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KDIGO_DYSKALEMIA_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "kdigo_2020_severe_hyperkalemia_criteria",
+      "name": "Criterios de Emergencia Hiperpotasémica (KDIGO 2020)",
+      "source_guideline_ref": "KDIGO_DYSKALEMIA_2020",
+      "criteria_type": "additive_score",
+      "summary": "K+ >=6.0 mEq/L (o >=5.5 con cambios ECG) exige estabilización de membrana, redistribución y eliminación inmediata.",
+      "items": [
+        {
+          "id": "hyperk_c_k_high",
+          "label": "Potasio sérico >=5.5 mEq/L (emergencia >=6.0–6.5 mEq/L) (+2 pts)",
+          "group": "hyperk",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "serum_potassium_meq_l",
+                  "values": [
+                    "k_mild",
+                    "k_severe"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "serum_potassium_meq_l",
+                  "compare": ">=",
+                  "default_cutoff": 5.5,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "serum_potassium_meq_l",
+              "values": [
+                "k_normal"
+              ]
+            }
+          }
+        },
+        {
+          "id": "hyperk_c_ecg",
+          "label": "Cambios ECG compatibles (T picudas, PR largo, QRS ancho) (+2 pts)",
+          "group": "hyperk",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HYPERKALEMIA_EMERGENT_ECG",
+          "label": "Emergencia Hiperpotasémica con Toxicidad Cardíaca (4 pts) — Calcio IV + Insulina/Dextrosa STAT",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Gluconato de calcio 10% IV inmediato + redistribución + eliminación/diálisis."
+        },
+        {
+          "classification": "HYPERKALEMIA_CONFIRMED",
+          "label": "Hiperpotasemia Confirmada (2–3 pts) — ECG urgente + redistribución/eliminación",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Suspender fármacos retenedores de K+, dar Insulina/Dextrosa si K+>=6.0 y promover excreción."
+        },
+        {
+          "classification": "NORMOKALEMIA",
+          "label": "Potasio normal (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Descarta hiperpotasemia."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "required_item_ids": [
+      "hyperk_c_k_high"
+    ],
+    "criteria_id": "kdigo_2020_severe_hyperkalemia_criteria",
+    "blocking_message_es": "La hiperpotasemia confirmada requiere K+ sérico >=5.5 mEq/L (sin retrasar calcio empírico si hay QRS sinusoidal en paro inminente)."
+  },
+  "evolution": {
+    "natural_history_untreated": "Ensanchamiento progresivo de QRS -> patrón sinusoidal -> fibrilación ventricular o asistolia mortal en minutos.",
+    "expected_course_treated": "Estabilización ECG en 1–3 min con Calcio IV, descenso de K+ de 0.6–1.0 mEq/L en 30–60 min con Insulina+Dextrosa y normalización tras eliminación renal/diálisis.",
+    "response_milestones": [
+      {
+        "timeframe": "5–10 minutos",
+        "expected_markers": "Estrechamiento del QRS / resolución de cambios ECG tras Gluconato de Calcio 10% IV.",
+        "action_if_no_response": "Repetir 10 mL de Gluconato de Calcio 10% IV a los 5–10 min si persisten alteraciones ECG."
+      },
+      {
+        "timeframe": "1–2 horas",
+        "expected_markers": "Descenso de K+ sérico >=0.5–1.0 mEq/L sin hipoglucemia (<70 mg/dL).",
+        "action_if_no_response": "Activar hemodiálisis urgente si K+ refractario, anuria o rabdomiólisis/lisis tumoral."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Hiperpotasemia con toxicidad ECG (emergencia absoluta)",
+      "Hiperpotasemia grave sin cambios ECG (K+ >=6.5)",
+      "Hiperpotasemia crónica recurrente en ERC/IC"
+    ],
+    "complications": [
+      {
+        "name": "Hipoglucemia iatrogénica post-insulina IV (especialmente en ERC!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Controlar glucemia capilar a 30, 60, 120 y 180 min; considerar 5 UI de insulina regular en ERC avanzada."
+      },
+      {
+        "name": "Fibrilación ventricular o asistolia súbita (paro cardíaco hiperpotasémico)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "El calcio IV no baja el potasio: repetir cada 5–10 min si el ECG sigue alterado hasta que actúen insulina y diálisis."
+      }
+    ],
+    "prognosis": "Excelente si se administra Calcio IV antes de la arritmia y se asegura eliminación definitiva.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo K+ >=6.0 mEq/L o cambios ECG exige monitorización continua, acceso IV y disponibilidad de hemodiálisis"
+    ],
+    "follow_up_and_monitoring": "K+ sérico c/1–2 h hasta <5.5, glucemia capilar seriada 4 h y revisión de SRAA/quelantes crónicos (SZC/Patiromer)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "severe_hyperkalemia_kdigo_2020",
+      "scenario_label": "Hiperpotasemia Grave — Calcio IV + Insulina/Dextrosa + Furosemida/Quelante (KDIGO 2020)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con hiperpotasemia grave (K+ >=6.0 o cambios ECG)",
+      "default_horizon_days": 2,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hyperk_1L_calcium_insulin_furosemide",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (KDIGO 2020): 1) Gluconato de Calcio 10% 10 mL IV -> 2) Insulina Regular 10 UI IV + Dextrosa 25 g IV -> 3) Furosemida 40–80 mg IV (o Hemodiálisis si anuria)",
+          "selection_criteria": "Protocolo triple simultáneo de estabilización, redistribución y eliminación real.",
+          "non_pharmacological_measures": [
+            "Monitorización ECG continua 12 derivaciones",
+            "Suspender inmediatamente Espironolactona, IECA/ARA-II, AINEs y suplementos de K+",
+            "Hemodiálisis urgente en anuria o hiperpotasemia refractaria"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "KDIGO_DYSKALEMIA_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Gluconato de calcio IV para toxicidad cardíaca + Insulina/Dextrosa (+ salbutamol) + eliminación renal/quelante moderno/hemodiálisis."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Gluconato de Calcio 10% IV (Estabilizador Miocárdico STAT)",
+              "inn_en": "calcium_gluconate",
+              "drug_class": "Estabilizador de membrana cardíaca IV",
+              "rxcui": "1901",
+              "atc": [
+                "A12AA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mL (1 g) IV lento en 2–5 min con monitor ECG",
+                "maintenance_dose": "Repetir 10 mL a los 5–10 min si persisten cambios ECG (efecto dura 30–60 min)",
+                "route": "iv",
+                "frequency_label": "STAT / repetible c/5–10 min",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Estabilización aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Infundir lento vigilando bradicardia.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG continuo, K+ seriado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hyperkalemia_membrane_stabilization",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            },
+            {
+              "drug_name_es": "Insulina Regular IV + Dextrosa 50% 50 mL (25 g)",
+              "inn_en": "insulin_regular",
+              "drug_class": "Redistribución intracelular de K+",
+              "rxcui": "253182",
+              "atc": [
+                "A10AB01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "10 UI Insulina Regular IV + 25 g Dextrosa IV (usar 5 UI si ERC grave/bajo peso!)",
+                "maintenance_dose": "Controlar K+ y glucemia c/30–60 min",
+                "route": "iv",
+                "frequency_label": "Dosis única repetible c/2–4 h",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Redistribución aguda"
+                },
+                "adjustments": {
+                  "renal": "Usar 5 UI en ERC estadio 4–5 por mayor riesgo de hipoglucemia tardía!",
+                  "hepatic": "Vigilar glucemia.",
+                  "elderly_frail": "Vigilar hipoglucemia 4 h.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Glucemia capilar 30, 60, 120, 180 min y K+ a 1 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hyperkalemia_intracellular_shift",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Furosemida IV (Eliminación renal de K+ si diuresis)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa kaliurético",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "40–80 mg IV STAT",
+                "maintenance_dose": "40–80 mg IV c/6–12 h si conserva diuresis (si anúrico -> Hemodiálisis!)",
+                "route": "iv",
+                "frequency_label": "Cada 6–12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta K+ <5.5"
+                },
+                "adjustments": {
+                  "renal": "Requiere dosis mayores (80–120 mg) en ERC si responde.",
+                  "hepatic": "Vigilar volumen.",
+                  "elderly_frail": "Vigilar volemia.",
+                  "pregnancy_lactation": "Solo si sobrecarga/emergencia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diuresis horaria, K+, creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hyperkalemia_renal_excretion",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hyperk_2L_salbutamol_szc_or_emergent_hemodialysis",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Coadyuvante y Eliminación Definitiva (KDIGO 2020): Salbutamol nebulizado 10–20 mg + Ciclosilicato de Sodio y Circonio (SZC) 10 g VO c/8 h (o Hemodiálisis Urgente si anuria)",
+          "selection_criteria": "Redistribución sinérgica adicional con Insulina/Dextrosa y eliminación gastrointestinal segura (sin sorbitol/necrosis colónica) o hemodiálisis en ERC/LRA anúrica.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "KDIGO_DYSKALEMIA_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "SZC (inicio en 1 h) o Patiromer prefiriéndose sobre Kayexalate; hemodiálisis urgente es el método más rápido y definitivo en anuria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Salbutamol nebulizado (alta dosis redistribuidora)",
+              "inn_en": "salbutamol",
+              "drug_class": "Agonista beta-2 adrenérgico",
+              "rxcui": "435",
+              "atc": [
+                "R03AC02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "10–20 mg nebulizados en 10–15 min",
+                "maintenance_dose": "Descenso adicional de K+ ~0.5–1.0 mEq/L en 30 min (evitar si isquemia coronaria activa/taquiarritmia)",
+                "route": "inhaled",
+                "frequency_label": "Dosis única / repetible",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Agudo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar taquicardia/temblor.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FC, telemetría ECG, K+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "inhaled",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hyperkalemia_beta2_shift",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ciclosilicato de Sodio y Circonio (SZC) VO",
+              "inn_en": "sodium_zirconium_cyclosilicate",
+              "drug_class": "Quelante selectivo intestinal de potasio",
+              "rxcui": "2044421",
+              "atc": [
+                "V03AE10"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "10 g VO cada 8 horas hasta 48 h",
+                "maintenance_dose": "5–10 g VO/día mantenimiento si hiperpotasemia crónica en ERC/IC bajo SRAA",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas (agudo)",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "48 h agudo -> mantenimiento opcional"
+                },
+                "adjustments": {
+                  "renal": "Seguro en ERC.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Vigilar edema leve (carga Na+).",
+                  "pregnancy_lactation": "Mínima absorción sistémica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "K+ sérico, edema periférico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 30000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_hyperkalemia_gi_binder",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HYPERK_SPIRONOLACTONE_MRA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "spironolactone"
+      ],
+      "trigger_atc_prefixes": [
+        "C03DA",
+        "C03DB"
+      ],
+      "trigger_rx_tags": [
+        "K_SPARING_DIURETIC",
+        "MRA"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en Hiperpotasemia Grave (KDIGO 2020): suspender inmediatamente Espironolactona / antagonistas mineralocorticoides — bloquean la excreción renal de potasio y precipitan asistolia!",
+      "guideline_ref": "KDIGO_DYSKALEMIA_2020"
+    },
+    {
+      "id": "DXGR_HYPERK_NSAIDS_WORSEN_RENAL_K_RETENTION_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB",
+        "M01AH"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICADO en Hiperpotasemia Grave (KDIGO 2020): los AINEs (ibuprofeno) causan hipoaldosteronismo hiporreninémico y reducen la TFG, agravando la hiperpotasemia letal!",
+      "guideline_ref": "KDIGO_DYSKALEMIA_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "KDIGO_DYSKALEMIA_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "31944630",
+      "note": "Clase et al. KDIGO Controversies Conference on Potassium Homeostasis & Dyskalemia (KI 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5C76"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a5addaed1c306156",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,791 @@
+{
+  "id": "type2_diabetes_mellitus",
+  "name_es": "Diabetes Mellitus Tipo 2 (Consenso ADA/EASD)",
+  "name_en": "Type 2 Diabetes Mellitus (ADA/EASD Consensus)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5A11",
+      "title_es": "Diabetes mellitus tipo 2",
+      "title_en": "Type 2 diabetes mellitus",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/119724091"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E11"
+      ],
+      "snomed_ct": [
+        "44054006"
+      ],
+      "mondo": [
+        "MONDO:0005148"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003924"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Diabetes tipo 2",
+      "DM2",
+      "Diabetes mellitus no insulinodependiente"
+    ],
+    "synonyms_en": [
+      "Type 2 diabetes mellitus",
+      "T2DM"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Endocrino / Metabólico / Vascular / Renal"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno metabólico crónico caracterizado por hiperglucemia persistente por resistencia a la insulina y deterioro progresivo de la célula beta pancreática (Consenso ADA/EASD — Davies et al.). Criterios diagnósticos ADA: HbA1c >=6.5%, Glucemia en ayunas >=126 mg/dL, PTOG 2 h >=200 mg/dL (requiere confirmación si asintomático) o glucemia al azar >=200 mg/dL con síntomas clásicos (poliuria, polidipsia, pérdida de peso). Paradigma terapéutico moderno centrado en PROTECCIÓN CARDIORRENAL (ADA/EASD): 1.ª línea Metformina + cambios de estilo de vida; y con INDEPENDENCIA de la HbA1c basal, añadir precozmente un inhibidor SGLT2 (Empagliflozina/Dapagliflozina) si existe Insuficiencia Cardíaca, ERC o alto riesgo CV, o un agonista GLP-1 (Semaglutida/Liraglutida) si enfermedad aterosclerótica/obesidad! Alerta renal inviolable: CONTRAINDICAR Metformina si TFG <30 mL/min (riesgo de acidosis láctica!).",
+    "fisiopatologia_esencial": "Resistencia insulínica hepática/muscular asociada a adiposidad visceral + fallo progresivo de secreción insulínica -> glucotoxicidad, microangiopatía (retinopatía, nefropatía, neuropatía) y macroangiopatía acelerada.",
+    "epidemiologia_clave": "Más de 500 millones de adultos afectados globalmente (~90–95% de toda la diabetes); causa #1 de ERC terminal, ceguera en adultos y amputación no traumática.",
+    "factores_de_riesgo": [
+      "Obesidad/sobrepeso, sedentarismo, historia familiar de DM2",
+      "Antecedente de diabetes gestacional, SOP, HTA y dislipidemia aterogénica"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ADA/EASD: Elegir fármacos con beneficio cardiorrenal demostrado (iSGLT2 en IC/ERC y arGLP-1 en EAC/obesidad) independientemente de la HbA1c basal.",
+      "Meta glucémica general: HbA1c <7.0% en la mayoría de adultos no gestantes (individualizar a <7.5–8.0% en ancianos frágiles para evitar hipoglucemia grave!).",
+      "Control integral obligatorio: PA <130/80 mmHg, estatina según riesgo CV, tamizaje anual de fondo de ojo, pie diabético y relación albúmina/creatinina urinaria (RAC)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en HbA1c en anemias hemolíticas, transfusiones recientes, ERC avanzada o embarazo (alteran recambio eritrocitario -> usar glucemia en ayunas/PTOG).",
+      "No diferenciar DM2 descompensada ambulatoria de CAD o EHH (exigen hidratación IV e insulina IV en urgencias)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "diabetic_ketoacidosis",
+        "icd11_code": "5A22.0",
+        "name_es": "Cetoacidosis Diabética (CAD)",
+        "distinguishing_clue": "Acidosis metabólica anión gap elevado + cetonemia >=3 mmol/L -> emergencia IV."
+      },
+      {
+        "disease_id": "hyperosmolar_hyperglycemic_state",
+        "icd11_code": "5A20",
+        "name_es": "Estado Hiperglucémico Hiperosmolar",
+        "distinguishing_clue": "Glucemia >=600 mg/dL + osmolaridad >=320 + obnubilación -> emergencia UCI."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "t2d_polyuria_polydipsia_fatigue_or_metabolic_risk",
+      "name": "Poliuria, polidipsia, visión borrosa, candidiasis recurrente o acantosis nigricans con obesidad/síndrome metabólico",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000103",
+      "snomed_ct": "28442001",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "t2d_sx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "narrative_phrases_es": [
+        "diabetes tipo 2",
+        "poliuria y polidipsia cronica",
+        "acantosis nigricans con hiperglucemia",
+        "control de diabetes mellitus"
+      ],
+      "clinical_pearl": "Muchos pacientes con DM2 son completamente asintomáticos al diagnóstico (tamizaje en >=35 años o sobrepeso + factor de riesgo)."
+    },
+    {
+      "id": "t2d_distal_symmetric_neuropathy_or_microvascular",
+      "name": "Parestesias distales en guante/calcetín (neuropatía periférica), disminución de sensibilidad al monofilamento o antecedente de hiperglucemia crónica",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0009830",
+      "snomed_ct": "230572002",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "t2d_micro",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "narrative_phrases_es": [
+        "neuropatia diabetica en calcetin",
+        "parestesias en pies por diabetes"
+      ],
+      "clinical_pearl": "Examinar siempre los pies con monofilamento de 10 g y pulsos pedios."
+    },
+    {
+      "id": "t2d_central_obesity_hypertension_dyslipidemia_cluster",
+      "name": "Obesidad central / sobrepeso (IMC >=25–30) asociado a HTA, triglicéridos elevados o hígado graso metabólico (MASLD)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001513",
+      "snomed_ct": "238136002",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "t2d_metab",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "narrative_phrases_es": [
+        "obesidad abdominal con resistencia a la insulina",
+        "sindrome metabolico con hiperglucemia"
+      ],
+      "clinical_pearl": "El 85% de pacientes con DM2 presentan sobrepeso u obesidad visceral."
+    },
+    {
+      "id": "t2d_blurred_vision_recurrent_candidiasis_slow_healing",
+      "name": "Visión borrosa fluctuante, infecciones mucocutáneas recurrentes (candidiasis/balanitis) o cicatrización lenta de heridas",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000622",
+      "snomed_ct": "111516008",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "t2d_inf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "narrative_phrases_es": [
+        "candidiasis recurrente por hiperglucemia",
+        "vision borrosa por glucemia alta"
+      ],
+      "clinical_pearl": "La balanitis o vulvovaginitis candidiásica recurrente es una presentación clínica clásica de DM2 no diagnosticada."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "ADA/EASD: El diagnóstico de DM2 es bioquímico definitorio (HbA1c >=6.5% o glucemia en ayunas >=126 mg/dL)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "ward": {
+      "low": 0.12,
+      "high": 0.25
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 38.0,
+      "ward": 35.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hba1c_percent_t2d",
+      "name": "Hemoglobina Glicosilada HbA1c (%) — Estándar Diagnóstico y de Seguimiento ADA",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma DM2 (>=6.5%), identifica prediabetes (5.7–6.4%) y cuantifica control glucémico de los últimos 3 meses.",
+      "expected_findings": "HbA1c >=6.5% confirma diabetes mellitus (repetir salvo hiperglucemia sintomática franca).",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "continuous_cutoffs",
+      "is_gold_standard": true,
+      "loinc_code": "4548-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "t2d_hba1c",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ADA_EASD_T2D_2022"
+      ],
+      "unit": "%",
+      "strata": [
+        {
+          "stratum_id": "hba1c_normal",
+          "label": "HbA1c <5.7% (Normal)",
+          "numeric_min": 3.0,
+          "numeric_max": 5.7,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.12
+          },
+          "p_given_disease": 0.05,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "hba1c_prediab",
+          "label": "HbA1c 5.7–6.4% (Prediabetes)",
+          "numeric_min": 5.7,
+          "numeric_max": 6.5,
+          "sslr": {
+            "low": 0.6,
+            "high": 1.4
+          },
+          "p_given_disease": 0.15,
+          "p_given_no_disease": 0.18
+        },
+        {
+          "stratum_id": "hba1c_dm2",
+          "label": "HbA1c >=6.5% (Criterio Diagnóstico ADA de DM2)",
+          "numeric_min": 6.5,
+          "numeric_max": 20.0,
+          "sslr": {
+            "low": 30.0,
+            "high": 90.0
+          },
+          "p_given_disease": 0.8,
+          "p_given_no_disease": 0.02
+        }
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "HbA1c",
+          "unit": "%",
+          "prefix_re": "(?:hba1c|hemoglobina\\s+glicosilada|a1c)\\s+(?:de\\s+)?",
+          "min": 3.5,
+          "max": 18.0
+        }
+      ]
+    },
+    {
+      "id": "t2d_renal_egfr_uacr_lipids_baseline",
+      "name": "Creatinina/TFG (seguridad Metformina/SGLT2i), relación albúmina/creatinina urinaria (RAC) y perfil lipídico",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Verifica seguridad de Metformina (TFG >=30), detecta nefropatía diabética precoz y estratifica riesgo CV.",
+      "expected_findings": "TFG y RAC basales obligatorios al diagnóstico y anualmente.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "14959-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "t2d_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ADA_EASD_T2D_2022"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min"
+      ]
+    },
+    {
+      "id": "t2d_fasting_plasma_glucose_ge_126",
+      "name": "Glucemia Plasmática en Ayunas (>=126 mg/dL en >=2 ocasiones) o PTOG 2 h (>=200 mg/dL)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma diagnóstico de DM2 en especial cuando HbA1c no es fiable (anemia, hemoglobinopatía, embarazo).",
+      "expected_findings": "Glucemia en ayunas >=126 mg/dL confirma diabetes.",
+      "lr_pos": {
+        "low": 15.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "1558-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Davies_DiabetesCare_ADA_EASD_T2D_2022",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "t2d_fpg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ADA_EASD_T2D_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ada_t2d_diagnostic_criteria",
+      "name": "Criterios Diagnósticos ADA de Diabetes Mellitus Tipo 2",
+      "source_guideline_ref": "ADA_EASD_T2D_2022",
+      "criteria_type": "additive_score",
+      "summary": "HbA1c >=6.5% (o glucemia ayunas >=126 / al azar >=200 con síntomas) define el diagnóstico.",
+      "items": [
+        {
+          "id": "t2d_c_hba1c_ge_6_5",
+          "label": "HbA1c >=6.5% (o criterio glucémico ADA equivalente) (+2 pts)",
+          "group": "t2d",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "hba1c_percent_t2d",
+                  "values": [
+                    "hba1c_dm2"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "hba1c_percent_t2d",
+                  "compare": ">=",
+                  "default_cutoff": 6.5,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "hba1c_percent_t2d",
+              "values": [
+                "hba1c_normal",
+                "hba1c_prediab"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "T2D_CONFIRMED_ADA",
+          "label": "Diabetes Mellitus Tipo 2 Confirmada (HbA1c >=6.5%) — Iniciar Metformina + Protección Cardiorrenal",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Iniciar Metformina + iSGLT2 o arGLP-1 según perfil cardiorrenal."
+        },
+        {
+          "classification": "T2D_NOT_CONFIRMED",
+          "label": "Sin confirmación bioquímica de DM2 (0 pts)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Solicitar HbA1c / glucemia en ayunas."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "required_item_ids": [
+      "t2d_c_hba1c_ge_6_5"
+    ],
+    "criteria_id": "ada_t2d_diagnostic_criteria",
+    "blocking_message_es": "La DM2 requiere confirmación bioquímica (HbA1c >=6.5% o glucemia criterio ADA) antes de establecer diagnóstico definitivo."
+  },
+  "evolution": {
+    "natural_history_untreated": "Hiperglucemia progresiva con retinopatía, nefropatía diabética, neuropatía/pie diabético y eventos CV prematuros.",
+    "expected_course_treated": "El control glucémico + iSGLT2/arGLP-1 + estatina + control de PA reduce drásticamente eventos micro y macrovasculares.",
+    "response_milestones": [
+      {
+        "timeframe": "3 meses",
+        "expected_markers": "Descenso de HbA1c hacia meta (<7.0%) sin hipoglucemias.",
+        "action_if_no_response": "Intensificar combinación (iSGLT2 + arGLP-1 o insulina basal si catabolismo/HbA1c >10%)."
+      },
+      {
+        "timeframe": "6–12 meses",
+        "expected_markers": "HbA1c <7.0% sostenida, descenso ponderal 5–10% y RAC/TFG estables.",
+        "action_if_no_response": "Escalar a combinación Metformina + iSGLT2 + arGLP-1 o insulina basal."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "DM2 sin complicaciones",
+      "DM2 con IC/ERC (prioridad iSGLT2)",
+      "DM2 con EAC/obesidad (prioridad arGLP-1)"
+    ],
+    "complications": [
+      {
+        "name": "Nefropatía, retinopatía y pie diabético",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Tamizaje anual de RAC, fondo de ojo y examen de pies."
+      },
+      {
+        "name": "Enfermedad cardiovascular aterosclerótica e insuficiencia cardíaca",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Principal causa de mortalidad en DM2 -> prioridad absoluta a iSGLT2, arGLP-1, estatina y control de PA."
+      }
+    ],
+    "prognosis": "Excelente con abordaje multifactorial temprano (glucemia, lípidos, PA, protección renal).",
+    "escalation_or_hospitalization_criteria": [
+      "Signos de CAD/EHH (cetonemia, acidosis, deshidratación severa o glucemia >400 con vómitos) -> urgencias"
+    ],
+    "follow_up_and_monitoring": "HbA1c cada 3 meses hasta meta (luego c/6 m), vitamina B12 periódica con Metformina crónica, TFG/RAC y fondo de ojo anuales."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "t2d_ada_easd_cardiorenal",
+      "scenario_label": "DM2 — Metformina + Protección Cardiorrenal (iSGLT2 / Estatina) (ADA/EASD)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con diabetes mellitus tipo 2",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "t2d_1L_metformin_plus_empagliflozin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ADA/EASD): Metformina 500–2000 mg VO/día + Empagliflozina 10 mg VO/día (si IC, ERC o alto riesgo CV) + Atorvastatina",
+          "selection_criteria": "Metformina (si TFG >=30) más inhibidor SGLT2 precoz por beneficio cardiorrenal independiente de HbA1c.",
+          "non_pharmacological_measures": [
+            "Educación diabetológica, pérdida de peso 5–15%, dieta mediterránea/baja en ultraprocesados y 150 min/sem ejercicio"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ADA_EASD_T2D_2022",
+              "recommendation_class": "Strong (A)",
+              "evidence_level": "High",
+              "section_or_note": "Metformina + iSGLT2 (o arGLP-1) como pilares de protección orgánica en DM2."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metformina VO",
+              "inn_en": "metformin",
+              "drug_class": "Biguanida sensibilizadora de insulina",
+              "rxcui": "6809",
+              "atc": [
+                "A10BA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO c/12–24 h con comidas, titular hasta 1000 mg c/12 h",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico continuo"
+                },
+                "adjustments": {
+                  "renal": "Reducir máx 1000 mg/d si TFG 30–44; CONTRAINDICADA si TFG <30 mL/min!",
+                  "hepatic": "Evitar en cirrosis descompensada/alcoholismo severo.",
+                  "elderly_frail": "Vigilar TFG y vitamina B12.",
+                  "pregnancy_lactation": "Preferir insulina en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "HbA1c c/3–6 m, TFG anual, vitamina B12"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "t2d_1L_metformin",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.006
+                }
+              }
+            },
+            {
+              "drug_name_es": "Empagliflozina VO (iSGLT2)",
+              "inn_en": "empagliflozin",
+              "drug_class": "Inhibidor SGLT2 cardiorrenal",
+              "rxcui": "1545653",
+              "atc": [
+                "A10BK03"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "10 mg VO una vez al día (hasta 25 mg para control glucémico)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico continuo"
+                },
+                "adjustments": {
+                  "renal": "Aprobada para protección renal/IC hasta TFG >=20 mL/min!",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar hidratación y micosis genital.",
+                  "pregnancy_lactation": "Contraindicada en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG, volumen, signos de cetoacidosis euglucémica en enfermedad aguda ('sick day rules')"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "t2d_cardiorenal_sglt2i",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.008
+                }
+              }
+            },
+            {
+              "drug_name_es": "Atorvastatina VO (Prevención CV en DM2)",
+              "inn_en": "atorvastatin",
+              "drug_class": "Estatina",
+              "rxcui": "83367",
+              "atc": [
+                "C10AA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg VO/día (40–80 mg si alto riesgo CV/EAC)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Evitar en hepatopatía activa.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Contraindicada en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "LDL-C y transaminasas basales"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "atorvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "t2d_statin_primary_prevention",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "t2d_2L_glp1_ra_semaglutide_or_basal_insulin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Alto Riesgo Aterosclerótico u Obesidad (ADA/EASD): Añadir Semaglutida SC (arGLP-1) o Insulina Glargina Basal si HbA1c >10%/catabolismo",
+          "selection_criteria": "Pacientes con EAC establecida, sobrepeso/obesidad significativa o HbA1c sobre meta pese a Metformina + iSGLT2.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ADA_EASD_T2D_2022",
+              "recommendation_class": "Strong (A)",
+              "evidence_level": "High",
+              "section_or_note": "arGLP-1 con beneficio CV demostrado (Semaglutida/Liraglutida) de elección en EAC u obesidad; insulina si catabolismo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Semaglutida SC (arGLP-1 semanal)",
+              "inn_en": "semaglutide",
+              "drug_class": "Agonista del receptor GLP-1",
+              "rxcui": "1991302",
+              "atc": [
+                "A10BJ06"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.25 mg SC/sem x 4 sem -> 0.5 mg -> 1 mg SC semanal",
+                "route": "sc",
+                "frequency_label": "Semanal",
+                "dosing_interval_days": 7.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar intolerancia GI/hidratación.",
+                  "pregnancy_lactation": "Suspender >=2 meses antes de embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "HbA1c, peso, tolerancia GI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.14,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "t2d_2L_glp1_cv_weight",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.006
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_T2D_FLUOROQUINOLONES_DYSGLYCEMIA_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE"
+      ],
+      "message": "Alerta en Diabetes Mellitus Tipo 2: las fluoroquinolonas (ciprofloxacina/levofloxacina) pueden desencadenar HIPOGLUCEMIA GRAVE o hiperglucemia refractaria (especialmente en ancianos o con sulfonilureas/insulina) — preferir otro antibiótico o monitorizar glucemia estrechamente!",
+      "guideline_ref": "ADA_EASD_T2D_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ADA_EASD_T2D_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "36148880",
+      "note": "Davies et al. ADA/EASD Consensus on Hyperglycemia in Type 2 Diabetes (Diabetes Care 2022)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5A11"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "8b7df002a7f3b7b6",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

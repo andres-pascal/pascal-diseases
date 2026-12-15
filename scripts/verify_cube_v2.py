@@ -6172,6 +6172,44 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     check("A85", f"Specialty Catalog v1: 16 clinical specialties mapped in catalog & manifest_v3 (100% of {len(ds)} L4 mapped to specialty + P0/P1 tier, A+B core={noso_cov.get('p0_p1_verified')}/{noso_cov.get('p0_p1_total')})",
           spec_cat_ok)
 
+    # A86: Ola 3A Cardio + Endocrino P0/P1 (63 -> 73 L4)
+    ex_htn_p1 = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"htn_repeated_office_bp_ge_140_90": "present"},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    htn_p1_row = next(h for h in ex_htn_p1["active_hypotheses"] if h["disease_id"] == "essential_hypertension")
+    ex_t2d = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"t2d_polyuria_polydipsia_fatigue_or_metabolic_risk": "present"},
+        concept_tests={"hba1c_percent_t2d": 8.4},
+        baseline_drug_ids=["ciprofloxacin"],
+    )
+    t2d_row = next(h for h in ex_t2d["active_hypotheses"] if h["disease_id"] == "type2_diabetes_mellitus")
+    ex_hyperk = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"hyperk_ecg_peaked_t_prolonged_pr_wide_qrs_sine_wave": "present"},
+        concept_tests={"serum_potassium_meq_l": 7.1},
+        baseline_drug_ids=["spironolactone", "ibuprofen"],
+    )
+    hyperk_row = next(h for h in ex_hyperk["active_hypotheses"] if h["disease_id"] == "severe_hyperkalemia")
+    ex_ali = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"ali_six_ps_acute_pain_pallor_cold_pulseless_limb": "present", "ali_rutherford_2b_sensory_loss_or_motor_paralysis": "present"},
+    )
+    check("A86", f"Ola 3A Cardio+Endocrino P0/P1 (v3.7): {len(ds)} (>=73) L4, {len(v_run)} (>=219) vignettes, P1 HTA awaits ABPM gate (no false Red) + DM2 HbA1c 8.4 + HyperK 7.1 STAT Calcium/MRA block + ALI STAT Heparin",
+          len(ds) >= 73
+          and len(v_run) >= 219
+          and noso_cov.get("p1_verified", 0) >= 6
+          and htn_p1_row["decision"] == "TEST_TO_VALIDATE"
+          and any(a["id"] == "DXGR_HTN_NSAIDS_BLUNT_ANTIHYPERTENSIVES_AVOID" for a in htn_p1_row["rx_coupling"]["alerts"])
+          and t2d_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_T2D_FLUOROQUINOLONES_DYSGLYCEMIA_CAUTION" for a in t2d_row["rx_coupling"]["alerts"])
+          and hyperk_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "hyperk_stat_calcium_gluconate_insulin_dextrose_ecg" for sa in ex_hyperk["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_HYPERK_SPIRONOLACTONE_MRA_CONTRAINDICATED" for a in hyperk_row["rx_coupling"]["alerts"])
+          and any(sa["id"] == "ali_stat_iv_heparin_and_vascular_revascularization" for sa in ex_ali["mandatory_stat_actions"]))
+
     return passed, total
 
 

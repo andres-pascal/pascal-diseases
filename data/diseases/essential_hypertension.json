@@ -1,0 +1,738 @@
+{
+  "id": "essential_hypertension",
+  "name_es": "Hipertensión Arterial Esencial Crónica (ESC 2024)",
+  "name_en": "Essential Hypertension (ESC 2024 Guideline)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BA00",
+      "title_es": "Hipertensión esencial",
+      "title_en": "Essential hypertension",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/761947693"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I10"
+      ],
+      "snomed_ct": [
+        "59621000"
+      ],
+      "mondo": [
+        "MONDO:0001134"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006973"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hipertensión arterial esencial",
+      "HTA primaria",
+      "Presión arterial alta crónica"
+    ],
+    "synonyms_en": [
+      "Essential hypertension",
+      "Primary hypertension"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Cardiovascular / Renal"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Elevación crónica sostenida de la presión arterial (>=140/90 mmHg en consultorio confirmada mediante MAPA 24 h >=130/80 mmHg o MDPA domiciliaria >=135/85 mmHg, Guía ESC 2024 — McEvoy et al.). Principal factor de riesgo modificable de ACV, infarto, insuficiencia cardíaca y ERC. La inmensa mayoría de los pacientes cursan ASINTOMÁTICOS (la cefalea o epistaxis NO confirman ni descartan HTA!). El tratamiento farmacológico de 1.ª línea (ESC 2024) prioriza terapia combinada en dosis bajas en comprimido único: IECA o ARA-II (p. ej. Enalapril/Losartán) + Bloqueador cálcico dihidropiridínico (Amlodipino) o Diurético tiazídico-like (Clortalidona/Indapamida), con meta de PAS 120–129 mmHg si es bien tolerada. PROHIBIDO combinar IECA + ARA-II (doble bloqueo SRAA) y CONTRAINDICACIÓN ABSOLUTA de IECA/ARA-II en el embarazo!",
+    "fisiopatologia_esencial": "Interacción poligénica y ambiental (ingesta de sodio, obesidad, rigidez arterial, activación SRAA y simpática) que eleva la resistencia vascular sistémica y produce remodelado arteriolar, hipertrofia ventricular izquierda (HVI) y nefroesclerosis.",
+    "epidemiologia_clave": "Afecta a ~30–40% de los adultos mundialmente; ~90–95% es primaria/esencial y ~5–10% secundaria (aldosteronismo primario, estenosis renal, SAOS, feocromocitoma).",
+    "factores_de_riesgo": [
+      "Edad avanzada, obesidad, exceso de sodio y sedentarismo",
+      "Historia familiar, diabetes, ERC, SAOS y consumo crónico de AINEs/alcohol"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ESC 2024: Confirmar el diagnóstico con monitoreo fuera de consultorio (MAPA 24 h >=130/80 o MDPA >=135/85) para excluir hipertensión de bata blanca y detectar hipertensión enmascarada.",
+      "Iniciar terapia combinada dual en la mayoría de los pacientes con PA >=140/90 mmHg (IECA/ARA-II + BCC o Tiazida) logra control más rápido y menos efectos adversos que monoterapia a dosis máxima.",
+      "Ante HTA refractaria (>=3 fármacos incluido diurético), hipopotasemia o debut <40 años: tamizar Hiperaldosteronismo Primario (relación aldosterona/renina) y otras causas secundarias."
+    ],
+    "trampas_diagnosticas": [
+      "Diagnosticar HTA con una única toma aislada en guardia con dolor o ansiedad (falsos positivos frecuentes).",
+      "No diferenciar HTA crónica sin lesión de órgano blanco de Emergencia Hipertensiva (PA >=180/120 + lesión aguda de órgano diana -> requiere manejo IV inmediato)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "hypertensive_emergency",
+        "icd11_code": "BA03",
+        "name_es": "Emergencia Hipertensiva Aguda",
+        "distinguishing_clue": "Exige daño agudo de órgano diana (encefalopatía, ACV, EAP, disección, IAM, MAT)."
+      },
+      {
+        "disease_id": "chronic_kidney_disease",
+        "icd11_code": "GB61",
+        "name_es": "Hipertensión secundaria renal / ERC",
+        "distinguishing_clue": "TFG reducida, albuminuria significativa o alteración de ecografía renal."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "htn_repeated_office_bp_ge_140_90",
+      "name": "Presión arterial elevada repetida en consultorio (>=140/90 mmHg en >=2 visitas con técnica estandarizada)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000822",
+      "snomed_ct": "38341003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "htn_bp_office",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "narrative_phrases_es": [
+        "hipertension arterial",
+        "presion arterial elevada cronica",
+        "hta esencial",
+        "cifras tensionales elevadas en consultorio"
+      ],
+      "clinical_pearl": "Medir en reposo 5 min, brazo apoyado a altura cardíaca, manguito apropiado y promedio de 2–3 tomas."
+    },
+    {
+      "id": "htn_chronic_hmod_retinopathy_or_lvh_signs",
+      "name": "Signos de daño crónico mediado por HTA (HVI en ECG/eco, retinopatía hipertensiva crónica, microalbuminuria)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001712",
+      "snomed_ct": "55827005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.75
+      },
+      "independence_group": "htn_hmod",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "narrative_phrases_es": [
+        "hipertrofia ventricular izquierda por hta",
+        "retinopatia hipertensiva cronica",
+        "dano de organo blanco cronico"
+      ],
+      "clinical_pearl": "La presencia de HMOD reclasifica al paciente a alto riesgo CV y obliga a iniciar fármacos de inmediato."
+    },
+    {
+      "id": "htn_family_hx_metabolic_risk_asymptomatic",
+      "name": "Curso asintomático con antecedente familiar de HTA, obesidad abdominal o síndrome metabólico",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001513",
+      "snomed_ct": "237602007",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "htn_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "narrative_phrases_es": [
+        "antecedente familiar de hipertension",
+        "control de presion arterial en consultorio"
+      ],
+      "clinical_pearl": "La ausencia de síntomas nunca excluye HTA: por eso se conoce como el 'asesino silencioso'."
+    },
+    {
+      "id": "htn_secondary_red_flags_screen_absent_or_present",
+      "name": "Tamizaje de HTA secundaria (inicio <40 años, hipopotasemia espontánea, soplo abdominal o HTA refractaria >=3 fármacos)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000822",
+      "snomed_ct": "31992008",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 2.2
+      },
+      "lr_neg": {
+        "low": 0.7,
+        "high": 0.95
+      },
+      "independence_group": "htn_sec",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "narrative_phrases_es": [
+        "hipertension resistente",
+        "sospecha de hiperaldosteronismo"
+      ],
+      "clinical_pearl": "ESC 2024 recomienda medir relación aldosterona/renina en HTA resistente, hipopotasemia o debut joven."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "ESC 2024: En HTA crónica no complicada se confirma el diagnóstico (MAPA/MDPA o visitas repetidas) antes de prescribir tratamiento de por vida."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.15,
+      "high": 0.3
+    },
+    "ward": {
+      "low": 0.2,
+      "high": 0.35
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 34.0,
+      "ward": 30.0
+    },
+    "fn_catastrophic_k": 1.4,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "abpm_or_hbpm_hypertension_confirmation",
+      "name": "MAPA 24 h (>=130/80 mmHg) o MDPA domiciliaria 7 días (>=135/85 mmHg — Estándar de Confirmación ESC 2024)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma HTA sostenida y descarta efecto de bata blanca.",
+      "expected_findings": "Promedio MAPA 24 h >=130/80 mmHg (diurno >=135/85) o promedio MDPA >=135/85 mmHg.",
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 12.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.11
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "85354-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "htn_abpm",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_HYPERTENSION_2024"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "MAPA / MDPA confirma HTA sostenida (>=130/80 o >=135/85)",
+          "phrases": [
+            "mapa positivo para hipertension",
+            "mdpa promedio elevado",
+            "mapa 24 horas hipertenso"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "MAPA / MDPA normotenso (efecto de bata blanca)",
+          "phrases": [
+            "mapa normal",
+            "mdpa normal bata blanca"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "htn_baseline_hmod_panel_creatinine_uacr_ecg",
+      "name": "Panel basal HMOD: Creatinina/TFG, Na+/K+, glucemia, perfil lipídico, relación albúmina/creatinina urinaria (RAC) y ECG 12 derivaciones",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Estratifica riesgo cardiovascular, detecta HVI/ERC y verifica K+/TFG antes de IECA/ARA-II.",
+      "expected_findings": "Creatinina, K+ y ECG basales para seguimiento seguro de antihipertensivos.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "htn_base_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_HYPERTENSION_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "egfr_ml_min",
+        "potassium_meq_l"
+      ]
+    },
+    {
+      "id": "htn_secondary_aldosterone_renin_screen",
+      "name": "Relación Aldosterona/Renina (ARR) y estudio de HTA secundaria en HTA resistente o <40 años",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descarta hiperaldosteronismo primario y causas corregibles de HTA secundaria.",
+      "expected_findings": "ARR normal descarta hiperaldosteronismo primario.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "1763-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "McEvoy_EHJ_ESC_HTN_2024",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "htn_arr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_HYPERTENSION_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esc_2024_hypertension_diagnosis",
+      "name": "Criterios Diagnósticos de HTA Crónica (ESC 2024)",
+      "source_guideline_ref": "ESC_HYPERTENSION_2024",
+      "criteria_type": "additive_score",
+      "summary": "Confirmación de PA >=140/90 en consultorio + MAPA >=130/80 o MDPA >=135/85 sin emergencia hipertensiva.",
+      "items": [
+        {
+          "id": "htn_c_abpm_confirmed",
+          "label": "Confirmación por MAPA 24 h (>=130/80) o MDPA (>=135/85) (+2 pts)",
+          "group": "htn",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "abpm_or_hbpm_hypertension_confirmation",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "abpm_or_hbpm_hypertension_confirmation",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "htn_c_office_repeated",
+          "label": "PA de consultorio repetida >=140/90 mmHg (+1 pt)",
+          "group": "htn",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "htn_repeated_office_bp_ge_140_90",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "htn_repeated_office_bp_ge_140_90",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HTN_CONFIRMED_ESC2024",
+          "label": "Hipertensión Arterial Confirmada (ESC 2024) — Iniciar estilo de vida + combinación dual",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Iniciar IECA/ARA-II + Amlodipino o Tiazida-like; meta PAS 120–129 mmHg si tolerada."
+        },
+        {
+          "classification": "HTN_SUSPECTED_NEED_ABPM",
+          "label": "Sospecha de HTA (1 pt) — Solicitar MAPA/MDPA",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Confirmar fuera de consultorio antes de medicar crónicamente."
+        },
+        {
+          "classification": "NORMOTENSIVE",
+          "label": "Normotensión / Efecto de bata blanca (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Medidas higiénico-dietéticas y control anual."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "required_item_ids": [
+      "htn_c_abpm_confirmed"
+    ],
+    "criteria_id": "esc_2024_hypertension_diagnosis",
+    "blocking_message_es": "ESC 2024 exige confirmación sostenida (MAPA/MDPA o visitas repetidas estandarizadas) para evitar sobretratamiento de hipertensión de bata blanca."
+  },
+  "evolution": {
+    "natural_history_untreated": "Progresión silente a HVI, cardiopatía isquémica, ACV isquémico/hemorrágico, IC-FEp/FEr, FA y ERC terminal.",
+    "expected_course_treated": "Cada reducción de 10 mmHg de PAS reduce ~20% eventos cardiovasculares mayores, ~27% ACV y ~28% insuficiencia cardíaca.",
+    "response_milestones": [
+      {
+        "timeframe": "4–6 semanas",
+        "expected_markers": "Descenso de PA hacia meta (<130/80 mmHg) y control de creatinina/K+ tras iniciar IECA/ARA-II.",
+        "action_if_no_response": "Escalar a triple combinación (IECA/ARA-II + Amlodipino + Tiazida-like) y verificar adherencia."
+      },
+      {
+        "timeframe": "3 meses",
+        "expected_markers": "Control sostenido de MDPA en meta 120–129/70–79 mmHg sin hipotensión ortostática.",
+        "action_if_no_response": "Si persiste >=140/90 con 3 fármacos -> HTA resistente: añadir Espironolactona 25 mg/d y descartar causas secundarias."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "PA elevada (120–139/70–89 mmHg, ESC 2024)",
+      "HTA establecida (>=140/90 mmHg)",
+      "HTA resistente (>=3 fármacos incluido diurético)"
+    ],
+    "complications": [
+      {
+        "name": "ACV isquémico o hemorragia intracerebral",
+        "timing": "chronic",
+        "severity": "life_threatening",
+        "clinical_clue": "Control tensional estricto es la prevención primaria más eficaz."
+      },
+      {
+        "name": "Insuficiencia cardíaca y ERC hipertensiva",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Vigilar RAC urinaria y TFG anualmente."
+      }
+    ],
+    "prognosis": "Excelente con adherencia sostenida a terapia combinada y control de factores de riesgo.",
+    "escalation_or_hospitalization_criteria": [
+      "Derivar a urgencias solo si PA >=180/120 mmHg acompañada de síntomas/daño agudo de órgano diana"
+    ],
+    "follow_up_and_monitoring": "Control cada 1–3 meses hasta meta, luego cada 6 meses con MDPA, creatinina/K+ y RAC anual."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "htn_essential_esc2024_outpatient",
+      "scenario_label": "HTA Esencial Crónica — Combinación Dual 1.ª Línea (ESC 2024)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con HTA crónica confirmada (no gestantes)",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "htn_1L_amlodipine_plus_enalapril",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ESC 2024): Amlodipino 5–10 mg VO/día + Enalapril 10–20 mg VO/día (o Losartán 50–100 mg)",
+          "selection_criteria": "Combinación dual preferente en comprimido único para mayoría de adultos con PA >=140/90 mmHg.",
+          "non_pharmacological_measures": [
+            "Restricción de sodio (<2 g/día), dieta DASH/Mediterránea, actividad física 150 min/sem, descenso ponderal y moderación alcohólica"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_HYPERTENSION_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "Combinación dual inicial (IECA/ARA-II + BCC o Tiazida) con meta PAS 120–129 mmHg si es tolerada."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amlodipino VO",
+              "inn_en": "amlodipine",
+              "drug_class": "Bloqueador de canales de calcio dihidropiridínico",
+              "rxcui": "17767",
+              "atc": [
+                "C08CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5–10 mg VO una vez al día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico continuo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Iniciar con 2.5–5 mg/d en cirrosis.",
+                  "elderly_frail": "Iniciar con 2.5–5 mg/d.",
+                  "pregnancy_lactation": "Preferir nifedipino/labetalol en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA domiciliaria, edema maleolar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amlodipine",
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "essential_hypertension_1L_ccb",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            },
+            {
+              "drug_name_es": "Enalapril VO (o Losartán si tos)",
+              "inn_en": "enalapril",
+              "drug_class": "Inhibidor de la ECA (IECA)",
+              "rxcui": "3827",
+              "atc": [
+                "C09AA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "10–20 mg VO/día (dividido c/12–24 h)",
+                "route": "oral",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico continuo"
+                },
+                "adjustments": {
+                  "renal": "Controlar creatinina y K+ a las 2–4 sem; evitar si K+ >5.5 o estenosis bilateral.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Titular gradualmente vigilando ortostatismo.",
+                  "pregnancy_lactation": "CONTRAINDICADO EN EMBARAZO (teratogénico fetopático!)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina/TFG y K+ a 2–4 semanas, PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "essential_hypertension_1L_acei",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "htn_2L_resistant_add_spironolactone",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª / 4.ª Línea (HTA Resistente tras triple terapia): Añadir Espironolactona 25–50 mg VO/día",
+          "selection_criteria": "PA no controlada pese a IECA/ARA-II + Amlodipino + Diurético tiazídico-like (si TFG >=30 y K+ <4.5).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_HYPERTENSION_2024",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "B",
+              "section_or_note": "Espironolactona es el cuarto fármaco de elección en HTA resistente (PATHWAY-2)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Espironolactona VO",
+              "inn_en": "spironolactone",
+              "drug_class": "Antagonista del receptor mineralocorticoide (MRA)",
+              "rxcui": "9997",
+              "atc": [
+                "C03DA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "25 mg VO/día (hasta 50 mg/d si K+ y TFG permiten)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico supervisado"
+                },
+                "adjustments": {
+                  "renal": "Evitar si TFG <30 o K+ >5.0 mEq/L.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar K+ y función renal estrechamente.",
+                  "pregnancy_lactation": "Evitar en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "K+ y creatinina a las 1–2 y 4 semanas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "spironolactone",
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "resistant_hypertension_4th_line",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.006
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HTN_NSAIDS_BLUNT_ANTIHYPERTENSIVES_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01AE",
+        "M01AB",
+        "M01AH"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Alerta en HTA Crónica (ESC 2024): los AINEs (ibuprofeno) retienen sodio, elevan la PA (+5 mmHg), antagonizan IECA/ARA-II/diuréticos y con triple whammy (IECA + diurético + AINE) precipitan Lesión Renal Aguda!",
+      "guideline_ref": "ESC_HYPERTENSION_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_HYPERTENSION_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39210715",
+      "note": "McEvoy et al. 2024 ESC Guidelines for Elevated BP and Hypertension (EHJ 2024)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BA00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b1569a4339afaaa8",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

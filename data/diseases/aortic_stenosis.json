@@ -1,0 +1,778 @@
+{
+  "id": "aortic_stenosis",
+  "name_es": "Estenosis Valvular Aórtica (ACC/AHA VHD)",
+  "name_en": "Aortic Valve Stenosis (ACC/AHA 2020 VHD Guideline)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BB70",
+      "title_es": "Estenosis de la válvula aórtica",
+      "title_en": "Aortic valve stenosis",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1490226356"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I35.0"
+      ],
+      "snomed_ct": [
+        "60573004"
+      ],
+      "mondo": [
+        "MONDO:0001053"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001024"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Estenosis aórtica",
+      "Valvulopatía aórtica estenótica",
+      "Estenosis aórtica calcificada"
+    ],
+    "synonyms_en": [
+      "Aortic stenosis",
+      "Calcific aortic valve stenosis"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Obstrucción fija progresiva del tracto de salida del ventrículo izquierdo por calcificación degenerativa (>65 años), válvula bicúspide congénita (40–65 años) o cardiopatía reumática (Guía ACC/AHA 2020 — Otto et al.). Tríada semiológica clásica de gravedad sintomática (estadio D): DISNEA/insuficiencia cardíaca, ANGINA de esfuerzo y SÍNCOPE de esfuerzo, acompañados de soplo mesosistólico rudo en foco aórtico irradiado a carótidas, pulso parvus et tardus y abolición del S2. Estándar diagnóstico definitorio: ECOCARDIOGRAMA TRANSTORÁCICO (EA grave: Vmax >=4.0 m/s, gradiente medio >=40 mmHg o área valvular <=1.0 cm²). NINGÚN fármaco frena la progresión calcificada: el único tratamiento definitivo en EA grave sintomática (o asintomática con FEVI <50%) es el REEMPLAZO VALVULAR AÓRTICO (TAVI o cirugía SAVR). Alerta hemodinámica crítica: evitar vasodilatación brusca y depleción excesiva de precarga (riesgo de colapso en postcarga fija!).",
+    "fisiopatologia_esencial": "Sobrecarga crónica de presión -> hipertrofia concéntrica del VI -> disfunción diastólica, isquemia subendocárdica y caída abrupta de supervivencia tras inicio de síntomas (mortalidad ~50% a 2 años sin reemplazo valvular).",
+    "epidemiologia_clave": "Valvulopatía primaria más frecuente que requiere intervención en adultos mayores (>3% en >=75 años).",
+    "factores_de_riesgo": [
+      "Edad >65 años, válvula aórtica bicúspide congénita",
+      "HTA, dislipidemia, ERC y radioterapia torácica previa"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "ACC/AHA 2020 (Clase I): En EA grave SINTOMÁTICA (disnea, angina o síncope de esfuerzo), la intervención valvular (TAVI o SAVR según edad y riesgo quirúrgico) es obligatoria y salva la vida.",
+      "En EA grave, la PRUEBA DE ESFUERZO está CONTRAINDICADA en pacientes SINTOMÁTICOS (riesgo de síncope/paro cardíaco!).",
+      "Cuidado con vasodilatadores potentes (nitratos) o diuréticos agresivos: el gasto cardíaco depende de una precarga adecuada frente a una válvula rígida."
+    ],
+    "trampas_diagnosticas": [
+      "Cuando el VI falla (bajo flujo / bajo gradiente), el soplo puede volverse SUAVE e inaudible -> nunca descartar EA grave por soplo débil en un anciano con IC!",
+      "Síndrome de Heyde: asociación de EA grave + sangrado digestivo por angiodisplasias colónicas (déficit adquirido de factor von Willebrand tipo 2A)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "heart_failure_preserved_ef",
+        "icd11_code": "BD10.1",
+        "name_es": "IC-FEp hipertensiva",
+        "distinguishing_clue": "El ecocardiograma Doppler mide Vmax y área valvular aórtica."
+      },
+      {
+        "disease_id": "chronic_coronary_syndrome",
+        "icd11_code": "BA80",
+        "name_es": "Síndrome Coronario Crónico",
+        "distinguishing_clue": "Frecuentemente coexisten (>40% de EA calcificada tiene EAC asociada)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "as_systolic_ejection_murmur_radiating_carotids_parvus_tardus",
+      "name": "Soplo mesosistólico rudo en foco aórtico irradiado a carótidas, S2 disminuido/único y pulso carotídeo parvus et tardus",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031664",
+      "snomed_ct": "31574009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "as_murmur",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "narrative_phrases_es": [
+        "soplo sistolico aortico irradiado a carotidas",
+        "pulso parvus et tardus",
+        "estenosis aortica",
+        "soplo eyectivo aortico"
+      ],
+      "clinical_pearl": "La abolición del componente A2 del segundo ruido y el pico tardío del soplo indican estenosis severa."
+    },
+    {
+      "id": "as_exertional_syncope_angina_or_dyspnea_triad",
+      "name": "Síntomas cardinales de EA grave: síncope de esfuerzo, angina o disnea/ortopnea progresiva (Estadio D)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001279",
+      "snomed_ct": "271594007",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "as_triad",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "narrative_phrases_es": [
+        "sincope de esfuerzo con soplo aortico",
+        "triada de estenosis aortica"
+      ],
+      "clinical_pearl": "Una vez aparecen síntomas en EA grave, el pronóstico sin TAVI/SAVR cae drásticamente."
+    },
+    {
+      "id": "as_reduced_or_absent_a2_gallavardin_and_lvh_impulse",
+      "name": "Latido apexiano sostenido desplazado (HVI) y disociación de Gallavardin (irradiación musical hacia ápex)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001712",
+      "snomed_ct": "55827005",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "as_apex",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "narrative_phrases_es": [
+        "latido apexiano sostenido con soplo aortico",
+        "fenomeno de gallavardin"
+      ],
+      "clinical_pearl": "El fenómeno de Gallavardin puede simular un soplo de insuficiencia mitral en el ápex."
+    },
+    {
+      "id": "as_elderly_calcific_or_bicuspid_valve_risk",
+      "name": "Edad >65–75 años con calcificación valvular degenerativa o antecedente de válvula aórtica bicúspide congénita",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001647",
+      "snomed_ct": "72352009",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "as_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "narrative_phrases_es": [
+        "valvula aortica bicuspide",
+        "calcificacion valvular aortica"
+      ],
+      "clinical_pearl": "La válvula bicúspide adelanta la EA severa 15–20 años respecto a la válvula tricúspide calcificada."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "ACC/AHA 2020: El diagnóstico y estadificación (A–D) dependen del ecocardiograma Doppler transtorácico."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 62.0,
+      "ward": 65.0,
+      "emergency": 68.0
+    },
+    "fn_catastrophic_k": 2.8,
+    "fp_catastrophic_k": 1.6,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 3.0,
+    "acute_instability_red_flag_ids": [
+      "as_exertional_syncope_angina_or_dyspnea_triad"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.14
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "tte_aortic_valve_vmax_m_s",
+      "name": "Ecocardiograma Doppler Transtorácico — Velocidad pico aórtica Vmax (m/s) y Área Valvular (Estándar Definitorio ACC/AHA)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica severidad (EA grave: Vmax >=4.0 m/s, gradiente medio >=40 mmHg o AVA <=1.0 cm²) y FEVI.",
+      "expected_findings": "Válvula calcificada con apertura reducida y Vmax >=4.0 m/s en EA severa.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.06
+      },
+      "result_mode": "continuous_cutoffs",
+      "is_gold_standard": true,
+      "loinc_code": "18083-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "as_tte",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_VHD_2020"
+      ],
+      "unit": "m/s",
+      "strata": [
+        {
+          "stratum_id": "as_vmax_normal",
+          "label": "Vmax <2.0 m/s (Sin estenosis aórtica)",
+          "numeric_min": 0.0,
+          "numeric_max": 2.0,
+          "sslr": {
+            "low": 0.02,
+            "high": 0.06
+          },
+          "p_given_disease": 0.03,
+          "p_given_no_disease": 0.9
+        },
+        {
+          "stratum_id": "as_vmax_mild_mod",
+          "label": "Vmax 2.0–3.9 m/s (EA leve a moderada, Estadio B)",
+          "numeric_min": 2.0,
+          "numeric_max": 4.0,
+          "sslr": {
+            "low": 4.0,
+            "high": 12.0
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.08
+        },
+        {
+          "stratum_id": "as_vmax_severe",
+          "label": "Vmax >=4.0 m/s (EA GRAVE, Estadios C/D — Evaluar TAVI/SAVR)",
+          "numeric_min": 4.0,
+          "numeric_max": 10.0,
+          "sslr": {
+            "low": 25.0,
+            "high": 80.0
+          },
+          "p_given_disease": 0.55,
+          "p_given_no_disease": 0.02
+        }
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Vmax aórtica",
+          "unit": " m/s",
+          "prefix_re": "(?:vmax|velocidad\\s+(?:pico\\s+)?aortica)\\s+(?:de\\s+)?",
+          "min": 0.5,
+          "max": 8.0
+        }
+      ]
+    },
+    {
+      "id": "as_ecg_and_ntprobnp_stratification",
+      "name": "ECG 12 derivaciones (HVI con sobrecarga) + BNP/NT-proBNP pronóstico",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evalúa sobrecarga ventricular izquierda y ayuda a estratificar EA grave asintomática.",
+      "expected_findings": "Signos de HVI y elevación de BNP >3x límite normal predicen eventos precoces.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "33762-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "as_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_VHD_2020"
+      ]
+    },
+    {
+      "id": "as_cardiac_ct_calcium_score_and_tavi_planning",
+      "name": "TC Cardíaca (Score de Calcio Valvular Aórtico Agatston y planificación anatómica TAVI)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma severidad en EA de bajo flujo/bajo gradiente (>2000 UA hombres / >1200 UA mujeres) y dimensiona anillo para TAVI.",
+      "expected_findings": "Calcio valvular severo confirma EA grave verdadera en escenarios discordantes.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "loinc_code": "79092-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_JACC_ACC_AHA_VHD_2020",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "as_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_VHD_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acc_aha_2020_aortic_stenosis_staging",
+      "name": "Estadificación ACC/AHA 2020 de Estenosis Aórtica Grave",
+      "source_guideline_ref": "ACC_AHA_VHD_2020",
+      "criteria_type": "additive_score",
+      "summary": "Confirmación ecocardiográfica Doppler (Vmax >=4.0 m/s o AVA <=1.0 cm²) + presencia de síntomas -> Estadio D (indicación Clase I de TAVI/SAVR).",
+      "items": [
+        {
+          "id": "as_c_echo_confirmed",
+          "label": "Ecocardiograma confirma estenosis aórtica (Vmax >=2.0 m/s; grave >=4.0 m/s) (+2 pts)",
+          "group": "as",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "tte_aortic_valve_vmax_m_s",
+                  "values": [
+                    "as_vmax_mild_mod",
+                    "as_vmax_severe"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "tte_aortic_valve_vmax_m_s",
+                  "compare": ">=",
+                  "default_cutoff": 2.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "tte_aortic_valve_vmax_m_s",
+              "values": [
+                "as_vmax_normal"
+              ]
+            }
+          }
+        },
+        {
+          "id": "as_c_symptoms",
+          "label": "Síntomas de EA grave (síncope, angina o disnea de esfuerzo) (+1 pt)",
+          "group": "as",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "as_exertional_syncope_angina_or_dyspnea_triad",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "as_exertional_syncope_angina_or_dyspnea_triad",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AS_SEVERE_SYMPTOMATIC_HEART_TEAM",
+          "label": "Estenosis Aórtica Confirmada Sintomática (3 pts) — Evaluación urgente por Heart Team (TAVI/SAVR)",
+          "min_score": 3,
+          "max_score": 3,
+          "clinical_action": "Intervención valvular definitiva (Clase I ACC/AHA)."
+        },
+        {
+          "classification": "AS_CONFIRMED_MONITOR",
+          "label": "Estenosis Aórtica Confirmada (2 pts) — Estratificar severidad y vigilancia",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Seguimiento ecocardiográfico y control cuidadoso de HTA."
+        },
+        {
+          "classification": "AS_UNCONFIRMED",
+          "label": "Sin confirmación ecocardiográfica (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Solicitar ecocardiograma Doppler transtorácico."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "required_item_ids": [
+      "as_c_echo_confirmed"
+    ],
+    "criteria_id": "acc_aha_2020_aortic_stenosis_staging",
+    "blocking_message_es": "La estenosis aórtica exige confirmación ecocardiográfica Doppler para distinguirla de esclerosis aórtica inocente o miocardiopatía hipertrófica."
+  },
+  "evolution": {
+    "natural_history_untreated": "Tras debut sintomático en EA grave, la mediana de supervivencia es 2–5 años (peor con IC/disnea ~2 años).",
+    "expected_course_treated": "El reemplazo valvular (TAVI o SAVR) normaliza la supervivencia ajustada por edad y revierte los síntomas.",
+    "response_milestones": [
+      {
+        "timeframe": "Evaluación Heart Team (<4 semanas)",
+        "expected_markers": "TC protocolo TAVI + coronariografía previa a intervención y decisión TAVI vs SAVR.",
+        "action_if_no_response": "Si shock cardiogénico o edema pulmonar refractario: valvuloplastia con balón puente o TAVI urgente."
+      },
+      {
+        "timeframe": "3–6 meses post-TAVI/SAVR",
+        "expected_markers": "Regresión de HVI, clase funcional NYHA I–II y gradiente protésico normal en ecocardiograma.",
+        "action_if_no_response": "Descartar mismatch prótesis-paciente, fuga paravalvular o trastorno de conducción (marcapasos)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Estadio B (leve-moderada)",
+      "Estadio C (grave asintomática)",
+      "Estadio D1/D2/D3 (grave sintomática alto o bajo gradiente)"
+    ],
+    "complications": [
+      {
+        "name": "Muerte súbita cardíaca e insuficiencia cardíaca refractaria",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Cualquier síncope de esfuerzo en EA grave obliga a intervención expedita."
+      },
+      {
+        "name": "Síndrome de Heyde (sangrado GI por angiodisplasias y déficit adquirido de vWF)",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Anemia ferropénica / HDB recurrente en EA grave -> suele resolver tras reemplazo valvular."
+      }
+    ],
+    "prognosis": "Excelente tras TAVI/SAVR oportuno; ominoso con manejo exclusivamente médico en EA grave sintomática.",
+    "escalation_or_hospitalization_criteria": [
+      "EA grave con síncope recurrente, edema pulmonar agudo o hipotensión -> internación y Heart Team urgente"
+    ],
+    "follow_up_and_monitoring": "Ecocardiograma cada 6–12 meses en EA grave asintomática y 1–2 años en moderada."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "as_acc_aha_2020_bridge_and_tavi_savr",
+      "scenario_label": "Estenosis Aórtica — Reemplazo Valvular (TAVI/SAVR) + Control Médico Prudente (ACC/AHA 2020)",
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "patient_population": "Adultos con estenosis aórtica moderada a grave",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "as_1L_cautious_htn_congestion_and_valve_referral",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ACC/AHA 2020): Derivación a Heart Team (TAVI/SAVR) + Control cauteloso de HTA (Enalapril dosis bajas) / Congestión (Furosemida cautelosa)",
+          "selection_criteria": "El reemplazo valvular es el único tratamiento definitivo en EA grave sintomática; la medicación trata comorbilidades (HTA/congestión) con titulación prudente sin desplomar la precarga.",
+          "non_pharmacological_measures": [
+            "Interconsulta urgente con Heart Team para TAVI (generalmente >65–75 años o alto riesgo) vs SAVR",
+            "Evitar ejercicio extenuante en EA grave sintomática"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACC_AHA_VHD_2020",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "AVR (SAVR/TAVI) en EA grave sintomática; iniciar antihipertensivos a dosis bajas y titular gradualmente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Enalapril VO (dosis bajas tituladas para HTA coexistente)",
+              "inn_en": "enalapril",
+              "drug_class": "IECA (poscarga prudente)",
+              "rxcui": "3827",
+              "atc": [
+                "C09AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "2.5–5 mg VO c/12–24 h titulando muy lentamente",
+                "route": "oral",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 180,
+                  "label": "Puente / crónico si HTA"
+                },
+                "adjustments": {
+                  "renal": "Controlar TFG y K+.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Iniciar 2.5 mg/d vigilando PA.",
+                  "pregnancy_lactation": "Contraindicado en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA, mareos/ortostatismo, creatinina y K+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aortic_stenosis_cautious_htn_control",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Furosemida VO (dosis bajas solo si congestión pulmonar)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa (uso prudente)",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg VO/día solo si edema pulmonar/sobrecarga evitando hipovolemia",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 60,
+                  "label": "Puente a TAVI/SAVR"
+                },
+                "adjustments": {
+                  "renal": "Titular según respuesta.",
+                  "hepatic": "Vigilar K+/Na+.",
+                  "elderly_frail": "Evitar depleción de volumen excesiva!",
+                  "pregnancy_lactation": "Solo si congestión grave."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Balance hídrico, PA, creatinina y K+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aortic_stenosis_gentle_decongestion",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "as_2L_atorvastatin_if_atherosclerotic_comorbidity",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Prevención Cardiovascular Acompañante: Atorvastatina 20–40 mg VO (si EAC/dislipidemia; NO frena calcificación valvular per se)",
+          "selection_criteria": "Manejo de enfermedad coronaria/aterosclerótica frecuentemente coexistente sin demorar TAVI/SAVR.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACC_AHA_VHD_2020",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "Tratar factores de riesgo aterosclerótico según guías de prevención CV (estatinas no retrasan progresión de EA aislada)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Atorvastatina VO",
+              "inn_en": "atorvastatin",
+              "drug_class": "Estatina",
+              "rxcui": "83367",
+              "atc": [
+                "C10AA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg VO/día si dislipidemia/EAC coexistente",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Evitar en hepatopatía activa.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Contraindicada en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "LDL-C, síntomas musculares"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "atorvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aortic_stenosis_cv_risk_control",
+                  "indication_criticality": 74,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AS_AGGRESSIVE_VASODILATORS_HYPOTENSION_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amlodipine"
+      ],
+      "trigger_atc_prefixes": [
+        "C01DA",
+        "C08CA"
+      ],
+      "trigger_rx_tags": [
+        "VASODILATOR"
+      ],
+      "message": "Precaución extrema en Estenosis Aórtica Grave (ACC/AHA 2020): los vasodilatadores arteriales/venosos (nitratos, calcioantagonistas a dosis altas) pueden causar hipotensión refractaria y síncope frente a una obstrucción valvular fija!",
+      "guideline_ref": "ACC_AHA_VHD_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACC_AHA_VHD_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "33342586",
+      "note": "Otto et al. 2020 ACC/AHA Guideline for Valvular Heart Disease (JACC 2021)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BB70"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "2619cf916b3f494c",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

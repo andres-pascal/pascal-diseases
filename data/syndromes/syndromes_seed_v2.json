@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "2.10.0-ola2-complete",
+  "syndromes_version": "3.0.0-ola3a",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -714,6 +714,76 @@
             "acetaminophen_overdose"
           ],
           "clinical_note_es": "Frecuente coingesta en analgésicos combinados (tramadol/oxicodona + paracetamol): solicitar siempre nivel de paracetamol a las 4 h en toda sobredosis oral de opioides!"
+        }
+      ],
+      "shared_concept_mappings": []
+    },
+    "chronic_cardiometabolic_outpatient_panel": {
+      "syndrome_id": "chronic_cardiometabolic_outpatient_panel",
+      "name_es": "Panel Cardiometabólico Ambulatorio / APS (HTA Esencial + DM2 + Síndrome Coronario Crónico + Estenosis Aórtica)",
+      "description_es": "Panel de Medicina Interna y Atención Primaria (P1) para evaluación integrada de riesgo cardiovascular, confirmación diagnóstica sin sobretratamiento (MAPA, HbA1c, CCTA, Eco Doppler) y seguridad farmacológica PASCAL-Rx.",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "essential_hypertension",
+        "type2_diabetes_mellitus",
+        "chronic_coronary_syndrome",
+        "aortic_stenosis"
+      ],
+      "cant_miss_disease_ids": [
+        "aortic_stenosis",
+        "chronic_coronary_syndrome"
+      ],
+      "other_causes_prior_weight": 0.3,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "essential_hypertension",
+            "type2_diabetes_mellitus"
+          ],
+          "clinical_note_es": "Coexistencia altísima (>60%): priorizar IECA/ARA-II + iSGLT2 y vigilar TFG/K+ evitando AINEs."
+        },
+        {
+          "diseases": [
+            "chronic_coronary_syndrome",
+            "aortic_stenosis"
+          ],
+          "clinical_note_es": "Coexisten en >40% de adultos mayores con estenosis aórtica calcificada: evitar vasodilatación agresiva y evaluar ambos antes de TAVI/SAVR."
+        }
+      ],
+      "shared_concept_mappings": []
+    },
+    "acute_electrolyte_emergencies_panel": {
+      "syndrome_id": "acute_electrolyte_emergencies_panel",
+      "name_es": "Emergencias Electrolíticas Críticas (Hiperpotasemia Grave + Hiponatremia Grave/SIADH + Crisis Suprarrenal)",
+      "description_es": "Panel agudo de guardia/UCI para alteraciones críticas de Na+ y K+: prioriza Gluconato de Calcio IV en toxicidad ECG, NaCl 3% con techo anti-ODS <=8–10 mEq/L/24 h y detección de insuficiencia suprarrenal oculta.",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "severe_hyperkalemia",
+        "severe_hyponatremia_siadh",
+        "adrenal_crisis"
+      ],
+      "cant_miss_disease_ids": [
+        "severe_hyperkalemia",
+        "severe_hyponatremia_siadh",
+        "adrenal_crisis"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "severe_hyperkalemia",
+            "severe_hyponatremia_siadh"
+          ],
+          "clinical_note_es": "La combinación simultánea de HIPONATREMIA + HIPERPOTASEMIA obliga a descartar de inmediato Crisis Suprarrenal (administrar Hidrocortisona IV!)."
         }
       ],
       "shared_concept_mappings": []

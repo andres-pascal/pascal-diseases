@@ -1,0 +1,760 @@
+{
+  "id": "acute_limb_ischemia",
+  "name_es": "Isquemia Arterial Aguda de Extremidad (ESVS 2020)",
+  "name_en": "Acute Limb Ischaemia (ESVS 2020 Clinical Practice Guidelines)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BD30",
+      "title_es": "Oclusión arterial aguda",
+      "title_en": "Acute arterial occlusion",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1489659122"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I74.3",
+        "I74.2"
+      ],
+      "snomed_ct": [
+        "233970002"
+      ],
+      "mondo": [
+        "MONDO:0005302"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D058729"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Isquemia arterial aguda",
+      "Embolia arterial de miembro",
+      "Trombosis arterial aguda de extremidad"
+    ],
+    "synonyms_en": [
+      "Acute limb ischemia",
+      "Acute arterial embolism"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Cirugía Vascular",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Cardiovascular / Vascular Periférico"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Descenso súbito de la perfusión arterial de una extremidad (<14 días) que amenaza la viabilidad del miembro y la vida del paciente (Guía ESVS 2020 — Björck et al.). Regla semiológica de las 6 'P': Dolor (Pain), Palidez (Pallor), Ausencia de Pulsos (Pulselessness), Frialdad (Poikilothermia), Parestesias (Paresthesia) y Parálisis (Paralysis — urgencia quirúrgica inmediata Rutherford IIb!). ACCIÓN INMEDIATA AL DIAGNÓSTICO CLÍNICO (ESVS 2020, Clase I): administrar HEPARINA NO FRACCIONADA IV (bolo 5000 UI o 80 UI/kg + infusión) ANTES de esperar imágenes, hidratación/analgesia y consulta INMEDIATA con Cirugía Vascular para revascularización (embolectomía/trombectomía o trombólisis dirigida por catéter). En Rutherford IIb (déficit motor o sensitivo profundo): ir directo a quirófano/angiografía sin demoras por imágenes complejas! Vigilar síndrome compartimental y síndrome de reperfusión (hiperpotasemia, acidosis, rabdomiólisis).",
+    "fisiopatologia_esencial": "Embolia arterial (principalmente cardioembólica por FA sin anticoagulación!) o trombosis in situ sobre placa aterosclerótica/bypass que interrumpe el flujo distal -> isquemia nerviosa (reversible ~4–6 h) y necrosis muscular (>6–8 h).",
+    "epidemiologia_clave": "Incidencia ~1.5 casos por 10,000 personas/año; mortalidad a 30 días 15–20% y tasa de amputación mayor 10–30% si se retrasa la revascularización.",
+    "factores_de_riesgo": [
+      "Fibrilación auricular sin anticoagulación, trombo intracardíaco, aneurisma poplíteo",
+      "Enfermedad arterial periférica previa, bypass/stent previo o estado protrombótico"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "ESVS 2020 (Clase I): La presencia de DÉFICIT MOTOR (parálisis) o PÉRDIDA SENSITIVA PROFUNDA define Rutherford IIb (amenaza inmediata) -> revascularización EMERGENTE en <2–6 horas!",
+      "El Doppler portátil de cabecera (señal arterial y venosa) diferencia instantáneamente Rutherford I/IIa/IIb/III: ausencia de señal arterial Y venosa + rigidez = Rutherford III (irreversible -> amputación primaria, NO revascularizar por riesgo fatal de síndrome de reperfusión!).",
+      "Administrar Heparina IV STAT apenas se sospecha isquemia aguda para detener la propagación distal del trombo."
+    ],
+    "trampas_diagnosticas": [
+      "Esperar horas a una AngioTC cuando el paciente ya tiene Rutherford IIb (parálisis/anestesia): el músculo se necrosa mientras espera el tomógrafo!",
+      "Confundir flegmasia cerulea dolens (TVP masiva con compromiso arterial secundario) con embolia arterial aislada."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "deep_vein_thrombosis",
+        "icd11_code": "BD71.4",
+        "name_es": "TVP / Flegmasia cerulea dolens",
+        "distinguishing_clue": "Edema tenso masivo y cianosis venosa; ecografía venosa confirma trombosis iliofemoral."
+      },
+      {
+        "disease_id": "acute_aortic_dissection",
+        "icd11_code": "BD50.0",
+        "name_es": "Disección Aórtica Aguda con malperfusión",
+        "distinguishing_clue": "Dolor torácico/dorsal desgarrante asociado -> SIEMPRE verificar pulsos contralaterales y aorta!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ali_six_ps_acute_pain_pallor_cold_pulseless_limb",
+      "name": "Dolor súbito intenso, palidez, frialdad (poiquilotermia) y ausencia de pulsos distales en una extremidad",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0004950",
+      "snomed_ct": "233970002",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "ali_perfusion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "narrative_phrases_es": [
+        "isquemia arterial aguda",
+        "pierna fria palida sin pulso",
+        "embolia arterial de pierna",
+        "ausencia de pulsos con frialdad subita"
+      ],
+      "clinical_pearl": "Comparar siempre pulsos y temperatura con la extremidad contralateral."
+    },
+    {
+      "id": "ali_rutherford_2b_sensory_loss_or_motor_paralysis",
+      "name": "Parestesias extensas, anestesia o déficit motor/parálisis del pie/mano (Rutherford IIb — Amenaza Inmediata)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003470",
+      "snomed_ct": "44695005",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "ali_neuro",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "narrative_phrases_es": [
+        "paralisis y anestesia del pie isquemico",
+        "rutherford 2b",
+        "deficit motor en pierna fria"
+      ],
+      "clinical_pearl": "El déficit motor marca el límite crítico de salvataje de extremidad (<6 horas)."
+    },
+    {
+      "id": "ali_cardioembolic_source_af_or_prior_bypass_graft",
+      "name": "Antecedente de fibrilación auricular sin anticoagulación terapéutica, trombo ventricular o bypass/stent arterial previo",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0005110",
+      "snomed_ct": "49436004",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ali_source",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "narrative_phrases_es": [
+        "fibrilacion auricular sin anticoagulacion pierna fria",
+        "bypass arterial trombosado"
+      ],
+      "clinical_pearl": "La FA no anticoagulada es la causa #1 de embolia arterial aguda de extremidad."
+    },
+    {
+      "id": "ali_calf_muscle_tenderness_rigidity_or_delayed_cap_refill",
+      "name": "Llenado capilar ausente/muy lento, colapso venoso dorsal ('guttering') o rigidez muscular gemelar (signo ominoso Rutherford III)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001324",
+      "snomed_ct": "233970002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ali_rigor",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "narrative_phrases_es": [
+        "rigidez muscular en pierna isquemica",
+        "colapso venoso dorsal sin llenado capilar"
+      ],
+      "clinical_pearl": "La rigidez muscular fija + anestesia completa + ausencia de señal Doppler arterial Y venosa define Rutherford III irreversible!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "ESVS 2020: Heparina IV inmediata y evaluación vascular emergente en cuanto se detecta isquemia aguda amenazante."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.035
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.05
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "ward": 88.0,
+      "icu": 92.0
+    },
+    "fn_catastrophic_k": 4.8,
+    "fp_catastrophic_k": 1.8,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "ward": 2.4,
+      "icu": 3.0
+    },
+    "acute_instability_delay_rate_per_hour": 11.0,
+    "acute_instability_red_flag_ids": [
+      "ali_six_ps_acute_pain_pallor_cold_pulseless_limb",
+      "ali_rutherford_2b_sensory_loss_or_motor_paralysis"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ali_stat_iv_heparin_and_vascular_revascularization",
+      "name": "Protocolo STAT Isquemia Arterial Aguda (ESVS 2020): HEPARINA NO FRACCIONADA 5000 UI IV STAT + Doppler Bedside + Cirugía Vascular EMERGENTE (<6 h si Rutherford IIb)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ali_six_ps_acute_pain_pallor_cold_pulseless_limb",
+        "ali_rutherford_2b_sensory_loss_or_motor_paralysis"
+      ],
+      "reason_es": "ESVS 2020 (Clase I): la anticoagulación inmediata detiene la propagación del trombo y la revascularización temprana evita amputación mayor y muerte.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "egfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cta_or_angiography_acute_limb_ischemia",
+      "name": "AngioTC Arterial de Extremidad o Angiografía Directa (Estándar Anatómico ESVS 2020 — NO retrasar si Rutherford IIb)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Localiza el nivel exacto de oclusión (ilíaca, femoral, poplítea) y planifica embolectomía/trombólisis.",
+      "expected_findings": "Stop abrupto de contraste (signo del menisco en embolia) con ausencia de flujo distal.",
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.93,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 15.0,
+        "high": 70.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.07
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ali_cta",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESVS_ALI_2020"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "AngioTC / Angiografía confirma oclusión arterial aguda",
+          "phrases": [
+            "angiotc con oclusion arterial aguda",
+            "stop femoral en angiotc",
+            "oclusion poplitea aguda"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "AngioTC arterial permeable sin oclusión",
+          "phrases": [
+            "angiotc arterial permeable sin oclusion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bedside_handheld_doppler_ali",
+      "name": "Doppler Continuo Portátil de Cabecera (Ausencia de señal arterial distal con señal venosa conservada)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Confirma pérdida de flujo arterial en minutos y clasifica Rutherford I/IIa/IIb vs III.",
+      "expected_findings": "Señal Doppler arterial inaudible en pedia/tibial posterior con señal venosa audible (viable/amenazada).",
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "39156-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ali_doppler",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESVS_ALI_2020"
+      ]
+    },
+    {
+      "id": "ali_ck_potassium_lactate_coag_baseline",
+      "name": "Laboratorio basal STAT: Creatina quinasa (CK), Potasio, Lactato, Creatinina, Hemograma, TP/aPTT y grupo/factor",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantifica rabdomiólisis isquémica, riesgo de hiperpotasemia post-reperfusión y seguridad de anticoagulación/cirugía.",
+      "expected_findings": "Elevación de CK y lactato alerta sobre isquemia muscular extensa y riesgo de síndrome de reperfusión.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2157-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bjorck_EJVES_ESVS_ALI_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ali_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESVS_ALI_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esvs_2020_rutherford_ali_triage",
+      "name": "Clasificación Clínica de Rutherford para Isquemia Aguda (ESVS 2020)",
+      "source_guideline_ref": "ESVS_ALI_2020",
+      "criteria_type": "additive_score",
+      "summary": "6 P + Doppler/AngioTC + evaluación neurológica para urgencia de revascularización.",
+      "items": [
+        {
+          "id": "ali_c_pulseless",
+          "label": "Extremidad dolorosa, fría, pálida y sin pulsos / sin señal Doppler arterial (+2 pts)",
+          "group": "ali",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "ali_six_ps_acute_pain_pallor_cold_pulseless_limb",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "ali_six_ps_acute_pain_pallor_cold_pulseless_limb",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "ali_c_neuro",
+          "label": "Déficit motor o pérdida sensitiva profunda (Rutherford IIb) (+2 pts)",
+          "group": "ali",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "ali_rutherford_2b_sensory_loss_or_motor_paralysis",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "ali_rutherford_2b_sensory_loss_or_motor_paralysis",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "RUTHERFORD_IIB_EMERGENT",
+          "label": "Rutherford IIb — Amenaza Inmediata (4 pts): Heparina IV + Quirófano/Revascularización <6 h",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Revascularización quirúrgica/híbrida emergente sin demora."
+        },
+        {
+          "classification": "RUTHERFORD_I_IIA_URGENT",
+          "label": "Rutherford I / IIa (2 pts): Heparina IV + AngioTC y Revascularización Urgente",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "AngioTC y trombólisis/cirugía urgente (<24 h)."
+        },
+        {
+          "classification": "ALI_UNLIKELY",
+          "label": "Sin criterios clínicos de isquemia aguda (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Reevaluar pulsos y causas no arteriales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Necrosis irreversible de extremidad en 6–12 horas, gangrena, rabdomiólisis hiperpotasémica, amputación o muerte.",
+    "expected_course_treated": "Con Heparina IV precoz y revascularización exitosa en <6 h, salvataje de extremidad >80%.",
+    "response_milestones": [
+      {
+        "timeframe": "Post-revascularización inmediata (0–24 h)",
+        "expected_markers": "Retorno de señal Doppler/pulsos, mejoría del dolor y vigilancia estrecha de compartimentos y K+/CK.",
+        "action_if_no_response": "Fasciotomía de 4 compartimentos inmediata ante sospecha de síndrome compartimental o re-exploración si retrombosis."
+      },
+      {
+        "timeframe": "7–30 días",
+        "expected_markers": "Extremidad perfundida viable, herida quirúrgica limpia y anticoagulación/antiagregación secundaria estable.",
+        "action_if_no_response": "Reevaluar permeabilidad del bypass/embolectomía mediante eco-Doppler dúplex."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Rutherford I (Viable)",
+      "Rutherford IIa (Marginalmente amenazada)",
+      "Rutherford IIb (Inmediatamente amenazada)",
+      "Rutherford III (Irreversible)"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome de reperfusión (hiperpotasemia, acidosis, LRA) y Síndrome compartimental",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Dolor desproporcionado tenso tras revascularización -> fasciotomía urgente y control horario de K+."
+      },
+      {
+        "name": "Amputación mayor o muerte por sepsis/hiperpotasemia de reperfusión",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "No intentar revascularización en Rutherford III irreversible (extremidad rígida/marmórea fija)."
+      }
+    ],
+    "prognosis": "Depende del tiempo hasta la revascularización y de la cardiopatía embólica subyacente.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda isquemia arterial aguda requiere ingreso urgente en centro con Cirugía Vascular 24/7"
+    ],
+    "follow_up_and_monitoring": "Estudio de fuente embólica (ECG/Holter/eco), anticoagulación crónica si embolia por FA y estatina alta intensidad."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ali_esvs_2020_emergency",
+      "scenario_label": "Isquemia Arterial Aguda — Heparina IV STAT + Revascularización + Prevención Secundaria (ESVS 2020)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con isquemia arterial aguda viable/amenazada",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ali_1L_unfractionated_heparin_stat_and_revasc",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (ESVS 2020): Heparina No Fraccionada 5000 UI (o 80 UI/kg) IV STAT + Infusión IV + Embolectomía/Revascularización",
+          "selection_criteria": "Anticoagulación inmediata en cuanto se sospecha clínicamente ALI (salvo hemorragia activa mayor).",
+          "non_pharmacological_measures": [
+            "Posición neutra/ligeramente declive de la extremidad (NO elevar ni aplicar calor local!)",
+            "Embolectomía quirúrgica / trombectomía endovascular urgente",
+            "Vigilancia de síndrome compartimental y K+/CK post-reperfusión"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESVS_ALI_2020",
+              "recommendation_class": "Class I",
+              "evidence_level": "C",
+              "section_or_note": "Heparina no fraccionada IV inmediata en todos los pacientes con isquemia aguda de extremidad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Heparina No Fraccionada IV (STAT)",
+              "inn_en": "heparin",
+              "drug_class": "Anticoagulante parenteral",
+              "rxcui": "5224",
+              "atc": [
+                "B01AB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "5000 UI (o 80 UI/kg) IV bolo STAT",
+                "maintenance_dose": "18 UI/kg/h IV titulando aPTT 2.0–2.5x basal",
+                "route": "iv",
+                "frequency_label": "Infusión continua",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 7,
+                  "label": "Peri-revascularización"
+                },
+                "adjustments": {
+                  "renal": "Elección en ERC avanzada (no depende de depuración renal).",
+                  "hepatic": "Vigilar sangrado.",
+                  "elderly_frail": "Titular por peso y aPTT.",
+                  "pregnancy_lactation": "Seguro (no cruza placenta)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "aPTT c/6 h, plaquetas diarias (HIT), Hb, K+ y CK"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_limb_ischemia_stat_anticoagulation",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Atorvastatina VO (Prevención vascular secundaria)",
+              "inn_en": "atorvastatin",
+              "drug_class": "Estatina alta intensidad",
+              "rxcui": "83367",
+              "atc": [
+                "C10AA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40–80 mg VO/día tras estabilización",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Evitar en cirrosis descompensada.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Contraindicada en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "LDL-C, transaminasas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "atorvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ali_vascular_secondary_prevention",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ali_2L_apixaban_secondary_anticoagulation_if_af_embolism",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Prevención Secundaria Post-Embolectomía en Embolia por FA: Apixabán 5 mg VO c/12 h (tras hemostasia quirúrgica)",
+          "selection_criteria": "Pacientes con embolia arterial de origen cardioembólico (FA no valvular) una vez asegurada la hemostasia postoperatoria.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESVS_ALI_2020",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Anticoagulación oral a largo plazo tras embolia arterial de origen cardíaco."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Apixabán VO (Prevención cardioembólica post-revascularización)",
+              "inn_en": "apixaban",
+              "drug_class": "Anticoagulante oral directo (anti-Xa)",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg VO c/12 h (2.5 mg c/12 h si >=2 criterios: edad >=80, peso <=60 kg, Cr >=1.5)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico indefinido si FA"
+                },
+                "adjustments": {
+                  "renal": "Evaluar TFG.",
+                  "hepatic": "Evitar en Child-Pugh C.",
+                  "elderly_frail": "Ajustar si criterios.",
+                  "pregnancy_lactation": "Evitar en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hb, función renal, sangrado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ali_post_embolectomy_af_anticoagulation",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ALI_NONSEL_BETA_BLOCKER_VASOSPASM_CAUTION",
+      "severity": "CAUTION",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07AA"
+      ],
+      "trigger_rx_tags": [
+        "NONSEL_BETA_BLOCKER"
+      ],
+      "message": "Precaución en Isquemia Arterial Aguda de Extremidad: betabloqueadores no selectivos o vasoconstrictores periféricos agravan la hipoperfusión distal — revisar indicación.",
+      "guideline_ref": "ESVS_ALI_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESVS_ALI_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "31899125",
+      "note": "Björck et al. ESVS 2020 Guidelines on Acute Limb Ischaemia (EJVES 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BD30"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "d79fadf08a612542",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}
