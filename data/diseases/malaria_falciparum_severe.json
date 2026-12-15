@@ -1,0 +1,789 @@
+{
+  "id": "malaria_falciparum_severe",
+  "name_es": "Malaria (Paludismo) No Complicada y Grave (P. falciparum)",
+  "name_en": "Severe and Uncomplicated Plasmodium falciparum Malaria (WHO)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F40",
+      "title_es": "Paludismo debido a Plasmodium falciparum (malaria cerebral 1F40.0 y grave 1F40.Y)",
+      "title_en": "Malaria due to Plasmodium falciparum",
+      "chapter_code": "01",
+      "chapter_name_es": "Ciertas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1500913400"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B50.0",
+        "B50.8",
+        "B50.9"
+      ],
+      "snomed_ct": [
+        "61462000",
+        "240702006"
+      ],
+      "mondo": [
+        "MONDO:0005136"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D016778"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Malaria grave",
+      "Paludismo grave por Plasmodium falciparum",
+      "Malaria cerebral"
+    ],
+    "synonyms_en": [
+      "Severe falciparum malaria",
+      "Cerebral malaria",
+      "Malaria"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Tropical",
+      "Emergentología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Infeccioso / Hematológico / Neurológico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Parasitosis protozoaria transmitida por mosquitos Anopheles cuya forma por Plasmodium falciparum puede evolucionar en 24–48 horas hacia malaria grave/cerebral letal (coma, convulsiones, hipoglucemia <40 mg/dL, acidosis láctica, anemia grave Hb <7 g/dL, hiperparasitemia >10%, ictericia o LRA). La Guía OMS y los ensayos pivote AQUAMAT (Lancet 2010) y SEAQUAMAT consagran al Artesunato parenteral IV (2.4 mg/kg a las 0, 12 y 24 h, mínimo 24 h) como tratamiento 1.ª línea universal que reduce la mortalidad >22–34% frente a quinina, seguido SIEMPRE de un curso completo oral de terapia combinada con artemisinina (ACT: arteméter-lumefantrina).",
+    "fisiopatologia_esencial": "Los eritrocitos parasitados por P. falciparum expresan proteínas PfEMP1 que los secuestran en la microvasculatura cerebral, renal y placentaria, provocando obstrucción microvascular, hipoxia tisular, acidosis láctica, hemólisis masiva e hipoglucemia por consumo parasitario.",
+    "epidemiologia_clave": ">240 millones de casos y ~600.000 muertes anuales en el mundo; en países no endémicos, la malaria por P. falciparum es la primera causa mortal de fiebre en el viajero retornado de África subsahariana o cuenca amazónica.",
+    "factores_de_riesgo": [
+      "Residencia o viaje reciente (<3 meses, incluso con quimioprofilaxis incompleta) a África subsahariana, Amazonía o Sudeste Asiático",
+      "Ausencia de inmunidad previa (viajeros, niños <5 años), embarazo (alto riesgo de malaria placentaria/hipoglucemia) o esplenectomía"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "TODA fiebre en un viajero procedente de zona endémica es malaria por P. falciparum hasta demostrar lo contrario con gota gruesa/frotis fino + test rápido RDT STAT.",
+      "Medir GLUCEMIA CAPILAR MINUTO 0: la hipoglucemia grave (<40–54 mg/dL) es una complicación letal y tratable de la malaria grave (especialmente en embarazadas y niños).",
+      "Tras >=24 h de Artesunato IV y mejoría clínica, completar SIEMPRE un curso oral completo de 3 días de ACT (arteméter-lumefantrina con comida grasa) y vigilar hemólisis retardada post-artesunato (PADH) a los días 7–21."
+    ],
+    "trampas_diagnosticas": [
+      "Un único frotis negativo NO excluye malaria si la sospecha epidemiológica es alta: repetir frotis cada 12–24 h (3 muestras en 48 h).",
+      "Evitar bolos agresivos de cristaloides en malaria grave sin shock manifiesto (alto riesgo de edema agudo de pulmón / SDRA y edema cerebral).",
+      "En malaria grave SIEMPRE cubrir coinfección bacteriana (ceftriaxona IV tras hemocultivos) si hay shock o deterioro inexplicable, ya que la bacteriemia por Salmonella no tifoidea coexiste frecuentemente."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "severe_dengue",
+        "icd11_code": "1D22",
+        "name_es": "Dengue grave (fiebre tropical + trombocitopenia)",
+        "distinguishing_clue": "NS1 positivo, hemoconcentración (Hto alto) y gota gruesa/RDT negativos."
+      },
+      {
+        "disease_id": "acute_bacterial_meningitis",
+        "icd11_code": "1C1C",
+        "name_es": "Meningitis bacteriana aguda (imitador de malaria cerebral)",
+        "distinguishing_clue": "Rigidez de nuca franca + pleocitosis neutrofílica en LCR (siempre descartar en fiebre + coma)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "malaria_endemic_travel_fever_chills_rigors",
+      "name": "Fiebre aguda con escalofríos intensos (paroxismos febriles) + residencia o viaje a zona endémica (<3 meses)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "malaria_epidemiology_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "viaje a africa con fiebre",
+        "viaje a zona endemica de malaria",
+        "paludismo",
+        "malaria",
+        "fiebre terciana con escalofrios"
+      ],
+      "clinical_pearl": "Fiebre + antecedente epidemiológico obliga a gota gruesa y RDT en <1–2 horas."
+    },
+    {
+      "id": "malaria_cerebral_coma_seizures_prostration",
+      "name": "Malaria cerebral / criterio OMS grave: deterioro de conciencia (GCS <11), postración extrema o convulsiones repetidas",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "240702006",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "malaria_cerebral_severity",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "malaria cerebral",
+        "coma en viajero con fiebre",
+        "convulsiones con paludismo"
+      ],
+      "clinical_pearl": "Emergencia UCI: Artesunato 2.4 mg/kg IV inmediato + glucemia capilar minuto 0."
+    },
+    {
+      "id": "malaria_jaundice_splenomegaly_dark_urine",
+      "name": "Ictericia hemolítica, esplenomegalia o hemoglobinuria ('fiebre de aguas negras')",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001744",
+      "snomed_ct": "16294009",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "malaria_hemolysis_organ",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "esplenomegalia con fiebre en viajero",
+        "ictericia hemolitica con fiebre",
+        "orina oscura hemoglobinuria"
+      ],
+      "clinical_pearl": "Bilirrubina >3 mg/dL con parasitemia >100.000/µL cumple criterio OMS de malaria grave."
+    },
+    {
+      "id": "malaria_severe_acidosis_respiratory_distress_shock",
+      "name": "Acidosis metabólica / respiración acidótica, hipoglucemia (<40 mg/dL), anemia severa (Hb <7 g/dL) o shock álgido",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001942",
+      "snomed_ct": "59455009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "independence_group": "malaria_metabolic_collapse",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "malaria grave con acidosis",
+        "hipoglucemia en malaria",
+        "anemia hemolitica severa en paludismo"
+      ],
+      "clinical_pearl": "Acidosis láctica y coma son los predictores más fuertes de mortalidad en AQUAMAT -> Artesunato IV STAT."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Falso negativo potencialmente mortal en 24–48 h; gota gruesa/RDT STAT y Artesunato IV inmediato ante cualquier criterio de gravedad OMS."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "outpatient": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 88.0,
+      "icu": 96.0,
+      "outpatient": 78.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 1.8,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "ward": 1.8,
+      "icu": 3.0,
+      "outpatient": 0.8
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "malaria_cerebral_coma_seizures_prostration",
+      "malaria_severe_acidosis_respiratory_distress_shock"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 5.0,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "malaria_stat_iv_artesunate_and_glucose",
+      "name": "Protocolo STAT OMS / AQUAMAT: Artesunato 2.4 mg/kg IV INMEDIATO + Glucemia capilar minuto 0 (tratar <70 mg/dL) + Gota gruesa/RDT + evitar bolos agresivos",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "malaria_cerebral_coma_seizures_prostration",
+        "malaria_severe_acidosis_respiratory_distress_shock"
+      ],
+      "reason_es": "AQUAMAT Lancet 2010 + OMS: Artesunato IV inmediato reduce la mortalidad >22–34% y la corrección inmediata de hipoglucemia previene daño cerebral irreversible.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "malaria_rdt_pfhrp2_pldh",
+      "name": "Test diagnóstico rápido de malaria (RDT PfHRP2 / pLDH — resultado en 15 min)",
+      "category": "microbiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Tamizaje ultrarrápido en urgencias cuando el microscopista no está disponible de inmediato (sensibilidad >90% para P. falciparum, salvo deleciones pfhrp2).",
+      "expected_findings": "Banda positiva para antígeno de P. falciparum (PfHRP2/pLDH).",
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 20.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "70569-9",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "malaria_parasitology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "guideline_refs": [
+        "WHO_MALARIA_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RDT Malaria: Antígeno P. falciparum positivo",
+          "phrases": [
+            "test rapido de malaria positivo",
+            "rdt malaria positivo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malaria_blood_smear_parasitemia",
+      "name": "Gota gruesa y frotis sanguíneo fino con porcentaje de parasitemia (Estándar de Oro OMS — repetir x3 si negativo)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro definitivo: identifica especie (P. falciparum vs vivax/ovale) y cuantifica parasitemia (>10% = criterio OMS de malaria grave; seguimiento cada 12–24 h).",
+      "expected_findings": "Trofozoítos anulares de P. falciparum con poliparasitismo eritrocitario / gametocitos en banana.",
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 0.995
+      },
+      "lr_pos": {
+        "low": 40.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "malaria_rdt_pfhrp2_pldh"
+      ],
+      "superior_modality_supersedes": [
+        "malaria_rdt_pfhrp2_pldh"
+      ],
+      "loinc_code": "32700-7",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "malaria_parasitology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WHO_MALARIA_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Gota gruesa: P. falciparum confirmado",
+          "phrases": [
+            "gota gruesa positiva",
+            "plasmodium falciparum en frotis",
+            "hiperparasitemia por falciparum"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Gota gruesa seriada negativa (3 muestras)",
+          "phrases": [
+            "tres gotas gruesas negativas",
+            "frotis de malaria negativo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "malaria_severity_glucose_lactate_cbc_renal",
+      "name": "Panel de gravedad OMS: glucemia, lactato/bicarbonato, hemoglobina/plaquetas, creatinina y bilirrubina",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica inmediatamente criterios OMS de malaria grave (glucosa <40, lactato >5, Hb <7, Cr >3, bilirrubina >3) que obligan a Artesunato IV y UCI.",
+      "expected_findings": "Trombocitopenia (muy frecuente ~70–85%), anemia hemolítica, hipoglucemia, hiperbilirrubinemia o acidosis láctica.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "malaria_severity_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WHO_MALARIA_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "who_severe_malaria_criteria",
+      "name": "Criterios OMS de Malaria Grave por P. falciparum (Indicación de Artesunato IV STAT)",
+      "source_guideline_ref": "WHO_MALARIA_2023",
+      "criteria_type": "additive_score",
+      "summary": "La parasitemia por P. falciparum acompañada de >=1 criterio clínico/analítico de gravedad OMS exige Artesunato 2.4 mg/kg IV inmediato en UCI.",
+      "items": [
+        {
+          "id": "malaria_crit_parasite_confirmed",
+          "label": "Confirmación parasitológica (Gota gruesa o RDT positiva para P. falciparum) (+2)",
+          "group": "who_malaria",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "malaria_blood_smear_parasitemia",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "malaria_rdt_pfhrp2_pldh",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "malaria_crit_severe_organ_cns",
+          "label": "Criterio de gravedad OMS (coma/convulsiones, acidosis, hipoglucemia, anemia severa, ictericia/LRA o shock) (+3)",
+          "group": "who_malaria",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "malaria_cerebral_coma_seizures_prostration",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "malaria_severe_acidosis_respiratory_distress_shock",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "WHO_SEVERE_MALARIA_ARTESUNATE_IV",
+          "label": "Malaria Grave (>=5 pts): UCI + Artesunato 2.4 mg/kg IV STAT (0, 12, 24 h) + glucemia seriada",
+          "min_score": 5,
+          "max_score": 5,
+          "clinical_action": "Iniciar Artesunato IV inmediatamente y completar con ACT oral tras >=24 h."
+        },
+        {
+          "classification": "WHO_UNCOMPLICATED_MALARIA_ACT",
+          "label": "Malaria No Complicada (2–4 pts): Terapia combinada oral con Artemisinina (ACT 3 días) y observación",
+          "min_score": 2,
+          "max_score": 4,
+          "clinical_action": "Arteméter-lumefantrina VO 3 días vigilando tolerancia oral y descenso de parasitemia."
+        },
+        {
+          "classification": "MALARIA_WORKUP",
+          "label": "Sospecha pendiente de confirmación (0–1 pt): Gota gruesa + RDT STAT",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Repetir gota gruesa cada 12–24 h hasta 3 muestras si fiebre persiste."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad cercana al 100% en malaria cerebral / grave no tratada por coma, hipoglucemia, acidosis refractaria y edema pulmonar en 24–72 h.",
+    "expected_course_treated": "Con Artesunato IV rápido el aclaramiento parasitario es veloz (>90% reducción en 24–48 h) y la mortalidad cae significativamente (AQUAMAT/SEAQUAMAT).",
+    "response_milestones": [
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Descenso marcado de la parasitemia en gota gruesa seriada, glucemia estabilizada y recuperación progresiva del nivel de conciencia -> transición a ACT oral completo tras mínimo 24 h IV.",
+        "action_if_no_response": "Continuar Artesunato IV c/24 h (máx 7 d), buscar bacteriemia concomitante (ceftriaxona IV) o hipoglucemia/convulsiones subclínicas."
+      },
+      {
+        "timeframe": "Días 7–28 post-Artesunato",
+        "expected_markers": "Resolución clínica y parasitológica completa; control semanal de hemoglobina/LDH/reticulocitos para vigilar hemólisis retardada post-artesunato (PADH, ocurre en 10–20% tras hiperparasitemia).",
+        "action_if_no_response": "Si caída tardía de Hb con LDH elevada y frotis negativo (PADH): soporte transfusional si sintomático."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Malaria no complicada por P. falciparum (ACT oral 3 días)",
+      "Malaria grave / cerebral (Artesunato IV STAT >=24 h + UCI + ACT oral posterior)"
+    ],
+    "complications": [
+      {
+        "name": "Hipoglucemia profunda, edema pulmonar/SDRA y coagulación intravascular diseminada",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Deterioro brusco de conciencia o convulsión (medir glucemia!) o hipoxemia tras sobrecarga de fluidos."
+      },
+      {
+        "name": "Hemólisis retardada post-artesunato (PADH)",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Descenso agudo de Hb (>10%) con LDH alta y haptoglobina baja entre días 7 y 21 post-tratamiento con parasitemia negativa."
+      }
+    ],
+    "prognosis": "Mortalidad ~10–15% en malaria grave tratada en UCI con Artesunato IV; >99% curación en malaria no complicada.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda malaria por P. falciparum en viajero no inmune o paciente con vómitos debe internarse al menos 24–48 h",
+      "Cualquier criterio OMS de gravedad (coma, acidosis, Hb <7, parasitemia >10%, embarazo grave) -> UCI + Artesunato IV STAT"
+    ],
+    "follow_up_and_monitoring": "Gota gruesa cada 12–24 h hasta negativizar parasitemia y hemograma semanal durante 4 semanas para vigilar PADH."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "malaria_falciparum_who_2023",
+      "scenario_label": "Malaria por P. falciparum — Artesunato IV (Grave) y ACT Oral (No Complicada / Consolidación) — OMS 2023",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con malaria grave (1L Artesunato IV -> ACT) o no complicada (2L ACT oral)",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "malaria_1L_iv_artesunate_severe",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Malaria Grave (OMS / AQUAMAT): Artesunato 2.4 mg/kg IV a las 0, 12 y 24 h (mínimo 24 h) -> luego ACT oral 3 días",
+          "selection_criteria": "Toda malaria grave por P. falciparum (incluso en 1.º, 2.º y 3.º trimestre de embarazo — OMS 2023) o intolerancia oral.",
+          "non_pharmacological_measures": [
+            "Glucemia capilar inmediata y cada 4–6 h (corregir <70 mg/dL con dextrosa IV)",
+            "Manejo conservador de líquidos (evitar sobrecarga por riesgo de SDRA)",
+            "Añadir antibiótico IV empírico (ceftriaxona) si shock o sospecha de bacteriemia concomitante"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WHO_MALARIA_2023",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Artesunato IV 2.4 mg/kg (0, 12, 24 h y luego c/24 h hasta tolerar vía oral) seguido SIEMPRE de curso completo oral de ACT."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Artesunato IV",
+              "inn_en": "artesunate",
+              "drug_class": "Antipalúdico derivado de artemisinina IV",
+              "rxcui": "1736800",
+              "atc": [
+                "P01BE03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2.4 mg/kg IV en bolo lento (1–2 min) hora 0",
+                "maintenance_dose": "2.4 mg/kg IV a las 12 h y 24 h, luego c/24 h hasta tolerar VO (mínimo 24 h IV), seguido de ACT 3 días",
+                "route": "iv",
+                "frequency_label": "0 h, 12 h, 24 h y luego c/24 h",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 7,
+                  "label": "Mínimo 24 h IV + ACT oral 3 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste agudo.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "1.ª línea en TODOS los trimestres de embarazo (OMS)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Parasitemia cada 12–24 h",
+                  "Hemograma semanal días 7–28 (PADH)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 336.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_falciparum_malaria_artesunate",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "malaria_2L_oral_act_artemether_lumefantrine",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Malaria No Complicada o Consolidación Post-IV: Arteméter-Lumefantrina VO (ACT — 6 dosis en 3 días con comida grasa)",
+          "selection_criteria": "Malaria no complicada por P. falciparum o consolidación obligatoria tras >=24 h de artesunato IV (evitar inductores potentes CYP3A4 como rifampicina).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WHO_MALARIA_2023",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Curso completo de 3 días de ACT (arteméter 80 mg + lumefantrina 480 mg a las 0, 8, 24, 36, 48 y 60 h con alimentos grasos)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Arteméter / Lumefantrina VO (ACT)",
+              "inn_en": "artemether-lumefantrine",
+              "drug_class": "Terapia combinada basada en artemisinina (ACT)",
+              "rxcui": "847743",
+              "atc": [
+                "P01BF01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4 comprimidos (80/480 mg) VO hora 0 y a las 8 h con comida grasa",
+                "maintenance_dose": "4 comprimidos VO cada 12 h en días 2 y 3 (total 24 comprimidos en 60 h)",
+                "route": "oral",
+                "frequency_label": "6 dosis en 3 días",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 3,
+                  "label": "3 días completos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución en hepatopatía severa.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Seguro en embarazo (OMS 2023)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc si fármacos QT concomitantes",
+                  "Evitar rifampicina/inductores CYP3A4"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1120.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "falciparum_malaria_oral_act",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MALARIA_ACT_STRONG_3A4_IND_FAILURE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "CONTRAINDICACIÓN PK MAYOR (OMS Malaria): los inductores potentes CYP3A4 (rifampicina, fenitoína) desploman los niveles de arteméter y lumefantrina (>65%), provocando fracaso terapéutico y recaída fatal por P. falciparum.",
+      "guideline_ref": "WHO_MALARIA_2023"
+    },
+    {
+      "id": "DXGR_MALARIA_LUMEFANTRINE_QT_STACK",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA",
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "Alerta QTc en malaria: lumefantrina prolonga el intervalo QTc — evitar apilamiento con amiodarona, macrólidos o fluoroquinolonas y corregir K+/Mg2+.",
+      "guideline_ref": "WHO_MALARIA_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WHO_MALARIA_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "21087857",
+      "note": "Dondorp et al. AQUAMAT Trial (Lancet 2010)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1F40"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "74c3e6749dd74b6d",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

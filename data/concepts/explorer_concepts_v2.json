@@ -1,5 +1,5 @@
 {
-  "concepts_version": "2.6.0-ola2b",
+  "concepts_version": "2.7.0-ola2c",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -18,6 +18,7 @@
         "acute_atrial_fibrillation",
         "tension_pneumothorax",
         "acute_pericarditis_tamponade",
+        "pulmonary_tuberculosis",
         "invasive_pulmonary_aspergillosis"
       ],
       "focus_domains": ["respiratorio", "cardiovascular", "infeccioso", "imagenes", "laboratorio_y_biomarcadores"]
@@ -46,6 +47,11 @@
       "focus_disease_ids": [
         "sepsis_septic_shock",
         "acute_bacterial_meningitis",
+        "infective_endocarditis",
+        "severe_dengue",
+        "malaria_falciparum_severe",
+        "pulmonary_tuberculosis",
+        "spontaneous_bacterial_peritonitis",
         "acute_pyelonephritis",
         "acute_cholecystitis_cholangitis",
         "cellulitis_necrotizing_ssti",
@@ -111,6 +117,7 @@
       "focus_disease_ids": [
         "upper_gi_bleeding",
         "acute_cholecystitis_cholangitis",
+        "spontaneous_bacterial_peritonitis",
         "acute_bowel_obstruction",
         "acute_pancreatitis",
         "acute_appendicitis",
@@ -826,7 +833,17 @@
     "pid_cervical_motion_uterine_adnexal_tenderness": "perfusion_abdomen_skin",
     "mucopurulent_cervical_discharge_friability": "perfusion_abdomen_skin",
     "pid_toa_rupture_peritonitis_sepsis": "perfusion_abdomen_skin",
-    "known_ovarian_cyst_ge_5cm_or_palpable_mass": "perfusion_abdomen_skin"
+    "known_ovarian_cyst_ge_5cm_or_palpable_mass": "perfusion_abdomen_skin",
+    "adnexal_tenderness_rebound_ischemia": "perfusion_abdomen_skin",
+    "ie_new_regurgitant_heart_murmur": "cardiovascular",
+    "ie_embolic_or_immunologic_stigmata_or_hf": "cardiovascular",
+    "dengue_mucosal_bleeding_petechiae_or_effusion": "perfusion_abdomen_skin",
+    "dengue_shock_narrow_pulse_pressure_or_organ_failure": "abcde_general",
+    "malaria_cerebral_coma_seizures_prostration": "neurological",
+    "malaria_jaundice_splenomegaly_dark_urine": "perfusion_abdomen_skin",
+    "malaria_severe_acidosis_respiratory_distress_shock": "abcde_general",
+    "cirrhosis_ascites_decompensation": "perfusion_abdomen_skin",
+    "sbp_hepatic_encephalopathy_or_aki_shock": "neurological"
   },
   "exam_technique_overrides": {
     "concept_fever": "vital_measurement",
@@ -915,7 +932,17 @@
     "pid_cervical_motion_uterine_adnexal_tenderness": "bedside_maneuver",
     "mucopurulent_cervical_discharge_friability": "inspection",
     "pid_toa_rupture_peritonitis_sepsis": "palpation",
-    "known_ovarian_cyst_ge_5cm_or_palpable_mass": "palpation"
+    "known_ovarian_cyst_ge_5cm_or_palpable_mass": "palpation",
+    "adnexal_tenderness_rebound_ischemia": "palpation",
+    "ie_new_regurgitant_heart_murmur": "auscultation",
+    "ie_embolic_or_immunologic_stigmata_or_hf": "inspection",
+    "dengue_mucosal_bleeding_petechiae_or_effusion": "inspection",
+    "dengue_shock_narrow_pulse_pressure_or_organ_failure": "vital_measurement",
+    "malaria_cerebral_coma_seizures_prostration": "neuro_focal",
+    "malaria_jaundice_splenomegaly_dark_urine": "palpation",
+    "malaria_severe_acidosis_respiratory_distress_shock": "vital_measurement",
+    "cirrhosis_ascites_decompensation": "percussion",
+    "sbp_hepatic_encephalopathy_or_aki_shock": "neuro_focal"
   },
   "colloquial_synonyms_es": {
     "concept_hypoxemia": ["desaturacion", "baja saturacion", "spo2", "falta de oxigeno", "cianosis"],
@@ -1035,7 +1062,12 @@
     "first_trimester_pelvic_pain_vaginal_bleeding": ["ectopico", "amenorrea sangrado", "primer trimestre"],
     "pph_excessive_bleeding_ge_500_1000ml": ["hemorragia posparto", "hpp", "atonia uterina", "sangrado parto"],
     "pid_cervical_motion_uterine_adnexal_tenderness": ["eip", "chandelier", "salpingitis", "absceso tuboovarico"],
-    "sudden_severe_unilateral_adnexal_pain": ["torsion ovarica", "torsion anexial", "whirlpool", "remolino"]
+    "sudden_severe_unilateral_adnexal_pain": ["torsion ovarica", "torsion anexial", "whirlpool", "remolino"],
+    "ie_new_regurgitant_heart_murmur": ["endocarditis", "soplo nuevo", "vegetacion", "duke"],
+    "dengue_warning_abdominal_pain_vomiting": ["dengue", "signos de alarma", "ns1", "hemoconcentracion"],
+    "malaria_cerebral_coma_seizures_prostration": ["malaria", "paludismo", "plasmodium", "gota gruesa", "artesunato"],
+    "tb_chronic_cough_ge_2_3_weeks": ["tuberculosis", "tb", "xpert", "baciloscopia", "caverna"],
+    "ascitic_fluid_pmn_count": ["pbe", "peritonitis bacteriana espontanea", "paracentesis", "pmn ascitis", "cirrosis"]
   },
   "modality_bundles": [
     {

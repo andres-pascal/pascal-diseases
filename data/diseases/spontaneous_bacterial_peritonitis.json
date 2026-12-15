@@ -1,0 +1,810 @@
+{
+  "id": "spontaneous_bacterial_peritonitis",
+  "name_es": "Peritonitis Bacteriana Espontánea (PBE)",
+  "name_en": "Spontaneous Bacterial Peritonitis (SBP — AASLD 2021)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DC50.00",
+      "title_es": "Peritonitis bacteriana espontánea",
+      "title_en": "Spontaneous bacterial peritonitis",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1500914200"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K65.2"
+      ],
+      "snomed_ct": [
+        "197240004"
+      ],
+      "mondo": [
+        "MONDO:0001058"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010538"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Peritonitis bacteriana espontánea",
+      "PBE",
+      "Infección del líquido ascítico en cirrosis"
+    ],
+    "synonyms_en": [
+      "Spontaneous bacterial peritonitis",
+      "SBP"
+    ],
+    "specialties": [
+      "Gastroenterología",
+      "Hepatología",
+      "Infectología",
+      "Medicina Interna",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Digestivo / Hepatobiliar"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección bacteriana aguda del líquido ascítico en pacientes con cirrosis e hipertensión portal SIN foco quirúrgico intraabdominal (translocación de E. coli, Klebsiella y estreptococos), con mortalidad ~20–30% si se retrasa el tratamiento. La Guía AASLD 2021 ordena realizar paracentesis diagnóstica al ingreso en TODO cirrótico hospitalizado con ascitis (incluso asintomático): un recuento de polimorfonucleares (PMN) >=250 células/mm³ en líquido ascítico es diagnóstico DEFINITORIO y obliga a iniciar de inmediato Ceftriaxona 2 g IV/día (5 días) + Albúmina humana IV (1.5 g/kg día 1 y 1 g/kg día 3) para prevenir síndrome hepatorrenal (SHR), suspendiendo AINEs, aminoglucósidos y betabloqueantes no selectivos si hay hipotensión o LRA.",
+    "fisiopatologia_esencial": "La hipertensión portal + sobrecrecimiento bacteriano intestinal + baja actividad opsónica del líquido ascítico (proteínas <1 g/dL) facilitan la translocación bacteriana; la respuesta inflamatoria induce vasodilatación esplácnica extrema que desencadena síndrome hepatorrenal tipo 1 (LRA-SHR).",
+    "epidemiologia_clave": "Presente en 10–30% de los pacientes cirróticos hospitalizados con ascitis; hasta 15–30% cursan SIN dolor abdominal ni fiebre, debutando solo con encefalopatía hepática o empeoramiento de creatinina.",
+    "factores_de_riesgo": [
+      "Cirrosis descompensada con ascitis (especialmente proteínas en ascitis <1.5 g/dL o bilirrubina alta)",
+      "Episodio previo de PBE (recurrencia ~70% al año sin profilaxis secundaria) o hemorragia digestiva variceal",
+      "Uso crónico de inhibidores de bomba de protones (IBP sin indicación clara aumenta el riesgo de PBE)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "AASLD 2021: JAMÁS retrasar la paracentesis por INR elevado o trombocitopenia leve-moderada de cirrosis (NO requiere transfundir PFC ni plaquetas profilácticas!).",
+      "Recuento de PMN >=250/mm³ en ascitis basta para iniciar antibióticos IV de inmediato — NUNCA esperar el resultado del cultivo (negativo en ~40% de las PBE).",
+      "Sumar Albúmina IV 1.5 g/kg día 1 + 1.0 g/kg día 3 (especialmente si bilirrubina >4 mg/dL o creatinina >1.0 mg/dL) reduce la incidencia de síndrome hepatorrenal de 33% a 10% y la mortalidad intrahospitalaria."
+    ],
+    "trampas_diagnosticas": [
+      "Si el líquido ascítico cumple >=2 criterios de Runyon (glucosa <50, proteínas >1 g/dL, LDH >LSN sérico) o cultivo polimicrobiano, sospechar peritonitis bacteriana SECUNDARIA (víscera perforada -> TC y cirugía!).",
+      "Si la paracentesis fue traumática (eritrocitos abundantes), corregir restando 1 PMN por cada 250 hematíes.",
+      "Suspender AINEs, aminoglucósidos y pausar betabloqueantes no selectivos (propranolol/carvedilol) si PAS <90 mmHg, Na+ <130 o LRA."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_bowel_obstruction",
+        "icd11_code": "DA91",
+        "name_es": "Peritonitis bacteriana secundaria (perforación/estrangulación en cirrótico)",
+        "distinguishing_clue": "Criterios de Runyon positivos (proteínas >1 g/dL, glucosa <50, LDH alta) y flora polimicrobiana/anaerobia -> TC abdominal urgente."
+      },
+      {
+        "disease_id": "acute_kidney_injury",
+        "icd11_code": "GB60",
+        "name_es": "Síndrome hepatorrenal / LRA (complicación directa frecuente de PBE)",
+        "distinguishing_clue": "Descartar siempre PBE mediante paracentesis ante cualquier LRA o encefalopatía nueva en un cirrótico."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cirrhosis_ascites_decompensation",
+      "name": "Cirrosis hepática conocida con ascitis (matidez desplazable en flancos / oleada ascítica)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001541",
+      "snomed_ct": "389026000",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "sbp_cirrhotic_substrate",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "narrative_phrases_es": [
+        "cirrosis con ascitis",
+        "paciente cirrotico con ascitis",
+        "peritonitis bacteriana espontanea",
+        "pbe en cirrotico"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin ascitis",
+        "sin cirrosis"
+      ],
+      "clinical_pearl": "Todo cirrótico con ascitis que ingresa al hospital requiere paracentesis diagnóstica temprana (AASLD 2021)."
+    },
+    {
+      "id": "sbp_abdominal_pain_tenderness",
+      "name": "Dolor o sensibilidad abdominal difusa (a menudo sutil en cirrosis; puede estar ausente en 30%)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "21522001",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "sbp_abdominal_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "narrative_phrases_es": [
+        "dolor abdominal en cirrotico con ascitis",
+        "abdomen doloroso con ascitis"
+      ],
+      "clinical_pearl": "La ausencia de rebote o defensa NO descarta PBE (la ascitis separa las hojas peritoneales)."
+    },
+    {
+      "id": "sbp_fever_or_hypothermia",
+      "name": "Fiebre (>=38 °C) o hipotermia en paciente cirrótico con ascitis",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "sbp_systemic_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "clinical_pearl": "Los cirróticos tienen temperatura basal más baja: 37.8 °C ya puede indicar infección severa."
+    },
+    {
+      "id": "sbp_hepatic_encephalopathy_or_aki_shock",
+      "name": "Descompensación aguda en cirrótico: encefalopatía hepática nueva (asterixis/confusión), LRA o hipotensión",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002480",
+      "snomed_ct": "13920009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.75
+      },
+      "independence_group": "sbp_organ_decompensation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "narrative_phrases_es": [
+        "encefalopatia hepatica con ascitis",
+        "asterixis en cirrotico",
+        "deterioro renal en cirrotico con ascitis"
+      ],
+      "clinical_pearl": "A veces es la ÚNICA manifestación de PBE -> paracentesis STAT y albúmina IV."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "La paracentesis diagnóstica es rápida y segura; cada hora de retraso en paracentesis/antibióticos incrementa la mortalidad intrahospitalaria."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.14
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 82.0,
+      "ward": 80.0,
+      "icu": 90.0
+    },
+    "fn_catastrophic_k": 4.4,
+    "fp_catastrophic_k": 1.8,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.5,
+      "ward": 1.3,
+      "icu": 2.2
+    },
+    "acute_instability_delay_rate_per_hour": 6.5,
+    "acute_instability_red_flag_ids": [
+      "sbp_hepatic_encephalopathy_or_aki_shock"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 5.0,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 2.5,
+    "gamma_stop": 0.12
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "sbp_stat_paracentesis_ceftriaxone_albumin",
+      "name": "PARACENTESIS DIAGNÓSTICA STAT (<6–12 h, sin esperar corregir INR!) + Ceftriaxona 2 g IV + Albúmina IV 1.5 g/kg día 1 (AASLD 2021)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "sbp_hepatic_encephalopathy_or_aki_shock"
+      ],
+      "reason_es": "AASLD 2021: retrasar la paracentesis aumenta la mortalidad 3.3% por cada hora; PMN >=250/mm³ exige Ceftriaxona IV + Albúmina para evitar síndrome hepatorrenal.",
+      "turnaround_hours": 0.4,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "albumin_g_dl",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ascitic_fluid_pmn_count",
+      "name": "Recuento de Polimorfonucleares (PMN) en líquido ascítico por paracentesis (células/mm³ — Estándar Definitorio AASLD >=250/mm³)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro definitorio AASLD 2021: PMN >=250 células/mm³ confirma PBE de inmediato e indica inicio de antibióticos + albúmina sin esperar cultivo.",
+      "expected_findings": "PMN >=250 células/mm³ (corregir restando 1 PMN por cada 250 hematíes si punción traumática).",
+      "lr_pos": {
+        "low": 15.0,
+        "high": 40.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "cel/mm3",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "pmn_lt_100_negative",
+          "label": "<100 PMN/mm³ (Negativo — excluye PBE)",
+          "numeric_min": 0.0,
+          "numeric_max": 100.0,
+          "sslr": {
+            "low": 0.02,
+            "high": 0.08
+          },
+          "p_given_disease": 0.03,
+          "p_given_no_disease": 0.82
+        },
+        {
+          "stratum_id": "pmn_100_to_249_borderline",
+          "label": "100–249 PMN/mm³ (Zona limítrofe — vigilar bacterascites/repetir si clínica)",
+          "numeric_min": 100.0,
+          "numeric_max": 250.0,
+          "sslr": {
+            "low": 0.35,
+            "high": 0.8
+          },
+          "p_given_disease": 0.07,
+          "p_given_no_disease": 0.14
+        },
+        {
+          "stratum_id": "pmn_ge_250_diagnostic",
+          "label": ">=250 PMN/mm³ (DIAGNÓSTICO DEFINITORIO AASLD 2021 — iniciar Ceftriaxona + Albúmina STAT)",
+          "numeric_min": 250.0,
+          "numeric_max": 50000.0,
+          "sslr": {
+            "low": 15.0,
+            "high": 40.0
+          },
+          "p_given_disease": 0.9,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "26465-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sbp_ascitic_cytology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_ASCITES_SBP_2021"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "PMN ascitis",
+          "unit": " cél/mm³",
+          "prefix_re": "pmn(?:\\s+en\\s+(?:liquido\\s+)?ascit(?:ico|is))?",
+          "min": 0,
+          "max": 50000
+        }
+      ]
+    },
+    {
+      "id": "ascitic_fluid_culture_bedside_bottles",
+      "name": "Cultivo de líquido ascítico inoculado en frascos de hemocultivo en cabecera (10 mL por frasco)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identifica patógeno y sensibilidad (desescalar antibióticos o detectar flora polimicrobiana de peritonitis secundaria); inocular directamente en frascos de hemocultivo eleva rendimiento de 40% a ~80%.",
+      "expected_findings": "Aislamiento monomicrobiano de E. coli, Klebsiella pneumoniae o Streptococcus spp.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.58
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sbp_ascitic_culture",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_ASCITES_SBP_2021"
+      ]
+    },
+    {
+      "id": "sbp_serum_renal_bilirubin_saag_runyon",
+      "name": "Química de ascitis (SAAG >=1.1, proteínas, glucosa, LDH — criterios de Runyon) + Creatinina y Bilirrubina séricas",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descarta peritonitis secundaria (Runyon), confirma hipertensión portal (SAAG >=1.1) y estratifica riesgo de síndrome hepatorrenal (Cr >1.0 o Bilirrubina >4 -> albúmina IV obligatoria).",
+      "expected_findings": "SAAG >=1.1 g/dL, proteínas totales ascitis <1 g/dL, glucosa >50 mg/dL.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Biggins_Hepatology_SBP_2021",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sbp_biochemistry_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_ASCITES_SBP_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "albumin_g_dl",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aasld_2021_sbp_definitional_criteria",
+      "name": "Criterio Definitorio AASLD 2021 de Peritonitis Bacteriana Espontánea (PMN >=250/mm³)",
+      "source_guideline_ref": "AASLD_ASCITES_SBP_2021",
+      "criteria_type": "definitional_gate",
+      "summary": "El diagnóstico definitorio de PBE exige PMN >=250 células/mm³ en líquido ascítico en ausencia de fuente quirúrgica intraabdominal.",
+      "items": [
+        {
+          "id": "sbp_pmn_ge_250_confirmed",
+          "label": "PMN en líquido ascítico >=250 células/mm³ (criterio definitorio AASLD 2021)",
+          "group": "aasld_sbp",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ascitic_fluid_pmn_count",
+                  "values": [
+                    "pmn_ge_250_diagnostic"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "ascitic_fluid_pmn_count",
+                  "compare": ">=",
+                  "default_cutoff": 250.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ascitic_fluid_pmn_count",
+                  "values": [
+                    "pmn_lt_100_negative",
+                    "pmn_100_to_249_borderline"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "ascitic_fluid_pmn_count",
+                  "compare": "<",
+                  "default_cutoff": 250.0,
+                  "by_setting": {}
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AASLD_SBP_CONFIRMED",
+          "label": "PBE Confirmada (PMN >=250/mm³): Ceftriaxona 2 g IV + Albúmina IV día 1 y día 3",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Iniciar Ceftriaxona IV + Albúmina 1.5 g/kg hoy y 1 g/kg al día 3; evitar AINEs y aminoglucósidos."
+        },
+        {
+          "classification": "AASLD_SBP_NOT_CONFIRMED",
+          "label": "PMN <250/mm³ (descarta PBE clásica — vigilar cultivo por bacterascites)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Seguir cultivo de ascitis y buscar otro foco desencadenante de descompensación."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "aasld_2021_sbp_definitional_criteria",
+    "required_item_ids": [
+      "sbp_pmn_ge_250_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "sbp_pmn_ge_250_confirmed"
+    ],
+    "blocking_message_es": "Compuerta definitoria AASLD 2021: realizar paracentesis diagnóstica y documentar PMN >=250 células/mm³ en líquido ascítico para confirmar PBE."
+  },
+  "evolution": {
+    "natural_history_untreated": "Mortalidad >80% sin antibióticos; aun con antibióticos solos sin albúmina, hasta 33% desarrollan síndrome hepatorrenal agudo con elevada mortalidad.",
+    "expected_course_treated": "Con Ceftriaxona IV 5 días + Albúmina días 1 y 3, resolución >85–90% (caída de PMN >25% a las 48 h en casos atípicos/nosocomiales).",
+    "response_milestones": [
+      {
+        "timeframe": "48 horas",
+        "expected_markers": "Mejoría clínica, estabilidad renal/creatinina y (si PBE nosocomial o falta de respuesta) paracentesis de control con descenso de PMN >=25% respecto al basal.",
+        "action_if_no_response": "Si PMN desciende <25% a las 48 h -> escalar a Meropenem (riesgo BLEE/MDR) y solicitar TC abdominal para descartar peritonitis secundaria."
+      },
+      {
+        "timeframe": "Día 5 (Fin de curso) y Profilaxis Secundaria",
+        "expected_markers": "Resolución completa de PBE -> iniciar profilaxis secundaria indefinida (ej. ciprofloxacino 500 mg/d o TMP-SMX) y derivar a evaluación para trasplante hepático.",
+        "action_if_no_response": "Evaluación urgente de síndrome hepatorrenal (terlipresina + albúmina) y equipo de trasplante."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "PBE comunitaria (cefalosporina de 3.ª generación 1L)",
+      "PBE nosocomial / asociada a cuidados de salud / shock séptico (riesgo BLEE/MDR -> carbapenémico 1L)"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome hepatorrenal agudo (LRA-SHR) y shock séptico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Creatinina en ascenso progresivo pese a suspensión de diuréticos y expansión con albúmina."
+      },
+      {
+        "name": "Recurrencia de PBE (~70% al año sin profilaxis) y progresión a insuficiencia hepática crónica agudizada (ACLF)",
+        "timing": "late",
+        "severity": "life_threatening",
+        "clinical_clue": "Requiere profilaxis antibiótica secundaria obligatoria y derivación a lista de trasplante hepático."
+      }
+    ],
+    "prognosis": "Un episodio de PBE reduce la sobrevida a 1 año a ~30–50% -> indicación formal de evaluación para trasplante hepático.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda PBE requiere internación hospitalaria con monitorización renal diaria",
+      "Shock séptico, encefalopatía grado III–IV o LRA-SHR -> UCI + Meropenem + Albúmina"
+    ],
+    "follow_up_and_monitoring": "Suspender IBP innecesarios, iniciar profilaxis secundaria post-PBE, reevaluar betabloqueantes no selectivos y derivar a hepatología/trasplante."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "sbp_aasld_2021_treatment",
+      "scenario_label": "Peritonitis Bacteriana Espontánea — Antibiótico + Albúmina IV (AASLD 2021)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Cirróticos con PBE comunitaria (1L Ceftriaxona + Albúmina) o nosocomial/BLEE/shock (2L Meropenem + Albúmina)",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "sbp_1L_ceftriaxone_plus_albumin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Comunitaria (AASLD 2021): Ceftriaxona 2 g IV c/24 h (x 5 d) + Albúmina Humana IV (1.5 g/kg día 1 y 1 g/kg día 3)",
+          "selection_criteria": "PBE adquirida en la comunidad sin shock séptico ni colonización previa por BLEE.",
+          "non_pharmacological_measures": [
+            "Paracentesis diagnóstica previa sin retrasar antibióticos ni transfundir PFC innecesariamente",
+            "Suspender AINEs, aminoglucósidos, diuréticos y pausar BB no selectivos si PAS <90 mmHg o LRA",
+            "Desprescribir IBP si no existe indicación estricta (úlcera/esofagitis grave)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AASLD_ASCITES_SBP_2021",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Cefalosporina de 3.ª generación 5 días + Albúmina IV 1.5 g/kg día 1 (máx 100 g) y 1 g/kg día 3 para prevenir SHR y reducir mortalidad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV dosis inmediata tras paracentesis",
+                "maintenance_dose": "2 g IV cada 24 horas durante 5 días",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 5,
+                  "label": "5 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro en cirrosis.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria y cultivo de ascitis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "sbp_community_1L",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            },
+            {
+              "drug_name_es": "Albúmina Humana IV 20%",
+              "inn_en": "human albumin",
+              "drug_class": "Expansor plasmático nefroprotector (previene SHR)",
+              "rxcui": "560",
+              "atc": [
+                "B05AA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "1.5 g/kg IV dentro de las primeras 6 horas (tope práctico ~100 g)",
+                "maintenance_dose": "1.0 g/kg IV en el día 3",
+                "route": "iv",
+                "frequency_label": "Día 1 y Día 3",
+                "dosing_interval_days": 2.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 3,
+                  "label": "Días 1 y 3"
+                },
+                "adjustments": {
+                  "renal": "Máximo beneficio si Cr >1.0 o Bilirrubina >4.",
+                  "hepatic": "Estándar AASLD.",
+                  "elderly_frail": "Infundir lento vigilando congestión pulmonar.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina sérica, diuresis y auscultación pulmonar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "sbp_hrs_prevention_albumin",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "sbp_2L_nosocomial_esbl_meropenem_albumin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / PBE Nosocomial, Shock Séptico o Riesgo BLEE: Meropenem 1 g IV c/8 h + Albúmina IV",
+          "selection_criteria": "PBE adquirida en hospital (>48 h), exposición reciente a betalactámicos/profilaxis con quinolonas, shock séptico o falta de caída de PMN >=25% a las 48 h.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AASLD_ASCITES_SBP_2021",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Carbapenémico empírico en PBE nosocomial o paciente crítico con alta prevalencia de bacilos gramnegativos MDR/BLEE."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico anti-BLEE",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV",
+                "maintenance_dose": "1 g IV cada 8 horas (ajustar a TFG; desescalar según cultivo)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar valproato.",
+                  "pregnancy_lactation": "Compatible."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Paracentesis de control 48 h (caída PMN >=25%)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "nosocomial_sbp_meropenem",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "J01GB"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "AMINOGLYCOSIDE"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA EN CIRROSIS Y PBE (AASLD 2021): los AINEs (ibuprofeno) y aminoglucósidos precipitan síndrome hepatorrenal agudo fulminante, hemorragia digestiva y ascitis refractaria.",
+      "guideline_ref": "AASLD_ASCITES_SBP_2021"
+    },
+    {
+      "id": "DXGR_SBP_NONSEL_BB_HYPOTENSION_PAUSE",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07AA"
+      ],
+      "trigger_rx_tags": [
+        "NONSELECTIVE_BETA_BLOCKER"
+      ],
+      "message": "Alerta AASLD 2021 en PBE: pausar temporalmente betabloqueantes no selectivos (propranolol/carvedilol) si PAS <90 mmHg, hiponatremia <130 mEq/L o LRA/síndrome hepatorrenal.",
+      "guideline_ref": "AASLD_ASCITES_SBP_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AASLD_ASCITES_SBP_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "33942342",
+      "note": "Biggins et al. AASLD 2021 Ascites, SBP and Hepatorenal Syndrome Practice Guidance"
+    },
+    {
+      "type": "ICD11",
+      "id": "DC50.00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6141f6badc187f02",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

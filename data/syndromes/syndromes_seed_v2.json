@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "2.6.0-ola2b",
+  "syndromes_version": "2.7.0-ola2c",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -448,6 +448,38 @@
           "disease_targets": {
             "pelvic_inflammatory_disease": "pid_fever_gt_38_3",
             "acute_appendicitis": "fever_gt_38"
+          }
+        }
+      ]
+    },
+    "tropical_hemorrhagic_febrile_syndrome": {
+      "syndrome_id": "tropical_hemorrhagic_febrile_syndrome",
+      "name_es": "Síndrome Febril Tropical Agudo con Trombocitopenia / Shock (Dengue Grave + Malaria P. falciparum + Sepsis)",
+      "description_es": "Panel sindrómico esencial para Latinoamérica y medicina del viajero: integra fiebre, shock y trombocitopenia diferenciando NS1/fuga plasmática (Dengue -> Ringer Lactato, PROHIBIR AINEs), gota gruesa/RDT (Malaria -> Artesunato IV STAT) y sepsis bacteriana.",
+      "care_settings": ["emergency", "ward", "icu", "outpatient"],
+      "candidate_disease_ids": [
+        "severe_dengue",
+        "malaria_falciparum_severe",
+        "sepsis_septic_shock"
+      ],
+      "cant_miss_disease_ids": ["malaria_falciparum_severe", "severe_dengue", "sepsis_septic_shock"],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["malaria_falciparum_severe", "sepsis_septic_shock"],
+          "clinical_note_es": "La bacteriemia concomitante (especialmente por Salmonella no tifoidea) coexiste frecuentemente en malaria grave con shock — cubrir con ceftriaxona IV además de artesunato."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_fever",
+          "label_es": "Fiebre aguda (>=38 °C)",
+          "kind": "finding",
+          "disease_targets": {
+            "severe_dengue": "dengue_acute_fever_retroorbital_myalgia_rash",
+            "malaria_falciparum_severe": "malaria_endemic_travel_fever_chills_rigors",
+            "sepsis_septic_shock": "fever_or_hypothermia_sepsis"
           }
         }
       ]

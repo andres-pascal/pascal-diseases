@@ -2228,4 +2228,33 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     );
     assert.notEqual(torNormDoppler.decision, "RULED_OUT_EXCLUDE");
   });
+
+  it("A80: Ola 2C Global/ID Closure (v3.3) — >=40 L4, IE ETE>ETT & TB Xpert>AFB (0.0 drift), TB Rifampin+Apixaban Tier-1 & SBP PMN >=250 gate", () => {
+    assert.ok(Object.keys(DS).length >= 40);
+    const tbSup = evaluateHypothesisV2(
+      DS.pulmonary_tuberculosis,
+      "outpatient",
+      { sputum_afb_smear_zn: "negative", xpert_mtb_rif_ultra: "positive" },
+      { findingResults: { tb_chronic_cough_ge_2_3_weeks: "present" } },
+    );
+    const tbXpertOnly = evaluateHypothesisV2(
+      DS.pulmonary_tuberculosis,
+      "outpatient",
+      { xpert_mtb_rif_ultra: "positive" },
+      { findingResults: { tb_chronic_cough_ge_2_3_weeks: "present" } },
+    );
+    assert.ok(Math.abs(tbSup.posterior_mid - tbXpertOnly.posterior_mid) < 1e-12);
+
+    const tbDoac = estimateDiseaseRxCoupling(DS.pulmonary_tuberculosis, "outpatient", ["apixaban"], [], { cube: DEFAULT_CUBE_V2 });
+    assert.ok(tbDoac.alerts.some((a) => a.id === "GR_RIFAMPIN_DOAC"));
+
+    const exSbp = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: { cirrhosis_ascites_decompensation: "present", sbp_hepatic_encephalopathy_or_aki_shock: "present" },
+      conceptTests: { ascitic_fluid_pmn_count: 580 },
+      baselineDrugIds: ["ibuprofen"],
+    });
+    const sbpRow = exSbp.active_hypotheses.find((h) => h.disease_id === "spontaneous_bacterial_peritonitis");
+    assert.equal(sbpRow?.decision, "RULED_IN_TREAT");
+    assert.ok(sbpRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED"));
+  });
 });

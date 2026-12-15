@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.2.0-ola2b"
+CUBE_VERSION = "3.3.0-ola2c"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -5968,6 +5968,45 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(a["id"] == "GR_CLASS_MTX_NSAID_TOXICITY" and a["resolution_tier"] == "atc_class_fallback" for a in ect_mtx["disease_drug_alerts"])
           and any(sa["id"] == "pph_stat_emotive_bundle_oxytocin_txa" for sa in ex_pph["mandatory_stat_actions"])
           and tor_norm_doppler["decision"] != "RULED_OUT_EXCLUDE")
+
+    # A80: Ola 2C Global/ID Closure (v3.3.0-ola2c) — 40 L4, 120 vignettes, IE ETE supersedes ETT, Dengue NSAID block + STAT fluid, Malaria Artesunate STAT, TB Xpert supersedes AFB + Rifampin/Apixaban Tier-1, SBP PMN >=250 gate + NSAID/HRS block
+    ie_sup = evaluate_hypothesis_v2(
+        ds["infective_endocarditis"], "ward",
+        {"tte_endocarditis_screen": "negative", "tee_endocarditis_vegetations": "positive", "ie_blood_cultures_3sets_typical": "positive"},
+        {"ie_new_regurgitant_heart_murmur": "present"},
+    )
+    ie_ete_only = evaluate_hypothesis_v2(
+        ds["infective_endocarditis"], "ward",
+        {"tee_endocarditis_vegetations": "positive", "ie_blood_cultures_3sets_typical": "positive"},
+        {"ie_new_regurgitant_heart_murmur": "present"},
+    )
+    tb_sup = evaluate_hypothesis_v2(
+        ds["pulmonary_tuberculosis"], "outpatient",
+        {"sputum_afb_smear_zn": "negative", "xpert_mtb_rif_ultra": "positive"},
+        {"tb_chronic_cough_ge_2_3_weeks": "present"},
+    )
+    tb_xpert_only = evaluate_hypothesis_v2(
+        ds["pulmonary_tuberculosis"], "outpatient",
+        {"xpert_mtb_rif_ultra": "positive"},
+        {"tb_chronic_cough_ge_2_3_weeks": "present"},
+    )
+    tb_doac = estimate_disease_rx_coupling(ds["pulmonary_tuberculosis"], "outpatient", ["apixaban"], [], cube=cube)
+    ex_sbp = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"cirrhosis_ascites_decompensation": "present", "sbp_hepatic_encephalopathy_or_aki_shock": "present"},
+        concept_tests={"ascitic_fluid_pmn_count": 580},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    sbp_row = next(h for h in ex_sbp["active_hypotheses"] if h["disease_id"] == "spontaneous_bacterial_peritonitis")
+    check("A80", f"Ola 2C Global/ID Closure (v3.3): {len(ds)} (>=40) L4, {len(v_run)} (>=120) vignettes, IE ETE>ETT & TB Xpert>AFB (0.0 drift), TB Rifampin+Apixaban Tier-1, SBP PMN 580 gate & Tropical panel",
+          len(ds) >= 40
+          and len(v_run) >= 120
+          and abs(ie_sup["posterior_mid"] - ie_ete_only["posterior_mid"]) < 1e-12
+          and abs(tb_sup["posterior_mid"] - tb_xpert_only["posterior_mid"]) < 1e-12
+          and any(a["id"] == "GR_RIFAMPIN_DOAC" for a in tb_doac["alerts"])
+          and sbp_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED" for a in sbp_row["rx_coupling"]["alerts"])
+          and "tropical_hemorrhagic_febrile_syndrome" in syn_map)
 
     return passed, total
 

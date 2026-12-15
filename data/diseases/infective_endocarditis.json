@@ -1,0 +1,891 @@
+{
+  "id": "infective_endocarditis",
+  "name_es": "Endocarditis Infecciosa",
+  "name_en": "Infective Endocarditis (ESC 2023 & Duke-ISCVID 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BB40",
+      "title_es": "Endocarditis infecciosa aguda o subaguda",
+      "title_en": "Acute or subacute infectious endocarditis",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1480403100"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I33.0"
+      ],
+      "snomed_ct": [
+        "233850007"
+      ],
+      "mondo": [
+        "MONDO:0005168"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D004697"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Endocarditis infecciosa",
+      "Endocarditis bacteriana",
+      "Endocarditis valvular protésica"
+    ],
+    "synonyms_en": [
+      "Infective endocarditis",
+      "Bacterial endocarditis"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Infectología",
+      "Medicina Interna",
+      "Cirugía Cardiovascular"
+    ],
+    "organ_systems": [
+      "Cardiovascular / Infeccioso"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección del endocardio valvular nativo, protésico o de dispositivos intracardíacos (S. aureus, estreptococos viridans, E. faecalis) con mortalidad hospitalaria 15–30%. Regida por la Guía ESC 2023 y los Criterios Duke-ISCVID 2023: exige obtener 3 sets de hemocultivos de sitios distintos ANTES de antibióticos (salvo shock séptico inmediato), ecocardiograma transtorácico (ETT) seguido de transesofágico (ETE — superior en prótesis, abscesos y vegetaciones pequeñas), terapia IV bactericida prolongada (4–6 semanas) y evaluación precoz por Equipo de Endocarditis para cirugía ante insuficiencia cardíaca, infección no controlada o vegetaciones >10 mm con embolismo.",
+    "fisiopatologia_esencial": "La adherencia bacteriana sobre endotelio valvular dañado o material protésico forma vegetaciones de fibrina-plaquetas avasculares que destruyen valvas (insuficiencia aguda), producen abscesos perianulares (bloqueo AV) y lanzan émbolos sépticos cerebrales, esplénicos o pulmonares.",
+    "epidemiologia_clave": "Incidencia ~3–10/100.000 personas-año, en ascenso por válvulas protésicas/TAVI, marcapasos/DAI, hemodiálisis y uso de drogas IV (S. aureus es hoy el patógeno #1).",
+    "factores_de_riesgo": [
+      "Válvula cardíaca protésica / TAVI, dispositivo electrónico implantable (marcapasos/DAI) o endocarditis previa",
+      "Cardiopatía valvular degenerativa/congénita o hemodiálisis crónica / catéter venoso central",
+      "Uso de drogas intravenosas (endocarditis tricuspídea por S. aureus) o bacteriemia por S. aureus / E. faecalis"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Duke-ISCVID 2023 amplía los microorganismos típicos mayores (incluyendo Enterococcus faecalis sin requerir foco comunitario y S. lugdunensis) y añade TC cardíaca y PET-CT FDG en prótesis.",
+      "El ETE supera claramente al ETT (sensibilidad >90% vs ~60–70%): un ETT negativo JAMÁS excluye endocarditis en prótesis o sospecha moderada-alta.",
+      "La aparición de un bloqueo AV de primer grado o completo en un paciente febril con endocarditis aórtica es signo de ABSCESO PERIANULAR -> cirugía cardíaca urgente."
+    ],
+    "trampas_diagnosticas": [
+      "Administrar antibióticos empíricos antes de extraer 3 sets de hemocultivos en un paciente estable produce endocarditis con hemocultivos negativos y dificulta el tratamiento dirigido.",
+      "Un ACV isquémico febril puede ser un émbolo séptico de endocarditis: la trombólisis IV está CONTRAINDICADA por alto riesgo de transformación hemorrágica y aneurismas micóticos.",
+      "Evitar anticoagulación de novo por émbolos sépticos (no previene embolias y aumenta hemorragia cerebral)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Bacteriemia / Sepsis de otro foco sin vegetación valvular",
+        "distinguishing_clue": "Toda bacteriemia por S. aureus o E. faecalis obliga a descartar endocarditis con ecocardiografía."
+      },
+      {
+        "disease_id": "acute_ischemic_stroke",
+        "icd11_code": "8B11",
+        "name_es": "ACV isquémico no infeccioso",
+        "distinguishing_clue": "Fiebre + soplo nuevo + hemocultivos positivos orientan a embolia séptica (evitar trombólisis!)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ie_persistent_fever_bacteremia_context",
+      "name": "Fiebre persistente (>=38 °C) de origen no aclarado o bacteriemia prolongada",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "ie_systemic_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "clinical_pearl": "Presente en ~85–90% de las endocarditis; su ausencia es posible en ancianos o antibióticos previos."
+    },
+    {
+      "id": "ie_new_regurgitant_heart_murmur",
+      "name": "Soplo cardíaco regurgitante nuevo o cambiante (insuficiencia mitral, aórtica o tricuspídea)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0030148",
+      "snomed_ct": "88610006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "ie_valvular_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "narrative_phrases_es": [
+        "soplo regurgitante nuevo",
+        "soplo cardiaco nuevo con fiebre",
+        "endocarditis infecciosa"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin soplos cardiacos"
+      ],
+      "clinical_pearl": "Fiebre + soplo regurgitante nuevo exige 3 sets de hemocultivos y ecocardiografía."
+    },
+    {
+      "id": "ie_predisposing_prosthetic_valve_ivdu_device",
+      "name": "Predisposición mayor Duke-ISCVID: válvula protésica/TAVI, marcapasos/DAI, endocarditis previa o uso de drogas IV",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001654",
+      "snomed_ct": "25569003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "ie_host_predisposition",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "narrative_phrases_es": [
+        "valvula protesica con fiebre",
+        "usuario de drogas intravenosas",
+        "marcapasos infectado",
+        "endocarditis previa"
+      ],
+      "clinical_pearl": "Criterio menor Duke-ISCVID 2023; en portadores de prótesis valvular el ETE es obligatorio."
+    },
+    {
+      "id": "ie_embolic_or_immunologic_stigmata_or_hf",
+      "name": "Fenómenos embólicos/inmunológicos (hemorragias en astilla, Janeway, Osler, Roth, émbolos sépticos) o IC valvular aguda / shock",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002204",
+      "snomed_ct": "233850007",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "ie_embolic_complications",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "narrative_phrases_es": [
+        "hemorragias en astilla",
+        "lesiones de janeway",
+        "nodulos de osler",
+        "embolos septicos",
+        "manchas de roth"
+      ],
+      "clinical_pearl": "IC aguda por destrucción valvular o embolismos recurrentes con vegetación >10 mm indican cirugía cardíaca precoz (ESC 2023)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "Obtener 3 sets de hemocultivos ANTES de iniciar antibióticos IV empíricos en pacientes estables; si shock séptico o IC valvular aguda iniciar inmediatamente tras cultivos."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 84.0,
+      "ward": 80.0,
+      "icu": 90.0
+    },
+    "fn_catastrophic_k": 4.5,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.2,
+      "ward": 0.9,
+      "icu": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 6.5,
+    "acute_instability_red_flag_ids": [
+      "ie_embolic_or_immunologic_stigmata_or_hf",
+      "ie_new_regurgitant_heart_murmur"
+    ],
+    "l_anchor_full_clu": 14.0,
+    "l_anchor_emp_clu": 7.0,
+    "default_tx_harm_full_clu": 6.0,
+    "default_tx_harm_emp_clu": 3.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ie_stat_3_blood_cultures_and_endocarditis_team",
+      "name": "Protocolo STAT ESC 2023: 3 sets de hemocultivos de sitios distintos ANTES de antibióticos IV + ECG (descartar bloqueo AV por absceso) + Equipo de Endocarditis",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ie_embolic_or_immunologic_stigmata_or_hf",
+        "ie_new_regurgitant_heart_murmur"
+      ],
+      "reason_es": "ESC 2023: 3 sets de hemocultivos previos aseguran diagnóstico microbiológico y el ECG/eco urgente detecta absceso perianular o insuficiencia valvular quirúrgica.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ie_blood_cultures_3sets_typical",
+      "name": "3 sets de hemocultivos periféricos (Criterio Mayor Duke-ISCVID 2023: S. aureus, S. viridans, E. faecalis, HACEK)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Piedra angular microbiológica de Duke-ISCVID 2023: 2 o más hemocultivos positivos para patógeno típico cumplen criterio mayor.",
+      "expected_findings": "Bacteriemia continua por S. aureus, Streptococcus viridans, S. gallolyticus, Enterococcus faecalis o grupo HACEK.",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "specificity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "turnaround_hours": 18.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ie_microbiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_ENDOCARDITIS_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Hemocultivos: Bacteriemia típica para endocarditis",
+          "phrases": [
+            "hemocultivos positivos para staphylococcus aureus",
+            "hemocultivos positivos para enterococcus faecalis",
+            "hemocultivos positivos para estreptococo viridans"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tte_endocarditis_screen",
+      "name": "Ecocardiograma transtorácico (ETT — estudio inicial; baja sensibilidad en válvulas protésicas)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Evaluación inicial rápida de vegetaciones grandes y función valvular, pero un ETT negativo NO descarta endocarditis si sospecha intermedia/alta o prótesis.",
+      "expected_findings": "Masa oscilante adherida a valva (vegetación) o nueva insuficiencia valvular.",
+      "sensitivity": {
+        "low": 0.58,
+        "high": 0.72
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "lr_pos": {
+        "low": 10.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.48
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ie_echocardiography",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "ESC_ENDOCARDITIS_2023"
+      ]
+    },
+    {
+      "id": "tee_endocarditis_vegetations",
+      "name": "Ecocardiograma transesofágico (ETE — Estándar de Oro ESC 2023 para vegetaciones, abscesos y prótesis)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Supera ampliamente al ETT para vegetaciones <5 mm, perforación valvular, absceso perianular y endocarditis sobre prótesis/cables.",
+      "expected_findings": "Vegetación valvular móvil, absceso/pseudoaneurisma perivalvular o nueva dehiscencia protésica.",
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "specificity": {
+        "low": 0.93,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 22.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "tte_endocarditis_screen"
+      ],
+      "superior_modality_supersedes": [
+        "tte_endocarditis_screen"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "turnaround_hours": 4.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.6,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ie_echocardiography",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_ENDOCARDITIS_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ETE: Vegetación valvular / absceso confirmado",
+          "phrases": [
+            "vegetacion en ete",
+            "vegetacion valvular en ecocardiograma",
+            "absceso perianular en ete"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "ETE: Negativo para vegetaciones o absceso",
+          "phrases": [
+            "ete sin vegetaciones",
+            "ete descarta endocarditis"
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "duke_iscvid_2023_criteria",
+      "name": "Criterios Diagnósticos Duke-ISCVID 2023 (ESC 2023)",
+      "source_guideline_ref": "ESC_ENDOCARDITIS_2023",
+      "criteria_type": "additive_score",
+      "summary": "Endocarditis Definitiva: 2 Criterios Mayores (hemocultivos típicos + ETE/imagen positiva = 4 pts) o 1 Mayor + >=3 Menores (5 pts).",
+      "items": [
+        {
+          "id": "duke_major_blood_cultures",
+          "label": "Criterio Mayor 1: Hemocultivos positivos para patógeno típico Duke-ISCVID 2023 (+2)",
+          "group": "duke_major",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "ie_blood_cultures_3sets_typical",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ie_blood_cultures_3sets_typical",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "duke_major_imaging_vegetation",
+          "label": "Criterio Mayor 2: Vegetación/absceso/dehiscencia en ETT/ETE (+2)",
+          "group": "duke_major",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "tee_endocarditis_vegetations",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "tte_endocarditis_screen",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "duke_minor_predisposition_fever_vascular",
+          "label": "Criterios Menores: Predisposición valvular/prótesis + fiebre + estigmas embólicos (+1)",
+          "group": "duke_minor",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "ie_predisposing_prosthetic_valve_ivdu_device",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "ie_embolic_or_immunologic_stigmata_or_hf",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "DUKE_DEFINITE_IE",
+          "label": "Endocarditis Definitiva (>=4 pts): Antibióticos IV bactericidas dirigidos + Equipo de Endocarditis",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Ajustar antibióticos al antibiograma (4–6 sem) y evaluar criterios quirúrgicos ESC 2023."
+        },
+        {
+          "classification": "DUKE_POSSIBLE_IE",
+          "label": "Endocarditis Posible (2–3 pts): Completar ETE (o PET-CT si prótesis) y repetir hemocultivos",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Realizar ETE y discutir inicio empírico si cuadro agudo."
+        },
+        {
+          "classification": "DUKE_REJECTED_LOW",
+          "label": "Baja probabilidad (0–1 pt): buscar otro foco infeccioso",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Continuar búsqueda de foco febril."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Universalmente fatal por insuficiencia valvular aguda/shock cardiogénico, émbolos sépticos cerebrales (ACV/absceso/aneurisma micótico), sepsis refractaria o bloqueo AV completo.",
+    "expected_course_treated": "Con antibióticos bactericidas IV 4–6 semanas (y cirugía precoz cuando está indicada), sobrevida hospitalaria 75–85% (pacientes estables seleccionados pueden pasar a terapia oral parcial POET tras >=10 d IV).",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Hemocultivos de control negativos (aclaramiento de bacteriemia), caída de fiebre y ausencia de bloqueo AV o insuficiencia cardíaca progresiva.",
+        "action_if_no_response": "Bacteriemia persistente >5–7 d -> repetir ETE para buscar absceso perivalvular o foco embólico oculto e indicar cirugía precoz."
+      },
+      {
+        "timeframe": "4–6 semanas",
+        "expected_markers": "Finalización del curso bactericida, ecocardiograma de fin de tratamiento basal y erradicación de focos dentales/colónicos (colonoscopía si S. gallolyticus o E. faecalis).",
+        "action_if_no_response": "Recaída febril -> repetir 3 sets de hemocultivos y ETE."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Endocarditis de válvula nativa comunitaria (S. aureus, S. viridans, E. faecalis)",
+      "Endocarditis sobre válvula protésica / TAVI / dispositivo intracardíaco (SARM, estafilococos coagulasa negativos, gramnegativos)"
+    ],
+    "complications": [
+      {
+        "name": "Insuficiencia cardíaca aguda por destrucción valvular o absceso perianular con bloqueo AV",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Edema pulmonar súbito, soplo diastólico intenso o prolongación aguda del PR en ECG -> cirugía emergente."
+      },
+      {
+        "name": "Émbolos sépticos cerebrales (ACV isquémico/hemorrágico, aneurisma micótico) o absceso esplénico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Déficit neurológico focal febril o dolor en hipocondrio izquierdo (CONTRAINDICADA trombólisis IV)."
+      }
+    ],
+    "prognosis": "Mortalidad hospitalaria 15–25% (mayor en S. aureus y prótesis); el manejo multidisciplinario por Equipo de Endocarditis reduce significativamente la mortalidad.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda endocarditis sospechada o confirmada requiere internación hospitalaria",
+      "IC aguda, absceso/fístula, vegetación >10 mm con embolismo o infección fúngica/refractaria -> cirugía cardíaca precoz (ESC 2023)"
+    ],
+    "follow_up_and_monitoring": "Profilaxis antibiótica dental en futuros procedimientos invasivos de alto riesgo, higiene oral estricta y ecocardiograma de control."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ie_empiric_esc_2023",
+      "scenario_label": "Endocarditis Infecciosa — Esquemas Empíricos Bactericidas IV (ESC 2023)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con endocarditis de válvula nativa (1L) o protésica/alergia/riesgo SARM (2L)",
+      "default_horizon_days": 28,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ie_1L_ampicillin_ceftriaxone_or_cloxacillin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Empírica Válvula Nativa Comunitaria (ESC 2023): Ampicilina IV + Cloxacilina IV (o Ceftriaxona IV) tras 3 hemocultivos",
+          "selection_criteria": "Endocarditis adquirida en la comunidad de válvula nativa sin sospecha de SARM ni alergia a penicilina (cubre S. aureus sensible, estreptococos y E. faecalis; desescalar según hemocultivos).",
+          "non_pharmacological_measures": [
+            "Extraer 3 sets de hemocultivos de sitios distintos ANTES de la primera dosis",
+            "Activación inmediata del Equipo de Endocarditis (Cardiología, Infectología, Cirugía Cardíaca)",
+            "ECG diario para detectar bloqueo AV incipiente por absceso perianular"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_ENDOCARDITIS_2023",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "C",
+              "section_or_note": "Terapia empírica bactericida tras hemocultivos con ajuste inmediato al aislamiento; doble betalactámico (ampicilina + ceftriaxona) evita nefrotoxicidad de gentamicina en E. faecalis."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ampicilina IV",
+              "inn_en": "ampicillin",
+              "drug_class": "Aminopenicilina bactericida",
+              "rxcui": "733",
+              "atc": [
+                "J01CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV",
+                "maintenance_dose": "2 g IV cada 4 horas (12 g/día)",
+                "route": "iv",
+                "frequency_label": "Cada 4 horas",
+                "dosing_interval_days": 0.167,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "4–6 semanas (ajustar según cultivo)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si TFG <30.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar carga de sodio.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos de aclaramiento a 48–72 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 12000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "infective_endocarditis_empiric_1L",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª gen (sinergia anti-enterocócica y estreptocócica)",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "2 g IV",
+                "maintenance_dose": "2 g IV cada 12 horas (con ampicilina para E. faecalis) o c/24 h (estreptococos)",
+                "route": "iv",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "4–6 semanas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (ventaja sobre gentamicina).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Función renal y hemograma semanal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 4000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "infective_endocarditis_synergy",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ie_2L_prosthetic_or_mrsa_vancomycin_gentamicin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Prótesis Valvular, Nosocomial o Riesgo SARM: Vancomicina IV (AUC/MIC) + Gentamicina IV (+ Rifampicina en prótesis tras 3–5 d)",
+          "selection_criteria": "Válvula protésica precoz (<12 meses), infección asociada a cuidados de salud, alergia grave a penicilina o sospecha de SARM.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_ENDOCARDITIS_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Vancomicina monitorizada por AUC/MIC 400–600 + gentamicina (evitar con furosemida/nefrotóxicos) y rifampicina SOLO tras 3–5 días de bacteriemia controlada en prótesis."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina IV",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-SARM",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV en 2 h",
+                "maintenance_dose": "15–20 mg/kg IV c/8–12 h guiado por AUC/MIC 400–600",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas (TDM)",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "4–6 semanas"
+                },
+                "adjustments": {
+                  "renal": "Ajustar estrictamente por TFG y TDM.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Alto riesgo nefrotóxico.",
+                  "pregnancy_lactation": "Compatible si vital."
+                },
+                "tdm_target": "AUC24/MIC 400–600 mg·h/L",
+                "monitoring_parameters": [
+                  "Creatinina diaria y niveles de vancomicina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2500.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "prosthetic_or_mrsa_endocarditis",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.09
+                }
+              }
+            },
+            {
+              "drug_name_es": "Gentamicina IV (sinergia corta)",
+              "inn_en": "gentamicin",
+              "drug_class": "Aminoglucósido sinérgico",
+              "rxcui": "1596450",
+              "atc": [
+                "J01GB03"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "3 mg/kg IV dosis única diaria",
+                "maintenance_dose": "3 mg/kg/d IV por máximo 2 semanas (vigilar TFG y audición)",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "Máximo 2 semanas"
+                },
+                "adjustments": {
+                  "renal": "Evitar o ajustar con TDM valle <1 mg/L si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Alto riesgo oto/nefrotóxico — preferir doble betalactámico si es posible.",
+                  "pregnancy_lactation": "Evitar por ototoxicidad fetal."
+                },
+                "tdm_target": "Valle <1 mg/L",
+                "monitoring_parameters": [
+                  "Creatinina cada 48 h y vigilancia de furosemida/AINEs"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 240.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "endocarditis_aminoglycoside_synergy",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_IE_THROMBOLYTIC_STROKE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "B01AD"
+      ],
+      "trigger_rx_tags": [
+        "THROMBOLYTIC"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA (ESC 2023): los trombolíticos IV están prohibidos en el ACV isquémico secundario a endocarditis infecciosa por riesgo masivo de hemorragia intracerebral y rotura de aneurisma micótico.",
+      "guideline_ref": "ESC_ENDOCARDITIS_2023"
+    },
+    {
+      "id": "DXGR_IE_NEPHROTOXIN_NSAID_AKI",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en endocarditis infecciosa (alto riesgo de glomerulonefritis por inmunocomplejos y nefrotoxicidad sinérgica con vancomicina/gentamicina).",
+      "guideline_ref": "ESC_ENDOCARDITIS_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_ENDOCARDITIS_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37622656",
+      "note": "Delgado et al. 2023 ESC Guidelines for the Management of Endocarditis"
+    },
+    {
+      "type": "PMID",
+      "id": "37138445",
+      "note": "Fowler et al. 2023 Duke-ISCVID Criteria for Infective Endocarditis"
+    },
+    {
+      "type": "ICD11",
+      "id": "BB40"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6a00972b3db21868",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

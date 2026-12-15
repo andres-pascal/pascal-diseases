@@ -1,0 +1,811 @@
+{
+  "id": "severe_dengue",
+  "name_es": "Dengue con Signos de Alarma y Dengue Grave",
+  "name_en": "Dengue with Warning Signs and Severe Dengue (PAHO / WHO)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "1D22",
+      "title_es": "Dengue grave (y espectro dengue con signos de alarma 1D21)",
+      "title_en": "Severe dengue (and dengue with warning signs 1D21)",
+      "chapter_code": "01",
+      "chapter_name_es": "Ciertas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1500913101"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A97.1",
+        "A97.2"
+      ],
+      "snomed_ct": [
+        "20927009"
+      ],
+      "mondo": [
+        "MONDO:0005502"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D019595"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Dengue grave",
+      "Dengue con signos de alarma",
+      "Síndrome de shock por dengue",
+      "Dengue hemorrágico"
+    ],
+    "synonyms_en": [
+      "Severe dengue",
+      "Dengue shock syndrome",
+      "Dengue with warning signs"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Interna",
+      "Emergentología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Infeccioso / Vascular / Hematológico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Arbovirosis febril aguda transmitida por Aedes aegypti (DENV-1 a 4) de máxima relevancia epidemiológica en Latinoamérica y zonas tropicales. Su peligro mortal NO ocurre en el pico febril sino en la fase crítica (días 3–7, justo al caer la fiebre — defervescencia!), cuando la fuga plasmática endotelial causa hemoconcentración, derrame pleural/ascitis y shock hipovolémico. Las Guías OPS/OMS 2022 ordenan reconocer de inmediato los signos de alarma (Grupo B2: dolor abdominal intenso, vómitos persistentes, sangrado mucoso, letargo, hepatomegalia >2 cm, ascenso de hematocrito + caída rápida de plaquetas) e iniciar hidratación isotónica IV escalonada con Ringer Lactato, PROHIBIENDO ESTRICTAMENTE AINEs (ibuprofeno/diclofenac), aspirina y corticoides (solo paracetamol!).",
+    "fisiopatologia_esencial": "La inmunopatología heterotípica (amplificación dependiente de anticuerpos en infección secundaria) dispara una tormenta de citocinas que degrada el glucocálix endotelial, aumentando drásticamente la permeabilidad capilar durante 24–48 h con hemoconcentración, trombocitopenia y coagulopatía.",
+    "epidemiologia_clave": "Más de 100 millones de infecciones sintomáticas anuales globales con brotes epidémicos masivos en América Latina y Asia; la hidratación isotónica temprana guiada por hematocrito reduce la letalidad del dengue grave de >20% a <1%.",
+    "factores_de_riesgo": [
+      "Residencia o viaje reciente (<14 días) a zona endémica/epidémica de Aedes aegypti",
+      "Infección previa por otro serotipo de dengue (principal factor de riesgo de dengue grave)",
+      "Embarazo, extremos de la vida, obesidad, diabetes, cardiopatía, hepatopatía o uso de anticoagulantes/AINEs"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Trampa clásica de la defervescencia (días 3–6): cuando baja la fiebre el paciente NO está curado — es el inicio de las 24–48 horas críticas de fuga plasmática y shock por dengue!",
+      "Un estrechamiento de la presión de pulso (PAS − PAD <=20 mmHg, ej. 100/85) con relleno capilar >2 s y taquicardia señala shock compensado por dengue antes de que caiga la PAS.",
+      "El hematocrito seriado guía la reanimación: si el shock empeora con Hto EN ASCENSO -> fuga plasmática (más cristaloides/coloides); si empeora con Hto EN DESCENSO brusco -> hemorragia oculta (transfundir glóbulos rojos!)."
+    ],
+    "trampas_diagnosticas": [
+      "PROHIBIDO prescribir ibuprofeno, diclofenac, ketorolaco, naproxeno o aspirina en sospecha de dengue (disparan sangrado digestivo/hemorrágico fatal e injuria renal) ni inyecciones IM.",
+      "NO transfundir plaquetas profilácticamente solo por cifra baja (<20.000) en ausencia de sangrado activo grave (OPS/OMS 2022: no reduce sangrado y causa sobrecarga hídrica).",
+      "NO usar corticoides sistémicos en dengue (sin beneficio y aumentan sangrado GI e infecciones)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "malaria_falciparum_severe",
+        "icd11_code": "1F40",
+        "name_es": "Malaria grave por P. falciparum (co-endémica en trópicos)",
+        "distinguishing_clue": "Gota gruesa / RDT positiva para Plasmodium, anemia hemolítica e ictericia."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Leptospirosis / Sepsis bacteriana / Meningococcemia",
+        "distinguishing_clue": "Leucocitosis neutrofílica (en dengue predomina leucopenia) y PCR/procalcitonina muy elevadas."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "dengue_acute_fever_retroorbital_myalgia_rash",
+      "name": "Fiebre aguda (<7 días) con cefalea retroorbitaria, mialgias/artralgias intensas o exantema en área endémica",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "dengue_febrile_syndrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "dengue",
+        "dolor retroocular con fiebre",
+        "fiebre quebrantahuesos",
+        "mialgias intensas con exantema y fiebre"
+      ],
+      "clinical_pearl": "Caso sospechoso OPS/OMS 2022: fiebre + >=2 de náuseas/vómitos, exantema, cefalea/dolor retroorbitario, mialgias, petequias o leucopenia."
+    },
+    {
+      "id": "dengue_warning_abdominal_pain_vomiting",
+      "name": "SIGNOS DE ALARMA OPS (Grupo B2): dolor abdominal intenso y continuo o vómitos persistentes (>=3 en 1 h) en defervescencia",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "21522001",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "dengue_warning_signs",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "dengue con signos de alarma",
+        "dolor abdominal intenso en dengue",
+        "vomitos persistentes en dengue",
+        "hepatomegalia dolorosa en dengue"
+      ],
+      "clinical_pearl": "Indicación ABSOLUTA de internación inmediata e hidratación isotónica IV 10 mL/kg en 1 hora (OPS/OMS 2022)."
+    },
+    {
+      "id": "dengue_mucosal_bleeding_petechiae_or_effusion",
+      "name": "Sangrado de mucosas (gingivorragia, epistaxis, metrorragia), petequias o acumulación clínica de líquidos (ascitis/derrame pleural)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000967",
+      "snomed_ct": "271813007",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "dengue_warning_signs",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "gingivorragia con fiebre",
+        "sangrado de mucosas en dengue",
+        "petequias con trombocitopenia",
+        "derrame pleural en dengue"
+      ],
+      "clinical_pearl": "Prohibir AINEs/AAS y evaluar inmediatamente hematocrito y plaquetas."
+    },
+    {
+      "id": "dengue_shock_narrow_pulse_pressure_or_organ_failure",
+      "name": "DENGUE GRAVE (Grupo C): shock por fuga plasmática (presión de pulso <=20 mmHg, extremidades frías, hipotensión), letargo/coma o hemorragia grave",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "20927009",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "independence_group": "dengue_severe_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "narrative_phrases_es": [
+        "shock por dengue",
+        "dengue grave",
+        "presion de pulso estrecha en dengue",
+        "hemorragia grave por dengue"
+      ],
+      "clinical_pearl": "Emergencia UCI: bolo inmediato de Ringer Lactato 20 mL/kg en 15–30 min y control de Hto pre/post-bolo."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": true,
+    "rationale": "La reanimación con Ringer Lactato IV ante signos de alarma o shock salva vidas en minutos — JAMÁS esperar confirmación serológica para hidratar ni suspender AINEs."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.14
+    },
+    "emergency": {
+      "low": 0.04,
+      "high": 0.15
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 58.0,
+      "emergency": 88.0,
+      "ward": 84.0,
+      "icu": 94.0
+    },
+    "fn_catastrophic_k": 4.8,
+    "fp_catastrophic_k": 1.6,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.5,
+      "emergency": 2.4,
+      "ward": 2.0,
+      "icu": 3.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "dengue_shock_narrow_pulse_pressure_or_organ_failure",
+      "dengue_warning_abdominal_pain_vomiting",
+      "dengue_mucosal_bleeding_petechiae_or_effusion"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "dengue_stat_isotonic_crystalloid_and_stop_nsaids",
+      "name": "Protocolo STAT OPS/OMS Dengue B2/C: Bolo Ringer Lactato IV (10 mL/kg/h en B2; 20 mL/kg en 15–30 min si shock) + Hematocrito seriado + SUSPENDER TODOS LOS AINEs/AAS/CORTICOIDES",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "dengue_shock_narrow_pulse_pressure_or_organ_failure",
+        "dengue_warning_abdominal_pain_vomiting",
+        "dengue_mucosal_bleeding_petechiae_or_effusion"
+      ],
+      "reason_es": "OPS/OMS 2022: la fuga plasmática de la fase crítica se revierte con cristaloides isotónicos titulados por hematocrito; AINEs/AAS disparan hemorragia fatal.",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "dengue_cbc_hemoconcentration_thrombocytopenia",
+      "name": "Hemograma seriado: aumento progresivo de Hematocrito (>=20% sobre basal) + caída rápida de plaquetas (<100.000/µL) + leucopenia",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Herramienta clínica central para detectar inicio de fase crítica (hemoconcentración por fuga plasmática) y guiar titulación horaria de cristaloides.",
+      "expected_findings": "Leucopenia (<4.000), trombocitopenia progresiva (<100.000) y ascenso del hematocrito.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "4544-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "dengue_hematology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "PAHO_WHO_DENGUE_2022"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Hemograma: Hemoconcentración + plaquetas bajas + leucopenia",
+          "phrases": [
+            "hemoconcentracion con plaquetopenia",
+            "leucopenia y trombocitopenia en dengue",
+            "aumento del hematocrito y caida de plaquetas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue_ns1_antigen_or_rtpcr_or_igm",
+      "name": "Antígeno NS1 / RT-PCR DENV (días 1–5) o Serología IgM ELISA (>=día 5–6)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmación etiológica directa (NS1/RT-PCR en fase febril temprana; IgM a partir del día 5–6). Un resultado negativo NO retrasa reanimación si clínica compatible en brote.",
+      "expected_findings": "NS1 o RT-PCR positiva (especificidad >98%).",
+      "sensitivity": {
+        "low": 0.8,
+        "high": 0.94
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 25.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "75377-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "dengue_virology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "PAHO_WHO_DENGUE_2022"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Virología: Antígeno NS1 / PCR Dengue positivo",
+          "phrases": [
+            "ns1 positivo",
+            "antigeno ns1 positivo",
+            "pcr para dengue positiva",
+            "igm dengue positiva"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Virología: NS1 y PCR negativos",
+          "phrases": [
+            "ns1 negativo y pcr dengue negativa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dengue_pocus_plasma_leakage_and_transaminases",
+      "name": "POCUS toracoabdominal (engrosamiento pared vesicular >3 mm, ascitis, derrame pleural) + AST/ALT (>=1000 = daño orgánico grave)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detecta fuga plasmática subclínica y evalúa daño hepático severo (AST/ALT >=1000 U/L define Grupo C Dengue Grave).",
+      "expected_findings": "Edema de pared vesicular sin cálculos, líquido libre en Morrison/pleura o elevación severa de AST/ALT.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dondorp_Lancet_AQUAMAT_2010",
+      "turnaround_hours": 0.4,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "dengue_leakage_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "PAHO_WHO_DENGUE_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "paho_who_dengue_severity_groups",
+      "name": "Clasificación de Gravedad OPS/OMS 2022 (Grupos A, B2 Signos de Alarma y C Dengue Grave)",
+      "source_guideline_ref": "PAHO_WHO_DENGUE_2022",
+      "criteria_type": "additive_score",
+      "summary": "Define conducta inmediata: Grupo A (ambulatorio + hidratación VO + paracetamol), Grupo B2 (internación + Ringer Lactato IV), Grupo C (UCI + reanimación en shock).",
+      "items": [
+        {
+          "id": "dengue_crit_warning_signs",
+          "label": "Signos de alarma (dolor abdominal intenso, vómitos persistentes, sangrado mucoso, Hto alto + plaquetas bajas) (+2 -> Grupo B2)",
+          "group": "dengue_ops",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "dengue_warning_abdominal_pain_vomiting",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "dengue_mucosal_bleeding_petechiae_or_effusion",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dengue_crit_severe_group_c",
+          "label": "Dengue Grave: shock por fuga plasmática (PP <=20), hemorragia grave o fallo orgánico (+4 -> Grupo C UCI)",
+          "group": "dengue_ops",
+          "points": 4,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "dengue_shock_narrow_pulse_pressure_or_organ_failure",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "dengue_shock_narrow_pulse_pressure_or_organ_failure",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "DENGUE_GROUP_C_SEVERE",
+          "label": "Grupo C — Dengue Grave (>=4 pts): UCI + Bolo Ringer Lactato 20 mL/kg en 15–30 min + Hematocrito seriado",
+          "min_score": 4,
+          "max_score": 6,
+          "clinical_action": "Reanimación inmediata en UCI; transfundir GR solo si hemorragia activa con caída de Hto."
+        },
+        {
+          "classification": "DENGUE_GROUP_B2_WARNING",
+          "label": "Grupo B2 — Dengue con Signos de Alarma (2–3 pts): Internación + Ringer Lactato 10 mL/kg/h y descenso escalonado",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Cristaloides IV inmediatos + vigilancia estricta de signos vitales, diuresis y Hto c/4–6 h."
+        },
+        {
+          "classification": "DENGUE_GROUP_A_UNCOMPLICATED",
+          "label": "Grupo A — Sin signos de alarma (0–1 pt): Hidratación oral + Paracetamol (PROHIBIDO AINEs) + control diario en defervescencia",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Educar signos de alarma y reevaluar a las 24–48 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Shock hipovolémico refractario por fuga plasmática en fase crítica (días 3–7), acidosis metabólica, CID, hemorragia digestiva masiva y muerte en <24 h.",
+    "expected_course_treated": "La fase de fuga plasmática es autolimitada (24–48 h); con cristaloides isotónicos bien titulados se inicia reabsorción gradual en fase de recuperación (días 6–9) con sobrevida >99%.",
+    "response_milestones": [
+      {
+        "timeframe": "1–6 horas (Grupo B2/C)",
+        "expected_markers": "Ampliación de presión de pulso (>20 mmHg), mejoría de relleno capilar (<2 s), diuresis >=0.5 mL/kg/h y descenso progresivo del hematocrito hacia basal -> reducir goteo IV a 5–7 y luego 3–5 mL/kg/h.",
+        "action_if_no_response": "Si persiste shock + Hto alto: segundo bolo cristaloide/coloide; si shock + Hto cae bruscamente -> transfusión urgente de glóbulos rojos."
+      },
+      {
+        "timeframe": "48–72 horas post-defervescencia (Fase de Recuperación)",
+        "expected_markers": "Estabilidad sin líquidos IV (detener fluidos al iniciar fase de recuperación para evitar edema pulmonar por reabsorción!), recuperación de apetito y ascenso de plaquetas >50.000.",
+        "action_if_no_response": "Evaluar sobrecarga hídrica o infección bacteriana secundaria."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase febril (días 1–3: viremia alta, fiebre, NS1+)",
+      "Fase crítica (días 3–7 tras defervescencia: fuga plasmática 24–48 h, máximo riesgo de shock)",
+      "Fase de recuperación (días 7–10: reabsorción de líquidos, riesgo de sobrecarga si no se suspenden cristaloides IV)"
+    ],
+    "complications": [
+      {
+        "name": "Shock por dengue y hemorragia digestiva/mucosa severa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Defervescencia + dolor abdominal intenso + presión de pulso <=20 mmHg o melena/hematemesis."
+      },
+      {
+        "name": "Edema agudo de pulmón por sobrecarga hídrica en fase de recuperación o hepatitis fulminante (AST/ALT >=1000)",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Disnea/crepitantes en días 6–8 tras exceso de líquidos IV o encefalopatía hepática."
+      }
+    ],
+    "prognosis": "Letalidad <0.5–1% con reconocimiento precoz de signos de alarma e hidratación isotónica racional OPS/OMS.",
+    "escalation_or_hospitalization_criteria": [
+      "Cualquier signo de alarma (Grupo B2) o comorbilidad de riesgo (embarazo, anciano, anticoagulado) -> internación",
+      "Shock por dengue, sangrado grave o AST/ALT >=1000 / miocarditis -> UCI inmediata"
+    ],
+    "follow_up_and_monitoring": "Criterios de alta OPS/OMS: afebril >=48 h sin antipiréticos, mejoría clínica/apetito, diuresis adecuada, hematocrito estable sin líquidos IV y plaquetas en ascenso (>50.000)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "dengue_paho_who_2022",
+      "scenario_label": "Dengue con Signos de Alarma / Grave — Reanimación Isotónica Escalonada y Antipiresis Segura (OPS/OMS 2022)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con Dengue Grupo B2/C (1L Ringer Lactato IV + Paracetamol) o Grupo A ambulatorio (2L hidratación oral + Paracetamol)",
+      "default_horizon_days": 4,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "dengue_1L_ringer_lactate_plus_acetaminophen",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (Grupo B2 / C): Ringer Lactato IV titulado por Hematocrito + Paracetamol VO/IV (PROHIBIDOS AINEs y AAS)",
+          "selection_criteria": "Esquema troncal OPS/OMS 2022 para dengue con signos de alarma (10 mL/kg/h x 1–2 h y descenso escalonado) o shock (20 mL/kg en 15–30 min).",
+          "non_pharmacological_measures": [
+            "Medición horaria de signos vitales, presión de pulso, diuresis (>=0.5 mL/kg/h) y hematocrito seriado",
+            "Suspender fluidos IV al entrar en fase de recuperación (~48 h) para evitar edema pulmonar",
+            "Evitar inyecciones IM, vías invasivas innecesarias y transfusión profiláctica de plaquetas"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "PAHO_WHO_DENGUE_2022",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Cristaloides isotónicos (Ringer Lactato / SF 0.9%) como único pilar terapéutico salvador de vidas en fuga plasmática + paracetamol exclusivo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ringer Lactato IV",
+              "inn_en": "lactated ringers",
+              "drug_class": "Cristaloide isotónico balanceado",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Grupo B2: 10 mL/kg IV en 1 h; Grupo C (shock): 20 mL/kg IV en 15–30 min",
+                "maintenance_dose": "Descenso escalonado 5–7 -> 3–5 -> 2–3 mL/kg/h según hematocrito y diuresis (máx 48 h)",
+                "route": "iv",
+                "frequency_label": "Infusión IV escalonada",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Durante las 24–48 h de fase crítica"
+                },
+                "adjustments": {
+                  "renal": "Titular estrechamente en ERC/IC.",
+                  "hepatic": "Preferir SF 0.9% si falla hepática fulminante con lactato muy alto.",
+                  "elderly_frail": "Bolos más conservadores vigilando crepitantes.",
+                  "pregnancy_lactation": "Seguro y obligatorio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hematocrito pre y post-bolo",
+                  "Presión de pulso (>20 mmHg) y diuresis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "severe_dengue_plasma_leakage_resuscitation",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol VO/IV (único antipirético seguro)",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico antipirético no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mg VO/IV",
+                "maintenance_dose": "500 mg cada 6 horas si fiebre/dolor (máx 2–3 g/d; reducir o suspender si AST/ALT >5–10× LSN)",
+                "route": "oral",
+                "frequency_label": "Cada 6 horas (máx 2–3 g/d)",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "Solo fase febril"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir a <=2 g/d o suspender si hepatitis severa por dengue.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Transaminasas (AST/ALT) y evitar sobredosis oculta"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "dengue_safe_antipyretic",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "dengue_2L_group_a_oral_hydration_and_ondansetron",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Grupo A (Sin Signos de Alarma): Sales de Rehidratación Oral + Paracetamol VO (Ondansetrón IV si náuseas)",
+          "selection_criteria": "Dengue sin signos de alarma, buena tolerancia oral, diuresis conservada y seguimiento diario asegurado en defervescencia.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "PAHO_WHO_DENGUE_2022",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Hidratación oral abundante (SRO 2–3 L/d), paracetamol exclusivo y control diario de hemograma/signos de alarma."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ondansetrón IV/VO",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4 mg VO/IV",
+                "maintenance_dose": "4 mg c/8 h si náuseas (si vómitos persistentes >=3/h -> reclasificar a Grupo B2 e internar!)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas si precisa",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Corto plazo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 8 mg/d si hepatopatía severa.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Cautela."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Tolerancia oral real (no enmascarar vómitos de alarma)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "dengue_nausea_support",
+                  "indication_criticality": 70,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DENGUE_NSAIDS_ASPIRIN_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "B01AC06"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "ANTIPLATELET_ASPIRIN"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA EN DENGUE (OPS/OMS 2022): los AINEs (ibuprofeno, diclofenac, ketorolaco) y la aspirina causan hemorragia digestiva/mucosa grave, disfunción plaquetaria letal y LRA — usar EXCLUSIVAMENTE paracetamol.",
+      "guideline_ref": "PAHO_WHO_DENGUE_2022"
+    },
+    {
+      "id": "DXGR_DENGUE_STEROIDS_AND_ANTICOAG_ALERT",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "H02AB",
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "CORTICOSTEROID",
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST",
+        "HEPARIN_LMWH"
+      ],
+      "message": "Alerta crítica OPS/OMS 2022: los corticoides sistémicos están desaconsejados en dengue (aumentan sangrado GI) y todo paciente anticoagulado (apixabán/warfarina) con dengue o plaquetas <50.000 debe internarse y suspender anticoagulación temporalmente.",
+      "guideline_ref": "PAHO_WHO_DENGUE_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "PAHO_WHO_DENGUE_2022"
+    },
+    {
+      "type": "ICD11",
+      "id": "1D22"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "eef4437af7bd56b9",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

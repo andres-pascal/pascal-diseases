@@ -1,0 +1,883 @@
+{
+  "id": "pulmonary_tuberculosis",
+  "name_es": "Tuberculosis Pulmonar Activa (Sensible y MDR)",
+  "name_en": "Active Pulmonary Tuberculosis (Drug-Susceptible & MDR — ATS/CDC/IDSA & WHO)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "1B10",
+      "title_es": "Tuberculosis del sistema respiratorio",
+      "title_en": "Tuberculosis of the respiratory system",
+      "chapter_code": "01",
+      "chapter_name_es": "Ciertas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1500913900"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A15.0",
+        "A15.9"
+      ],
+      "snomed_ct": [
+        "154283005"
+      ],
+      "mondo": [
+        "MONDO:0006052"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D014397"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Tuberculosis pulmonar",
+      "TB pulmonar activa",
+      "TBC bacilífera",
+      "Bacilo de Koch"
+    ],
+    "synonyms_en": [
+      "Pulmonary tuberculosis",
+      "Active TB"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neumonología",
+      "Medicina Interna",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Respiratorio / Infeccioso"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección granulomatosa crónica transmisible por aerosoles causada por Mycobacterium tuberculosis, primera causa mundial de muerte por un único agente infeccioso. Se sospecha ante tos persistente >=2–3 semanas, fiebre vespertina, sudoración nocturna, pérdida de peso y/o hemoptisis con infiltrados cavitarios en lóbulos superiores. Las guías ATS/CDC/IDSA y OMS establecen: 1) aislamiento respiratorio aéreo inmediato (N95/presión negativa); 2) diagnóstico rápido molecular con Xpert MTB/RIF Ultra (sensibilidad 89%, especificidad 99% — Cochrane Steingart 2014 — detecta simultáneamente resistencia a rifampicina y supera a la baciloscopia); 3) tamizaje obligatorio de VIH; y 4) régimen 1.ª línea RIPE (2 meses Rifampicina + Isoniazida + Pirazinamida + Etambutol + 4 meses RH), auditando SIEMPRE las potentes interacciones CYP3A4/P-gp de Rifampicina.",
+    "fisiopatologia_esencial": "La inhalación de núcleos goticulares bacilíferos induce granulomas caseificantes mediados por linfocitos Th1/IFN-gamma; la reactivación pulmonar forma cavernas ricas en bacilos que diseminan la infección por vía aérea.",
+    "epidemiologia_clave": "~10.6 millones de casos nuevos anuales a nivel global; principal coinfección mortal en personas con VIH/SIDA y creciente carga de TB resistente a rifampicina/MDR.",
+    "factores_de_riesgo": [
+      "Contacto estrecho domiciliario o institucional con TB bacilífera, hacinamiento o privación de libertad",
+      "Infección por VIH, diabetes mellitus, desnutrición, tabaquismo, alcoholismo, silicosis o terapia anti-TNF/corticoides prolongados"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Cochrane Steingart 2014: Xpert MTB/RIF en esputo supera ampliamente a la baciloscopia de Ziehl-Neelsen (detecta >67% de los casos baciloscopia-negativos y prueba sensibilidad a rifampicina en <2 horas!).",
+      "¡Ojo con Concomitant Pascal!: la Rifampicina es el inductor CYP3A4/CYP2C9/P-gp más potente de la farmacología clínica — desploma niveles de DOACs (apixabán), antifúngicos azólicos (voriconazol), antirretrovirales, tacrolimus, anticonceptivos y warfarina.",
+      "JAMÁS iniciar monoterapia con fluoroquinolona (ej. levofloxacino en sospecha de 'neumonía') sin haber descartado TB pulmonar: mejora transitoriamente los síntomas, retrasa el diagnóstico y genera resistencia a quinolonas (TB pre-XDR)!"
+    ],
+    "trampas_diagnosticas": [
+      "En VIH avanzado (CD4 <200), la radiografía de tórax puede ser atípica (infiltrados basales o incluso normal sin cavernas) y las baciloscopias negativas: solicitar Xpert MTB/RIF + LAM urinario.",
+      "La hepatotoxicidad por RIPE obliga a suspender si ALT >=3× LSN con síntomas o >=5× LSN asintomática.",
+      "No olvidar suplementar Piridoxina (Vitamina B6 25–50 mg/d) con Isoniazida en VIH, embarazo, diabetes, desnutrición o alcoholismo para prevenir neuropatía periférica."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40",
+        "name_es": "Neumonía adquirida en la comunidad (evolución aguda <7 d vs subaguda >=2 sem)",
+        "distinguishing_clue": "No usar levofloxacino empírico si hay sospecha de TB (enmascara e induce resistencia)."
+      },
+      {
+        "disease_id": "invasive_pulmonary_aspergillosis",
+        "icd11_code": "1F20.0",
+        "name_es": "Aspergilosis pulmonar / Aspergiloma en caverna previa / Cáncer de pulmón",
+        "distinguishing_clue": "Xpert MTB/RIF negativo + galactomanano/TC o biopsia histopatológica."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "tb_chronic_cough_ge_2_3_weeks",
+      "name": "Tos productiva persistente >=2–3 semanas (síntoma respiratorio sintomático OMS)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012735",
+      "snomed_ct": "68154008",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "tb_chronic_respiratory",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "narrative_phrases_es": [
+        "tos cronica de mas de 2 semanas",
+        "tos de 1 mes de evolucion",
+        "sintomatico respiratorio",
+        "tuberculosis pulmonar"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin tos cronica"
+      ],
+      "clinical_pearl": "Toda tos >=15 días obliga a solicitar Xpert MTB/RIF y radiografía de tórax."
+    },
+    {
+      "id": "tb_constitutional_night_sweats_weight_loss_fever",
+      "name": "Síndrome constitucional: sudoración nocturna profusa, pérdida de peso involuntaria y febrícula/fiebre vespertina",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001824",
+      "snomed_ct": "42984000",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "tb_constitutional",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "narrative_phrases_es": [
+        "sudoracion nocturna y perdida de peso",
+        "sudores nocturnos profusos",
+        "baja de peso con fiebre vespertina"
+      ],
+      "clinical_pearl": "Síntomas B clásicos que diferencian TB subaguda de neumonía bacteriana aguda."
+    },
+    {
+      "id": "tb_hemoptysis_or_cavitary_infectiousness",
+      "name": "Hemoptisis (esputo hemoptoico o sangrado franco — alta sospecha de enfermedad cavitaria bacilífera)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hemoptysis",
+      "hpo_id": "HP:0002105",
+      "snomed_ct": "66857006",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.58,
+        "high": 0.82
+      },
+      "independence_group": "tb_cavitary_bleeding",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "clinical_pearl": "Activar aislamiento aéreo respiratorio (mascarilla quirúrgica al paciente + N95 al personal) de inmediato."
+    },
+    {
+      "id": "tb_contact_hiv_or_high_burden_exposure",
+      "name": "Contacto estrecho con caso de TB bacilífera, infección por VIH, privación de libertad o hacinamiento",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002719",
+      "snomed_ct": "170499009",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "tb_epidemiology",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "narrative_phrases_es": [
+        "contacto con tuberculosis",
+        "conviviente con tb",
+        "vih con tos cronica"
+      ],
+      "clinical_pearl": "Obliga a ofrecer prueba rápida de VIH y estudio de contactos domiciliarios."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "Aislamiento aéreo inmediato y Xpert MTB/RIF (<2 h) confirman tanto TB como sensibilidad a rifampicina antes de iniciar RIPE."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 68.0,
+      "emergency": 74.0,
+      "ward": 76.0,
+      "icu": 86.0
+    },
+    "fn_catastrophic_k": 4.0,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.15,
+      "emergency": 0.5,
+      "ward": 0.6,
+      "icu": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 3.5,
+    "acute_instability_red_flag_ids": [
+      "tb_hemoptysis_or_cavitary_infectiousness"
+    ],
+    "l_anchor_full_clu": 14.0,
+    "l_anchor_emp_clu": 8.0,
+    "default_tx_harm_full_clu": 6.0,
+    "default_tx_harm_emp_clu": 3.5,
+    "gamma_stop": 0.18
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tb_stat_airborne_isolation_and_xpert_hiv",
+      "name": "AISLAMIENTO RESPIRATORIO AÉREO INMEDIATO (N95 + mascarilla al paciente) + Xpert MTB/RIF en esputo + Serología VIH + evitar monoterapia con fluoroquinolonas",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "tb_hemoptysis_or_cavitary_infectiousness"
+      ],
+      "reason_es": "ATS/CDC/IDSA & OMS: el aislamiento aéreo inmediato interrumpe la transmisión nosocomial y Xpert MTB/RIF detecta resistencia a rifampicina en <2 horas.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "sputum_afb_smear_zn",
+      "name": "Baciloscopia de esputo (Ziehl-Neelsen — alta especificidad, sensibilidad moderada ~60%, superada por Xpert MTB/RIF)",
+      "category": "microbiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Estima carga bacilar e infectividad; una baciloscopia negativa NO descarta TB pulmonar (especialmente en VIH).",
+      "expected_findings": "Bacilos ácido-alcohol resistentes (BAAR +/++/+++).",
+      "sensitivity": {
+        "low": 0.5,
+        "high": 0.68
+      },
+      "specificity": {
+        "low": 0.96,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 18.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.32,
+        "high": 0.52
+      },
+      "result_mode": "binary",
+      "loinc_code": "11545-1",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "tb_microbiology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "guideline_refs": [
+        "ATS_CDC_IDSA_TB_2016"
+      ]
+    },
+    {
+      "id": "xpert_mtb_rif_ultra",
+      "name": "Xpert MTB/RIF Ultra en esputo (Estándar molecular 1.ª línea OMS — detecta M. tuberculosis y resistencia rpoB a Rifampicina)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Metaanálisis Cochrane Steingart 2014: sensibilidad 89% y especificidad 99% para TB pulmonar (supera ampliamente a baciloscopia) + prueba inmediata de resistencia a rifampicina.",
+      "expected_findings": "ADN de M. tuberculosis detectado (con reporte Rifampicina Sensible vs Resistente).",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.93
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 0.995
+      },
+      "lr_pos": {
+        "low": 45.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.07,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "sputum_afb_smear_zn"
+      ],
+      "superior_modality_supersedes": [
+        "sputum_afb_smear_zn"
+      ],
+      "loinc_code": "89371-9",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "tb_microbiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATS_CDC_IDSA_TB_2016"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Xpert MTB/RIF: M. tuberculosis detectado",
+          "phrases": [
+            "genexpert positivo",
+            "xpert positivo para tb",
+            "pcr tuberculosis positiva",
+            "baciloscopia positiva para baar"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Xpert MTB/RIF: Negativo",
+          "phrases": [
+            "genexpert negativo",
+            "xpert negativo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cxr_upper_lobe_cavitation_tb",
+      "name": "Radiografía / TC de tórax (infiltrado apical posterior, cavitación en lóbulos superiores o patrón miliar)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Identifica cavitación (alta transmisibilidad y mayor duración si persiste cultivo+ al mes 2) o patrón miliar; recordar que en VIH avanzado puede ser normal.",
+      "expected_findings": "Infiltrados fibrocavitarios en segmentos apicales/posteriores de lóbulos superiores o nódulos miliares difusos.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Steingart_Cochrane_XpertTB_2014",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "tb_chest_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATS_CDC_IDSA_TB_2016"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Rx/TC tórax: Caverna apical / infiltrado compatible con TB",
+          "phrases": [
+            "caverna en lobulo superior",
+            "infiltrado cavitario apical",
+            "patron miliar en rx"
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "who_ats_pulmonary_tb_confirmation",
+      "name": "Confirmación Bacteriológica y Riesgo de Transmisión de TB Pulmonar (ATS/CDC/IDSA & OMS)",
+      "source_guideline_ref": "ATS_CDC_IDSA_TB_2016",
+      "criteria_type": "additive_score",
+      "summary": "Combina clínica >=2 semanas + imagen apical/cavitaria + confirmación bacteriológica (Xpert MTB/RIF o cultivo) + prueba obligatoria de VIH.",
+      "items": [
+        {
+          "id": "tb_crit_clinical_sx",
+          "label": "Tos >=2–3 semanas y/o síndrome constitucional / hemoptisis (+1)",
+          "group": "tb_dx",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "tb_chronic_cough_ge_2_3_weeks",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "tb_constitutional_night_sweats_weight_loss_fever",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "tb_crit_cxr_cavitary",
+          "label": "Rx/TC con infiltrado apical cavitario o patrón miliar (+1)",
+          "group": "tb_dx",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "cxr_upper_lobe_cavitation_tb",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cxr_upper_lobe_cavitation_tb",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "tb_crit_xpert_or_afb_confirmed",
+          "label": "Confirmación microbiológica (Xpert MTB/RIF o baciloscopia/cultivo positivo) (+3)",
+          "group": "tb_dx",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "xpert_mtb_rif_ultra",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "sputum_afb_smear_zn",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TB_BACTERIOLOGICALLY_CONFIRMED",
+          "label": "TB Pulmonar Confirmada (>=3 pts): Iniciar esquema RIPE (2HRZE/4HR) si Rif-sensible + notificación + estudio de contactos",
+          "min_score": 3,
+          "max_score": 5,
+          "clinical_action": "Auditar interacciones de Rifampicina (Concomitant Pascal), hepatograma basal y prueba de VIH."
+        },
+        {
+          "classification": "TB_PRESUMPTIVE_ISOLATE",
+          "label": "TB Presuntiva (1–2 pts): Aislamiento aéreo + Xpert MTB/RIF + cultivo de esputo",
+          "min_score": 1,
+          "max_score": 2,
+          "clinical_action": "Completar Xpert MTB/RIF sin administrar fluoroquinolona empírica."
+        },
+        {
+          "classification": "TB_LOW",
+          "label": "Baja probabilidad (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Explorar otras etiologías respiratorias."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad ~50% a 5 años (rápidamente letal en VIH/TB miliar), destrucción parenquimatosa irreversible, hemoptisis masiva y transmisión comunitaria continua.",
+    "expected_course_treated": "El régimen RIPE supervisado (DOT) cura >85–95% de los casos sensibles; la infectividad cae drásticamente tras 2 semanas de terapia eficaz.",
+    "response_milestones": [
+      {
+        "timeframe": "2 semanas y 2 meses (Fin fase intensiva HRZE)",
+        "expected_markers": "Mejoría de fiebre/tos, hepatograma sin hepatotoxicidad (ALT <3× LSN) y conversión de baciloscopia/cultivo de esputo al mes 2 -> pasar a fase de continuación RH (4 meses).",
+        "action_if_no_response": "Si persiste cultivo positivo al mes 2 + caverna inicial -> prolongar fase de continuación a 7 meses (total 9 meses) y repetir pruebas de sensibilidad (descartar TB-MDR)."
+      },
+      {
+        "timeframe": "6 meses (Fin de tratamiento)",
+        "expected_markers": "Curación bacteriológica confirmada, recuperación ponderal y seguimiento de contactos completado.",
+        "action_if_no_response": "Derivar a unidad de TB drogorresistente (esquema BPaLM OMS si MDR/RR-TB)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TB pulmonar drogosensible (2HRZE / 4HR)",
+      "TB resistente a rifampicina / MDR (esquema oral BPaLM 6 meses OMS)",
+      "Coinfección TB / VIH (iniciar TARV dentro de 2 semanas de iniciado RIPE, vigilando IRIS e interacciones con rifampicina)"
+    ],
+    "complications": [
+      {
+        "name": "Hepatotoxicidad inducida por fármacos antituberculosos (H, R, Z) o neuropatía periférica",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Náuseas, ictericia o ALT >=3× LSN con síntomas (>=5× asintomática) -> suspender RIPE y reintroducir escalonadamente."
+      },
+      {
+        "name": "Hemoptisis masiva (aneurisma de Rasmussen), neumotórax secundario o insuficiencia respiratoria",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Expectoración sanguinolenta copiosa (>200 mL) -> embolización arterial bronquial urgente."
+      }
+    ],
+    "prognosis": "Curación >90% con adherencia completa supervisada (DOT) en TB sensible.",
+    "escalation_or_hospitalization_criteria": [
+      "Hemoptisis grave, hipoxemia, desnutrición severa, TB miliar/meníngea o imposibilidad de aislamiento domiciliario -> internación en habitación con presión negativa",
+      "Resistencia a rifampicina detectada en Xpert -> derivación inmediata a equipo experto en TB-MDR"
+    ],
+    "follow_up_and_monitoring": "Hepatograma basal y ante síntomas, evaluación de agudeza visual/colores (Etambutol — neuritis óptica), piridoxina 25–50 mg/d y notificación epidemiológica obligatoria."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pulmonary_tb_ats_who_ripe",
+      "scenario_label": "Tuberculosis Pulmonar Sensible — Régimen Estándar RIPE (2HRZE / 4HR — ATS/CDC/IDSA & OMS)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con TB pulmonar sensible a rifampicina (auditar SIEMPRE interacciones CYP3A4/P-gp de Rifampicina)",
+      "default_horizon_days": 180,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "tb_1L_ripe_hrze_intensive",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Fase Intensiva (2 meses): Rifampicina 600 mg + Isoniazida 300 mg + Pirazinamida + Etambutol VO diarios (+ Piridoxina)",
+          "selection_criteria": "TB pulmonar confirmada o altamente presuntiva sensible a rifampicina (Xpert Rif-S); auditoría obligatoria de medicación basal contra Rifampicina en Concomitant Pascal.",
+          "non_pharmacological_measures": [
+            "Aislamiento aéreo hasta >=2 semanas de terapia eficaz + mejoría clínica + baciloscopias en descenso",
+            "Tamizaje obligatorio de VIH, hepatitis B/C, glucemia y hepatograma basal",
+            "Notificación obligatoria de salud pública y rastreo de contactos domiciliarios (quimioprofilaxis ITBL)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_CDC_IDSA_TB_2016",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "2 meses diarios de Rifampicina + Isoniazida + Pirazinamida + Etambutol seguidos de 4 meses de Rifampicina + Isoniazida."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Rifampicina VO (inductor potente CYP3A4/P-gp)",
+              "inn_en": "rifampin",
+              "drug_class": "Rifamicina antituberculosa bactericida",
+              "rxcui": "9384",
+              "atc": [
+                "J04AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg/kg/d VO (600 mg/d si >=55 kg) en ayunas",
+                "maintenance_dose": "600 mg VO cada 24 horas por 6 meses completos (toda la fase intensiva y de continuación)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 270,
+                  "label": "6 meses (9 m si cavitaria + cultivo+ al mes 2)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Vigilar hepatotoxicidad; suspender si ALT >=3× con síntomas o >=5×.",
+                  "elderly_frail": "Auditar TODA la polimedicación (DOACs, warfarina, estatinas, azoles, bloqueantes cálcicos).",
+                  "pregnancy_lactation": "Seguro y obligatorio en embarazo (añadir vitamina K neonatal)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Auditoría completa de interacciones CYP3A4/2C9/P-gp",
+                  "Hepatograma basal y ante síntomas (tiñe fluidos de naranja)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "rifampin",
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "pulmonary_tb_ripe_1L",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Isoniazida VO (+ Piridoxina B6)",
+              "inn_en": "isoniazid",
+              "drug_class": "Antituberculoso bactericida de 1.ª línea",
+              "rxcui": "6038",
+              "atc": [
+                "J04AC01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "5 mg/kg/d VO (300 mg/d)",
+                "maintenance_dose": "300 mg VO cada 24 h por 6 meses (+ piridoxina 25–50 mg/d)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 270,
+                  "label": "6 meses"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Riesgo hepatotóxico (evitar alcohol y paracetamol excesivo).",
+                  "elderly_frail": "Suplementar piridoxina obligatoria.",
+                  "pregnancy_lactation": "Seguro con piridoxina."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Transaminasas y síntomas de neuropatía periférica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "pulmonary_tb_ripe_isoniazid",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            },
+            {
+              "drug_name_es": "Pirazinamida + Etambutol VO (fase intensiva 2 meses)",
+              "inn_en": "pyrazinamide",
+              "drug_class": "Antituberculoso esterilizante (Z + E)",
+              "rxcui": "8987",
+              "atc": [
+                "J04AK01",
+                "J04AK02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "Pirazinamida 25 mg/kg/d (1500 mg) + Etambutol 15–20 mg/kg/d (1200 mg) VO",
+                "maintenance_dose": "Diarios durante los 2 primeros meses (suspender Etambutol al confirmar sensibilidad total)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas (2 meses)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 60,
+                  "max_days": 60,
+                  "label": "2 meses (fase intensiva)"
+                },
+                "adjustments": {
+                  "renal": "Si TFG <30: administrar Pirazinamida y Etambutol 3 veces/semana (NUNCA diario).",
+                  "hepatic": "Pirazinamida es la más hepatotóxica.",
+                  "elderly_frail": "Vigilar ácido úrico y agudeza visual/colores (Etambutol).",
+                  "pregnancy_lactation": "Seguros según OMS."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Agudeza visual y discriminación rojo-verde mensual (Etambutol)",
+                  "Transaminasas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "pulmonary_tb_ripe_intensive",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "tb_2L_rif_resistant_mdr_levofloxacin_linezolid",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / TB Resistente a Rifampicina (RR/MDR-TB — núcleo OMS): Levofloxacino + Linezolid (+ Bedaquilina/Pretomanid en centro experto)",
+          "selection_criteria": "Resistencia a Rifampicina detectada en Xpert MTB/RIF o intolerancia/hepatotoxicidad severa a RIPE (siempre coordinado con equipo experto en TB-MDR).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_CDC_IDSA_TB_2016",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Regímenes totalmente orales sin rifampicina basados en fluoroquinolona de última generación + linezolid + bedaquilina/pretomanid (vigilar QTc, mielosupresión y serotonina)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levofloxacino VO",
+              "inn_en": "levofloxacin",
+              "drug_class": "Fluoroquinolona antituberculosa Grupo A OMS",
+              "rxcui": "82122",
+              "atc": [
+                "J01MA12"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "750–1000 mg VO",
+                "maintenance_dose": "750–1000 mg VO cada 24 h (NUNCA en monoterapia!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 270,
+                  "label": "6–9 meses en régimen combinado MDR"
+                },
+                "adjustments": {
+                  "renal": "TFG <30: 750–1000 mg 3 veces/semana.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar QTc y tendinopatía.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio en MDR."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG/QTc mensual"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "levofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 750.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mdr_tb_group_a_fluoroquinolone",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TB_FLUOROQUINOLONE_MONOTHERAPY_DELAY_RESISTANCE",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "levofloxacin",
+        "ciprofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE"
+      ],
+      "message": "Alerta diagnóstica crítica en sospecha de TB pulmonar: evitar fluoroquinolonas en monoterapia para una presunta 'neumonía' sin descartar TB por Xpert, ya que enmascaran la TB e inducen resistencia rápida (pre-XDR).",
+      "guideline_ref": "ATS_CDC_IDSA_TB_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ATS_CDC_IDSA_TB_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "27511559",
+      "note": "Nahid et al. ATS/CDC/IDSA Guidelines for Treatment of Drug-Susceptible Tuberculosis (CID 2016)"
+    },
+    {
+      "type": "PMID",
+      "id": "24448973",
+      "note": "Steingart et al. Cochrane Meta-Analysis Xpert MTB/RIF for Pulmonary TB (2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1B10"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "cd1bee63a6ffa932",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

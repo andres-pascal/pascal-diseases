@@ -1344,6 +1344,203 @@
       "line_id": "torsion_1L_fentanyl_ondansetron_acetaminophen",
       "baseline_drug_ids": ["apixaban"],
       "expected_alert_ids": ["DXGR_TORSION_ANTICOAGULANT_PREOP_BLEED"]
+    },
+    {
+      "vignette_id": "ie_v1_ward_fever_murmur_bc_tee_supersedes_tte_treat",
+      "disease_id": "infective_endocarditis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "ie_persistent_fever_bacteremia_context": "present",
+        "ie_new_regurgitant_heart_murmur": "present",
+        "ie_predisposing_prosthetic_valve_ivdu_device": "present"
+      },
+      "test_results": {
+        "ie_blood_cultures_3sets_typical": "positive",
+        "tte_endocarditis_screen": "negative",
+        "tee_endocarditis_vegetations": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ie_v2_ward_no_murmur_bc_tee_negative_excluded",
+      "disease_id": "infective_endocarditis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "ie_new_regurgitant_heart_murmur": "absent"
+      },
+      "test_results": {
+        "ie_blood_cultures_3sets_typical": "negative",
+        "tee_endocarditis_vegetations": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ie_v3_rx_gentamicin_furosemide_otonephro_and_nsaid",
+      "disease_id": "infective_endocarditis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ie_empiric_esc_2023",
+      "line_id": "ie_2L_prosthetic_or_mrsa_vancomycin_gentamicin",
+      "baseline_drug_ids": ["furosemide", "ibuprofen"],
+      "expected_alert_ids": ["GR_CLASS_AMINOGLYCOSIDE_LOOP_OTONEPHRO", "DXGR_IE_NEPHROTOXIN_NSAID_AKI"]
+    },
+    {
+      "vignette_id": "dengue_v1_er_warning_signs_hemoconc_ns1_positive_treat",
+      "disease_id": "severe_dengue",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "dengue_acute_fever_retroorbital_myalgia_rash": "present",
+        "dengue_warning_abdominal_pain_vomiting": "present",
+        "dengue_mucosal_bleeding_petechiae_or_effusion": "present"
+      },
+      "test_results": {
+        "dengue_cbc_hemoconcentration_thrombocytopenia": "positive",
+        "dengue_ns1_antigen_or_rtpcr_or_igm": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "dengue_v2_outpatient_no_warning_ns1_cbc_negative_excluded",
+      "disease_id": "severe_dengue",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "dengue_acute_fever_retroorbital_myalgia_rash": "absent"
+      },
+      "test_results": {
+        "dengue_cbc_hemoconcentration_thrombocytopenia": "negative",
+        "dengue_ns1_antigen_or_rtpcr_or_igm": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "dengue_v3_rx_ibuprofen_and_apixaban_contraindicated",
+      "disease_id": "severe_dengue",
+      "kind": "concomitant_bridge",
+      "scenario_id": "dengue_paho_who_2022",
+      "line_id": "dengue_1L_ringer_lactate_plus_acetaminophen",
+      "baseline_drug_ids": ["ibuprofen", "apixaban"],
+      "expected_alert_ids": ["DXGR_DENGUE_NSAIDS_ASPIRIN_CONTRAINDICATED", "DXGR_DENGUE_STEROIDS_AND_ANTICOAG_ALERT"]
+    },
+    {
+      "vignette_id": "malaria_v1_er_travel_cerebral_smear_positive_treat",
+      "disease_id": "malaria_falciparum_severe",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "malaria_endemic_travel_fever_chills_rigors": "present",
+        "malaria_cerebral_coma_seizures_prostration": "present"
+      },
+      "test_results": {
+        "malaria_blood_smear_parasitemia": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "malaria_v2_outpatient_no_travel_smear_negative_excluded",
+      "disease_id": "malaria_falciparum_severe",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "malaria_endemic_travel_fever_chills_rigors": "absent"
+      },
+      "test_results": {
+        "malaria_blood_smear_parasitemia": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "malaria_v3_rx_rifampin_and_amiodarone_guardrails",
+      "disease_id": "malaria_falciparum_severe",
+      "kind": "concomitant_bridge",
+      "scenario_id": "malaria_falciparum_who_2023",
+      "line_id": "malaria_2L_oral_act_artemether_lumefantrine",
+      "baseline_drug_ids": ["rifampin", "amiodarone"],
+      "expected_alert_ids": ["DXGR_MALARIA_ACT_STRONG_3A4_IND_FAILURE", "DXGR_MALARIA_LUMEFANTRINE_QT_STACK"]
+    },
+    {
+      "vignette_id": "tb_v1_outpatient_chronic_cough_xpert_supersedes_afb_treat",
+      "disease_id": "pulmonary_tuberculosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "tb_chronic_cough_ge_2_3_weeks": "present",
+        "tb_constitutional_night_sweats_weight_loss_fever": "present"
+      },
+      "test_results": {
+        "sputum_afb_smear_zn": "negative",
+        "xpert_mtb_rif_ultra": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "tb_v2_outpatient_no_cough_cxr_xpert_negative_excluded",
+      "disease_id": "pulmonary_tuberculosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "tb_chronic_cough_ge_2_3_weeks": "absent",
+        "tb_constitutional_night_sweats_weight_loss_fever": "absent"
+      },
+      "test_results": {
+        "cxr_upper_lobe_cavitation_tb": "negative",
+        "xpert_mtb_rif_ultra": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "tb_v3_rx_rifampin_apixaban_tier1_doac_block",
+      "disease_id": "pulmonary_tuberculosis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "pulmonary_tb_ats_who_ripe",
+      "line_id": "tb_1L_ripe_hrze_intensive",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["GR_RIFAMPIN_DOAC"]
+    },
+    {
+      "vignette_id": "sbp_v1_ward_cirrhosis_ascites_pmn_620_confirmed_treat",
+      "disease_id": "spontaneous_bacterial_peritonitis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cirrhosis_ascites_decompensation": "present",
+        "sbp_hepatic_encephalopathy_or_aki_shock": "present"
+      },
+      "test_results": {
+        "ascitic_fluid_pmn_count": 620
+      },
+      "criteria_answers": {
+        "sbp_pmn_ge_250_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sbp_v2_ward_cirrhosis_pmn_40_excluded",
+      "disease_id": "spontaneous_bacterial_peritonitis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cirrhosis_ascites_decompensation": "present",
+        "sbp_abdominal_pain_tenderness": "absent"
+      },
+      "test_results": {
+        "ascitic_fluid_pmn_count": 40
+      },
+      "criteria_answers": {
+        "sbp_pmn_ge_250_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sbp_v3_rx_ibuprofen_hrs_contraindicated",
+      "disease_id": "spontaneous_bacterial_peritonitis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "sbp_aasld_2021_treatment",
+      "line_id": "sbp_1L_ceftriaxone_plus_albumin",
+      "baseline_drug_ids": ["ibuprofen"],
+      "expected_alert_ids": ["DXGR_SBP_NSAIDS_AMINOGLYCOSIDES_HRS_CONTRAINDICATED"]
     }
   ]
 }
