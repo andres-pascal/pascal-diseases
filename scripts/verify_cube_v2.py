@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.0.0-ola1b"
+CUBE_VERSION = "3.1.0-ola2a"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -5806,13 +5806,130 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(sa["id"] == "aki_stat_ecg_hyperkalemia_and_stop_nephrotoxins" for sa in ex_aki["mandatory_stat_actions"])
           and any(a["id"] == "DXGR_AKI_NSAIDS_CONTRAINDICATED" for a in aki_row["rx_coupling"]["alerts"]))
 
-    # A73: Ola 1B Full Closure (v3.0.0-ola1b) — 25/25 L4 diseases, 75/75 vignettes, 9 ICD-11 chapter shards & <40% compact engine core
-    check("A73", f"Ola 1B Full Closure (v3.0): {len(ds)}/25 L4 diseases (D3-E1-Rx2), {len(v_run)}/75 vignettes, {len(mf_v3['chapters'])} ICD-11 chapter shards & {mf_v3['compression_ratio']*100:.1f}% compact core",
-          len(ds) == 25
+    # A73: Ola 1B Full Closure (v3.0.0-ola1b) — >=25 L4 diseases, >=75 vignettes, 9 ICD-11 chapter shards & <40% compact engine core
+    check("A73", f"Ola 1B Full Closure (v3.0): {len(ds)} (>=25) L4 diseases (D3-E1-Rx2), {len(v_run)} (>=75) vignettes, {len(mf_v3['chapters'])} ICD-11 chapter shards & {mf_v3['compression_ratio']*100:.1f}% compact core",
+          len(ds) >= 25
           and len(v_run) >= 75
           and len(mf_v3["chapters"]) >= 9
           and mf_v3["compression_ratio"] < 0.40
           and "venous_thromboembolism_spectrum" in syn_map)
+
+    # A74: Ola 2A Acute Aortic Dissection — ADD-RS No-Imputation [1,2], CTA confirms, STAT anti-impulse lane, Apixaban+Thrombolytic+Vasodilator contraindications & 5-Killer Chest Pain panel
+    addrs_unk = evaluate_diagnostic_criteria_py(ds["acute_aortic_dissection"], "acc_aha_add_rs_score", {
+        "addrs_high_risk_condition": "false",
+        "addrs_high_risk_pain": "true",
+        "addrs_high_risk_exam": "unknown",
+    })
+    ex_aortic = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"abrupt_tearing_chest_back_pain": "present", "pulse_or_sbp_differential_gt20": "present"},
+        concept_tests={"cta_aorta_dissection": "positive"},
+        baseline_drug_ids=["apixaban", "amlodipine"],
+    )
+    aortic_row = next(h for h in ex_aortic["active_hypotheses"] if h["disease_id"] == "acute_aortic_dissection")
+    aortic_tpa = compile_treatment_line_for_pascal_rx_py(
+        ds["acute_aortic_dissection"], "acute_aortic_dissection_anti_impulse_2022", "aortic_1L_beta_blocker_plus_fentanyl",
+        baseline_orders=[{
+            "drug_id": "alteplase", "atc": ["B01AD02"], "daily_dose_mg": 90.0, "route": "iv",
+            "infusion_mode": "extended", "therapy_status": "new_start", "days_on_therapy": 1,
+            "loading_dose_given": True, "indication": "Suspected STEMI", "indication_criticality": 95, "relapse_daily_hazard": 0.05,
+        }],
+        cube=cube,
+    )
+    check("A74", "Ola 2A Aortic Dissection: ADD-RS No-Imputation [1,2], CTA confirms + STAT anti-impulse lane + Apixaban/Thrombolytic/Vasodilator contraindications + 5-killer chest pain panel",
+          addrs_unk["score_interval"] == {"low": 1.0, "high": 2.0}
+          and aortic_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "aortic_stat_anti_impulse_and_ct_surgery" for sa in ex_aortic["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_AORTIC_ANTICOAGULANT_CONTRAINDICATED" for a in aortic_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_AORTIC_VASODILATOR_BEFORE_BB" for a in aortic_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_AORTIC_THROMBOLYTIC_CONTRAINDICATED" for a in aortic_tpa["disease_drug_alerts"])
+          and "acute_catastrophic_chest_pain" in syn_map)
+
+    # A75: Ola 2A Tension Pneumothorax — STAT decompression lane BEFORE CXR & POCUS Lung US supersedes negative portable supine CXR (0.0 drift)
+    ptx_sup = evaluate_hypothesis_v2(
+        ds["tension_pneumothorax"], "emergency",
+        {"portable_supine_cxr_pneumothorax": "negative", "pocus_lung_ultrasound_pneumothorax": "positive"},
+        {"absent_unilateral_breath_sounds": "present", "pneumothorax_obstructive_shock_hypoxemia": "present"},
+    )
+    ptx_us_only = evaluate_hypothesis_v2(
+        ds["tension_pneumothorax"], "emergency",
+        {"pocus_lung_ultrasound_pneumothorax": "positive"},
+        {"absent_unilateral_breath_sounds": "present", "pneumothorax_obstructive_shock_hypoxemia": "present"},
+    )
+    ex_ptx = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"absent_unilateral_breath_sounds": "present", "pneumothorax_obstructive_shock_hypoxemia": "present"},
+        bedside_vitals={"sbp_mmhg": 78, "spo2_pct": 84, "hr_bpm": 134},
+    )
+    check("A75", "Ola 2A Tension Pneumothorax: STAT needle/finger decompression lane BEFORE CXR + POCUS Lung US supersedes negative supine CXR (0.0 drift)",
+          ptx_sup["decision"] == "RULED_IN_TREAT"
+          and abs(ptx_sup["posterior_mid"] - ptx_us_only["posterior_mid"]) < 1e-12
+          and any(sa["id"] == "tension_ptx_stat_needle_finger_decompression" for sa in ex_ptx["mandatory_stat_actions"]))
+
+    # A76: Ola 2A Pericarditis & Tamponade — ESC 2-of-4 criteria, STAT pericardiocentesis & Colchicine+Clarithromycin Tier-2 CONTRAINDICATED + Furosemide/Apixaban tamponade blocks
+    peri_crit = evaluate_diagnostic_criteria_py(ds["acute_pericarditis_tamponade"], "esc_2015_pericarditis_2of4_criteria", {
+        "esc_peri_typical_pain": "true",
+        "esc_peri_friction_rub": "true",
+        "esc_peri_ecg_changes": "unknown",
+        "esc_peri_effusion": "unknown",
+    })
+    ex_tamp = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"pulsus_paradoxus_gt10_or_beck_triad": "present", "tamponade_jvd_and_hypotension": "present"},
+        concept_tests={"transthoracic_echo_pocus_pericardial_effusion": "positive"},
+        baseline_drug_ids=["clarithromycin", "furosemide", "apixaban"],
+    )
+    tamp_row = next(h for h in ex_tamp["active_hypotheses"] if h["disease_id"] == "acute_pericarditis_tamponade")
+    check("A76", "Ola 2A Pericarditis & Tamponade: ESC 2-of-4 confirmed [2,4], STAT pericardiocentesis + Tier-2 Colchicine+Clarithromycin CONTRAINDICATED + Furosemide/Apixaban blocks",
+          peri_crit["score_interval"] == {"low": 2.0, "high": 4.0}
+          and "ESC_PERICARDITIS_CONFIRMED" in peri_crit["matched_classifications"]
+          and any(sa["id"] == "tamponade_stat_urgent_pericardiocentesis" for sa in ex_tamp["mandatory_stat_actions"])
+          and any(a["id"] == "GR_CLASS_COLCHICINE_STRONG_3A4_PGP" and a["resolution_tier"] == "atc_class_fallback" for a in tamp_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_TAMPONADE_DIURETIC_PRELOAD_COLLAPSE" for a in tamp_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_TAMPONADE_ANTICOAGULANT_HEMOPERICARDIUM" for a in tamp_row["rx_coupling"]["alerts"]))
+
+    # A77: Ola 2A Cholecystitis/Cholangitis (TG18 Grade III STAT ERCP) & SBO (CT supersedes plain X-ray + Strangulation STAT surgery)
+    ex_chol = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"murphy_sign_ruq_tenderness": "present", "jaundice_cholestasis_charcot": "present", "reynolds_pentad_shock_confusion": "present"},
+        concept_tests={"ruq_biliary_ultrasound": "positive"},
+    )
+    sbo_sup = evaluate_hypothesis_v2(
+        ds["acute_bowel_obstruction"], "emergency",
+        {"plain_abdominal_xray_sbo": "negative", "ct_abdomen_contrast_sbo": "positive"},
+        {"abdominal_distension_sbo": "present", "bilious_or_feculent_vomiting_obstipation": "present", "prior_abdominal_surgery_or_hernia": "present"},
+    )
+    sbo_ct_only = evaluate_hypothesis_v2(
+        ds["acute_bowel_obstruction"], "emergency",
+        {"ct_abdomen_contrast_sbo": "positive"},
+        {"abdominal_distension_sbo": "present", "bilious_or_feculent_vomiting_obstipation": "present", "prior_abdominal_surgery_or_hernia": "present"},
+    )
+    ex_sbo_strang = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"abdominal_distension_sbo": "present", "sbo_strangulation_peritonitis_red_flag": "present"},
+        concept_tests={"ct_abdomen_contrast_sbo": "positive"},
+    )
+    check("A77", "Ola 2A Biliary TG18 + Bologna SBO: Reynolds pentad fires STAT ERCP lane; SBO CT supersedes negative plain X-ray (0.0 drift) + strangulation fires STAT laparotomy",
+          any(sa["id"] == "cholangitis_stat_biliary_decompression_ercp" for sa in ex_chol["mandatory_stat_actions"])
+          and sbo_sup["decision"] == "RULED_IN_TREAT"
+          and abs(sbo_sup["posterior_mid"] - sbo_ct_only["posterior_mid"]) < 1e-12
+          and any(sa["id"] == "sbo_stat_emergency_laparotomy_strangulation" for sa in ex_sbo_strang["mandatory_stat_actions"])
+          and "acute_surgical_abdomen_panel" in syn_map)
+
+    # A78: Ola 2A & Master Nosology Index Closure (v3.1.0-ola2a) — 30/30 L4, 90/90 vignettes, Master Index >=1200 across 26/26 chapters & manifest telemetry
+    noso_path = DATA_DIR / "catalog" / "nosology_master_index_v3.json"
+    noso = json.loads(noso_path.read_text(encoding="utf-8"))
+    noso_live_ids = {e["id"] for e in noso["entities"] if e["status"] == "L4_VERIFIED"}
+    noso_cov = mf_v3.get("nosology_coverage") or {}
+    check("A78", f"Ola 2A & Master Nosology Closure (v3.1): {len(ds)}/30 L4 (D3-E1-Rx2), {len(v_run)}/90 vignettes, Master Index {len(noso['entities'])} entities / {noso['summary']['icd11_chapters_mapped']}/26 ICD-11 chapters ({len(noso_live_ids)} L4) & {mf_v3['compression_ratio']*100:.1f}% core",
+          len(ds) == 30
+          and len(v_run) >= 90
+          and len(noso["entities"]) >= 1200
+          and noso["summary"]["icd11_chapters_mapped"] == 26
+          and noso_live_ids == set(ds.keys())
+          and noso_cov.get("l4_verified_count") == 30
+          and noso_cov.get("total_target_entities") == len(noso["entities"])
+          and mf_v3["compression_ratio"] < 0.40)
 
     return passed, total
 
@@ -6055,6 +6172,26 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
             "disease_ids": dids,
         }
 
+    nosology_coverage = None
+    noso_path = DATA_DIR / "catalog" / "nosology_master_index_v3.json"
+    if noso_path.exists():
+        noso_idx = json.loads(noso_path.read_text(encoding="utf-8"))
+        noso_ents = noso_idx.get("entities", [])
+        live_set = set(diseases.keys())
+        p0_ents = [e for e in noso_ents if e.get("priority_tier") == "P0_CRITICAL_ER"]
+        p0_live = sum(1 for e in p0_ents if e.get("id") in live_set)
+        l4_live = sum(1 for e in noso_ents if e.get("id") in live_set)
+        nosology_coverage = {
+            "total_target_entities": len(noso_ents),
+            "l4_verified_count": l4_live,
+            "coverage_pct": round(100.0 * l4_live / max(1, len(noso_ents)), 2),
+            "p0_total": len(p0_ents),
+            "p0_verified": p0_live,
+            "p0_coverage_pct": round(100.0 * p0_live / max(1, len(p0_ents)), 2),
+            "icd11_chapters_mapped": len({e.get("icd11_chapter") for e in noso_ents}),
+            "specialty_tracks_mapped": len({e.get("specialty_track") for e in noso_ents}),
+        }
+
     manifest = {
         "manifest_version": "3.0.0",
         "cube_version": cube["cube_version"],
@@ -6065,6 +6202,7 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
         "engine_core_bytes": engine_core_bytes,
         "full_cube_bytes": full_cube_bytes,
         "compression_ratio": round(engine_core_bytes / max(1, full_cube_bytes), 4),
+        "nosology_coverage": nosology_coverage,
         "chapters": chapters_meta,
         "disease_to_chapter": disease_to_chapter,
         "library_index": library_index,

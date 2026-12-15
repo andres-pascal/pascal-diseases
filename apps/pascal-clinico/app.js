@@ -372,6 +372,16 @@ const NARRATIVE_EXAMPLES = {
     setting: "emergency",
     text: "Hombre de 68 años con consumo crónico de AINEs y apixabán, consulta por hematemesis y melena, TA 86/52, FC 118 y hemoglobina de 6.",
   },
+  aortic: {
+    label: "Ej: Disección Aórtica",
+    setting: "emergency",
+    text: "Varón de 64 años con dolor torácico desgarrante súbito interescapular, asimetría de pulsos y diferencial de presión entre brazos; toma apixabán. Flap intimal en angioTC.",
+  },
+  pericarditis: {
+    label: "Ej: Pericarditis + Claritro",
+    setting: "emergency",
+    text: "Varón de 34 años con cuadro viral reciente, dolor que mejora al inclinarse hacia adelante, frote pericárdico y elevación difusa del ST; toma claritromicina.",
+  },
 };
 
 function createEmptyNarrativeOwned() {
@@ -2927,6 +2937,7 @@ function renderLibraryView() {
   });
 
   const activeChaptersCount = Object.keys(MANIFEST_V3?.chapters ?? {}).length;
+  const nosoCov = MANIFEST_V3?.nosology_coverage ?? null;
 
   return `
     <section class="card">
@@ -2934,6 +2945,15 @@ function renderLibraryView() {
         <span>Biblioteca Clínica · Cubo de Enfermedades CIE-11</span>
         <span class="pill pill-teal">${Object.keys(ENGINE_CUBE.diseases).length} fichas L4 · ${activeChaptersCount}/26 cap. CIE-11 · Shards v3</span>
       </div>
+      ${
+        nosoCov
+          ? `<div class="chip-row" style="margin:0 0 10px;">
+              <span class="pill pill-blue">Índice Maestro CIE-11: ${nosoCov.l4_verified_count} / ${nosoCov.total_target_entities} (${nosoCov.coverage_pct}%)</span>
+              <span class="pill pill-teal">P0 Críticas/Urgencias: ${nosoCov.p0_verified} / ${nosoCov.p0_total} (${nosoCov.p0_coverage_pct}%)</span>
+              <span class="pill pill-slate">${nosoCov.icd11_chapters_mapped}/26 cap. · ${nosoCov.specialty_tracks_mapped} especialidades mapeadas</span>
+            </div>`
+          : ""
+      }
       <p class="small muted" style="margin:0 0 10px;">
         Elegí cualquier enfermedad para consultar síntesis Nivel Pascal Clínico: descripción breve, epidemiología, semiología con LR, tests SSLR, criterios computables, evolución, guías trazables con DOI y posología por líneas enlazada a Concomitant Pascal.
       </p>

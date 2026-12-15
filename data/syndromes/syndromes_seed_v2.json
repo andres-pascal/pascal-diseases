@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "2.4.0-ola1a",
+  "syndromes_version": "2.5.0-ola2a",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -318,6 +318,109 @@
           "disease_targets": {
             "deep_vein_thrombosis": "ddimer_age_adjusted",
             "pulmonary_embolism": "ddimer_age_adjusted"
+          }
+        }
+      ]
+    },
+    "acute_catastrophic_chest_pain": {
+      "syndrome_id": "acute_catastrophic_chest_pain",
+      "name_es": "Dolor Torácico Catastrófico — Las 5 Grandes Urgencias (SCA + Disección Aórtica + TEP + Neumotórax a Tensión + Pericarditis/Taponamiento)",
+      "description_es": "Panel sindrómico troncal de urgencias que evalúa simultáneamente los 5 diagnósticos fatales de dolor torácico agudo para evitar errores letales (ej. trombolizar o anticoagular una disección aórtica o pericarditis, o dar diuréticos en taponamiento).",
+      "care_settings": ["emergency", "icu", "ward"],
+      "candidate_disease_ids": [
+        "acute_coronary_syndrome",
+        "acute_aortic_dissection",
+        "pulmonary_embolism",
+        "tension_pneumothorax",
+        "acute_pericarditis_tamponade"
+      ],
+      "cant_miss_disease_ids": [
+        "acute_aortic_dissection",
+        "tension_pneumothorax",
+        "acute_coronary_syndrome",
+        "pulmonary_embolism",
+        "acute_pericarditis_tamponade"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["acute_aortic_dissection", "acute_pericarditis_tamponade"],
+          "clinical_note_es": "La disección aórtica Stanford Tipo A puede complicarse directamente con hemopericardio y taponamiento cardíaco — descartar raíz aórtica antes de anticoagular o drenar agresivamente."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_pleuritic_chest_pain",
+          "label_es": "Dolor torácico pleurítico agudo",
+          "kind": "finding",
+          "disease_targets": {
+            "pulmonary_embolism": "pleuritic_chest_pain",
+            "tension_pneumothorax": "sudden_pleuritic_chest_pain_dyspnea",
+            "acute_pericarditis_tamponade": "positional_pleuritic_chest_pain"
+          }
+        },
+        {
+          "concept_id": "concept_elevated_jvp",
+          "label_es": "Ingurgitación yugular / shock obstructivo",
+          "kind": "finding",
+          "disease_targets": {
+            "tension_pneumothorax": "tracheal_deviation_or_jvd_tension",
+            "acute_pericarditis_tamponade": "tamponade_jvd_and_hypotension"
+          }
+        },
+        {
+          "concept_id": "ddimer_age_adjusted",
+          "label_es": "Dímero-D cuantitativo",
+          "kind": "test",
+          "disease_targets": {
+            "pulmonary_embolism": "ddimer_age_adjusted",
+            "acute_aortic_dissection": "ddimer_aortic_rule_out"
+          }
+        }
+      ]
+    },
+    "acute_surgical_abdomen_panel": {
+      "syndrome_id": "acute_surgical_abdomen_panel",
+      "name_es": "Abdomen Agudo Quirúrgico y Hepatobiliopancreático (Colecistitis/Colangitis + Obstrucción Intestinal + Apendicitis + Pancreatitis)",
+      "description_es": "Evalúa en paralelo las 4 grandes urgencias quirúrgicas/biliopancreáticas abdominales diferenciando conductos de CPRE urgente, laparotomía por estrangulación, apendicectomía y manejo conservador.",
+      "care_settings": ["emergency", "ward", "icu"],
+      "candidate_disease_ids": [
+        "acute_cholecystitis_cholangitis",
+        "acute_bowel_obstruction",
+        "acute_appendicitis",
+        "acute_pancreatitis"
+      ],
+      "cant_miss_disease_ids": [
+        "acute_cholecystitis_cholangitis",
+        "acute_bowel_obstruction",
+        "acute_appendicitis"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["acute_cholecystitis_cholangitis", "acute_pancreatitis"],
+          "clinical_note_es": "Frecuente coexistencia de pancreatitis aguda biliar + colangitis aguda obstructiva (única indicación de CPRE urgente en pancreatitis según ACG 2024 / TG18)."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_fever",
+          "label_es": "Fiebre (>=38 °C)",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_cholecystitis_cholangitis": "fever_chills_biliary",
+            "acute_appendicitis": "fever_gt_38"
+          }
+        },
+        {
+          "concept_id": "concept_hypotension",
+          "label_es": "Hipotensión / shock abdominal",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_cholecystitis_cholangitis": "reynolds_pentad_shock_confusion",
+            "acute_bowel_obstruction": "sbo_strangulation_peritonitis_red_flag"
           }
         }
       ]

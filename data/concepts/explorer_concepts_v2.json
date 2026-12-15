@@ -1,5 +1,5 @@
 {
-  "concepts_version": "2.4.0-canonical",
+  "concepts_version": "2.5.0-ola2a",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -16,6 +16,8 @@
         "pulmonary_embolism",
         "acute_coronary_syndrome",
         "acute_atrial_fibrillation",
+        "tension_pneumothorax",
+        "acute_pericarditis_tamponade",
         "invasive_pulmonary_aspergillosis"
       ],
       "focus_domains": ["respiratorio", "cardiovascular", "infeccioso", "imagenes", "laboratorio_y_biomarcadores"]
@@ -23,12 +25,15 @@
     {
       "complaint_id": "cc_chest_pain",
       "label_es": "Dolor torácico agudo / opresión precordial / puntada",
-      "subtitle_es": "Prioriza causas de máxima morbimortalidad (SCA/IAM, TEP, neumonía), ECG <=10 min y biomarcadores 0h/1h o Dímero-D ajustado.",
+      "subtitle_es": "Prioriza las 5 grandes causas de máxima morbimortalidad (SCA/IAM, Disección Aórtica, TEP, Neumotórax a Tensión, Pericarditis/Taponamiento), ECG <=10 min, POCUS y Angio-TC.",
       "focus_disease_ids": [
         "acute_coronary_syndrome",
+        "acute_aortic_dissection",
+        "pulmonary_embolism",
+        "tension_pneumothorax",
+        "acute_pericarditis_tamponade",
         "acute_atrial_fibrillation",
         "hypertensive_emergency",
-        "pulmonary_embolism",
         "community_acquired_pneumonia",
         "invasive_pulmonary_aspergillosis"
       ],
@@ -42,6 +47,7 @@
         "sepsis_septic_shock",
         "acute_bacterial_meningitis",
         "acute_pyelonephritis",
+        "acute_cholecystitis_cholangitis",
         "cellulitis_necrotizing_ssti",
         "community_acquired_pneumonia",
         "invasive_pulmonary_aspergillosis"
@@ -101,9 +107,11 @@
     {
       "complaint_id": "cc_abdominal_gi_pain",
       "label_es": "Dolor abdominal agudo / epigastralgia / sangrado digestivo",
-      "subtitle_es": "Prioriza hemorragia digestiva alta (hematemesis/melena), pancreatitis aguda (lipasa >=3x), apendicitis y descartar SCA inferior o CAD.",
+      "subtitle_es": "Prioriza hemorragia digestiva alta, colecistitis/colangitis aguda (TG18), obstrucción intestinal, pancreatitis aguda, apendicitis y descartar SCA inferior o CAD.",
       "focus_disease_ids": [
         "upper_gi_bleeding",
+        "acute_cholecystitis_cholangitis",
+        "acute_bowel_obstruction",
         "acute_pancreatitis",
         "acute_appendicitis",
         "diabetic_ketoacidosis",
@@ -772,7 +780,23 @@
     "acute_neurologic_or_visual_tod": "neurological",
     "acute_cardiac_aortic_or_pulmonary_tod": "cardiovascular",
     "oliguria_or_anuria_lt_0_5_ml_kg_h": "perfusion_abdomen_skin",
-    "volume_overload_uremia_or_hyperkalemia_signs": "cardiovascular"
+    "volume_overload_uremia_or_hyperkalemia_signs": "cardiovascular",
+    "murphy_sign_ruq_tenderness": "perfusion_abdomen_skin",
+    "jaundice_cholestasis_charcot": "perfusion_abdomen_skin",
+    "reynolds_pentad_shock_confusion": "abcde_general",
+    "pulse_or_sbp_differential_gt20": "cardiovascular",
+    "new_aortic_regurgitation_murmur": "cardiovascular",
+    "aortic_focal_neuro_deficit_or_syncope": "neurological",
+    "aortic_hypotension_shock": "cardiovascular",
+    "absent_unilateral_breath_sounds": "respiratory",
+    "pneumothorax_obstructive_shock_hypoxemia": "abcde_general",
+    "tracheal_deviation_or_jvd_tension": "cardiovascular",
+    "pericardial_friction_rub": "cardiovascular",
+    "pulsus_paradoxus_gt10_or_beck_triad": "cardiovascular",
+    "tamponade_jvd_and_hypotension": "cardiovascular",
+    "abdominal_distension_sbo": "perfusion_abdomen_skin",
+    "prior_abdominal_surgery_or_hernia": "perfusion_abdomen_skin",
+    "sbo_strangulation_peritonitis_red_flag": "perfusion_abdomen_skin"
   },
   "exam_technique_overrides": {
     "concept_fever": "vital_measurement",
@@ -832,7 +856,23 @@
     "acute_neurologic_or_visual_tod": "neuro_focal",
     "acute_cardiac_aortic_or_pulmonary_tod": "auscultation",
     "oliguria_or_anuria_lt_0_5_ml_kg_h": "vital_measurement",
-    "volume_overload_uremia_or_hyperkalemia_signs": "inspection"
+    "volume_overload_uremia_or_hyperkalemia_signs": "inspection",
+    "murphy_sign_ruq_tenderness": "bedside_maneuver",
+    "jaundice_cholestasis_charcot": "inspection",
+    "reynolds_pentad_shock_confusion": "vital_measurement",
+    "pulse_or_sbp_differential_gt20": "palpation",
+    "new_aortic_regurgitation_murmur": "auscultation",
+    "aortic_focal_neuro_deficit_or_syncope": "neuro_focal",
+    "aortic_hypotension_shock": "vital_measurement",
+    "absent_unilateral_breath_sounds": "auscultation",
+    "pneumothorax_obstructive_shock_hypoxemia": "vital_measurement",
+    "tracheal_deviation_or_jvd_tension": "inspection",
+    "pericardial_friction_rub": "auscultation",
+    "pulsus_paradoxus_gt10_or_beck_triad": "bedside_maneuver",
+    "tamponade_jvd_and_hypotension": "bedside_maneuver",
+    "abdominal_distension_sbo": "inspection",
+    "prior_abdominal_surgery_or_hernia": "palpation",
+    "sbo_strangulation_peritonitis_red_flag": "palpation"
   },
   "colloquial_synonyms_es": {
     "concept_hypoxemia": ["desaturacion", "baja saturacion", "spo2", "falta de oxigeno", "cianosis"],
@@ -932,7 +972,21 @@
     "compression_venous_ultrasound_dvt": ["doppler venoso", "eco venoso", "compresion venosa", "tvp"],
     "severe_bp_ge_180_120_crisis": ["crisis hipertensiva", "emergencia hipertensiva", "pa 180 120"],
     "oliguria_or_anuria_lt_0_5_ml_kg_h": ["oliguria", "anuria", "orina poco", "aki", "falla renal"],
-    "serum_creatinine_kdigo_rise": ["creatinina", "kdigo", "aki", "lesion renal aguda"]
+    "serum_creatinine_kdigo_rise": ["creatinina", "kdigo", "aki", "lesion renal aguda"],
+    "murphy_sign_ruq_tenderness": ["murphy", "hipocondrio derecho", "colecistitis", "vesicula", "hcd"],
+    "jaundice_cholestasis_charcot": ["ictericia", "charcot", "colangitis", "coluria", "via biliar"],
+    "reynolds_pentad_shock_confusion": ["reynolds", "colangitis grave", "shock biliar"],
+    "abrupt_tearing_chest_back_pain": ["dolor desgarrante", "interescapular", "diseccion aortica", "aorta"],
+    "pulse_or_sbp_differential_gt20": ["asimetria de pulsos", "diferencial de presion", "diseccion"],
+    "cta_aorta_dissection": ["angiotc aorta", "flap intimal", "diseccion aortica"],
+    "absent_unilateral_breath_sounds": ["murmullo abolido", "silencio auscultatorio", "neumotorax", "hiperresonancia"],
+    "pocus_lung_ultrasound_pneumothorax": ["lung sliding", "codigo de barras", "punto pulmonar", "pocus neumotorax"],
+    "positional_pleuritic_chest_pain": ["inclinarse hacia adelante", "pericarditis", "dolor posicional"],
+    "pericardial_friction_rub": ["frote pericardico", "roce pericardico", "pericarditis"],
+    "pulsus_paradoxus_gt10_or_beck_triad": ["pulso paradojico", "triada de beck", "taponamiento cardiaco"],
+    "abdominal_distension_sbo": ["distension abdominal", "obstruccion intestinal", "ruidos metalicos", "bridas"],
+    "bilious_or_feculent_vomiting_obstipation": ["vomitos fecaloideos", "vomitos biliosos", "obstipacion", "no elimina gases"],
+    "ct_abdomen_contrast_sbo": ["punto de transicion", "asa cerrada", "tc obstruccion"]
   },
   "modality_bundles": [
     {

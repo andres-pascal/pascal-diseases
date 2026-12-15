@@ -1,0 +1,918 @@
+{
+  "id": "tension_pneumothorax",
+  "name_es": "Neumotórax a Tensión y Neumotórax Espontáneo",
+  "name_en": "Tension Pneumothorax and Spontaneous Pneumothorax",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CB21.0",
+      "title_es": "Neumotórax a tensión espontáneo (y espectro de neumotórax agudo)",
+      "title_en": "Spontaneous tension pneumothorax",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1422382820"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J93.0",
+        "J93.1",
+        "J93.83"
+      ],
+      "snomed_ct": [
+        "36118008",
+        "80423007"
+      ],
+      "mondo": [
+        "MONDO:0001106"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011030"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Neumotórax a tensión",
+      "Neumotórax hipertensivo",
+      "Neumotórax espontáneo primario",
+      "Neumotórax espontáneo secundario",
+      "Neumotórax traumático o iatrogénico"
+    ],
+    "synonyms_en": [
+      "Tension pneumothorax",
+      "Spontaneous pneumothorax",
+      "Pneumothorax"
+    ],
+    "specialties": [
+      "Emergentología",
+      "Neumonología",
+      "Cirugía Torácica",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Respiratorio / Pleural"
+    ],
+    "etiology_category": "structural",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Acumulación de aire en el espacio pleural que colapsa el pulmón ipsilateral; cuando actúa un mecanismo valvular unidireccional (neumotórax a tensión) la presión intrapleural desplaza el mediastino, colapsa las venas cavas y produce shock obstructivo y paro cardíaco en minutos. La Guía BTS 2023 establece que el neumotórax a tensión es un diagnóstico CLÍNICO que exige descompresión torácica inmediata (toracostomía digital o aguja gruesa) ANTES de obtener una radiografía. En pacientes estables, la ecografía pulmonar POCUS (ausencia de deslizamiento pleural / signo del código de barras) supera ampliamente en sensibilidad (~88% vs 52%) a la radiografía portátil en supino.",
+    "fisiopatologia_esencial": "La entrada progresiva de aire sin salida eleva la presión intratorácica positiva, reduce drásticamente el retorno venoso al ventrículo derecho, cae el gasto cardíaco (shock obstructivo) y colapsa la ventilación/perfusión generando hipoxemia grave y actividad eléctrica sin pulso.",
+    "epidemiologia_clave": "Neumotórax espontáneo primario frecuente en varones jóvenes altos y fumadores (incidencia ~18–28/100.000); secundario en EPOC bulloso, fibrosis pulmonar o PCP; iatrogénico tras vía central subclavia o ventilación mecánica con PEEP alta.",
+    "factores_de_riesgo": [
+      "Trauma torácico cerrado o penetrante / ventilación mecánica con presión positiva (PEEP alta)",
+      "Procedimientos invasivos recientes (catéter venoso central subclavio/yugular, toracocentesis, biopsia pulmonar)",
+      "EPOC bulloso, tabaquismo activo, asma grave o hábito marfanoide con bullas subpleurales"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "JAMÁS enviar a radiografía o tomografía a un paciente hipotenso con silencio auscultatorio unilateral: descomprimir de inmediato en cabecera y luego colocar tubo pleural.",
+      "Metaanálisis Ding (Chest 2011): en paciente en decúbito supino, el aire pleural se acumula anteriormente y la Rx portátil falla casi la mitad de los casos (sensibilidad 52%) — POCUS pulmonar (sensibilidad 88%, especificidad 99%) es superior.",
+      "Un paciente ventilado con aumento súbito de presiones pico en vía aérea + desaturación + hipotensión tiene neumotórax a tensión hasta demostrar lo contrario."
+    ],
+    "trampas_diagnosticas": [
+      "La desviación traqueal es un signo tardío e infrecuente: NO esperar ver la tráquea desviada para descomprimir un shock obstructivo con silencio auscultatorio.",
+      "Una radiografía portátil en supino normal NO descarta neumotórax oculto en trauma o UCI (verificar con POCUS o TC si está estable).",
+      "NUNCA iniciar ventilación no invasiva (VNI/BiPAP) ni intubación con presión positiva en un neumotórax no drenado."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pulmonary_embolism",
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo pulmonar masivo",
+        "distinguishing_clue": "Murmullo vesicular bilateral conservado y deslizamiento pleural presente en POCUS; sobrecarga VD en eco cardíaco."
+      },
+      {
+        "disease_id": "acute_pericarditis_tamponade",
+        "icd11_code": "BB23",
+        "name_es": "Taponamiento cardíaco (otro shock obstructivo con ingurgitación yugular)",
+        "distinguishing_clue": "Ruidos pulmonares bilaterales normales con derrame pericárdico y colapso de VD en POCUS cardíaco."
+      },
+      {
+        "disease_id": "acute_severe_asthma",
+        "icd11_code": "CA23",
+        "name_es": "Crisis asmática grave / Exacerbación de EPOC (además puede complicarse con neumotórax)",
+        "distinguishing_clue": "Sibilancias bilaterales y deslizamiento pleural presente; sospechar neumotórax si empeora súbitamente con asimetría auscultatoria."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "absent_unilateral_breath_sounds",
+      "name": "Abolición o marcada disminución unilateral del murmullo vesicular con hiperresonancia a la percusión",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0030879",
+      "snomed_ct": "37125009",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "pleural_air_auscultation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "narrative_phrases_es": [
+        "abolicion del murmullo vesicular",
+        "ausencia de murmullo vesicular",
+        "silencio auscultatorio unilateral",
+        "murmullo vesicular abolido",
+        "hiperresonancia a la percusion",
+        "timpanismo hemitoracico"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "murmullo vesicular conservado bilateral",
+        "buena entrada de aire bilateral"
+      ],
+      "clinical_pearl": "Hallazgo exploratorio cardinal de neumotórax; en combinación con hipotensión exige descompresión torácica inmediata."
+    },
+    {
+      "id": "pneumothorax_obstructive_shock_hypoxemia",
+      "name": "Shock obstructivo (PAS <90 mmHg) y/o hipoxemia aguda grave (SpO2 <90%) con taquicardia",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "obstructive_hemodynamic_collapse",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "narrative_phrases_es": [
+        "shock obstructivo",
+        "neumotorax a tension",
+        "hipotension con abolicion del murmullo",
+        "desaturacion aguda con silencio auscultatorio"
+      ],
+      "clinical_pearl": "Define fisiología de tensión (BTS 2023): descompresión torácica inmediata ANTES de cualquier imagen radiológica."
+    },
+    {
+      "id": "tracheal_deviation_or_jvd_tension",
+      "name": "Ingurgitación yugular marcada, desviación traqueal contralateral o enfisema subcutáneo torácico",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031521",
+      "snomed_ct": "271653007",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "mediastinal_shift_signs",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "narrative_phrases_es": [
+        "desviacion traqueal",
+        "desviacion de la traquea",
+        "enfisema subcutaneo toracico",
+        "crepitacion subcutanea en torax"
+      ],
+      "clinical_pearl": "Altamente específico cuando está presente, pero su ausencia jamás excluye neumotórax a tensión."
+    },
+    {
+      "id": "sudden_pleuritic_chest_pain_dyspnea",
+      "name": "Dolor torácico pleurítico súbito ipsilateral con disnea aguda",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_pleuritic_chest_pain",
+      "hpo_id": "HP:0033777",
+      "snomed_ct": "2237002",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "pleural_irritation_symptoms",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "narrative_phrases_es": [
+        "dolor pleuritico subito",
+        "puntada de costado subita",
+        "dolor toracico subito con disnea"
+      ],
+      "clinical_pearl": "Presentación clásica en neumotórax espontáneo primario y secundario en pacientes conscientes."
+    },
+    {
+      "id": "pneumothorax_trauma_or_procedure_risk",
+      "name": "Trauma torácico, vía central reciente, ventilación mecánica con presión pico alta o EPOC bulloso",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002107",
+      "snomed_ct": "262574004",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "pneumothorax_etiology_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "narrative_phrases_es": [
+        "trauma toracico",
+        "post colocacion de via central",
+        "cateter subclavio",
+        "ventilacion mecanica con presion pico alta",
+        "epoc bulloso"
+      ],
+      "clinical_pearl": "En ventilación mecánica o trauma penetrante, un neumotórax pequeño evoluciona rápidamente a tensión."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "En neumotórax a tensión el tratamiento empírico (descompresión inmediata) precede a cualquier imagen; en estables, POCUS pulmonar en cabecera confirma o excluye en <2 minutos."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 98.0,
+      "ward": 85.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.5,
+      "icu": 3.0,
+      "ward": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "pneumothorax_obstructive_shock_hypoxemia",
+      "tracheal_deviation_or_jvd_tension",
+      "absent_unilateral_breath_sounds"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 6.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tension_ptx_stat_needle_finger_decompression",
+      "name": "DESCOMPRESIÓN TORÁCICA INMEDIATA ANTES DE RX (BTS 2023): toracostomía digital (4.º–5.º EIC línea axilar anterior/media) o descompresión con aguja + O2 alto flujo + tubo pleural definitivo",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "pneumothorax_obstructive_shock_hypoxemia",
+        "tracheal_deviation_or_jvd_tension"
+      ],
+      "reason_es": "Guía BTS 2023: el neumotórax a tensión provoca paro cardíaco por shock obstructivo en minutos — jamás demorar la descompresión para realizar radiografía de tórax.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "portable_supine_cxr_pneumothorax",
+      "name": "Radiografía portátil de tórax en supino (alta especificidad pero BAJA sensibilidad ~52% para neumotórax anterior)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Confirma si es positiva (línea pleural visceral sin trama vascular periférica), pero un resultado negativo en supino NO descarta neumotórax oculto (Ding Chest 2011).",
+      "expected_findings": "Línea pleural visceral visible, ausencia de marcas broncovasculares periféricas o signo del surco profundo en supino.",
+      "sensitivity": {
+        "low": 0.45,
+        "high": 0.58
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 1.0
+      },
+      "lr_pos": {
+        "low": 20.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.56
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "turnaround_hours": 0.4,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "pleural_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Rx tórax: Neumotórax visible",
+          "phrases": [
+            "rx muestra neumotorax",
+            "linea pleural visceral en rx",
+            "hiperclaridad sin trama vascular"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Rx tórax portátil supina: Sin neumotórax evidente (baja sensibilidad)",
+          "phrases": [
+            "rx de torax portatil normal",
+            "rx supina sin neumotorax"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pocus_lung_ultrasound_pneumothorax",
+      "name": "Ecografía pulmonar POCUS en cabecera (ausencia de deslizamiento pleural / signo del código de barras / punto pulmonar)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Modalidad de cabecera superior a la Rx portátil en supino (Ding Chest 2011: Sens 88%, Esp 99%); la presencia de deslizamiento pleural + líneas B descarta neumotórax en la zona explorada, y el punto pulmonar confirma con especificidad ~100%.",
+      "expected_findings": "Ausencia de lung sliding, ausencia de pulso pulmonar y líneas B, signo de la estratosfera/código de barras en modo M y punto pulmonar (lung point).",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.92
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 40.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.15
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "portable_supine_cxr_pneumothorax"
+      ],
+      "superior_modality_supersedes": [
+        "portable_supine_cxr_pneumothorax"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "pleural_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "POCUS pulmonar: Ausencia de deslizamiento pleural / código de barras",
+          "phrases": [
+            "ausencia de deslizamiento pleural",
+            "sin lung sliding",
+            "signo del codigo de barras",
+            "punto pulmonar positivo",
+            "eco pulmonar muestra neumotorax"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "POCUS pulmonar: Deslizamiento pleural presente bilateral",
+          "phrases": [
+            "deslizamiento pleural presente bilateral",
+            "lung sliding presente"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chest_ct_occult_pneumothorax",
+      "name": "TC de tórax (SOLO en paciente hemodinámicamente estable — estándar de oro para neumotórax oculto/complejo)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica neumotórax oculto en trauma, diferencia bullas gigantes de neumotórax en EPOC y guía drenaje en cavidades tabicadas (NUNCA realizar si inestable).",
+      "expected_findings": "Colección de aire intrapleural delimitada con colapso pulmonar parcial o total y eventual hemotórax o lesiones traumáticas asociadas.",
+      "sensitivity": {
+        "low": 0.98,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 45.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.03
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "portable_supine_cxr_pneumothorax",
+        "pocus_lung_ultrasound_pneumothorax"
+      ],
+      "superior_modality_supersedes": [
+        "portable_supine_cxr_pneumothorax"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ding_Chest_Pneumothorax_US_2011",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.5,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "pleural_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC tórax: Neumotórax confirmado",
+          "phrases": [
+            "tc muestra neumotorax",
+            "neumotorax oculto en tc"
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bts_2023_pneumothorax_severity_triage",
+      "name": "Estratificación de Riesgo y Tensión Pleural (BTS Pleural Disease Guideline 2023)",
+      "source_guideline_ref": "BTS_PLEURAL_2023",
+      "criteria_type": "additive_score",
+      "summary": "Identifica características de alto riesgo / tensión que obligan a descompresión inmediata frente a neumotórax estable elegible para drenaje de pequeño calibre o manejo conservador.",
+      "items": [
+        {
+          "id": "bts_hemodynamic_compromise",
+          "label": "Compromiso hemodinámico (PAS <90 mmHg) o hipoxemia grave (SpO2 <90%) (+3)",
+          "group": "bts_risk",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "pneumothorax_obstructive_shock_hypoxemia",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "pneumothorax_obstructive_shock_hypoxemia",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "bts_mediastinal_shift_clinical",
+          "label": "Ingurgitación yugular / desviación traqueal o silencio auscultatorio unilateral (+2)",
+          "group": "bts_risk",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "tracheal_deviation_or_jvd_tension",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "absent_unilateral_breath_sounds",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bts_secondary_or_trauma_risk",
+          "label": "Neumotórax secundario (EPOC), traumático, bilateral o ventilación mecánica (+1)",
+          "group": "bts_risk",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "pneumothorax_trauma_or_procedure_risk",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "pneumothorax_trauma_or_procedure_risk",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BTS_TENSION_EMERGENCY",
+          "label": "Emergencia por Tensión (>=5 pts): Descompresión inmediata ANTES de radiografía + tubo pleural",
+          "min_score": 5,
+          "max_score": 6,
+          "clinical_action": "Toracostomía digital / aguja STAT en 4.º–5.º EIC línea axilar anterior-media + O2 alto flujo + tubo pleural con sello de agua."
+        },
+        {
+          "classification": "BTS_HIGH_RISK_DRAINAGE",
+          "label": "Alto Riesgo / Sintomático (2–4 pts): Confirmar con POCUS/Rx y drenaje pleural guiado (pequeño calibre 12–14F)",
+          "min_score": 2,
+          "max_score": 4,
+          "clinical_action": "Anestesia local + drenaje pleural con sello de agua o aspiración guiada según síntomas y enfermedad pulmonar de base."
+        },
+        {
+          "classification": "BTS_LOW_RISK_CONSERVATIVE",
+          "label": "Bajo Riesgo (0–1 pt): Si estable y mínimamente sintomático, candidato a manejo conservador o ambulatorio BTS 2023",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Observación con O2, analgesia, reevaluación radiológica y pautas estrictas (no volar ni bucear)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "El neumotórax a tensión causa colapso del retorno venoso y paro cardíaco por actividad eléctrica sin pulso en minutos. El neumotórax espontáneo secundario no tratado presenta alto riesgo de insuficiencia respiratoria fatal por escasa reserva pulmonar.",
+    "expected_course_treated": "La descompresión inmediata revierte el shock obstructivo en segundos; tras el tubo pleural con sello de agua, la reexpansión pulmonar y resolución de la fuga aérea suelen lograrse en 2–5 días.",
+    "response_milestones": [
+      {
+        "timeframe": "0–15 minutos (Tensión)",
+        "expected_markers": "Salida audible de aire a presión tras descompresión, recuperación inmediata de PAS >90 mmHg, ascenso de SpO2 y colocación de tubo pleural definitivo conectado a sello de agua.",
+        "action_if_no_response": "Verificar permeabilidad/posición del drenaje, descartar neumotórax contralateral, hemotórax masivo o taponamiento cardíaco concomitante."
+      },
+      {
+        "timeframe": "48–96 horas",
+        "expected_markers": "Cese de burbujeo en sello de agua, reexpansión pulmonar completa en radiografía y retiro seguro del tubo pleural.",
+        "action_if_no_response": "Fuga aérea persistente >48–72 h o falta de reexpansión -> interconsulta con cirugía torácica (VATS / pleurodesis)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Neumotórax a tensión (emergencia vital — shock obstructivo)",
+      "Neumotórax espontáneo primario (sin neumopatía previa)",
+      "Neumotórax espontáneo secundario (EPOC, fibrosis, neumopatía intersticial — mayor gravedad)",
+      "Neumotórax traumático o iatrogénico"
+    ],
+    "complications": [
+      {
+        "name": "Paro cardiorrespiratorio por shock obstructivo",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Actividad eléctrica sin pulso (AESP) con ingurgitación yugular y abolición unilateral del murmullo."
+      },
+      {
+        "name": "Edema pulmonar por reexpansión o fuga aérea persistente (>5 días)",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Tos, hipoxemia y crepitantes ipsilaterales tras drenaje rápido de neumotórax prolongado (evitar aspiración de alta presión inicial)."
+      }
+    ],
+    "prognosis": "Excelente recuperación si se descomprime a tiempo; tasa de recurrencia ~25–30% en neumotórax espontáneo primario (disminuye drásticamente al cesar tabaquismo).",
+    "escalation_or_hospitalization_criteria": [
+      "Todo neumotórax a tensión, secundario, bilateral, traumático o con drenaje pleural requiere internación",
+      "Fuga aérea persistente >48–72 h o segundo episodio -> derivación a cirugía torácica (VATS)"
+    ],
+    "follow_up_and_monitoring": "Cese obligatorio del tabaquismo; prohibición de vuelos comerciales hasta 1–2 semanas después de resolución radiológica completa y contraindicación definitiva de buceo autónomo salvo pleurectomía quirúrgica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "tension_pneumothorax_bts_2023",
+      "scenario_label": "Neumotórax Agudo / a Tensión — Descompresión, Analgesia Procedimental y Coadyuvantes (BTS 2023)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con neumotórax a tensión o neumotórax agudo que requiere drenaje pleural",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ptx_1L_decompression_fentanyl_acetaminophen",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (Junto a Descompresión + Tubo Pleural): Analgesia Multimodal Segura — Fentanilo IV titulado + Paracetamol IV",
+          "selection_criteria": "Control del dolor pleural intenso durante y después de la inserción del tubo de tórax (además de anestesia local intercostal con lidocaína y O2 de alto flujo) evitando hipoventilación por sedación profunda.",
+          "non_pharmacological_measures": [
+            "DESCOMPRESIÓN INMEDIATA en tensión (toracostomía digital 4.º–5.º EIC línea axilar anterior/media o aguja gruesa) ANTES de Rx",
+            "Tubo de drenaje pleural definitivo (12–14F Seldinger en espontáneo; 24–28F si hemoneumotórax traumático) conectado a sello de agua",
+            "Oxigenoterapia de alto flujo (acelera 4× la reabsorción del nitrógeno pleural; titular a 88–92% solo si EPOC hipercapnico)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTS_PLEURAL_2023",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Descompresión inmediata en tensión, drenaje pleural con anestesia local + analgesia multimodal titulación segura sin depresión respiratoria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fentanilo IV (analgesia procedimental titulada)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide IV de acción corta",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–50 µg IV lento antes de inserción del drenaje pleural (en estables; jamás retrasar descompresión en tensión)",
+                "maintenance_dose": "25 µg IV según dolor intenso vigilando SpO2 y FR",
+                "route": "iv",
+                "frequency_label": "Dosis titulada procedimental",
+                "dosing_interval_days": 0.16,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Procedimiento y primeras 24 h"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Titular dosis.",
+                  "elderly_frail": "Iniciar 12.5–25 µg IV; monitorizar oximetría continua.",
+                  "pregnancy_lactation": "Dosis mínima eficaz."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2, frecuencia respiratoria y capnografía si disponible",
+                  "Presión arterial y débito del sello de agua"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.2,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "chest_tube_procedural_analgesia",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol IV",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no opioide",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "1000 mg IV en 15 min",
+                "maintenance_dose": "1000 mg IV/VO cada 6–8 h (máx 3–4 g/d; <=2 g/d en cirrosis)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Mientras porte tubo pleural"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste agudo.",
+                  "hepatic": "Máx 2 g/d en hepatopatía crónica.",
+                  "elderly_frail": "Seguro y ahorrador de opioides.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Escala de dolor para permitir tos y fisioterapia respiratoria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pneumothorax_multimodal_analgesia",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ptx_2L_trauma_prophylaxis_ceftriaxone",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Escenario Traumático Penetrante: Cobertura Antibiótica Peri-Tubo (Ceftriaxona IV dosis única / 24 h) + Analgesia Oral",
+          "selection_criteria": "Neumotórax traumático penetrante o hemoneumotórax con tubo torácico (no se requieren antibióticos de rutina en neumotórax espontáneo limpio).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTS_PLEURAL_2023",
+              "recommendation_class": "Conditional (2B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Profilaxis antibiótica corta en toracostomía por trauma penetrante/hemoneumotórax para reducir riesgo de empiema; no indicada en neumotórax espontáneo no traumático."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina de 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV antes o durante la inserción del tubo en trauma penetrante",
+                "maintenance_dose": "Dosis única o máximo 24 horas",
+                "route": "iv",
+                "frequency_label": "Dosis única / 24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "24 horas máximo en trauma"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Débito pleural (sangre/pus) y curva térmica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "traumatic_tube_thoracostomy_prophylaxis",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PTX_SEDATION_HYPOVENTILATION_RISK",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N05CD"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "CNS_RESP_DEPRESSANT"
+      ],
+      "message": "Alerta crítica de vía aérea en neumotórax no drenado (BTS 2023): evitar benzodiacepinas/sedación profunda que desencadene hipoventilación o necesidad de ventilación a presión positiva ANTES de descomprimir el espacio pleural.",
+      "guideline_ref": "BTS_PLEURAL_2023"
+    },
+    {
+      "id": "DXGR_PTX_ANTICOAGULANT_PLEURAL_BLEED",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST",
+        "HEPARIN_LMWH"
+      ],
+      "message": "Alerta procedimental (BTS 2023): en paciente anticoagulado (DOAC/warfarina/heparina) NO retrasar la descompresión vital en neumotórax a tensión, pero realizar drenajes no emergentes bajo guía ecográfica y coordinar reversión para evitar hemotórax iatrogénico.",
+      "guideline_ref": "BTS_PLEURAL_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BTS_PLEURAL_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37553157",
+      "note": "Roberts et al. British Thoracic Society Guideline for Pleural Disease (Thorax 2023)"
+    },
+    {
+      "type": "PMID",
+      "id": "21546420",
+      "note": "Ding et al. Chest 2011 Meta-Analysis of Pneumothorax Ultrasonography vs Radiography"
+    },
+    {
+      "type": "ICD11",
+      "id": "CB21.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "052ca75d05f1e364",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

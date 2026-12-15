@@ -946,6 +946,204 @@
       "line_id": "aki_1L_balanced_crystalloid_prerenal",
       "baseline_drug_ids": ["ibuprofen", "spironolactone"],
       "expected_alert_ids": ["DXGR_AKI_NSAIDS_CONTRAINDICATED", "DXGR_AKI_RAAS_MRA_HYPERKALEMIA_PAUSE"]
+    },
+    {
+      "vignette_id": "biliary_v1_er_murphy_jaundice_us_positive_treat",
+      "disease_id": "acute_cholecystitis_cholangitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "murphy_sign_ruq_tenderness": "present",
+        "jaundice_cholestasis_charcot": "present",
+        "fever_chills_biliary": "present"
+      },
+      "test_results": {
+        "biliary_cholestasis_lab_panel": "positive",
+        "ruq_biliary_ultrasound": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "biliary_v2_er_no_murphy_no_jaundice_mrcp_negative_excluded",
+      "disease_id": "acute_cholecystitis_cholangitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "murphy_sign_ruq_tenderness": "absent",
+        "jaundice_cholestasis_charcot": "absent"
+      },
+      "test_results": {
+        "biliary_cholestasis_lab_panel": "negative",
+        "mrcp_or_ct_biliary_cholangitis": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "biliary_v3_rx_apixaban_ercp_guardrail",
+      "disease_id": "acute_cholecystitis_cholangitis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_biliary_infection_tg18",
+      "line_id": "biliary_1L_ceftriaxone_metronidazole",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_BILIARY_ANTICOAGULANT_ERCP_BLEED"]
+    },
+    {
+      "vignette_id": "aortic_v1_er_tearing_pain_pulse_diff_cta_positive_treat",
+      "disease_id": "acute_aortic_dissection",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "abrupt_tearing_chest_back_pain": "present",
+        "pulse_or_sbp_differential_gt20": "present"
+      },
+      "test_results": {
+        "cta_aorta_dissection": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aortic_v2_er_low_addrs_ddimer_250_cta_negative_excluded",
+      "disease_id": "acute_aortic_dissection",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "abrupt_tearing_chest_back_pain": "absent",
+        "pulse_or_sbp_differential_gt20": "absent"
+      },
+      "test_results": {
+        "ddimer_aortic_rule_out": 250,
+        "cta_aorta_dissection": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aortic_v3_rx_apixaban_and_amlodipine_contraindicated",
+      "disease_id": "acute_aortic_dissection",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_aortic_dissection_anti_impulse_2022",
+      "line_id": "aortic_1L_beta_blocker_plus_fentanyl",
+      "baseline_drug_ids": ["apixaban", "amlodipine"],
+      "expected_alert_ids": ["DXGR_AORTIC_ANTICOAGULANT_CONTRAINDICATED", "DXGR_AORTIC_VASODILATOR_BEFORE_BB"]
+    },
+    {
+      "vignette_id": "ptx_v1_er_shock_absent_sounds_pocus_supersedes_cxr_treat",
+      "disease_id": "tension_pneumothorax",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "absent_unilateral_breath_sounds": "present",
+        "pneumothorax_obstructive_shock_hypoxemia": "present"
+      },
+      "test_results": {
+        "portable_supine_cxr_pneumothorax": "negative",
+        "pocus_lung_ultrasound_pneumothorax": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ptx_v2_er_normal_breath_sounds_pocus_negative_excluded",
+      "disease_id": "tension_pneumothorax",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "absent_unilateral_breath_sounds": "absent",
+        "sudden_pleuritic_chest_pain_dyspnea": "absent"
+      },
+      "test_results": {
+        "pocus_lung_ultrasound_pneumothorax": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ptx_v3_rx_apixaban_pleural_bleed_guardrail",
+      "disease_id": "tension_pneumothorax",
+      "kind": "concomitant_bridge",
+      "scenario_id": "tension_pneumothorax_bts_2023",
+      "line_id": "ptx_1L_decompression_fentanyl_acetaminophen",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_PTX_ANTICOAGULANT_PLEURAL_BLEED"]
+    },
+    {
+      "vignette_id": "peri_v1_er_positional_pain_rub_ecg_echo_positive_treat",
+      "disease_id": "acute_pericarditis_tamponade",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "positional_pleuritic_chest_pain": "present",
+        "pericardial_friction_rub": "present"
+      },
+      "test_results": {
+        "ecg_diffuse_st_elevation_pr_depression": "positive",
+        "transthoracic_echo_pocus_pericardial_effusion": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "peri_v2_outpatient_no_pain_no_rub_ecg_echo_negative_excluded",
+      "disease_id": "acute_pericarditis_tamponade",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "positional_pleuritic_chest_pain": "absent",
+        "pericardial_friction_rub": "absent"
+      },
+      "test_results": {
+        "ecg_diffuse_st_elevation_pr_depression": "negative",
+        "transthoracic_echo_pocus_pericardial_effusion": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "peri_v3_rx_colchicine_clarithromycin_and_tamponade_guardrails",
+      "disease_id": "acute_pericarditis_tamponade",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_pericarditis_esc_2015",
+      "line_id": "peri_1L_ibuprofen_colchicine_omeprazole",
+      "baseline_drug_ids": ["clarithromycin", "apixaban", "furosemide"],
+      "expected_alert_ids": [
+        "GR_CLASS_COLCHICINE_STRONG_3A4_PGP",
+        "DXGR_TAMPONADE_ANTICOAGULANT_HEMOPERICARDIUM",
+        "DXGR_TAMPONADE_DIURETIC_PRELOAD_COLLAPSE"
+      ]
+    },
+    {
+      "vignette_id": "sbo_v1_er_distension_vomiting_ct_supersedes_xray_treat",
+      "disease_id": "acute_bowel_obstruction",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "abdominal_distension_sbo": "present",
+        "bilious_or_feculent_vomiting_obstipation": "present",
+        "prior_abdominal_surgery_or_hernia": "present"
+      },
+      "test_results": {
+        "plain_abdominal_xray_sbo": "negative",
+        "ct_abdomen_contrast_sbo": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sbo_v2_er_no_distension_no_vomiting_ct_negative_excluded",
+      "disease_id": "acute_bowel_obstruction",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "abdominal_distension_sbo": "absent",
+        "bilious_or_feculent_vomiting_obstipation": "absent"
+      },
+      "test_results": {
+        "ct_abdomen_contrast_sbo": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sbo_v3_rx_apixaban_oral_absorption_and_preop_guardrail",
+      "disease_id": "acute_bowel_obstruction",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_sbo_wses_bologna_2018",
+      "line_id": "sbo_1L_crystalloid_ondansetron_fentanyl",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_SBO_ORAL_ABSORPTION_AND_ANTICOAG_PREOP"]
     }
   ]
 }

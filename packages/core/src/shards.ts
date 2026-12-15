@@ -46,6 +46,17 @@ export interface LibraryIndexItem {
   readonly summary_es: string;
 }
 
+export interface NosologyCoverageSummary {
+  readonly total_target_entities: number;
+  readonly l4_verified_count: number;
+  readonly coverage_pct: number;
+  readonly p0_total: number;
+  readonly p0_verified: number;
+  readonly p0_coverage_pct: number;
+  readonly icd11_chapters_mapped: number;
+  readonly specialty_tracks_mapped: number;
+}
+
 export interface ShardManifestV3 {
   readonly manifest_version: "3.0.0";
   readonly cube_version: string;
@@ -56,6 +67,7 @@ export interface ShardManifestV3 {
   readonly engine_core_bytes: number;
   readonly full_cube_bytes: number;
   readonly compression_ratio: number;
+  readonly nosology_coverage?: NosologyCoverageSummary | null;
   readonly chapters: Readonly<Record<string, ShardChapterMeta>>;
   readonly disease_to_chapter: Readonly<Record<string, string>>;
   readonly library_index: readonly LibraryIndexItem[];

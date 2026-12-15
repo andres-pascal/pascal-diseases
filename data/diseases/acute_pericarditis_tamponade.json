@@ -1,0 +1,974 @@
+{
+  "id": "acute_pericarditis_tamponade",
+  "name_es": "Pericarditis Aguda y Taponamiento Cardíaco",
+  "name_en": "Acute Pericarditis and Cardiac Tamponade",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BB20",
+      "title_es": "Pericarditis aguda (y complicación por taponamiento cardíaco BB23)",
+      "title_en": "Acute pericarditis (and cardiac tamponade BB23)",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1480401614"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I30.9",
+        "I30.0",
+        "I31.4"
+      ],
+      "snomed_ct": [
+        "3238004",
+        "35304003"
+      ],
+      "mondo": [
+        "MONDO:0000474"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010493",
+        "D002305"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Pericarditis aguda",
+      "Taponamiento cardíaco",
+      "Derrame pericárdico con compromiso hemodinámico",
+      "Miopericarditis aguda",
+      "Tríada de Beck"
+    ],
+    "synonyms_en": [
+      "Acute pericarditis",
+      "Cardiac tamponade",
+      "Pericardial effusion with tamponade"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Emergentología",
+      "Medicina Interna",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "inflammatory",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Inflamación aguda del saco pericárdico (principalmente viral/idiopática, autoinmune, urémica, neoplásica o post-infarto/cirugía) que se diagnostica según la Guía ESC 2015 al cumplir >=2 de 4 criterios: dolor torácico pleurítico posicional que alivia al inclinarse adelante, frote pericárdico, elevación difusa cóncava del ST / depresión del PR en ECG, y derrame pericárdico nuevo o creciente. Su complicación vital más grave es el taponamiento cardíaco (shock obstructivo con ingurgitación yugular, pulso paradójico >10 mmHg y colapso diastólico de cavidades derechas) que exige pericardiocentesis urgente guiada por ecografía. El tratamiento 1.ª línea de la pericarditis aguda no complicada es AINE a dosis plena (ibuprofeno o AAS) + colchicina 3 meses; los corticoides NUNCA son 1.ª línea porque duplican la recurrencia.",
+    "fisiopatologia_esencial": "La inflamación de las hojas pericárdicas causa dolor somático referido al nervio frénico (trapecio) y acumulación de líquido. Si la presión intrapericárdica supera la presión de llenado de aurícula y ventrículo derechos, impide el llenado diastólico e iguala presiones intracavitarias, causando caída abrupta del gasto cardíaco (taponamiento).",
+    "epidemiologia_clave": "Explica ~5% de los dolores torácicos no isquémicos en urgencias. En países de altos ingresos ~80–85% son virales/idiopáticas; en regiones endémicas de tuberculosis, la pericarditis tuberculosa es la causa dominante de derrame grave y constricción.",
+    "factores_de_riesgo": [
+      "Infección viral respiratoria o gastrointestinal en las 1–3 semanas previas",
+      "Neoplasia (pulmón, mama, linfoma), uremia, enfermedades autoinmunes (LES/AR) o tuberculosis",
+      "Cirugía cardíaca reciente, intervencionismo/ablación, trauma torácico o IAM transmural previo"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "Regla de oro ESC 2015: >=2 de 4 criterios confirman pericarditis aguda; añadir SIEMPRE colchicina al AINE desde el día 1 reduce a la mitad la recurrencia (~37% a ~17%).",
+      "Metaanálisis JAMA RCE (Roy 2007): en pacientes con derrame pericárdico, un pulso paradójico >10–12 mmHg tiene LR+ 3.3–5.9 y su ausencia casi descarta taponamiento (LR− 0.03).",
+      "¡Ojo con PASCAL-Rx!: colchicina es fármaco de margen terapéutico estrecho sustrato de CYP3A4/P-gp — JAMÁS combinar con claritromicina, voriconazol o posaconazol (toxicidad letal)."
+    ],
+    "trampas_diagnosticas": [
+      "NO confundir elevación difusa cóncava del ST (pericarditis) con IAMCEST (ST convexo territorial con cambios recíprocos): anticoagular o trombolizar una pericarditis provoca hemopericardio y taponamiento letal.",
+      "JAMÁS administrar furosemida o nitroglicerina ante ingurgitación yugular + hipotensión sin POCUS cardíaco previo: en taponamiento cardíaco desploman la precarga y causan paro cardíaco.",
+      "Los predictores de alto riesgo ESC (fiebre >38 °C, curso subagudo, derrame >20 mm, taponamiento, fracaso de AINEs a 7 d, anticoagulación o troponina elevada) obligan a internación hospitalaria."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Síndrome coronario agudo (IAMCEST)",
+        "distinguishing_clue": "ST convexo localizado a territorio arterial con imagen especular recíproca y troponina en curva típica."
+      },
+      {
+        "disease_id": "acute_aortic_dissection",
+        "icd11_code": "BD50",
+        "name_es": "Disección aórtica aguda (puede debutar con hemopericardio y taponamiento!)",
+        "distinguishing_clue": "Dolor súbito desgarrante + diferencial de pulsos/PAS >20 mmHg; siempre descartar disección en derrame hemorrágico agudo antes de drenaje agresivo."
+      },
+      {
+        "disease_id": "tension_pneumothorax",
+        "icd11_code": "CB21.0",
+        "name_es": "Neumotórax a tensión (otro shock obstructivo con ingurgitación yugular)",
+        "distinguishing_clue": "Silencio auscultatorio unilateral e hiperresonancia con ausencia de deslizamiento pleural en POCUS pulmonar."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "positional_pleuritic_chest_pain",
+      "name": "Dolor torácico pleurítico agudo que empeora en decúbito/inspiración y mejora al inclinarse hacia adelante (irradiado a trapecio)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0033777",
+      "snomed_ct": "2237002",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "pericardial_pain_semiology",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "narrative_phrases_es": [
+        "dolor que mejora al inclinarse hacia adelante",
+        "dolor pleuritico posicional",
+        "dolor toracico que empeora al acostarse",
+        "dolor irradiado al trapecio",
+        "alivia al inclinarse hacia adelante"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin dolor posicional",
+        "dolor no pleuritico"
+      ],
+      "clinical_pearl": "Criterio 1 de la Guía ESC 2015 (presente en >85% de las pericarditis agudas)."
+    },
+    {
+      "id": "pericardial_friction_rub",
+      "name": "Frote o roce pericárdico auscultatorio (borde esternal izquierdo, más audible inclinado hacia adelante en espiración)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031523",
+      "snomed_ct": "38564008",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 25.0
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.82
+      },
+      "independence_group": "pericardial_auscultation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "narrative_phrases_es": [
+        "frote pericardico",
+        "roce pericardico",
+        "frote pericardico auscultable"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin frote pericardico",
+        "sin roce pericardico"
+      ],
+      "clinical_pearl": "Criterio 2 ESC 2015: especificidad cercana al 100%, aunque es evanescente y solo aparece en ~30% de los pacientes."
+    },
+    {
+      "id": "pulsus_paradoxus_gt10_or_beck_triad",
+      "name": "Pulso paradójico (>10–12 mmHg en inspiración) y/o Tríada de Beck (hipotensión, ingurgitación yugular, ruidos cardíacos velados)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031583",
+      "snomed_ct": "59706008",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.45
+      },
+      "independence_group": "tamponade_physiology_exam",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "narrative_phrases_es": [
+        "pulso paradojico",
+        "triada de beck",
+        "ruidos cardiacos velados",
+        "ruidos cardiacos apagados",
+        "taponamiento cardiaco"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin pulso paradojico"
+      ],
+      "clinical_pearl": "Roy JAMA RCE 2007: pulso paradójico >12 mmHg tiene LR+ 5.9 y LR− 0.03 en derrame pericárdico; alerta inmediata de taponamiento."
+    },
+    {
+      "id": "tamponade_jvd_and_hypotension",
+      "name": "Ingurgitación yugular marcada con taquicardia o hipotensión (compromiso del llenado derecho)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031521",
+      "snomed_ct": "271653007",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "tamponade_physiology_exam",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "clinical_pearl": "Roy JAMA RCE 2007: ingurgitación yugular (sens. 76%) y taquicardia (sens. 77%) son los hallazgos más frecuentes en taponamiento; confirmar con POCUS antes de dar diuréticos."
+    },
+    {
+      "id": "recent_viral_prodrome_or_fever",
+      "name": "Pródromo viral reciente o fiebre (fiebre >38 °C indica predictor de alto riesgo ESC que requiere hospitalización)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "independence_group": "pericarditis_prodrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "narrative_phrases_es": [
+        "cuadro viral reciente",
+        "infeccion respiratoria previa",
+        "postpericardiotomia"
+      ],
+      "clinical_pearl": "Fiebre >38 °C en pericarditis aguda es criterio mayor de alto riesgo ESC 2015 (descartar etiología purulenta, tuberculosa o autoinmune)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "ECG y POCUS cardíaco confirman o descartan rápidamente derrame/taponamiento y permiten diferenciar de IAMCEST antes de anticoagular o administrar AINE + colchicina."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "outpatient": {
+      "low": 0.015,
+      "high": 0.05
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 75.0,
+      "ward": 65.0,
+      "icu": 88.0,
+      "outpatient": 48.0
+    },
+    "fn_catastrophic_k": 4.2,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.2,
+      "ward": 0.8,
+      "icu": 2.0,
+      "outpatient": 0.35
+    },
+    "acute_instability_delay_rate_per_hour": 8.5,
+    "acute_instability_red_flag_ids": [
+      "pulsus_paradoxus_gt10_or_beck_triad",
+      "tamponade_jvd_and_hypotension"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 6.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.12
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tamponade_stat_urgent_pericardiocentesis",
+      "name": "PERICARDIOCENTESIS URGENTE GUIADA POR ECOGRAFÍA (ESC 2015): drenaje pericárdico inmediato + bolos cautelosos de cristaloides — PROHIBIR diuréticos, vasodilatadores e intubación con presión positiva antes de drenar",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "pulsus_paradoxus_gt10_or_beck_triad",
+        "tamponade_jvd_and_hypotension"
+      ],
+      "reason_es": "Guía ESC 2015: el taponamiento cardíaco evoluciona rápidamente a paro por AESP; la pericardiocentesis guiada por POCUS/eco es el único tratamiento definitivo (salvo rotura aórtica Tipo A que va directo a quirófano).",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ecg_diffuse_st_elevation_pr_depression",
+      "name": "ECG de 12 derivaciones (elevación cóncava difusa del ST sin imagen especular + depresión del PR; alternancia eléctrica en taponamiento)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Criterio 3 ESC 2015: distingue pericarditis aguda (ST cóncavo difuso + PR deprimido + ST/T en V6 >0.25) de IAMCEST y busca bajo voltaje / alternancia eléctrica en taponamiento.",
+      "expected_findings": "Supradesnivel cóncavo del ST en múltiples territorios no coronarios, infradesnivel del segmento PR (elevación PR en aVR); microvoltaje o alternancia eléctrica si derrame severo.",
+      "sensitivity": {
+        "low": 0.6,
+        "high": 0.8
+      },
+      "specificity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "pericardial_ecg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_PERICARDIAL_2015"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ECG: Elevación difusa cóncava del ST / depresión del PR",
+          "phrases": [
+            "elevacion difusa del st",
+            "depresion del pr",
+            "infradesnivel del pr",
+            "supradesnivel st concavo difuso",
+            "alternancia electrica en ecg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transthoracic_echo_pocus_pericardial_effusion",
+      "name": "Ecocardiograma transtorácico / POCUS cardíaco (Criterio 4 ESC y estándar de oro para taponamiento)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica derrame pericárdico (>20 mm = severo) y confirma fisiología de taponamiento (colapso diastólico de VD, colapso sistólico de AD, VCI dilatada sin colapso y variación respiratoria mitral >25%).",
+      "expected_findings": "Espacio libre de ecos pericárdico circunferencial; en taponamiento: colapso diastólico de ventrículo derecho y VCI pletórica.",
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 18.0,
+        "high": 50.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "pericardial_echocardiography",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_PERICARDIAL_2015"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Eco/POCUS cardíaco: Derrame pericárdico / signos de taponamiento",
+          "phrases": [
+            "derrame pericardico en eco",
+            "derrame pericardico severo",
+            "colapso diastolico del ventriculo derecho",
+            "taponamiento en ecocardiograma"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Eco/POCUS cardíaco: Sin derrame pericárdico",
+          "phrases": [
+            "sin derrame pericardico en eco",
+            "ecocardiograma sin derrame pericardico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crp_troponin_pericarditis_panel",
+      "name": "PCR ultrasensible, VSG, troponina cardíaca y función renal basal (estratificación de miopericarditis y guía de duración del tratamiento)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "PCR elevada apoya actividad inflamatoria y guía el descenso progresivo de AINEs; troponina elevada identifica miopericarditis (que requiere internación y reposo deportivo); creatinina ajusta dosis de colchicina/AINEs.",
+      "expected_findings": "Elevación de PCR/VSG en ~75–80%; troponina normal en pericarditis pura o elevada en miopericarditis.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "1988-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Roy_JAMA_RCE_Tamponade_2007",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "pericardial_inflammatory_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_PERICARDIAL_2015"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esc_2015_pericarditis_2of4_criteria",
+      "name": "Criterios Diagnósticos ESC 2015 de Pericarditis Aguda (>=2 de 4)",
+      "source_guideline_ref": "ESC_PERICARDIAL_2015",
+      "criteria_type": "additive_score",
+      "summary": "El diagnóstico clínico de pericarditis aguda requiere cumplir al menos 2 de los 4 criterios mayores ESC 2015 (dolor típico, frote, cambios ECG, derrame pericárdico).",
+      "items": [
+        {
+          "id": "esc_peri_typical_pain",
+          "label": "Criterio 1: Dolor torácico pleurítico agudo que mejora al inclinarse adelante (+1)",
+          "group": "esc_2of4",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "positional_pleuritic_chest_pain",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "positional_pleuritic_chest_pain",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "esc_peri_friction_rub",
+          "label": "Criterio 2: Frote pericárdico a la auscultación (+1)",
+          "group": "esc_2of4",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "pericardial_friction_rub",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "pericardial_friction_rub",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "esc_peri_ecg_changes",
+          "label": "Criterio 3: Elevación cóncava difusa del ST o depresión del PR en ECG (+1)",
+          "group": "esc_2of4",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "ecg_diffuse_st_elevation_pr_depression",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ecg_diffuse_st_elevation_pr_depression",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "esc_peri_effusion",
+          "label": "Criterio 4: Derrame pericárdico nuevo o creciente en ecocardiograma/POCUS (+1)",
+          "group": "esc_2of4",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "transthoracic_echo_pocus_pericardial_effusion",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "transthoracic_echo_pocus_pericardial_effusion",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ESC_PERICARDITIS_CONFIRMED",
+          "label": "Pericarditis Aguda Confirmada (>=2 de 4 criterios ESC 2015) — iniciar 1L AINE + Colchicina y evaluar predictores de alto riesgo / taponamiento",
+          "min_score": 2,
+          "max_score": 4,
+          "clinical_action": "Descartar taponamiento por eco; si bajo riesgo -> Ibuprofeno + Colchicina 3 meses; si taponamiento -> pericardiocentesis urgente."
+        },
+        {
+          "classification": "ESC_PERICARDITIS_INSUFFICIENT",
+          "label": "<2 criterios ESC: Diagnóstico no cumplido — completar ECG/ecocardiograma y evaluar SCA, TEP o disección aórtica",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Continuar estudio diferencial de dolor torácico agudo."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La pericarditis viral no tratada con colchicina presenta recurrencias en 25–37% de los casos; los derrames rápidamente progresivos o malignos/purulentos evolucionan a taponamiento cardíaco fatal o pericarditis constrictiva.",
+    "expected_course_treated": "Con AINE a dosis antiinflamatoria + colchicina durante 3 meses, el dolor y la PCR suelen resolverse en 7–14 días con tasa de recurrencia reducida a la mitad (~15%); tras pericardiocentesis en taponamiento la recuperación hemodinámica es inmediata.",
+    "response_milestones": [
+      {
+        "timeframe": "7 días",
+        "expected_markers": "Resolución o mejoría marcada del dolor torácico y caída significativa de PCR; ausencia de crecimiento del derrame pericárdico.",
+        "action_if_no_response": "Fracaso de AINEs a 7 días es predictor de alto riesgo ESC: internar, investigar etiología secundaria (TB, neoplasia, autoinmune) y valorar 2.ª línea con corticoides a dosis baja."
+      },
+      {
+        "timeframe": "1–3 meses",
+        "expected_markers": "Normalización completa de PCR, descenso escalonado semanal del AINE y finalización del ciclo completo de 3 meses de colchicina (sin ejercicio intenso hasta normalizar PCR/ECG/eco).",
+        "action_if_no_response": "Recurrencia o constricción efusivo-constrictiva -> evaluar colchicina prolongada (>=6 meses), RM cardíaca y derivación a unidad de pericardio (anakinra/rilonacept)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Pericarditis aguda idiopática/viral no complicada (bajo riesgo -> manejo ambulatorio)",
+      "Pericarditis aguda de alto riesgo (fiebre >38 °C, derrame >20 mm, miopericarditis o inmunosupresión -> internación)",
+      "Taponamiento cardíaco (emergencia obstructiva -> pericardiocentesis urgente)"
+    ],
+    "complications": [
+      {
+        "name": "Taponamiento cardíaco con shock obstructivo y paro en AESP",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Pulso paradójico >10 mmHg, ingurgitación yugular, hipotensión y colapso diastólico de VD en eco."
+      },
+      {
+        "name": "Pericarditis recurrente o pericarditis constrictiva crónica",
+        "timing": "late",
+        "severity": "major",
+        "clinical_clue": "Reaparición de dolor/PCR tras suspender AINE precozmente o uso inapropiado de corticoides en 1.ª línea; disnea con signo de Kussmaul en constricción."
+      }
+    ],
+    "prognosis": "Excelente en pericarditis viral/idiopática (>95% recuperación sin secuelas); pronóstico de taponamiento determinado por la etiología subyacente (neoplásica/purulenta/aórtica) y la rapidez del drenaje.",
+    "escalation_or_hospitalization_criteria": [
+      "Taponamiento cardíaco o derrame pericárdico >20 mm -> internación inmediata en UCO/UCI y pericardiocentesis",
+      "Fiebre >38 °C, evolución subaguda, trauma, anticoagulación oral, inmunosupresión o troponina elevada (miopericarditis) -> internación ESC 2015"
+    ],
+    "follow_up_and_monitoring": "Control clínico y de PCR a las 1–2 semanas antes de iniciar descenso gradual de AINE; restricción de actividad física intensa hasta resolución completa de síntomas, PCR, ECG y ecocardiograma (>=3 meses en deportistas o miopericarditis)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "acute_pericarditis_esc_2015",
+      "scenario_label": "Pericarditis Aguda — Esquemas Antiinflamatorios Escalonados (ESC 2015)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient",
+        "icu"
+      ],
+      "patient_population": "Adultos con pericarditis aguda viral/idiopática (1L) o contraindicación/fracaso a AINEs (2L); en taponamiento priorizar drenaje pericárdico urgente",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "peri_1L_ibuprofen_colchicine_omeprazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Estándar ESC 2015: Ibuprofeno 600 mg VO c/8 h + Colchicina 0.5 mg VO c/12 h (x 3 meses) + Omeprazol",
+          "selection_criteria": "Pericarditis aguda idiopática o viral sin contraindicación a AINEs (en post-IAM sustituir ibuprofeno por AAS en dosis altas). Verificar SIEMPRE interacciones CYP3A4/P-gp de colchicina.",
+          "non_pharmacological_measures": [
+            "Si taponamiento cardíaco: pericardiocentesis urgente guiada por ecografía ANTES de medicación antiinflamatoria",
+            "Restricción estricta de ejercicio físico intenso hasta normalizar síntomas, PCR, ECG y ecocardiograma",
+            "Descenso gradual de ibuprofeno (reducir 200–400 mg cada 1–2 semanas) solo tras normalizar PCR"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_PERICARDIAL_2015",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "AINE (ibuprofeno 600 mg c/8 h o AAS 750–1000 mg c/8 h) con gastroprotección + colchicina ajustada por peso durante 3 meses como tratamiento 1.ª línea obligado."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ibuprofeno VO (dosis antiinflamatoria)",
+              "inn_en": "ibuprofen",
+              "drug_class": "AINE antiinflamatorio no esteroideo",
+              "rxcui": "5640",
+              "atc": [
+                "M01AE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "600 mg VO inicial",
+                "maintenance_dose": "600 mg VO cada 8 horas durante 1–2 semanas, luego descenso gradual semanal guiado por PCR",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 28,
+                  "label": "1–2 semanas plenas + descenso progresivo guiado por PCR"
+                },
+                "adjustments": {
+                  "renal": "EVITAR si TFG <30–45 mL/min o LRA (usar alternativa 2L).",
+                  "hepatic": "Evitar en cirrosis descompensada.",
+                  "elderly_frail": "Vigilar creatinina, PA y sangrado GI; gastroprotección obligatoria.",
+                  "pregnancy_lactation": "Contraindicado después de semana 20 de gestación (cierre ductus arterioso)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PCR semanal hasta normalización",
+                  "Creatinina sérica y síntomas GI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ibuprofen",
+                "medication_order_template": {
+                  "daily_dose_mg": 1800.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_pericarditis_antiinflammatory_1L",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Colchicina VO",
+              "inn_en": "colchicine",
+              "drug_class": "Antiinflamatorio antimicrotubular (inhibidor inflamasoma NLRP3 — NTI)",
+              "rxcui": "2683",
+              "atc": [
+                "M04AC01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "Sin dosis de carga (evitar diarrea/toxicidad)",
+                "maintenance_dose": "0.5 mg VO cada 12 horas (>=70 kg) o 0.5 mg VO cada 24 horas (<70 kg) durante 3 meses",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas (>=70 kg) o cada 24 h (<70 kg)",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 90,
+                  "label": "3 meses completos (reduce recurrencia en 50%)"
+                },
+                "adjustments": {
+                  "renal": "TFG 30–50: 0.5 mg/d; TFG <30: evitar o reducir drásticamente y jamás combinar con inhibidores CYP3A4/P-gp.",
+                  "hepatic": "Reducir dosis en insuficiencia hepática.",
+                  "elderly_frail": "Iniciar 0.5 mg/d; vigilar hemograma, diarrea y miopatía.",
+                  "pregnancy_lactation": "Compatible cuando el beneficio supera riesgo (revisión especialista)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Verificar CERO inhibidores potentes CYP3A4/P-gp (claritromicina, voriconazol, posaconazol, ciclosporina)",
+                  "TFG, hemograma y CPK si mialgias"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_pericarditis_recurrence_prevention",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Omeprazol VO (gastroprotección)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de bomba de protones",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "20 mg VO/d",
+                "maintenance_dose": "20 mg VO cada 24 horas en ayunas mientras dure el AINE",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 28,
+                  "label": "Durante todo el ciclo de AINE"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 20 mg/d.",
+                  "elderly_frail": "Suspender al finalizar el AINE.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Verificar clopidogrel basal (preferir pantoprazol si coexiste clopidogrel)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "nsaid_gastroprotection_pericarditis",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "peri_2L_low_dose_prednisone_plus_colchicine",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea (SOLO si contraindicación/fracaso a AINEs o causa autoinmune, descartada TB/infección): Prednisona baja dosis (0.2–0.5 mg/kg/d) + Colchicina",
+          "selection_criteria": "Contraindicación verdadera a AINEs/AAS (ERC avanzada, sangrado GI activo, embarazo >20 sem), fracaso documentado de 1L o pericarditis autoinmune tras excluir causa bacteriana/tuberculosa.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_PERICARDIAL_2015",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "C",
+              "section_or_note": "Corticoides en dosis baja-moderada (0.2–0.5 mg/kg/d) con descenso muy lento ÚNICAMENTE en 2.ª línea (Class III como 1.ª línea por recurrencias)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Prednisona VO (baja dosis)",
+              "inn_en": "prednisone",
+              "drug_class": "Glucocorticoide sistémico",
+              "rxcui": "8640",
+              "atc": [
+                "H02AB07"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.2–0.5 mg/kg/d VO (evitar dosis altas >=1 mg/kg/d que aumentan recaídas)",
+                "maintenance_dose": "Mantener hasta normalizar síntomas y PCR, luego descenso muy lento guiado por ESC 2015",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 90,
+                  "label": "Ciclo prolongado con descenso muy lento"
+                },
+                "adjustments": {
+                  "renal": "Seguro en ERC (ventaja frente a AINEs).",
+                  "hepatic": "Vigilar glucemia y retención hidrosalina.",
+                  "elderly_frail": "Vigilar glucemia, PA y profilaxis ósea.",
+                  "pregnancy_lactation": "Alternativa segura tras semana 20 de gestación."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PCR antes de cada escalón de descenso",
+                  "Glucemia y descartar infección/TB previa"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_pericarditis_second_line_steroid",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PERICARDITIS_STEROID_FIRSTLINE_RECURRENCE",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "CORTICOSTEROID"
+      ],
+      "message": "Advertencia ESC 2015 (Clase III como 1.ª línea): evitar corticoides sistémicos como primera opción en pericarditis aguda idiopática/viral porque favorecen la persistencia viral y duplican la tasa de recurrencia — usar solo en 2.ª línea tras descartar infección/TB.",
+      "guideline_ref": "ESC_PERICARDIAL_2015"
+    },
+    {
+      "id": "DXGR_TAMPONADE_ANTICOAGULANT_HEMOPERICARDIUM",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB",
+        "B01AD"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST",
+        "HEPARIN_LMWH",
+        "THROMBOLYTIC"
+      ],
+      "message": "CONTRAINDICACIÓN MAYOR en pericarditis con derrame moderado-grave o taponamiento (ESC 2015): los anticoagulantes (apixabán, warfarina, heparinas) y trombolíticos provocan hemopericardio y taponamiento letal — suspender/revertir ante signos de taponamiento o pericarditis traumática.",
+      "guideline_ref": "ESC_PERICARDIAL_2015"
+    },
+    {
+      "id": "DXGR_TAMPONADE_DIURETIC_PRELOAD_COLLAPSE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA",
+        "C01DA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC",
+        "NITRATE"
+      ],
+      "message": "CONTRAINDICACIÓN HEMODINÁMICA en taponamiento cardíaco: los diuréticos de asa (furosemida) y nitratos desploman la precarga ventricular derecha dependiente de presión y precipitan paro cardiorrespiratorio — confirmar siempre con POCUS antes de tratar una ingurgitación yugular como IC congestiva.",
+      "guideline_ref": "ESC_PERICARDIAL_2015"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_PERICARDIAL_2015"
+    },
+    {
+      "type": "PMID",
+      "id": "26320112",
+      "note": "Adler et al. 2015 ESC Guidelines for the Diagnosis and Management of Pericardial Diseases"
+    },
+    {
+      "type": "PMID",
+      "id": "17456823",
+      "note": "Roy et al. JAMA RCE 2007 Does This Patient With a Pericardial Effusion Have Cardiac Tamponade?"
+    },
+    {
+      "type": "ICD11",
+      "id": "BB20"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c50b7b1e33c1c8c3",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

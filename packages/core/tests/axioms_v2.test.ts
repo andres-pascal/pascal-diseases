@@ -1624,45 +1624,45 @@ describe("@pascal-dx/core v2.5.0 — Offline Spanish Clinical Narrative Parser (
 });
 
 describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, ICD-11 Shards & Tier-2 Essential ATC)", () => {
-  it("A66: Zero-Code Data-Driven Narrative Scaling parses Disease #16 declarative phrases, NegEx & numeric test without editing narrative.ts", () => {
+  it("A66: Zero-Code Data-Driven Narrative Scaling parses Synthetic Disease declarative phrases, NegEx & numeric test without editing narrative.ts", () => {
     const base = structuredClone(DEFAULT_CUBE_V2) as unknown as Record<string, unknown>;
     const diseases = base.diseases as Record<string, Record<string, unknown>>;
     const synth = structuredClone(diseases.acute_ischemic_stroke) as Record<string, unknown>;
-    synth.id = "synth_acute_cholecystitis";
-    synth.name_es = "Colecistitis Aguda (Sintética)";
+    synth.id = "synth_hypocalcemia_tetany";
+    synth.name_es = "Hipocalcemia Aguda con Tetania (Sintética)";
     const findings = synth.signs_and_symptoms as Array<Record<string, unknown>>;
     findings[0] = {
       ...findings[0],
-      id: "murphy_sign_positive",
-      name: "Signo de Murphy positivo",
-      narrative_phrases_es: ["signo de murphy positivo", "dolor en hipocondrio derecho"],
-      narrative_intrinsic_absent_es: ["murphy negativo"],
+      id: "trousseau_sign_positive",
+      name: "Signo de Trousseau positivo",
+      narrative_phrases_es: ["signo de trousseau positivo", "espasmo carpopedal"],
+      narrative_intrinsic_absent_es: ["trousseau negativo"],
     };
     const tests = synth.hypothesis_validation_tests as Array<Record<string, unknown>>;
     tests[0] = {
       ...tests[0],
-      id: "synth_alk_phos_u_l",
-      name: "Fosfatasa alcalina sérica",
-      narrative_numeric_prefixes: [{ label_es: "Fosfatasa alcalina", unit: " U/L", prefix_re: "fosfatasa\\s+alcalina", min: 10, max: 5000 }],
+      id: "synth_ionized_ca_mmol",
+      name: "Calcio iónico sérico",
+      narrative_numeric_prefixes: [{ label_es: "Calcio iónico", unit: " mmol/L", prefix_re: "calcio\\s+ionico", min: 0.2, max: 3.0 }],
       narrative_qualitative_rules: [
-        { value: "positive", label_es: "Eco vesicular positiva", phrases: ["litiasis vesicular con pared engrosada"] },
+        { value: "positive", label_es: "ECG: QT prolongado por hipocalcemia", phrases: ["qt prolongado severo por hipocalcemia"] },
       ],
     };
-    diseases.synth_acute_cholecystitis = synth;
+    diseases.synth_hypocalcemia_tetany = synth;
     const extCube = base as unknown as DiseaseCubeV2;
 
     const pPos = parseClinicalNarrative(
-      "Mujer de 52 años con dolor en hipocondrio derecho, signo de Murphy positivo y fosfatasa alcalina 420.",
+      "Mujer de 52 años con espasmo carpopedal, signo de Trousseau positivo y calcio iónico 0.72.",
       extCube,
     );
-    assert.equal(pPos.concept_findings.murphy_sign_positive, "present");
-    assert.equal(pPos.concept_tests.synth_alk_phos_u_l, 420);
+    assert.equal(pPos.concept_findings.trousseau_sign_positive, "present");
+    assert.equal(pPos.concept_tests.synth_ionized_ca_mmol, 0.72);
 
-    const pNeg = parseClinicalNarrative("Paciente sin signo de Murphy positivo.", extCube);
-    assert.equal(pNeg.concept_findings.murphy_sign_positive, "absent");
+    const pNeg = parseClinicalNarrative("Paciente sin signo de Trousseau positivo.", extCube);
+    assert.equal(pNeg.concept_findings.trousseau_sign_positive, "absent");
 
-    const pIntr = parseClinicalNarrative("Abdomen blando, Murphy negativo.", extCube);
-    assert.equal(pIntr.concept_findings.murphy_sign_positive, "absent");
+    const pIntr = parseClinicalNarrative("Examen neuromuscular normal, Trousseau negativo.", extCube);
+    assert.equal(pIntr.concept_findings.trousseau_sign_positive, "absent");
   });
 
   it("A67: Zero-Drift Engine-Core Sharding Parity (<1e-12 & identical SHA-256) + createShardedCubeStore lazy hydration", async () => {
@@ -1956,8 +1956,8 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok(exAki.mandatory_stat_actions.some((sa) => sa.id === "aki_stat_ecg_hyperkalemia_and_stop_nephrotoxins"));
   });
 
-  it("A73: Ola 1B Full Closure (v3.0) — 25/25 L4, 75+ vignettes, 9 shards & zero-code Enfermedad Actual E2E across Ola 1B", () => {
-    assert.equal(Object.keys(DS).length, 25);
+  it("A73: Ola 1B Full Closure (v3.0) — >=25 L4, >=75 vignettes, 9 shards & zero-code Enfermedad Actual E2E across Ola 1B", () => {
+    assert.ok(Object.keys(DS).length >= 25);
     const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
     assert.ok(vFile.vignettes.length >= 75);
 
@@ -1994,5 +1994,194 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     );
     assert.equal(pAki.concept_findings.oliguria_or_anuria_lt_0_5_ml_kg_h, "present");
     assert.equal(pAki.concept_tests.serum_creatinine_kdigo_rise, 4.6);
+  });
+
+  it("A74: Ola 2A Acute Aortic Dissection — ADD-RS No-Imputation [1,2], CTA confirms, STAT anti-impulse & Apixaban/Thrombolytic/Vasodilator contraindications", () => {
+    const addrsUnk = evaluateDiagnosticCriteria(DS.acute_aortic_dissection, "acc_aha_add_rs_score", {
+      addrs_high_risk_condition: "false",
+      addrs_high_risk_pain: "true",
+      addrs_high_risk_exam: "unknown",
+    });
+    assert.deepEqual(addrsUnk.score_interval, { low: 1, high: 2 });
+
+    const exAortic = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { abrupt_tearing_chest_back_pain: "present", pulse_or_sbp_differential_gt20: "present" },
+      conceptTests: { cta_aorta_dissection: "positive" },
+      baselineDrugIds: ["apixaban", "amlodipine"],
+    });
+    const aorticRow = exAortic.active_hypotheses.find((h) => h.disease_id === "acute_aortic_dissection");
+    assert.equal(aorticRow?.decision, "RULED_IN_TREAT");
+    assert.ok(exAortic.mandatory_stat_actions.some((sa) => sa.id === "aortic_stat_anti_impulse_and_ct_surgery"));
+    assert.ok(aorticRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_AORTIC_ANTICOAGULANT_CONTRAINDICATED"));
+    assert.ok(aorticRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_AORTIC_VASODILATOR_BEFORE_BB"));
+
+    const aorticTpa = compileTreatmentLineForPascalRx(
+      DS.acute_aortic_dissection,
+      "acute_aortic_dissection_anti_impulse_2022",
+      "aortic_1L_beta_blocker_plus_fentanyl",
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "alteplase",
+            atc: ["B01AD02"],
+            daily_dose_mg: 90,
+            route: "iv",
+            infusion_mode: "extended",
+            therapy_status: "new_start",
+            days_on_therapy: 1,
+            loading_dose_given: true,
+            indication: "Suspected STEMI",
+            indication_criticality: 95,
+            relapse_daily_hazard: 0.05,
+          },
+        ],
+      },
+    );
+    assert.ok(aorticTpa.disease_drug_alerts.some((a) => a.id === "DXGR_AORTIC_THROMBOLYTIC_CONTRAINDICATED"));
+  });
+
+  it("A75: Ola 2A Tension Pneumothorax — STAT decompression lane BEFORE CXR & POCUS Lung US supersedes negative supine CXR (0.0 drift)", () => {
+    const ptxSup = evaluateHypothesisV2(
+      DS.tension_pneumothorax,
+      "emergency",
+      { portable_supine_cxr_pneumothorax: "negative", pocus_lung_ultrasound_pneumothorax: "positive" },
+      { findingResults: { absent_unilateral_breath_sounds: "present", pneumothorax_obstructive_shock_hypoxemia: "present" } },
+    );
+    const ptxUsOnly = evaluateHypothesisV2(
+      DS.tension_pneumothorax,
+      "emergency",
+      { pocus_lung_ultrasound_pneumothorax: "positive" },
+      { findingResults: { absent_unilateral_breath_sounds: "present", pneumothorax_obstructive_shock_hypoxemia: "present" } },
+    );
+    assert.equal(ptxSup.decision, "RULED_IN_TREAT");
+    assert.ok(Math.abs(ptxSup.posterior_mid - ptxUsOnly.posterior_mid) < 1e-12);
+
+    const exPtx = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { absent_unilateral_breath_sounds: "present", pneumothorax_obstructive_shock_hypoxemia: "present" },
+      bedsideVitals: { sbp_mmhg: 78, spo2_pct: 84, hr_bpm: 134 },
+    });
+    assert.ok(exPtx.mandatory_stat_actions.some((sa) => sa.id === "tension_ptx_stat_needle_finger_decompression"));
+  });
+
+  it("A76: Ola 2A Pericarditis & Tamponade — ESC 2-of-4, STAT pericardiocentesis & Tier-2 Colchicine+Clarithromycin CONTRAINDICATED + Furosemide/Apixaban blocks", () => {
+    const periCrit = evaluateDiagnosticCriteria(DS.acute_pericarditis_tamponade, "esc_2015_pericarditis_2of4_criteria", {
+      esc_peri_typical_pain: "true",
+      esc_peri_friction_rub: "true",
+      esc_peri_ecg_changes: "unknown",
+      esc_peri_effusion: "unknown",
+    });
+    assert.deepEqual(periCrit.score_interval, { low: 2, high: 4 });
+    assert.ok(periCrit.matched_classifications.includes("ESC_PERICARDITIS_CONFIRMED"));
+
+    const exTamp = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { pulsus_paradoxus_gt10_or_beck_triad: "present", tamponade_jvd_and_hypotension: "present" },
+      conceptTests: { transthoracic_echo_pocus_pericardial_effusion: "positive" },
+      baselineDrugIds: ["clarithromycin", "furosemide", "apixaban"],
+    });
+    const tampRow = exTamp.active_hypotheses.find((h) => h.disease_id === "acute_pericarditis_tamponade");
+    assert.ok(exTamp.mandatory_stat_actions.some((sa) => sa.id === "tamponade_stat_urgent_pericardiocentesis"));
+    assert.ok(tampRow?.rx_coupling.alerts.some((a) => a.id === "GR_CLASS_COLCHICINE_STRONG_3A4_PGP" && a.resolution_tier === "atc_class_fallback"));
+    assert.ok(tampRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_TAMPONADE_DIURETIC_PRELOAD_COLLAPSE"));
+    assert.ok(tampRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_TAMPONADE_ANTICOAGULANT_HEMOPERICARDIUM"));
+  });
+
+  it("A77: Ola 2A Biliary TG18 + Bologna SBO — Reynolds pentad STAT ERCP; SBO CT supersedes plain X-ray (0.0 drift) + strangulation STAT laparotomy", () => {
+    const exChol = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: {
+        murphy_sign_ruq_tenderness: "present",
+        jaundice_cholestasis_charcot: "present",
+        reynolds_pentad_shock_confusion: "present",
+      },
+      conceptTests: { ruq_biliary_ultrasound: "positive" },
+    });
+    assert.ok(exChol.mandatory_stat_actions.some((sa) => sa.id === "cholangitis_stat_biliary_decompression_ercp"));
+
+    const sboSup = evaluateHypothesisV2(
+      DS.acute_bowel_obstruction,
+      "emergency",
+      { plain_abdominal_xray_sbo: "negative", ct_abdomen_contrast_sbo: "positive" },
+      {
+        findingResults: {
+          abdominal_distension_sbo: "present",
+          bilious_or_feculent_vomiting_obstipation: "present",
+          prior_abdominal_surgery_or_hernia: "present",
+        },
+      },
+    );
+    const sboCtOnly = evaluateHypothesisV2(
+      DS.acute_bowel_obstruction,
+      "emergency",
+      { ct_abdomen_contrast_sbo: "positive" },
+      {
+        findingResults: {
+          abdominal_distension_sbo: "present",
+          bilious_or_feculent_vomiting_obstipation: "present",
+          prior_abdominal_surgery_or_hernia: "present",
+        },
+      },
+    );
+    assert.equal(sboSup.decision, "RULED_IN_TREAT");
+    assert.ok(Math.abs(sboSup.posterior_mid - sboCtOnly.posterior_mid) < 1e-12);
+
+    const exSbo = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { abdominal_distension_sbo: "present", sbo_strangulation_peritonitis_red_flag: "present" },
+      conceptTests: { ct_abdomen_contrast_sbo: "positive" },
+    });
+    assert.ok(exSbo.mandatory_stat_actions.some((sa) => sa.id === "sbo_stat_emergency_laparotomy_strangulation"));
+  });
+
+  it("A78: Ola 2A & Master Nosology Closure (v3.1) — 30/30 L4, 90+ vignettes, Master Index >=1200/26ch & zero-code Enfermedad Actual E2E", () => {
+    assert.equal(Object.keys(DS).length, 30);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 90);
+
+    const nosoPath = path.join(ROOT, "data", "catalog", "nosology_master_index_v3.json");
+    const noso = JSON.parse(fs.readFileSync(nosoPath, "utf-8")) as {
+      summary: { total_target_entities: number; l4_verified_count: number; icd11_chapters_mapped: number };
+      entities: Array<{ id: string; status: string }>;
+    };
+    assert.ok(noso.entities.length >= 1200);
+    assert.equal(noso.summary.icd11_chapters_mapped, 26);
+    assert.equal(noso.summary.l4_verified_count, 30);
+
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.equal(mfRaw.nosology_coverage?.l4_verified_count, 30);
+    assert.equal(mfRaw.nosology_coverage?.total_target_entities, noso.entities.length);
+
+    // Zero-code Enfermedad Actual parsing on all 5 brand-new Ola 2A diseases!
+    const pAortic = parseClinicalNarrative(
+      "Varón de 64 años con dolor torácico desgarrante súbito interescapular, asimetría de pulsos, flap intimal en angioTC; toma apixabán.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pAortic.concept_findings.abrupt_tearing_chest_back_pain, "present");
+    assert.equal(pAortic.concept_findings.pulse_or_sbp_differential_gt20, "present");
+    assert.equal(pAortic.concept_tests.cta_aorta_dissection, "positive");
+    assert.deepEqual(pAortic.baseline_drug_ids, ["apixaban"]);
+
+    const pBiliary = parseClinicalNarrative(
+      "Mujer de 56 años con dolor en hipocondrio derecho, signo de Murphy positivo, ictericia y pared vesicular engrosada.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pBiliary.concept_findings.murphy_sign_ruq_tenderness, "present");
+    assert.equal(pBiliary.concept_findings.jaundice_cholestasis_charcot, "present");
+    assert.equal(pBiliary.concept_tests.ruq_biliary_ultrasound, "positive");
+
+    const pPeri = parseClinicalNarrative(
+      "Varón de 34 años con dolor que mejora al inclinarse hacia adelante, frote pericárdico, elevación difusa del ST; toma claritromicina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pPeri.concept_findings.positional_pleuritic_chest_pain, "present");
+    assert.equal(pPeri.concept_findings.pericardial_friction_rub, "present");
+    assert.equal(pPeri.concept_tests.ecg_diffuse_st_elevation_pr_depression, "positive");
+
+    const pSbo = parseClinicalNarrative(
+      "Mujer de 68 años con cirugía abdominal previa, distensión abdominal, vómitos fecaloideos y punto de transición en TC.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pSbo.concept_findings.prior_abdominal_surgery_or_hernia, "present");
+    assert.equal(pSbo.concept_findings.abdominal_distension_sbo, "present");
+    assert.equal(pSbo.concept_findings.bilious_or_feculent_vomiting_obstipation, "present");
+    assert.equal(pSbo.concept_tests.ct_abdomen_contrast_sbo, "positive");
   });
 });
