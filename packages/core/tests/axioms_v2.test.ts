@@ -2370,4 +2370,83 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     );
     assert.ok(vtVerap.disease_drug_alerts.some((a) => a.id === "DXGR_VT_NON_DHP_CCB_VERAPAMIL_CONTRAINDICATED"));
   });
+
+  it("A83: Ola 2E-2 Closure — Cap. 15 shard (Septic Arthritis WBC 120k + Steroid block), FN RAN 80 STAT, SAH Phenytoin/Apixaban & Organophosphate STAT", () => {
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok("15" in mfRaw.chapters);
+
+    const saSteroid = compileTreatmentLineForPascalRx(
+      DS.septic_arthritis,
+      "septic_arthritis_empiric_iv_and_drainage",
+      "sa_1L_vancomycin_plus_ceftriaxone_and_drainage",
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "prednisone",
+            atc: ["H02AB07"],
+            daily_dose_mg: 40,
+            route: "oral",
+            infusion_mode: "bolus",
+            therapy_status: "new_start",
+            days_on_therapy: 1,
+            loading_dose_given: false,
+            indication: "Joint pain",
+            indication_criticality: 20,
+            relapse_daily_hazard: 0.01,
+          },
+        ],
+      },
+    );
+    assert.ok(saSteroid.disease_drug_alerts.some((a) => a.id === "DXGR_SA_CORTICOSTEROIDS_DESTRUCTION_CONTRAINDICATED"));
+
+    const exSah = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_thunderclap_headache: "present", sah_neck_stiffness_photophobia_vomiting: "present" },
+      conceptTests: { ct_head_noncontrast_sah_6h: "positive" },
+      baselineDrugIds: ["phenytoin", "apixaban"],
+    });
+    const sahRow = exSah.active_hypotheses.find((h) => h.disease_id === "subarachnoid_hemorrhage");
+    assert.ok(sahRow && (sahRow.decision === "RULED_IN_TREAT" || sahRow.decision === "EMPIRIC_TREAT_AND_TEST"));
+    assert.ok(sahRow.rx_coupling.alerts.some((a) => a.id === "DXGR_SAH_PHENYTOIN_CYP3A4_NIMODIPINE_CONTRAINDICATED"));
+    assert.ok(sahRow.rx_coupling.alerts.some((a) => a.id === "DXGR_SAH_ANTICOAGULANTS_THROMBOLYTICS_CONTRAINDICATED"));
+  });
+
+  it("A84: FULL OLA 2 CLOSURE (v3.5) — >=63 L4, >=189 vignettes, >=13 ICD-11 shards, <40% core & Zero-Code Enfermedad Actual E2E across Ola 2E", () => {
+    assert.ok(Object.keys(DS).length >= 63);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 189);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(Object.keys(mfRaw.chapters).length >= 13);
+    assert.ok(mfRaw.compression_ratio < 0.4);
+    assert.equal(mfRaw.nosology_coverage?.l4_verified_count, Object.keys(DS).length);
+
+    const pSah = parseClinicalNarrative(
+      "Mujer de 51 años con cefalea en trueno súbita, rigidez de nuca y sangre en cisternas basales en TC; toma apixabán y fenitoína.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pSah.concept_findings.concept_thunderclap_headache, "present");
+    assert.equal(pSah.concept_tests.ct_head_noncontrast_sah_6h, "positive");
+    assert.deepEqual(pSah.baseline_drug_ids, ["apixaban", "phenytoin"]);
+
+    const pFn = parseClinicalNarrative(
+      "Varón de 60 años en quimioterapia hace 10 días con fiebre 38.9 °C y RAN de 120.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pFn.concept_findings.fn_recent_cytotoxic_chemo_or_hematologic_malignancy, "present");
+    assert.equal(pFn.concept_tests.neutrophil_count_anc_per_ul, 120);
+
+    const pSa = parseClinicalNarrative(
+      "Paciente con artritis séptica, rodilla hinchada caliente y muy dolorosa, y leucocitos sinoviales de 110000.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pSa.concept_findings.sa_acute_monoarticular_pain_swelling_warmth, "present");
+    assert.equal(pSa.concept_tests.synovial_fluid_wbc_count_per_ul, 110000);
+
+    const pOp = parseClinicalNarrative(
+      "Trabajador rural con intoxicación por organofosforados, broncorrea profusa y bradicardia, sialorrea diaforesis y miosis puntiforme.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pOp.concept_findings.op_killer_bs_bronchorrhea_bronchospasm_bradycardia, "present");
+    assert.equal(pOp.concept_findings.op_dumbels_miosis_salivation_diaphoresis_diarrhea, "present");
+  });
 });

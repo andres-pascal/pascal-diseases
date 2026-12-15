@@ -1,0 +1,796 @@
+{
+  "id": "febrile_neutropenia",
+  "name_es": "Neutropenia Febril Oncológica",
+  "name_en": "Oncologic Febrile Neutropenia (IDSA 2011)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "4B00.0",
+      "title_es": "Neutropenia (neutropenia febril oncológica, postcoordinada con MG26)",
+      "title_en": "Neutropenia (Febrile neutropenia)",
+      "chapter_code": "04",
+      "chapter_name_es": "Enfermedades del sistema inmunitario",
+      "foundation_uri": "http://id.who.int/icd/entity/1500917400"
+    },
+    "cross_maps": {
+      "icd10": [
+        "D70.1",
+        "D70.9"
+      ],
+      "snomed_ct": [
+        "409089005"
+      ],
+      "mondo": [
+        "MONDO:0001056"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D057886"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Neutropenia febril",
+      "Fiebre neutropénica",
+      "Sepsis neutropénica post-quimioterapia"
+    ],
+    "synonyms_en": [
+      "Febrile neutropenia",
+      "Neutropenic fever",
+      "Neutropenic sepsis"
+    ],
+    "specialties": [
+      "Hematología",
+      "Oncología",
+      "Infectología",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Hematológico / Inmunitario / Infeccioso"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia infectológica-oncológica absoluta definida por la Guía IDSA (Freifeld et al.) por: 1) Temperatura oral única >=38.3 °C (o >=38.0 °C sostenida >=1 hora); Y 2) Recuento Absoluto de Neutrófilos (RAN) <500 células/µL (o <1000 con caída esperada <500 en 48 h). REGLA DE ORO TIEMPO-CRÍTICA: iniciar MONOTERAPIA BETALACTÁMICA ANTIPSEUDOMÓNICA IV DENTRO DE LOS PRIMEROS 60 MINUTOS (Cefepima 2 g c/8 h, Meropenem 1 g c/8 h o Piperacilina-Tazobactam 4.5 g c/6 h) tras extraer 2 sets de hemocultivos (periférico + catéter venoso central)! NO añadir Vancomicina empírica de rutina salvo indicaciones específicas IDSA (inestabilidad hemodinámica/sepsis, sospecha de infección de catéter, neumonía, celulitis/piel, mucositis severa o colonización SARM). Estratificar riesgo con Score MASCC (>=21 bajo riesgo vs <21 alto riesgo hospitalario). PROHIBIDOS el tacto rectal/enemas/termómetros rectales (sepsis perianal necrotizante) y los AINEs (enmascaran fiebre y agravan hemorragia/LRA)!",
+    "fisiopatologia_esencial": "La aplasia medular post-quimioterapia (nadir 7–14 días) junto a mucositis intestinal permite translocación rápida de bacilos gramnegativos (incluyendo Pseudomonas aeruginosa!) y cocos grampositivos; la ausencia de neutrófilos suprime el pus, el eritema franco y los infiltrados pulmonares iniciales.",
+    "epidemiologia_clave": "Ocurre en 10–50% de tumores sólidos y >80% de leucemias agudas/trasplante alogénico; cada hora de demora en el antibiótico antipseudomónico dispara la mortalidad por shock séptico por Pseudomonas.",
+    "factores_de_riesgo": [
+      "Quimioterapia citotóxica reciente (típicamente días 7–14 post-ciclo), leucemia aguda, linfoma o trasplante de progenitores hematopoyéticos",
+      "Neutropenia profunda (<100/µL) y prolongada (>7 días), catéter venoso central (Port-a-Cath/PICC) y mucositis digestiva"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "IDSA (1A): JAMÁS esperar el resultado del hemograma para administrar la 1.ª dosis de Cefepima/Meropenem IV si un paciente con quimioterapia reciente (<14 días) llega con fiebre >=38.3 °C y mal estado general!",
+      "En neutropenia profunda los signos inflamatorios clásicos (pus, fluctuación, piuria o infiltrado en Rx de tórax) pueden estar AUSENTES: buscar dolor perianal (solo inspección externa!), sensibilidad del túnel del catéter y tiflitis (enterocolitis neutropénica en FID).",
+      "Si el paciente requiere Vancomicina IV adicional, preferir CEFEPIMA o MEROPENEM como socio antipseudomónico en lugar de Piperacilina-Tazobactam (menor riesgo de LRA sinérgica!)."
+    ],
+    "trampas_diagnosticas": [
+      "PROHIBIDO realizar tacto rectal, colocar enemas, supositorios ni termómetros rectales en un paciente neutropénico (rompe la barrera mucosa y precipita bacteriemia fulminante por gramnegativos/anaerobios!).",
+      "Si la fiebre persiste >4–7 días pese a antibióticos de amplio espectro en neutropenia prolongada -> sospechar Aspergilosis Pulmonar Invasiva / micosis invasiva (TC tórax alta resolución + Galactomanano + antifúngico empírico!).",
+      "No dar AINEs ni paracetamol previo a evaluar la curva térmica sin haber iniciado ya cobertura antipseudomónica."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Shock séptico (complicación directa fulminante de la neutropenia febril)",
+        "distinguishing_clue": "Añadir Vancomicina + reanimación Hour-1 + vasopresores si hipotensión/lactato elevado."
+      },
+      {
+        "disease_id": "invasive_pulmonary_aspergillosis",
+        "icd11_code": "1F20.0",
+        "name_es": "Aspergilosis pulmonar invasiva (causa clave de fiebre neutropénica persistente >96 h)",
+        "distinguishing_clue": "Fiebre refractaria a antibióticos >=4 d + TC con signo del halo / galactomanano."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "fn_fever_ge_38_3_in_oncology_chemo_patient",
+      "name": "Fiebre >=38.3 °C única (o >=38.0 °C por >=1 h) en paciente oncológico con quimioterapia reciente (7–14 días) o aplasia medular",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "fn_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "narrative_phrases_es": [
+        "neutropenia febril",
+        "fiebre tras quimioterapia",
+        "fiebre en paciente neutropenico",
+        "aplasia medular febril"
+      ],
+      "clinical_pearl": "Dispara de inmediato el reloj de 60 minutos para antibiótico antipseudomónico IV!"
+    },
+    {
+      "id": "fn_recent_cytotoxic_chemo_or_hematologic_malignancy",
+      "name": "Quimioterapia citotóxica reciente (últimos 7–21 días), leucemia aguda, mielodisplasia o trasplante hematopoyético",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001875",
+      "snomed_ct": "409089005",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "fn_chemo_host",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "narrative_phrases_es": [
+        "quimioterapia hace 10 dias",
+        "leucemia aguda en quimioterapia",
+        "nadir post quimioterapia"
+      ],
+      "clinical_pearl": "Identifica al huésped de alto riesgo desde el triaje."
+    },
+    {
+      "id": "fn_mucositis_cvc_site_or_typhlitis_perianal_pain",
+      "name": "Mucositis oral/digestiva severa, eritema/dolor en sitio de catéter venoso central, dolor perianal o en FID (tiflitis)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000155",
+      "snomed_ct": "409089005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "fn_subtle_foci",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "narrative_phrases_es": [
+        "mucositis severa febril",
+        "dolor en cateter port a cath",
+        "enterocolitis neutropenica"
+      ],
+      "clinical_pearl": "Indica añadir Vancomicina IV (catéter/mucositis grave) o cobertura anaerobia (tiflitis/dolor perianal — jamás hacer tacto rectal!)."
+    },
+    {
+      "id": "fn_septic_instability_rigors_hypotension_tachypnea",
+      "name": "Escalofríos intensos, hipotensión, taquicardia extrema, taquipnea o confusión (alto riesgo MASCC <21 / shock neutropénico)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "76571007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "fn_shock_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "narrative_phrases_es": [
+        "shock septico neutropenico",
+        "neutropenia febril inestable"
+      ],
+      "clinical_pearl": "Exige Meropenem + Vancomicina IV <60 min + UCI."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "IDSA (1A): puerta-antibiótico antipseudomónico IV <60 minutos salva vidas; no esperar cultivos ni retrasar en inestabilidad."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 97.0,
+      "ward": 96.0,
+      "icu": 98.0
+    },
+    "fn_catastrophic_k": 5.5,
+    "fp_catastrophic_k": 1.4,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.0,
+      "ward": 3.5,
+      "icu": 4.5
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "fn_septic_instability_rigors_hypotension_tachypnea",
+      "fn_mucositis_cvc_site_or_typhlitis_perianal_pain"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 2.8,
+    "default_tx_harm_emp_clu": 1.4,
+    "gamma_stop": 0.05
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "fn_stat_antipseudomonal_iv_within_60min_idsa",
+      "name": "Protocolo STAT Neutropenia Febril <60 min (IDSA): 2 Sets Hemocultivos (Periférico + CVC) + Betalactámico Antipseudomónico IV (Cefepima o Meropenem) <=60 min (+ Vancomicina si shock/CVC/mucositis; PROHIBIDO tacto rectal!)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "fn_fever_ge_38_3_in_oncology_chemo_patient",
+        "fn_septic_instability_rigors_hypotension_tachypnea"
+      ],
+      "reason_es": "IDSA (1A): cada hora de demora antibiótica aumenta dramáticamente la mortalidad por bacteriemia por Pseudomonas aeruginosa y bacilos gramnegativos.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "neutrophil_count_anc_per_ul",
+      "name": "Recuento Absoluto de Neutrófilos (RAN en hemograma — <500/µL confirma neutropenia grave; <100/µL profunda — Estándar Definitorio)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma definitoriamente neutropenia (<500/µL) y cuantifica profundidad (<100/µL alto riesgo de sepsis/hongos).",
+      "expected_findings": "RAN <500 células/µL (<100/µL aplasia profunda).",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.04
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "células/µL",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "anc_lt_100_profound",
+          "label": "<100/µL (Neutropenia PROFUNDA — alto riesgo Pseudomonas/hongos)",
+          "numeric_min": 0.0,
+          "numeric_max": 100.0,
+          "sslr": {
+            "low": 25.0,
+            "high": 80.0
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.01
+        },
+        {
+          "stratum_id": "anc_100_to_499_severe",
+          "label": "100–499/µL (Neutropenia GRAVE definitoria — Antipseudomónico IV <60 min)",
+          "numeric_min": 100.0,
+          "numeric_max": 500.0,
+          "sslr": {
+            "low": 14.0,
+            "high": 40.0
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.02
+        },
+        {
+          "stratum_id": "anc_500_to_999_declining",
+          "label": "500–999/µL (Zona limítrofe — vigilar descenso esperado <500 en 48 h)",
+          "numeric_min": 500.0,
+          "numeric_max": 1000.0,
+          "sslr": {
+            "low": 1.0,
+            "high": 3.0
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.05
+        },
+        {
+          "stratum_id": "anc_ge_1000_non_neutropenic",
+          "label": ">=1000/µL (Sin neutropenia significativa — excluye neutropenia febril)",
+          "numeric_min": 1000.0,
+          "numeric_max": 50000.0,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.04
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.92
+        }
+      ],
+      "loinc_code": "751-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "fn_anc_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_FEBRILE_NEUTROPENIA_2011"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "RAN (Neutrófilos)",
+          "unit": " /µL",
+          "prefix_re": "(?:ran|neutrofilos)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 30000
+        }
+      ]
+    },
+    {
+      "id": "fn_blood_cultures_2sets_peripheral_and_cvc",
+      "name": "2 Sets de Hemocultivos (periférico + cada lumen del catéter venoso central ANTES del antibiótico, sin retrasar >15 min!)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identifica bacteriemia (~15–25% de casos) y diagnostica bacteriemia asociada a catéter (tiempo diferencial a positividad >2 h).",
+      "expected_findings": "Aislamiento de bacilos gramnegativos (E. coli, Klebsiella, Pseudomonas) o grampositivos (S. epidermidis, S. viridans, S. aureus).",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.75,
+        "high": 0.95
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "fn_cultures",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_FEBRILE_NEUTROPENIA_2011"
+      ]
+    },
+    {
+      "id": "fn_chest_xray_renal_hepatic_lactate",
+      "name": "Creatinina/TFG, hepatograma, lactato sérico y radiografía/TC tórax si síntomas respiratorios",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta disfunción orgánica (sepsis) y ajusta dosificación renal de cefepima/meropenem/vancomicina.",
+      "expected_findings": "Ajustar Cefepima estrictamente si TFG <60 (riesgo de neurotoxicidad/encefalopatía por cefepima!).",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Freifeld_CID_IDSA_FN_2011",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "fn_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_FEBRILE_NEUTROPENIA_2011"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_2011_febrile_neutropenia_gate",
+      "name": "Criterios Definitorios de Neutropenia Febril (IDSA)",
+      "source_guideline_ref": "IDSA_FEBRILE_NEUTROPENIA_2011",
+      "criteria_type": "definitional_gate",
+      "summary": "Confirmación de RAN <500 células/µL + fiebre >=38.3 °C (o >=38.0 °C x 1 h) -> Betalactámico antipseudomónico IV <60 min.",
+      "items": [
+        {
+          "id": "fn_anc_lt_500_confirmed",
+          "label": "RAN confirmado <500 células/µL (o <1000 en caída rápida esperada)",
+          "group": "fn",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "neutrophil_count_anc_per_ul",
+                  "values": [
+                    "anc_lt_100_profound",
+                    "anc_100_to_499_severe"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "neutrophil_count_anc_per_ul",
+                  "compare": "<",
+                  "default_cutoff": 500.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "neutrophil_count_anc_per_ul",
+              "values": [
+                "anc_ge_1000_non_neutropenic"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "FEBRILE_NEUTROPENIA_CONFIRMED",
+          "label": "Neutropenia Febril Confirmada (RAN <500) — Cefepima o Meropenem IV <=60 min + Estratificar MASCC",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Antibiótico antipseudomónico IV inmediato, 2 hemocultivos y valoración de Vancomicina solo por criterios IDSA."
+        },
+        {
+          "classification": "NON_NEUTROPENIC_FEVER",
+          "label": "RAN >=1000/µL — Excluye neutropenia febril",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar foco febril convencional."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "idsa_2011_febrile_neutropenia_gate",
+    "required_item_ids": [
+      "fn_anc_lt_500_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "fn_anc_lt_500_confirmed"
+    ],
+    "blocking_message_es": "Compuerta definitoria IDSA: confirmar RAN <500/µL (pero NUNCA demorar el antibiótico antipseudomónico en un paciente febril post-quimioterapia inestable!)."
+  },
+  "evolution": {
+    "natural_history_untreated": "Shock séptico fulminante por Pseudomonas aeruginosa o Enterobacterales con mortalidad >50–80% en 24–48 horas.",
+    "expected_course_treated": "Con antibiótico antipseudomónico <60 min la mortalidad actual es <5% en tumores sólidos y ~10% en neoplasias hematológicas de alto riesgo.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Estabilidad hemodinámica, cultivos revisados (suspender Vancomicina a las 48 h si no se aislaron grampositivos resistentes!) y tendencia descendente de fiebre.",
+        "action_if_no_response": "Si fiebre persiste >=4 días en paciente con neutropenia prolongada -> TC tórax alta resolución + Galactomanano e iniciar cobertura antifúngica empírica contra Aspergillus!"
+      },
+      {
+        "timeframe": "Recuperación medular (RAN >=500/µL)",
+        "expected_markers": "Afebril >=48 h con recuperación sostenida de neutrófilos -> suspender antibióticos (o completar curso dirigido si foco documentado).",
+        "action_if_no_response": "Reevaluar candidiasis hepatoesplénica, infección de catéter (retiro si S. aureus/Candida/Pseudomonas) o fiebre farmacológica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Bajo riesgo (MASCC >=21, neutropenia esperada <=7 d — opción VO ambulatoria estricta)",
+      "Alto riesgo (MASCC <21, RAN <100 >7 d, leucemia/TPH, inestabilidad — IV hospitalario)"
+    ],
+    "complications": [
+      {
+        "name": "Shock séptico por Pseudomonas / bacilos BLEE o enterocolitis neutropénica (tiflitis)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión o dolor en FID -> escalar a Meropenem + cobertura anaerobia + UCI."
+      },
+      {
+        "name": "Aspergilosis pulmonar invasiva / micosis invasiva (fiebre refractaria >4–7 días)",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Solicitar HRCT + Galactomanano e iniciar Voriconazol/Isavuconazol si neutropenia prolongada."
+      }
+    ],
+    "prognosis": "Excelente (>95% sobrevida) cuando el tiempo puerta-antipseudomónico es <60 minutos.",
+    "escalation_or_hospitalization_criteria": [
+      "Score MASCC <21, RAN <100 esperado >7 d, inestabilidad, mucositis severa, neumonía o incapacidad de seguimiento diario -> hospitalización obligatoria"
+    ],
+    "follow_up_and_monitoring": "Evaluación diaria de neutrófilos, cultivos, catéter y profilaxis futura con G-CSF (filgrastim/pegfilgrastim) en ciclos subsiguientes."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "febrile_neutropenia_idsa_2011",
+      "scenario_label": "Neutropenia Febril — Antipseudomónico IV <60 min (Cefepima / Meropenem + Vancomicina Selectiva — IDSA)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos oncológicos con neutropenia febril de alto riesgo",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "fn_1L_cefepime_monotherapy_within_60min",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT <60 min (IDSA 1A): Cefepima 2 g IV c/8 h (monoterapia antipseudomónica; ajustar si TFG <60!)",
+          "selection_criteria": "Monoterapia IV de elección en neutropenia febril estable sin sepsis abdominal ni colonización BLEE (evita añadir vancomicina sin criterio IDSA).",
+          "non_pharmacological_measures": [
+            "Extraer 2 sets de hemocultivos (periférico + CVC) SIN retrasar la 1.ª dosis >15–30 min",
+            "PROHIBIDO tacto rectal, enemas, supositorios y termómetros rectales",
+            "Evaluar Score MASCC (si >=21 bajo riesgo estable considerar Ciprofloxacino + Amoxicilina-Clavulánico VO)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_FEBRILE_NEUTROPENIA_2011",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Monoterapia con betalactámico antipseudomónico (Cefepima, Meropenem o Piperacilina-Tazobactam) dentro de la 1.ª hora."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Cefepima IV (antipseudomónico 1.ª línea)",
+              "inn_en": "cefepime",
+              "drug_class": "Cefalosporina 4.ª generación antipseudomónica",
+              "rxcui": "20481",
+              "atc": [
+                "J01DE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT dentro de los primeros 60 minutos",
+                "maintenance_dose": "2 g IV cada 8 horas (infusión extendida 3 h en críticos; AJUSTAR ESTRICTAMENTE si TFG <60 por riesgo de neurotoxicidad/encefalopatía!)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Hasta recuperación de RAN >=500 y >=48 h afebril"
+                },
+                "adjustments": {
+                  "renal": "TFG 30–60: 2 g c/12 h; TFG 11–29: 2 g c/24 h (evitar encefalopatía por cefepima!).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar mioclonías/confusión.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "RAN diario, TFG y estado neurológico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "febrile_neutropenia_antipseudomonal_1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "fn_2L_septic_shock_esbl_meropenem_plus_vancomycin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Shock Séptico, Tiflitis, Colonización BLEE o Infección de Catéter/SARM: Meropenem 1 g IV c/8 h + Vancomicina IV",
+          "selection_criteria": "Indicado en inestabilidad hemodinámica, enterocolitis neutropénica (cubre anaerobios!), BLEE previo o criterio IDSA de Vancomicina (suspender Vancomicina a las 48 h si hemocultivos negativos para SARM!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_FEBRILE_NEUTROPENIA_2011",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Meropenem IV (cubre BLEE + Pseudomonas + anaerobios) + Vancomicina selectiva por criterios IDSA (evitando nefrotoxicidad de Pip-Tazo + Vancomicina)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico y anaerobio",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT <60 min",
+                "maintenance_dose": "1 g IV cada 8 horas en infusión extendida",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Hasta recuperación medular y control de foco"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos, lactato y TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "febrile_neutropenia_high_risk_meropenem",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Vancomicina IV (SOLO si criterio IDSA: shock, CVC, piel, neumonía o mucositis severa)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-SARM",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "25 mg/kg IV dosis de carga si shock",
+                "maintenance_dose": "15 mg/kg IV c/8–12 h guiado por AUC/MIC 400–600 (suspender a las 48 h si cultivos sin SARM!)",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas (revisar a 48 h)",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 14,
+                  "label": "48 h empírico -> suspender si cultivos negativos"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar creatinina y AUC diaria.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar LRA.",
+                  "pregnancy_lactation": "Seguro si vital."
+                },
+                "tdm_target": "AUC/MIC 400–600",
+                "monitoring_parameters": [
+                  "AUC/valle de vancomicina y creatinina diaria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "febrile_neutropenia_selective_mrsa",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_FN_NSAIDS_MASK_FEVER_BLEED_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN en Neutropenia Febril (IDSA): los AINEs (ibuprofeno) enmascaran la fiebre de alarma, agravan el sangrado por trombocitopenia post-quimioterapia y precipitan lesión renal aguda!",
+      "guideline_ref": "IDSA_FEBRILE_NEUTROPENIA_2011"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_FEBRILE_NEUTROPENIA_2011"
+    },
+    {
+      "type": "PMID",
+      "id": "21258094",
+      "note": "Freifeld et al. Clinical Practice Guideline for Antimicrobial Agents in Neutropenic Patients with Cancer (CID 2011)"
+    },
+    {
+      "type": "ICD11",
+      "id": "4B00.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e92c9d7960dad0ca",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

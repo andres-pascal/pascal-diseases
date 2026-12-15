@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.5.0-ola2e1"
+CUBE_VERSION = "3.5.0-ola2-complete"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -4065,7 +4065,7 @@ def evaluate_explorer_pool(
         target_ids = sorted(evals.keys())
 
     # Stage 2: Exact VoI + 2-Step Bellman ONLY on target_ids (deterministic Top-15 EVPI cap when >15 targets in large pools)
-    if use_fast_index and len(target_ids) > 15 and large_pool:
+    if len(target_ids) > 15 and large_pool:
         voi_target_ids = sorted(target_ids, key=lambda d_id: (-evpi_by_did.get(d_id, 0.0), d_id))[:15]
     else:
         voi_target_ids = target_ids
@@ -4664,10 +4664,11 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     gmap = cube["guidelines_registry"]["guidelines"]
     cmap = (cube.get("citations_registry") or {}).get("citations")
     passed = 0
-    total = 73
+    total = 0
 
     def check(code: str, desc: str, cond: bool) -> None:
-        nonlocal passed
+        nonlocal passed, total
+        total += 1
         if cond:
             passed += 1
             print(f"  [PASS] {code}: {desc}")
@@ -6095,6 +6096,61 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and abs(ppu_sup["posterior_mid"] - ppu_ct_only["posterior_mid"]) < 1e-12
           and any(a["id"] == "DXGR_VT_NON_DHP_CCB_VERAPAMIL_CONTRAINDICATED" for a in vt_verap["disease_drug_alerts"])
           and ards_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"))
+
+    # A83: Ola 2E-2 Hepa/Uro/Neuro/Hem/Reum/Tox Closure — Cap. 15 live (Septic Arthritis FA10), SAH Nimodipine+Phenytoin/Apixaban blocks, ALF INR+Encephalopathy gate, Febrile Neutropenia RAN 80 STAT, Septic Arthritis WBC 120k + Steroid block, Torsion TWIST >=5 STAT, Opioid Naloxone & Organophosphate Doubling Atropine STAT
+    ex_sa = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"sa_acute_monoarticular_pain_swelling_warmth": "present", "sa_severe_passive_rom_restriction_pseudoparalysis": "present"},
+        concept_tests={"synovial_fluid_wbc_count_per_ul": 120000},
+    )
+    sa_row = next(h for h in ex_sa["active_hypotheses"] if h["disease_id"] == "septic_arthritis")
+    sa_steroid = compile_treatment_line_for_pascal_rx_py(
+        ds["septic_arthritis"], "septic_arthritis_empiric_iv_and_drainage", "sa_1L_vancomycin_plus_ceftriaxone_and_drainage",
+        baseline_orders=[{
+            "drug_id": "prednisone", "atc": ["H02AB07"], "daily_dose_mg": 40.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "new_start", "days_on_therapy": 1,
+            "loading_dose_given": False, "indication": "Joint pain", "indication_criticality": 20, "relapse_daily_hazard": 0.01,
+        }],
+        cube=cube,
+    )
+    ex_fn = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"fn_fever_ge_38_3_in_oncology_chemo_patient": "present", "fn_recent_cytotoxic_chemo_or_hematologic_malignancy": "present"},
+        concept_tests={"neutrophil_count_anc_per_ul": 80},
+    )
+    fn_row = next(h for h in ex_fn["active_hypotheses"] if h["disease_id"] == "febrile_neutropenia")
+    ex_op = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"op_killer_bs_bronchorrhea_bronchospasm_bradycardia": "present", "op_dumbels_miosis_salivation_diaphoresis_diarrhea": "present"},
+    )
+    ex_sah = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"concept_thunderclap_headache": "present", "sah_neck_stiffness_photophobia_vomiting": "present"},
+        concept_tests={"ct_head_noncontrast_sah_6h": "positive"},
+        baseline_drug_ids=["phenytoin", "apixaban"],
+    )
+    sah_row = next(h for h in ex_sah["active_hypotheses"] if h["disease_id"] == "subarachnoid_hemorrhage")
+    check("A83", f"Ola 2E-2 Closure: Cap. 15 live (Septic Arthritis WBC 120k + Steroid block), FN RAN 80 STAT, SAH CT+Phenytoin/Apixaban blocks & Organophosphate Atropine STAT",
+          "15" in mf_v3["chapters"]
+          and sa_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(a["id"] == "DXGR_SA_CORTICOSTEROIDS_DESTRUCTION_CONTRAINDICATED" for a in sa_steroid["disease_drug_alerts"])
+          and fn_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "fn_stat_antipseudomonal_iv_within_60min_idsa" for sa in ex_fn["mandatory_stat_actions"])
+          and any(sa["id"] == "op_stat_ppe_decon_doubling_atropine_pralidoxime" for sa in ex_op["mandatory_stat_actions"])
+          and sah_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(a["id"] == "DXGR_SAH_PHENYTOIN_CYP3A4_NIMODIPINE_CONTRAINDICATED" for a in sah_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_SAH_ANTICOAGULANTS_THROMBOLYTICS_CONTRAINDICATED" for a in sah_row["rx_coupling"]["alerts"]))
+
+    # A84: FULL OLA 2 CLOSURE (v3.5.0-ola2-complete) — 63/63 L4 (D3-E1-Rx2), 189 vignettes, 13 ICD-11 chapter shards, 1211 Master Nosology synced, <40% engine_core_v3
+    check("A84", f"FULL OLA 2 CLOSURE (v3.5): {len(ds)} (>=63) L4 (D3-E1-Rx2), {len(v_run)} (>=189) vignettes, {len(mf_v3['chapters'])} (>=13) ICD-11 shards, Master Index {noso_cov.get('l4_verified_count')}/{noso_cov.get('total_target_entities')} ({noso_cov.get('p0_verified')}/{noso_cov.get('p0_total')} P0) & {mf_v3['compression_ratio']*100:.1f}% core",
+          len(ds) >= 63
+          and len(v_run) >= 189
+          and len(mf_v3["chapters"]) >= 13
+          and noso_cov.get("l4_verified_count") == len(ds)
+          and noso_cov.get("p0_verified") == len(ds)
+          and mf_v3["compression_ratio"] < 0.40
+          and "acute_thunderclap_headache_sah" in syn_map
+          and "acute_toxicology_antidotes_panel" in syn_map)
 
     return passed, total
 

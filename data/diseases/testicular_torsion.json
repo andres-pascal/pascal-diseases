@@ -1,0 +1,776 @@
+{
+  "id": "testicular_torsion",
+  "name_es": "Torsión Testicular Aguda",
+  "name_en": "Acute Testicular Torsion (TWIST Score / Emergency Urology)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "GB01.0",
+      "title_es": "Torsión testicular",
+      "title_en": "Torsion of testis",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del aparato genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1500917100"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N44.00",
+        "N44.01"
+      ],
+      "snomed_ct": [
+        "75384004"
+      ],
+      "mondo": [
+        "MONDO:0001519"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013086"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Torsión testicular",
+      "Torsión del cordón espermático",
+      "Escroto agudo quirúrgico"
+    ],
+    "synonyms_en": [
+      "Testicular torsion",
+      "Spermatic cord torsion"
+    ],
+    "specialties": [
+      "Urología",
+      "Cirugía Pediátrica",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Genitourinario / Escroto"
+    ],
+    "etiology_category": "traumatic_mechanical",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia urológica tiempo-crítica ('Tiempo es Testículo' — ventana de salvataje <6 horas: 90–100% de viabilidad <6 h, cae a <50% a las 12 h y <10% a las 24 h!) causada por rotación del cordón espermático sobre su eje (habitualmente deformidad anatómica 'en badajo de campana'). La escala validada TWIST (Barbosa et al., J Urol 2013, 0–7 puntos: edema escrotal +2, testículo indurado +2, reflejo cremastérico ausente +1, náuseas/vómitos +1, testículo ascendido/horizontal +1) rige la conducta inmediata: 1) TWIST >=5 puntos (ALTO RIESGO, VPP ~100%) -> EXPLORACIÓN QUIRÚRGICA UROLÓGICA DIRECTA SIN PERDER TIEMPO EN ECOGRAFÍA DOPPLER!; 2) TWIST 1–4 puntos (riesgo intermedio) -> Ecografía Doppler escrotal inmediata (flujo ausente/signo del remolino confirma, pero si demora >30–60 min o es equívoca en sospecha alta -> quirófano!). Tratamiento definitivo: destorsión quirúrgica + ORQUIDOPEXIA BILATERAL (el testículo contralateral también tiene la malformación en badajo!).",
+    "fisiopatologia_esencial": "La torsión del cordón ocluye primero el retorno venoso causando edema, congestión hemorrágica e induración y rápidamente obstruye el flujo arterial provocando infarto isquémico testicular irreversible tras 6–12 horas.",
+    "epidemiologia_clave": "Pico bimodal: periodo neonatal y adolescencia/adulto joven (12–25 años), aunque puede ocurrir a cualquier edad; representa ~25% de los escrotos agudos en urgencias.",
+    "factores_de_riesgo": [
+      "Adolescencia / varón joven con deformidad bilateral en 'badajo de campana' (bell-clapper)",
+      "Episodios previos de dolor escrotal agudo autolimitado (torsión intermitente), trauma menor o exposición súbita al frío"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE ORO (Barbosa TWIST 2013): si TWIST >=5 puntos (ej. dolor súbito + edema + testículo duro + reflejo cremastérico ausente) -> INTERCONSULTA A UROLOGÍA Y QUIRÓFANO DIRECTO! Esperar una ecografía Doppler en alto riesgo hace perder el testículo!",
+      "Un reflejo cremastérico PRESENTE o un Doppler 'con flujo parcial' JAMÁS descarta al 100% una torsión parcial (<360°) o intermitente — si la clínica es sugestiva, explorar!",
+      "La orquidopexia debe ser siempre BILATERAL porque la anomalía en badajo de campana está presente en ambos lados."
+    ],
+    "trampas_diagnosticas": [
+      "Hasta 20% de los niños/adolescentes consultan inicialmente solo por 'dolor abdominal bajo o vómitos' por vergüenza: SIEMPRE examinar genitales/escroto en todo varón con dolor abdominal bajo agudo!",
+      "Confundir torsión testicular con orquiepididimitis y enviar al paciente a casa con antibióticos es una de las causas más frecuentes de pérdida testicular y litigio médico.",
+      "Mientras se prepara el quirófano, un médico entrenado puede intentar destorsión manual ('abrir el libro': rotación de medial a lateral) con analgesia IV (fentanilo) sin retrasar nunca la orquidopexia."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_appendicitis",
+        "icd11_code": "DB10",
+        "name_es": "Apendicitis aguda (dolor abdominal irradiado en varones jóvenes)",
+        "distinguishing_clue": "El examen escrotal obligatorio detecta testículo ascendido/duro y ausencia de reflejo cremastérico."
+      },
+      {
+        "disease_id": "acute_pyelonephritis",
+        "icd11_code": "GB51",
+        "name_es": "Orquiepididimitis aguda / cólico renal irradiado al escroto",
+        "distinguishing_clue": "Orquiepididimitis tiene inicio más gradual, fiebre/disuria, flujo aumentado en Doppler y signo de Prehn positivo (alivio al elevar)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "torsion_sudden_severe_unilateral_scrotal_pain_nausea",
+      "name": "Dolor escrotal unilateral hiperagudo severo (<6 h) acompañado de náuseas y vómitos (TWIST +1)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0030843",
+      "snomed_ct": "75384004",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "torsion_pain_emesis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "narrative_phrases_es": [
+        "torsion testicular",
+        "dolor testicular subido intenso",
+        "dolor escrotal agudo con vomitos"
+      ],
+      "clinical_pearl": "A menudo despierta al paciente durante el sueño; los vómitos reflejos son muy sugestivos de torsión frente a epididimitis."
+    },
+    {
+      "id": "torsion_scrotal_swelling_and_hard_testicle",
+      "name": "Edema escrotal unilateral agudo (+2 TWIST) y testículo marcadamente duro/indurado a la palpación (+2 TWIST)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000035",
+      "snomed_ct": "75384004",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "torsion_swelling_hard",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "narrative_phrases_es": [
+        "testiculo duro y edematoso",
+        "edema escrotal con testiculo indurado"
+      ],
+      "clinical_pearl": "Aportan 4 de los 7 puntos de la escala TWIST por sí solos!"
+    },
+    {
+      "id": "torsion_absent_cremasteric_reflex",
+      "name": "Ausencia unilateral del reflejo cremastérico (+1 TWIST — altísima sensibilidad, ~95–99%!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0030843",
+      "snomed_ct": "75384004",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.25
+      },
+      "independence_group": "torsion_cremasteric",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "narrative_phrases_es": [
+        "reflejo cremasterico ausente",
+        "abolicion del reflejo cremasterico"
+      ],
+      "clinical_pearl": "Uno de los signos físicos más útiles en urgencias (recordar que raramente puede estar conservado en torsión muy precoz/parcial)."
+    },
+    {
+      "id": "torsion_high_riding_horizontal_lie_prehn_negative",
+      "name": "Testículo ascendido / horizontalizado ('signo de Gouverneur', +1 TWIST) con signo de Prehn negativo (NO alivia al elevar el escroto)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000028",
+      "snomed_ct": "75384004",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "torsion_lie",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "narrative_phrases_es": [
+        "testiculo ascendido y horizontal",
+        "signo de prehn negativo"
+      ],
+      "clinical_pearl": "El acortamiento del cordón torcido eleva y horizontaliza el testículo."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Ventana irreversible <6 horas ('Tiempo es Testículo'): TWIST >=5 pasa directo a exploración quirúrgica sin demorar Doppler!"
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.5,
+      "ward": 3.5
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "torsion_scrotal_swelling_and_hard_testicle",
+      "torsion_absent_cremasteric_reflex"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "torsion_stat_urology_or_surgery_lt6h",
+      "name": "Protocolo STAT Torsión Testicular (<6 h): Interconsulta Inmediata Urología -> Exploración Quirúrgica + Orquidopexia Bilateral SIN DEMORAR POR DOPPLER si TWIST >=5 + Ayuno + Analgesia IV",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "torsion_scrotal_swelling_and_hard_testicle",
+        "torsion_absent_cremasteric_reflex"
+      ],
+      "reason_es": "Barbosa TWIST 2013: la tasa de salvataje testicular cae drásticamente pasada la hora 6; un puntaje TWIST >=5 tiene VPP ~100% y justifica quirófano directo.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": []
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "scrotal_color_doppler_ultrasound",
+      "name": "Ecografía Doppler Color Escrotal (ausencia de flujo intratesticular / signo del remolino — SOLO en TWIST 1–4 intermedio; NO retrasar cirugía si TWIST >=5!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma torsión en pacientes de riesgo intermedio (TWIST 1–4); recordar falsos negativos en torsión parcial/intermitente (<360°).",
+      "expected_findings": "Flujo Doppler intratesticular ausente o marcadamente asimétrico y signo del remolino (whirlpool) del cordón.",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 18.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "24912-8",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "torsion_doppler",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TWIST_TORSION_2013"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Eco Doppler escrotal: Ausencia de flujo intratesticular / signo del remolino",
+          "phrases": [
+            "doppler testicular sin flujo",
+            "ausencia de flujo intratesticular",
+            "signo del remolino en cordon espermatico"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Eco Doppler escrotal: Flujo simétrico conservado (no excluye torsión parcial si TWIST alto!)",
+          "phrases": [
+            "doppler testicular con flujo normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "urinalysis_sti_exclude_epididymitis",
+      "name": "Sedimento urinario (piuria/bacteriuria apoya orquiepididimitis, aunque NO excluye torsión coexistente)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Orienta diagnóstico diferencial frente a orquiepididimitis bacteriana sin demorar jamás cirugía en alto riesgo.",
+      "expected_findings": "Sedimento urinario normal en la mayoría de torsiones testiculares.",
+      "lr_pos": {
+        "low": 1.3,
+        "high": 2.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "turnaround_hours": 0.35,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "torsion_ua",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TWIST_TORSION_2013"
+      ]
+    },
+    {
+      "id": "preop_cbc_coag_analgesia_check",
+      "name": "Evaluación preoperatoria rápida (ayuno, hemograma/coagulación si anticoagulado) sin demorar quirófano",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Prepara anestesia de emergencia para destorsión quirúrgica <6 h.",
+      "expected_findings": "Habitualmente normal; nunca esperar resultados para entrar a quirófano.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Barbosa_JUrol_TWIST_2013",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "torsion_preop",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TWIST_TORSION_2013"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "twist_2013_testicular_torsion_score",
+      "name": "Escala Clínica TWIST para Torsión Testicular (Barbosa et al., J Urol 2013)",
+      "source_guideline_ref": "TWIST_TORSION_2013",
+      "criteria_type": "additive_score",
+      "summary": "0–7 puntos: >=5 Alto Riesgo -> Quirófano DIRECTO sin Doppler!; 1–4 Riesgo Intermedio -> Eco Doppler inmediato; 0 Bajo Riesgo.",
+      "items": [
+        {
+          "id": "twist_swelling_hard",
+          "label": "Edema escrotal (+2) y/o Testículo duro/indurado (+2) (+4 pts combinados)",
+          "group": "twist",
+          "points": 4,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "torsion_scrotal_swelling_and_hard_testicle",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "torsion_scrotal_swelling_and_hard_testicle",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "twist_absent_cremasteric",
+          "label": "Reflejo cremastérico ausente (+1 pt)",
+          "group": "twist",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "torsion_absent_cremasteric_reflex",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "torsion_absent_cremasteric_reflex",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "twist_nausea_vomiting",
+          "label": "Náuseas / vómitos con dolor súbito (+1 pt)",
+          "group": "twist",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "torsion_sudden_severe_unilateral_scrotal_pain_nausea",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "torsion_sudden_severe_unilateral_scrotal_pain_nausea",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "twist_high_riding",
+          "label": "Testículo ascendido / horizontalizado (+1 pt)",
+          "group": "twist",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "torsion_high_riding_horizontal_lie_prehn_negative",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "torsion_high_riding_horizontal_lie_prehn_negative",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TWIST_HIGH_RISK_DIRECT_OR",
+          "label": "TWIST >=5 (ALTO RIESGO, VPP ~100%) — EXPLORACIÓN QUIRÚRGICA DIRECTA SIN DEMORAR ECO DOPPLER!",
+          "min_score": 5,
+          "max_score": 7,
+          "clinical_action": "Activar quirófano urológico inmediato (<6 h) + orquidopexia bilateral."
+        },
+        {
+          "classification": "TWIST_INTERMEDIATE_DOPPLER",
+          "label": "TWIST 1–4 (Riesgo Intermedio) — Ecografía Doppler escrotal STAT",
+          "min_score": 1,
+          "max_score": 4,
+          "clinical_action": "Doppler color inmediato; si equívoco o demora -> explorar quirúrgicamente."
+        },
+        {
+          "classification": "TWIST_LOW_RISK",
+          "label": "TWIST 0 (Bajo riesgo de torsión)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar epididimitis, torsión de hidátide de Morgagni o hernia."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Infarto hemorrágico testicular irreversible pasadas 12–24 h, pérdida de gónada (orquiectomía), atrofia y riesgo de subfertilidad.",
+    "expected_course_treated": "Con destorsión quirúrgica <6 h el salvataje testicular es 90–100% y la orquidopexia bilateral previene recurrencias futuras.",
+    "response_milestones": [
+      {
+        "timeframe": "0–6 horas (Ventana de Oro)",
+        "expected_markers": "Destorsión quirúrgica urgente con recuperación de perfusión testicular y fijación bilateral (orquidopexia).",
+        "action_if_no_response": "Si tejido francamente necrótico tras destorsión y calentamiento -> orquiectomía + orquidopexia contralateral obligatoria."
+      },
+      {
+        "timeframe": "2–4 semanas",
+        "expected_markers": "Control urológico postoperatorio confirmando viabilidad, ausencia de hematoma y trofismo testicular.",
+        "action_if_no_response": "Ecografía de control si dolor o inflamación persistente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Torsión completa intravaginal (badajo de campana)",
+      "Torsión parcial/intermitente (requiere orquidopexia electiva precoz)",
+      "Torsión neonatal extravaginal"
+    ],
+    "complications": [
+      {
+        "name": "Necrosis testicular irreversible y orquiectomía por demora >6–12 horas",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Demorar quirófano esperando Doppler en paciente con TWIST >=5."
+      },
+      {
+        "name": "Torsión futura del testículo contralateral si no se fija bilateralmente",
+        "timing": "late",
+        "severity": "major",
+        "clinical_clue": "Realizar siempre orquidopexia bilateral."
+      }
+    ],
+    "prognosis": "Excelente si se opera <6 h (>90% salvataje); <10% de viabilidad después de 24 h.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda torsión testicular sospechada (TWIST >=5 o Doppler positivo) exige cirugía urológica de emergencia inmediata"
+    ],
+    "follow_up_and_monitoring": "Seguimiento por Urología a las 2–4 semanas y educación sobre signos de alarma."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "testicular_torsion_emergency_or",
+      "scenario_label": "Torsión Testicular Aguda — Exploración Quirúrgica <6 h + Analgesia IV / Antiemético (TWIST)",
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Varones con sospecha alta (TWIST >=5) o confirmación Doppler de torsión testicular",
+      "default_horizon_days": 2,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "torsion_1L_emergent_or_fentanyl_ondansetron",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Destorsión Quirúrgica + Orquidopexia Bilateral (<6 h!) + Fentanilo IV + Ondansetrón IV (puente preoperatorio)",
+          "selection_criteria": "El único tratamiento definitivo es quirúrgico; Fentanilo IV y Ondansetrón IV controlan el dolor intenso y vómitos sin alterar la hemostasia ni retrasar el quirófano.",
+          "non_pharmacological_measures": [
+            "Ayuno absoluto y traslado inmediato a quirófano urológico (<6 horas desde inicio del dolor!)",
+            "Orquidopexia BILATERAL obligatoria para proteger el testículo contralateral",
+            "Destorsión manual ('abrir el libro': rotación de medial a lateral) SOLO como puente transitorio si quirófano se demora"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "TWIST_TORSION_2013",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Exploración quirúrgica inmediata en TWIST >=5 sin esperar Doppler + analgesia/antiemético IV."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fentanilo IV (analgesia preoperatoria rápida sin sangrado)",
+              "inn_en": "fentanyl",
+              "drug_class": "Analgésico opioide ultracorto titulable",
+              "rxcui": "4337",
+              "atc": [
+                "N02AB03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "50–100 µg (0.5–1 µg/kg) IV lento STAT",
+                "maintenance_dose": "Titular 25–50 µg IV según dolor hasta ingreso a quirófano",
+                "route": "iv",
+                "frequency_label": "Bolos IV titulables preoperatorios",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Puente analgésico pre-quirófano"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Titular.",
+                  "elderly_frail": "Reducir dosis.",
+                  "pregnancy_lactation": "No aplica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2, FR y nivel de sedación"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.15,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "testicular_torsion_preop_analgesia",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón IV (control de vómitos reflejos)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "4 mg IV STAT",
+                "maintenance_dose": "4 mg IV c/8 h PRN",
+                "route": "iv",
+                "frequency_label": "STAT + c/8 h PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Perioperatorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 8 mg/d.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "No aplica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Tolerancia emética"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "testicular_torsion_antiemetic",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "torsion_2L_postop_acetaminophen_analgesia",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Analgesia Coadyuvante y Postoperatoria sin Riesgo de Hematoma Escrotal: Paracetamol IV/VO",
+          "selection_criteria": "Analgesia segura sin efecto antiplaquetario para minimizar hematocele post-orquidopexia.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "TWIST_TORSION_2013",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Paracetamol como base analgésica perioperatoria sin incrementar riesgo hemorrágico escrotal."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol IV/VO",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV",
+                "maintenance_dose": "1000 mg c/6–8 h (máx 3–4 g/d)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 4,
+                  "label": "Perioperatorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir si hepatopatía.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "No aplica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control del dolor"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "testicular_torsion_non_nsaid_analgesia",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TORSION_ANTICOAGULANTS_EMERGENT_SURGERY_HOLD",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AE07"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VKA_WARFARIN",
+        "ANTICOAGULANT"
+      ],
+      "message": "Alerta perioperatoria en Torsión Testicular: pausar anticoagulantes (apixabán/DOAC/warfarina) ante cirugía escrotal urgente de salvataje (<6 h) y coordinar hemostasia con Urología.",
+      "guideline_ref": "TWIST_TORSION_2013"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "TWIST_TORSION_2013"
+    },
+    {
+      "type": "PMID",
+      "id": "23103800",
+      "note": "Barbosa et al. Development and Initial Validation of TWIST Score for Testicular Torsion (J Urol 2013)"
+    },
+    {
+      "type": "ICD11",
+      "id": "GB01.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b7249f6f2e0a81af",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

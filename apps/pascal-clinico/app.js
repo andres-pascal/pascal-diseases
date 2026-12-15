@@ -382,6 +382,21 @@ const NARRATIVE_EXAMPLES = {
     setting: "emergency",
     text: "Varón de 34 años con cuadro viral reciente, dolor que mejora al inclinarse hacia adelante, frote pericárdico y elevación difusa del ST; toma claritromicina.",
   },
+  anaphylaxis: {
+    label: "Ej: Anafilaxia Aguda",
+    setting: "emergency",
+    text: "Mujer de 28 años tras picadura de avispa con urticaria generalizada y angioedema, estridor laríngeo y shock anafiláctico; toma ibuprofeno.",
+  },
+  sah: {
+    label: "Ej: HSA Cefalea en Trueno",
+    setting: "emergency",
+    text: "Mujer de 51 años con cefalea durante esfuerzo físico, fotofobia y vómitos con cefalea en trueno, parálisis del tercer par con cefalea y sangre en cisternas basales en TC; toma apixabán y fenitoína.",
+  },
+  febrileNeutropenia: {
+    label: "Ej: Neutropenia Febril (RAN 120)",
+    setting: "emergency",
+    text: "Varón de 60 años con quimioterapia hace 10 días, fiebre tras quimioterapia de 38.9 °C y RAN de 120; toma ibuprofeno.",
+  },
 };
 
 function createEmptyNarrativeOwned() {

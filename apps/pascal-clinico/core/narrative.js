@@ -607,7 +607,7 @@ const NARRATIVE_FINDING_RULES = [
         ]
     },
     {
-        conceptId: "severe_thunderclap_headache_vomiting_ich",
+        conceptId: "concept_thunderclap_headache",
         phrases: [
             "cefalea en trueno",
             "cefalea explosiva",

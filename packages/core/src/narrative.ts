@@ -158,7 +158,7 @@ const NARRATIVE_FINDING_RULES: readonly PhraseRule[] = [
   { conceptId: "concept_speech_deficit", phrases: ["afasia de expresion", "afasia global", "afasia", "disartria", "habla arrastrada", "dificultad para hablar", "no puede hablar", "lenguaje incoherente"] },
   { conceptId: "sudden_visual_field_cut_or_ataxia", phrases: ["hemianopsia", "perdida visual subita", "ataxia subita", "diplopia subita", "vertigo central"] },
   { conceptId: "known_onset_or_last_known_well_lt_4_5h", phrases: ["ventana trombolitica", "hace menos de 4 horas", "hace 1 hora", "hace 2 horas", "hace 3 horas", "hace 30 minutos", "hace 45 minutos", "ultima vez visto normal hace"] },
-  { conceptId: "severe_thunderclap_headache_vomiting_ich", phrases: ["cefalea en trueno", "cefalea explosiva", "peor dolor de cabeza de su vida", "cefalea subita con vomitos", "vomitos en proyectil", "cefalea subita intensa"] },
+  { conceptId: "concept_thunderclap_headache", phrases: ["cefalea en trueno", "cefalea explosiva", "peor dolor de cabeza de su vida", "cefalea subita con vomitos", "vomitos en proyectil", "cefalea subita intensa"] },
   { conceptId: "severe_hypertension_sbp_gt_220", phrases: ["crisis hipertensiva severa", "emergencia hipertensiva", "hipertension severa", "pas mayor a 220", "pas >220"] },
   { conceptId: "continuous_gtc_ge_5min", phrases: ["convulsion continua", "convulsionando hace", "convulsion tonico clonica", "crisis tonico clonica", "estatus epileptico", "status epileptico", "convulsiones repetidas", "convulsion"] },
   { conceptId: "unresponsive_coma_post_motor", phrases: ["en coma", "coma profundo", "no despierta", "sin respuesta a estimulos", "estado postictal prolongado"] },

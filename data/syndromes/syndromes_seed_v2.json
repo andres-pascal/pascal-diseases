@@ -1,23 +1,32 @@
 {
-  "syndromes_version": "2.8.0-ola2d",
+  "syndromes_version": "2.10.0-ola2-complete",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
       "syndrome_id": "acute_dyspnea_adult",
       "name_es": "Disnea Aguda en Adultos (Guardia / Sala / UCI)",
       "description_es": "Panel sindrómico multi-hipótesis para evaluar simultáneamente la incertidumbre diagnóstica entre NAC, IC-FEr aguda y API (en inmunocomprometidos), distinguiendo coexistencia real y calculando el próximo estudio de mayor ENBS conjunto.",
-      "care_settings": ["emergency", "ward", "icu"],
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
       "candidate_disease_ids": [
         "community_acquired_pneumonia",
         "heart_failure_reduced_ef",
         "invasive_pulmonary_aspergillosis"
       ],
-      "cant_miss_disease_ids": ["invasive_pulmonary_aspergillosis"],
+      "cant_miss_disease_ids": [
+        "invasive_pulmonary_aspergillosis"
+      ],
       "other_causes_prior_weight": 0.25,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["community_acquired_pneumonia", "heart_failure_reduced_ef"],
+          "diseases": [
+            "community_acquired_pneumonia",
+            "heart_failure_reduced_ef"
+          ],
           "clinical_note_es": "Coexistencia frecuente en adultos mayores: una NAC puede descompensar una IC-FEr subyacente; evaluar ambos diagnósticos en paralelo sin forzar exclusión mutua."
         }
       ],
@@ -63,17 +72,25 @@
       "syndrome_id": "fever_pulmonary_infiltrate_hospital",
       "name_es": "Fiebre con Infiltrado Pulmonar en Paciente Hospitalizado / Inmunocomprometido",
       "description_es": "Evalúa conjuntamente NAC bacteriana vs. Aspergilosis Pulmonar Invasiva según estado inmunitario del huésped, priorizando estudios con máximo ENBS diferencial.",
-      "care_settings": ["ward", "icu"],
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
       "candidate_disease_ids": [
         "community_acquired_pneumonia",
         "invasive_pulmonary_aspergillosis"
       ],
-      "cant_miss_disease_ids": ["invasive_pulmonary_aspergillosis"],
-      "other_causes_prior_weight": 0.20,
+      "cant_miss_disease_ids": [
+        "invasive_pulmonary_aspergillosis"
+      ],
+      "other_causes_prior_weight": 0.2,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["community_acquired_pneumonia", "invasive_pulmonary_aspergillosis"],
+          "diseases": [
+            "community_acquired_pneumonia",
+            "invasive_pulmonary_aspergillosis"
+          ],
           "clinical_note_es": "Posible sobreinfección fúngica (IAPA/CAPA) sobre neumonía viral o bacteriana previa en UCI."
         }
       ],
@@ -118,15 +135,25 @@
       "syndrome_id": "acute_focal_neurologic_deficit",
       "name_es": "Código ACV: Déficit Neurológico Focal Agudo (Isquemia vs Hemorragia)",
       "description_es": "Panel sindrómico mutuamente excluyente para déficit focal agudo: evalúa ACV isquémico vs Hemorragia Intracerebral (HIC) mediante TC craneal STAT <=20 min y glucemia minuto 0.",
-      "care_settings": ["emergency", "ward", "icu"],
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
       "candidate_disease_ids": [
         "acute_ischemic_stroke",
         "intracerebral_hemorrhage"
       ],
-      "cant_miss_disease_ids": ["acute_ischemic_stroke", "intracerebral_hemorrhage"],
-      "other_causes_prior_weight": 0.20,
+      "cant_miss_disease_ids": [
+        "acute_ischemic_stroke",
+        "intracerebral_hemorrhage"
+      ],
+      "other_causes_prior_weight": 0.2,
       "mutually_exclusive_clusters": [
-        ["acute_ischemic_stroke", "intracerebral_hemorrhage"]
+        [
+          "acute_ischemic_stroke",
+          "intracerebral_hemorrhage"
+        ]
       ],
       "coexistence_pairs": [],
       "shared_concept_mappings": [
@@ -163,15 +190,26 @@
       "syndrome_id": "acute_heart_failure_phenotype",
       "name_es": "Fenotipado de Insuficiencia Cardíaca (IC-FEr <=40% vs IC-FEp >=50%)",
       "description_es": "Panel mutuamente excluyente por fracción de eyección ventricular izquierda: integra congestión y NT-proBNP compartidos y separa ambos fenotipos mediante ecocardiograma transtorácico.",
-      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
       "candidate_disease_ids": [
         "heart_failure_reduced_ef",
         "heart_failure_preserved_ef"
       ],
-      "cant_miss_disease_ids": ["heart_failure_reduced_ef", "heart_failure_preserved_ef"],
-      "other_causes_prior_weight": 0.20,
+      "cant_miss_disease_ids": [
+        "heart_failure_reduced_ef",
+        "heart_failure_preserved_ef"
+      ],
+      "other_causes_prior_weight": 0.2,
       "mutually_exclusive_clusters": [
-        ["heart_failure_reduced_ef", "heart_failure_preserved_ef"]
+        [
+          "heart_failure_reduced_ef",
+          "heart_failure_preserved_ef"
+        ]
       ],
       "coexistence_pairs": [],
       "shared_concept_mappings": [
@@ -208,15 +246,25 @@
       "syndrome_id": "depressive_mood_spectrum",
       "name_es": "Espectro Afectivo Depresivo (TDM Unipolar vs Trastorno Bipolar)",
       "description_es": "Panel mutuamente excluyente: ante ánimo deprimido e ideación suicida exige investigar historia de manía/hipomanía (MDQ + entrevista DSM-5-TR) antes de indicar antidepresivos en monoterapia.",
-      "care_settings": ["outpatient", "emergency", "ward"],
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
       "candidate_disease_ids": [
         "major_depressive_disorder",
         "bipolar_disorder"
       ],
-      "cant_miss_disease_ids": ["bipolar_disorder", "major_depressive_disorder"],
+      "cant_miss_disease_ids": [
+        "bipolar_disorder",
+        "major_depressive_disorder"
+      ],
       "other_causes_prior_weight": 0.25,
       "mutually_exclusive_clusters": [
-        ["major_depressive_disorder", "bipolar_disorder"]
+        [
+          "major_depressive_disorder",
+          "bipolar_disorder"
+        ]
       ],
       "coexistence_pairs": [],
       "shared_concept_mappings": [
@@ -244,7 +292,11 @@
       "syndrome_id": "acute_copd_cardiopulmonary_overlap",
       "name_es": "Disnea Cardiopulmonar Mixta (EAEPOC + NAC + IC-FEp/IC-FEr + TEP)",
       "description_es": "Evalúa exacerbación de EPOC junto con sus grandes imitadores y condiciones frecuentemente coexistentes (neumonía, insuficiencia cardíaca y tromboembolismo pulmonar).",
-      "care_settings": ["emergency", "ward", "icu"],
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
       "candidate_disease_ids": [
         "copd_acute_exacerbation",
         "community_acquired_pneumonia",
@@ -252,18 +304,30 @@
         "heart_failure_reduced_ef",
         "pulmonary_embolism"
       ],
-      "cant_miss_disease_ids": ["pulmonary_embolism", "copd_acute_exacerbation"],
-      "other_causes_prior_weight": 0.20,
+      "cant_miss_disease_ids": [
+        "pulmonary_embolism",
+        "copd_acute_exacerbation"
+      ],
+      "other_causes_prior_weight": 0.2,
       "mutually_exclusive_clusters": [
-        ["heart_failure_reduced_ef", "heart_failure_preserved_ef"]
+        [
+          "heart_failure_reduced_ef",
+          "heart_failure_preserved_ef"
+        ]
       ],
       "coexistence_pairs": [
         {
-          "diseases": ["copd_acute_exacerbation", "community_acquired_pneumonia"],
+          "diseases": [
+            "copd_acute_exacerbation",
+            "community_acquired_pneumonia"
+          ],
           "clinical_note_es": "Frecuente coexistencia: una neumonía puede desencadenar EAEPOC grave y cambia el esquema antimicrobiano (cobertura neumónica completa)."
         },
         {
-          "diseases": ["copd_acute_exacerbation", "heart_failure_preserved_ef"],
+          "diseases": [
+            "copd_acute_exacerbation",
+            "heart_failure_preserved_ef"
+          ],
           "clinical_note_es": "Coexistencia cardiopulmonar muy frecuente en adultos mayores: tratar broncoespasmo/VNI sin descuidar congestión y vigilar corticoides + retención hidrosalina."
         }
       ],
@@ -286,18 +350,28 @@
       "syndrome_id": "venous_thromboembolism_spectrum",
       "name_es": "Espectro Tromboembólico Venoso y Pierna Edematosa Unilateral (TVP + TEP + Celulitis)",
       "description_es": "Evalúa simultáneamente trombosis venosa profunda (TVP), su complicación directa embolígena (TEP) y su principal imitador cutáneo infeccioso (celulitis), compartiendo edema unilateral de pierna y Dímero-D ajustado por edad.",
-      "care_settings": ["outpatient", "emergency", "ward"],
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
       "candidate_disease_ids": [
         "deep_vein_thrombosis",
         "pulmonary_embolism",
         "cellulitis_necrotizing_ssti"
       ],
-      "cant_miss_disease_ids": ["pulmonary_embolism", "deep_vein_thrombosis"],
+      "cant_miss_disease_ids": [
+        "pulmonary_embolism",
+        "deep_vein_thrombosis"
+      ],
       "other_causes_prior_weight": 0.25,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["pulmonary_embolism", "deep_vein_thrombosis"],
+          "diseases": [
+            "pulmonary_embolism",
+            "deep_vein_thrombosis"
+          ],
           "clinical_note_es": "Mismo espectro fisiopatológico (ETV): >50% de los TEP tienen TVP proximal detectable; la presencia de disnea/hipoxemia en una TVP obliga a estratificar severidad de TEP."
         }
       ],
@@ -326,7 +400,11 @@
       "syndrome_id": "acute_catastrophic_chest_pain",
       "name_es": "Dolor Torácico Catastrófico — Las 5 Grandes Urgencias (SCA + Disección Aórtica + TEP + Neumotórax a Tensión + Pericarditis/Taponamiento)",
       "description_es": "Panel sindrómico troncal de urgencias que evalúa simultáneamente los 5 diagnósticos fatales de dolor torácico agudo para evitar errores letales (ej. trombolizar o anticoagular una disección aórtica o pericarditis, o dar diuréticos en taponamiento).",
-      "care_settings": ["emergency", "icu", "ward"],
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
       "candidate_disease_ids": [
         "acute_coronary_syndrome",
         "acute_aortic_dissection",
@@ -345,7 +423,10 @@
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["acute_aortic_dissection", "acute_pericarditis_tamponade"],
+          "diseases": [
+            "acute_aortic_dissection",
+            "acute_pericarditis_tamponade"
+          ],
           "clinical_note_es": "La disección aórtica Stanford Tipo A puede complicarse directamente con hemopericardio y taponamiento cardíaco — descartar raíz aórtica antes de anticoagular o drenar agresivamente."
         }
       ],
@@ -384,7 +465,11 @@
       "syndrome_id": "acute_surgical_abdomen_panel",
       "name_es": "Abdomen Agudo Quirúrgico y Hepatobiliopancreático (Colecistitis/Colangitis + Obstrucción Intestinal + Apendicitis + Pancreatitis)",
       "description_es": "Evalúa en paralelo las 4 grandes urgencias quirúrgicas/biliopancreáticas abdominales diferenciando conductos de CPRE urgente, laparotomía por estrangulación, apendicectomía y manejo conservador.",
-      "care_settings": ["emergency", "ward", "icu"],
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
       "candidate_disease_ids": [
         "acute_cholecystitis_cholangitis",
         "acute_bowel_obstruction",
@@ -400,7 +485,10 @@
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["acute_cholecystitis_cholangitis", "acute_pancreatitis"],
+          "diseases": [
+            "acute_cholecystitis_cholangitis",
+            "acute_pancreatitis"
+          ],
           "clinical_note_es": "Frecuente coexistencia de pancreatitis aguda biliar + colangitis aguda obstructiva (única indicación de CPRE urgente en pancreatitis según ACG 2024 / TG18)."
         }
       ],
@@ -429,14 +517,22 @@
       "syndrome_id": "acute_pelvic_pain_reproductive_age",
       "name_es": "Dolor Pélvico Agudo en Edad Fértil (Ectópico + Torsión Ovárica + EIP + Apendicitis)",
       "description_es": "Panel sindrómico gineco-quirúrgico: exige beta-hCG obligatoria para separar embarazo ectópico roto de torsión ovárica (sin descartar por Doppler normal), EIP y apendicitis aguda.",
-      "care_settings": ["emergency", "ward", "outpatient"],
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
       "candidate_disease_ids": [
         "ectopic_pregnancy",
         "ovarian_torsion",
         "pelvic_inflammatory_disease",
         "acute_appendicitis"
       ],
-      "cant_miss_disease_ids": ["ectopic_pregnancy", "ovarian_torsion", "acute_appendicitis"],
+      "cant_miss_disease_ids": [
+        "ectopic_pregnancy",
+        "ovarian_torsion",
+        "acute_appendicitis"
+      ],
       "other_causes_prior_weight": 0.25,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [],
@@ -456,18 +552,30 @@
       "syndrome_id": "tropical_hemorrhagic_febrile_syndrome",
       "name_es": "Síndrome Febril Tropical Agudo con Trombocitopenia / Shock (Dengue Grave + Malaria P. falciparum + Sepsis)",
       "description_es": "Panel sindrómico esencial para Latinoamérica y medicina del viajero: integra fiebre, shock y trombocitopenia diferenciando NS1/fuga plasmática (Dengue -> Ringer Lactato, PROHIBIR AINEs), gota gruesa/RDT (Malaria -> Artesunato IV STAT) y sepsis bacteriana.",
-      "care_settings": ["emergency", "ward", "icu", "outpatient"],
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
       "candidate_disease_ids": [
         "severe_dengue",
         "malaria_falciparum_severe",
         "sepsis_septic_shock"
       ],
-      "cant_miss_disease_ids": ["malaria_falciparum_severe", "severe_dengue", "sepsis_septic_shock"],
+      "cant_miss_disease_ids": [
+        "malaria_falciparum_severe",
+        "severe_dengue",
+        "sepsis_septic_shock"
+      ],
       "other_causes_prior_weight": 0.25,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["malaria_falciparum_severe", "sepsis_septic_shock"],
+          "diseases": [
+            "malaria_falciparum_severe",
+            "sepsis_septic_shock"
+          ],
           "clinical_note_es": "La bacteriemia concomitante (especialmente por Salmonella no tifoidea) coexiste frecuentemente en malaria grave con shock — cubrir con ceftriaxona IV además de artesunato."
         }
       ],
@@ -488,7 +596,11 @@
       "syndrome_id": "hyperglycemic_and_endocrine_crises",
       "name_es": "Emergencias Endocrino-Metabólicas Agudas (CAD + EHH + Hipoglucemia Grave + Crisis Suprarrenal + Tormenta Tiroidea)",
       "description_es": "Panel sindrómico endocrino de urgencias: garantiza glucemia capilar minuto 0, separación CAD vs EHH por beta-hidroxibutirato y osmolaridad efectiva, Hidrocortisona STAT en shock refractario/hiponatremia-hiperkalemia y secuencia estricta ATA en tormenta tiroidea.",
-      "care_settings": ["emergency", "icu", "ward"],
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
       "candidate_disease_ids": [
         "diabetic_ketoacidosis",
         "hyperosmolar_hyperglycemic_state",
@@ -503,15 +615,21 @@
         "diabetic_ketoacidosis",
         "hyperosmolar_hyperglycemic_state"
       ],
-      "other_causes_prior_weight": 0.20,
+      "other_causes_prior_weight": 0.2,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [
         {
-          "diseases": ["diabetic_ketoacidosis", "hyperosmolar_hyperglycemic_state"],
+          "diseases": [
+            "diabetic_ketoacidosis",
+            "hyperosmolar_hyperglycemic_state"
+          ],
           "clinical_note_es": "Hasta 30% de las crisis hiperglucémicas presentan síndrome mixto CAD-EHH (osmolaridad >=300 + pH <7.30 / beta-OHB >=3.0), requiriendo hidratación isotónica agresiva e insulina regular 0.1 U/kg/h."
         },
         {
-          "diseases": ["severe_hypoglycemia", "adrenal_crisis"],
+          "diseases": [
+            "severe_hypoglycemia",
+            "adrenal_crisis"
+          ],
           "clinical_note_es": "La hipoglucemia grave en paciente no diabético con hipotensión o hiponatremia obliga a descartar y tratar crisis suprarrenal aguda (Hidrocortisona 100 mg IV STAT)."
         }
       ],
@@ -534,6 +652,71 @@
           }
         }
       ]
+    },
+    "acute_thunderclap_headache_sah": {
+      "syndrome_id": "acute_thunderclap_headache_sah",
+      "name_es": "Cefalea en Trueno / Meningismo Agudo (HSA Aneurismática + Hemorragia Intracerebral + Meningitis Bacteriana)",
+      "description_es": "Panel neurocrítico de cefalea hiperaguda: aplica Regla de Ottawa HSA, TC craneal sin contraste (<6 h) + Punción Lumbar si >6 h y descarta meningitis bacteriana (antibióticos + dexametasona) o hematoma intraparenquimatoso.",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "subarachnoid_hemorrhage",
+        "intracerebral_hemorrhage",
+        "acute_bacterial_meningitis"
+      ],
+      "cant_miss_disease_ids": [
+        "subarachnoid_hemorrhage",
+        "acute_bacterial_meningitis",
+        "intracerebral_hemorrhage"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_fever",
+          "label_es": "Fiebre (>=38 °C)",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_bacterial_meningitis": "fever_meningitis"
+          }
+        }
+      ]
+    },
+    "acute_toxicology_antidotes_panel": {
+      "syndrome_id": "acute_toxicology_antidotes_panel",
+      "name_es": "Urgencias Toxicológicas con Antídoto Específico (Paracetamol/NAC + Opioides/Naloxona + Organofosforados/Atropina-Pralidoxima)",
+      "description_es": "Panel toxicológico de rescate inmediato: diferencia toxíndromes con miosis (opioide seco vs colinérgico húmedo con broncorrea) e integra nomograma de Rumack-Matthew 2023 para N-Acetilcisteína.",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "acetaminophen_overdose",
+        "opioid_overdose_acute",
+        "organophosphate_carbamate_poisoning"
+      ],
+      "cant_miss_disease_ids": [
+        "opioid_overdose_acute",
+        "organophosphate_carbamate_poisoning",
+        "acetaminophen_overdose"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "opioid_overdose_acute",
+            "acetaminophen_overdose"
+          ],
+          "clinical_note_es": "Frecuente coingesta en analgésicos combinados (tramadol/oxicodona + paracetamol): solicitar siempre nivel de paracetamol a las 4 h en toda sobredosis oral de opioides!"
+        }
+      ],
+      "shared_concept_mappings": []
     }
   }
 }

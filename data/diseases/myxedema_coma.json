@@ -1,0 +1,795 @@
+{
+  "id": "myxedema_coma",
+  "name_es": "Coma Mixedematoso",
+  "name_en": "Myxedema Coma (ATA Hypothyroidism Guideline 2014)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5A00.21",
+      "title_es": "Coma mixedematoso",
+      "title_en": "Myxoedema coma",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500917200"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E03.5"
+      ],
+      "snomed_ct": [
+        "190268003"
+      ],
+      "mondo": [
+        "MONDO:0001517"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009230"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Coma mixedematoso",
+      "Crisis hipotiroidea grave",
+      "Hipotiroidismo descompensado severo"
+    ],
+    "synonyms_en": [
+      "Myxedema coma",
+      "Severe decompensated hypothyroidism"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Medicina Intensiva",
+      "Emergentología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Endocrino / Neurológico / Respiratorio / Cardiovascular"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute_on_chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Descompensación extrema y letal del hipotiroidismo (mortalidad 20–50% aun en UCI) caracterizada por la tríada cardinal: 1) ALTERACIÓN DEL ESTADO MENTAL (letargo, obnubilación o coma — no exige coma profundo para iniciar tratamiento!); 2) HIPOTERMIA (<35 °C o ausencia de fiebre en infección grave); y 3) HIPOVENTILACIÓN HIPERCÁPNICA + bradicardia/hipotensión/hiponatremia. REGLA FARMACOLÓGICA INVIOLABLE (Guía ATA 2014 — Jonklaas et al.): SIEMPRE administrar HIDROCORTISONA 100 mg IV c/8 h ANTES de la primera dosis de LEVOTIROXINA IV (200–400 µg dosis de carga; reducir a 200 µg en ancianos o cardiópatas!) — dar hormona tiroidea sin cubrir antes con corticoides acelera el catabolismo del cortisol y puede desencadenar una CRISIS SUPRARRENAL LETAL! Recalentamiento PASIVO gradual (el calentamiento activo rápido provoca vasodilatación y colapso vascular!), soporte ventilatorio precoz y PROHIBICIÓN absoluta de opioides/sedantes (paro respiratorio hipercápnico!).",
+    "fisiopatologia_esencial": "Déficit tiroideo extremo gatillado por infección, frío invernal, abandono de levotiroxina, amiodarona, litio o sedantes; deprime el centro respiratorio (hipercapnia severa), contractilidad/frecuencia cardíaca, termogénesis y excreción renal de agua libre (SIADH/hiponatremia).",
+    "epidemiologia_clave": "Afecta predominantemente a mujeres mayores (>65 años) en meses fríos; el 90% son hipotiroidismo primario (TSH muy elevada, T4L muy baja), pero ~5–10% son centrales/hipofisarios (TSH baja/normal + T4L muy baja!).",
+    "factores_de_riesgo": [
+      "Hipotiroidismo mal tratado o abandono de levotiroxina (especialmente ancianos en invierno)",
+      "Precipitantes clásicos: infección (neumonía/ITU sin fiebre!), sedantes/opioides/benzodiacepinas, amiodarona, litio o cirugía"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ATA 2014 (1B): NUNCA esperar el resultado de TSH/T4L para iniciar tratamiento si la sospecha clínica es alta — extraer sangre para TSH, T4L y CORTISOL BASAL, inyectar HIDROCORTISONA 100 mg IV PRIMERO y luego LEVOTIROXINA 200–400 µg IV!",
+      "Recalentamiento PASIVO (mantas térmicas): el calentamiento activo agresivo causa vasodilatación periférica abrupta y shock refractario.",
+      "Un paciente con coma mixedematoso es EXTREMADAMENTE sensible a opioides y benzodiacepinas: una sola dosis mínima puede provocar apnea hipercápnica fatal!"
+    ],
+    "trampas_diagnosticas": [
+      "Una temperatura de '36.8 °C' en un paciente con coma mixedematoso puede ser el ÚNICO signo de una sepsis/neumonía grave oculta -> buscar activamente infección y considerar antibióticos empíricos!",
+      "No descartar coma mixedematoso si la TSH es normal o baja cuando la T4 libre está desplomada -> pensar en HIPOTIROIDISMO CENTRAL (panhipopituitarismo con insuficiencia suprarrenal coexistente!).",
+      "La vía oral/SNG tiene absorción errática por íleo mixedematoso -> exige vía IV obligatoria inicialmente."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis hipotérmica (imitador y además precipitante #1 de coma mixedematoso)",
+        "distinguishing_clue": "Solicitar TSH/T4L y hemocultivos en paralelo ante hipotermia + obnubilación."
+      },
+      {
+        "disease_id": "adrenal_crisis",
+        "icd11_code": "5A74.1",
+        "name_es": "Crisis suprarrenal aguda (puede coexistir en síndrome poliglandular o hipopituitarismo!)",
+        "distinguishing_clue": "Por eso ATA 2014 exige SIEMPRE Hidrocortisona IV ANTES de Levotiroxina."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "myxedema_hypothermia_lt_35_5",
+      "name": "Hipotermia severa (<35.0–35.5 °C) con piel fría, seca, pálida y edema sin fóvea (mixedema facial/periorbitario)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypothermia",
+      "hpo_id": "HP:0002045",
+      "snomed_ct": "386689009",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "myx_temp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "narrative_phrases_es": [
+        "coma mixedematoso",
+        "hipotermia con bradicardia y somnolencia",
+        "mixedema severo"
+      ],
+      "clinical_pearl": "A menor temperatura (<32 °C), mayor mortalidad; usar siempre recalentamiento PASIVO."
+    },
+    {
+      "id": "myxedema_obtundation_coma_and_hypoventilation",
+      "name": "Deterioro progresivo del sensorio (letargo, estupor, coma) e hipoventilación alveolar hipercápnica (PaCO2 elevada)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "371632003",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "myx_cns_resp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "narrative_phrases_es": [
+        "coma con hipotermia e hipoventilacion",
+        "obnubilacion en hipotiroidismo severo"
+      ],
+      "clinical_pearl": "El fallo respiratorio hipercápnico suele requerir intubación y ventilación mecánica en UCI."
+    },
+    {
+      "id": "myxedema_bradycardia_hypotension_pericardial_effusion",
+      "name": "Bradicardia sinusal (<50–60 lpm), hipotensión diastólica/shock, prolongación QTc o derrame pericárdico",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001662",
+      "snomed_ct": "48867003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "myx_cv",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "narrative_phrases_es": [
+        "bradicardia con hipotermia e hiponatremia"
+      ],
+      "clinical_pearl": "Los vasopresores responden pobremente hasta reponer hidrocortisona y levotiroxina IV."
+    },
+    {
+      "id": "myxedema_thyroidectomy_scar_hyponatremia_or_hypothyroid_hx",
+      "name": "Antecedente de hipotiroidismo/tiroidectomía/I-131, fase de relajación lenta de reflejos tendinosos (Woltman) y/o hiponatremia (<130 mEq/L)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002902",
+      "snomed_ct": "89627008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "myx_hx_na",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "narrative_phrases_es": [
+        "abandono levotiroxina",
+        "cicatriz de tiroidectomia con hipotermia",
+        "hiponatremia por hipotiroidismo"
+      ],
+      "clinical_pearl": "Buscar cicatriz cervical de tiroidectomía y revisar prescripción previa de levotiroxina, amiodarona o litio."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "ATA 2014: jamás retrasar Hidrocortisona IV + Levotiroxina IV esperando resultados de TSH/T4L ante sospecha clínica firme."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "emergency": {
+      "low": 0.008,
+      "high": 0.03
+    },
+    "ward": {
+      "low": 0.008,
+      "high": 0.025
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "icu": 96.0,
+      "emergency": 95.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 5.2,
+    "fp_catastrophic_k": 1.6,
+    "delay_rate_per_hour_by_setting": {
+      "icu": 2.8,
+      "emergency": 2.6,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.5,
+    "acute_instability_red_flag_ids": [
+      "myxedema_obtundation_coma_and_hypoventilation",
+      "myxedema_bradycardia_hypotension_pericardial_effusion"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "myxedema_stat_hydrocortisone_before_levothyroxine_ata",
+      "name": "Protocolo STAT Coma Mixedematoso (ATA 2014): 1) Extraer TSH/T4L/Cortisol -> 2) HIDROCORTISONA 100 mg IV PRIMERO -> 3) LEVOTIROXINA IV 200–400 µg + Recalentamiento PASIVO + Soporte Ventilatorio UCI",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "myxedema_obtundation_coma_and_hypoventilation",
+        "myxedema_bradycardia_hypotension_pericardial_effusion"
+      ],
+      "reason_es": "ATA 2014 (1B): administrar Hidrocortisona IV ANTES de Levotiroxina IV previene crisis suprarrenal letal; jamás esperar laboratorio tiroideo para tratar.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "tsh_elevated_and_free_t4_very_low",
+      "name": "T4 Libre muy baja + TSH muy elevada (primario >90%; en central TSH baja/normal + T4L baja — Estándar Definitorio)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma hipotiroidismo severo (NO retrasar terapia empírica esperando el resultado!).",
+      "expected_findings": "T4 libre indetectable/muy baja con TSH >30–100 mUI/L (o TSH baja/normal en hipotiroidismo central).",
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 25.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "3024-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "myx_thyroid_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATA_HYPOTHYROIDISM_2014"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Perfil tiroideo: T4 libre muy baja y TSH marcadamente elevada",
+          "phrases": [
+            "tsh muy alta con t4 libre baja",
+            "t4 libre indetectable y tsh elevada"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Perfil tiroideo normal (descarta coma mixedematoso)",
+          "phrases": [
+            "perfil tiroideo eutiroideo normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myxedema_abg_hypercapnia_hypoxemia",
+      "name": "Gasometría arterial (hipercapnia PaCO2 >45–50 mmHg, acidosis respiratoria e hipoxemia)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detecta hipoventilación hipercápnica grave que dicta necesidad de intubación endotraqueal temprana.",
+      "expected_findings": "PaCO2 >45–60 mmHg con acidosis respiratoria.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "myx_abg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATA_HYPOTHYROIDISM_2014"
+      ]
+    },
+    {
+      "id": "myxedema_cortisol_na_glucose_ecg",
+      "name": "Cortisol basal (extraer ANTES de hidrocortisona), Na+, glucemia, ECG (bradicardia/QTc) y búsqueda de sepsis oculta",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evalúa suficiencia suprarrenal basal, hiponatremia, hipoglucemia e infección precipitante.",
+      "expected_findings": "Na+ <130 mEq/L, glucemia baja, complejos bajos/bradicardia en ECG.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jonklaas_Thyroid_ATA_Hypo_2014",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "myx_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATA_HYPOTHYROIDISM_2014"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ata_2014_myxedema_coma_clinical_protocol",
+      "name": "Criterios Clínico-Bioquímicos de Coma Mixedematoso (ATA 2014 / Popoveniuc)",
+      "source_guideline_ref": "ATA_HYPOTHYROIDISM_2014",
+      "criteria_type": "additive_score",
+      "summary": "Hipotermia + deterioro del sensorio/hipoventilación + bradicardia/hiponatremia (+ T4L baja) -> Hidrocortisona IV PRIMERO + Levotiroxina IV STAT.",
+      "items": [
+        {
+          "id": "myx_c_temp",
+          "label": "Hipotermia (<35.5 °C) (+2 pts)",
+          "group": "myx",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "myxedema_hypothermia_lt_35_5",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "myxedema_hypothermia_lt_35_5",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "myx_c_cns",
+          "label": "Obnubilación/coma e hipoventilación hipercápnica (+2 pts)",
+          "group": "myx",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "myxedema_obtundation_coma_and_hypoventilation",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "myxedema_obtundation_coma_and_hypoventilation",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "myx_c_t4",
+          "label": "Confirmación bioquímica T4 libre muy baja / TSH elevada (+2 pts)",
+          "group": "myx",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "tsh_elevated_and_free_t4_very_low",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "tsh_elevated_and_free_t4_very_low",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MYXEDEMA_COMA_TREAT_STAT",
+          "label": "Coma Mixedematoso Confirmado / Alta Probabilidad (>=4 pts) — UCI + Hidrocortisona IV PRIMERO + Levotiroxina IV",
+          "min_score": 4,
+          "max_score": 6,
+          "clinical_action": "Iniciar secuencia estricta ATA 2014 + soporte ventilatorio y recalentamiento pasivo."
+        },
+        {
+          "classification": "MYXEDEMA_POSSIBLE",
+          "label": "Sospecha intermedia (2–3 pts) — Medir T4L/TSH/ABG urgente",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "No demorar esteroides + T4 si deteriora."
+        },
+        {
+          "classification": "MYXEDEMA_UNLIKELY",
+          "label": "Coma mixedematoso improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar otra causa de coma/hipotermia."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Apnea hipercápnica, shock cardiogénico hipotérmico refractario, arritmias malignas y mortalidad >80–90%.",
+    "expected_course_treated": "Mejoría progresiva de temperatura, FC, PaCO2 y conciencia en 24–72 h; mortalidad hospitalaria actual ~20–30% en UCI.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Ascenso gradual de temperatura (>36 °C), estabilización de PA/FC, descenso de PaCO2 y elevación inicial de T4 libre.",
+        "action_if_no_response": "Descartar infección oculta no tratada, considerar añadir dosis cautelosa de Liotironina (T3) IV y revisar suficiencia suprarrenal."
+      },
+      {
+        "timeframe": "3–7 días",
+        "expected_markers": "Extubación exitosa, normalización paulatina del sodio (<=8 mEq/L/24 h!), suspensión de hidrocortisona si cortisol basal normal y transición a levotiroxina VO.",
+        "action_if_no_response": "Reevaluar cardiopatía isquémica o derrame pericárdico con compromiso hemodinámico."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Hipotiroidismo primario descompensado (TSH muy alta)",
+      "Hipotiroidismo central/hipofisario (TSH normal/baja + déficit ACTH coexistente)"
+    ],
+    "complications": [
+      {
+        "name": "Crisis suprarrenal precipitada si se da Levotiroxina ANTES de Hidrocortisona",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Shock refractario tras carga de T4 -> SIEMPRE dar Hidrocortisona IV primero!"
+      },
+      {
+        "name": "Isquemia miocárdica / arritmias por carga excesiva de T4/T3 en ancianos cardiópatas",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Usar dosis de carga prudente (200 µg IV) en ancianos/coronarios."
+      }
+    ],
+    "prognosis": "Mortalidad ~20–30%; peor pronóstico en edad >75 años, hipotermia extrema <32 °C y sepsis concomitante.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo coma mixedematoso exige ingreso inmediato en UCI con ventilación mecánica disponible"
+    ],
+    "follow_up_and_monitoring": "Ajuste progresivo de levotiroxina VO, adherencia terapéutica y estudio hipofisario si origen central."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "myxedema_coma_ata_2014",
+      "scenario_label": "Coma Mixedematoso — Hidrocortisona IV PRIMERO + Levotiroxina IV (ATA 2014)",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con coma mixedematoso",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "myx_1L_hydrocortisone_first_then_iv_levothyroxine",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (ATA 2014): 1.º HIDROCORTISONA 100 mg IV c/8 h -> 2.º LEVOTIROXINA IV (200–400 µg carga, luego 50–100 µg/d)",
+          "selection_criteria": "Secuencia estricta obligatoria: cubrir eje suprarrenal ANTES de iniciar reposición tiroidea IV.",
+          "non_pharmacological_measures": [
+            "Soporte ventilatorio precoz / intubación ante hipoventilación hipercápnica",
+            "Recalentamiento PASIVO con mantas (PROHIBIDO calentamiento activo rápido por riesgo de colapso vasodilatador!)",
+            "Tratar agresivamente infección precipitante oculta y corregir hiponatremia lentamente (<=8 mEq/L/24 h)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATA_HYPOTHYROIDISM_2014",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Hidrocortisona IV empírica previa a Levotiroxina IV 200–400 µg (dosis inferior en ancianos/coronarios) en UCI."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Hidrocortisona IV (ADMINISTRAR ANTES DE LEVOTIROXINA!)",
+              "inn_en": "hydrocortisone",
+              "drug_class": "Glucocorticoide IV protector suprarrenal",
+              "rxcui": "5492",
+              "atc": [
+                "H02AB09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "100 mg IV STAT (extraer tubo basal de cortisol justo antes sin demorar)",
+                "maintenance_dose": "100 mg IV cada 8 horas hasta descartar insuficiencia suprarrenal",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "Hasta excluir insuficiencia suprarrenal"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Obligatoria.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cortisol basal, PA y Na+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "myxedema_coma_adrenal_protection_first",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Levotiroxina IV (DESPUÉS de Hidrocortisona)",
+              "inn_en": "levothyroxine",
+              "drug_class": "Hormona tiroidea T4 sintética IV",
+              "rxcui": "10582",
+              "atc": [
+                "H03AA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "200–400 µg IV lento (usar dosis menor 200 µg en ancianos, bajo peso o cardiopatía coronaria!)",
+                "maintenance_dose": "50–100 µg IV/día (pasar a VO al resolver íleo y recuperar conciencia)",
+                "route": "iv",
+                "frequency_label": "Carga IV + mantenimiento c/24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 10,
+                  "label": "IV en UCI -> VO indefinida"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Dosis prudente 200 µg carga + 50 µg/d vigilando isquemia.",
+                  "pregnancy_lactation": "Seguro y obligatorio."
+                },
+                "tdm_target": "Ascenso progresivo de T4 libre c/24–48 h",
+                "monitoring_parameters": [
+                  "Telemetría cardíaca, troponina/ECG y T4 libre c/24–48 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.3,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "myxedema_coma_thyroid_replacement_1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "myx_2L_empiric_sepsis_coverage_ceftriaxone",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Sospecha de Infección Precipitante Oculta (Afebril): Ceftriaxona IV (+ Cobertura Amplia si Sepsis)",
+          "selection_criteria": "Dado que el coma mixedematoso abole la respuesta febril, se recomienda umbral muy bajo para antibióticos empíricos tras hemocultivos/urocultivo/Rx tórax.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATA_HYPOTHYROIDISM_2014",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Búsqueda sistemática y tratamiento empírico precoz de infección oculta precipitante."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV (cobertura empírica precipitante infeccioso)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "2 g IV STAT tras cultivos",
+                "maintenance_dose": "2 g IV c/24 h hasta descartar foco",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Según cultivos/foco"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cultivos y evolución hemodinámica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "myxedema_coma_occult_sepsis",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MYXEDEMA_OPIOIDS_BZD_APNEA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "N05BA",
+        "N05CD"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID",
+        "BENZODIAZEPINE",
+        "CNS_RESP_DEPRESSANT"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en Coma Mixedematoso no intubado (ATA 2014): los opioides (fentanilo) y benzodiacepinas se acumulan masivamente y desencadenan PARO RESPIRATORIO HIPERCÁPNICO LETAL!",
+      "guideline_ref": "ATA_HYPOTHYROIDISM_2014"
+    },
+    {
+      "id": "DXGR_MYXEDEMA_AMIODARONE_LITHIUM_PRECIPITANTS_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "N05AN01"
+      ],
+      "trigger_rx_tags": [
+        "LITHIUM_NTI"
+      ],
+      "message": "Alerta en Coma Mixedematoso (ATA 2014): Amiodarona y Litio inhiben síntesis/liberación tiroidea y son precipitantes clásicos de coma mixedematoso y bradicardia extrema — suspender/reevaluar!",
+      "guideline_ref": "ATA_HYPOTHYROIDISM_2014"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ATA_HYPOTHYROIDISM_2014"
+    },
+    {
+      "type": "PMID",
+      "id": "25396286",
+      "note": "Jonklaas et al. ATA Guidelines for the Treatment of Hypothyroidism (Thyroid 2014)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5A00.21"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b53f9c1b9d65fa70",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

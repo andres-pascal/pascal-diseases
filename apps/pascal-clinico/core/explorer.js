@@ -1516,7 +1516,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
     } else {
         targetIds = Array.from(evals.keys()).sort(cmpAscii);
     }
-    const voiTargetIds = useFastIndex && targetIds.length > 15 && largePool ? targetIds.slice().sort((a, b)=>{
+    const voiTargetIds = targetIds.length > 15 && largePool ? targetIds.slice().sort((a, b)=>{
         const diff = (evpiByDid.get(b) ?? 0) - (evpiByDid.get(a) ?? 0);
         return diff !== 0 ? diff : cmpAscii(a, b);
     }).slice(0, 15) : targetIds;

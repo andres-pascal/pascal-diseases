@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "2.9.0-ola2e1",
+  "vignettes_version": "2.10.0-ola2-complete",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -2511,6 +2511,373 @@
       "expected_alert_ids": [
         "DXGR_LGIB_NSAIDS_CONTRAINDICATED",
         "DXGR_LGIB_ANTICOAGULANTS_ACTIVE_BLEED_HOLD"
+      ]
+    },
+    {
+      "vignette_id": "alf_v1_icu_inr_high_encephalopathy_confirmed_treat",
+      "disease_id": "acute_liver_failure",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "alf_hepatic_encephalopathy_asterixis_confusion_coma": "present",
+        "alf_acute_jaundice_without_prior_cirrhosis": "present"
+      },
+      "test_results": {
+        "alf_inr_coagulopathy_and_transaminases": "positive",
+        "alf_ammonia_and_acetaminophen_toxicology": "positive"
+      },
+      "criteria_answers": {
+        "alf_coagulopathy_inr_1_5": "true",
+        "alf_encephalopathy_present": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "alf_v2_ward_normal_inr_no_encephalopathy_excluded",
+      "disease_id": "acute_liver_failure",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "alf_hepatic_encephalopathy_asterixis_confusion_coma": "absent"
+      },
+      "test_results": {
+        "alf_inr_coagulopathy_and_transaminases": "negative"
+      },
+      "criteria_answers": {
+        "alf_coagulopathy_inr_1_5": "false",
+        "alf_encephalopathy_present": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "alf_v3_rx_acetaminophen_valproate_fentanyl_contraindicated",
+      "disease_id": "acute_liver_failure",
+      "kind": "concomitant_bridge",
+      "scenario_id": "alf_acg_2023_icu_transplant_bridge",
+      "line_id": "alf_1L_iv_nac_and_dextrose_neuroprotection",
+      "baseline_drug_ids": [
+        "acetaminophen",
+        "fentanyl"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ALF_HEPATOTOXINS_APAP_VALPROATE_RIFAMPIN_CONTRAINDICATED",
+        "DXGR_ALF_SEDATIVES_BZD_OPIOIDS_ENCEPHALOPATHY_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "torsion_v1_er_twist_high_doppler_absent_treat",
+      "disease_id": "testicular_torsion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "torsion_sudden_severe_unilateral_scrotal_pain_nausea": "present",
+        "torsion_scrotal_swelling_and_hard_testicle": "present",
+        "torsion_absent_cremasteric_reflex": "present"
+      },
+      "test_results": {
+        "scrotal_color_doppler_ultrasound": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "torsion_v2_er_twist_zero_doppler_normal_excluded",
+      "disease_id": "testicular_torsion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "torsion_sudden_severe_unilateral_scrotal_pain_nausea": "absent",
+        "torsion_scrotal_swelling_and_hard_testicle": "absent",
+        "torsion_absent_cremasteric_reflex": "absent"
+      },
+      "test_results": {
+        "scrotal_color_doppler_ultrasound": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "torsion_v3_rx_apixaban_urgent_surgery_hold",
+      "disease_id": "testicular_torsion",
+      "kind": "concomitant_bridge",
+      "scenario_id": "testicular_torsion_emergency_or",
+      "line_id": "torsion_1L_emergent_or_fentanyl_ondansetron",
+      "baseline_drug_ids": [
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_TORSION_ANTICOAGULANTS_EMERGENT_SURGERY_HOLD"
+      ]
+    },
+    {
+      "vignette_id": "myx_v1_icu_hypothermia_coma_tsh_high_t4_low_treat",
+      "disease_id": "myxedema_coma",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "myxedema_hypothermia_lt_35_5": "present",
+        "myxedema_obtundation_coma_and_hypoventilation": "present",
+        "myxedema_bradycardia_hypotension_pericardial_effusion": "present"
+      },
+      "test_results": {
+        "tsh_elevated_and_free_t4_very_low": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "myx_v2_er_euthyroid_normothermic_excluded",
+      "disease_id": "myxedema_coma",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "myxedema_hypothermia_lt_35_5": "absent",
+        "myxedema_obtundation_coma_and_hypoventilation": "absent"
+      },
+      "test_results": {
+        "tsh_elevated_and_free_t4_very_low": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "myx_v3_rx_fentanyl_amiodarone_contraindicated",
+      "disease_id": "myxedema_coma",
+      "kind": "concomitant_bridge",
+      "scenario_id": "myxedema_coma_ata_2014",
+      "line_id": "myx_1L_hydrocortisone_first_then_iv_levothyroxine",
+      "baseline_drug_ids": [
+        "fentanyl",
+        "amiodarone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_MYXEDEMA_OPIOIDS_BZD_APNEA_CONTRAINDICATED",
+        "DXGR_MYXEDEMA_AMIODARONE_LITHIUM_PRECIPITANTS_AVOID"
+      ]
+    },
+    {
+      "vignette_id": "sah_v1_er_thunderclap_ct_blood_confirmed_treat",
+      "disease_id": "subarachnoid_hemorrhage",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sah_thunderclap_headache_peak_lt_1min": "present",
+        "sah_neck_stiffness_photophobia_vomiting": "present"
+      },
+      "test_results": {
+        "ct_head_noncontrast_sah_6h": "positive"
+      },
+      "criteria_answers": {
+        "sah_blood_or_xanthochromia_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sah_v2_er_ct_and_lp_negative_excluded",
+      "disease_id": "subarachnoid_hemorrhage",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sah_thunderclap_headache_peak_lt_1min": "absent"
+      },
+      "test_results": {
+        "ct_head_noncontrast_sah_6h": "negative",
+        "lumbar_puncture_xanthochromia_rbc_sah": "negative"
+      },
+      "criteria_answers": {
+        "sah_blood_or_xanthochromia_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sah_v3_rx_apixaban_phenytoin_contraindicated",
+      "disease_id": "subarachnoid_hemorrhage",
+      "kind": "concomitant_bridge",
+      "scenario_id": "asah_aha_asa_2023",
+      "line_id": "asah_1L_enteral_nimodipine_and_euvolemia",
+      "baseline_drug_ids": [
+        "apixaban",
+        "phenytoin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_SAH_ANTICOAGULANTS_THROMBOLYTICS_CONTRAINDICATED",
+        "DXGR_SAH_PHENYTOIN_CYP3A4_NIMODIPINE_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "fn_v1_er_chemo_fever_anc_80_confirmed_treat",
+      "disease_id": "febrile_neutropenia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "fn_fever_ge_38_3_in_oncology_chemo_patient": "present",
+        "fn_recent_cytotoxic_chemo_or_hematologic_malignancy": "present"
+      },
+      "test_results": {
+        "neutrophil_count_anc_per_ul": 80
+      },
+      "criteria_answers": {
+        "fn_anc_lt_500_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "fn_v2_er_anc_4200_excluded",
+      "disease_id": "febrile_neutropenia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "fn_recent_cytotoxic_chemo_or_hematologic_malignancy": "absent"
+      },
+      "test_results": {
+        "neutrophil_count_anc_per_ul": 4200
+      },
+      "criteria_answers": {
+        "fn_anc_lt_500_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "fn_v3_rx_ibuprofen_mask_fever_bleed_contraindicated",
+      "disease_id": "febrile_neutropenia",
+      "kind": "concomitant_bridge",
+      "scenario_id": "febrile_neutropenia_idsa_2011",
+      "line_id": "fn_1L_cefepime_monotherapy_within_60min",
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_FN_NSAIDS_MASK_FEVER_BLEED_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "sa_v1_er_hot_knee_wbc_120k_confirmed_treat",
+      "disease_id": "septic_arthritis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sa_acute_monoarticular_pain_swelling_warmth": "present",
+        "sa_severe_passive_rom_restriction_pseudoparalysis": "present"
+      },
+      "test_results": {
+        "synovial_fluid_wbc_count_per_ul": 120000,
+        "synovial_gram_stain_and_culture_crystals": "positive"
+      },
+      "criteria_answers": {
+        "sa_synovial_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sa_v2_er_synovial_wbc_2000_gram_neg_excluded",
+      "disease_id": "septic_arthritis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sa_acute_monoarticular_pain_swelling_warmth": "absent",
+        "sa_severe_passive_rom_restriction_pseudoparalysis": "absent"
+      },
+      "test_results": {
+        "synovial_fluid_wbc_count_per_ul": 2000,
+        "synovial_gram_stain_and_culture_crystals": "negative"
+      },
+      "criteria_answers": {
+        "sa_synovial_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sa_v3_rx_ibuprofen_vancomycin_aki_avoid",
+      "disease_id": "septic_arthritis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "septic_arthritis_empiric_iv_and_drainage",
+      "line_id": "sa_1L_vancomycin_plus_ceftriaxone_and_drainage",
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_SA_NSAIDS_VANCOMYCIN_AKI_AVOID"
+      ]
+    },
+    {
+      "vignette_id": "opioid_v1_er_apnea_miosis_naloxone_response_treat",
+      "disease_id": "opioid_overdose_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "opioid_respiratory_depression_rr_lt_12_apnea": "present",
+        "opioid_pinpoint_miosis_pupils": "present",
+        "opioid_cns_coma_unresponsive_hyporeflexia": "present"
+      },
+      "test_results": {
+        "naloxone_diagnostic_therapeutic_response": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "opioid_v2_er_normal_breathing_no_naloxone_response_excluded",
+      "disease_id": "opioid_overdose_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "opioid_respiratory_depression_rr_lt_12_apnea": "absent",
+        "opioid_pinpoint_miosis_pupils": "absent"
+      },
+      "test_results": {
+        "naloxone_diagnostic_therapeutic_response": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "opioid_v3_rx_fentanyl_contraindicated",
+      "disease_id": "opioid_overdose_acute",
+      "kind": "concomitant_bridge",
+      "scenario_id": "opioid_overdose_aha_2021",
+      "line_id": "opioid_1L_titrated_naloxone_and_ventilation",
+      "baseline_drug_ids": [
+        "fentanyl"
+      ],
+      "expected_alert_ids": [
+        "DXGR_OPIOID_OD_ALL_OPIOIDS_AND_BZD_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "op_v1_er_bronchorrhea_dumbels_fasciculations_treat",
+      "disease_id": "organophosphate_carbamate_poisoning",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "op_killer_bs_bronchorrhea_bronchospasm_bradycardia": "present",
+        "op_dumbels_miosis_salivation_diaphoresis_diarrhea": "present",
+        "op_nicotinic_fasciculations_muscle_weakness_seizures": "present"
+      },
+      "test_results": {
+        "atropine_challenge_and_clinical_cholinergic_toxidrome": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "op_v2_er_no_cholinergic_signs_excluded",
+      "disease_id": "organophosphate_carbamate_poisoning",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "op_killer_bs_bronchorrhea_bronchospasm_bradycardia": "absent",
+        "op_dumbels_miosis_salivation_diaphoresis_diarrhea": "absent"
+      },
+      "test_results": {
+        "atropine_challenge_and_clinical_cholinergic_toxidrome": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "op_v3_rx_fentanyl_amiodarone_contraindicated",
+      "disease_id": "organophosphate_carbamate_poisoning",
+      "kind": "concomitant_bridge",
+      "scenario_id": "organophosphate_eddleston_lancet_2008",
+      "line_id": "op_1L_doubling_atropine_plus_pralidoxime",
+      "baseline_drug_ids": [
+        "fentanyl",
+        "amiodarone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_OP_OPIOIDS_AND_QT_DRUGS_AVOID"
       ]
     }
   ]

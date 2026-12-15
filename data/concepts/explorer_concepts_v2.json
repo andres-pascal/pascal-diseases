@@ -1,5 +1,5 @@
 {
-  "concepts_version": "2.9.0-ola2e1",
+  "concepts_version": "2.10.0-ola2-complete",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -74,7 +74,9 @@
         "acute_cholecystitis_cholangitis",
         "cellulitis_necrotizing_ssti",
         "community_acquired_pneumonia",
-        "invasive_pulmonary_aspergillosis"
+        "invasive_pulmonary_aspergillosis",
+        "febrile_neutropenia",
+        "septic_arthritis"
       ],
       "focus_domains": [
         "infeccioso",
@@ -118,7 +120,12 @@
         "sepsis_septic_shock",
         "community_acquired_pneumonia",
         "complete_av_block_bradyarrhythmia",
-        "cardiogenic_shock"
+        "cardiogenic_shock",
+        "acute_liver_failure",
+        "myxedema_coma",
+        "subarachnoid_hemorrhage",
+        "opioid_overdose_acute",
+        "organophosphate_carbamate_poisoning"
       ],
       "focus_domains": [
         "neurologico",
@@ -138,7 +145,8 @@
         "intracerebral_hemorrhage",
         "hypertensive_emergency",
         "acute_bacterial_meningitis",
-        "convulsive_status_epilepticus"
+        "convulsive_status_epilepticus",
+        "subarachnoid_hemorrhage"
       ],
       "focus_domains": [
         "neurologico",
@@ -179,7 +187,9 @@
         "mesenteric_ischemia_acute",
         "acute_diverticulitis",
         "peptic_ulcer_perforation",
-        "lower_gi_bleeding"
+        "lower_gi_bleeding",
+        "acute_liver_failure",
+        "testicular_torsion"
       ],
       "focus_domains": [
         "digestivo",
@@ -196,7 +206,8 @@
       "focus_disease_ids": [
         "acute_pyelonephritis",
         "acute_kidney_injury",
-        "sepsis_septic_shock"
+        "sepsis_septic_shock",
+        "testicular_torsion"
       ],
       "focus_domains": [
         "genitourinario",
@@ -236,7 +247,11 @@
         "hyperosmolar_hyperglycemic_state",
         "thyroid_storm",
         "adrenal_crisis",
-        "acetaminophen_overdose"
+        "acetaminophen_overdose",
+        "myxedema_coma",
+        "opioid_overdose_acute",
+        "organophosphate_carbamate_poisoning",
+        "acute_liver_failure"
       ],
       "focus_domains": [
         "endocrino_metabolico",
@@ -952,6 +967,35 @@
       "replaces_native_keys": [],
       "disease_targets": {},
       "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_thunderclap_headache",
+      "label_es": "Cefalea en trueno / explosiva hiperaguda ('el peor dolor de cabeza de su vida')",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "neurologico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "230462002",
+      "loinc_code": null,
+      "matches_native_finding_ids": [
+        "sah_thunderclap_headache_peak_lt_1min",
+        "severe_thunderclap_headache_vomiting_ich"
+      ],
+      "replaces_native_keys": [
+        "subarachnoid_hemorrhage:sah_thunderclap_headache_peak_lt_1min",
+        "intracerebral_hemorrhage:severe_thunderclap_headache_vomiting_ich"
+      ],
+      "disease_targets": {
+        "subarachnoid_hemorrhage": "sah_thunderclap_headache_peak_lt_1min",
+        "intracerebral_hemorrhage": "severe_thunderclap_headache_vomiting_ich"
+      },
+      "target_propagation": {
+        "subarachnoid_hemorrhage": "bidirectional",
+        "intracerebral_hemorrhage": "bidirectional"
+      }
     }
   ],
   "concept_aliases": {
@@ -2010,6 +2054,66 @@
       "hematoquecia",
       "rectorragia",
       "oakland"
+    ],
+    "alf_hepatic_encephalopathy_asterixis_confusion_coma": [
+      "falla hepatica",
+      "fha",
+      "encefalopatia hepatica",
+      "asterixis",
+      "hepatitis fulminante"
+    ],
+    "torsion_sudden_severe_unilateral_scrotal_pain_nausea": [
+      "torsion testicular",
+      "escroto agudo",
+      "dolor testicular",
+      "twist"
+    ],
+    "myxedema_obtundation_coma_and_hypoventilation": [
+      "coma mixedematoso",
+      "mixedema",
+      "hipotiroidismo severo"
+    ],
+    "sah_thunderclap_headache_peak_lt_1min": [
+      "hsa",
+      "hemorragia subaracnoidea",
+      "cefalea en trueno",
+      "aneurisma cerebral",
+      "ottawa"
+    ],
+    "neutrophil_count_anc_per_ul": [
+      "neutropenia febril",
+      "ran",
+      "neutrofilos",
+      "quimioterapia fiebre",
+      "mascc"
+    ],
+    "synovial_fluid_wbc_count_per_ul": [
+      "artritis septica",
+      "artrocentesis",
+      "liquido sinovial",
+      "monoartritis"
+    ],
+    "opioid_respiratory_depression_rr_lt_12_apnea": [
+      "sobredosis opioides",
+      "naloxona",
+      "fentanilo",
+      "miosis bradipnea"
+    ],
+    "op_killer_bs_bronchorrhea_bronchospasm_bradycardia": [
+      "organofosforados",
+      "carbamatos",
+      "sindrome colinergico",
+      "dumbels",
+      "broncorrea",
+      "atropina"
+    ],
+    "concept_thunderclap_headache": [
+      "cefalea en trueno",
+      "cefalea explosiva",
+      "peor dolor de cabeza",
+      "hsa",
+      "hemorragia subaracnoidea",
+      "hemorragia cerebral"
     ]
   },
   "modality_bundles": [

@@ -1,0 +1,773 @@
+{
+  "id": "subarachnoid_hemorrhage",
+  "name_es": "Hemorragia Subaracnoidea Aneurismática (HSA)",
+  "name_en": "Aneurysmal Subarachnoid Hemorrhage (AHA/ASA 2023 + Ottawa SAH Rule)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "8B01.0",
+      "title_es": "Hemorragia subaracnoidea aneurismática",
+      "title_en": "Aneurysmal subarachnoid haemorrhage",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1500917300"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I60.9",
+        "I60.0"
+      ],
+      "snomed_ct": [
+        "21454007"
+      ],
+      "mondo": [
+        "MONDO:0005146"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013345"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hemorragia subaracnoidea",
+      "HSA aneurismática",
+      "Cefalea en trueno",
+      "Ruptura de aneurisma cerebral"
+    ],
+    "synonyms_en": [
+      "Subarachnoid hemorrhage",
+      "aSAH",
+      "Thunderclap headache"
+    ],
+    "specialties": [
+      "Neurología",
+      "Neurocirugía",
+      "Neurointensivismo",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Neurológico / Cerebrovascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neurovascular catastrófica (mortalidad 30–40%; ~10–15% fallecen antes del hospital) causada en ~85% por ruptura de un aneurisma intracraneal hacia el espacio subaracnoideo. La Regla de Ottawa HSA (Perry et al., JAMA 2013 — sensibilidad 100%!) identifica pacientes que exigen estudio ante cefalea aguda no traumática con pico <1 h (edad >=40, rigidez/dolor cervical, pérdida de conciencia presenciada, inicio con esfuerzo, cefalea en trueno instantánea o limitación a la flexión cervical). Guía AHA/ASA 2023 (Hoh et al., Stroke 2023): 1) TC CRANEAL SIN CONTRASTE inmediata (<6 horas del inicio tiene sensibilidad ~98–100% en equipos modernos -> si TC normal >6 h y alta sospecha clínica -> PUNCIÓN LUMBAR para xantocromía!); 2) ANGIO-TC / Angiografía cerebral + EXCLUSIÓN ANEURISMÁTICA TEMPRANA (<24 h: coiling endovascular o clipaje quirúrgico); 3) NIMODIPINA ENTERAL 60 mg c/4 h x 21 días (recomendación 1A — único fármaco probado para reducir isquemia cerebral tardía y mejorar sobrevida!); 4) Reversión inmediata de anticoagulantes, control cauteloso de PA (PAS <160 mmHg antes de asegurar aneurisma) y EUVOLEMIA estricta (NO hipervolemia!). PROHIBIDA la Fenitoína (AHA/ASA 2023: empeora pronóstico cognitivo y destruye niveles de nimodipina vía CYP3A4 -> usar Levetiracetam solo si convulsiones!).",
+    "fisiopatologia_esencial": "La ruptura aneurismática inyecta sangre a presión arterial en cisternas basales disparando hipertensión intracraneal aguda, riesgo máximo de resangrado letal en las primeras 24 h e isquemia cerebral tardía/vasoespasmo entre los días 4 y 14.",
+    "epidemiologia_clave": "Ocurre en pacientes más jóvenes que el ACV isquémico (pico 45–60 años); hasta 20–40% tuvieron una 'cefalea centinela' semanas antes que no fue diagnosticada — el error más grave es dar de alta una cefalea en trueno como 'migraña'!",
+    "factores_de_riesgo": [
+      "Hipertensión arterial, tabaquismo activo (principal factor modificable!), consumo excesivo de alcohol y cocaína/simpaticomiméticos",
+      "Antecedente familiar de aneurisma intracraneal (>=2 familiares 1.º grado), poliquistosis renal autosómica dominante (PQRAD) o síndrome de Ehlers-Danlos"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "AHA/ASA 2023 (1A): TC craneal sin contraste realizada DENTRO DE LAS 6 HORAS del inicio por radiólogo experto excluye HSA (S ~98.7–100%); si han pasado >6 horas y la TC es negativa en cefalea en trueno -> PUNCIÓN LUMBAR obligatoria (buscar xantocromía / eritrocitos persistentes)!",
+      "NIMODIPINA 60 mg VO/SNG cada 4 h x 21 días (1A AHA/ASA 2023): JAMÁS administrar Nimodipina por vía IV (error letal con hipotensión/paro cardíaco — alerta caja negra FDA!).",
+      "PROHIBIDA la Fenitoína en HSA (AHA/ASA 2023): empeora los desenlaces neurológicos Y es un inductor potente CYP3A4 que reduce >80% los niveles de Nimodipina! Usar Levetiracetam si hay crisis."
+    ],
+    "trampas_diagnosticas": [
+      "Dar de alta a un paciente con cefalea en trueno porque 'mejoró con analgesia IV': la respuesta a ketorolaco/metoclopramida NO descarta HSA!",
+      "Un dolor de cabeza súbito con ptosis + midriasis arreactiva (parálisis aguda del III par craneal) es un aneurisma de comunicante posterior a punto de romperse -> Angio-TC STAT!",
+      "La HSA provoca alteraciones dramáticas del ECG ('ondas T cerebrales' gigantes invertidas y elevación de troponina por miocardiopatía neurogénica) — jamás anticoagular ni trombolizar creyendo que es un SCA!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_bacterial_meningitis",
+        "icd11_code": "1C1G",
+        "name_es": "Meningitis bacteriana aguda (fiebre + rigidez de nuca)",
+        "distinguishing_clue": "Inicio progresivo en horas-días con fiebre alta vs pico instantáneo <1 min en HSA; TC y PL las diferencian."
+      },
+      {
+        "disease_id": "intracerebral_hemorrhage",
+        "icd11_code": "8B00",
+        "name_es": "Hemorragia intracerebral parenquimatosa",
+        "distinguishing_clue": "TC craneal diferencia sangre cisternal subaracnoidea (HSA) de hematoma intraparenquimatoso."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sah_thunderclap_headache_peak_lt_1min",
+      "name": "Cefalea en trueno hiperaguda (alcanza máxima intensidad <1 minuto, 'el peor dolor de cabeza de mi vida' — Regla de Ottawa HSA)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "230462002",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "sah_thunderclap",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Perry_JAMA_OttawaSAH_2013",
+      "narrative_phrases_es": [
+        "hemorragia subaracnoidea",
+        "cefalea en trueno",
+        "peor dolor de cabeza de su vida",
+        "cefalea explosiva subita"
+      ],
+      "clinical_pearl": "Criterio cardinal de la Regla de Ottawa (S 100%): obliga a TC craneal sin contraste urgente."
+    },
+    {
+      "id": "sah_neck_stiffness_photophobia_vomiting",
+      "name": "Rigidez / limitación a la flexión cervical, fotofobia intensa y vómitos en proyectil (irritación meníngea química por sangre)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0025258",
+      "snomed_ct": "161882006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "sah_meningismus",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Perry_JAMA_OttawaSAH_2013",
+      "narrative_phrases_es": [
+        "cefalea explosiva con rigidez de nuca",
+        "fotofobia y vomitos con cefalea en trueno"
+      ],
+      "clinical_pearl": "La rigidez de nuca puede tardar 3–6 horas en aparecer (su ausencia muy precoz no descarta HSA)."
+    },
+    {
+      "id": "sah_witnessed_loc_seizure_or_cn3_palsy",
+      "name": "Pérdida de conciencia presenciada al inicio, convulsión aguda, deterioro del GCS o parálisis del III par craneal (ptosis + midriasis)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001279",
+      "snomed_ct": "21454007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "sah_neuro_severity",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Perry_JAMA_OttawaSAH_2013",
+      "narrative_phrases_es": [
+        "paralisis del tercer par con cefalea",
+        "sincope con cefalea en trueno",
+        "coma por hsa"
+      ],
+      "clinical_pearl": "Define grados altos de Hunt-Hess / WFNS y riesgo de hidrocefalia aguda (drenaje ventricular externo)."
+    },
+    {
+      "id": "sah_exertional_onset_or_sentinel_bleed_risk",
+      "name": "Inicio durante esfuerzo físico/Valsalva, edad >=40 años, tabaquismo/HTA o antecedente familiar de aneurisma/PQRAD",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0004944",
+      "snomed_ct": "21454007",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "sah_ottawa_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Perry_JAMA_OttawaSAH_2013",
+      "narrative_phrases_es": [
+        "cefalea durante esfuerzo fisico",
+        "poliquistosis renal con cefalea subita"
+      ],
+      "clinical_pearl": "Criterios de alto riesgo de la Regla de Ottawa (Perry JAMA 2013)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.008,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "Mortalidad >35% y alto riesgo de resangrado en 24 h -> TC sin contraste STAT (<6 h) + reversión de anticoagulantes + neurocirugía."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.008,
+      "high": 0.025
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 98.0,
+      "icu": 99.0,
+      "ward": 94.0
+    },
+    "fn_catastrophic_k": 5.6,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "sah_thunderclap_headache_peak_lt_1min",
+      "sah_witnessed_loc_seizure_or_cn3_palsy"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.5,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.05
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "sah_stat_ct_head_nimodipine_neurosurgery",
+      "name": "Protocolo STAT HSA (AHA/ASA 2023): TC Craneal sin Contraste STAT (<6 h) + Reversión de Anticoagulantes + PAS <160 mmHg + Neurocirugía (<24 h Coiling/Clipaje) + Nimodipina Enteral 60 mg c/4 h",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "sah_thunderclap_headache_peak_lt_1min",
+        "sah_witnessed_loc_seizure_or_cn3_palsy"
+      ],
+      "reason_es": "AHA/ASA 2023 (1A): excluir el aneurisma <24 h previene resangrado fatal y Nimodipina enteral mejora el pronóstico funcional y sobrevida.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_head_noncontrast_sah_6h",
+      "name": "TC Craneal sin Contraste STAT (sangre hiperdensa en cisternas basales / cisura de Silvio — S ~98–100% si <6 h; Estándar Definitorio)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma HSA inmediatamente (escala de Fisher modificada) y detecta hidrocefalia aguda; si >6 h y negativa en cefalea en trueno -> exige PL!",
+      "expected_findings": "Hiperdensidad subaracnoidea ('estrella' en cisternas supraselares/Silvio) +/- hemorragia intraventricular.",
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 0.995
+      },
+      "lr_pos": {
+        "low": 35.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.09
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Hoh_Stroke_AHA_ASAH_2023",
+      "turnaround_hours": 0.3,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sah_ct_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_ASAH_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC craneal: Sangre subaracnoidea en cisternas basales (HSA)",
+          "phrases": [
+            "sangre en cisternas basales en tc",
+            "tc craneal con hemorragia subaracnoidea",
+            "hsa fisher 3",
+            "hsa en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC craneal sin sangre (<6 h excluye; si >6 h realizar PL!)",
+          "phrases": [
+            "tc craneal sin sangre subaracnoidea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lumbar_puncture_xanthochromia_rbc_sah",
+      "name": "Punción Lumbar (Xantocromía en LCR / eritrocitos persistentes tubo 1 vs 4 — obligatoria si >6 h del inicio con TC negativa!)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detecta HSA tardía (>6–12 h) cuando la sangre subaracnoidea se ha diluido y escapa a la TC simple.",
+      "expected_findings": "Xantocromía (bilirrubina por espectrofotometría) y recuento elevado de hematíes sin aclaramiento entre tubos 1 y 4.",
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 25.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "26453-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Hoh_Stroke_AHA_ASAH_2023",
+      "turnaround_hours": 1.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.35,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sah_lp_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_ASAH_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Punción lumbar: Xantocromía positiva en LCR (HSA)",
+          "phrases": [
+            "xantocromia positiva en lcr",
+            "puncion lumbar con xantocromia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta_head_aneurysm_and_coag_screen",
+      "name": "Angio-TC Cerebral / Angiografía Digital (identifica aneurisma roto) + Coagulograma/Plaquetas/Na+",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Define anatomía del aneurisma para coiling endovascular vs clipaje quirúrgico <24 h y detecta coagulopatía reversible.",
+      "expected_findings": "Aneurisma sacular en comunicante anterior/posterior o arteria cerebral media.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Hoh_Stroke_AHA_ASAH_2023",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sah_angio",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_ASAH_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aha_2023_asah_definitional_gate",
+      "name": "Confirmación Diagnóstica de Hemorragia Subaracnoidea (AHA/ASA 2023)",
+      "source_guideline_ref": "AHA_ASA_ASAH_2023",
+      "criteria_type": "definitional_gate",
+      "summary": "Confirmación de sangre subaracnoidea en TC craneal sin contraste O xantocromía en LCR -> NeuroUCI + Nimodipina enteral + Exclusión aneurismática <24 h.",
+      "items": [
+        {
+          "id": "sah_blood_or_xanthochromia_confirmed",
+          "label": "TC craneal con sangre subaracnoidea O Punción Lumbar con xantocromía positiva",
+          "group": "sah",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ct_head_noncontrast_sah_6h",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "lumbar_puncture_xanthochromia_rbc_sah",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "all_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ct_head_noncontrast_sah_6h",
+                  "values": [
+                    "negative"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "lumbar_puncture_xanthochromia_rbc_sah",
+                  "values": [
+                    "negative"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ASAH_CONFIRMED",
+          "label": "HSA Confirmada — Nimodipina Enteral 60 mg c/4 h x 21 d + Exclusión Aneurismática <24 h + NeuroUCI",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Suspender/revertir anticoagulantes, controlar PAS <160 mmHg y trasladar a centro neurovascular de alto volumen."
+        },
+        {
+          "classification": "ASAH_EXCLUDED",
+          "label": "HSA descartada por TC (<6 h) o TC + Punción Lumbar negativa",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar disección arterial cervical, trombosis venosa cerebral o síndrome de vasoconstricción reversible."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "aha_2023_asah_definitional_gate",
+    "required_item_ids": [
+      "sah_blood_or_xanthochromia_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "sah_blood_or_xanthochromia_confirmed"
+    ],
+    "blocking_message_es": "Compuerta definitoria AHA/ASA 2023: confirmar sangre subaracnoidea en TC craneal o xantocromía en punción lumbar."
+  },
+  "evolution": {
+    "natural_history_untreated": "Resangrado aneurismático letal (mortalidad >70% si resangra), hidrocefalia aguda, isquemia cerebral tardía por vasoespasmo (días 4–14) y muerte.",
+    "expected_course_treated": "Con coiling/clipaje <24 h, Nimodipina enteral 21 d y manejo en NeuroUCI de alto volumen, la sobrevida alcanza 65–75% con buena recuperación funcional.",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Exclusión completa del aneurisma (coiling endovascular preferido si anatomía apta o clipaje microquirúrgico), PAS controlada y drenaje ventricular si hidrocefalia.",
+        "action_if_no_response": "Deterioro brusco de GCS -> repetir TC craneal STAT para descartar resangrado o hidrocefalia aguda!"
+      },
+      {
+        "timeframe": "Días 4–14 (Ventana de Vasoespasmo / Isquemia Cerebral Tardía)",
+        "expected_markers": "Mantener Nimodipina enteral 60 mg c/4 h (bajar a 30 mg c/2 h si hipotensión!), euvolemia estricta y Doppler transcraneal diario.",
+        "action_if_no_response": "Déficit focal nuevo por vasoespasmo -> hipertensión inducida con Noradrenalina (solo tras aneurisma asegurado!) y angioplastia intraarterial."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Grado bueno (WFNS/Hunt-Hess I–II)",
+      "Grado intermedio (III)",
+      "Grado grave / coma (IV–V)"
+    ],
+    "complications": [
+      {
+        "name": "Isquemia cerebral tardía / vasoespasmo (días 4–14)",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Nuevo déficit motor o confusión días 4–14 -> mantener Nimodipina + hipertensión inducida / terapia endovascular."
+      },
+      {
+        "name": "Hidrocefalia aguda, hiponatremia (cerebral salt wasting / SIADH) y miocardiopatía neurogénica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Somnolencia progresiva -> drenaje ventricular externo (DVE); vigilar Na+ diario."
+      }
+    ],
+    "prognosis": "Depende del grado clínico inicial (WFNS) y del traslado a centro neurovascular de alto volumen (AHA/ASA 2023 1B).",
+    "escalation_or_hospitalization_criteria": [
+      "Toda HSA confirmada exige traslado inmediato a NeuroUCI de centro terciario con neurocirugía y neurorradiología intervencionista 24/7"
+    ],
+    "follow_up_and_monitoring": "Angiografía de control, rehabilitación neurocognitiva y cribado familiar si >=2 familiares de 1.º grado."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "asah_aha_asa_2023",
+      "scenario_label": "Hemorragia Subaracnoidea Aneurismática — Nimodipina Enteral + Levetiracetam + Exclusión <24 h (AHA/ASA 2023)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con HSA aneurismática confirmada",
+      "default_horizon_days": 21,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "asah_1L_enteral_nimodipine_and_euvolemia",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Obligatoria (AHA/ASA 2023 1A): Nimodipina ENTERAL 60 mg VO/SNG c/4 h x 21 días (¡JÁMAS IV!) + Euvolemia + Coiling/Clipaje <24 h",
+          "selection_criteria": "Recomendación 1A universal para todos los pacientes con HSA aneurismática desde el ingreso.",
+          "non_pharmacological_measures": [
+            "Exclusión aneurismática temprana <24 h (coiling endovascular o clipaje microquirúrgico)",
+            "Mantener PAS <160 mmHg con antihipertensivo IV titulable ANTES de asegurar el aneurisma (evitar variabilidad extrema)",
+            "Mantener EUVOLEMIA estricta con cristaloides isotónicos (PROHIBIDA la hipervolemia profiláctica 'Triple-H' por riesgo de edema pulmonar!)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_ASAH_2023",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Nimodipina enteral 60 mg c/4 h x 21 días (1A) reduce isquemia cerebral tardía y mejora sobrevida y pronóstico funcional."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Nimodipina ENTERAL (VO/SNG — ¡PROHIBIDA VÍA IV!)",
+              "inn_en": "nimodipine",
+              "drug_class": "Calcioantagonista DHP neuroprotector lipofílico",
+              "rxcui": "7426",
+              "atc": [
+                "C08CA06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "60 mg VO o por SNG lo antes posible tras diagnóstico",
+                "maintenance_dose": "60 mg VO/SNG cada 4 horas durante 21 días (si hipotensión -> fraccionar a 30 mg c/2 h sin suspender!)",
+                "route": "oral",
+                "frequency_label": "Cada 4 horas x 21 días (estrictamente enteral!)",
+                "dosing_interval_days": 0.167,
+                "duration": {
+                  "min_days": 21,
+                  "max_days": 21,
+                  "label": "21 días completos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir a 30 mg c/4 h en cirrosis.",
+                  "elderly_frail": "Vigilar PA -> fraccionar 30 mg c/2 h.",
+                  "pregnancy_lactation": "Evaluar si vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Presión arterial y déficit neurológico diario (evitar inductores CYP3A4 como fenitoína/rifampicina!)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 360.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "asah_dci_neuroprotection_1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "asah_2L_seizure_control_levetiracetam_not_phenytoin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Crisis Convulsivas o Profilaxis Breve de Alto Riesgo (AHA/ASA 2023): Levetiracetam IV (PROHIBIDA Fenitoína!)",
+          "selection_criteria": "Indicado en pacientes que presentaron convulsiones al debut o alto riesgo (hematoma intraparenquimatoso, aneurisma ACM) durante <=7 días.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_ASAH_2023",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Evitar Fenitoína (empeora pronóstico cognitivo e induce CYP3A4 reduciendo nimodipina); preferir Levetiracetam si se requiere anticonvulsivante."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levetiracetam IV/VO",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticonvulsivante no inductor CYP (preserva niveles de nimodipina)",
+              "rxcui": "187832",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000–1500 mg IV",
+                "maintenance_dose": "500–1000 mg IV/VO c/12 h por <=7 días si profilaxis",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "Curso corto <=7 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar agitación.",
+                  "pregnancy_lactation": "Preferido."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Ausencia de crisis y TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "asah_seizure_control_non_inducer",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SAH_ANTICOAGULANTS_THROMBOLYTICS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AE07",
+        "B01AD",
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VKA_WARFARIN",
+        "THROMBOLYTIC",
+        "ANTICOAGULANT",
+        "NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA EN HSA ANEURISMÁTICA (AHA/ASA 2023): suspender y REVERTIR inmediatamente anticoagulantes (apixabán/warfarina/heparina), trombolíticos y AINEs por riesgo catastrófico de resangrado aneurismático letal!",
+      "guideline_ref": "AHA_ASA_ASAH_2023"
+    },
+    {
+      "id": "DXGR_SAH_PHENYTOIN_CYP3A4_NIMODIPINE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "phenytoin",
+        "rifampin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AB02",
+        "J04AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "CONTRAINDICACIÓN EN HSA (AHA/ASA 2023): Fenitoína (y Rifampicina) se asocia a peor desenlace cognitivo/funcional E induce potentemente CYP3A4 desplomando los niveles plasmáticos de Nimodipina — usar Levetiracetam!",
+      "guideline_ref": "AHA_ASA_ASAH_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_ASA_ASAH_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37199125",
+      "note": "Hoh et al. 2023 AHA/ASA Guideline for Aneurysmal Subarachnoid Hemorrhage (Stroke 2023)"
+    },
+    {
+      "type": "PMID",
+      "id": "24043970",
+      "note": "Perry et al. Clinical Decision Rules to Rule Out SAH — Ottawa SAH Rule (JAMA 2013)"
+    },
+    {
+      "type": "ICD11",
+      "id": "8B01.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "7205bf2b359ca988",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

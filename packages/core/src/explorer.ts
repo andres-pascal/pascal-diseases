@@ -1840,7 +1840,7 @@ export function evaluateExplorerPool(
 
   // Stage 2: Exact VoI + 2-Step Bellman ONLY on targetIds (Top-15 EVPI deterministic cap on large pools)
   const voiTargetIds =
-    useFastIndex && targetIds.length > 15 && largePool
+    targetIds.length > 15 && largePool
       ? targetIds
           .slice()
           .sort((a, b) => {
