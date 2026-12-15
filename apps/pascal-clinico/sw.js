@@ -5,7 +5,7 @@
  * Returns structured JSON 503 (never HTML!) when a /data/* or .json request fails offline.
  */
 
-const CACHE_NAME = "pascal-clinico-v2.4.1-ola1a";
+const CACHE_NAME = "pascal-clinico-v2.5.0-narrative";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -26,6 +26,7 @@ const PRECACHE_ASSETS = [
   "./core/criteria.js",
   "./core/concomitant_bridge.js",
   "./core/cube.js",
+  "./core/narrative.js",
   "./core/cube_seed_v2.js",
 ];
 

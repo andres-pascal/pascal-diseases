@@ -30,6 +30,7 @@ import {
   inferTagsFromAtc,
   kishLpExponent,
   lpNormAndEulerWeights,
+  parseClinicalNarrative,
   queryCube,
   runHcclr,
   screenPascalRxHardGuardrails,
@@ -1500,5 +1501,122 @@ describe("@pascal-dx/core v2.2.0 — Criteria Engine & PASCAL-Rx Concomitant Bri
     assert.ok(queryCube(DEFAULT_CUBE_V2, { textQuery: "neumonia" }).some((d) => d.id === "community_acquired_pneumonia"));
     assert.ok(queryCube(DEFAULT_CUBE_V2, { textQuery: "depresion" }).some((d) => d.id === "major_depressive_disorder"));
     assert.ok(queryCube(DEFAULT_CUBE_V2, { textQuery: "estatus epileptico" }).some((d) => d.id === "convulsive_status_epilepticus"));
+  });
+});
+
+describe("@pascal-dx/core v2.5.0 — Offline Spanish Clinical Narrative Parser (NegEx + Explorer E2E)", () => {
+  const IDX = compileCubeIndex(DEFAULT_CUBE_V2);
+
+  it("Spanish NegEx handles pre-negation, coordinated 'ni', post-negation, and intrinsic negative words cleanly", () => {
+    const p = parseClinicalNarrative(
+      "Paciente afebril, sin rigidez de nuca ni hemoptisis; ortopnea ausente. Niega dolor torácico pero presenta sibilancias espiratorias.",
+      DEFAULT_CUBE_V2,
+      IDX,
+    );
+    assert.equal(p.concept_findings.concept_fever, "absent");
+    assert.equal(p.concept_findings.nuchal_rigidity_meningismus, "absent");
+    assert.equal(p.concept_findings.concept_hemoptysis, "absent");
+    assert.equal(p.concept_findings.concept_orthopnea, "absent");
+    assert.equal(p.concept_findings.substernal_pressure_chest_pain, "absent");
+    assert.equal(p.concept_findings.diffuse_expiratory_wheezing_prolonged_exp, "present");
+  });
+
+  it("Zero false-positive phrase collisions on normal vitals and multi-word signs (sudoración fría, cuello duro, SpO2 98%, FR 16)", () => {
+    const p = parseClinicalNarrative(
+      "Paciente con sudoración fría y cuello duro; temperatura 36.7 °C, SpO2 98%, FR 16 rpm, TA 122/76.",
+      DEFAULT_CUBE_V2,
+      IDX,
+    );
+    assert.equal(p.concept_findings.diaphoresis_autonomic, "present");
+    assert.equal(p.concept_findings.nuchal_rigidity_meningismus, "present");
+    assert.equal(p.concept_findings.concept_hypothermia, undefined);
+    assert.equal(p.concept_findings.concept_hypoxemia, undefined);
+    assert.equal(p.concept_findings.concept_tachypnea, undefined);
+    assert.equal(p.concept_findings.radiating_chest_pain_both_arms, undefined);
+    assert.equal(p.bedside_vitals.temp_c, 36.7);
+    assert.equal(p.bedside_vitals.spo2_pct, 98);
+    assert.equal(p.bedside_vitals.rr_bpm, 16);
+    assert.equal(p.bedside_vitals.sbp_mmhg, 122);
+  });
+
+  it("End-to-end Code Stroke narrative feeds evaluateExplorerPool -> AIS+ICH top 2, CT bundle & Apixaban DOAC guardrail", () => {
+    const p = parseClinicalNarrative(
+      "Varón de 71 años con fibrilación auricular en tratamiento con apixabán. Inicio súbito hace 2 horas de hemiparesia derecha, boca torcida y afasia; TA 178/96, glucemia 114, GCS 14, sin fiebre.",
+      DEFAULT_CUBE_V2,
+      IDX,
+    );
+    assert.equal(p.demographics.age_years, 71);
+    assert.equal(p.demographics.sex, "male");
+    assert.equal(p.onset_tempo, "hyperacute_min");
+    assert.equal(p.patient_modifiers.atrial_fibrillation, true);
+    assert.deepEqual(p.baseline_drug_ids, ["apixaban"]);
+    assert.equal(p.concept_findings.concept_focal_neuro_weakness, "present");
+    assert.equal(p.concept_findings.concept_facial_droop, "present");
+    assert.equal(p.concept_findings.concept_speech_deficit, "present");
+    assert.equal(p.concept_findings.concept_fever, "absent");
+
+    const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: p.concept_findings,
+      conceptTests: p.concept_tests,
+      bedsideVitals: p.bedside_vitals,
+      demographics: p.demographics,
+      patientModifiers: p.patient_modifiers,
+      onsetTempo: p.onset_tempo ?? "unknown",
+      baselineDrugIds: p.baseline_drug_ids,
+      compiledIndex: IDX,
+    });
+    const top2 = ex.active_hypotheses.slice(0, 2).map((h) => h.disease_id);
+    assert.ok(top2.includes("acute_ischemic_stroke"));
+    assert.ok(top2.includes("intracerebral_hemorrhage"));
+    assert.ok(ex.recommended_pool_tests.some((t) => t.concept_id === "bundle_ct_head_noncontrast"));
+    const ais = ex.active_hypotheses.find((h) => h.disease_id === "acute_ischemic_stroke")!;
+    assert.ok(ais.rx_coupling.alerts.some((a) => a.id === "DXGR_AIS_THROMBOLYSIS_ON_DOAC"));
+  });
+
+  it("End-to-end Bipolar vs MDD narrative extracts MDQ, mania, suicide red flag & venlafaxine/ibuprofen guardrails", () => {
+    const p = parseClinicalNarrative(
+      "Mujer de 31 años con ánimo deprimido hace 3 semanas, anhedonia e ideación suicida. Refiere antecedente de manía con disminución de la necesidad de sueño y verborrea. MDQ positivo. Toma venlafaxina e ibuprofeno.",
+      DEFAULT_CUBE_V2,
+      IDX,
+    );
+    assert.equal(p.onset_tempo, "subacute_weeks");
+    assert.equal(p.concept_tests.mdq_bipolar_screen, "positive_ge_7_concurrent_impairment");
+    assert.deepEqual(p.baseline_drug_ids, ["ibuprofen", "venlafaxine"]);
+
+    const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: p.concept_findings,
+      conceptTests: p.concept_tests,
+      demographics: p.demographics,
+      onsetTempo: p.onset_tempo ?? "unknown",
+      baselineDrugIds: p.baseline_drug_ids,
+      compiledIndex: IDX,
+    });
+    assert.equal(ex.active_hypotheses[0]?.disease_id, "bipolar_disorder");
+    assert.ok(ex.active_hypotheses[0].rx_coupling.alerts.some((a) => a.id === "DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH"));
+    assert.ok(ex.active_hypotheses[0].rx_coupling.alerts.some((a) => a.id === "GR_CLASS_LITHIUM_NSAID_TOXICITY"));
+  });
+
+  it("End-to-end Mixed Dyspnea narrative extracts NT-proBNP 2200, obesity, vitals & excludes negated drug (no toma rifampicina)", () => {
+    const p = parseClinicalNarrative(
+      "Hombre de 74 años, obeso, con fiebre 38.8 °C, SpO2 89%, FR 31, crepitantes en base derecha, ortopnea e ingurgitación yugular; no toma rifampicina, toma ibuprofeno. NT-proBNP 2200.",
+      DEFAULT_CUBE_V2,
+      IDX,
+    );
+    assert.equal(p.patient_modifiers.obesity_bmi_ge_30, true);
+    assert.equal(p.concept_tests.nt_probnp, 2200);
+    assert.deepEqual(p.baseline_drug_ids, ["ibuprofen"]);
+    const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: p.concept_findings,
+      conceptTests: p.concept_tests,
+      bedsideVitals: p.bedside_vitals,
+      demographics: p.demographics,
+      patientModifiers: p.patient_modifiers,
+      baselineDrugIds: p.baseline_drug_ids,
+      compiledIndex: IDX,
+    });
+    const activeSet = new Set(ex.active_hypotheses.map((h) => h.disease_id));
+    assert.ok(activeSet.has("community_acquired_pneumonia"));
+    assert.ok(activeSet.has("heart_failure_reduced_ef"));
+    assert.ok(activeSet.has("heart_failure_preserved_ef"));
   });
 });

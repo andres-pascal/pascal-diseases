@@ -20,6 +20,7 @@ import {
   compileTreatmentLineForPascalRx,
   evaluateDiagnosticCriteria,
   evaluateExplorerPool,
+  parseClinicalNarrative,
   queryCube,
 } from "./core/index.js";
 import { renderPascalMascotSvg } from "./pascal_mascot.js";
@@ -330,6 +331,41 @@ const EXPLORER_PRESETS = [
   },
 ];
 
+const NARRATIVE_EXAMPLES = {
+  stroke: {
+    label: "Ej: Código ACV",
+    setting: "emergency",
+    text: "Varón de 71 años con fibrilación auricular en tratamiento con apixabán. Inicio súbito hace 2 horas de hemiparesia derecha, boca torcida y afasia; TA 178/96, glucemia 114, GCS 14, sin fiebre ni rigidez de nuca.",
+  },
+  dyspnea: {
+    label: "Ej: Disnea / NAC + IC",
+    setting: "emergency",
+    text: "Hombre de 74 años, obeso, con disnea aguda hace 2 días, fiebre 38.8 °C, SpO2 89%, FR 31, crepitantes en base derecha, ortopnea e ingurgitación yugular; sin hemoptisis. Toma ibuprofeno y furosemida. NT-proBNP 2200.",
+  },
+  bipolar: {
+    label: "Ej: Depresión vs Bipolar",
+    setting: "outpatient",
+    text: "Mujer de 31 años con ánimo deprimido hace 3 semanas, anhedonia e ideación suicida. Refiere antecedente de manía con disminución de la necesidad de sueño y verborrea. MDQ positivo. Toma venlafaxina e ibuprofeno.",
+  },
+  sepsis: {
+    label: "Ej: Sepsis / Meningitis",
+    setting: "emergency",
+    text: "Varón de 58 años con fiebre 39.3 °C, cefalea intensa con fotofobia, rigidez de nuca, confusión aguda, piel moteada, TA 82/48, FC 122, FR 32 y lactato 4.4. Toma ácido valproico.",
+  },
+};
+
+function createEmptyNarrativeOwned() {
+  return {
+    findings: new Set(),
+    tests: new Set(),
+    vitals: new Set(),
+    demo: new Set(),
+    modifiers: new Set(),
+    drugs: new Set(),
+    tempoOwned: false,
+  };
+}
+
 function createEmptyPatientState() {
   return {
     setting: "emergency",
@@ -337,6 +373,10 @@ function createEmptyPatientState() {
     explorerStep: "antecedents",
     omniboxSearch: "",
     conceptSearch: "",
+    narrativeText: "",
+    narrativeMatches: [],
+    narrativeDismissed: new Set(),
+    narrativeOwned: createEmptyNarrativeOwned(),
     onsetTempo: "unknown",
     informantReliability: "reliable",
     demographics: {},
@@ -350,6 +390,116 @@ function createEmptyPatientState() {
     baselineDrugIds: new Set(),
     allergies: new Set(),
   };
+}
+
+let narrativeDebounceTimer = null;
+
+function syncNarrativeToState(rawText) {
+  state.narrativeText = rawText;
+  const parsed = parseClinicalNarrative(rawText, CUBE, COMPILED_INDEX);
+  const owned = state.narrativeOwned;
+  const dismissed = state.narrativeDismissed;
+
+  // 1. Remove previously narrative-owned items that vanished or were dismissed
+  for (const fid of Array.from(owned.findings)) {
+    if (!(fid in parsed.concept_findings) || dismissed.has(`finding:${fid}`)) {
+      delete state.conceptFindings[fid];
+      owned.findings.delete(fid);
+    }
+  }
+  for (const tid of Array.from(owned.tests)) {
+    if (!(tid in parsed.concept_tests) || dismissed.has(`test:${tid}`)) {
+      delete state.conceptTests[tid];
+      delete state.numericInputs[tid];
+      owned.tests.delete(tid);
+    }
+  }
+  for (const vk of Array.from(owned.vitals)) {
+    if (!(vk in parsed.bedside_vitals) || dismissed.has(`vital:${vk}`)) {
+      delete state.bedsideVitals[vk];
+      if (vk === "sbp_mmhg") delete state.bedsideVitals.dbp_mmhg;
+      owned.vitals.delete(vk);
+    }
+  }
+  for (const dk of Array.from(owned.demo)) {
+    if (!(dk in parsed.demographics) || dismissed.has(`demographic:${dk}`)) {
+      delete state.demographics[dk];
+      owned.demo.delete(dk);
+    }
+  }
+  for (const mk of Array.from(owned.modifiers)) {
+    if (!(mk in parsed.patient_modifiers) || dismissed.has(`modifier:${mk}`)) {
+      if (mk === "host_immune_status") state.patientModifiers.host_immune_status = "unknown";
+      else delete state.patientModifiers[mk];
+      owned.modifiers.delete(mk);
+    }
+  }
+  const parsedDrugSet = new Set(parsed.baseline_drug_ids);
+  for (const did of Array.from(owned.drugs)) {
+    if (!parsedDrugSet.has(did) || dismissed.has(`drug:${did}`)) {
+      state.baselineDrugIds.delete(did);
+      owned.drugs.delete(did);
+    }
+  }
+  if (owned.tempoOwned && (!parsed.onset_tempo || dismissed.has(`tempo:${parsed.onset_tempo}`))) {
+    state.onsetTempo = "unknown";
+    owned.tempoOwned = false;
+  }
+
+  // 2. Apply newly extracted entities without clobbering manual overrides
+  for (const [fid, val] of Object.entries(parsed.concept_findings)) {
+    if (dismissed.has(`finding:${fid}`)) continue;
+    if (!(fid in state.conceptFindings) || owned.findings.has(fid)) {
+      state.conceptFindings[fid] = val;
+      owned.findings.add(fid);
+    }
+  }
+  for (const [tid, val] of Object.entries(parsed.concept_tests)) {
+    if (dismissed.has(`test:${tid}`)) continue;
+    if (!(tid in state.conceptTests) || owned.tests.has(tid)) {
+      state.conceptTests[tid] = val;
+      if (typeof val === "number") state.numericInputs[tid] = String(val);
+      owned.tests.add(tid);
+    }
+  }
+  for (const [vk, val] of Object.entries(parsed.bedside_vitals)) {
+    if (dismissed.has(`vital:${vk}`) || (vk === "dbp_mmhg" && dismissed.has("vital:sbp_mmhg"))) continue;
+    if (!(vk in state.bedsideVitals) || owned.vitals.has(vk)) {
+      state.bedsideVitals[vk] = val;
+      owned.vitals.add(vk);
+    }
+  }
+  for (const [dk, val] of Object.entries(parsed.demographics)) {
+    if (dismissed.has(`demographic:${dk}`)) continue;
+    if (!(dk in state.demographics) || owned.demo.has(dk)) {
+      state.demographics[dk] = val;
+      if (dk === "weight_kg" && typeof val === "number" && val >= 20 && val <= 250) state.patientWeightKg = val;
+      owned.demo.add(dk);
+    }
+  }
+  for (const [mk, val] of Object.entries(parsed.patient_modifiers)) {
+    if (dismissed.has(`modifier:${mk}`)) continue;
+    const isUnset = mk === "host_immune_status" ? state.patientModifiers.host_immune_status === "unknown" : !(mk in state.patientModifiers);
+    if (isUnset || owned.modifiers.has(mk)) {
+      state.patientModifiers[mk] = val;
+      owned.modifiers.add(mk);
+    }
+  }
+  for (const did of parsed.baseline_drug_ids) {
+    if (dismissed.has(`drug:${did}`)) continue;
+    if (!state.baselineDrugIds.has(did) || owned.drugs.has(did)) {
+      state.baselineDrugIds.add(did);
+      owned.drugs.add(did);
+    }
+  }
+  if (parsed.onset_tempo && !dismissed.has(`tempo:${parsed.onset_tempo}`)) {
+    if (state.onsetTempo === "unknown" || owned.tempoOwned) {
+      state.onsetTempo = parsed.onset_tempo;
+      owned.tempoOwned = true;
+    }
+  }
+
+  state.narrativeMatches = parsed.matches.filter((mt) => !dismissed.has(`${mt.kind}:${mt.id}`));
 }
 
 // Global reactive state (clean start — zero fabricated clinical data!)
@@ -1844,6 +1994,86 @@ function renderExplorerView() {
         </div>
       </div>
 
+      <div class="narrative-card">
+        <div class="narrative-header">
+          <div>
+            <span class="pill pill-teal">✨ Reconocimiento clínico en tiempo real · 100% Offline</span>
+            <strong style="margin-left:6px;font-size:0.9rem;">Historia natural / Relato del caso</strong>
+          </div>
+          <div class="chip-row">
+            ${Object.entries(NARRATIVE_EXAMPLES)
+              .map(([ek, ex]) => `<button class="chip chip-preset" data-narrative-example="${esc(ek)}">${esc(ex.label)}</button>`)
+              .join("")}
+            ${state.narrativeText ? `<button class="chip" id="btn-clear-narrative">Limpiar relato</button>` : ""}
+          </div>
+        </div>
+        <textarea
+          id="clinical-narrative-input"
+          class="narrative-textarea"
+          rows="3"
+          placeholder="Escribí la historia natural del paciente como en la evolución clínica... Ej: 'Hombre de 72 años, obeso, con fiebre 38.9 °C, SpO2 89%, FR 31, disnea aguda hace 2 días, crepitantes en base derecha y ortopnea; sin rigidez de nuca ni hemoptisis. Toma ibuprofeno y apixabán.'"
+        >${esc(state.narrativeText)}</textarea>
+        ${
+          state.narrativeMatches.length > 0
+            ? `<div class="narrative-chips-wrap">
+                <div class="small muted" style="margin-bottom:5px;font-weight:700;">
+                  Reconocidos automáticamente (${state.narrativeMatches.length}) — clic en un hallazgo para invertir +Sí/−No o × para descartar:
+                </div>
+                <div class="narrative-chips">
+                  ${state.narrativeMatches
+                    .map((mt) => {
+                      const key = `${mt.kind}:${mt.id}`;
+                      const curVal = mt.kind === "finding" ? state.conceptFindings[mt.id] ?? mt.polarity : mt.value;
+                      const cls =
+                        mt.kind === "finding"
+                          ? curVal === "absent"
+                            ? "nchip nchip-absent"
+                            : "nchip nchip-present"
+                          : mt.kind === "vital"
+                            ? "nchip nchip-vital"
+                            : mt.kind === "test"
+                              ? "nchip nchip-test"
+                              : mt.kind === "drug"
+                                ? "nchip nchip-drug"
+                                : "nchip nchip-meta";
+                      const icon =
+                        mt.kind === "finding"
+                          ? curVal === "absent"
+                            ? "−No"
+                            : "+Sí"
+                          : mt.kind === "vital"
+                            ? "🩺"
+                            : mt.kind === "test"
+                              ? "🧪"
+                              : mt.kind === "drug"
+                                ? "💊"
+                                : mt.kind === "tempo"
+                                  ? "⏱"
+                                  : "👤";
+                      const shortLbl = mt.label_es.length > 48 ? `${mt.label_es.slice(0, 46)}…` : mt.label_es;
+                      const flipAttr =
+                        mt.kind === "finding"
+                          ? `data-narrative-flip="${esc(mt.id)}" title="Clic para cambiar entre Presente (+Sí) y Ausente (−No) · Detectado en: &quot;${esc(mt.matched_text)}&quot;"`
+                          : `title="Detectado en: &quot;${esc(mt.matched_text)}&quot;"`;
+                      return `
+                        <span class="${cls}">
+                          <button type="button" class="nchip-main" ${flipAttr}>
+                            <span class="nchip-tag">${icon}</span>
+                            <span>${esc(shortLbl)}</span>
+                            <span class="nchip-quote">“${esc(mt.matched_text)}”</span>
+                          </button>
+                          <button type="button" class="nchip-x" data-dismiss-narrative="${esc(key)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar de la evaluación">×</button>
+                        </span>`;
+                    })
+                    .join("")}
+                </div>
+              </div>`
+            : state.narrativeText.trim().length >= 8
+              ? `<div class="small muted" style="margin-top:6px;">Todavía sin términos semiológicos reconocidos — probá incluir síntomas, signos, vitales (ej. <code>SpO2 89%</code>, <code>TA 85/50</code>, <code>38.8 °C</code>), tiempos (<code>hace 2 horas</code>) o fármacos.</div>`
+              : `<div class="small muted" style="margin-top:6px;">Reconoce síntomas y signos (incluyendo <strong>negaciones</strong> como <em>“sin fiebre”</em>, <em>“niega rigidez de nuca”</em>, <em>“afebril”</em>), signos vitales numéricos, curso ALICIA, estudios y medicación basal para <strong>Concomitant Pascal</strong>.</div>`
+        }
+      </div>
+
       <div style="margin-top:10px;">
         <input
           id="explorer-omnibox"
@@ -2750,6 +2980,72 @@ function bindEvents() {
       render();
     });
   }
+
+  // Free-text Clinical Narrative Box (real-time offline recognition with Spanish NegEx)
+  const narrativeInput = document.getElementById("clinical-narrative-input");
+  if (narrativeInput) {
+    narrativeInput.addEventListener("input", (e) => {
+      if (e.isComposing) return;
+      const val = e.target.value;
+      state.narrativeText = val;
+      if (narrativeDebounceTimer) clearTimeout(narrativeDebounceTimer);
+      narrativeDebounceTimer = setTimeout(() => {
+        const curEl = document.getElementById("clinical-narrative-input");
+        const startPos = curEl ? curEl.selectionStart : val.length;
+        const endPos = curEl ? curEl.selectionEnd : val.length;
+        const scrollTop = curEl ? curEl.scrollTop : 0;
+        syncNarrativeToState(val);
+        render();
+        const nextEl = document.getElementById("clinical-narrative-input");
+        if (nextEl) {
+          nextEl.focus();
+          nextEl.setSelectionRange(startPos, endPos);
+          nextEl.scrollTop = scrollTop;
+        }
+      }, 160);
+    });
+  }
+
+  root.querySelectorAll("[data-narrative-example]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ex = NARRATIVE_EXAMPLES[btn.dataset.narrativeExample];
+      if (!ex) return;
+      resetPatientSession();
+      state.setting = ex.setting;
+      syncNarrativeToState(ex.text);
+      render();
+    });
+  });
+
+  const btnClearNarrative = document.getElementById("btn-clear-narrative");
+  if (btnClearNarrative) {
+    btnClearNarrative.addEventListener("click", () => {
+      state.narrativeDismissed.clear();
+      syncNarrativeToState("");
+      render();
+    });
+  }
+
+  root.querySelectorAll("[data-dismiss-narrative]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.dismissNarrative;
+      if (!key) return;
+      state.narrativeDismissed.add(key);
+      syncNarrativeToState(state.narrativeText);
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-narrative-flip]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fid = btn.dataset.narrativeFlip;
+      if (!fid) return;
+      const cur = state.conceptFindings[fid] ?? "present";
+      state.conceptFindings[fid] = cur === "present" ? "absent" : "present";
+      state.narrativeOwned.findings.delete(fid);
+      render();
+    });
+  });
 
   // Global Omnibox search
   const omniInput = document.getElementById("explorer-omnibox");
