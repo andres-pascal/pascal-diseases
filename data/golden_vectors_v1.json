@@ -1,0 +1,885 @@
+{
+  "schema_version": "1.0.0",
+  "engine_version": "1.0.0",
+  "cube_version": "1.0.0-seed",
+  "case_1_ipa_empiric_and_confirm": {
+    "pre_bal_hrct_only": {
+      "disease_id": "invasive_pulmonary_aspergillosis",
+      "setting": "icu",
+      "pretest_probability": {
+        "low": 0.12,
+        "high": 0.25
+      },
+      "posterior_probability": {
+        "low": 0.3619489559164733,
+        "high": 0.8318385650224215
+      },
+      "thresholds": {
+        "test_threshold": 0.05,
+        "treat_threshold": 0.35,
+        "is_time_critical_empiric": true,
+        "rationale": "La mortalidad sin tratamiento supera el 60–80%, mientras que la toxicidad inicial de un triazol monitorizado es acotada: umbral terapéutico bajo (35%) y asimetría pascaliana empírica activa."
+      },
+      "decision": "RULED_IN_TREAT",
+      "reason_code": "STRICT_TREATMENT_DOMINANCE",
+      "pascal_badge": {
+        "level_id": "PASCAL_CONFIRMADO",
+        "title_es": "Pascal · Confirmado",
+        "subtitle_es": "Hipótesis sustentada sobre umbral terapéutico",
+        "action_summary_es": "Probabilidad credal [36.2%-83.2%] supera umbral terapéutico (35.0%): pasar a esquema por líneas y verificar con Concomitant Pascal.",
+        "bandana_color": "clinical_blue",
+        "color_hex": "#1D4ED8",
+        "bg_tint_hex": "#EFF6FF",
+        "posture_id": "pointer_firm",
+        "asset_key": "pascal_clinical_blue",
+        "probability_interval_pct": {
+          "low": 36.2,
+          "high": 83.2
+        },
+        "threshold_markers_pct": {
+          "test": 5.0,
+          "treat": 35.0
+        },
+        "certainty_width_pct": 47.0,
+        "active_red_flags": [
+          "fever_refractory_antibiotics"
+        ],
+        "has_red_flag_alert": true
+      },
+      "applied_evidence": [
+        {
+          "source_kind": "finding",
+          "id": "fever_refractory_antibiotics",
+          "state": "present",
+          "independence_group": "clinical_host",
+          "weight": 1.0,
+          "lr_used": {
+            "low": 1.6,
+            "high": 2.8
+          }
+        },
+        {
+          "source_kind": "test",
+          "id": "hrct_chest",
+          "state": "positive",
+          "independence_group": "thoracic_imaging",
+          "weight": 1.0,
+          "lr_used": {
+            "low": 2.6,
+            "high": 5.3
+          }
+        }
+      ],
+      "ignored_unknown_or_indeterminate": [
+        "test:bal_galactomannan:not_done"
+      ],
+      "recommended_next_tests": [
+        {
+          "test_id": "bal_galactomannan",
+          "name": "Galactomanano en lavado broncoalveolar (LBA, índice >=1.0)",
+          "category": "microbiology",
+          "role": "confirmatory_rule_in",
+          "turnaround_hours": 18.0,
+          "invasiveness": "invasive",
+          "if_positive_posterior": {
+            "low": 0.7916982275412816,
+            "high": 0.9875228747296623
+          },
+          "if_negative_posterior": {
+            "low": 0.05873493975903613,
+            "high": 0.5322148069606436
+          },
+          "can_cross_treat_threshold": true,
+          "can_cross_test_threshold": false,
+          "diagnostic_utility_score": 5.201379668026038
+        },
+        {
+          "test_id": "bal_aspergillus_pcr",
+          "name": "PCR cuantitativa de Aspergillus spp. en LBA",
+          "category": "genetic_molecular",
+          "role": "etiology_identification",
+          "turnaround_hours": 24.0,
+          "invasiveness": "invasive",
+          "if_positive_posterior": {
+            "low": 0.786656322730799,
+            "high": 0.9888938249666815
+          },
+          "if_negative_posterior": {
+            "low": 0.05873493975903613,
+            "high": 0.5529061102831594
+          },
+          "can_cross_treat_threshold": true,
+          "can_cross_test_threshold": false,
+          "diagnostic_utility_score": 5.1759840220668645
+        },
+        {
+          "test_id": "serum_galactomannan",
+          "name": "Galactomanano sérico (índice >=1.0 o >=0.7 en dos muestras)",
+          "category": "microbiology",
+          "role": "screening_rule_out",
+          "turnaround_hours": 12.0,
+          "invasiveness": "minimally_invasive",
+          "if_positive_posterior": {
+            "low": 0.6941045606229144,
+            "high": 0.9811106913486966
+          },
+          "if_negative_posterior": {
+            "low": 0.11983100755345023,
+            "high": 0.6992420900669687
+          },
+          "can_cross_treat_threshold": true,
+          "can_cross_test_threshold": false,
+          "diagnostic_utility_score": 4.14340934335462
+        }
+      ],
+      "audit_envelope": {
+        "engine_version": "1.0.0",
+        "cube_version": "1.0.0-seed",
+        "schema_version": "1.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "1c2ea1c28ad10da5"
+      }
+    },
+    "post_bal_gm_positive": {
+      "disease_id": "invasive_pulmonary_aspergillosis",
+      "setting": "icu",
+      "pretest_probability": {
+        "low": 0.12,
+        "high": 0.25
+      },
+      "posterior_probability": {
+        "low": 0.7916982275412816,
+        "high": 0.9875228747296623
+      },
+      "thresholds": {
+        "test_threshold": 0.05,
+        "treat_threshold": 0.35,
+        "is_time_critical_empiric": true,
+        "rationale": "La mortalidad sin tratamiento supera el 60–80%, mientras que la toxicidad inicial de un triazol monitorizado es acotada: umbral terapéutico bajo (35%) y asimetría pascaliana empírica activa."
+      },
+      "decision": "RULED_IN_TREAT",
+      "reason_code": "STRICT_TREATMENT_DOMINANCE",
+      "pascal_badge": {
+        "level_id": "PASCAL_CONFIRMADO",
+        "title_es": "Pascal · Confirmado",
+        "subtitle_es": "Hipótesis sustentada sobre umbral terapéutico",
+        "action_summary_es": "Probabilidad credal [79.2%-98.8%] supera umbral terapéutico (35.0%): pasar a esquema por líneas y verificar con Concomitant Pascal.",
+        "bandana_color": "clinical_blue",
+        "color_hex": "#1D4ED8",
+        "bg_tint_hex": "#EFF6FF",
+        "posture_id": "pointer_firm",
+        "asset_key": "pascal_clinical_blue",
+        "probability_interval_pct": {
+          "low": 79.2,
+          "high": 98.8
+        },
+        "threshold_markers_pct": {
+          "test": 5.0,
+          "treat": 35.0
+        },
+        "certainty_width_pct": 19.6,
+        "active_red_flags": [
+          "fever_refractory_antibiotics"
+        ],
+        "has_red_flag_alert": true
+      },
+      "applied_evidence": [
+        {
+          "source_kind": "test",
+          "id": "bal_galactomannan",
+          "state": "positive",
+          "independence_group": "aspergillus_biomarker",
+          "weight": 1.0,
+          "lr_used": {
+            "low": 6.7,
+            "high": 16.0
+          }
+        },
+        {
+          "source_kind": "finding",
+          "id": "fever_refractory_antibiotics",
+          "state": "present",
+          "independence_group": "clinical_host",
+          "weight": 1.0,
+          "lr_used": {
+            "low": 1.6,
+            "high": 2.8
+          }
+        },
+        {
+          "source_kind": "test",
+          "id": "hrct_chest",
+          "state": "positive",
+          "independence_group": "thoracic_imaging",
+          "weight": 1.0,
+          "lr_used": {
+            "low": 2.6,
+            "high": 5.3
+          }
+        }
+      ],
+      "ignored_unknown_or_indeterminate": [],
+      "recommended_next_tests": [
+        {
+          "test_id": "bal_aspergillus_pcr",
+          "name": "PCR cuantitativa de Aspergillus spp. en LBA",
+          "category": "genetic_molecular",
+          "role": "etiology_identification",
+          "turnaround_hours": 24.0,
+          "invasiveness": "invasive",
+          "if_positive_posterior": {
+            "low": 0.961096650067904,
+            "high": 0.9992985606464466
+          },
+          "if_negative_posterior": {
+            "low": 0.29482116664786195,
+            "high": 0.9518922386144965
+          },
+          "can_cross_treat_threshold": true,
+          "can_cross_test_threshold": false,
+          "diagnostic_utility_score": 5.1759840220668645
+        },
+        {
+          "test_id": "serum_galactomannan",
+          "name": "Galactomanano sérico (índice >=1.0 o >=0.7 en dos muestras)",
+          "category": "microbiology",
+          "role": "screening_rule_out",
+          "turnaround_hours": 12.0,
+          "invasiveness": "minimally_invasive",
+          "if_positive_posterior": {
+            "low": 0.9034608167394258,
+            "high": 0.9972672124683976
+          },
+          "if_negative_posterior": {
+            "low": 0.6005043010349379,
+            "high": 0.9797776650931643
+          },
+          "can_cross_treat_threshold": true,
+          "can_cross_test_threshold": false,
+          "diagnostic_utility_score": 4.14340934335462
+        }
+      ],
+      "audit_envelope": {
+        "engine_version": "1.0.0",
+        "cube_version": "1.0.0-seed",
+        "schema_version": "1.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "0e2396afcb44f961"
+      }
+    }
+  },
+  "case_2_cap_curb65_missing_vs_complete": {
+    "curb65_missing_urea": {
+      "disease_id": "community_acquired_pneumonia",
+      "criteria_id": "curb65_cap_severity",
+      "criteria_name": "Score CURB-65 para Estratificación de Severidad y Sitio de Atención en NAC",
+      "criteria_type": "point_score",
+      "status": "INDETERMINATE_MISSING_ITEMS",
+      "score_interval": {
+        "low": 2.0,
+        "high": 3.0
+      },
+      "matched_classifications": [],
+      "possible_classifications": [
+        "CURB65_MODERATE_RISK",
+        "CURB65_HIGH_RISK"
+      ],
+      "missing_item_ids": [
+        "urea_elevated"
+      ],
+      "recommended_actions": [],
+      "audit_envelope": {
+        "engine_version": "1.0.0",
+        "cube_version": "1.0.0-seed",
+        "schema_version": "1.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "4ee677f9d6f34777"
+      }
+    },
+    "curb65_high_risk": {
+      "disease_id": "community_acquired_pneumonia",
+      "criteria_id": "curb65_cap_severity",
+      "criteria_name": "Score CURB-65 para Estratificación de Severidad y Sitio de Atención en NAC",
+      "criteria_type": "point_score",
+      "status": "DETERMINATE",
+      "score_interval": {
+        "low": 4.0,
+        "high": 4.0
+      },
+      "matched_classifications": [
+        "CURB65_HIGH_RISK"
+      ],
+      "possible_classifications": [
+        "CURB65_HIGH_RISK"
+      ],
+      "missing_item_ids": [],
+      "recommended_actions": [
+        "Internación obligatoria; evaluar ingreso inmediato a UCI (criterios mayores/menores ATS/IDSA) y hemocultivos + antibiótico IV precoz."
+      ],
+      "audit_envelope": {
+        "engine_version": "1.0.0",
+        "cube_version": "1.0.0-seed",
+        "schema_version": "1.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "e412a3ccf73c399f"
+      }
+    }
+  },
+  "case_3_mdd_dsm5_and_tamoxifen_bridge": {
+    "dsm5_confirmed": {
+      "disease_id": "major_depressive_disorder",
+      "criteria_id": "dsm5_tr_mde",
+      "criteria_name": "Criterios DSM-5-TR / CIE-11 para Episodio Depresivo Mayor",
+      "criteria_type": "categorical_rules",
+      "status": "DETERMINATE",
+      "score_interval": {
+        "low": 5.0,
+        "high": 5.0
+      },
+      "matched_classifications": [
+        "MDE_CONFIRMED"
+      ],
+      "possible_classifications": [
+        "MDE_CONFIRMED"
+      ],
+      "missing_item_ids": [],
+      "recommended_actions": [
+        "Estratificar severidad (PHQ-9) y riesgo suicida; iniciar psicoterapia basada en evidencia y/o antidepresivo de 1.ª línea revisando concomitancia."
+      ],
+      "audit_envelope": {
+        "engine_version": "1.0.0",
+        "cube_version": "1.0.0-seed",
+        "schema_version": "1.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "40d9fe800d168563"
+      }
+    },
+    "paroxetine_with_tamoxifen": {
+      "disease_id": "major_depressive_disorder",
+      "scenario_id": "mdd_moderate_severe_adult",
+      "line_id": "mdd_2L_paroxetine",
+      "line_label": "Alternativa (mayor carga DDI/anticolinérgica): Paroxetina VO",
+      "pascal_rx_contract_version": "2.1.0",
+      "proposed_orders": [
+        {
+          "drug_id": "paroxetine",
+          "daily_dose_mg": 20.0,
+          "route": "oral",
+          "infusion_mode": "bolus",
+          "therapy_status": "new_start",
+          "days_on_therapy": 0.0,
+          "loading_dose_given": false,
+          "indication": "depression",
+          "indication_criticality": 45.0,
+          "relapse_daily_hazard": 0.003
+        }
+      ],
+      "combined_regimen_orders": [
+        {
+          "drug_id": "tamoxifen",
+          "daily_dose_mg": 20.0,
+          "route": "oral",
+          "infusion_mode": "bolus",
+          "therapy_status": "chronic",
+          "days_on_therapy": 180.0,
+          "loading_dose_given": false,
+          "indication": "breast_cancer_adjuvant",
+          "indication_criticality": 90.0,
+          "relapse_daily_hazard": 0.0003
+        },
+        {
+          "drug_id": "paroxetine",
+          "daily_dose_mg": 20.0,
+          "route": "oral",
+          "infusion_mode": "bolus",
+          "therapy_status": "new_start",
+          "days_on_therapy": 0.0,
+          "loading_dose_given": false,
+          "indication": "depression",
+          "indication_criticality": 45.0,
+          "relapse_daily_hazard": 0.003
+        }
+      ],
+      "duplicate_drug_ids": [],
+      "unlinked_drugs": [],
+      "rx_coverage_ratio": 1.0,
+      "disease_drug_alerts": [
+        {
+          "id": "DXGR_MDD_TAMOXIFEN_PAROXETINE",
+          "severity": "AVOID",
+          "matched_drugs": [
+            "tamoxifen"
+          ],
+          "message": "En pacientes bajo Tamoxifeno evitar Paroxetina (inhibidor MBI CYP2D6 que bloquea conversión a Endoxifeno); elegir Venlafaxina o Sertralina."
+        }
+      ],
+      "suggested_rx_labs_from_dx": [
+        "gfr_ml_min",
+        "platelets_k",
+        "sodium_meq_l"
+      ],
+      "guideline_recommendations": [
+        {
+          "guideline_id": "CANMAT_MDD_2023",
+          "recommendation_class": "First-Line (with DDI/anticholinergic cautions)",
+          "evidence_level": "Level 1",
+          "section_or_note": "Desfavorecida frente a sertralina/escitalopram/venlafaxina en polimedicados y adultos mayores por potente MBI CYP2D6 y síndrome de discontinuación."
+        }
+      ],
+      "audit_envelope": {
+        "engine_version": "1.0.0",
+        "cube_version": "1.0.0-seed",
+        "schema_version": "1.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "5365225e17b615c4"
+      }
+    }
+  },
+  "case_4_cse_valproate_meropenem_clash": {
+    "disease_id": "convulsive_status_epilepticus",
+    "scenario_id": "cse_adult_stepped_emergency_icu",
+    "line_id": "cse_2L_valproate",
+    "line_label": "2.ª Línea Urgente (20–40 min): Ácido Valproico IV (EVITAR con Carbapenémicos o embarazo)",
+    "pascal_rx_contract_version": "2.1.0",
+    "proposed_orders": [
+      {
+        "drug_id": "valproate",
+        "daily_dose_mg": 1600.0,
+        "route": "iv",
+        "infusion_mode": "extended",
+        "therapy_status": "new_start",
+        "days_on_therapy": 0.0,
+        "loading_dose_given": true,
+        "indication": "status_epilepticus_2L",
+        "indication_criticality": 95.0,
+        "relapse_daily_hazard": 0.08
+      }
+    ],
+    "combined_regimen_orders": [
+      {
+        "drug_id": "meropenem",
+        "daily_dose_mg": 3000.0,
+        "route": "iv",
+        "infusion_mode": "extended",
+        "therapy_status": "days_known",
+        "days_on_therapy": 2.0,
+        "loading_dose_given": true,
+        "indication": "sepsis_icu",
+        "indication_criticality": 96.0,
+        "relapse_daily_hazard": 0.04
+      },
+      {
+        "drug_id": "valproate",
+        "daily_dose_mg": 1600.0,
+        "route": "iv",
+        "infusion_mode": "extended",
+        "therapy_status": "new_start",
+        "days_on_therapy": 0.0,
+        "loading_dose_given": true,
+        "indication": "status_epilepticus_2L",
+        "indication_criticality": 95.0,
+        "relapse_daily_hazard": 0.08
+      }
+    ],
+    "duplicate_drug_ids": [],
+    "unlinked_drugs": [],
+    "rx_coverage_ratio": 1.0,
+    "disease_drug_alerts": [
+      {
+        "id": "DXGR_CSE_CARBAPENEM_VALPROATE",
+        "severity": "CONTRAINDICATED",
+        "matched_drugs": [
+          "meropenem"
+        ],
+        "message": "CONTRAINDICACIÓN CRÍTICA: En un paciente con estatus epiléptico que recibe carbapenémico (Meropenem), NO usar Ácido Valproico (desplome sérico 65–83% en <48 h, GR_CARBAPENEM_VALPROATE). Elegir Levetiracetam IV."
+      }
+    ],
+    "suggested_rx_labs_from_dx": [
+      "albumin_g_dl",
+      "gfr_ml_min",
+      "magnesium_mg_dl",
+      "platelets_k",
+      "potassium_meq_l",
+      "sodium_meq_l"
+    ],
+    "guideline_recommendations": [
+      {
+        "guideline_id": "AES_SE_2016",
+        "recommendation_class": "Level U / Strong Consensus",
+        "evidence_level": "High (updated by ESETT 2019)",
+        "section_or_note": "Opción estándar de 2.ª línea junto con Levetiracetam y Fosfenitoína."
+      },
+      {
+        "guideline_id": "ESETT_SE_2019",
+        "recommendation_class": "Equivalence",
+        "evidence_level": "High",
+        "section_or_note": "Cese a 60 min en 46% vs Levetiracetam 47% vs Fosfenitoína 45%."
+      }
+    ],
+    "audit_envelope": {
+      "engine_version": "1.0.0",
+      "cube_version": "1.0.0-seed",
+      "schema_version": "1.0.0",
+      "pascal_rx_contract_version": "2.1.0",
+      "output_sha256_prefix": "a64b49a00351278a"
+    }
+  },
+  "case_5_hfref_gdmt_with_nsaid_guardrail": {
+    "disease_id": "heart_failure_reduced_ef",
+    "scenario_id": "hfref_chronic_and_decongestion",
+    "line_id": "hfref_1L_gdmt_four_pillars",
+    "line_label": "1.ª Línea Fundacional Modificadora de Mortalidad: Cuádruple GDMT (ARNI + Betabloqueante + Espironolactona + Dapagliflozina)",
+    "pascal_rx_contract_version": "2.1.0",
+    "proposed_orders": [
+      {
+        "drug_id": "spironolactone",
+        "daily_dose_mg": 25.0,
+        "route": "oral",
+        "infusion_mode": "bolus",
+        "therapy_status": "chronic",
+        "days_on_therapy": 30.0,
+        "loading_dose_given": false,
+        "indication": "hfref_gdmt_mra",
+        "indication_criticality": 82.0,
+        "relapse_daily_hazard": 0.002
+      }
+    ],
+    "combined_regimen_orders": [
+      {
+        "drug_id": "ibuprofen",
+        "daily_dose_mg": 1200.0,
+        "route": "oral",
+        "infusion_mode": "bolus",
+        "therapy_status": "chronic",
+        "days_on_therapy": 60.0,
+        "loading_dose_given": false,
+        "indication": "osteoarthritis",
+        "indication_criticality": 20.0,
+        "relapse_daily_hazard": 0.002
+      },
+      {
+        "drug_id": "spironolactone",
+        "daily_dose_mg": 25.0,
+        "route": "oral",
+        "infusion_mode": "bolus",
+        "therapy_status": "chronic",
+        "days_on_therapy": 30.0,
+        "loading_dose_given": false,
+        "indication": "hfref_gdmt_mra",
+        "indication_criticality": 82.0,
+        "relapse_daily_hazard": 0.002
+      }
+    ],
+    "duplicate_drug_ids": [],
+    "unlinked_drugs": [
+      {
+        "drug_name_es": "Sacubitril / Valsartán (ARNI)",
+        "inn_en": "sacubitril / valsartan",
+        "rxcui": "1656340",
+        "atc": [
+          "C09DX04"
+        ],
+        "reason": "Monografía PK/PD pendiente en PASCAL-Rx v2.1.0-seed (revisar interacciones manualmente)."
+      },
+      {
+        "drug_name_es": "Bisoprolol",
+        "inn_en": "bisoprolol",
+        "rxcui": "19484",
+        "atc": [
+          "C07AB07"
+        ],
+        "reason": "Monografía PK/PD pendiente en PASCAL-Rx v2.1.0-seed (revisar interacciones manualmente)."
+      },
+      {
+        "drug_name_es": "Dapagliflozina",
+        "inn_en": "dapagliflozin",
+        "rxcui": "1488564",
+        "atc": [
+          "A10BK01"
+        ],
+        "reason": "Monografía PK/PD pendiente en PASCAL-Rx v2.1.0-seed (revisar interacciones manualmente)."
+      }
+    ],
+    "rx_coverage_ratio": 0.25,
+    "disease_drug_alerts": [
+      {
+        "id": "DXGR_HFREF_NSAIDS_HARM",
+        "severity": "CONTRAINDICATED",
+        "matched_drugs": [
+          "ibuprofen"
+        ],
+        "message": "CLASE III (DAÑO — ESC/AHA): Los AINEs provocan retención hidrosalina, resistencia a diuréticos, descompensación de IC-FEr y sinergia AKI con Furosemida/SRAA (syn_loop_nsaid_aki)."
+      },
+      {
+        "id": "COVERAGE_GAP_UNLINKED_DRUGS",
+        "severity": "COVERAGE_GAP",
+        "matched_drugs": [
+          "sacubitril / valsartan",
+          "bisoprolol",
+          "dapagliflozin"
+        ],
+        "message": "3 de 4 fármaco(s) de esta línea aún no tienen monografía PK en PASCAL-Rx v2.1.0-seed; no asumir ausencia de interacciones."
+      }
+    ],
+    "suggested_rx_labs_from_dx": [
+      "gfr_ml_min",
+      "heart_rate_bpm",
+      "magnesium_mg_dl",
+      "potassium_meq_l",
+      "qtc_ms",
+      "sodium_meq_l"
+    ],
+    "guideline_recommendations": [
+      {
+        "guideline_id": "ESC_HF_2021_2023",
+        "recommendation_class": "Class I",
+        "evidence_level": "A",
+        "section_or_note": "Los 4 pilares reducen mortalidad cardiovascular y hospitalizaciones por IC; implementación acelerada respaldada por STRONG-HF (Update 2023)."
+      },
+      {
+        "guideline_id": "AHA_ACC_HFSA_HF_2022",
+        "recommendation_class": "COR 1",
+        "evidence_level": "LOE A",
+        "section_or_note": "GDMT cuádruple de inicio prioritario en Estadio C IC-FEr."
+      }
+    ],
+    "audit_envelope": {
+      "engine_version": "1.0.0",
+      "cube_version": "1.0.0-seed",
+      "schema_version": "1.0.0",
+      "pascal_rx_contract_version": "2.1.0",
+      "output_sha256_prefix": "df5d80628ee5b50d"
+    }
+  },
+  "case_6_hfref_ruleout_ntprobnp_neg": {
+    "disease_id": "heart_failure_reduced_ef",
+    "setting": "outpatient",
+    "pretest_probability": {
+      "low": 0.12,
+      "high": 0.25
+    },
+    "posterior_probability": {
+      "low": 0.0067720090293453715,
+      "high": 0.0476190476190476
+    },
+    "thresholds": {
+      "test_threshold": 0.05,
+      "treat_threshold": 0.75,
+      "is_time_critical_empiric": false,
+      "rationale": "En escenario crónico ambulatorio la confirmación por NT-proBNP y ecocardiograma (FEVI <=40%) define el fenotipo y el esquema GDMT exacto; ante edema agudo de pulmón se inicia descongestión inmediata."
+    },
+    "decision": "RULED_OUT_EXCLUDE",
+    "reason_code": "STRICT_EXCLUSION_DOMINANCE",
+    "pascal_badge": {
+      "level_id": "PASCAL_BAJA_SOSPECHA",
+      "title_es": "Pascal · Baja sospecha",
+      "subtitle_es": "Poco probable con los datos actuales",
+      "action_summary_es": "Probabilidad credal [0.7%-4.8%] bajo umbral de descarte (5.0%): explorar diagnósticos diferenciales.",
+      "bandana_color": "mint_green",
+      "color_hex": "#0F766E",
+      "bg_tint_hex": "#F0FDFA",
+      "posture_id": "relaxed_sit",
+      "asset_key": "pascal_clinical_mint",
+      "probability_interval_pct": {
+        "low": 0.7,
+        "high": 4.8
+      },
+      "threshold_markers_pct": {
+        "test": 5.0,
+        "treat": 75.0
+      },
+      "certainty_width_pct": 4.1,
+      "active_red_flags": [],
+      "has_red_flag_alert": false
+    },
+    "applied_evidence": [
+      {
+        "source_kind": "test",
+        "id": "nt_probnp",
+        "state": "negative",
+        "independence_group": "natriuretic_peptide",
+        "weight": 1.0,
+        "lr_used": {
+          "low": 0.05,
+          "high": 0.15
+        }
+      }
+    ],
+    "ignored_unknown_or_indeterminate": [],
+    "recommended_next_tests": [
+      {
+        "test_id": "transthoracic_echocardiogram",
+        "name": "Ecocardiograma transtorácico (FEVI <=40% por método biplano de Simpson)",
+        "category": "imaging",
+        "role": "confirmatory_rule_in",
+        "turnaround_hours": 24.0,
+        "invasiveness": "non_invasive",
+        "if_positive_posterior": {
+          "low": 0.07094594594594594,
+          "high": 0.6000000000000001
+        },
+        "if_negative_posterior": {
+          "low": 0.00027265291284195206,
+          "high": 0.0054699154649428166
+        },
+        "can_cross_treat_threshold": false,
+        "can_cross_test_threshold": true,
+        "diagnostic_utility_score": 6.4997433665237425
+      }
+    ],
+    "audit_envelope": {
+      "engine_version": "1.0.0",
+      "cube_version": "1.0.0-seed",
+      "schema_version": "1.0.0",
+      "pascal_rx_contract_version": "2.1.0",
+      "output_sha256_prefix": "2105b36777538006"
+    }
+  },
+  "case_7_maturity_reports": {
+    "community_acquired_pneumonia": {
+      "disease_id": "community_acquired_pneumonia",
+      "declared_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "computed_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "tier_matches_declared": true,
+      "score_0_100": 100.0,
+      "passed_gates": [
+        "L0_identity_icd11",
+        "L0_specialties_systems",
+        "L1_cross_maps_icd10_snomed",
+        "L1_concise_overview",
+        "L1_pearls_pitfalls_ddx",
+        "L1_semiology_and_red_flags",
+        "L2_pauker_kassirer_priors",
+        "L2_hypothesis_tests_ge_3",
+        "L2_computable_criteria",
+        "L2_evolution_complete",
+        "L3_multiline_schemes",
+        "L3_guideline_traceability",
+        "L3_complete_posology",
+        "L3_drug_disease_guardrails",
+        "L4_zero_validation_errors",
+        "L4_pascal_concomitant_linked",
+        "L4_golden_parity_verified"
+      ],
+      "failed_gates": [],
+      "rx_linked_drug_count": 5,
+      "rx_total_drug_count": 5
+    },
+    "convulsive_status_epilepticus": {
+      "disease_id": "convulsive_status_epilepticus",
+      "declared_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "computed_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "tier_matches_declared": true,
+      "score_0_100": 100.0,
+      "passed_gates": [
+        "L0_identity_icd11",
+        "L0_specialties_systems",
+        "L1_cross_maps_icd10_snomed",
+        "L1_concise_overview",
+        "L1_pearls_pitfalls_ddx",
+        "L1_semiology_and_red_flags",
+        "L2_pauker_kassirer_priors",
+        "L2_hypothesis_tests_ge_3",
+        "L2_computable_criteria",
+        "L2_evolution_complete",
+        "L3_multiline_schemes",
+        "L3_guideline_traceability",
+        "L3_complete_posology",
+        "L3_drug_disease_guardrails",
+        "L4_zero_validation_errors",
+        "L4_pascal_concomitant_linked",
+        "L4_golden_parity_verified"
+      ],
+      "failed_gates": [],
+      "rx_linked_drug_count": 2,
+      "rx_total_drug_count": 4
+    },
+    "heart_failure_reduced_ef": {
+      "disease_id": "heart_failure_reduced_ef",
+      "declared_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "computed_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "tier_matches_declared": true,
+      "score_0_100": 100.0,
+      "passed_gates": [
+        "L0_identity_icd11",
+        "L0_specialties_systems",
+        "L1_cross_maps_icd10_snomed",
+        "L1_concise_overview",
+        "L1_pearls_pitfalls_ddx",
+        "L1_semiology_and_red_flags",
+        "L2_pauker_kassirer_priors",
+        "L2_hypothesis_tests_ge_3",
+        "L2_computable_criteria",
+        "L2_evolution_complete",
+        "L3_multiline_schemes",
+        "L3_guideline_traceability",
+        "L3_complete_posology",
+        "L3_drug_disease_guardrails",
+        "L4_zero_validation_errors",
+        "L4_pascal_concomitant_linked",
+        "L4_golden_parity_verified"
+      ],
+      "failed_gates": [],
+      "rx_linked_drug_count": 2,
+      "rx_total_drug_count": 5
+    },
+    "invasive_pulmonary_aspergillosis": {
+      "disease_id": "invasive_pulmonary_aspergillosis",
+      "declared_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "computed_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "tier_matches_declared": true,
+      "score_0_100": 100.0,
+      "passed_gates": [
+        "L0_identity_icd11",
+        "L0_specialties_systems",
+        "L1_cross_maps_icd10_snomed",
+        "L1_concise_overview",
+        "L1_pearls_pitfalls_ddx",
+        "L1_semiology_and_red_flags",
+        "L2_pauker_kassirer_priors",
+        "L2_hypothesis_tests_ge_3",
+        "L2_computable_criteria",
+        "L2_evolution_complete",
+        "L3_multiline_schemes",
+        "L3_guideline_traceability",
+        "L3_complete_posology",
+        "L3_drug_disease_guardrails",
+        "L4_zero_validation_errors",
+        "L4_pascal_concomitant_linked",
+        "L4_golden_parity_verified"
+      ],
+      "failed_gates": [],
+      "rx_linked_drug_count": 3,
+      "rx_total_drug_count": 4
+    },
+    "major_depressive_disorder": {
+      "disease_id": "major_depressive_disorder",
+      "declared_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "computed_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "tier_matches_declared": true,
+      "score_0_100": 100.0,
+      "passed_gates": [
+        "L0_identity_icd11",
+        "L0_specialties_systems",
+        "L1_cross_maps_icd10_snomed",
+        "L1_concise_overview",
+        "L1_pearls_pitfalls_ddx",
+        "L1_semiology_and_red_flags",
+        "L2_pauker_kassirer_priors",
+        "L2_hypothesis_tests_ge_3",
+        "L2_computable_criteria",
+        "L2_evolution_complete",
+        "L3_multiline_schemes",
+        "L3_guideline_traceability",
+        "L3_complete_posology",
+        "L3_drug_disease_guardrails",
+        "L4_zero_validation_errors",
+        "L4_pascal_concomitant_linked",
+        "L4_golden_parity_verified"
+      ],
+      "failed_gates": [],
+      "rx_linked_drug_count": 2,
+      "rx_total_drug_count": 3
+    }
+  }
+}

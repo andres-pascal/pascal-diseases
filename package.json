@@ -1,0 +1,15 @@
+{
+  "name": "pascal-dx-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "verify:py": "python scripts/verify_cube_v2.py",
+    "test:core": "node --test packages/core/tests/axioms_v2.test.ts packages/core/tests/golden_parity_v2.test.ts",
+    "build:core": "node scripts/build_core_esm.mjs",
+    "serve:app": "node scripts/serve_app.mjs",
+    "typecheck:core": "npm run typecheck --workspace=@pascal-dx/core"
+  }
+}

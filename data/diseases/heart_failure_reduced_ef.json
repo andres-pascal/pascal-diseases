@@ -1,0 +1,776 @@
+{
+  "id": "heart_failure_reduced_ef",
+  "name_es": "Insuficiencia Cardíaca con Fracción de Eyección Reducida (IC-FEr)",
+  "name_en": "Heart Failure with Reduced Ejection Fraction (HFrEF)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-14",
+  "taxonomy": {
+    "icd11": {
+      "code": "BD10",
+      "title_es": "Insuficiencia cardíaca congestiva (con FEVI reducida <=40%)",
+      "title_en": "Congestive heart failure (reduced LVEF <=40%)",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1420933737"
+    },
+    "cross_maps": {
+      "icd10": ["I50.2", "I50.22", "I50.9"],
+      "snomed_ct": ["703272007", "42343007"],
+      "mondo": ["MONDO:0005252"],
+      "orpha": [],
+      "mesh": ["D006333"],
+      "dsm5_tr": []
+    },
+    "synonyms_es": ["IC-FEr", "Insuficiencia cardíaca sistólica", "Falla cardíaca con FEVI reducida"],
+    "synonyms_en": ["HFrEF", "Systolic heart failure"],
+    "specialties": ["Cardiología", "Medicina Interna", "Medicina Familiar", "Terapia Intensiva"],
+    "organ_systems": ["Cardiovascular", "Renal"],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "acute_on_chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome clínico complejo causado por alteración estructural o funcional del ventrículo izquierdo con fracción de eyección <=40%, manifestado por disnea, intolerancia al ejercicio y/o signos de congestión pulmonar y sistémica. Su pronóstico ha cambiado radicalmente gracias a la implementación temprana de la cuádruple terapia fundacional modificadora de mortalidad (ARNI/IECA + betabloqueante + ARM + iSGLT2) junto con manejo descongestivo individualizado.",
+    "fisiopatologia_esencial": "La lesión miocárdica (isquémica, hipertensiva, valvular o miocardiopática) reduce el gasto cardíaco y activa crónicamente el sistema simpático y el eje renina-angiotensina-aldosterona (SRAA), provocando vasoconstricción, retención hidrosalina, hipertrofia y remodelado ventricular adverso.",
+    "epidemiologia_clave": "Afecta al 1–2% de los adultos (>10% en >70 años), siendo la principal causa de hospitalización en >65 años; aproximadamente la mitad de los casos corresponden a fenotipo IC-FEr (FEVI <=40%).",
+    "factores_de_riesgo": [
+      "Cardiopatía isquémica / infarto agudo de miocardio previo (causa más frecuente)",
+      "Hipertensión arterial crónica mal controlada",
+      "Valvulopatías, fibrilación auricular con taquicardiomiopatía y diabetes mellitus",
+      "Miocardiopatías dilatadas genéticas, tóxicas (alcohol, antraciclinas) o enfermedad de Chagas (clave en LATAM)"
+    ],
+    "contextos_atencion": ["outpatient", "emergency", "ward", "icu"],
+    "perlas_clinicas": [
+      "Un NT-proBNP <125 pg/mL (ambulatorio) o <300 pg/mL (urgencias) prácticamente descarta IC (altísimo valor predictivo negativo).",
+      "Los diuréticos de asa (Furosemida) alivian síntomas congestivos pero NO reducen mortalidad por sí solos: la prioridad pronóstica es titular los 4 pilares GDMT (STRONG-HF / ESC 2023).",
+      "Evitar SIEMPRE AINEs (ibuprofeno): precipitan descompensación congestiva y lesión renal aguda por sinergia hemodinámica con diuréticos de asa y bloqueadores del SRAA.",
+      "En Latinoamérica, investigar sistemáticamente serología de enfermedad de Chagas en miocardiopatía dilatada no isquémica."
+    ],
+    "trampas_diagnosticas": [
+      "La ausencia de estertores crepitantes NO descarta congestión pulmonar elevada en IC crónica (adaptación linfática pulmonar).",
+      "En pacientes con obesidad severa, el NT-proBNP puede ser falsamente bajo pese a presiones de llenado elevadas.",
+      "Suspender IECA/ARNI o ARM ante una elevación leve esperada de creatinina (<30%) o descenso transitorio de TFG tras iniciar iSGLT2."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40.0",
+        "name_es": "Neumonía adquirida en la comunidad / exacerbación de EPOC",
+        "distinguishing_clue": "Fiebre, esputo purulento, infiltrado focal asimétrico, NT-proBNP normal/limítrofe y FEVI preservada."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "BD10",
+        "name_es": "Insuficiencia cardíaca con FEVI preservada (IC-FEp)",
+        "distinguishing_clue": "Mismo síndrome clínico y péptidos elevados, pero ecocardiograma con FEVI >=50% y disfunción diastólica."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo pulmonar agudo (TEP)",
+        "distinguishing_clue": "Disnea súbita con hipoxemia, taquicardia, sobrecarga aislada de VD sin congestión pulmonar izquierda; confirmar por angio-TC."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "orthopnea",
+      "name": "Ortopnea (disnea en decúbito que alivia al incorporarse)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": { "low": 2.0, "high": 2.8 },
+      "lr_neg": { "low": 0.60, "high": 0.75 },
+      "independence_group": "pulmonary_congestion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "Síntoma clásico de congestión venosa pulmonar izquierda (comparte eje fisiopatológico con crepitantes y líneas B)."
+    },
+    {
+      "id": "paroxysmal_nocturnal_dyspnea",
+      "name": "Disnea paroxística nocturna",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": { "low": 2.2, "high": 3.4 },
+      "lr_neg": { "low": 0.65, "high": 0.78 },
+      "independence_group": "pulmonary_congestion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "Despertar súbito con sensación de ahogo a las 1–2 h de acostarse por redistribución de volumen."
+    },
+    {
+      "id": "elevated_jvp_hepatojugular",
+      "name": "Ingurgitación yugular (PVY >8 cm H2O) o reflujo hepatoyugular positivo",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "lr_pos": { "low": 4.5, "high": 8.0 },
+      "lr_neg": { "low": 0.55, "high": 0.75 },
+      "independence_group": "right_congestion_exam",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "Uno de los signos físicos de mayor LR+ para presiones de llenado elevadas."
+    },
+    {
+      "id": "s3_gallop",
+      "name": "Tercer ruido cardíaco (galope S3)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": true,
+      "lr_pos": { "low": 5.0, "high": 11.0 },
+      "lr_neg": { "low": 0.78, "high": 0.90 },
+      "independence_group": "cardiac_auscultation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "Altamente específico de sobrecarga de volumen y disfunción sistólica ventricular izquierda."
+    },
+    {
+      "id": "pulmonary_crackles",
+      "name": "Estertores crepitantes bilaterales bibasales",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": { "low": 2.2, "high": 3.6 },
+      "lr_neg": { "low": 0.55, "high": 0.75 },
+      "independence_group": "pulmonary_congestion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "Su ausencia en IC crónica compensada no descarta presiones de llenado elevadas."
+    },
+    {
+      "id": "acute_hypoxemia_spo2_lt_90",
+      "name": "Hipoxemia aguda (SpO2 <90%) / edema agudo de pulmón",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 1.8, "high": 3.0 },
+      "lr_neg": { "low": 0.75, "high": 0.90 },
+      "independence_group": "pulmonary_congestion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "ESC_HF_2021_2023",
+      "clinical_pearl": "Bandera roja de inestabilidad aguda: activa perfil tiempo-crítico (descongestión + VNI inmediatas)."
+    },
+    {
+      "id": "peripheral_edema_weight_gain",
+      "name": "Edema bimaleolar simétrico con fóvea y aumento rápido de peso (>2 kg en 3 días)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": { "low": 1.9, "high": 3.0 },
+      "lr_neg": { "low": 0.58, "high": 0.75 },
+      "independence_group": "right_congestion_exam",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "El control diario del peso en domicilio detecta congestión días antes de la descompensación."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "En escenario crónico ambulatorio la confirmación por NT-proBNP y ecocardiograma (FEVI <=40%) define el fenotipo y el esquema GDMT exacto; ante edema agudo de pulmón se inicia descongestión inmediata."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": { "low": 0.12, "high": 0.25 },
+    "emergency": { "low": 0.25, "high": 0.45 },
+    "ward": { "low": 0.20, "high": 0.40 },
+    "icu": { "low": 0.20, "high": 0.45 }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": { "outpatient": 25.0, "emergency": 30.0, "ward": 28.0, "icu": 35.0 },
+    "fn_catastrophic_k": 70.0,
+    "fp_catastrophic_k": 40.0,
+    "delay_rate_per_hour_by_setting": { "outpatient": 0.0001, "emergency": 0.01, "ward": 0.005, "icu": 0.04 },
+    "acute_instability_delay_rate_per_hour": 0.22,
+    "acute_instability_red_flag_ids": ["acute_hypoxemia_spo2_lt_90"],
+    "l_anchor_full_clu": 6.0,
+    "l_anchor_emp_clu": 1.0,
+    "default_tx_harm_full_clu": 6.0,
+    "default_tx_harm_emp_clu": 0.8,
+    "gamma_stop": 1.0
+  },
+  "definitional_gate": {
+    "criteria_id": "universal_hfref_2021",
+    "required_item_ids": ["lvef_le_40"],
+    "blocking_message_es": "Imposible confirmar fenotipo IC-FEr sin objetivar FEVI <=40% por ecocardiograma o RM cardíaca (puede corresponder a IC-FEp o valvulopatía)."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hf_renal_electrolytes_ecg_baseline",
+      "name": "Panel basal cardiometabólico y PASCAL Concomitant: ECG (FC/QTc/QRS), TFG, K+, Na+, Mg2+, hemograma y ferritina/TSAT",
+      "category": "rx_safety_baseline",
+      "reason_es": "Indispensable antes de iniciar/titular ARM (K+/TFG), diuréticos de asa y ARNI/IECA.",
+      "turnaround_hours": 2.0,
+      "feeds_pascal_rx_labs": ["gfr_ml_min", "potassium_meq_l", "magnesium_mg_dl", "sodium_meq_l", "qtc_ms", "heart_rate_bpm"]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "nt_probnp",
+      "name": "NT-proBNP sérico (>=125 pg/mL ambulatorio; >=300 pg/mL agudo)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descartar insuficiencia cardíaca con altísima sensibilidad y cuantificar estrés parietal/pronóstico.",
+      "expected_findings": "NT-proBNP elevado según edad/entorno (>=450 <50 a, >=900 50–75 a, >=1800 >75 a en agudo).",
+      "sensitivity": { "low": 0.90, "high": 0.96 },
+      "specificity": { "low": 0.65, "high": 0.80 },
+      "lr_pos": { "low": 2.6, "high": 4.7 },
+      "lr_neg": { "low": 0.05, "high": 0.15 },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "age_cutoff_to_5000",
+      "default_negative_stratum": "lt_300",
+      "strata": [
+        {
+          "stratum_id": "lt_300",
+          "label": "NT-proBNP < 125 ambulatorio / < 300 pg/mL agudo (Descarte)",
+          "numeric_min": 0.0,
+          "numeric_max": 300.0,
+          "sslr": { "low": 0.05, "high": 0.14 },
+          "p_given_disease": 0.06,
+          "p_given_no_disease": 0.65,
+          "spectrum_overrides": [
+            {
+              "modifier_key": "obesity_bmi_ge_30",
+              "modifier_value": true,
+              "override_lr_neg": { "low": 0.28, "high": 0.52 },
+              "rationale": "En obesidad (IMC >=30) el NT-proBNP es falsamente bajo (~50% menor); no emitir descarte verde sin imagen."
+            }
+          ]
+        },
+        {
+          "stratum_id": "300_to_age_cutoff",
+          "label": "Zona gris (300 pg/mL a corte etario: 450/900/1800)",
+          "numeric_min": 300.0,
+          "numeric_max": 900.0,
+          "sslr": { "low": 0.70, "high": 1.30 },
+          "p_given_disease": 0.14,
+          "p_given_no_disease": 0.15
+        },
+        {
+          "stratum_id": "age_cutoff_to_5000",
+          "label": "Elevado (corte etario a 5000 pg/mL)",
+          "numeric_min": 900.0,
+          "numeric_max": 5000.0,
+          "sslr": { "low": 2.4, "high": 4.2 },
+          "p_given_disease": 0.48,
+          "p_given_no_disease": 0.16,
+          "spectrum_overrides": [
+            {
+              "modifier_key": "ckd_gfr_lt_30",
+              "modifier_value": true,
+              "kappa_reliability": 0.65,
+              "epistemic_margin": 0.20,
+              "rationale": "La ERC avanzada (TFG <30) eleva NT-proBNP independientemente de congestión ventricular."
+            }
+          ]
+        },
+        {
+          "stratum_id": "gt_5000",
+          "label": "Muy elevado (> 5000 pg/mL)",
+          "numeric_min": 5000.0,
+          "numeric_max": null,
+          "sslr": { "low": 5.5, "high": 11.0 },
+          "p_given_disease": 0.32,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "UNIVERSAL_DEF_HF_2021",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.12,
+      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "independence_group": "natriuretic_peptide",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "Elevado también en ERC, FA, sepsis, TEP y edad avanzada; falsamente descendido en obesidad (IMC >30).",
+      "guideline_refs": ["ESC_HF_2021_2023", "UNIVERSAL_DEF_HF_2021"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "transthoracic_echocardiogram",
+      "name": "Ecocardiograma transtorácico (FEVI <=40% por método biplano de Simpson)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar disfunción sistólica (FEVI <=40%), evaluar valvulopatías, función del VD y presiones de llenado.",
+      "expected_findings": "FEVI <=40%, dilatación VI, alteraciones segmentarias de la motilidad o insuficiencia mitral funcional.",
+      "sensitivity": { "low": 0.90, "high": 0.96 },
+      "specificity": { "low": 0.92, "high": 0.97 },
+      "lr_pos": { "low": 11.2, "high": 30.0 },
+      "lr_neg": { "low": 0.04, "high": 0.11 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESC_HF_2021_2023",
+      "is_gold_standard": true,
+      "turnaround_hours": 24,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.20,
+      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "independence_group": "cardiac_imaging",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "Mala ventana acústica en obesidad o EPOC grave; la evaluación en taquicardia extrema (FA rápida) puede subestimar transitoriamente la FEVI.",
+      "guideline_refs": ["ESC_HF_2021_2023", "AHA_ACC_HFSA_HF_2022"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "lung_ultrasound_b_lines",
+      "name": "Ecografía pulmonar bedside (>=3 líneas B en >=2 zonas bilaterales)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar edema intersticial pulmonar en disnea aguda con mayor sensibilidad que la radiografía de tórax.",
+      "expected_findings": "Patrón intersticial bilateral difuso (>=3 líneas B por espacio intercostal bilateral) + derrame pleural.",
+      "sensitivity": { "low": 0.85, "high": 0.94 },
+      "specificity": { "low": 0.84, "high": 0.93 },
+      "lr_pos": { "low": 5.3, "high": 12.5 },
+      "lr_neg": { "low": 0.07, "high": 0.18 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "ESC_HF_2021_2023",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["emergency", "ward", "icu"],
+      "independence_group": "pulmonary_congestion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "Las líneas B bilaterales también aparecen en SDRA y fibrosis pulmonar intersticial.",
+      "guideline_refs": ["ESC_HF_2021_2023"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "hf_renal_electrolytes_ecg_baseline",
+      "name": "Panel basal de seguridad cardiometabólica y PASCAL Concomitant: ECG (FC/QTc/QRS), TFG, K+, Na+, Mg2+, hemograma y ferritina/TSAT",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Establecer elegibilidad y seguridad para ARM (K+/TFG), diuréticos de asa (K+/Mg2+/Na+), ARNI/IECA, hierro IV y descartar FA/BRIHH.",
+      "expected_findings": "TFG y K+ basales (<5.0 mEq/L antes de iniciar ARM), QRS >=150 ms (evalúa TRC), ritmo sinusal vs FA, ferritina/TSAT (ferropenia).",
+      "sensitivity": null,
+      "specificity": null,
+      "lr_pos": { "low": 1.0, "high": 1.0 },
+      "lr_neg": { "low": 1.0, "high": 1.0 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESC_HF_2021_2023",
+      "turnaround_hours": 2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "independence_group": "rx_safety_baseline",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "Fundamental reevaluar K+ y creatinina a los 7–14 días de iniciar o titular ARM/IECA/ARNI.",
+      "guideline_refs": ["ESC_HF_2021_2023", "AHA_ACC_HFSA_HF_2022"],
+      "feeds_pascal_rx_labs": ["gfr_ml_min", "potassium_meq_l", "magnesium_mg_dl", "sodium_meq_l", "qtc_ms", "heart_rate_bpm"]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "universal_hfref_2021",
+      "name": "Definición Universal de Insuficiencia Cardíaca con FEVI Reducida (HFSA/HFA-ESC/JHFS 2021)",
+      "source_guideline_ref": "UNIVERSAL_DEF_HF_2021",
+      "criteria_type": "categorical_rules",
+      "summary": "Requiere síntomas y/o signos actuales o previos de IC + FEVI <=40% confirmada por imagen + al menos un criterio objetivo de congestión (péptidos natriuréticos elevados o evidencia radiológica/hemodinámica).",
+      "items": [
+        { "id": "symptoms_or_signs_hf", "label": "Síntomas típicos (disnea, ortopnea, fatiga) y/o signos de congestión (PVY, S3, edemas, crepitantes)", "group": "clinical", "required": true },
+        { "id": "lvef_le_40", "label": "Fracción de eyección del ventrículo izquierdo (FEVI) <=40% en ecocardiograma o RM cardíaca", "group": "structural", "required": true },
+        { "id": "elevated_natriuretic_peptides", "label": "Péptidos natriuréticos elevados (NT-proBNP >=125 ambulatorio o >=300 agudo)", "group": "objective_congestion" },
+        { "id": "objective_congestion_imaging_hemo", "label": "Evidencia objetiva de congestión pulmonar o sistémica (Rx/ecografía pulmonar/ecocardiograma/cateterismo)", "group": "objective_congestion" }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HFREF_CONFIRMED",
+          "label": "Insuficiencia Cardíaca con FEVI Reducida (IC-FEr) CONFIRMADA",
+          "required_item_ids": ["symptoms_or_signs_hf", "lvef_le_40"],
+          "group_requirements": [{ "group": "objective_congestion", "min_count": 1 }],
+          "clinical_action": "Iniciar e implementar rápidamente la cuádruple terapia GDMT (ARNI/IECA + Betabloqueante + ARM + iSGLT2) + diurético de asa si hay congestión."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Remodelado ventricular progresivo con descompensaciones congestivas recurrentes, síndrome cardiorrenal, arritmias ventriculares malignas y mortalidad ~40–50% a los 2–5 años.",
+    "expected_course_treated": "La cuádruple terapia GDMT reduce la mortalidad global en >60% (riesgo relativo combinado respecto a placebo histórico), disminuye hospitalizaciones >50% y favorece el remodelado inverso con mejoría de FEVI en 3–6 meses.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 3–7 (si descompensación aguda)",
+        "expected_markers": "Diuresis efectiva (Na+ urinario >50–70 mEq/L a 2 h / diuresis >100–150 mL/h), descenso de peso hacia peso seco y alivio de disnea.",
+        "action_if_no_response": "Duplicar dosis de Furosemida IV o agregar bloqueo secuencial de nefrona (tiazida/acetazolamida) y reevaluar perfusión."
+      },
+      {
+        "timeframe": "Semanas 2–6 (Protocolo STRONG-HF / ESC 2023)",
+        "expected_markers": "Los 4 pilares GDMT iniciados y en titulación rápida con K+ <=5.5 mEq/L, PAS tolerable y caída >=30% de NT-proBNP.",
+        "action_if_no_response": "Ajustar secuencia de titulación, corregir ferropenia y evaluar adherencia/AINEs ocultos."
+      },
+      {
+        "timeframe": "Meses 3–6",
+        "expected_markers": "Ecocardiograma de reevaluación tras dosis máximas toleradas de GDMT para definir recuperación de FEVI o indicación de CDI/TRC.",
+        "action_if_no_response": "Si FEVI persiste <=35% (NYHA II–III), evaluar cardiodesfibrilador implantable (CDI) y resincronización (TRC si QRS >=130–150 ms)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Estadio C sintomático (NYHA I–IV) con FEVI <=40%",
+      "IC aguda descompensada (perfiles hemodinámicos: caliente-húmedo, frío-húmedo/shock cardiogénico)",
+      "IC con FEVI mejorada (IC-FEmej: FEVI basal <=40% que aumenta >=10 puntos y supera 40% — NO suspender GDMT)",
+      "Estadio D / IC avanzada refractaria (evaluar soporte mecánico, trasplante o cuidados paliativos)"
+    ],
+    "complications": [
+      {
+        "name": "Muerte súbita arrítmica (TV/FV) y fibrilación auricular con riesgo tromboembólico",
+        "timing": "any",
+        "severity": "life_threatening",
+        "clinical_clue": "Síncope, palpitaciones o FA nueva (evaluar anticoagulación con Apixabán y CDI)."
+      },
+      {
+        "name": "Síndrome cardiorrenal e hiperpotasemia/hipopotasemia por terapia combinada",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Elevación aguda de creatinina (especialmente si co-ingesta de AINE) o K+ >5.5 / <3.5 mEq/L."
+      },
+      {
+        "name": "Shock cardiogénico / edema agudo de pulmón refractario",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "PAS <90 mmHg, hipoperfusión periférica, lactato elevado y oliguria."
+      }
+    ],
+    "prognosis": "Con cuádruple terapia optimizada, la ganancia estimada de sobrevida libre de eventos supera los 6–8 años en pacientes de ~55–65 años. Cada hospitalización por IC marca un punto de inflexión pronóstico que exige intensificar GDMT antes del alta.",
+    "escalation_or_hospitalization_criteria": [
+      "Edema agudo de pulmón, hipoxemia (SpO2 <90%), PAS <90 mmHg o hipoperfusión -> Urgencias / Unidad Coronaria / UCI",
+      "Congestión refractaria a diuréticos orales o empeoramiento renal agudo -> Internación para diurético IV",
+      "Criterios 'I-NEED-HELP' de IC avanzada -> Derivación a equipo especializado de IC avanzada"
+    ],
+    "follow_up_and_monitoring": "Control a 1–2 semanas post-alta o cambio de dosis (TA, FC, peso, signos de congestión, K+, creatinina/TFG), ecocardiograma a los 3–6 meses post-GDMT y conciliación periódica de interacciones (AINEs, QT, K+)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hfref_chronic_and_decongestion",
+      "scenario_label": "IC-FEr (FEVI <=40%): Cuádruple Terapia Fundacional (GDMT) y Manejo Descongestivo",
+      "care_settings": ["outpatient", "ward"],
+      "patient_population": "Adultos con IC-FEr NYHA II–IV",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hfref_1L_gdmt_four_pillars",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Fundacional Modificadora de Mortalidad: Cuádruple GDMT (ARNI + Betabloqueante + Espironolactona + Dapagliflozina)",
+          "selection_criteria": "Indicación Clase I Nivel A para todo paciente con IC-FEr sin contraindicación; iniciar las 4 clases en dosis bajas simultánea o rápidamente (2–4 semanas) y titular cada 2 semanas hasta dosis objetivo.",
+          "non_pharmacological_measures": [
+            "Educación de autocuidado, control diario de peso y vacunación (influenza, neumococo, COVID-19, VSR)",
+            "Rehabilitación cardíaca supervisada y cribado/reposición IV de ferropenia (ferritina <100 o <300 con TSAT <20%)",
+            "Suspender absolutamente AINEs, glitazonas y calcioantagonistas no dihidropiridínicos (verapamilo/diltiazem)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_HF_2021_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "Los 4 pilares reducen mortalidad cardiovascular y hospitalizaciones por IC; implementación acelerada respaldada por STRONG-HF (Update 2023)."
+            },
+            {
+              "guideline_id": "AHA_ACC_HFSA_HF_2022",
+              "recommendation_class": "COR 1",
+              "evidence_level": "LOE A",
+              "section_or_note": "GDMT cuádruple de inicio prioritario en Estadio C IC-FEr."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Espironolactona",
+              "inn_en": "spironolactone",
+              "drug_class": "Antagonista del receptor mineralocorticoide (ARM)",
+              "rxcui": "9997",
+              "atc": ["C03DA01"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "25 mg VO c/24 h inicial (12.5 mg si TFG 30–49); objetivo 25–50 mg/día",
+                "route": "oral",
+                "frequency_label": "Una vez al día",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "50 mg/día en IC-FEr",
+                "duration": { "min_days": 365, "max_days": null, "label": "Crónico indefinido (no suspender aun si mejora FEVI)" },
+                "titration_schedule": "Reevaluar K+ y creatinina a los 7–14 días; subir a 50 mg/día si K+ <5.0 mEq/L y TFG estable.",
+                "adjustments": {
+                  "renal": "TFG 30–49: iniciar 12.5 mg/día o 25 mg días alternos. Evitar inicio si TFG <30 mL/min o K+ >5.0 mEq/L.",
+                  "hepatic": "Precaución en cirrosis avanzada por hiperpotasemia/encefalopatía.",
+                  "elderly_frail": "Alto riesgo de hiperpotasemia si deshidratación o co-ingesta de AINE; monitoreo estricto.",
+                  "pregnancy_lactation": "Evitar en embarazo (efecto antiandrogénico fetal)."
+                },
+                "administration_notes": "Si ginecomastia dolorosa cambiar a Eplerenona 25–50 mg/día.",
+                "tdm_target": null,
+                "monitoring_parameters": ["K+ sérico (a 1 sem, 4 sem y cada 3 meses)", "Creatinina/TFG", "TA"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "spironolactone",
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "chronic",
+                  "days_on_therapy": 30.0,
+                  "loading_dose_given": false,
+                  "indication": "hfref_gdmt_mra",
+                  "indication_criticality": 82.0,
+                  "relapse_daily_hazard": 0.002
+                },
+                "interaction_watch_notes": "Dominios HYPER_K y AKI activos en PASCAL-Rx; vigilar estrictamente con suplementos de K+, trimetoprima, AINEs e IECA/ARNI."
+              }
+            },
+            {
+              "drug_name_es": "Sacubitril / Valsartán (ARNI)",
+              "inn_en": "sacubitril / valsartan",
+              "drug_class": "Inhibidor dual del receptor de angiotensina y neprilisina (ARNI)",
+              "rxcui": "1656340",
+              "atc": ["C09DX04"],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "49/51 mg VO c/12 h (o 24/26 mg c/12 h si virgen de IECA/ARA-II, PAS limítrofe o TFG <30); objetivo 97/103 mg c/12 h",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "194/206 mg/día (97/103 mg c/12 h)",
+                "duration": { "min_days": 365, "max_days": null, "label": "Crónico indefinido" },
+                "titration_schedule": "Duplicar dosis cada 2–4 semanas según PAS (>=95–100 mmHg), K+ y TFG.",
+                "adjustments": {
+                  "renal": "TFG <30 mL/min: iniciar 24/26 mg c/12 h y titular con vigilancia de K+/creatinina.",
+                  "hepatic": "Child-Pugh B: iniciar 24/26 mg c/12 h. Child-Pugh C: contraindicado.",
+                  "elderly_frail": "Iniciar 24/26 mg c/12 h; vigilar hipotensión ortostática y caídas.",
+                  "pregnancy_lactation": "CONTRAINDICADO (fetotoxicidad grave de bloqueadores SRAA)."
+                },
+                "administration_notes": "EXIGE lavado obligatorio de 36 horas tras suspender cualquier IECA (riesgo de angioedema letal). Si no disponible, usar Enalapril 2.5→10–20 mg c/12 h.",
+                "tdm_target": null,
+                "monitoring_parameters": ["Presión arterial", "K+ sérico", "Creatinina/TFG", "Signos de angioedema"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "chronic",
+                  "days_on_therapy": 30.0,
+                  "loading_dose_given": false,
+                  "indication": "hfref_gdmt_arni",
+                  "indication_criticality": 86.0,
+                  "relapse_daily_hazard": 0.0025
+                },
+                "interaction_watch_notes": "Pendiente monografía PK en PASCAL-Rx; evitar combinación con IECA (angioedema) y AINEs (triple whammy AKI)."
+              }
+            },
+            {
+              "drug_name_es": "Bisoprolol",
+              "inn_en": "bisoprolol",
+              "drug_class": "Betabloqueante cardioselectivo (evidencia mortalidad en IC-FEr)",
+              "rxcui": "19484",
+              "atc": ["C07AB07"],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1.25 mg VO c/24 h inicial (con paciente euvolémico/estabilizado); objetivo 10 mg/día",
+                "route": "oral",
+                "frequency_label": "Una vez al día",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "10 mg/día",
+                "duration": { "min_days": 365, "max_days": null, "label": "Crónico indefinido" },
+                "titration_schedule": "Duplicar cada >=2 semanas (1.25 -> 2.5 -> 5 -> 7.5 -> 10 mg) si FC >=55–60 lpm y sin congestión aguda.",
+                "adjustments": {
+                  "renal": "CrCl <20 mL/min: máximo 10 mg/día, titulación cautelosa.",
+                  "hepatic": "Insuficiencia hepática grave: iniciar 1.25 mg/día, máximo 10 mg/día.",
+                  "elderly_frail": "Vigilar bradicardia sintomática, fatiga y ortostatismo.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio (monitorizar crecimiento fetal y bradicardia neonatal)."
+                },
+                "administration_notes": "Alternativas equivalentes con evidencia en IC-FEr: Carvedilol o Metoprolol succinato. No iniciar en shock cardiogénico o edema pulmonar agudo descompensado.",
+                "tdm_target": null,
+                "monitoring_parameters": ["Frecuencia cardíaca", "Presión arterial", "Bloqueo AV en ECG", "Congestión"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "chronic",
+                  "days_on_therapy": 30.0,
+                  "loading_dose_given": false,
+                  "indication": "hfref_gdmt_bb",
+                  "indication_criticality": 85.0,
+                  "relapse_daily_hazard": 0.0025
+                },
+                "interaction_watch_notes": "Pendiente monografía PK en PASCAL-Rx; vigilar bradicardia sinérgica con Amiodarona/Digoxina."
+              }
+            },
+            {
+              "drug_name_es": "Dapagliflozina",
+              "inn_en": "dapagliflozin",
+              "drug_class": "Inhibidor del cotransportador SGLT2 (iSGLT2)",
+              "rxcui": "1488564",
+              "atc": ["A10BK01"],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "10 mg VO c/24 h (dosis fija, independientemente de presencia de diabetes)",
+                "route": "oral",
+                "frequency_label": "Una vez al día (no requiere titulación)",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "10 mg/día",
+                "duration": { "min_days": 365, "max_days": null, "label": "Crónico indefinido" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "Seguro iniciar hasta TFG >=20–25 mL/min (Empagliflozina >=20); un descenso inicial de TFG 10–15% es hemodinámico esperado y nefroprotector.",
+                  "hepatic": "Sin ajuste en Child-Pugh A/B; precaución en Child-Pugh C.",
+                  "elderly_frail": "Vigilar depleción de volumen (ajustar diurético de asa) e infecciones micóticas genitales.",
+                  "pregnancy_lactation": "Evitar en embarazo y lactancia."
+                },
+                "administration_notes": "Suspender temporalmente 3 días antes de cirugía mayor o durante enfermedad aguda con ayuno prolongado ('sick-day rules': riesgo raro de cetoacidosis euglucémica).",
+                "tdm_target": null,
+                "monitoring_parameters": ["Estado de volumen", "TFG", "Infecciones genitales", "Cetonas si síntomas en enfermedad aguda"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "chronic",
+                  "days_on_therapy": 30.0,
+                  "loading_dose_given": false,
+                  "indication": "hfref_gdmt_sglt2i",
+                  "indication_criticality": 84.0,
+                  "relapse_daily_hazard": 0.002
+                },
+                "interaction_watch_notes": "Pendiente monografía PK en PASCAL-Rx; potencia natriuresis de Furosemida (reevaluar dosis diurética para evitar hipotensión/AKI)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hfref_decongestion_furosemide",
+          "line_kind": "decongestion_symptomatic",
+          "line_rank": 2,
+          "line_label": "Descongestión Sintomática Obligatoria ante Sobrecarga de Volumen: Furosemida VO/IV",
+          "selection_criteria": "Indicación Clase I en todo paciente con signos o síntomas de congestión pulmonar o periférica; titular hasta la dosis mínima efectiva que mantenga euvolemia.",
+          "non_pharmacological_measures": [
+            "Registro diario de peso y balance hídrico en descompensación",
+            "Restricción moderada de sodio (<2–3 g/día) y restricción hídrica solo en hiponatremia/congestión grave"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_HF_2021_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "C",
+              "section_or_note": "Alivio rápido de congestión y reducción de rehospitalizaciones; combinar siempre con los 4 pilares GDMT."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Furosemida",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa",
+              "rxcui": "4603",
+              "atc": ["C03CA01"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "En descompensación aguda IV: 1–2× dosis oral diaria habitual en bolo IV (o 20–40 mg IV si virgen de diuréticos)",
+                "maintenance_dose": "20–80 mg VO c/12–24 h según estado congestivo (estándar crónico 40 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 12–24 horas (evitar dosis tardías nocturnas)",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "Hasta 240–400 mg/día en resistencia diurética / ERC avanzada bajo monitoreo",
+                "duration": { "min_days": 7, "max_days": null, "label": "Mientras exista tendencia a congestión; reducir a mínima dosis euvolémica" },
+                "titration_schedule": "Ajustar según peso seco, edemas y respuesta natriurética; en descompensación IV evaluar diuresis a las 2–6 h.",
+                "adjustments": {
+                  "renal": "En ERC se requieren dosis umbral MÁS ALTAS para alcanzar el túbulo (secreción OAT1/3 competida por uremia); vigilar hipovolemia/AKI.",
+                  "hepatic": "Riesgo elevado de hipopotasemia y alcalosis metabólica desencadenante de encefalopatía hepática.",
+                  "elderly_frail": "Vigilar ortostatismo, caídas, hipopotasemia e hipomagnesemia.",
+                  "pregnancy_lactation": "Usar solo si congestión materna clara (puede reducir perfusión placentaria)."
+                },
+                "administration_notes": "Biodisponibilidad oral variable (~50%); en edema intestinal severo usar vía IV o Torasemida oral.",
+                "tdm_target": null,
+                "monitoring_parameters": ["Peso diario", "K+ y Mg2+ séricos", "Creatinina/TFG", "Presión arterial"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "chronic",
+                  "days_on_therapy": 30.0,
+                  "loading_dose_given": false,
+                  "indication": "hfref_decongestion",
+                  "indication_criticality": 75.0,
+                  "relapse_daily_hazard": 0.012
+                },
+                "interaction_watch_notes": "Sinergia nefrotóxica crítica con AINEs (syn_loop_nsaid_aki en PASCAL-Rx) + depleción K+/Mg2+ que potencia riesgo de torsades bajo fármacos QT_KNOWN."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HFREF_NSAIDS_HARM",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": ["ibuprofen"],
+      "trigger_atc_prefixes": ["M01A"],
+      "trigger_rx_tags": ["NSAID"],
+      "message": "CLASE III (DAÑO — ESC/AHA): Los AINEs provocan retención hidrosalina, resistencia a diuréticos, descompensación de IC-FEr y sinergia AKI con Furosemida/SRAA (syn_loop_nsaid_aki).",
+      "guideline_ref": "AHA_ACC_HFSA_HF_2022"
+    },
+    {
+      "id": "DXGR_HFREF_NON_DHP_CCB",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": ["C08DA", "C08DB"],
+      "trigger_rx_tags": ["NON_DHP_CCB"],
+      "message": "Los calcioantagonistas no dihidropiridínicos (verapamilo, diltiazem) son inotrópicos negativos y empeoran hospitalizaciones y mortalidad en IC-FEr.",
+      "guideline_ref": "ESC_HF_2021_2023"
+    }
+  ],
+  "provenance": [
+    { "type": "GUIDELINE", "id": "ESC_HF_2021_2023" },
+    { "type": "GUIDELINE", "id": "AHA_ACC_HFSA_HF_2022" },
+    { "type": "GUIDELINE", "id": "UNIVERSAL_DEF_HF_2021" },
+    { "type": "PMID", "id": "10471456", "note": "Pitt et al. RALES NEJM 1999 (Espironolactona en IC-FEr)" },
+    { "type": "ICD11", "id": "BD10" }
+  ]
+}

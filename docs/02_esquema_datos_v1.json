@@ -1,0 +1,987 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pascal-dx.org/schemas/v1.0.0/pascal_dx_contract.schema.json",
+  "title": "PASCAL-Dx v1.0.0 Canonical Disease Cube Data Contract (Nivel Pascal Clínico)",
+  "description": "Canonical JSON Schema Draft 2020-12 contract for PASCAL-Dx (Pascal_Diseases) v1.0.0, designed for 1:1 TypeScript type generation (@pascal-dx/core), full-medicine CIE-11 scalability (L0-L4), and native interoperability with PASCAL Concomitant (@pascal-rx/core v2.1.0).",
+  "type": "object",
+  "properties": {
+    "disease_cube": { "$ref": "#/$defs/DiseaseCubeV1" },
+    "disease_entry": { "$ref": "#/$defs/DiseaseEntry" },
+    "guidelines_registry": { "$ref": "#/$defs/GuidelinesRegistryV1" },
+    "hypothesis_request": { "$ref": "#/$defs/HypothesisEvaluationRequest" },
+    "hypothesis_response": { "$ref": "#/$defs/HypothesisEvaluationResponse" },
+    "criteria_request": { "$ref": "#/$defs/CriteriaEvaluationRequest" },
+    "criteria_response": { "$ref": "#/$defs/CriteriaEvaluationResponse" },
+    "concomitant_package": { "$ref": "#/$defs/ConcomitantEvaluationPackage" },
+    "maturity_report": { "$ref": "#/$defs/MaturityAuditReport" }
+  },
+  "$defs": {
+    "Interval": {
+      "type": "object",
+      "required": ["low", "high"],
+      "additionalProperties": false,
+      "properties": {
+        "low": { "type": "number" },
+        "high": { "type": "number" }
+      }
+    },
+    "EvidenceGrade": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D"]
+    },
+    "MaturityTier": {
+      "type": "string",
+      "enum": [
+        "L0_TAXONOMY",
+        "L1_CLINICAL_CORE",
+        "L2_DIAGNOSTIC_EVOLUTION",
+        "L3_THERAPEUTIC_GUIDELINE",
+        "L4_PASCAL_CLINICO_VERIFIED"
+      ]
+    },
+    "CareSettingDx": {
+      "type": "string",
+      "enum": ["outpatient", "emergency", "ward", "icu"]
+    },
+    "TemporalPattern": {
+      "type": "string",
+      "enum": ["hyperacute", "acute", "subacute", "chronic", "relapsing_remitting", "acute_on_chronic"]
+    },
+    "EtiologyCategory": {
+      "type": "string",
+      "enum": [
+        "infectious",
+        "neoplastic",
+        "autoimmune_inflammatory",
+        "cardiovascular_vascular",
+        "metabolic_endocrine",
+        "neurological_degenerative",
+        "psychiatric_behavioral",
+        "genetic_congenital",
+        "toxic_iatrogenic",
+        "traumatic_mechanical",
+        "nutritional_deficiency",
+        "multifactorial_idiopathic"
+      ]
+    },
+    "RouteId": {
+      "type": "string",
+      "description": "Exact enum mirror of @pascal-rx/core v2.1.0 RouteId",
+      "enum": ["oral", "enteral_tube", "iv", "sc", "im", "transdermal", "inhaled", "sublingual"]
+    },
+    "InfusionMode": {
+      "type": "string",
+      "description": "Exact enum mirror of @pascal-rx/core v2.1.0 InfusionMode",
+      "enum": ["bolus", "extended", "continuous"]
+    },
+    "TherapyStatus": {
+      "type": "string",
+      "description": "Exact enum mirror of @pascal-rx/core v2.1.0 TherapyStatus",
+      "enum": ["chronic", "new_start", "days_known"]
+    },
+    "PascalRxLabField": {
+      "type": "string",
+      "enum": [
+        "gfr_ml_min",
+        "crp_mg_l",
+        "albumin_g_dl",
+        "qtc_ms",
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l",
+        "platelets_k",
+        "heart_rate_bpm"
+      ]
+    },
+    "FindingKind": {
+      "type": "string",
+      "enum": ["symptom", "sign", "vital_sign", "syndrome"]
+    },
+    "FindingFrequency": {
+      "type": "string",
+      "enum": ["pathognomonic", "very_common", "common", "occasional", "rare"]
+    },
+    "ClinicalPhase": {
+      "type": "string",
+      "enum": ["prodromal", "early", "established", "severe_complicated", "atypical_elderly"]
+    },
+    "TestCategory": {
+      "type": "string",
+      "enum": [
+        "bedside_physical",
+        "laboratory",
+        "microbiology",
+        "imaging",
+        "electrophysiology",
+        "histopathology",
+        "functional",
+        "genetic_molecular",
+        "therapeutic_trial"
+      ]
+    },
+    "TestRole": {
+      "type": "string",
+      "enum": [
+        "screening_rule_out",
+        "confirmatory_rule_in",
+        "severity_stratification",
+        "etiology_identification",
+        "treatment_monitoring",
+        "baseline_before_rx"
+      ]
+    },
+    "TestInvasiveness": {
+      "type": "string",
+      "enum": ["non_invasive", "minimally_invasive", "invasive"]
+    },
+    "TestResultState": {
+      "type": "string",
+      "enum": ["positive", "negative", "indeterminate", "not_done"]
+    },
+    "DiagnosticDecisionEnum": {
+      "type": "string",
+      "enum": [
+        "RULED_IN_TREAT",
+        "RULED_OUT_EXCLUDE",
+        "EMPIRIC_TREAT_AND_TEST",
+        "TEST_TO_VALIDATE"
+      ]
+    },
+    "DiagnosticReasonCode": {
+      "type": "string",
+      "enum": [
+        "STRICT_TREATMENT_DOMINANCE",
+        "STRICT_EXCLUSION_DOMINANCE",
+        "PASCALIAN_TIME_CRITICAL_ASYMMETRY",
+        "UNCERTAINTY_ZONE_VALIDATE_HYPOTHESIS"
+      ]
+    },
+    "PascalClinicalLevelId": {
+      "type": "string",
+      "enum": [
+        "PASCAL_BAJA_SOSPECHA",
+        "PASCAL_RASTREADOR",
+        "PASCAL_CONFIRMADO",
+        "PASCAL_GUARDIAN_CLINICO"
+      ]
+    },
+    "PascalBandanaColor": {
+      "type": "string",
+      "enum": ["mint_green", "amber", "clinical_blue", "crimson_red"]
+    },
+    "PascalPostureId": {
+      "type": "string",
+      "enum": ["relaxed_sit", "tracking_alert", "pointer_firm", "guardian_urgent"]
+    },
+    "PascalClinicalBadge": {
+      "type": "object",
+      "description": "Deterministic 4-bandana visual/UX indicator derived 1:1 from the Bayesian-credal hypothesis engine for Android/iOS.",
+      "required": [
+        "level_id",
+        "title_es",
+        "subtitle_es",
+        "action_summary_es",
+        "bandana_color",
+        "color_hex",
+        "bg_tint_hex",
+        "posture_id",
+        "asset_key",
+        "probability_interval_pct",
+        "threshold_markers_pct",
+        "certainty_width_pct",
+        "active_red_flags",
+        "has_red_flag_alert"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level_id": { "$ref": "#/$defs/PascalClinicalLevelId" },
+        "title_es": { "type": "string" },
+        "subtitle_es": { "type": "string" },
+        "action_summary_es": { "type": "string" },
+        "bandana_color": { "$ref": "#/$defs/PascalBandanaColor" },
+        "color_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "bg_tint_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "posture_id": { "$ref": "#/$defs/PascalPostureId" },
+        "asset_key": { "type": "string" },
+        "probability_interval_pct": { "$ref": "#/$defs/Interval" },
+        "threshold_markers_pct": {
+          "type": "object",
+          "required": ["test", "treat"],
+          "additionalProperties": false,
+          "properties": {
+            "test": { "type": "number", "minimum": 0, "maximum": 100 },
+            "treat": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "certainty_width_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "active_red_flags": { "type": "array", "items": { "type": "string" } },
+        "has_red_flag_alert": { "type": "boolean" }
+      }
+    },
+    "CriteriaType": {
+      "type": "string",
+      "enum": ["categorical_rules", "point_score", "composite_gold_standard", "classification_staging"]
+    },
+    "CriteriaItemAnswer": {
+      "type": "string",
+      "enum": ["true", "false", "unknown"]
+    },
+    "TreatmentLineKind": {
+      "type": "string",
+      "enum": [
+        "1L_preferred",
+        "1L_alternative",
+        "2L_salvage",
+        "3L_refractory",
+        "adjunctive",
+        "decongestion_symptomatic",
+        "maintenance",
+        "prophylaxis",
+        "deescalation"
+      ]
+    },
+    "ConcomitantLinkStatus": {
+      "type": "string",
+      "enum": ["linked_verified", "pending_rx_monograph"]
+    },
+    "GuidelineEntry": {
+      "type": "object",
+      "required": [
+        "guideline_id", "title", "organization", "year",
+        "region_scope", "evidence_system", "status", "url_or_doi", "last_verified_date"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "guideline_id": { "type": "string", "minLength": 2 },
+        "title": { "type": "string", "minLength": 5 },
+        "organization": { "type": "string", "minLength": 2 },
+        "year": { "type": "integer", "minimum": 1995, "maximum": 2035 },
+        "region_scope": {
+          "type": "string",
+          "enum": ["international", "europe", "north_america", "latam", "argentina", "spain", "who"]
+        },
+        "evidence_system": {
+          "type": "string",
+          "enum": ["GRADE", "ESC_CLASS", "AHA_ACC", "IDSA_GRADE", "NICE", "WHO", "ILAE_CONSENSUS", "DSM_TR", "CANMAT"]
+        },
+        "status": { "type": "string", "enum": ["active", "partially_updated", "superseded"] },
+        "url_or_doi": { "type": "string", "minLength": 5 },
+        "last_verified_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string" }
+      }
+    },
+    "GuidelinesRegistryV1": {
+      "type": "object",
+      "required": ["registry_version", "last_updated", "guidelines"],
+      "additionalProperties": false,
+      "properties": {
+        "registry_version": { "type": "string" },
+        "last_updated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "guidelines": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/GuidelineEntry" }
+        }
+      }
+    },
+    "Icd11Reference": {
+      "type": "object",
+      "required": ["code", "title_es", "chapter_code", "chapter_name_es"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "minLength": 2 },
+        "title_es": { "type": "string", "minLength": 2 },
+        "title_en": { "type": "string" },
+        "chapter_code": { "type": "string", "pattern": "^(0[1-9]|1[0-9]|2[0-6])$" },
+        "chapter_name_es": { "type": "string" },
+        "foundation_uri": { "type": "string" }
+      }
+    },
+    "TaxonomyBlock": {
+      "type": "object",
+      "required": ["icd11", "cross_maps", "specialties", "organ_systems", "etiology_category", "temporal_pattern", "is_rare_disease"],
+      "additionalProperties": false,
+      "properties": {
+        "icd11": { "$ref": "#/$defs/Icd11Reference" },
+        "cross_maps": {
+          "type": "object",
+          "required": ["icd10", "snomed_ct"],
+          "additionalProperties": false,
+          "properties": {
+            "icd10": { "type": "array", "items": { "type": "string" } },
+            "snomed_ct": { "type": "array", "items": { "type": "string" } },
+            "mondo": { "type": "array", "items": { "type": "string" }, "default": [] },
+            "orpha": { "type": "array", "items": { "type": "string" }, "default": [] },
+            "mesh": { "type": "array", "items": { "type": "string" }, "default": [] },
+            "dsm5_tr": { "type": "array", "items": { "type": "string" }, "default": [] }
+          }
+        },
+        "synonyms_es": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "synonyms_en": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "specialties": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "organ_systems": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "etiology_category": { "$ref": "#/$defs/EtiologyCategory" },
+        "temporal_pattern": { "$ref": "#/$defs/TemporalPattern" },
+        "is_rare_disease": { "type": "boolean" }
+      }
+    },
+    "DifferentialDiagnosis": {
+      "type": "object",
+      "required": ["name_es", "distinguishing_clue"],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": ["string", "null"] },
+        "icd11_code": { "type": ["string", "null"] },
+        "name_es": { "type": "string", "minLength": 2 },
+        "distinguishing_clue": { "type": "string", "minLength": 5 }
+      }
+    },
+    "ClinicalOverview": {
+      "type": "object",
+      "required": [
+        "resumen_clinico",
+        "fisiopatologia_esencial",
+        "epidemiologia_clave",
+        "contextos_atencion",
+        "perlas_clinicas",
+        "trampas_diagnosticas",
+        "diagnosticos_diferenciales"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resumen_clinico": { "type": "string", "minLength": 40, "maxLength": 1100 },
+        "fisiopatologia_esencial": { "type": "string", "minLength": 30, "maxLength": 900 },
+        "epidemiologia_clave": { "type": "string", "minLength": 20, "maxLength": 700 },
+        "factores_de_riesgo": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "contextos_atencion": { "type": "array", "items": { "$ref": "#/$defs/CareSettingDx" }, "minItems": 1 },
+        "perlas_clinicas": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "trampas_diagnosticas": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "diagnosticos_diferenciales": { "type": "array", "items": { "$ref": "#/$defs/DifferentialDiagnosis" }, "minItems": 2 }
+      }
+    },
+    "ClinicalFinding": {
+      "type": "object",
+      "required": ["id", "name", "kind", "frequency", "phase", "is_red_flag"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "name": { "type": "string", "minLength": 2 },
+        "kind": { "$ref": "#/$defs/FindingKind" },
+        "frequency": { "$ref": "#/$defs/FindingFrequency" },
+        "phase": { "$ref": "#/$defs/ClinicalPhase" },
+        "is_red_flag": { "type": "boolean" },
+        "lr_pos": { "oneOf": [{ "$ref": "#/$defs/Interval" }, { "type": "null" }] },
+        "lr_neg": { "oneOf": [{ "$ref": "#/$defs/Interval" }, { "type": "null" }] },
+        "independence_group": { "type": "string", "default": "semiology" },
+        "clinical_pearl": { "type": "string" }
+      }
+    },
+    "DiagnosticThresholds": {
+      "type": "object",
+      "required": ["test_threshold", "treat_threshold", "is_time_critical_empiric", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "test_threshold": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "treat_threshold": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "is_time_critical_empiric": { "type": "boolean" },
+        "rationale": { "type": "string", "minLength": 10 }
+      }
+    },
+    "HypothesisTestSpec": {
+      "type": "object",
+      "required": [
+        "id", "name", "category", "role", "hypothesis_purpose", "expected_findings",
+        "lr_pos", "lr_neg", "evidence_grade", "turnaround_hours",
+        "invasiveness", "care_settings", "independence_group"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "name": { "type": "string", "minLength": 2 },
+        "category": { "$ref": "#/$defs/TestCategory" },
+        "role": { "$ref": "#/$defs/TestRole" },
+        "hypothesis_purpose": { "type": "string", "minLength": 5 },
+        "expected_findings": { "type": "string", "minLength": 5 },
+        "sensitivity": { "oneOf": [{ "$ref": "#/$defs/Interval" }, { "type": "null" }] },
+        "specificity": { "oneOf": [{ "$ref": "#/$defs/Interval" }, { "type": "null" }] },
+        "lr_pos": { "$ref": "#/$defs/Interval" },
+        "lr_neg": { "$ref": "#/$defs/Interval" },
+        "evidence_grade": { "$ref": "#/$defs/EvidenceGrade" },
+        "turnaround_hours": { "type": "number", "minimum": 0 },
+        "invasiveness": { "$ref": "#/$defs/TestInvasiveness" },
+        "care_settings": { "type": "array", "items": { "$ref": "#/$defs/CareSettingDx" }, "minItems": 1 },
+        "independence_group": { "type": "string", "minLength": 2 },
+        "limitations_and_pitfalls": { "type": "string" },
+        "guideline_refs": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "feeds_pascal_rx_labs": { "type": "array", "items": { "$ref": "#/$defs/PascalRxLabField" }, "default": [] }
+      }
+    },
+    "DiagnosticCriteriaItem": {
+      "type": "object",
+      "required": ["id", "label", "group"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 3 },
+        "group": { "type": "string", "minLength": 1 },
+        "points": { "type": "number", "minimum": 0 },
+        "required": { "type": "boolean", "default": false }
+      }
+    },
+    "CriteriaGroupRequirement": {
+      "type": "object",
+      "required": ["group", "min_count"],
+      "additionalProperties": false,
+      "properties": {
+        "group": { "type": "string" },
+        "min_count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "CriteriaRule": {
+      "type": "object",
+      "required": ["classification", "label", "clinical_action"],
+      "additionalProperties": false,
+      "properties": {
+        "classification": { "type": "string", "minLength": 2 },
+        "label": { "type": "string", "minLength": 2 },
+        "min_score": { "type": "number" },
+        "max_score": { "type": "number" },
+        "required_item_ids": { "type": "array", "items": { "type": "string" } },
+        "group_requirements": { "type": "array", "items": { "$ref": "#/$defs/CriteriaGroupRequirement" } },
+        "clinical_action": { "type": "string", "minLength": 5 }
+      }
+    },
+    "DiagnosticCriteriaSpec": {
+      "type": "object",
+      "required": ["id", "name", "source_guideline_ref", "criteria_type", "summary", "items", "evaluation_rules"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "name": { "type": "string", "minLength": 3 },
+        "source_guideline_ref": { "type": "string", "minLength": 2 },
+        "criteria_type": { "$ref": "#/$defs/CriteriaType" },
+        "summary": { "type": "string", "minLength": 10 },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/DiagnosticCriteriaItem" }, "minItems": 1 },
+        "evaluation_rules": { "type": "array", "items": { "$ref": "#/$defs/CriteriaRule" }, "minItems": 1 }
+      }
+    },
+    "ResponseMilestone": {
+      "type": "object",
+      "required": ["timeframe", "expected_markers", "action_if_no_response"],
+      "additionalProperties": false,
+      "properties": {
+        "timeframe": { "type": "string", "minLength": 2 },
+        "expected_markers": { "type": "string", "minLength": 5 },
+        "action_if_no_response": { "type": "string", "minLength": 5 }
+      }
+    },
+    "ComplicationSpec": {
+      "type": "object",
+      "required": ["name", "timing", "severity", "clinical_clue"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "timing": { "type": "string", "enum": ["acute", "subacute", "chronic", "any"] },
+        "severity": { "type": "string", "enum": ["moderate", "severe", "life_threatening"] },
+        "clinical_clue": { "type": "string", "minLength": 5 }
+      }
+    },
+    "EvolutionBlock": {
+      "type": "object",
+      "required": [
+        "natural_history_untreated",
+        "expected_course_treated",
+        "response_milestones",
+        "stages_or_phenotypes",
+        "complications",
+        "prognosis",
+        "escalation_or_hospitalization_criteria",
+        "follow_up_and_monitoring"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "natural_history_untreated": { "type": "string", "minLength": 20 },
+        "expected_course_treated": { "type": "string", "minLength": 20 },
+        "response_milestones": { "type": "array", "items": { "$ref": "#/$defs/ResponseMilestone" }, "minItems": 1 },
+        "stages_or_phenotypes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "complications": { "type": "array", "items": { "$ref": "#/$defs/ComplicationSpec" }, "minItems": 1 },
+        "prognosis": { "type": "string", "minLength": 15 },
+        "escalation_or_hospitalization_criteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "follow_up_and_monitoring": { "type": "string", "minLength": 15 }
+      }
+    },
+    "GuidelineRecommendationRef": {
+      "type": "object",
+      "required": ["guideline_id", "recommendation_class", "evidence_level"],
+      "additionalProperties": false,
+      "properties": {
+        "guideline_id": { "type": "string", "minLength": 2 },
+        "recommendation_class": { "type": "string", "minLength": 1 },
+        "evidence_level": { "type": "string", "minLength": 1 },
+        "section_or_note": { "type": "string" }
+      }
+    },
+    "MedicationOrderTemplate": {
+      "type": "object",
+      "description": "1:1 compatible template for @pascal-rx/core v2.1.0 MedicationOrder",
+      "required": [
+        "daily_dose_mg",
+        "route",
+        "infusion_mode",
+        "therapy_status",
+        "days_on_therapy",
+        "loading_dose_given",
+        "indication",
+        "indication_criticality",
+        "relapse_daily_hazard"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "daily_dose_mg": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "dose_mg_per_kg_day": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "route": { "$ref": "#/$defs/RouteId" },
+        "infusion_mode": { "$ref": "#/$defs/InfusionMode" },
+        "therapy_status": { "$ref": "#/$defs/TherapyStatus" },
+        "days_on_therapy": { "type": "number", "minimum": 0 },
+        "loading_dose_given": { "type": "boolean" },
+        "indication": { "type": "string", "minLength": 2 },
+        "indication_criticality": { "type": "number", "minimum": 0, "maximum": 100 },
+        "relapse_daily_hazard": { "type": "number", "minimum": 0 }
+      }
+    },
+    "PascalConcomitantLink": {
+      "type": "object",
+      "required": ["link_status", "pascal_rx_drug_id", "medication_order_template"],
+      "additionalProperties": false,
+      "properties": {
+        "link_status": { "$ref": "#/$defs/ConcomitantLinkStatus" },
+        "pascal_rx_drug_id": { "type": ["string", "null"] },
+        "medication_order_template": { "$ref": "#/$defs/MedicationOrderTemplate" },
+        "interaction_watch_notes": { "type": "string" }
+      }
+    },
+    "PosologyAdjustments": {
+      "type": "object",
+      "required": ["renal", "hepatic", "elderly_frail", "pregnancy_lactation"],
+      "additionalProperties": false,
+      "properties": {
+        "renal": { "type": "string", "minLength": 2 },
+        "hepatic": { "type": "string", "minLength": 2 },
+        "elderly_frail": { "type": "string", "minLength": 2 },
+        "pregnancy_lactation": { "type": "string", "minLength": 2 },
+        "weight_or_pgx": { "type": "string" }
+      }
+    },
+    "PosologySpec": {
+      "type": "object",
+      "required": [
+        "loading_dose",
+        "maintenance_dose",
+        "route",
+        "frequency_label",
+        "dosing_interval_days",
+        "duration",
+        "adjustments",
+        "monitoring_parameters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "loading_dose": { "type": ["string", "null"] },
+        "maintenance_dose": { "type": "string", "minLength": 2 },
+        "route": { "$ref": "#/$defs/RouteId" },
+        "frequency_label": { "type": "string", "minLength": 2 },
+        "dosing_interval_days": { "type": "number", "exclusiveMinimum": 0 },
+        "max_daily_dose_text": { "type": "string" },
+        "duration": {
+          "type": "object",
+          "required": ["label"],
+          "additionalProperties": false,
+          "properties": {
+            "min_days": { "type": ["number", "null"], "minimum": 0 },
+            "max_days": { "type": ["number", "null"], "minimum": 0 },
+            "label": { "type": "string", "minLength": 2 }
+          }
+        },
+        "titration_schedule": { "type": ["string", "null"] },
+        "adjustments": { "$ref": "#/$defs/PosologyAdjustments" },
+        "administration_notes": { "type": "string" },
+        "tdm_target": { "type": ["string", "null"] },
+        "monitoring_parameters": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "RegimenDrug": {
+      "type": "object",
+      "required": [
+        "drug_name_es",
+        "inn_en",
+        "drug_class",
+        "rxcui",
+        "atc",
+        "role_in_regimen",
+        "posology",
+        "pascal_concomitant_link"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "drug_name_es": { "type": "string", "minLength": 2 },
+        "inn_en": { "type": "string", "minLength": 2 },
+        "drug_class": { "type": "string", "minLength": 2 },
+        "rxcui": { "type": "string", "minLength": 1 },
+        "atc": { "type": "array", "items": { "type": "string", "minLength": 4 }, "minItems": 1 },
+        "role_in_regimen": { "type": "string", "enum": ["primary", "combination_partner", "adjunctive", "rescue"] },
+        "posology": { "$ref": "#/$defs/PosologySpec" },
+        "pascal_concomitant_link": { "$ref": "#/$defs/PascalConcomitantLink" }
+      }
+    },
+    "TreatmentLine": {
+      "type": "object",
+      "required": [
+        "line_id",
+        "line_kind",
+        "line_rank",
+        "line_label",
+        "selection_criteria",
+        "guideline_recommendations",
+        "regimen_drugs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "line_id": { "type": "string", "minLength": 2 },
+        "line_kind": { "$ref": "#/$defs/TreatmentLineKind" },
+        "line_rank": { "type": "integer", "minimum": 1 },
+        "line_label": { "type": "string", "minLength": 3 },
+        "selection_criteria": { "type": "string", "minLength": 5 },
+        "non_pharmacological_measures": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "guideline_recommendations": { "type": "array", "items": { "$ref": "#/$defs/GuidelineRecommendationRef" } },
+        "regimen_drugs": { "type": "array", "items": { "$ref": "#/$defs/RegimenDrug" } },
+        "clinical_notes": { "type": "string" }
+      }
+    },
+    "TreatmentScenario": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "scenario_label",
+        "care_settings",
+        "patient_population",
+        "default_horizon_days",
+        "has_applicable_guidelines",
+        "lines"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": { "type": "string", "minLength": 2 },
+        "scenario_label": { "type": "string", "minLength": 3 },
+        "care_settings": { "type": "array", "items": { "$ref": "#/$defs/CareSettingDx" }, "minItems": 1 },
+        "patient_population": { "type": "string", "minLength": 3 },
+        "default_horizon_days": { "type": "number", "exclusiveMinimum": 0 },
+        "has_applicable_guidelines": { "type": "boolean" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/TreatmentLine" }, "minItems": 1 }
+      }
+    },
+    "DrugDiseaseGuardrail": {
+      "type": "object",
+      "required": ["id", "severity", "trigger_drug_ids", "trigger_atc_prefixes", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "severity": { "type": "string", "enum": ["CONTRAINDICATED", "AVOID", "CAUTION_MONITOR"] },
+        "trigger_drug_ids": { "type": "array", "items": { "type": "string" } },
+        "trigger_atc_prefixes": { "type": "array", "items": { "type": "string" } },
+        "trigger_rx_tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+        "message": { "type": "string", "minLength": 10 },
+        "guideline_ref": { "type": "string" }
+      }
+    },
+    "ProvenanceItem": {
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "enum": ["GUIDELINE", "PMID", "ICD11", "ORPHA", "CPIC", "FDA_LABEL", "TEXTBOOK_EBM"] },
+        "id": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      }
+    },
+    "DiseaseEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_es",
+        "name_en",
+        "declared_maturity_tier",
+        "last_reviewed_at",
+        "taxonomy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$" },
+        "name_es": { "type": "string", "minLength": 2 },
+        "name_en": { "type": "string", "minLength": 2 },
+        "declared_maturity_tier": { "$ref": "#/$defs/MaturityTier" },
+        "last_reviewed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "taxonomy": { "$ref": "#/$defs/TaxonomyBlock" },
+        "clinical_overview": { "$ref": "#/$defs/ClinicalOverview" },
+        "signs_and_symptoms": { "type": "array", "items": { "$ref": "#/$defs/ClinicalFinding" } },
+        "diagnostic_thresholds": { "$ref": "#/$defs/DiagnosticThresholds" },
+        "pretest_priors_by_setting": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/CareSettingDx" },
+          "additionalProperties": { "$ref": "#/$defs/Interval" }
+        },
+        "hypothesis_validation_tests": { "type": "array", "items": { "$ref": "#/$defs/HypothesisTestSpec" } },
+        "diagnostic_criteria": { "type": "array", "items": { "$ref": "#/$defs/DiagnosticCriteriaSpec" } },
+        "evolution": { "$ref": "#/$defs/EvolutionBlock" },
+        "treatment_schemes": { "type": "array", "items": { "$ref": "#/$defs/TreatmentScenario" } },
+        "drug_disease_guardrails": { "type": "array", "items": { "$ref": "#/$defs/DrugDiseaseGuardrail" } },
+        "provenance": { "type": "array", "items": { "$ref": "#/$defs/ProvenanceItem" } }
+      }
+    },
+    "DiseaseCubeV1": {
+      "type": "object",
+      "required": [
+        "cube_version",
+        "schema_version",
+        "pascal_rx_contract_version",
+        "last_reviewed_at",
+        "language",
+        "disclaimer",
+        "guidelines_registry",
+        "icd11_chapters_covered",
+        "diseases"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cube_version": { "type": "string" },
+        "schema_version": { "const": "1.0.0" },
+        "pascal_rx_contract_version": { "const": "2.1.0" },
+        "last_reviewed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "language": { "const": "es" },
+        "disclaimer": { "type": "string" },
+        "guidelines_registry": { "$ref": "#/$defs/GuidelinesRegistryV1" },
+        "icd11_chapters_covered": { "type": "array", "items": { "type": "string" } },
+        "diseases": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/DiseaseEntry" }
+        }
+      }
+    },
+    "AuditEnvelopeDx": {
+      "type": "object",
+      "required": [
+        "engine_version",
+        "cube_version",
+        "schema_version",
+        "pascal_rx_contract_version",
+        "output_sha256_prefix"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "engine_version": { "type": "string" },
+        "cube_version": { "type": "string" },
+        "schema_version": { "const": "1.0.0" },
+        "pascal_rx_contract_version": { "const": "2.1.0" },
+        "output_sha256_prefix": { "type": "string", "pattern": "^[0-9a-f]{16}$" }
+      }
+    },
+    "HypothesisEvaluationRequest": {
+      "type": "object",
+      "required": ["disease_id", "setting", "test_results"],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": "string" },
+        "setting": { "$ref": "#/$defs/CareSettingDx" },
+        "pretest_override": { "oneOf": [{ "$ref": "#/$defs/Interval" }, { "type": "null" }] },
+        "finding_results": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "enum": ["present", "absent", "unknown"] }
+        },
+        "test_results": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/TestResultState" }
+        },
+        "apply_grade_expansion": { "type": "boolean", "default": false }
+      }
+    },
+    "NextTestRecommendation": {
+      "type": "object",
+      "required": [
+        "test_id", "name", "category", "role", "turnaround_hours", "invasiveness",
+        "if_positive_posterior", "if_negative_posterior",
+        "can_cross_treat_threshold", "can_cross_test_threshold", "diagnostic_utility_score"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "test_id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "$ref": "#/$defs/TestCategory" },
+        "role": { "$ref": "#/$defs/TestRole" },
+        "turnaround_hours": { "type": "number" },
+        "invasiveness": { "$ref": "#/$defs/TestInvasiveness" },
+        "if_positive_posterior": { "$ref": "#/$defs/Interval" },
+        "if_negative_posterior": { "$ref": "#/$defs/Interval" },
+        "can_cross_treat_threshold": { "type": "boolean" },
+        "can_cross_test_threshold": { "type": "boolean" },
+        "diagnostic_utility_score": { "type": "number" }
+      }
+    },
+    "HypothesisEvaluationResponse": {
+      "type": "object",
+      "required": [
+        "disease_id", "setting", "pretest_probability", "posterior_probability",
+        "thresholds", "decision", "reason_code", "pascal_badge", "applied_evidence",
+        "ignored_unknown_or_indeterminate", "recommended_next_tests", "audit_envelope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": "string" },
+        "setting": { "$ref": "#/$defs/CareSettingDx" },
+        "pretest_probability": { "$ref": "#/$defs/Interval" },
+        "posterior_probability": { "$ref": "#/$defs/Interval" },
+        "thresholds": { "$ref": "#/$defs/DiagnosticThresholds" },
+        "decision": { "$ref": "#/$defs/DiagnosticDecisionEnum" },
+        "reason_code": { "$ref": "#/$defs/DiagnosticReasonCode" },
+        "pascal_badge": { "$ref": "#/$defs/PascalClinicalBadge" },
+        "applied_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_kind", "id", "state", "independence_group", "weight", "lr_used"],
+            "properties": {
+              "source_kind": { "type": "string", "enum": ["finding", "test"] },
+              "id": { "type": "string" },
+              "state": { "type": "string" },
+              "independence_group": { "type": "string" },
+              "weight": { "type": "number" },
+              "lr_used": { "$ref": "#/$defs/Interval" }
+            }
+          }
+        },
+        "ignored_unknown_or_indeterminate": { "type": "array", "items": { "type": "string" } },
+        "recommended_next_tests": { "type": "array", "items": { "$ref": "#/$defs/NextTestRecommendation" } },
+        "audit_envelope": { "$ref": "#/$defs/AuditEnvelopeDx" }
+      }
+    },
+    "CriteriaEvaluationRequest": {
+      "type": "object",
+      "required": ["disease_id", "criteria_id", "answers"],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": "string" },
+        "criteria_id": { "type": "string" },
+        "answers": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/CriteriaItemAnswer" }
+        }
+      }
+    },
+    "CriteriaEvaluationResponse": {
+      "type": "object",
+      "required": [
+        "disease_id", "criteria_id", "criteria_name", "criteria_type",
+        "status", "matched_classifications", "possible_classifications",
+        "missing_item_ids", "audit_envelope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": "string" },
+        "criteria_id": { "type": "string" },
+        "criteria_name": { "type": "string" },
+        "criteria_type": { "$ref": "#/$defs/CriteriaType" },
+        "status": { "type": "string", "enum": ["DETERMINATE", "INDETERMINATE_MISSING_ITEMS", "NOT_MET"] },
+        "score_interval": { "oneOf": [{ "$ref": "#/$defs/Interval" }, { "type": "null" }] },
+        "matched_classifications": { "type": "array", "items": { "type": "string" } },
+        "possible_classifications": { "type": "array", "items": { "type": "string" } },
+        "missing_item_ids": { "type": "array", "items": { "type": "string" } },
+        "recommended_actions": { "type": "array", "items": { "type": "string" } },
+        "audit_envelope": { "$ref": "#/$defs/AuditEnvelopeDx" }
+      }
+    },
+    "ConcomitantEvaluationPackage": {
+      "type": "object",
+      "required": [
+        "disease_id",
+        "scenario_id",
+        "line_id",
+        "line_label",
+        "pascal_rx_contract_version",
+        "proposed_orders",
+        "combined_regimen_orders",
+        "duplicate_drug_ids",
+        "unlinked_drugs",
+        "rx_coverage_ratio",
+        "disease_drug_alerts",
+        "suggested_rx_labs_from_dx",
+        "guideline_recommendations",
+        "audit_envelope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": "string" },
+        "scenario_id": { "type": "string" },
+        "line_id": { "type": "string" },
+        "line_label": { "type": "string" },
+        "pascal_rx_contract_version": { "const": "2.1.0" },
+        "proposed_orders": { "type": "array", "items": { "type": "object" } },
+        "combined_regimen_orders": { "type": "array", "items": { "type": "object" } },
+        "duplicate_drug_ids": { "type": "array", "items": { "type": "string" } },
+        "unlinked_drugs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["drug_name_es", "inn_en", "rxcui", "atc", "reason"],
+            "properties": {
+              "drug_name_es": { "type": "string" },
+              "inn_en": { "type": "string" },
+              "rxcui": { "type": "string" },
+              "atc": { "type": "array", "items": { "type": "string" } },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "rx_coverage_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "disease_drug_alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "severity", "matched_drugs", "message"],
+            "properties": {
+              "id": { "type": "string" },
+              "severity": { "type": "string", "enum": ["CONTRAINDICATED", "AVOID", "CAUTION_MONITOR", "COVERAGE_GAP"] },
+              "matched_drugs": { "type": "array", "items": { "type": "string" } },
+              "message": { "type": "string" }
+            }
+          }
+        },
+        "suggested_rx_labs_from_dx": { "type": "array", "items": { "$ref": "#/$defs/PascalRxLabField" } },
+        "guideline_recommendations": { "type": "array", "items": { "$ref": "#/$defs/GuidelineRecommendationRef" } },
+        "audit_envelope": { "$ref": "#/$defs/AuditEnvelopeDx" }
+      }
+    },
+    "MaturityAuditReport": {
+      "type": "object",
+      "required": [
+        "disease_id",
+        "declared_tier",
+        "computed_tier",
+        "tier_matches_declared",
+        "score_0_100",
+        "passed_gates",
+        "failed_gates",
+        "rx_linked_drug_count",
+        "rx_total_drug_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "disease_id": { "type": "string" },
+        "declared_tier": { "$ref": "#/$defs/MaturityTier" },
+        "computed_tier": { "$ref": "#/$defs/MaturityTier" },
+        "tier_matches_declared": { "type": "boolean" },
+        "score_0_100": { "type": "number", "minimum": 0, "maximum": 100 },
+        "passed_gates": { "type": "array", "items": { "type": "string" } },
+        "failed_gates": { "type": "array", "items": { "type": "string" } },
+        "rx_linked_drug_count": { "type": "integer", "minimum": 0 },
+        "rx_total_drug_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

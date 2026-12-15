@@ -1,0 +1,51 @@
+{
+  "concepts_version": "2.0.0-seed",
+  "last_updated": "2026-12-14",
+  "description_es": "Vocabulario transversal de conceptos clínicos compartidos y paquetes de modalidad para el Modo Explorador Global de PASCAL-Dx v2.0. Los signos y tests específicos de cada enfermedad se indexan automáticamente desde data/diseases/*.json.",
+  "shared_concepts": [
+    {
+      "concept_id": "concept_hypoxemia",
+      "label_es": "Hipoxemia aguda o progresiva (SpO2 <90–92%)",
+      "kind": "finding",
+      "domain": "respiratorio",
+      "is_red_flag": true,
+      "replaces_native_keys": [
+        "community_acquired_pneumonia:hypoxemia_spo2_lt_92",
+        "heart_failure_reduced_ef:acute_hypoxemia_spo2_lt_90",
+        "invasive_pulmonary_aspergillosis:progressive_hypoxemia"
+      ],
+      "disease_targets": {
+        "community_acquired_pneumonia": "hypoxemia_spo2_lt_92",
+        "heart_failure_reduced_ef": "acute_hypoxemia_spo2_lt_90",
+        "invasive_pulmonary_aspergillosis": "progressive_hypoxemia"
+      }
+    },
+    {
+      "concept_id": "concept_fever_refractory",
+      "label_es": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
+      "kind": "finding",
+      "domain": "infeccioso",
+      "is_red_flag": true,
+      "replaces_native_keys": [
+        "invasive_pulmonary_aspergillosis:fever_refractory_antibiotics"
+      ],
+      "disease_targets": {
+        "invasive_pulmonary_aspergillosis": "fever_refractory_antibiotics",
+        "community_acquired_pneumonia": "fever_gt_38"
+      }
+    }
+  ],
+  "modality_bundles": [
+    {
+      "bundle_id": "bundle_bedside_lung_ultrasound",
+      "label_es": "Ecografía pulmonar bedside (consolidación y/o líneas B bilaterales)",
+      "domain": "imagenes",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "disease_targets": {
+        "community_acquired_pneumonia": "lung_ultrasound_consolidation",
+        "heart_failure_reduced_ef": "lung_ultrasound_b_lines"
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "syndromes_version": "2.0.0-seed",
+  "last_updated": "2026-12-14",
+  "syndromes": {
+    "acute_dyspnea_adult": {
+      "syndrome_id": "acute_dyspnea_adult",
+      "name_es": "Disnea Aguda en Adultos (Guardia / Sala / UCI)",
+      "description_es": "Panel sindrómico multi-hipótesis para evaluar simultáneamente la incertidumbre diagnóstica entre NAC, IC-FEr aguda y API (en inmunocomprometidos), distinguiendo coexistencia real y calculando el próximo estudio de mayor ENBS conjunto.",
+      "care_settings": ["emergency", "ward", "icu"],
+      "candidate_disease_ids": [
+        "community_acquired_pneumonia",
+        "heart_failure_reduced_ef",
+        "invasive_pulmonary_aspergillosis"
+      ],
+      "cant_miss_disease_ids": ["invasive_pulmonary_aspergillosis"],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["community_acquired_pneumonia", "heart_failure_reduced_ef"],
+          "clinical_note_es": "Coexistencia frecuente en adultos mayores: una NAC puede descompensar una IC-FEr subyacente; evaluar ambos diagnósticos en paralelo sin forzar exclusión mutua."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_hypoxemia",
+          "label_es": "Hipoxemia aguda (SpO2 <90-92%)",
+          "kind": "finding",
+          "disease_targets": {
+            "community_acquired_pneumonia": "hypoxemia_spo2_lt_92",
+            "heart_failure_reduced_ef": "acute_hypoxemia_spo2_lt_90",
+            "invasive_pulmonary_aspergillosis": "progressive_hypoxemia"
+          }
+        },
+        {
+          "concept_id": "concept_lung_ultrasound",
+          "label_es": "Ecografía pulmonar bedside (consolidación vs líneas B bilaterales)",
+          "kind": "test",
+          "disease_targets": {
+            "community_acquired_pneumonia": "lung_ultrasound_consolidation",
+            "heart_failure_reduced_ef": "lung_ultrasound_b_lines"
+          }
+        },
+        {
+          "concept_id": "concept_nt_probnp",
+          "label_es": "NT-proBNP sérico",
+          "kind": "test",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "nt_probnp"
+          }
+        },
+        {
+          "concept_id": "concept_chest_xray",
+          "label_es": "Radiografía de tórax PA/perfil",
+          "kind": "test",
+          "disease_targets": {
+            "community_acquired_pneumonia": "chest_xray_pa_lat"
+          }
+        }
+      ]
+    },
+    "fever_pulmonary_infiltrate_hospital": {
+      "syndrome_id": "fever_pulmonary_infiltrate_hospital",
+      "name_es": "Fiebre con Infiltrado Pulmonar en Paciente Hospitalizado / Inmunocomprometido",
+      "description_es": "Evalúa conjuntamente NAC bacteriana vs. Aspergilosis Pulmonar Invasiva según estado inmunitario del huésped, priorizando estudios con máximo ENBS diferencial.",
+      "care_settings": ["ward", "icu"],
+      "candidate_disease_ids": [
+        "community_acquired_pneumonia",
+        "invasive_pulmonary_aspergillosis"
+      ],
+      "cant_miss_disease_ids": ["invasive_pulmonary_aspergillosis"],
+      "other_causes_prior_weight": 0.20,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["community_acquired_pneumonia", "invasive_pulmonary_aspergillosis"],
+          "clinical_note_es": "Posible sobreinfección fúngica (IAPA/CAPA) sobre neumonía viral o bacteriana previa en UCI."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_fever",
+          "label_es": "Fiebre >38 °C (o persistente refractaria a antibióticos)",
+          "kind": "finding",
+          "disease_targets": {
+            "community_acquired_pneumonia": "fever_gt_38",
+            "invasive_pulmonary_aspergillosis": "fever_refractory_antibiotics"
+          }
+        },
+        {
+          "concept_id": "concept_hypoxemia",
+          "label_es": "Hipoxemia progresiva (SpO2 <92%)",
+          "kind": "finding",
+          "disease_targets": {
+            "community_acquired_pneumonia": "hypoxemia_spo2_lt_92",
+            "invasive_pulmonary_aspergillosis": "progressive_hypoxemia"
+          }
+        },
+        {
+          "concept_id": "concept_hrct_chest",
+          "label_es": "TC de tórax de alta resolución",
+          "kind": "test",
+          "disease_targets": {
+            "invasive_pulmonary_aspergillosis": "hrct_chest"
+          }
+        },
+        {
+          "concept_id": "concept_bal_gm",
+          "label_es": "Galactomanano en LBA",
+          "kind": "test",
+          "disease_targets": {
+            "invasive_pulmonary_aspergillosis": "bal_galactomannan"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name: PASCAL-Dx CI (35 Axioms & SHA-256 Parity)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run Python reference engine & 35 clinical-mathematical axioms
+        run: npm run verify:py
+
+      - name: Build zero-dependency ESM bundle (@pascal-dx/core)
+        run: npm run build:core
+
+      - name: Run TypeScript core tests & <1e-9 / SHA-256 parity (gv1-gv8)
+        run: npm run test:core
+
+      - name: Verify offline PWA client scripts syntax
+        run: |
+          node --check apps/pascal-clinico/app.js
+          node --check apps/pascal-clinico/pascal_mascot.js
+          node --check apps/pascal-clinico/sw.js
+          node --check scripts/serve_app.mjs

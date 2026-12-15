@@ -1,0 +1,64 @@
+/**
+ * Pascal Clínico v2.0.0 — Offline-First PWA Service Worker
+ * Pre-caches the entire @pascal-dx/core v2.0.0 ESM engine and clinical cube so the app
+ * runs 100% offline on Android Chrome, iOS Safari, and Desktop WebViews.
+ */
+
+const CACHE_NAME = "pascal-clinico-v2.0.0-r1";
+
+const PRECACHE_ASSETS = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./pascal_mascot.js",
+  "./manifest.json",
+  "./core/index.js",
+  "./core/constants.js",
+  "./core/types.js",
+  "./core/sha256.js",
+  "./core/validator.js",
+  "./core/maturity.js",
+  "./core/diagnosis.js",
+  "./core/explorer.js",
+  "./core/criteria.js",
+  "./core/concomitant_bridge.js",
+  "./core/cube.js",
+  "./core/cube_seed_v2.js",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS)).then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match("./index.html"));
+    }),
+  );
+});

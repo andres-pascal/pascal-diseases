@@ -1,0 +1,15 @@
+/**
+ * @pascal-dx/core v2.0.0 — Public API Barrel Export
+ * Zero runtime dependencies; isomorphic Android (React Native/Hermes) / iOS (JSC) / Web Worker / Node.js.
+ */
+
+export * from "./types.ts";
+export * from "./constants.ts";
+export * from "./sha256.ts";
+export * from "./validator.ts";
+export * from "./maturity.ts";
+export * from "./diagnosis.ts";
+export * from "./explorer.ts";
+export * from "./criteria.ts";
+export * from "./concomitant_bridge.ts";
+export * from "./cube.ts";

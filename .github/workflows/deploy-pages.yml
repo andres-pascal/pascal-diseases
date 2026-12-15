@@ -1,0 +1,60 @@
+name: Deploy Pascal Clínico (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Verify 35 axioms & regenerate cube
+        run: npm run verify:py
+
+      - name: Build offline ESM bundle
+        run: npm run build:core
+
+      - name: Verify TypeScript parity (<1e-9 & SHA-256)
+        run: npm run test:core
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static PWA artifact (apps/pascal-clinico)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/pascal-clinico
+
+  deploy:
+    needs: build-and-verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

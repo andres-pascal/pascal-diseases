@@ -1,0 +1,626 @@
+{
+  "id": "major_depressive_disorder",
+  "name_es": "Trastorno Depresivo Mayor",
+  "name_en": "Major Depressive Disorder",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-14",
+  "taxonomy": {
+    "icd11": {
+      "code": "6A70",
+      "title_es": "Trastorno depresivo de episodio único (y 6A71 recurrente)",
+      "title_en": "Single episode depressive disorder (and 6A71 recurrent)",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento y del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/578635574"
+    },
+    "cross_maps": {
+      "icd10": ["F32.9", "F33.9"],
+      "snomed_ct": ["370143000"],
+      "mondo": ["MONDO:0002009"],
+      "orpha": [],
+      "mesh": ["D003865"],
+      "dsm5_tr": ["296.2x", "296.3x"]
+    },
+    "synonyms_es": ["Depresión mayor", "Episodio depresivo mayor", "TDM"],
+    "synonyms_en": ["MDD", "Unipolar major depression"],
+    "specialties": ["Psiquiatría", "Medicina Familiar", "Medicina Interna"],
+    "organ_systems": ["Sistema Nervioso Central", "Salud Mental"],
+    "etiology_category": "psychiatric_behavioral",
+    "temporal_pattern": "relapsing_remitting",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno afectivo episódico o recurrente caracterizado por ánimo persistentemente deprimido y/o pérdida marcada de interés o placer (anhedonia) durante al menos 2 semanas, acompañado de síntomas neurovegetativos, cognitivos y psicomotores con deterioro funcional clínicamente significativo. Antes de iniciar antidepresivos es imprescindible descartar trastorno bipolar, causas orgánicas reversibles y evaluar de forma activa el riesgo suicida.",
+    "fisiopatologia_esencial": "Interacción multifactorial entre vulnerabilidad poligénica, estrés crónico con hiperactividad del eje HPA, neuroinflamación leve, reducción de neuroplasticidad (BDNF) y disfunción de redes cortico-límbicas moduladas por serotonina, noradrenalina y dopamina.",
+    "epidemiologia_clave": "Prevalencia vital ~10–15% (relación mujer:varón ~2:1) y una de las principales causas mundiales de años vividos con discapacidad; alta comorbilidad con enfermedades crónicas oncológicas, cardiovasculares y dolor crónico.",
+    "factores_de_riesgo": [
+      "Episodios depresivos previos o historia familiar en primer grado",
+      "Eventos vitales adversos, trauma infantil o aislamiento social",
+      "Enfermedad médica crónica o grave (cáncer, IC, ACV, dolor crónico)",
+      "Consumo problemático de alcohol u otras sustancias"
+    ],
+    "contextos_atencion": ["outpatient", "emergency", "ward"],
+    "perlas_clinicas": [
+      "Descartar SIEMPRE antecedentes de manía/hipomanía antes de prescribir un ISRS/IRSN (riesgo de viraje maníaco).",
+      "En pacientes con cáncer de mama bajo Tamoxifeno, EVITAR Paroxetina/Fluoxetina (inhibidores fuertes CYP2D6 que bloquean la formación de endoxifeno); preferir Venlafaxina, Desvenlafaxina o Escitalopram.",
+      "La suspensión abrupta de Paroxetina o Venlafaxina produce síndrome de discontinuación severo: reducir siempre de forma gradual (TAPER)."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir una depresión bipolar con depresión unipolar por no indagar episodios previos de euforia, disminución de necesidad de sueño o impulsividad.",
+      "Pasar por alto hipotiroidismo, anemia, apnea del sueño o depresión inducida por fármacos (corticoides, interferón).",
+      "En adultos mayores, la depresión suele presentarse como quejas somáticas, apatía o deterioro cognitivo ('pseudodemencia') sin tristeza verbalizada."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": null,
+        "icd11_code": "6A60",
+        "name_es": "Trastorno bipolar (fase depresiva)",
+        "distinguishing_clue": "Antecedente de episodios maníacos o hipomaníacos (>=4 días con energía elevada y menor necesidad de sueño); requiere estabilizadores del ánimo."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "5A00",
+        "name_es": "Hipotiroidismo primario",
+        "distinguishing_clue": "TSH elevada con T4 libre baja, intolerancia al frío, bradicardia y piel seca."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "6B43",
+        "name_es": "Trastorno de adaptación con estado de ánimo deprimido / duelo no complicado",
+        "distinguishing_clue": "Relacionado temporalmente a estresor identificable, sin cumplir criterios sindrómicos completos ni pérdida global de autoestima/anhedonia persistente."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "depressed_mood_2w",
+      "name": "Ánimo deprimido la mayor parte del día, casi todos los días (>=2 semanas)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": { "low": 2.4, "high": 4.2 },
+      "lr_neg": { "low": 0.12, "high": 0.28 },
+      "independence_group": "depressive_syndrome",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Levis_BMJ_2019",
+      "clinical_pearl": "Uno de los dos síntomas nucleares obligatorios junto con anhedonia."
+    },
+    {
+      "id": "anhedonia_2w",
+      "name": "Anhedonia (pérdida marcada de interés o placer en casi todas las actividades)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": { "low": 2.8, "high": 5.0 },
+      "lr_neg": { "low": 0.15, "high": 0.30 },
+      "independence_group": "depressive_syndrome",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Levis_BMJ_2019",
+      "clinical_pearl": "Altamente discriminador en pacientes que minimizan tristeza pero abandonan actividades habituales."
+    },
+    {
+      "id": "suicidal_ideation_or_plan",
+      "name": "Ideación suicida recurrente, plan estructurado o conducta autolesiva",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 4.0, "high": 9.0 },
+      "lr_neg": { "low": 0.55, "high": 0.80 },
+      "independence_group": "safety_crisis",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "NICE_NG222_DEPRESSION_2022",
+      "clinical_pearl": "Bandera roja inmediata: explorar intención, plan, acceso a medios y red de contención; derivación urgente si riesgo alto."
+    },
+    {
+      "id": "sleep_appetite_energy_disturbance",
+      "name": "Síntomas neurovegetativos (insomnio/hipersomnia, cambio ponderal >5%, fatiga)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": { "low": 1.6, "high": 2.6 },
+      "lr_neg": { "low": 0.25, "high": 0.45 },
+      "independence_group": "depressive_syndrome",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "DSM5_TR_2022",
+      "clinical_pearl": "El despertar precoz con empeoramiento matutino sugiere especificador melancólico."
+    },
+    {
+      "id": "psychotic_features_or_catatonia",
+      "name": "Síntomas psicóticos (delirios de culpa/ruina) o catatonía",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 3.5, "high": 8.0 },
+      "lr_neg": { "low": 0.85, "high": 0.96 },
+      "independence_group": "severity_psychosis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "CANMAT_MDD_2023",
+      "clinical_pearl": "Exige manejo especializado psiquiátrico (combinación antidepresivo + antipsicótico o TEC)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.08,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": false,
+    "rationale": "Salvo crisis suicida o depresión psicótica/catatónica, el TDM no requiere farmacoterapia empírica inmediata antes de validar el síndrome y excluir bipolaridad o causa orgánica."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": { "low": 0.10, "high": 0.20 },
+    "emergency": { "low": 0.15, "high": 0.30 },
+    "ward": { "low": 0.12, "high": 0.25 }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": { "outpatient": 14.0, "emergency": 18.0, "ward": 16.0 },
+    "fn_catastrophic_k": 45.0,
+    "fp_catastrophic_k": 40.0,
+    "delay_rate_per_hour_by_setting": { "outpatient": 0.0, "emergency": 0.0, "ward": 0.0 },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 5.5,
+    "l_anchor_emp_clu": 0.3,
+    "default_tx_harm_full_clu": 2.5,
+    "default_tx_harm_emp_clu": 0.2,
+    "gamma_stop": 1.0
+  },
+  "definitional_gate": {
+    "criteria_id": "dsm5_tr_mde",
+    "required_item_ids": ["duration_2w_and_impairment", "no_prior_mania_or_organic"],
+    "blocking_message_es": "Requiere confirmar duración >=2 semanas con deterioro funcional y excluir antecedentes de manía/hipomanía (trastorno bipolar) antes de iniciar antidepresivo en monoterapia."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "medical_ruleout_and_rx_baseline_labs",
+      "name": "Laboratorio de exclusión orgánica y seguridad farmacológica (TSH, hemograma, ionograma Na+, función renal/hepática)",
+      "category": "mimic_ruleout",
+      "reason_es": "Excluye hipotiroidismo/anemia y establece Na+ basal (riesgo SIADH) y TFG (ODV con Venlafaxina).",
+      "turnaround_hours": 12.0,
+      "feeds_pascal_rx_labs": ["sodium_meq_l", "gfr_ml_min", "platelets_k"]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "phq9_screen",
+      "name": "Cuestionario PHQ-9 (punto de corte >=10)",
+      "category": "functional",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Tamizar TDM con alta sensibilidad y cuantificar severidad basal y respuesta longitudinal al tratamiento.",
+      "expected_findings": "PHQ-9 >=10 sugiere TDM probable (10–14 moderado, 15–19 moderado-grave, >=20 grave). Ítem 9 pesquisa ideación suicida.",
+      "sensitivity": { "low": 0.82, "high": 0.90 },
+      "specificity": { "low": 0.80, "high": 0.88 },
+      "lr_pos": { "low": 4.1, "high": 7.4 },
+      "lr_neg": { "low": 0.12, "high": 0.22 },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "10_to_14",
+      "default_negative_stratum": "0_to_4",
+      "subsumes_ids": ["depressed_mood_2w", "anhedonia_2w", "sleep_appetite_energy_disturbance", "suicidal_ideation_or_plan"],
+      "strata": [
+        { "stratum_id": "0_to_4", "label": "PHQ-9 0–4 (Mínimo / descarte)", "numeric_min": 0.0, "numeric_max": 5.0, "sslr": { "low": 0.05, "high": 0.12 }, "p_given_disease": 0.04, "p_given_no_disease": 0.52 },
+        { "stratum_id": "5_to_9", "label": "PHQ-9 5–9 (Leve / subumbral)", "numeric_min": 5.0, "numeric_max": 10.0, "sslr": { "low": 0.30, "high": 0.60 }, "p_given_disease": 0.11, "p_given_no_disease": 0.28 },
+        { "stratum_id": "10_to_14", "label": "PHQ-9 10–14 (Moderado)", "numeric_min": 10.0, "numeric_max": 15.0, "sslr": { "low": 2.0, "high": 3.5 }, "p_given_disease": 0.32, "p_given_no_disease": 0.13 },
+        { "stratum_id": "15_to_19", "label": "PHQ-9 15–19 (Moderado-grave)", "numeric_min": 15.0, "numeric_max": 20.0, "sslr": { "low": 5.5, "high": 9.5 }, "p_given_disease": 0.35, "p_given_no_disease": 0.055 },
+        { "stratum_id": "ge_20", "label": "PHQ-9 >= 20 (Grave)", "numeric_min": 20.0, "numeric_max": 27.0, "sslr": { "low": 10.0, "high": 20.0 }, "p_given_disease": 0.18, "p_given_no_disease": 0.015 }
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Levis_BMJ_2019",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": ["outpatient", "emergency", "ward"],
+      "independence_group": "depressive_syndrome",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "Es un instrumento de tamizaje y seguimiento; no reemplaza la entrevista clínica estructurada ni distingue bipolaridad.",
+      "guideline_refs": ["CANMAT_MDD_2023", "NICE_NG222_DEPRESSION_2022"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "structured_clinical_interview_dsm_icd",
+      "name": "Entrevista clínica semiestructurada (criterios DSM-5-TR / CIE-11 + tamizaje bipolar MDQ/HCL)",
+      "category": "bedside_physical",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar el síndrome depresivo mayor, duración >=2 semanas, deterioro funcional y excluir antecedentes maníacos/hipomaníacos.",
+      "expected_findings": ">=5 síntomas DSM-5-TR (incluyendo ánimo deprimido o anhedonia) durante >=2 semanas con exclusión de manía previa.",
+      "sensitivity": { "low": 0.88, "high": 0.95 },
+      "specificity": { "low": 0.88, "high": 0.95 },
+      "lr_pos": { "low": 7.5, "high": 18.0 },
+      "lr_neg": { "low": 0.06, "high": 0.14 },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": ["phq9_screen", "depressed_mood_2w", "anhedonia_2w", "sleep_appetite_energy_disturbance", "suicidal_ideation_or_plan"],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "DSM5_TR_2022",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["outpatient", "emergency", "ward"],
+      "independence_group": "diagnostic_interview",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "Los pacientes pueden subreportar episodios hipomaníacos pasados; involucrar informante colateral cuando sea posible.",
+      "guideline_refs": ["DSM5_TR_2022", "CANMAT_MDD_2023"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "medical_ruleout_and_rx_baseline_labs",
+      "name": "Laboratorio de exclusión orgánica y seguridad farmacológica (TSH, hemograma, ionograma Na+, función renal/hepática)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluir hipotiroidismo/anemia y establecer Na+ basal (riesgo de SIADH por ISRS/IRSN en adultos mayores) y TFG (acumulación de ODV con venlafaxina).",
+      "expected_findings": "TSH normal, ausencia de anemia severa; Na+ basal >=135 mEq/L y TFG para ajuste de dosis.",
+      "sensitivity": null,
+      "specificity": null,
+      "lr_pos": { "low": 1.0, "high": 1.0 },
+      "lr_neg": { "low": 1.0, "high": 1.0 },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "CANMAT_MDD_2023",
+      "turnaround_hours": 12,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["outpatient", "ward"],
+      "independence_group": "organic_ruleout_baseline",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "No confirma TDM, pero previene errores diagnósticos y toxicidad electrolítica/renal prevenible.",
+      "guideline_refs": ["CANMAT_MDD_2023", "NICE_NG222_DEPRESSION_2022"],
+      "feeds_pascal_rx_labs": ["sodium_meq_l", "gfr_ml_min", "platelets_k"]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "dsm5_tr_mde",
+      "name": "Criterios DSM-5-TR / CIE-11 para Episodio Depresivo Mayor",
+      "source_guideline_ref": "DSM5_TR_2022",
+      "criteria_type": "categorical_rules",
+      "summary": "Requiere >=5 de 9 síntomas durante >=2 semanas (al menos uno debe ser ánimo deprimido o anhedonia), malestar/deterioro funcional y ausencia de manía/hipomanía previa o causa médica/sustancia exclusiva.",
+      "items": [
+        { "id": "core_depressed_mood", "label": "Ánimo deprimido casi todos los días", "group": "core_symptom", "points": 1 },
+        { "id": "core_anhedonia", "label": "Disminución marcada del interés o placer (anhedonia)", "group": "core_symptom", "points": 1 },
+        { "id": "weight_appetite_change", "label": "Pérdida o ganancia significativa de peso/apetito", "group": "additional_symptom", "points": 1 },
+        { "id": "sleep_disturbance", "label": "Insomnio o hipersomnia casi todos los días", "group": "additional_symptom", "points": 1 },
+        { "id": "psychomotor_change", "label": "Agitación o enlentecimiento psicomotor observable", "group": "additional_symptom", "points": 1 },
+        { "id": "fatigue_energy_loss", "label": "Fatiga o pérdida de energía", "group": "additional_symptom", "points": 1 },
+        { "id": "worthlessness_guilt", "label": "Sentimientos de inutilidad o culpa excesiva/inapropiada", "group": "additional_symptom", "points": 1 },
+        { "id": "concentration_indecision", "label": "Disminución de la concentración o indecisión", "group": "additional_symptom", "points": 1 },
+        { "id": "suicidality", "label": "Pensamientos recurrentes de muerte o ideación suicida", "group": "additional_symptom", "points": 1 },
+        { "id": "duration_2w_and_impairment", "label": "Duración >=2 semanas con deterioro funcional clínicamente significativo", "group": "duration_impairment", "required": true },
+        { "id": "no_prior_mania_or_organic", "label": "Excluido antecedente de manía/hipomanía y causa médica/sustancia directa", "group": "exclusion", "required": true }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MDE_CONFIRMED",
+          "label": "Episodio Depresivo Mayor CONFIRMADO (DSM-5-TR)",
+          "min_score": 5,
+          "max_score": 9,
+          "required_item_ids": ["duration_2w_and_impairment", "no_prior_mania_or_organic"],
+          "group_requirements": [{ "group": "core_symptom", "min_count": 1 }],
+          "clinical_action": "Estratificar severidad (PHQ-9) y riesgo suicida; iniciar psicoterapia basada en evidencia y/o antidepresivo de 1.ª línea revisando concomitancia."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Un episodio no tratado dura en promedio 6–12 meses, con alto deterioro laboral/social, cronicidad en ~20%, riesgo elevado de recurrencia (>50% tras el primer episodio; >80% tras dos) y riesgo aumentado de suicidio y morbilidad cardiovascular.",
+    "expected_course_treated": "La mejoría temprana (reducción >=20% en PHQ-9) suele observarse en 2–4 semanas, con respuesta plena (>=50% reducción) a las 6–8 semanas y remisión completa (PHQ-9 <5) en 8–12 semanas; el tratamiento de continuación por >=6–9 meses tras la remisión reduce drásticamente las recaídas.",
+    "response_milestones": [
+      {
+        "timeframe": "Semana 1–2",
+        "expected_markers": "Tolerancia adecuada, adherencia y vigilancia estrecha de activación/ideación suicida (especialmente en <25 años).",
+        "action_if_no_response": "Gestionar efectos adversos, reforzar red de seguridad; derivación urgente si empeoramiento suicida."
+      },
+      {
+        "timeframe": "Semana 4",
+        "expected_markers": "Descenso >=20–25% en PHQ-9 (mejoría temprana predictora de remisión).",
+        "action_if_no_response": "Confirmar adherencia, optimizar dosis o cambiar a agente de 1.ª línea de distinta clase."
+      },
+      {
+        "timeframe": "Semana 8–12",
+        "expected_markers": "Respuesta >=50% o remisión (PHQ-9 <5) con recuperación funcional.",
+        "action_if_no_response": "Cambiar de antidepresivo o iniciar potenciación basada en guías CANMAT/NICE y psicoterapia combinada."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TDM leve (PHQ-9 5–9 / bajo impacto): psicoterapia 1.ª línea (TCC / activación conductual)",
+      "TDM moderado a grave (PHQ-9 >=10): psicoterapia y/o farmacoterapia de 1.ª línea",
+      "TDM con características psicóticas, catatónicas o riesgo suicida agudo: atención psiquiátrica urgente",
+      "Depresión resistente al tratamiento (TRD): falla a >=2 ensayos adecuados en dosis y duración"
+    ],
+    "complications": [
+      {
+        "name": "Conducta suicida / suicidio consumado",
+        "timing": "any",
+        "severity": "life_threatening",
+        "clinical_clue": "Desesperanza intensa, insomnio severo, agitación ansiosa, acceso a medios letales o intento previo."
+      },
+      {
+        "name": "Síndrome serotoninérgico iatrogénico (p. ej. ISRS/IRSN + Linezolid)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Clonus inducible/ocular, hiperreflexia, diaforesis, agitación e hipertermia (criterios de Hunter)."
+      },
+      {
+        "name": "Hiponatremia por SIADH y caídas en adultos mayores",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Confusión, debilidad o caídas en las primeras 2–4 semanas de iniciar ISRS/IRSN."
+      },
+      {
+        "name": "Síndrome de discontinuación por suspensión abrupta",
+        "timing": "acute",
+        "severity": "moderate",
+        "clinical_clue": "Mareos, 'descargas eléctricas', náuseas, irritabilidad e insomnio a las 24–72 h de suspender Paroxetina o Venlafaxina sin taper."
+      }
+    ],
+    "prognosis": "Alrededor del 50–60% responde al primer antidepresivo y hasta ~70% alcanza remisión tras 2–3 pasos estructurados; la remisión completa y la terapia de mantenimiento reducen sustancialmente el riesgo de recaída.",
+    "escalation_or_hospitalization_criteria": [
+      "Riesgo suicida agudo con plan/intención o incapacidad de garantizar seguridad domiciliaria",
+      "Síntomas psicóticos, catatonía o rechazo grave a la ingesta",
+      "Falta de respuesta tras 2 líneas adecuadas -> derivación a Psiquiatría"
+    ],
+    "follow_up_and_monitoring": "Control clínico a las 1–2 semanas del inicio (seguridad y suicidio), PHQ-9 cada 2–4 semanas hasta remisión, Na+ a las 2 semanas en >65 años o polimedicados, y TA periódica bajo IRSN (venlafaxina)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mdd_moderate_severe_adult",
+      "scenario_label": "Trastorno Depresivo Mayor moderado a grave en adultos (Ambulatorio)",
+      "care_settings": ["outpatient", "ward"],
+      "patient_population": "Adultos con TDM unipolar moderado a grave sin psicosis",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mdd_1L_sertraline",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Preferida (bajo perfil DDI): Sertralina VO + Psicoterapia",
+          "selection_criteria": "Opción preferida en pacientes polimedicados, cardiopatía isquémica o bajo Tamoxifeno por su menor potencial de inhibición CYP2D6 y perfil favorable de tolerabilidad.",
+          "non_pharmacological_measures": [
+            "Psicoterapia basada en evidencia (Terapia Cognitivo-Conductual o Psicoterapia Interpersonal)",
+            "Plan escrito de seguridad y psicoeducación sobre latencia de respuesta (2–4 semanas)",
+            "Ejercicio aeróbico estructurado e higiene del sueño"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CANMAT_MDD_2023",
+              "recommendation_class": "First-Line",
+              "evidence_level": "Level 1",
+              "section_or_note": "ISRS de primera línea con excelente relación eficacia/tolerabilidad y bajo perfil DDI."
+            },
+            {
+              "guideline_id": "NICE_NG222_DEPRESSION_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "ISRS como farmacoterapia inicial preferida en depresión moderada/grave."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Sertralina",
+              "inn_en": "sertraline",
+              "drug_class": "Antidepresivo ISRS",
+              "rxcui": "36437",
+              "atc": ["N06AB06"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "50 mg VO c/24 h inicial; rango habitual 50–200 mg/día",
+                "route": "oral",
+                "frequency_label": "Una vez al día (mañana o noche)",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "200 mg/día",
+                "duration": { "min_days": 180, "max_days": 365, "label": "Continuación >=6–9 meses tras remisión (o >=2 años si recurrente)" },
+                "titration_schedule": "Iniciar 25–50 mg/día; incrementar de a 50 mg cada 2–4 semanas según respuesta y tolerancia.",
+                "adjustments": {
+                  "renal": "No requiere ajuste por TFG.",
+                  "hepatic": "Reducir dosis al 50% o espaciar intervalo en cirrosis moderada; evitar en insuficiencia grave.",
+                  "elderly_frail": "Iniciar 25 mg/día; vigilar Na+ (SIADH) y sangrado GI si co-prescribe AINE/DOAC.",
+                  "pregnancy_lactation": "Una de las opciones preferidas durante embarazo y lactancia cuando el beneficio supera riesgos."
+                },
+                "administration_notes": "Retirar gradualmente en semanas al finalizar tratamiento.",
+                "tdm_target": null,
+                "monitoring_parameters": ["PHQ-9", "Ideación suicida", "Na+ en adultos mayores", "Sangrado con AINE/anticoagulantes"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 50.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "major_depressive_disorder",
+                  "indication_criticality": 55.0,
+                  "relapse_daily_hazard": 0.003
+                },
+                "interaction_watch_notes": "Pendiente monografía PK en PASCAL-Rx; mantiene alerta serotoninérgica de clase con Linezolid/IMAO y riesgo hemorrágico aditivo con AINE/DOAC."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mdd_1L_venlafaxine",
+          "line_kind": "1L_alternative",
+          "line_rank": 2,
+          "line_label": "1.ª Línea Alternativa (y segura con Tamoxifeno): Venlafaxina LP VO",
+          "selection_criteria": "Antidepresivo IRSN de primera línea (CANMAT); especialmente útil en TDM con ansiedad/dolor neuropático comórbido y en pacientes bajo Tamoxifeno (inhibición CYP2D6 mínima). Vigilar acumulación renal de ODV en ERC.",
+          "non_pharmacological_measures": [
+            "Psicoterapia basada en evidencia",
+            "Control de presión arterial basal y tras cada escalado >=150 mg/día"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CANMAT_MDD_2023",
+              "recommendation_class": "First-Line",
+              "evidence_level": "Level 1",
+              "section_or_note": "IRSN de 1.ª línea; preferido sobre Paroxetina cuando existe co-prescripción de Tamoxifeno."
+            },
+            {
+              "guideline_id": "CPIC_PGX_GUIDELINES",
+              "recommendation_class": "Strong",
+              "evidence_level": "A",
+              "section_or_note": "Alternativa recomendada cuando se evita inhibición potente de CYP2D6 en terapia con Tamoxifeno."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Venlafaxina (liberación prolongada)",
+              "inn_en": "venlafaxine",
+              "drug_class": "Antidepresivo IRSN",
+              "rxcui": "39786",
+              "atc": ["N06AX16"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "75 mg VO c/24 h inicial; rango habitual 75–225 mg/día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas con comida (cápsula LP)",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "225 mg/día en ambulatorio",
+                "duration": { "min_days": 180, "max_days": 365, "label": ">=6–9 meses tras remisión; retiro en taper lento obligatorio" },
+                "titration_schedule": "37.5–75 mg/día por 1–2 semanas; aumentar de a 75 mg cada 2–4 semanas si respuesta parcial.",
+                "adjustments": {
+                  "renal": "CrCl 10–70 mL/min: reducir dosis diaria 25–50% por acumulación renal del metabolito activo O-desmetilvenlafaxina (ODV).",
+                  "hepatic": "Child-Pugh B/C: reducir dosis al 50%.",
+                  "elderly_frail": "Iniciar 37.5 mg/día; vigilar hiponatremia, TA y función renal.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio; riesgo de hipertensión gestacional y síndrome de adaptación neonatal.",
+                  "weight_or_pgx": "En CYP2D6 PM aumenta relación venlafaxina/ODV y efectos adversos (CPIC 2023)."
+                },
+                "administration_notes": "No triturar cápsulas de liberación prolongada. NUNCA suspender abruptamente (síndrome de abstinencia severo: usar TAPER).",
+                "tdm_target": null,
+                "monitoring_parameters": ["PHQ-9", "Presión arterial", "Na+ sérico", "TFG (acumulación ODV)"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "venlafaxine",
+                "medication_order_template": {
+                  "daily_dose_mg": 75.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "depression",
+                  "indication_criticality": 48.0,
+                  "relapse_daily_hazard": 0.003
+                },
+                "interaction_watch_notes": "Compatible con Tamoxifeno (CYP2D6 débil). CONTRAINDICADO con Linezolid (GR_LINEZOLID_SSRI). Requiere TAPER al suspender."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mdd_2L_paroxetine",
+          "line_kind": "2L_salvage",
+          "line_rank": 3,
+          "line_label": "Alternativa (mayor carga DDI/anticolinérgica): Paroxetina VO",
+          "selection_criteria": "Útil en TDM con ansiedad severa cuando otras opciones fallan o no están disponibles, SOLO tras confirmar ausencia de Tamoxifeno, sustratos críticos CYP2D6 y fragilidad geriátrica.",
+          "non_pharmacological_measures": [
+            "Psicoterapia basada en evidencia",
+            "Plan explícito de reducción gradual (taper) al finalizar"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CANMAT_MDD_2023",
+              "recommendation_class": "First-Line (with DDI/anticholinergic cautions)",
+              "evidence_level": "Level 1",
+              "section_or_note": "Desfavorecida frente a sertralina/escitalopram/venlafaxina en polimedicados y adultos mayores por potente MBI CYP2D6 y síndrome de discontinuación."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paroxetina",
+              "inn_en": "paroxetine",
+              "drug_class": "Antidepresivo ISRS (inhibidor fuerte MBI CYP2D6)",
+              "rxcui": "32937",
+              "atc": ["N06AB05"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20 mg VO c/24 h inicial; rango habitual 20–50 mg/día",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas por la mañana",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "50 mg/día (40 mg/día en >65 años o ERC/hepatopatía)",
+                "duration": { "min_days": 180, "max_days": 365, "label": ">=6–9 meses tras remisión; taper obligatorio" },
+                "titration_schedule": "Incrementar de a 10 mg cada 2 semanas si respuesta insuficiente.",
+                "adjustments": {
+                  "renal": "CrCl <30 mL/min: iniciar 10 mg/día, máximo 40 mg/día.",
+                  "hepatic": "Insuficiencia hepática grave: iniciar 10 mg/día, máximo 40 mg/día.",
+                  "elderly_frail": "Evitar según criterios Beers 2023 (efecto anticolinérgico, delirium, caídas e hiponatremia).",
+                  "pregnancy_lactation": "Evitar en 1.er trimestre (riesgo levemente aumentado de malformaciones cardiovasculares)."
+                },
+                "administration_notes": "Nunca suspender de golpe; realizar taper prolongado por alto riesgo de discontinuación.",
+                "tdm_target": null,
+                "monitoring_parameters": ["PHQ-9", "Ideación suicida", "Na+ sérico", "Revisión estricta CYP2D6 y serotoninérgicos"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "paroxetine",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "depression",
+                  "indication_criticality": 45.0,
+                  "relapse_daily_hazard": 0.003
+                },
+                "interaction_watch_notes": "MBI potente CYP2D6 (anula Tamoxifeno -> TX_FAIL) + CONTRAINDICADO con Linezolid (GR_LINEZOLID_SSRI) + alto riesgo de abstinencia sin TAPER."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MDD_LINEZOLID_SEROTONIN",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": ["linezolid"],
+      "trigger_atc_prefixes": ["J01XX08"],
+      "trigger_rx_tags": ["MAOI_REVERSIBLE"],
+      "message": "Linezolid (IMAO reversible) combinado con ISRS/IRSN provoca síndrome serotoninérgico grave (guardrail duro GR_LINEZOLID_SSRI en PASCAL Concomitant).",
+      "guideline_ref": "CANMAT_MDD_2023"
+    },
+    {
+      "id": "DXGR_MDD_TAMOXIFEN_PAROXETINE",
+      "severity": "AVOID",
+      "trigger_drug_ids": ["tamoxifen"],
+      "trigger_atc_prefixes": ["L02BA01"],
+      "trigger_rx_tags": ["PRODRUG_CYP2D6"],
+      "message": "En pacientes bajo Tamoxifeno evitar Paroxetina (inhibidor MBI CYP2D6 que bloquea conversión a Endoxifeno); elegir Venlafaxina o Sertralina.",
+      "guideline_ref": "CPIC_PGX_GUIDELINES"
+    }
+  ],
+  "provenance": [
+    { "type": "GUIDELINE", "id": "DSM5_TR_2022" },
+    { "type": "GUIDELINE", "id": "CANMAT_MDD_2023" },
+    { "type": "GUIDELINE", "id": "NICE_NG222_DEPRESSION_2022" },
+    { "type": "GUIDELINE", "id": "CPIC_PGX_GUIDELINES" },
+    { "type": "ICD11", "id": "6A70" }
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "id": "invasive_pulmonary_aspergillosis",
+  "name_es": "Aspergilosis Pulmonar Invasiva",
+  "name_en": "Invasive Pulmonary Aspergillosis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-14",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F20.0",
+      "title_es": "Aspergilosis pulmonar invasiva",
+      "title_en": "Invasive pulmonary aspergillosis",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1463737126"
+    },
+    "cross_maps": {
+      "icd10": ["B44.0"],
+      "snomed_ct": ["240717000", "426941008"],
+      "mondo": ["MONDO:0005813"],
+      "orpha": ["ORPHA:1164"],
+      "mesh": ["D055732"],
+      "dsm5_tr": []
+    },
+    "synonyms_es": ["Aspergilosis invasiva pulmonar", "Aspergilosis angioinvasiva", "API"],
+    "synonyms_en": ["IPA", "Angioinvasive pulmonary aspergillosis"],
+    "specialties": ["Infectología", "Terapia Intensiva", "Hematología", "Neumología"],
+    "organ_systems": ["Respiratorio", "Inmunitario"],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Micosis angioinvasiva potencialmente mortal causada principalmente por Aspergillus fumigatus en huéspedes inmunocomprometidos (neutropenia prolongada, trasplante hematopoyético/órgano sólido, corticoides prolongados) y pacientes críticos de UCI (influenza grave/IAPA o COVID-19/CAPA). El retraso en iniciar antifúngicos activos eleva drásticamente la mortalidad, por lo que ante alta sospecha se inicia terapia empírica/preemptiva mientras se confirma micológicamente.",
+    "fisiopatologia_esencial": "La inhalación de conidias sin aclaramiento por macrófagos alveolares y neutrófilos permite su germinación en hifas septadas ramificadas a 45° que invaden vasos pulmonares (angioinvasión), generando trombosis, infarto hemorrágico focal (signo del halo en TC) y ulterior cavitación al recuperarse los neutrófilos.",
+    "epidemiologia_clave": "Incidencia del 5–15% en leucemia mieloide aguda con neutropenia profunda (>10 días) o trasplante alogénico de médula ósea, y 10–20% en UCI con SDRA por influenza grave o COVID-19.",
+    "factores_de_riesgo": [
+      "Neutropenia profunda (<500/µL por >10 días)",
+      "Trasplante alogénico de progenitores hematopoyéticos o de órgano sólido",
+      "Corticoterapia prolongada (>=0.3 mg/kg/día prednisona >=3 semanas)",
+      "Influenza grave (IAPA) o COVID-19 crítico en UCI (CAPA)",
+      "EPOC grave en UCI con corticoides sistémicos"
+    ],
+    "contextos_atencion": ["ward", "icu"],
+    "perlas_clinicas": [
+      "El signo del halo en TC torácica es precoz y fugaz (desaparece en 5–7 días); realizar TC de alta resolución sin esperar radiografía patológica.",
+      "El galactomanano en LBA supera ampliamente al sérico en pacientes no neutropénicos o en UCI.",
+      "Voriconazol exhibe cinética no lineal (Michaelis–Menten) vía CYP2C19 y fuerte inhibición CYP3A4: exige TDM de valle y chequeo estricto con PASCAL Concomitant.",
+      "Isavuconazol ofrece eficacia no inferior (ensayo SECURE) con mejor tolerancia hepática y sin prolongación del QTc (incluso lo acorta levemente)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en una radiografía de tórax normal para descartar API en neutropénicos febriles.",
+      "Descartar API por galactomanano sérico negativo en pacientes no neutropénicos o ya expuestos a profilaxis antimoho.",
+      "Confundir mucormicosis pulmonar con API (la mucormicosis es resistente a voriconazol y suele mostrar signo del halo reverso y sinusitis necrótica)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40.0",
+        "name_es": "Neumonía bacteriana necrotizante o nosocomial",
+        "distinguishing_clue": "Respuesta a antibióticos de amplio espectro, tinción/cultivo bacteriano positivo y galactomanano negativo."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1F2B",
+        "name_es": "Mucormicosis pulmonar",
+        "distinguishing_clue": "Hifas no septadas en ángulo de 90°, signo del halo reverso, galactomanano y beta-D-glucano persistentemente negativos."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1F28",
+        "name_es": "Neumonía por Pneumocystis jirovecii (PJP)",
+        "distinguishing_clue": "Infiltrado en vidrio esmerilado difuso bilateral, LDH muy elevada, beta-D-glucano alto con galactomanano negativo."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "fever_refractory_antibiotics",
+      "name": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": { "low": 1.6, "high": 2.8 },
+      "lr_neg": { "low": 0.35, "high": 0.65 },
+      "independence_group": "clinical_host",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "IDSA_ASPERGILLOSIS_2016",
+      "clinical_pearl": "Suele ser la única manifestación inicial en el paciente neutropénico febril."
+    },
+    {
+      "id": "pleuritic_chest_pain",
+      "name": "Dolor torácico pleurítico focal",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "lr_pos": { "low": 2.0, "high": 3.8 },
+      "lr_neg": { "low": 0.65, "high": 0.85 },
+      "independence_group": "angioinvasion_semiology",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "IDSA_ASPERGILLOSIS_2016",
+      "clinical_pearl": "Traduce infarto pulmonar periférico por angioinvasión."
+    },
+    {
+      "id": "hemoptysis",
+      "name": "Hemoptisis (desde estrías hasta masiva)",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 3.0, "high": 6.5 },
+      "lr_neg": { "low": 0.75, "high": 0.92 },
+      "independence_group": "angioinvasion_semiology",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "IDSA_ASPERGILLOSIS_2016",
+      "clinical_pearl": "Riesgo máximo de hemoptisis catastrófica durante la recuperación de neutrófilos."
+    },
+    {
+      "id": "progressive_hypoxemia",
+      "name": "Hipoxemia progresiva o empeoramiento ventilatorio en UCI",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 1.4, "high": 2.2 },
+      "lr_neg": { "low": 0.55, "high": 0.80 },
+      "independence_group": "respiratory_failure",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "EORTC_MSGERC_2020",
+      "clinical_pearl": "Señal clave en CAPA/IAPA en pacientes ventilados que no mejoran tras 5–7 días."
+    },
+    {
+      "id": "nonproductive_cough",
+      "name": "Tos seca o escasamente productiva",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": { "low": 1.1, "high": 1.5 },
+      "lr_neg": { "low": 0.70, "high": 0.90 },
+      "independence_group": "respiratory_failure",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "IDSA_ASPERGILLOSIS_2016",
+      "clinical_pearl": "Inespecífica, pero en huésped de riesgo obliga a imagen de alta resolución."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.35,
+    "is_time_critical_empiric": true,
+    "rationale": "La mortalidad sin tratamiento supera el 60–80%, mientras que la toxicidad inicial de un triazol monitorizado es acotada: umbral terapéutico bajo (35%) y asimetría pascaliana empírica activa."
+  },
+  "pretest_priors_by_setting": {
+    "ward": { "low": 0.08, "high": 0.18 },
+    "icu": { "low": 0.12, "high": 0.25 }
+  },
+  "prior_spectrum_overrides": [
+    {
+      "modifier_key": "host_immune_status",
+      "modifier_value": "immunocompetent",
+      "override_prior": { "low": 0.002, "high": 0.008 },
+      "rationale": "En pacientes inmunocompetentes sin influenza/COVID crítico, la prevalencia basal de API es <1%; evita falsas alarmas rojas de Voriconazol."
+    }
+  ],
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": { "ward": 50.0, "icu": 55.0 },
+    "fn_catastrophic_k": 85.5,
+    "fp_catastrophic_k": 50.0,
+    "delay_rate_per_hour_by_setting": { "ward": 0.012, "icu": 0.016 },
+    "acute_instability_delay_rate_per_hour": 0.025,
+    "acute_instability_red_flag_ids": ["hemoptysis", "progressive_hypoxemia"],
+    "l_anchor_full_clu": 18.0,
+    "l_anchor_emp_clu": 0.6,
+    "default_tx_harm_full_clu": 6.0,
+    "default_tx_harm_emp_clu": 0.4,
+    "gamma_stop": 1.0
+  },
+  "definitional_gate": {
+    "criteria_id": "eortc_msgerc_2020_ipa",
+    "required_item_ids": ["host_factor_present"],
+    "gold_standard_item_ids": ["histopathology_hyphae_tissue"],
+    "blocking_message_es": "Requiere factor de riesgo del huésped (o confirmación histopatológica estéril) antes de declarar API confirmada."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "baseline_ecg_electrolytes_hepatic",
+      "name": "Panel basal pre-antifúngico: ECG (QTc), K+, Mg2+, albúmina, hepatograma y TFG",
+      "category": "rx_safety_baseline",
+      "reason_es": "Obligatorio para elegir entre Voriconazol e Isavuconazol y eliminar MISSING_CRITICAL_LABS en Concomitant Pascal.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": ["qtc_ms", "potassium_meq_l", "magnesium_mg_dl", "albumin_g_dl", "gfr_ml_min"]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bal_galactomannan",
+      "name": "Galactomanano en lavado broncoalveolar (LBA, índice >=1.0)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detectar antígeno de pared celular de Aspergillus en el compartimento alveolar con alta precisión incluso en pacientes no neutropénicos.",
+      "expected_findings": "Índice de densidad óptica (ODI) >= 1.0 en LBA (EORTC/MSGERC 2020).",
+      "sensitivity": { "low": 0.80, "high": 0.90 },
+      "specificity": { "low": 0.88, "high": 0.95 },
+      "lr_pos": { "low": 6.7, "high": 16.0 },
+      "lr_neg": { "low": 0.11, "high": 0.23 },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "1_0_to_2_99",
+      "default_negative_stratum": "lt_0_5",
+      "strata": [
+        { "stratum_id": "lt_0_5", "label": "ODI < 0.5 (Negativo)", "numeric_min": 0.0, "numeric_max": 0.5, "sslr": { "low": 0.10, "high": 0.20 }, "p_given_disease": 0.12, "p_given_no_disease": 0.85 },
+        { "stratum_id": "0_5_to_0_99", "label": "ODI 0.50–0.99 (Zona gris / limítrofe)", "numeric_min": 0.5, "numeric_max": 1.0, "sslr": { "low": 1.5, "high": 3.0 }, "p_given_disease": 0.18, "p_given_no_disease": 0.09 },
+        { "stratum_id": "1_0_to_2_99", "label": "ODI 1.00–2.99 (Positivo)", "numeric_min": 1.0, "numeric_max": 3.0, "sslr": { "low": 6.0, "high": 12.0 }, "p_given_disease": 0.40, "p_given_no_disease": 0.05 },
+        { "stratum_id": "ge_3_0", "label": "ODI >= 3.0 (Fuertemente positivo)", "numeric_min": 3.0, "numeric_max": null, "sslr": { "low": 20.0, "high": 40.0 }, "p_given_disease": 0.30, "p_given_no_disease": 0.01 }
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "EORTC_MSGERC_2020",
+      "turnaround_hours": 18,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 1.50,
+      "care_settings": ["ward", "icu"],
+      "independence_group": "aspergillus_microbiology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "limitations_and_pitfalls": "Sensibilidad disminuida bajo profilaxis con posaconazol/voriconazol; posibles falsos positivos por colonización traqueobronquial o soluciones con gluconato.",
+      "guideline_refs": ["IDSA_ASPERGILLOSIS_2016", "EORTC_MSGERC_2020"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "serum_galactomannan",
+      "name": "Galactomanano sérico (índice >=1.0 o >=0.7 en dos muestras)",
+      "category": "microbiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detectar angioinvasión sistémica en pacientes neutropénicos sin requerir broncoscopia.",
+      "expected_findings": "ODI >= 1.0 en muestra única o >= 0.7 repetido junto con LBA >= 0.8.",
+      "sensitivity": { "low": 0.60, "high": 0.78 },
+      "specificity": { "low": 0.85, "high": 0.93 },
+      "lr_pos": { "low": 4.0, "high": 10.5 },
+      "lr_neg": { "low": 0.24, "high": 0.47 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "IDSA_ASPERGILLOSIS_2016",
+      "spectrum_overrides": [
+        {
+          "modifier_key": "host_immune_status",
+          "modifier_value": "non_neutropenic_ic",
+          "override_lr_neg": { "low": 0.65, "high": 0.90 },
+          "rationale": "En pacientes no neutropénicos la sensibilidad del GM sérico cae <40%: un resultado negativo NO descarta API."
+        },
+        {
+          "modifier_key": "host_immune_status",
+          "modifier_value": "icu_viral_ards",
+          "override_lr_neg": { "low": 0.65, "high": 0.90 },
+          "rationale": "En CAPA/IAPA en UCI el GM sérico negativo tiene baja sensibilidad; preferir LBA."
+        },
+        {
+          "modifier_key": "prior_antimicrobial_or_antifungal",
+          "modifier_value": true,
+          "override_lr_neg": { "low": 0.68, "high": 0.92 },
+          "rationale": "La profilaxis antimoho reduce drásticamente la sensibilidad del GM sérico."
+        }
+      ],
+      "turnaround_hours": 12,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.12,
+      "care_settings": ["ward", "icu"],
+      "independence_group": "aspergillus_microbiology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "limitations_and_pitfalls": "Baja sensibilidad (<40%) en pacientes no neutropénicos o que reciben profilaxis antimoho.",
+      "guideline_refs": ["IDSA_ASPERGILLOSIS_2016", "EORTC_MSGERC_2020"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "hrct_chest",
+      "name": "TC de tórax de alta resolución (signo del halo, nódulos densos, cavitación o creciente aéreo)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificar lesiones parenquimatosas compatibles con angioinvasión y guiar el segmento para LBA.",
+      "expected_findings": "Nódulo denso bien circunscripto con o sin halo en vidrio esmerilado, consolidación cuneiforme periférica, cavitación o signo del creciente aéreo.",
+      "sensitivity": { "low": 0.75, "high": 0.88 },
+      "specificity": { "low": 0.70, "high": 0.84 },
+      "lr_pos": { "low": 2.6, "high": 5.3 },
+      "lr_neg": { "low": 0.15, "high": 0.35 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "EORTC_MSGERC_2020",
+      "turnaround_hours": 2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.10,
+      "care_settings": ["ward", "icu"],
+      "independence_group": "thoracic_imaging",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "El signo del halo también puede aparecer en mucormicosis, Nocardia o Pseudomonas; su ausencia tardía no excluye API.",
+      "guideline_refs": ["IDSA_ASPERGILLOSIS_2016", "EORTC_MSGERC_2020"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "bal_aspergillus_pcr",
+      "name": "PCR cuantitativa de Aspergillus spp. en LBA",
+      "category": "genetic_molecular",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Confirmar especie y detectar mutaciones de resistencia a azoles (cyp51A TR34/L98H).",
+      "expected_findings": "Detección de ADN de Aspergillus fumigatus (idealmente con panel cyp51A en áreas de resistencia >10%).",
+      "sensitivity": { "low": 0.78, "high": 0.90 },
+      "specificity": { "low": 0.88, "high": 0.96 },
+      "lr_pos": { "low": 6.5, "high": 18.0 },
+      "lr_neg": { "low": 0.11, "high": 0.25 },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "EORTC_MSGERC_2020",
+      "turnaround_hours": 24,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 1.50,
+      "care_settings": ["ward", "icu"],
+      "independence_group": "aspergillus_microbiology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "limitations_and_pitfalls": "No diferencia colonización de invasión sin correlación clínico-radiológica.",
+      "guideline_refs": ["EORTC_MSGERC_2020"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "baseline_ecg_electrolytes_hepatic",
+      "name": "Panel basal pre-antifúngico: ECG (QTc), K+, Mg2+, albúmina, hepatograma y TFG",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantificar seguridad farmacológica previa a triazoles y eliminar incertidumbre de laboratorios faltantes en PASCAL Concomitant.",
+      "expected_findings": "QTc basal (alerta si >=470–500 ms), K+ >=4.0 mEq/L, Mg2+ >=2.0 mg/dL, transaminasas basales y función renal.",
+      "sensitivity": null,
+      "specificity": null,
+      "lr_pos": { "low": 1.0, "high": 1.0 },
+      "lr_neg": { "low": 1.0, "high": 1.0 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "IDSA_ASPERGILLOSIS_2016",
+      "turnaround_hours": 1,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["ward", "icu"],
+      "independence_group": "rx_safety_baseline",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "No valida el diagnóstico de infección, pero es obligatorio para elegir entre Voriconazol e Isavuconazol y dosificar con seguridad.",
+      "guideline_refs": ["IDSA_ASPERGILLOSIS_2016"],
+      "feeds_pascal_rx_labs": ["qtc_ms", "potassium_meq_l", "magnesium_mg_dl", "albumin_g_dl", "gfr_ml_min"]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "eortc_msgerc_2020_ipa",
+      "name": "Criterios Consenso EORTC/MSGERC 2020 para Aspergilosis Pulmonar Invasiva",
+      "source_guideline_ref": "EORTC_MSGERC_2020",
+      "criteria_type": "categorical_rules",
+      "summary": "Clasifica la API en Probada (histopatología/cultivo de tejido estéril), Probable (factor del huésped + hallazgo clínico-radiológico + criterio micológico) o Posible (factor del huésped + hallazgo clínico-radiológico sin confirmación micológica).",
+      "items": [
+        {
+          "id": "histopathology_hyphae_tissue",
+          "label": "Biopsia/tejido estéril con hifas septadas invasivas o cultivo positivo de sitio estéril",
+          "group": "proven_pathology",
+          "required": false
+        },
+        {
+          "id": "host_factor_present",
+          "label": "Factor del huésped (neutropenia <500/µL >10 d, HSCT alogénico, corticoides prolongados o inmunosupresor de células T)",
+          "group": "host",
+          "required": false
+        },
+        {
+          "id": "ct_compatible_lesion",
+          "label": "TC tórax con nódulo denso (con/sin halo), cavitación, creciente aéreo o consolidación lobar/segmentaria",
+          "group": "clinical",
+          "required": false
+        },
+        {
+          "id": "mycological_gm_or_pcr_or_culture",
+          "label": "Criterio micológico: galactomanano (LBA >=1.0 o suero >=1.0), PCR positiva duplicada o cultivo de Aspergillus en LBA/esputo",
+          "group": "mycological",
+          "required": false
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PROVEN_IPA",
+          "label": "Aspergilosis Pulmonar Invasiva PROBADA",
+          "group_requirements": [{ "group": "proven_pathology", "min_count": 1 }],
+          "clinical_action": "Diagnóstico definitivo: mantener terapia antifúngica dirigida 6–12 semanas y vigilar TDM/respuesta."
+        },
+        {
+          "classification": "PROBABLE_IPA",
+          "label": "Aspergilosis Pulmonar Invasiva PROBABLE",
+          "group_requirements": [
+            { "group": "host", "min_count": 1 },
+            { "group": "clinical", "min_count": 1 },
+            { "group": "mycological", "min_count": 1 }
+          ],
+          "clinical_action": "Iniciar o sostener terapia antifúngica de primera línea (Voriconazol o Isavuconazol) con TDM y control de TC."
+        },
+        {
+          "classification": "POSSIBLE_IPA",
+          "label": "Aspergilosis Pulmonar Invasiva POSIBLE",
+          "group_requirements": [
+            { "group": "host", "min_count": 1 },
+            { "group": "clinical", "min_count": 1 }
+          ],
+          "clinical_action": "Iniciar terapia preemptiva mientras se completa LBA (galactomanano/PCR) para confirmar o descartar diagnósticos alternativos (mucormicosis)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión rápida en días por necrosis vascular y diseminación hematógena hacia SNC, piel y riñón, con mortalidad >70–90% en huéspedes neutropénicos o críticos.",
+    "expected_course_treated": "Con triazol activo y reversión parcial de inmunosupresión, la defervescencia y estabilización respiratoria ocurren en 5–14 días; las lesiones en TC pueden aumentar transitoriamente los primeros 7–10 días al recuperarse los neutrófilos (reconstitución inmune) sin implicar falla terapéutica.",
+    "response_milestones": [
+      {
+        "timeframe": "Día 5–7",
+        "expected_markers": "Niveles séricos valle de Voriconazol en rango terapéutico (1.5–5.5 µg/mL), descenso de PCR y estabilización febril/oxigenación.",
+        "action_if_no_response": "Verificar TDM (posible CYP2C19 UM o interacción), revisar cumplimiento y considerar broncoscopia repetida o descarte de mucormicosis/resistencia a azoles."
+      },
+      {
+        "timeframe": "Día 14",
+        "expected_markers": "Descenso sostenido del galactomanano sérico (>35% o negativización) y ausencia de nuevas lesiones cavitadas expansivas.",
+        "action_if_no_response": "Escalar a terapia de rescate (Anfotericina B liposomal o cambio de clase) y solicitar evaluación multidisciplinaria Infectología/Tórax."
+      },
+      {
+        "timeframe": "Semanas 6–12",
+        "expected_markers": "Resolución clínica y regresión radiológica significativa en TC de control.",
+        "action_if_no_response": "Prolongar tratamiento hasta resolución radiológica y fin de inmunosupresión profunda."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "API clásica en neutropenia profunda / HSCT (predominio angioinvasivo)",
+      "API asociada a influenza grave (IAPA) o COVID-19 crítico en UCI (CAPA)",
+      "Aspergilosis traqueobronquial invasiva (pseudomembranosa o ulcerativa)"
+    ],
+    "complications": [
+      {
+        "name": "Hemoptisis masiva por erosión arterial pulmonar",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Lesión adyacente a grandes vasos + recuperación reciente de neutrófilos; valorar embolización o resección urgente."
+      },
+      {
+        "name": "Diseminación al sistema nervioso central (abscesos/infartos cerebrales)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Focalidad neurológica, confusión aguda o convulsiones; priorizar Voriconazol por excelente penetración en SNC."
+      },
+      {
+        "name": "Hepatotoxicidad, neurotoxicidad visual o prolongación QTc por triazoles",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Alucinaciones visuales, elevación ALT/AST >5× LSN o QTc >500 ms bajo Voriconazol."
+      }
+    ],
+    "prognosis": "Mortalidad atribuible a 12 semanas ~25–35% con terapia de primera línea oportuna en hematología, y 40–55% en pacientes críticos de UCI (IAPA/CAPA). La recuperación neutrofílica y el logro temprano de niveles terapéuticos son los principales determinantes favorables.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda sospecha de API requiere manejo hospitalario o en unidad hematológica/UCI",
+      "Lesiones próximas a arteria pulmonar principal o hemoptisis -> interconsulta precoz de Cirugía Torácica y Hemodinamia",
+      "QTc >500 ms, Child-Pugh C o interacción contraindicada CYP3A4 -> cambiar a Isavuconazol o Anfotericina B liposomal"
+    ],
+    "follow_up_and_monitoring": "TDM de Voriconazol al día 4–5 (meta valle 1.5–5.5 µg/mL), galactomanano sérico seriado 2×/semana en neutropénicos, hepatograma y ECG/QTc semanal al inicio, TC tórax de control a las 2 semanas y al finalizar."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ipa_primary_adult_ward_icu",
+      "scenario_label": "Aspergilosis Pulmonar Invasiva confirmada o probable en adultos (Sala / UCI)",
+      "care_settings": ["ward", "icu"],
+      "patient_population": "Adultos inmunocomprometidos o críticos de UCI con API probable o probada",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ipa_1L_voriconazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Preferida: Voriconazol IV → VO (con TDM obligatorio)",
+          "selection_criteria": "Elección primaria general (especialmente si compromiso de SNC) cuando QTc <470–500 ms y no existen interacciones CYP3A4/CYP2C19 inmanejables.",
+          "non_pharmacological_measures": [
+            "Reducir o retirar inmunosupresión/corticoides en la medida clínicamente posible",
+            "Corregir K+ (>=4.0 mEq/L) y Mg2+ (>=2.0 mg/dL) antes de iniciar triazoles",
+            "Evaluación quirúrgica precoz solo ante lesión única adyacente a grandes vasos o hemoptisis amenazante"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ASPERGILLOSIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Recomendación primaria de primera línea en API."
+            },
+            {
+              "guideline_id": "ECIL6_IA_2017",
+              "recommendation_class": "A",
+              "evidence_level": "I",
+              "section_or_note": "Nivel AI con monitoreo terapéutico (TDM) obligatorio."
+            },
+            {
+              "guideline_id": "CPIC_PGX_GUIDELINES",
+              "recommendation_class": "Strong",
+              "evidence_level": "A",
+              "section_or_note": "En CYP2C19 UM/RM o PM considerar alternativa (Isavuconazol) o ajuste guiado por TDM."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Voriconazol",
+              "inn_en": "voriconazole",
+              "drug_class": "Antifúngico triazol de espectro ampliado",
+              "rxcui": "121243",
+              "atc": ["J02AC03"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "6 mg/kg IV cada 12 h por 2 dosis (Día 1) o 400 mg VO cada 12 h por 2 dosis",
+                "maintenance_dose": "4 mg/kg IV cada 12 h o 200 mg VO cada 12 h (estándar ~400 mg/día)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas (c/12 h)",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "Ajustar según TDM (usualmente 200–300 mg c/12 h)",
+                "duration": { "min_days": 42, "max_days": 84, "label": "6–12 semanas según resolución clínica/radiológica e inmunosupresión" },
+                "titration_schedule": "Ajustar dosis en ±25–50% según valle TDM del día 4–5 (cinética no lineal Michaelis–Menten).",
+                "adjustments": {
+                  "renal": "Sin ajuste para vía oral. Vía IV contiene ciclodextrina SBECD: evitar IV prolongada si CrCl <50 mL/min salvo beneficio > riesgo; preferir vía oral o cambiar a Isavuconazol IV.",
+                  "hepatic": "Child-Pugh A/B: dosis de carga estándar y reducir mantenimiento al 50% (2 mg/kg c/12 h) con TDM. Child-Pugh C: evitar si hay alternativa.",
+                  "elderly_frail": "Mayor exposición plasmática y riesgo de neurotoxicidad/delirium; TDM precoz obligatorio.",
+                  "pregnancy_lactation": "Contraindicado en embarazo (teratogénico). Preferir Anfotericina B liposomal.",
+                  "weight_or_pgx": "En obesidad dosificar por peso ajustado; CYP2C19 UM causa falla terapéutica y PM causa hepatotoxicidad/delirium."
+                },
+                "administration_notes": "Administrar vía oral 1 h antes o después de comidas. Infusión IV máxima 3 mg/kg/h en 1–2 h.",
+                "tdm_target": "Valle 1.5–5.5 µg/mL (medir al día 4–5 de inicio o cambio de dosis)",
+                "monitoring_parameters": ["TDM valle sérico", "ECG (QTc)", "Transaminasas/bilirrubina", "K+ y Mg2+", "Síntomas visuales/delirium"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "voriconazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 400.0,
+                  "dose_mg_per_kg_day": 8.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": true,
+                  "indication": "invasive_aspergillosis",
+                  "indication_criticality": 95.0,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Inhibidor potente CYP3A4 + CYP2C19 + CYP2C9 + prolongación QTc + secuestro en ECMO. Contraindicado con Simvastatina y crítico con Amiodarona/Fentanilo."
+              }
+            }
+          ],
+          "clinical_notes": "Si el paciente presenta QTc basal prolongado (>470–500 ms), polimedicación crítica con sustratos CYP3A4/QTc (p. ej. amiodarona) o fenotipo CYP2C19 UM, priorizar inmediatamente Isavuconazol."
+        },
+        {
+          "line_id": "ipa_1L_isavuconazole",
+          "line_kind": "1L_alternative",
+          "line_rank": 2,
+          "line_label": "1.ª Línea Alternativa Preferencial en Alto Riesgo QTc/DDI: Isavuconazol IV/VO",
+          "selection_criteria": "No inferior a Voriconazol (SECURE, Lancet 2016). Preferido en pacientes con QTc prolongado, co-medicación crítica CYP2C19/QTc, disfunción renal (formulación IV libre de ciclodextrina) o intolerancia hepática/visual a Voriconazol.",
+          "non_pharmacological_measures": [
+            "Descartar síndrome de QT corto familiar (única contraindicación eléctrica específica de isavuconazol)",
+            "Control de foco y reducción de inmunosupresión"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ASPERGILLOSIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa primaria de primera línea en API."
+            },
+            {
+              "guideline_id": "ECIL6_IA_2017",
+              "recommendation_class": "A",
+              "evidence_level": "I",
+              "section_or_note": "Equiparado a Voriconazol (AI) en hematología/HSCT por menor toxicidad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Isavuconazol",
+              "inn_en": "isavuconazole",
+              "drug_class": "Antifúngico triazol (profármaco sulfato de isavuconazonio)",
+              "rxcui": "1605257",
+              "atc": ["J02AC05"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "200 mg de isavuconazol (372 mg sulfato) IV o VO cada 8 h por 6 dosis (48 h)",
+                "maintenance_dose": "200 mg IV o VO cada 24 h (iniciando 12–24 h tras última dosis de carga)",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas tras carga de 48 h",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "200 mg/día en mantenimiento",
+                "duration": { "min_days": 42, "max_days": 84, "label": "6–12 semanas según evolución" },
+                "titration_schedule": "Dosis fija; farmacocinética lineal predecible (t1/2 ~130 h).",
+                "adjustments": {
+                  "renal": "No requiere ajuste renal ni siquiera en ERC avanzada (IV sin ciclodextrina SBECD).",
+                  "hepatic": "Child-Pugh A/B: no requiere ajuste de dosis inicial, vigilar hepatograma. Child-Pugh C: datos limitados, usar con precaución.",
+                  "elderly_frail": "No requiere ajuste por edad; mejor perfil neuropsiquiátrico que Voriconazol.",
+                  "pregnancy_lactation": "Evitar en embarazo salvo ausencia de alternativa; preferir Anfotericina B liposomal.",
+                  "weight_or_pgx": "No depende de CYP2C19; metabolismo principal CYP3A4."
+                },
+                "administration_notes": "Vía oral sin restricción alimentaria; cápsulas no triturar ni abrir.",
+                "tdm_target": "No obligatorio de rutina; considerar valle >2 µg/mL en falla clínica, obesidad extrema o interacciones",
+                "monitoring_parameters": ["Hepatograma basal y periódico", "Revisión de inductores/inhibidores potentes CYP3A4"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "isavuconazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": true,
+                  "indication": "invasive_aspergillosis",
+                  "indication_criticality": 95.0,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Inhibidor moderado CYP3A4 (no fuerte) y sin prolongación de QTc. Evitar con inductores potentes CYP3A4 (rifampicina, fenitoína)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ipa_2L_liposomal_amphotericin_b",
+          "line_kind": "2L_salvage",
+          "line_rank": 3,
+          "line_label": "2.ª Línea / Rescate (o sospecha de resistencia a azoles / coinfección Mucor): Anfotericina B Liposomal",
+          "selection_criteria": "Falla terapéutica a triazoles, resistencia documentada o prevalencia local >10% de A. fumigatus resistente a azoles, hepatotoxicidad grave, embarazo o sospecha concomitante de mucormicosis.",
+          "non_pharmacological_measures": [
+            "Prehidratación salina y reposición intensiva de K+ y Mg2+ para reducir nefrotoxicidad tubular"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ASPERGILLOSIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa primaria y terapia de rescate en resistencia o intolerancia a azoles."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Anfotericina B liposomal",
+              "inn_en": "liposomal amphotericin B",
+              "drug_class": "Antifúngico polieno lipídico",
+              "rxcui": "614534",
+              "atc": ["J02AA01"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "3–5 mg/kg IV cada 24 h (3 mg/kg estándar en API; 5 mg/kg si sospecha mucormicosis)",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas (infusión en 2 h)",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "5 mg/kg/día en API/mucormicosis",
+                "duration": { "min_days": 14, "max_days": 42, "label": "Hasta estabilización y posibilidad de paso a triazol oral o resolución" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "No requiere ajuste de dosis inicial, pero vigilar creatinina diaria y cambiar si nefrotoxicidad progresiva.",
+                  "hepatic": "No requiere ajuste; opción preferida si hepatotoxicidad severa por triazoles.",
+                  "elderly_frail": "Alto riesgo de hipopotasemia, hipomagnesemia y sobrecarga hídrica.",
+                  "pregnancy_lactation": "Fármaco de elección en API durante el embarazo."
+                },
+                "administration_notes": "Infundir en dextrosa 5% durante 2 horas; incompatible con solución salina en la misma línea.",
+                "tdm_target": null,
+                "monitoring_parameters": ["Creatinina/TFG diaria", "K+ y Mg2+ diarios", "Reacciones infusionales"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 225.0,
+                  "dose_mg_per_kg_day": 3.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "invasive_aspergillosis",
+                  "indication_criticality": 95.0,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Pendiente monografía PK en PASCAL-Rx; vigilar sinergia nefrotóxica y de depleción K+/Mg2+ con diuréticos de asa, aminoglucósidos y tacrolimus."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ipa_prophylaxis_posaconazole_susp",
+          "line_kind": "prophylaxis",
+          "line_rank": 4,
+          "line_label": "Profilaxis / Rescate Oral (cuando solo disponible suspensión): Posaconazol suspensión oral",
+          "selection_criteria": "Profilaxis en LMA/SMD neutropénica de alto riesgo o rescate cuando no hay comprimidos de liberación retardada disponibles (advertencia crítica: requiere pH ácido y comida grasa; evitar con IBP).",
+          "non_pharmacological_measures": [
+            "Administrar siempre con comida rica en grasas o suplemento nutricional completo"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ASPERGILLOSIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Profilaxis primaria en LMA/SMD; preferir comprimidos de liberación retardada sobre suspensión cuando existan."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Posaconazol suspensión oral",
+              "inn_en": "posaconazole",
+              "drug_class": "Antifúngico triazol",
+              "rxcui": "282446",
+              "atc": ["J02AC04"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "200 mg VO cada 8 h (600 mg/día en profilaxis; 800 mg/día en rescate)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas con comidas grasas",
+                "dosing_interval_days": 0.33,
+                "max_daily_dose_text": "800 mg/día",
+                "duration": { "min_days": 14, "max_days": 90, "label": "Durante período de neutropenia profunda o EICH activa" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "Sin ajuste de dosis para formulación oral.",
+                  "hepatic": "Vigilar hepatograma; precaución en insuficiencia hepática grave.",
+                  "elderly_frail": "Verificar absorción GI y adherencia alimentaria.",
+                  "pregnancy_lactation": "Evitar en embarazo (riesgo teratogénico de clase)."
+                },
+                "administration_notes": "No co-administrar con IBP (omeprazol): la inhibición ácida de 24 h NO se corrige espaciando 2 horas.",
+                "tdm_target": "Valle >0.7 µg/mL en profilaxis; >1.0–1.25 µg/mL en tratamiento de rescate",
+                "monitoring_parameters": ["TDM valle día 7", "Hepatograma", "QTc y electrolitos", "Suspensión de IBP"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "posaconazole_susp",
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "ipa_prophylaxis_salvage",
+                  "indication_criticality": 88.0,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Regla abs_ppi_ph_posa (no espaciable con omeprazol) + inhibición fuerte CYP3A4 (contraindicado con simvastatina)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_IPA_PPI_POSA_SUSP",
+      "severity": "AVOID",
+      "trigger_drug_ids": ["omeprazole"],
+      "trigger_atc_prefixes": ["A02BC"],
+      "trigger_rx_tags": ["PPI"],
+      "message": "Los IBP colapsan la absorción gástrica de Posaconazol suspensión (regla no espaciable) elevando el riesgo de falla antifúngica mortal.",
+      "guideline_ref": "IDSA_ASPERGILLOSIS_2016"
+    },
+    {
+      "id": "DXGR_IPA_STRONG_CYP3A4_INDUCER",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": ["rifampin", "phenytoin"],
+      "trigger_atc_prefixes": ["J04AB02", "N03AB02"],
+      "trigger_rx_tags": ["CYP3A4_STRONG_IND"],
+      "message": "Los inductores potentes CYP3A4 (rifampicina, fenitoína) desploman niveles de Voriconazol e Isavuconazol provocando falla terapéutica catastrófica en API.",
+      "guideline_ref": "IDSA_ASPERGILLOSIS_2016"
+    }
+  ],
+  "provenance": [
+    { "type": "GUIDELINE", "id": "IDSA_ASPERGILLOSIS_2016" },
+    { "type": "GUIDELINE", "id": "ECIL6_IA_2017" },
+    { "type": "GUIDELINE", "id": "EORTC_MSGERC_2020" },
+    { "type": "PMID", "id": "26684607", "note": "Maertens et al. SECURE Trial Lancet 2016 (Isavuconazol vs Voriconazol)" },
+    { "type": "ICD11", "id": "1F20.0" }
+  ]
+}

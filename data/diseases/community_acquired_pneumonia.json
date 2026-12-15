@@ -1,0 +1,822 @@
+{
+  "id": "community_acquired_pneumonia",
+  "name_es": "Neumonía Adquirida en la Comunidad (NAC) en Adultos",
+  "name_en": "Community-Acquired Pneumonia (CAP) in Adults",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-14",
+  "taxonomy": {
+    "icd11": {
+      "code": "CA40.0",
+      "title_es": "Neumonía bacteriana (adquirida en la comunidad)",
+      "title_en": "Bacterial pneumonia (community-acquired)",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1323682030"
+    },
+    "cross_maps": {
+      "icd10": ["J18.9", "J13", "J15.9"],
+      "snomed_ct": ["385093006", "233604007"],
+      "mondo": ["MONDO:0005249"],
+      "orpha": [],
+      "mesh": ["D011014", "D000090422"],
+      "dsm5_tr": []
+    },
+    "synonyms_es": ["NAC", "Neumonía comunitaria", "Infección parenquimatosa pulmonar aguda comunitaria"],
+    "synonyms_en": ["CAP", "Community acquired pneumonia"],
+    "specialties": ["Neumología", "Medicina Interna", "Urgencias", "Infectología", "Terapia Intensiva"],
+    "organ_systems": ["Respiratorio"],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección aguda del parénquima pulmonar adquirida fuera del ámbito hospitalario, caracterizada por síntomas respiratorios agudos, compromiso sistémico e infiltrado pulmonar nuevo en estudios de imagen. El abordaje clínico se estructura en tres decisiones rápidas: confirmar el infiltrado, estratificar severidad y sitio de atención (CURB-65 / PSI y criterios de NAC grave) e iniciar antibiótico empírico oportuno evitando interacciones graves con la medicación habitual.",
+    "fisiopatologia_esencial": "La microaspiración de patógenos colonizantes de la orofaringe (principalmente Streptococcus pneumoniae, Haemophilus influenzae, atípicos como Mycoplasma/Legionella y virus respiratorios) supera las defensas mucociliares y alveolares, generando exudado inflamatorio intraalveolar, alteración ventilación/perfusión e hipoxemia.",
+    "epidemiologia_clave": "Una de las principales causas infecciosas de hospitalización y mortalidad en adultos a nivel mundial; la mortalidad oscila entre <1–2% en ambulatorios, 5–15% en sala general y 25–40% en NAC grave con shock séptico en UCI.",
+    "factores_de_riesgo": [
+      "Edad >=65 años, tabaquismo y consumo excesivo de alcohol",
+      "EPOC, asma, insuficiencia cardíaca, diabetes mellitus, ERC y hepatopatía crónica",
+      "Inmunosupresión, esplenectomía o ausencia de vacunación antineumocócica/antigripal",
+      "Disfagia/riesgo de aspiración o hospitalización reciente con antibióticos IV (riesgo de P. aeruginosa/MRSA)"
+    ],
+    "contextos_atencion": ["outpatient", "emergency", "ward", "icu"],
+    "perlas_clinicas": [
+      "Antes de prescribir Claritromicina ambulatoria, verificar SIEMPRE si el paciente toma Simvastatina o Atorvastatina (Simvastatina + Claritromicina es CONTRAINDICACIÓN DURA por rabdomiólisis: elegir Doxiciclina).",
+      "En NAC grave con hiperfiltración glomerular (ARC) en UCI, administrar Meropenem en infusión extendida (3 h) evita falla terapéutica por caída de fT>MIC.",
+      "Si se requiere cobertura anti-MRSA en UCI y el paciente toma ISRS/IRSN (Paroxetina, Venlafaxina), evitar Linezolid (guardrail duro síndrome serotoninérgico) y usar Vancomicina."
+    ],
+    "trampas_diagnosticas": [
+      "En ancianos frágiles, la NAC suele presentarse sin fiebre ni tos, debutando únicamente con delirium, taquipnea o caídas.",
+      "La radiografía de tórax portátil puede ser falsamente negativa en las primeras horas o en deshidratación severa: la ecografía pulmonar bedside tiene mayor sensibilidad.",
+      "Tratar bronquitis aguda viral sin infiltrado ni taquipnea/hipoxemia con antibióticos innecesarios."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "heart_failure_reduced_ef",
+        "icd11_code": "BD10",
+        "name_es": "Insuficiencia cardíaca aguda descompensada / edema pulmonar",
+        "distinguishing_clue": "Afebril, ortopnea, PVY elevada, cardiomegalia/infiltrados bilaterales simétricos y NT-proBNP marcadamente elevado."
+      },
+      {
+        "disease_id": "invasive_pulmonary_aspergillosis",
+        "icd11_code": "1F20.0",
+        "name_es": "Aspergilosis pulmonar invasiva",
+        "distinguishing_clue": "Huésped inmunocomprometido o UCI post-influenza/COVID, fiebre refractaria a antibióticos, signo del halo en TC y galactomanano LBA positivo."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo pulmonar (infarto pulmonar)",
+        "distinguishing_clue": "Dolor pleurítico súbito, taquicardia desproporcionada, factores trombóticos y confirmación por angio-TC."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "fever_gt_38",
+      "name": "Fiebre (>38.0 °C)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": { "low": 1.8, "high": 2.6 },
+      "lr_neg": { "low": 0.55, "high": 0.72 },
+      "independence_group": "systemic_inflammation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "van_Vugt_BMJ_2013",
+      "spectrum_overrides": [
+        {
+          "modifier_key": "age_ge_75_or_frail",
+          "modifier_value": true,
+          "override_lr_neg": { "low": 0.85, "high": 1.00 },
+          "rationale": "Inmunosenescencia en ancianos frágiles (30–50% afebriles en NAC): la ausencia de fiebre NO reduce la sospecha."
+        }
+      ],
+      "clinical_pearl": "En mayores de 75 años frágiles la fiebre suele faltar; evaluar taquipnea y confusión."
+    },
+    {
+      "id": "hypothermia_lt_36",
+      "name": "Hipotermia (<36.0 °C)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 2.0, "high": 3.8 },
+      "lr_neg": { "low": 0.90, "high": 0.98 },
+      "independence_group": "systemic_inflammation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "ERS_ESCMID_SCAP_2023",
+      "clinical_pearl": "Marcador de sepsis severa y mal pronóstico, especialmente en ancianos."
+    },
+    {
+      "id": "tachypnea_ge_30",
+      "name": "Taquipnea severa (FR >=30 rpm — ítem R de CURB-65)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "lr_pos": { "low": 2.4, "high": 4.0 },
+      "lr_neg": { "low": 0.55, "high": 0.75 },
+      "independence_group": "respiratory_mechanics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "van_Vugt_BMJ_2013",
+      "clinical_pearl": "El signo vital más sensible y frecuentemente subestimado; suma 1 punto en CURB-65."
+    },
+    {
+      "id": "hypoxemia_spo2_lt_92",
+      "name": "Hipoxemia (SpO2 <92% aire ambiente)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 2.8, "high": 4.6 },
+      "lr_neg": { "low": 0.55, "high": 0.78 },
+      "independence_group": "respiratory_mechanics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "ATS_IDSA_CAP_2019",
+      "clinical_pearl": "Criterio directo de oxigenoterapia e internación."
+    },
+    {
+      "id": "focal_crackles_or_consolidation",
+      "name": "Crepitantes focales, egofonía o matidez a la percusión",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": { "low": 2.5, "high": 4.8 },
+      "lr_neg": { "low": 0.60, "high": 0.80 },
+      "independence_group": "alveolar_consolidation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "van_Vugt_BMJ_2013",
+      "clinical_pearl": "Asimetría auscultatoria distingue consolidación focal de edema pulmonar bilateral."
+    },
+    {
+      "id": "productive_cough_dyspnea",
+      "name": "Tos aguda productiva (esputo purulento/herrumbroso)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": { "low": 1.3, "high": 1.8 },
+      "lr_neg": { "low": 0.45, "high": 0.68 },
+      "independence_group": "respiratory_symptoms",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "van_Vugt_BMJ_2013",
+      "clinical_pearl": "Presente también en bronquitis aguda; necesita signos vitales alterados o imagen para confirmar NAC."
+    },
+    {
+      "id": "acute_confusion",
+      "name": "Confusión aguda de nueva aparición (ítem C de CURB-65)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 1.8, "high": 3.2 },
+      "lr_neg": { "low": 0.82, "high": 0.94 },
+      "independence_group": "sepsis_organ_dysfunction",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "ATS_IDSA_CAP_2019",
+      "clinical_pearl": "Frecuente forma atípica de presentación en adultos mayores; suma 1 punto en CURB-65."
+    },
+    {
+      "id": "hypotension_sbp_lt_90",
+      "name": "Hipotensión arterial (PAS <90 o PAD <=60 mmHg — ítem B de CURB-65)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": { "low": 2.0, "high": 3.6 },
+      "lr_neg": { "low": 0.85, "high": 0.96 },
+      "independence_group": "sepsis_organ_dysfunction",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "ERS_ESCMID_SCAP_2023",
+      "clinical_pearl": "Bandera roja de shock séptico: activa perfil tiempo-crítico inmediato (antibiótico IV <1 h)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.08,
+    "treat_threshold": 0.50,
+    "is_time_critical_empiric": true,
+    "rationale": "En sospecha de NAC con inestabilidad o criterios de internación, retrasar el antibiótico >4 horas (o >1 h en shock séptico) aumenta la mortalidad; se confirma imagenológicamente sin demorar el manejo inicial."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": { "low": 0.06, "high": 0.15 },
+    "emergency": { "low": 0.18, "high": 0.35 },
+    "ward": { "low": 0.25, "high": 0.45 },
+    "icu": { "low": 0.30, "high": 0.55 }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": { "outpatient": 8.0, "emergency": 20.0, "ward": 22.0, "icu": 35.0 },
+    "fn_catastrophic_k": 75.0,
+    "fp_catastrophic_k": 30.0,
+    "delay_rate_per_hour_by_setting": { "outpatient": 0.002, "emergency": 0.025, "ward": 0.03, "icu": 0.095 },
+    "acute_instability_delay_rate_per_hour": 0.18,
+    "acute_instability_red_flag_ids": ["hypotension_sbp_lt_90", "hypoxemia_spo2_lt_92", "hypothermia_lt_36"],
+    "l_anchor_full_clu": 3.0,
+    "l_anchor_emp_clu": 0.4,
+    "default_tx_harm_full_clu": 1.2,
+    "default_tx_harm_emp_clu": 0.25,
+    "gamma_stop": 1.0
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cap_severity_and_rx_baseline_labs",
+      "name": "Panel de severidad (CURB-65) y seguridad antimicrobiana: urea/creatinina/TFG, ionograma (Na+, K+, Mg2+), hemograma (plaquetas), albúmina y ECG (QTc)",
+      "category": "rx_safety_baseline",
+      "reason_es": "Calcula CURB-65, ajusta dosis por TFG/ARC y verifica QTc antes de macrólidos o fluoroquinolonas.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": ["gfr_ml_min", "qtc_ms", "potassium_meq_l", "magnesium_mg_dl", "sodium_meq_l", "albumin_g_dl", "platelets_k"]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "chest_xray_pa_lat",
+      "name": "Radiografía de tórax PA y perfil (infiltrado parenquimatoso nuevo)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar infiltrado alveolar/intersticial nuevo, evaluar extensión multilobar y descartar derrame pleural complicado.",
+      "expected_findings": "Consolidación lobar/segmentaria con broncograma aéreo o infiltrado parcheado nuevo.",
+      "sensitivity": { "low": 0.72, "high": 0.85 },
+      "specificity": { "low": 0.85, "high": 0.93 },
+      "lr_pos": { "low": 4.8, "high": 11.5 },
+      "lr_neg": { "low": 0.16, "high": 0.33 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "ATS_IDSA_CAP_2019",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.10,
+      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "independence_group": "alveolar_consolidation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "Sensibilidad menor en proyección portátil AP, obesidad o fases muy tempranas (<12–24 h).",
+      "guideline_refs": ["ATS_IDSA_CAP_2019", "ALAT_SADI_NAC_LATAM"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "lung_ultrasound_consolidation",
+      "name": "Ecografía pulmonar bedside (consolidación subpleural con broncograma aéreo dinámico)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar consolidación neumónica al pie de cama con mayor sensibilidad que la radiografía portátil y sin radiación.",
+      "expected_findings": "Hepatización tisular subpleural con broncograma aéreo dinámico y/o líneas B focales asimétricas.",
+      "sensitivity": { "low": 0.88, "high": 0.95 },
+      "specificity": { "low": 0.86, "high": 0.94 },
+      "lr_pos": { "low": 6.3, "high": 15.0 },
+      "lr_neg": { "low": 0.06, "high": 0.14 },
+      "result_mode": "binary",
+      "superior_modality_supersedes": ["chest_xray_pa_lat"],
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "ERS_ESCMID_SCAP_2023",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["emergency", "ward", "icu"],
+      "independence_group": "alveolar_consolidation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "No detecta consolidaciones centrales sin contacto con la pleura visceral.",
+      "guideline_refs": ["ERS_ESCMID_SCAP_2023"],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "crp_or_procalcitonin",
+      "name": "PCR cuantitativa sérica (estratos <20 / 20–50 / 50–100 / >100 mg/L)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Cuantificar respuesta inflamatoria bacteriana por estratos SSLR, alimentar CRP en PASCAL-Rx y apoyar seguimiento.",
+      "expected_findings": "PCR >100 mg/L apoya fuertemente consolidación bacteriana; <20 mg/L reduce probabilidad frente a bronquitis viral.",
+      "sensitivity": { "low": 0.70, "high": 0.84 },
+      "specificity": { "low": 0.65, "high": 0.80 },
+      "lr_pos": { "low": 2.0, "high": 4.1 },
+      "lr_neg": { "low": 0.21, "high": 0.45 },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "50_to_100",
+      "default_negative_stratum": "lt_20",
+      "strata": [
+        { "stratum_id": "lt_20", "label": "PCR < 20 mg/L", "numeric_min": 0.0, "numeric_max": 20.0, "sslr": { "low": 0.20, "high": 0.35 }, "p_given_disease": 0.14, "p_given_no_disease": 0.54 },
+        { "stratum_id": "20_to_50", "label": "PCR 20–50 mg/L (Zona gris)", "numeric_min": 20.0, "numeric_max": 50.0, "sslr": { "low": 0.80, "high": 1.25 }, "p_given_disease": 0.20, "p_given_no_disease": 0.20 },
+        { "stratum_id": "50_to_100", "label": "PCR 50–100 mg/L (Elevada)", "numeric_min": 50.0, "numeric_max": 100.0, "sslr": { "low": 1.8, "high": 3.0 }, "p_given_disease": 0.34, "p_given_no_disease": 0.20 },
+        { "stratum_id": "gt_100", "label": "PCR > 100 mg/L (Muy elevada)", "numeric_min": 100.0, "numeric_max": null, "sslr": { "low": 4.5, "high": 7.5 }, "p_given_disease": 0.32, "p_given_no_disease": 0.06 }
+      ],
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "van_Vugt_BMJ_2013",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.10,
+      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "independence_group": "systemic_inflammation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "ATS/IDSA 2019 desaconseja usar Procalcitonina para retener el antibiótico inicial ante NAC confirmada radiológicamente.",
+      "guideline_refs": ["ATS_IDSA_CAP_2019", "ERS_ESCMID_SCAP_2023"],
+      "feeds_pascal_rx_labs": ["crp_mg_l"]
+    },
+    {
+      "id": "cap_severity_and_rx_baseline_labs",
+      "name": "Panel de severidad (CURB-65) y seguridad antimicrobiana: urea/creatinina/TFG, ionograma (Na+, K+, Mg2+), hemograma (plaquetas), albúmina y ECG (QTc)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Calcular CURB-65, ajustar dosis renales (levofloxacino, meropenem, claritromicina) y verificar QTc antes de macrólidos o fluoroquinolonas.",
+      "expected_findings": "Urea (>42 mg/dL / BUN >19 suma 1 pto CURB-65), TFG (detectar ERC o ARC en UCI), QTc basal y plaquetas (linezolid).",
+      "sensitivity": null,
+      "specificity": null,
+      "lr_pos": { "low": 1.0, "high": 1.0 },
+      "lr_neg": { "low": 1.0, "high": 1.0 },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ATS_IDSA_CAP_2019",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": ["emergency", "ward", "icu"],
+      "independence_group": "rx_safety_baseline",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "Indispensable antes de iniciar fluoroquinolonas/macrólidos en polimedicados y para calcular ARC en UCI.",
+      "guideline_refs": ["ATS_IDSA_CAP_2019", "ERS_ESCMID_SCAP_2023"],
+      "feeds_pascal_rx_labs": ["gfr_ml_min", "qtc_ms", "potassium_meq_l", "magnesium_mg_dl", "sodium_meq_l", "albumin_g_dl", "platelets_k"]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "curb65_cap_severity",
+      "name": "Score CURB-65 para Estratificación de Severidad y Sitio de Atención en NAC",
+      "source_guideline_ref": "ATS_IDSA_CAP_2019",
+      "criteria_type": "point_score",
+      "summary": "Evalúa 5 variables (1 punto cada una) para estimar mortalidad a 30 días y decidir manejo ambulatorio (0–1), internación en sala general (2) o evaluación de UCI (>=3).",
+      "items": [
+        { "id": "confusion_new", "label": "C — Confusión de nueva aparición (desorientación tiempo/espacio/persona)", "group": "curb65", "points": 1 },
+        { "id": "urea_elevated", "label": "U — Urea >42 mg/dL (7 mmol/L) o BUN >19 mg/dL", "group": "curb65", "points": 1 },
+        { "id": "respiratory_rate_ge_30", "label": "R — Frecuencia respiratoria >=30 rpm", "group": "curb65", "points": 1 },
+        { "id": "blood_pressure_low", "label": "B — Presión arterial sistólica <90 mmHg o diastólica <=60 mmHg", "group": "curb65", "points": 1 },
+        { "id": "age_ge_65", "label": "65 — Edad >=65 años", "group": "curb65", "points": 1 }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CURB65_LOW_RISK",
+          "label": "Riesgo Bajo (0–1 puntos; mortalidad ~1–3%)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Candidato a manejo ambulatorio si SpO2 adecuada, tolerancia oral y contención social (recontrol 48–72 h)."
+        },
+        {
+          "classification": "CURB65_MODERATE_RISK",
+          "label": "Riesgo Moderado (2 puntos; mortalidad ~9%)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Considerar internación en sala general o vigilancia estrecha en unidad de observación."
+        },
+        {
+          "classification": "CURB65_HIGH_RISK",
+          "label": "Riesgo Alto / NAC Grave (3–5 puntos; mortalidad 15–40%)",
+          "min_score": 3,
+          "max_score": 5,
+          "clinical_action": "Internación obligatoria; evaluar ingreso inmediato a UCI (criterios mayores/menores ATS/IDSA) y hemocultivos + antibiótico IV precoz."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión hacia insuficiencia respiratoria hipoxémica, bacteriemia, empiema pleural, shock séptico y síndrome de distrés respiratorio agudo (SDRA), especialmente en >65 años o comórbidos.",
+    "expected_course_treated": "Con antibiótico empírico adecuado, la estabilidad clínica (defervescencia, normalización de FC/FR/TA y SpO2) se alcanza habitualmente en 48–72 horas; la resolución radiológica es más lenta (4–6 semanas, hasta 12 en ancianos/EPOC).",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 48–72",
+        "expected_markers": "Estabilidad clínica (T <=37.8 °C, FC <=100, FR <=24, PAS >=90, SpO2 >=90% aire ambiente) y descenso de PCR >50%.",
+        "action_if_no_response": "Descartar patógeno resistente/no cubierto, empiema/absceso (ecografía/TC tórax), diagnóstico alternativo (TEP, IC, API) o falla PK (ARC/quelación enteral)."
+      },
+      {
+        "timeframe": "Día 5",
+        "expected_markers": "Estabilidad clínica sostenida >=48 h -> criterio para finalizar curso antibiótico en NAC no complicada.",
+        "action_if_no_response": "Extender tratamiento solo si inestabilidad persistente, MRSA/Pseudomonas o complicación supurativa."
+      },
+      {
+        "timeframe": "Semanas 6–12",
+        "expected_markers": "Recuperación funcional completa; radiografía de control solo si >50 años fumador o síntomas persistentes (descartar neoplasia oculta).",
+        "action_if_no_response": "Solicitar TC de tórax de alta resolución y evaluación neumológica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "NAC leve ambulatoria sin comorbilidades (CURB-65 0–1)",
+      "NAC ambulatoria con comorbilidades o sala general no grave (CURB-65 2)",
+      "NAC grave en UCI (requerimiento de vasopresores, VM invasiva o >=3 criterios menores ATS/IDSA)"
+    ],
+    "complications": [
+      {
+        "name": "Derrame pleural paraneumónico complicado / empiema",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Fiebre persistente >72 h y dolor pleurítico; realizar toracocentesis diagnóstica si derrame significativo."
+      },
+      {
+        "name": "Sepsis, shock séptico y SDRA",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión refractaria a fluidos, lactato >2 mmol/L o PaO2/FiO2 <200 (en shock valorar hidrocortisona — ERS/ESCMID 2023)."
+      },
+      {
+        "name": "Eventos cardiovasculares agudos post-NAC (IAM, FA, descompensación de IC)",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Dolor torácico, arritmia nueva o empeoramiento de disnea durante la primera semana."
+      }
+    ],
+    "prognosis": "Excelente en NAC ambulatoria (<1–2% mortalidad); en hospitalizados la mortalidad a 30 días es 5–15% y en UCI 25–40%. La instauración antibiótica temprana y libre de interacciones críticas mejora directamente la sobrevida.",
+    "escalation_or_hospitalization_criteria": [
+      "CURB-65 >=2, hipoxemia (SpO2 <92%), incapacidad de tolerar vía oral o falla a tratamiento ambulatorio -> Internación",
+      "Shock séptico con vasopresores o insuficiencia respiratoria con necesidad de VM -> Ingreso inmediato a UCI (criterios mayores ATS/IDSA)"
+    ],
+    "follow_up_and_monitoring": "Reevaluación clínica obligatoria a las 48–72 h en ambulatorio; en internados control diario de signos de estabilidad clínica para paso precoz IV→VO y desescalada según cultivos."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cap_outpatient_adult",
+      "scenario_label": "NAC Ambulatoria en Adultos (CURB-65 0–1)",
+      "care_settings": ["outpatient", "emergency"],
+      "patient_population": "Adultos con NAC leve manejados en forma ambulatoria",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cap_out_1L_doxycycline",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Ambulatoria Segura con Estatinas/QTc: Doxiciclina VO (o Amoxicilina + Doxiciclina si comorbilidades)",
+          "selection_criteria": "Recomendada en ambulatorios sanos (ATS/IDSA 2019) y en combinación con betalactámico en pacientes con comorbilidades. Preferida sobre Claritromicina cuando el paciente toma Simvastatina/Atorvastatina, tiene QTc prolongado o en zonas con resistencia de S. pneumoniae a macrólidos >=25%.",
+          "non_pharmacological_measures": [
+            "Hidratación oral, antipiréticos (Paracetamol si fiebre/dolor), reposo relativo y pautas claras de alarma",
+            "Separar Doxiciclina >=2 h de suplementos de Ca2+/Fe2+/Mg2+ (quelación GI)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_IDSA_CAP_2019",
+              "recommendation_class": "Conditional (healthy) / Strong (with beta-lactam in comorbidities)",
+              "evidence_level": "Low to Moderate",
+              "section_or_note": "Alternativa de 1.ª línea sin inhibición CYP3A4 ni prolongación del QTc."
+            },
+            {
+              "guideline_id": "ALAT_SADI_NAC_LATAM",
+              "recommendation_class": "Strong (combined with amoxicillin/amox-clav in comorbidities)",
+              "evidence_level": "Moderate",
+              "section_or_note": "En LATAM priorizar Amoxicilina 1 g c/8 h como base antineumocócica y sumar Doxiciclina cuando se cubre atípicos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina",
+              "inn_en": "doxycycline",
+              "drug_class": "Antibiótico tetraciclina",
+              "rxcui": "3640",
+              "atc": ["J01AA02"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 h (200 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "200 mg/día",
+                "duration": { "min_days": 5, "max_days": 7, "label": "5 días (si estabilidad clínica >=48 h)" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "No requiere ajuste renal (excreción biliar/fecal predominante).",
+                  "hepatic": "Precaución en hepatopatía severa; sin ajuste estándar en leve-moderada.",
+                  "elderly_frail": "Seguro en adultos mayores; vigilar adherencia al espaciamiento con calcio/antiácidos.",
+                  "pregnancy_lactation": "Evitar en embarazo (2.º y 3.er trimestre: tinción dentaria/ósea fetal); preferir betalactámico ± azitromicina."
+                },
+                "administration_notes": "Ingerir con vaso lleno de agua y no recostarse durante 30 min (prevención de esofagitis). Separar >=2 h de carbonato de calcio/hierro.",
+                "tdm_target": null,
+                "monitoring_parameters": ["Estabilidad clínica a las 48–72 h", "Fotosensibilidad / síntomas esofágicos", "Espaciamiento con cationes"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "cap_atypical",
+                  "indication_criticality": 72.0,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Libre de inhibición CYP3A4 y de QTc. Regla espaciable abs_cation_chelation con calcium_carbonate."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cap_out_1L_clarithromycin",
+          "line_kind": "1L_alternative",
+          "line_rank": 2,
+          "line_label": "1.ª Línea Alternativa (solo si resistencia <25% y SIN interacciones CYP3A4/QTc): Claritromicina VO",
+          "selection_criteria": "Solo en áreas con resistencia local de S. pneumoniae a macrólidos <25% y tras confirmar en PASCAL Concomitant ausencia de Simvastatina, sustratos críticos CYP3A4 y QTc prolongado.",
+          "non_pharmacological_measures": [
+            "Revisar estrictamente estatinas, anticoagulantes DOAC y fármacos QT_KNOWN antes de prescribir"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_IDSA_CAP_2019",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Moderate",
+              "section_or_note": "Restringida a resistencia local a macrólidos <25%; preferir Doxiciclina o Amoxicilina ante polimedicación."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Claritromicina",
+              "inn_en": "clarithromycin",
+              "drug_class": "Antibiótico macrólido (inhibidor potente MBI CYP3A4 + P-gp + OATP1B1)",
+              "rxcui": "21212",
+              "atc": ["J01FA09"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO cada 12 h (1000 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "1000 mg/día",
+                "duration": { "min_days": 5, "max_days": 7, "label": "5 días si estabilidad clínica >=48 h" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "CrCl <30 mL/min: reducir dosis al 50% (250 mg c/12 h o 500 mg c/24 h).",
+                  "hepatic": "Precaución en hepatopatía severa concomitante con insuficiencia renal.",
+                  "elderly_frail": "Alto riesgo de interacciones graves (rabdomiólisis con estatinas, hipotensión con amlodipino, QTc).",
+                  "pregnancy_lactation": "Evitar en embarazo (preferir Azitromicina si se requiere macrólido)."
+                },
+                "administration_notes": "Chequeo obligatorio en PASCAL Concomitant: inhibición MBI CYP3A4 persiste días tras suspender.",
+                "tdm_target": null,
+                "monitoring_parameters": ["ECG (QTc) si factores de riesgo", "Mialgias si estatina", "Respuesta a 48–72 h"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "clarithromycin",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "cap_atypical",
+                  "indication_criticality": 72.0,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Guardrail duro GR_SIMVASTATIN_STRONG_3A4 + QT_KNOWN + inhibición MBI CYP3A4/P-gp/OATP1B1 (multiplica exposición de Simvastatina/Atorvastatina/Apixabán/Amlodipino)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cap_out_2L_levofloxacin",
+          "line_kind": "2L_salvage",
+          "line_rank": 3,
+          "line_label": "Alternativa Comorbilidades / Alergia grave a Betalactámicos: Levofloxacino VO",
+          "selection_criteria": "Monoterapia respiratoria en pacientes con comorbilidades (EPOC, IC, diabetes, ERC) o alergia anafiláctica a penicilinas/cefalosporinas. Reservar para casos indicados por alertas de clase (tendinopatía, QTc, delirium en ancianos, disección aórtica).",
+          "non_pharmacological_measures": [
+            "Separar >=2 horas de cationes polivalentes (Ca2+, Mg2+, Fe2+, antiácidos)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_IDSA_CAP_2019",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Monoterapia fluoroquinolona respiratoria en comórbidos o sala general no grave."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levofloxacino",
+              "inn_en": "levofloxacin",
+              "drug_class": "Fluoroquinolona respiratoria",
+              "rxcui": "82122",
+              "atc": ["J01MA12"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "750 mg VO o IV cada 24 h",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "750 mg/día",
+                "duration": { "min_days": 5, "max_days": 5, "label": "5 días (esquema de alta dosis)" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "CrCl 20–49 mL/min: 750 mg c/48 h. CrCl 10–19 o HD: 750 mg inicial luego 500 mg c/48 h.",
+                  "hepatic": "No requiere ajuste hepático.",
+                  "elderly_frail": "Riesgo elevado de delirium, disglucemia, rotura tendinosa y QTc prolongado.",
+                  "pregnancy_lactation": "Evitar en embarazo y lactancia."
+                },
+                "administration_notes": "Biodisponibilidad oral ~99% (equivalente a IV); evitar quelación con calcio/nutrición enteral.",
+                "tdm_target": null,
+                "monitoring_parameters": ["TFG", "QTc", "Glucemia en diabéticos", "Estado mental en ancianos"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "levofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 750.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "cap_comorbid",
+                  "indication_criticality": 78.0,
+                  "relapse_daily_hazard": 0.025
+                },
+                "interaction_watch_notes": "QT_KNOWN (sinergia QTc con amiodarona/ondansetrón/voriconazol) + quelación Ca2+ (abs_cation_chelation) + excreción 85% renal."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "cap_severe_icu_mdr_risk",
+      "scenario_label": "NAC Grave en UCI con Sospecha de P. aeruginosa y/o MRSA (CURB-65 >=3 / Shock)",
+      "care_settings": ["icu"],
+      "patient_population": "Adultos críticos con NAC grave y factores validados de riesgo para Pseudomonas aeruginosa y MRSA",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cap_icu_1L_meropenem_linezolid",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea UCI con Riesgo Pseudomonas + MRSA: Meropenem IV (infusión extendida) + Linezolid IV (verificar ISRS/Valproato)",
+          "selection_criteria": "Indicado en NAC grave UCI con antecedente de aislamiento o internación + antibióticos IV últimos 90 días y sospecha MRSA. Desescalar a las 48 h según cultivos y PCR nasal MRSA. EVITAR Linezolid si ISRS/IRSN; EVITAR Meropenem si Valproato.",
+          "non_pharmacological_measures": [
+            "Hemocultivos x2, cultivo de aspirado traqueal/LBA y PCR nasal MRSA ANTES o sin retrasar >1 h el antibiótico",
+            "Soporte ventilatorio protector, reanimación hemodinámica y valorar hidrocortisona 200 mg/d en shock séptico (ERS/ESCMID 2023)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_IDSA_CAP_2019",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cobertura antipseudomónica + anti-MRSA únicamente cuando existen factores de riesgo validados, con desescalada obligatoria a las 48 h."
+            },
+            {
+              "guideline_id": "ERS_ESCMID_SCAP_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Optimización PK/PD (infusión extendida de betalactámicos) en pacientes críticos con sepsis/ARC."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem",
+              "inn_en": "meropenem",
+              "drug_class": "Antibiótico carbapenémico antipseudomónico (betalactámico hidrofílico)",
+              "rxcui": "29561",
+              "atc": ["J01DH02"],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV en 30 min (primera dosis inmediata en sepsis)",
+                "maintenance_dose": "1000 mg IV cada 8 h en infusión extendida de 3 horas (3000 mg/día; considerar 2000 mg c/8 h si ARC/sepsis severa)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas en infusión extendida (3 h)",
+                "dosing_interval_days": 0.333,
+                "max_daily_dose_text": "6000 mg/día (meningitis/ARC/MIC elevada)",
+                "duration": { "min_days": 5, "max_days": 7, "label": "Reevaluar desescalada a 48 h; 7 días si P. aeruginosa confirmada" },
+                "titration_schedule": "Ajustar según TFG real, presencia de ARC (GFR >130) o CRRT.",
+                "adjustments": {
+                  "renal": "CrCl 26–50: 1 g c/12 h; CrCl 10–25: 500 mg c/12 h; CRRT estándar: 1 g c/8–12 h en infusión extendida; ARC (>130): 2 g c/8 h infusión extendida.",
+                  "hepatic": "No requiere ajuste hepático.",
+                  "elderly_frail": "Vigilar neurotoxicidad/convulsiones si sobredosificación en ERC.",
+                  "pregnancy_lactation": "Aceptable en infección grave que compromete la vida."
+                },
+                "administration_notes": "CONTRAINDICADO con Ácido Valproico (desploma niveles séricos >65% en <48 h).",
+                "tdm_target": "100% fT > MIC (idealmente 100% fT > 4×MIC en UCI)",
+                "monitoring_parameters": ["TFG / ARC / CRRT", "Signos neurológicos (convulsiones)", "Cultivos para desescalada 48 h"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": true,
+                  "indication": "cap_icu_pseudomonas",
+                  "indication_criticality": 96.0,
+                  "relapse_daily_hazard": 0.045
+                },
+                "interaction_watch_notes": "Infusión extendida protege fT>MIC en sepsis/ARC (DALI study). Guardrail duro GR_CARBAPENEM_VALPROATE."
+              }
+            },
+            {
+              "drug_name_es": "Linezolid",
+              "inn_en": "linezolid",
+              "drug_class": "Antibiótico oxazolidinona anti-MRSA (IMAO reversible)",
+              "rxcui": "190376",
+              "atc": ["J01XX08"],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV o VO cada 12 h (1200 mg/día)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "1200 mg/día",
+                "duration": { "min_days": 5, "max_days": 7, "label": "Suspender a las 48 h si cultivos/PCR MRSA negativos; 7 días si MRSA confirmado" },
+                "titration_schedule": null,
+                "adjustments": {
+                  "renal": "No requiere ajuste formal, aunque en ERC grave se acumulan metabolitos aumentando riesgo de trombocitopenia.",
+                  "hepatic": "Precaución en cirrosis Child-Pugh C (mayor riesgo de trombocitopenia y acidosis láctica).",
+                  "elderly_frail": "Vigilar plaquetas semanalmente y revisar todos los serotoninérgicos.",
+                  "pregnancy_lactation": "Usar solo si no hay alternativa (preferir Vancomicina en embarazo)."
+                },
+                "administration_notes": "Alta penetración en fluido epitelial pulmonar y sin nefrotoxicidad; CONTRAINDICADO con ISRS/IRSN (Paroxetina/Venlafaxina).",
+                "tdm_target": null,
+                "monitoring_parameters": ["Plaquetas/hemograma semanal", "Lactato sérico si cursos >14 d", "Signos de síndrome serotoninérgico"]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "dose_mg_per_kg_day": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "cap_icu_mrsa",
+                  "indication_criticality": 92.0,
+                  "relapse_daily_hazard": 0.035
+                },
+                "interaction_watch_notes": "Guardrail duro GR_LINEZOLID_SSRI + syn_maoi_serotonergic con ISRS/IRSN/Fentanilo + dominios MYELO y LACTIC."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CAP_SIMVASTATIN_CLARITHROMYCIN",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": ["simvastatin"],
+      "trigger_atc_prefixes": ["C10AA01"],
+      "trigger_rx_tags": ["SIMVASTATIN_SENSITIVE_3A4"],
+      "message": "En pacientes tratados con Simvastatina, NO prescribir Claritromicina para NAC (GR_SIMVASTATIN_STRONG_3A4: riesgo extremo de rabdomiólisis); elegir Doxiciclina o Amoxicilina.",
+      "guideline_ref": "ATS_IDSA_CAP_2019"
+    },
+    {
+      "id": "DXGR_CAP_VALPROATE_MEROPENEM",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": ["valproate"],
+      "trigger_atc_prefixes": ["N03AG01"],
+      "trigger_rx_tags": ["VALPROATE"],
+      "message": "En pacientes epilépticos bajo Ácido Valproico con NAC grave en UCI, evitar Meropenem (GR_CARBAPENEM_VALPROATE) y elegir Piperacilina/Tazobactam o Cefepima.",
+      "guideline_ref": "ERS_ESCMID_SCAP_2023"
+    },
+    {
+      "id": "DXGR_CAP_SSRI_LINEZOLID",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": ["paroxetine", "venlafaxine"],
+      "trigger_atc_prefixes": ["N06AB", "N06AX16"],
+      "trigger_rx_tags": ["SSRI_OR_SNRI"],
+      "message": "En pacientes tratados con ISRS/IRSN que requieren cobertura MRSA por NAC grave en UCI, evitar Linezolid (GR_LINEZOLID_SSRI) y elegir Vancomicina IV con monitoreo AUC/MIC.",
+      "guideline_ref": "ATS_IDSA_CAP_2019"
+    }
+  ],
+  "provenance": [
+    { "type": "GUIDELINE", "id": "ATS_IDSA_CAP_2019" },
+    { "type": "GUIDELINE", "id": "ERS_ESCMID_SCAP_2023" },
+    { "type": "GUIDELINE", "id": "ALAT_SADI_NAC_LATAM" },
+    { "type": "PMID", "id": "24476926", "note": "Roberts et al. DALI Study CID 2014 (betalactámicos en UCI/ARC)" },
+    { "type": "ICD11", "id": "CA40.0" }
+  ]
+}
