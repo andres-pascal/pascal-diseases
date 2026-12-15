@@ -1,6 +1,6 @@
 {
-  "syndromes_version": "2.0.0-seed",
-  "last_updated": "2026-12-14",
+  "syndromes_version": "2.4.0-ola1a",
+  "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
       "syndrome_id": "acute_dyspnea_adult",
@@ -110,6 +110,174 @@
           "kind": "test",
           "disease_targets": {
             "invasive_pulmonary_aspergillosis": "bal_galactomannan"
+          }
+        }
+      ]
+    },
+    "acute_focal_neurologic_deficit": {
+      "syndrome_id": "acute_focal_neurologic_deficit",
+      "name_es": "Código ACV: Déficit Neurológico Focal Agudo (Isquemia vs Hemorragia)",
+      "description_es": "Panel sindrómico mutuamente excluyente para déficit focal agudo: evalúa ACV isquémico vs Hemorragia Intracerebral (HIC) mediante TC craneal STAT <=20 min y glucemia minuto 0.",
+      "care_settings": ["emergency", "ward", "icu"],
+      "candidate_disease_ids": [
+        "acute_ischemic_stroke",
+        "intracerebral_hemorrhage"
+      ],
+      "cant_miss_disease_ids": ["acute_ischemic_stroke", "intracerebral_hemorrhage"],
+      "other_causes_prior_weight": 0.20,
+      "mutually_exclusive_clusters": [
+        ["acute_ischemic_stroke", "intracerebral_hemorrhage"]
+      ],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_focal_neuro_weakness",
+          "label_es": "Hemiparesia súbita unilateral (FAST/Cincinnati)",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_ischemic_stroke": "sudden_unilateral_arm_leg_weakness",
+            "intracerebral_hemorrhage": "sudden_unilateral_arm_leg_weakness"
+          }
+        },
+        {
+          "concept_id": "concept_facial_droop",
+          "label_es": "Asimetría facial central aguda",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_ischemic_stroke": "acute_facial_droop",
+            "intracerebral_hemorrhage": "acute_facial_droop"
+          }
+        },
+        {
+          "concept_id": "concept_speech_deficit",
+          "label_es": "Afasia o disartria aguda",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_ischemic_stroke": "acute_aphasia_or_dysarthria",
+            "intracerebral_hemorrhage": "acute_aphasia_or_dysarthria"
+          }
+        }
+      ]
+    },
+    "acute_heart_failure_phenotype": {
+      "syndrome_id": "acute_heart_failure_phenotype",
+      "name_es": "Fenotipado de Insuficiencia Cardíaca (IC-FEr <=40% vs IC-FEp >=50%)",
+      "description_es": "Panel mutuamente excluyente por fracción de eyección ventricular izquierda: integra congestión y NT-proBNP compartidos y separa ambos fenotipos mediante ecocardiograma transtorácico.",
+      "care_settings": ["outpatient", "emergency", "ward", "icu"],
+      "candidate_disease_ids": [
+        "heart_failure_reduced_ef",
+        "heart_failure_preserved_ef"
+      ],
+      "cant_miss_disease_ids": ["heart_failure_reduced_ef", "heart_failure_preserved_ef"],
+      "other_causes_prior_weight": 0.20,
+      "mutually_exclusive_clusters": [
+        ["heart_failure_reduced_ef", "heart_failure_preserved_ef"]
+      ],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_orthopnea",
+          "label_es": "Ortopnea",
+          "kind": "finding",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "orthopnea",
+            "heart_failure_preserved_ef": "orthopnea"
+          }
+        },
+        {
+          "concept_id": "concept_elevated_jvp",
+          "label_es": "Ingurgitación yugular / reflujo hepatoyugular",
+          "kind": "finding",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "elevated_jvp_hepatojugular",
+            "heart_failure_preserved_ef": "elevated_jvp_hepatojugular"
+          }
+        },
+        {
+          "concept_id": "nt_probnp",
+          "label_es": "NT-proBNP sérico",
+          "kind": "test",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "nt_probnp",
+            "heart_failure_preserved_ef": "nt_probnp"
+          }
+        }
+      ]
+    },
+    "depressive_mood_spectrum": {
+      "syndrome_id": "depressive_mood_spectrum",
+      "name_es": "Espectro Afectivo Depresivo (TDM Unipolar vs Trastorno Bipolar)",
+      "description_es": "Panel mutuamente excluyente: ante ánimo deprimido e ideación suicida exige investigar historia de manía/hipomanía (MDQ + entrevista DSM-5-TR) antes de indicar antidepresivos en monoterapia.",
+      "care_settings": ["outpatient", "emergency", "ward"],
+      "candidate_disease_ids": [
+        "major_depressive_disorder",
+        "bipolar_disorder"
+      ],
+      "cant_miss_disease_ids": ["bipolar_disorder", "major_depressive_disorder"],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [
+        ["major_depressive_disorder", "bipolar_disorder"]
+      ],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_depressed_mood",
+          "label_es": "Ánimo deprimido persistente (>=2 semanas)",
+          "kind": "finding",
+          "disease_targets": {
+            "major_depressive_disorder": "depressed_mood_2w",
+            "bipolar_disorder": "depressed_mood_2w"
+          }
+        },
+        {
+          "concept_id": "concept_suicidal_ideation",
+          "label_es": "Ideación suicida o plan estructurado",
+          "kind": "finding",
+          "disease_targets": {
+            "major_depressive_disorder": "suicidal_ideation_or_plan",
+            "bipolar_disorder": "suicidal_ideation_or_plan"
+          }
+        }
+      ]
+    },
+    "acute_copd_cardiopulmonary_overlap": {
+      "syndrome_id": "acute_copd_cardiopulmonary_overlap",
+      "name_es": "Disnea Cardiopulmonar Mixta (EAEPOC + NAC + IC-FEp/IC-FEr + TEP)",
+      "description_es": "Evalúa exacerbación de EPOC junto con sus grandes imitadores y condiciones frecuentemente coexistentes (neumonía, insuficiencia cardíaca y tromboembolismo pulmonar).",
+      "care_settings": ["emergency", "ward", "icu"],
+      "candidate_disease_ids": [
+        "copd_acute_exacerbation",
+        "community_acquired_pneumonia",
+        "heart_failure_preserved_ef",
+        "heart_failure_reduced_ef",
+        "pulmonary_embolism"
+      ],
+      "cant_miss_disease_ids": ["pulmonary_embolism", "copd_acute_exacerbation"],
+      "other_causes_prior_weight": 0.20,
+      "mutually_exclusive_clusters": [
+        ["heart_failure_reduced_ef", "heart_failure_preserved_ef"]
+      ],
+      "coexistence_pairs": [
+        {
+          "diseases": ["copd_acute_exacerbation", "community_acquired_pneumonia"],
+          "clinical_note_es": "Frecuente coexistencia: una neumonía puede desencadenar EAEPOC grave y cambia el esquema antimicrobiano (cobertura neumónica completa)."
+        },
+        {
+          "diseases": ["copd_acute_exacerbation", "heart_failure_preserved_ef"],
+          "clinical_note_es": "Coexistencia cardiopulmonar muy frecuente en adultos mayores: tratar broncoespasmo/VNI sin descuidar congestión y vigilar corticoides + retención hidrosalina."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_hypoxemia",
+          "label_es": "Hipoxemia aguda (SpO2 <90–92%)",
+          "kind": "finding",
+          "disease_targets": {
+            "copd_acute_exacerbation": "hypoxemia_spo2_lt_92",
+            "community_acquired_pneumonia": "hypoxemia_spo2_lt_92",
+            "heart_failure_preserved_ef": "acute_hypoxemia_spo2_lt_90",
+            "heart_failure_reduced_ef": "acute_hypoxemia_spo2_lt_90",
+            "pulmonary_embolism": "hypoxemia_spo2_lt_92"
           }
         }
       ]

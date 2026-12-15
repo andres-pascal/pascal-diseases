@@ -1,6 +1,6 @@
 // Auto-generated from packages/core/src/cube_seed_v2.json
 const cube = {
-  "cube_version": "2.3.0-ola1a1",
+  "cube_version": "2.4.0-ola1a",
   "schema_version": "2.0.0",
   "pascal_rx_contract_version": "2.1.0",
   "last_reviewed_at": "2026-12-15",
@@ -530,6 +530,97 @@ const cube = {
         "next_review_due": "2028-12-15",
         "superseded_by": null,
         "notes": "Actualiza criterios diagnósticos 2024 de CAD (glucosa >=200 mg/dL o antecedente de diabetes incluyendo CAD euglucémica por iSGLT2, beta-hidroxibutirato >=3.0 mmol/L, pH <7.30 o HCO3 <18 mEq/L) y protocolo seguro de reposición de K+ antes de insulina."
+      },
+      "AHA_ASA_AIS_2019": {
+        "guideline_id": "AHA_ASA_AIS_2019",
+        "document_type": "cpg",
+        "clinical_domains": [
+          "diagnosis",
+          "criteria",
+          "treatment",
+          "monitoring"
+        ],
+        "title": "Guidelines for the Early Management of Patients With Acute Ischemic Stroke: 2019 Update to the 2018 Guidelines",
+        "organization": "AHA / ASA",
+        "year": 2019,
+        "region_scope": "international",
+        "evidence_system": "AHA_ACC",
+        "status": "active",
+        "review_cycle_months": 48,
+        "url_or_doi": "https://doi.org/10.1161/STR.0000000000000211",
+        "doi": "10.1161/STR.0000000000000211",
+        "last_verified_date": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "superseded_by": null,
+        "notes": "Guía troncal para ACV isquémico agudo: glucemia capilar minuto 0, TC craneal sin contraste <=20 min para excluir hemorragia, trombólisis IV <=4.5 h, trombectomía mecánica hasta 24 h en oclusión de gran vaso y prevención secundaria."
+      },
+      "AHA_ASA_ICH_2022": {
+        "guideline_id": "AHA_ASA_ICH_2022",
+        "document_type": "cpg",
+        "clinical_domains": [
+          "diagnosis",
+          "criteria",
+          "treatment",
+          "monitoring"
+        ],
+        "title": "2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage",
+        "organization": "AHA / ASA",
+        "year": 2022,
+        "region_scope": "international",
+        "evidence_system": "AHA_ACC",
+        "status": "active",
+        "review_cycle_months": 48,
+        "url_or_doi": "https://doi.org/10.1161/STR.0000000000000407",
+        "doi": "10.1161/STR.0000000000000407",
+        "last_verified_date": "2026-12-15",
+        "next_review_due": "2028-12-15",
+        "superseded_by": null,
+        "notes": "Confirmación obligatoria por TC craneal sin contraste, reversión inmediata de anticoagulación, control suave y sostenido de PAS objetivo ~140 mmHg (evitar descenso >70 mmHg en 1 h) y contraindicación de profilaxis anticonvulsiva rutinaria con fenitoína."
+      },
+      "GOLD_COPD_2023_2024": {
+        "guideline_id": "GOLD_COPD_2023_2024",
+        "document_type": "cpg",
+        "clinical_domains": [
+          "diagnosis",
+          "criteria",
+          "treatment",
+          "monitoring"
+        ],
+        "title": "Global Initiative for Chronic Obstructive Lung Disease (GOLD) Report: Executive Summary",
+        "organization": "GOLD",
+        "year": 2023,
+        "region_scope": "international",
+        "evidence_system": "GOLD_EVIDENCE",
+        "status": "active",
+        "review_cycle_months": 24,
+        "url_or_doi": "https://doi.org/10.1183/13993003.00239-2023",
+        "doi": "10.1183/13993003.00239-2023",
+        "last_verified_date": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "superseded_by": null,
+        "notes": "Estándar internacional de EPOC y exacerbación aguda (EAEPOC): O2 titulado a SpO2 88-92%, SABA/SAMA, prednisona 40 mg/d x 5 días, antibiótico si esputo purulento o VNI, y ventilación no invasiva en acidosis respiratoria (pH <=7.35, PaCO2 >=45 mmHg)."
+      },
+      "CANMAT_ISBD_BIPOLAR_2018": {
+        "guideline_id": "CANMAT_ISBD_BIPOLAR_2018",
+        "document_type": "cpg",
+        "clinical_domains": [
+          "diagnosis",
+          "treatment",
+          "monitoring"
+        ],
+        "title": "Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 Guidelines for the Management of Patients With Bipolar Disorder",
+        "organization": "CANMAT / ISBD",
+        "year": 2018,
+        "region_scope": "international",
+        "evidence_system": "CANMAT",
+        "status": "active",
+        "review_cycle_months": 48,
+        "url_or_doi": "https://doi.org/10.1111/bdi.12609",
+        "doi": "10.1111/bdi.12609",
+        "last_verified_date": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "superseded_by": null,
+        "notes": "Guía internacional de referencia por líneas para manía aguda (litio, quetiapina, valproato), depresión bipolar (quetiapina, lurasidona, lamotrigina) y prohibición explícita de antidepresivos en monoterapia en Trastorno Bipolar I."
       }
     }
   },
@@ -693,6 +784,78 @@ const cube = {
         "pmid": "21307381",
         "verified_via": "pubmed_doi_verified",
         "extracted_metrics_note": "Sensibilidad 98.1% y especificidad 78.6% del beta-hidroxibutirato capilar bedside (>1.5 mmol/L) frente a 35.1% de especificidad de cetonas urinarias en triage de urgencias."
+      },
+      "Goldstein_JAMA_RCE_Stroke_2005": {
+        "citation_id": "Goldstein_JAMA_RCE_Stroke_2005",
+        "authors": "Goldstein LB, Simel DL",
+        "title": "Is This Patient Having a Stroke? (The Rational Clinical Examination)",
+        "journal": "JAMA",
+        "year": 2005,
+        "study_design": "meta_analysis_dta",
+        "doi": "10.1001/jama.293.19.2391",
+        "pmid": "15900010",
+        "verified_via": "pubmed_doi_verified",
+        "extracted_metrics_note": "Metaanálisis DTA de asimetría facial, caída del brazo (paresia braquial), disartria/afasia (escala Cincinnati/FAST) y déficit focal agudo en sospecha de ACV."
+      },
+      "Runchey_JAMA_RCE_ICH_2010": {
+        "citation_id": "Runchey_JAMA_RCE_ICH_2010",
+        "authors": "Runchey S, McGee S",
+        "title": "Does This Patient Have a Hemorrhagic Stroke? Clinical Findings Distinguishing Hemorrhagic Stroke From Ischemic Stroke",
+        "journal": "JAMA",
+        "year": 2010,
+        "study_design": "meta_analysis_dta",
+        "doi": "10.1001/jama.2010.754",
+        "pmid": "20530782",
+        "verified_via": "pubmed_doi_verified",
+        "extracted_metrics_note": "Metaanálisis DTA de coma, vómitos, cefalea intensa, rigidez nucal, PAS >220 mmHg y anticoagulación para distinguir HIC de ACV isquémico — confirmando que la neuroimagen sigue siendo obligatoria."
+      },
+      "Kidwell_JAMA_2004": {
+        "citation_id": "Kidwell_JAMA_2004",
+        "authors": "Kidwell CS, Chalela JA, Saver JL, Starkman S, Hill MD, Demchuk AM, et al.",
+        "title": "Comparison of MRI and CT for Detection of Acute Intracerebral Hemorrhage",
+        "journal": "JAMA",
+        "year": 2004,
+        "study_design": "cohort_study_dta",
+        "doi": "10.1001/jama.292.15.1823",
+        "pmid": "15494582",
+        "verified_via": "pubmed_doi_verified",
+        "extracted_metrics_note": "Precisión diagnóstica de TC craneal sin contraste (sensibilidad >95% en fase hiperaguda) y RM cerebral (DWI/GRE) en hemorragia intracerebral aguda y diferenciación frente a isquemia."
+      },
+      "Celli_Rome_COPD_AJRCCM_2021": {
+        "citation_id": "Celli_Rome_COPD_AJRCCM_2021",
+        "authors": "Celli BR, Fabbri LM, Aaron SD, Agusti A, Brook R, Criner GJ, et al.",
+        "title": "An Updated Definition and Severity Classification of Chronic Obstructive Pulmonary Disease Exacerbations: The Rome Proposal",
+        "journal": "American Journal of Respiratory and Critical Care Medicine",
+        "year": 2021,
+        "study_design": "definitional_consensus",
+        "doi": "10.1164/rccm.202108-1819PP",
+        "pmid": "34672740",
+        "verified_via": "pubmed_doi_verified",
+        "extracted_metrics_note": "Definición y graduación objetiva de severidad en EAEPOC (<14 días): disnea, FR >=24, FC >=95, PCR >=10 mg/L, SpO2 <92% y acidosis hipercápnica (PaCO2 >45, pH <7.35)."
+      },
+      "Reddy_H2FPEF_Circ_2018": {
+        "citation_id": "Reddy_H2FPEF_Circ_2018",
+        "authors": "Reddy YNV, Carter RE, Obokata M, Redfield MM, Borlaug BA",
+        "title": "A Simple, Evidence-Based Approach to Help Guide Diagnosis of Heart Failure With Preserved Ejection Fraction (H2FPEF Score)",
+        "journal": "Circulation",
+        "year": 2018,
+        "study_design": "cohort_study_dta",
+        "doi": "10.1161/CIRCULATIONAHA.118.034646",
+        "pmid": "30354188",
+        "verified_via": "pubmed_doi_verified",
+        "extracted_metrics_note": "Puntaje H2FPEF validado contra hemodinamia invasiva (obesidad, HTA >=2 fármacos, FA, PSAP >35 mmHg, edad >60, E/e' >9; AUC 0.84)."
+      },
+      "Hirschfeld_MDQ_AJP_2000": {
+        "citation_id": "Hirschfeld_MDQ_AJP_2000",
+        "authors": "Hirschfeld RMA, Williams JBW, Spitzer RL, Calabrese JR, Flynn L, Keck PE Jr, et al.",
+        "title": "Development and Validation of a Screening Instrument for Bipolar Spectrum Disorder: The Mood Disorder Questionnaire",
+        "journal": "American Journal of Psychiatry",
+        "year": 2000,
+        "study_design": "cohort_study_dta",
+        "doi": "10.1176/appi.ajp.157.11.1873",
+        "pmid": "11058490",
+        "verified_via": "pubmed_doi_verified",
+        "extracted_metrics_note": "Validación DTA del cuestionario MDQ (sensibilidad ~73%, especificidad ~90% para tamizaje de espectro bipolar previo a entrevista estructurada)."
       }
     }
   },
@@ -1652,6 +1815,40 @@ const cube = {
           ],
           "safety_scope": "pd_class_verified",
           "provenance_ref": "ADA_EASD_JBDS_DKA_2024"
+        },
+        {
+          "rule_id": "ATC_LITHIUM",
+          "atc_prefix": "N05AN01",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "LITHIUM_NTI",
+            "NTI_TDM",
+            "MOOD_STABILIZER"
+          ],
+          "safety_scope": "pk_class_sentinel",
+          "provenance_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "rule_id": "ATC_PREDNISONE_METHYLPRED",
+          "atc_prefix": "H02AB",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "SYSTEMIC_CORTICOSTEROID",
+            "HYPERGLYCEMIC"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "GOLD_COPD_2023_2024"
+        },
+        {
+          "rule_id": "ATC_NONSELECTIVE_BB",
+          "atc_prefix": "C07AA",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "NONSELECTIVE_BETA_BLOCKER",
+            "BRONCHOSPASM_RISK"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "GOLD_COPD_2023_2024"
         }
       ],
       "class_guardrails": [
@@ -1765,6 +1962,36 @@ const cube = {
           ],
           "message": "Insulina IV + diurético de asa (Tier-2 clase ATC): riesgo aditivo de hipokalemia severa y arritmias durante el tratamiento de CAD; medir K+ cada 2 h y reponer agresivamente.",
           "guideline_ref": "ADA_EASD_JBDS_DKA_2024"
+        },
+        {
+          "id": "GR_CLASS_LITHIUM_NSAID_TOXICITY",
+          "severity": "AVOID",
+          "required_tags": [
+            "LITHIUM_NTI",
+            "NSAID"
+          ],
+          "message": "Litio + AINE (Tier-2 clase ATC): los AINEs reducen el aclaramiento renal de litio hasta 25-60%, precipitando intoxicación lítica grave (temblor, ataxia, encefalopatía, AKI). Usar paracetamol.",
+          "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "id": "GR_CLASS_LITHIUM_LOOP_DIURETIC_TOXICITY",
+          "severity": "CAUTION_MONITOR",
+          "required_tags": [
+            "LITHIUM_NTI",
+            "LOOP_DIURETIC"
+          ],
+          "message": "Litio + diurético de asa (Tier-2 clase ATC): la depleción de sodio/volumen eleva la litemia; monitorizar litemia y función renal estrechamente.",
+          "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "id": "GR_CLASS_THROMBOLYTIC_DOAC_BLEED",
+          "severity": "CONTRAINDICATED",
+          "required_tags": [
+            "THROMBOLYTIC",
+            "DOAC"
+          ],
+          "message": "Trombolítico IV (Alteplasa/Tenecteplasa) + DOAC reciente (<48 h, Tier-2 clase ATC): alto riesgo de hemorragia intracerebral fatal; contraindicado salvo pruebas de coagulación/anti-Xa normales o reversión específica (AHA/ASA 2019).",
+          "guideline_ref": "AHA_ASA_AIS_2019"
         }
       ]
     }
@@ -1831,6 +2058,22 @@ const cube = {
           },
           "guideline_ref": "ESCMID_MENINGITIS_2016",
           "rationale_es": "Debido a cepas meníngeas de S. pneumoniae con sensibilidad disminuida a betalactámicos en LATAM, asociar vancomicina a ceftriaxona en esquema empírico inicial hasta disponer de CIM."
+        },
+        {
+          "override_id": "AR_COPD_BIOMASS_EXPOSURE_LATAM",
+          "disease_id": "copd_acute_exacerbation",
+          "scope": "epidemiologic_context",
+          "target_id": "copd_acute_exacerbation",
+          "guideline_ref": "GOLD_COPD_2023_2024",
+          "rationale_es": "En LATAM (estudio PLATINO / PUMA), hasta 25–35% de la EPOC ocurre en mujeres y zonas rurales por exposición crónica a humo de biomasa/leña sin tabaquismo: nunca descartar EPOC solo por ausencia de tabaco."
+        },
+        {
+          "override_id": "AR_AIS_TELE_STROKE_NETWORK",
+          "disease_id": "acute_ischemic_stroke",
+          "scope": "treatment_scenario",
+          "target_id": "ais_hyperacute_reperfusion",
+          "guideline_ref": "AHA_ASA_AIS_2019",
+          "rationale_es": "En centros de Argentina/LATAM sin neurólogo presencial 24/7, activar red de Tele-ACV tras realizar TC craneal sin contraste <=20 min para no perder la ventana de trombólisis IV <=4.5 h."
         }
       ]
     }
@@ -4150,6 +4393,2027 @@ const cube = {
         ]
       }
     },
+    "acute_ischemic_stroke": {
+      "id": "acute_ischemic_stroke",
+      "name_es": "Accidente Cerebrovascular Isquémico Agudo (ACV Isquémico)",
+      "name_en": "Acute Ischemic Stroke (AIS)",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "bayesian_probabilistic",
+      "last_reviewed_at": "2026-12-15",
+      "taxonomy": {
+        "icd11": {
+          "code": "8B11",
+          "title_es": "Accidente cerebrovascular isquémico cerebral",
+          "title_en": "Cerebral ischaemic stroke",
+          "chapter_code": "08",
+          "chapter_name_es": "Enfermedades del sistema nervioso",
+          "foundation_uri": "http://id.who.int/icd/entity/636274910"
+        },
+        "cross_maps": {
+          "icd10": [
+            "I63.9",
+            "I63.5",
+            "I63.4"
+          ],
+          "snomed_ct": [
+            "422504002"
+          ],
+          "mondo": [
+            "MONDO:0005051"
+          ],
+          "orpha": [],
+          "mesh": [
+            "D000083242"
+          ],
+          "dsm5_tr": []
+        },
+        "synonyms_es": [
+          "ACV isquémico",
+          "Ictus isquémico",
+          "Infarto cerebral agudo",
+          "Código ACV"
+        ],
+        "synonyms_en": [
+          "AIS",
+          "Acute ischemic stroke",
+          "Cerebral infarction"
+        ],
+        "specialties": [
+          "Neurología",
+          "Emergentología",
+          "Terapia Intensiva",
+          "Medicina Interna"
+        ],
+        "organ_systems": [
+          "Sistema Nervioso Central",
+          "Cardiovascular"
+        ],
+        "etiology_category": "cardiovascular_vascular",
+        "temporal_pattern": "hyperacute",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Déficit neurológico focal de instalación súbita producido por oclusión arterial cerebral (trombótica, cardioembólica o lacunar). El tiempo es cerebro (~1.9 millones de neuronas perdidas por minuto): la prioridad minuto-0 es descartar hipoglucemia (imitador reversible) y realizar TC craneal sin contraste en <=20 minutos para excluir hemorragia intracerebral y evaluar trombólisis IV (<=4.5 h) y trombectomía mecánica (hasta 24 h en oclusión de gran vaso).",
+        "fisiopatologia_esencial": "La interrupción del flujo sanguíneo cerebral crea un núcleo necrótico irreversible rodeado de una zona de penumbra isquémica funcionalmente silente pero viable si se restablece la perfusión mediante trombólisis IV o trombectomía endovascular.",
+        "epidemiologia_clave": "Representa ~80–85% de todos los accidentes cerebrovasculares; segunda causa mundial de muerte y primera de discapacidad adquirida en adultos.",
+        "factores_de_riesgo": [
+          "Hipertensión arterial crónica (principal factor modificable)",
+          "Fibrilación auricular no anticoagulada o cardiopatía embolígena",
+          "Diabetes mellitus, dislipidemia, tabaquismo y estenosis carotídea aterosclerótica",
+          "ACV o AIT previo, foramen oval permeable en jóvenes y estados protrombóticos"
+        ],
+        "contextos_atencion": [
+          "emergency",
+          "ward",
+          "icu"
+        ],
+        "perlas_clinicas": [
+          "La glucemia capilar minuto-0 es el único análisis que debe realizarse ANTES de activar trombólisis (la hipoglucemia puede simular exactamente una hemiparesia/afasia).",
+          "Una TC craneal sin contraste NORMAL en las primeras 3–6 horas NO descarta ACV isquémico: su rol primordial es EXCLUIR hemorragia intracerebral para habilitar reperfusión IV inmediata.",
+          "No descender bruscamente la presión arterial en ACV isquémico agudo salvo que PA >=185/110 mmHg en candidato a trombólisis IV (mantener <180/105) o >=220/120 mmHg sin reperfusión.",
+          "Verificar siempre uso de DOACs (apixabán/rivaroxabán) en las últimas 48 h en Concomitant Pascal: contraindican alteplasa IV salvo reversión o anti-Xa normal."
+        ],
+        "trampas_diagnosticas": [
+          "Confundir un ACV isquémico con una hemorragia intracerebral solo por la clínica: es clínicamente imposible excluir HIC sin TC/RM; jamás administrar trombolíticos ni aspirina sin neuroimagen previa.",
+          "Omitir el horario de 'última vez visto normal' (LKW): en ACV del despertar se requiere neuroimagen avanzada (RM DWI-FLAIR mismatch o TC perfusión) para evaluar reperfusión.",
+          "Retrasar la trombólisis IV esperando resultados de coagulograma en pacientes sin antecedentes de anticoagulación ni coagulopatía conocida."
+        ],
+        "diagnosticos_diferenciales": [
+          {
+            "disease_id": "intracerebral_hemorrhage",
+            "icd11_code": "8B00",
+            "name_es": "Hemorragia Intracerebral Espontánea (HIC — mutuamente excluyente en TC)",
+            "distinguishing_clue": "Hiperdensidad parenquimatosa inmediata en TC sin contraste; contraindicación absoluta de trombólisis y antiagregantes."
+          },
+          {
+            "disease_id": "convulsive_status_epilepticus",
+            "icd11_code": "8A62",
+            "name_es": "Parálisis posictal de Todd / Estatus Epiléptico",
+            "distinguishing_clue": "Antecedente de crisis motora previa con recuperación progresiva en horas; descartar hipoglucemia minuto 0."
+          },
+          {
+            "disease_id": "acute_bacterial_meningitis",
+            "icd11_code": "1D01.0",
+            "name_es": "Meningitis Bacteriana / Absceso Cerebral / Hipoglucemia",
+            "distinguishing_clue": "Fiebre con rigidez nucal o glucemia capilar <70 mg/dL con reversión tras dextrosa IV."
+          }
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "sudden_unilateral_arm_leg_weakness",
+          "name": "Hemiparesia o caída súbita de brazo/pierna unilateral (FAST / Cincinnati)",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001269",
+          "snomed_ct": "50582007",
+          "lr_pos": {
+            "low": 4.5,
+            "high": 8.0
+          },
+          "lr_neg": {
+            "low": 0.22,
+            "high": 0.38
+          },
+          "independence_group": "focal_motor_deficit",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+          "clinical_pearl": "Signo focal de mayor rendimiento junto con la asimetría facial en la escala de Cincinnati (JAMA RCE)."
+        },
+        {
+          "id": "acute_facial_droop",
+          "name": "Asimetría facial central aguda (paresia facial inferior unilateral)",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0010628",
+          "snomed_ct": "398979000",
+          "lr_pos": {
+            "low": 4.0,
+            "high": 7.5
+          },
+          "lr_neg": {
+            "low": 0.35,
+            "high": 0.55
+          },
+          "independence_group": "focal_motor_deficit",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+          "clinical_pearl": "Respeta la musculatura frontal (a diferencia de la parálisis facial periférica de Bell)."
+        },
+        {
+          "id": "acute_aphasia_or_dysarthria",
+          "name": "Afasia o disartria aguda de instalación súbita",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0002381",
+          "snomed_ct": "87486003",
+          "lr_pos": {
+            "low": 3.8,
+            "high": 7.0
+          },
+          "lr_neg": {
+            "low": 0.38,
+            "high": 0.58
+          },
+          "independence_group": "cortical_language",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+          "clinical_pearl": "La afasia cortical (Broca/Wernicke) es signo altamente específico de territorio de arteria cerebral media izquierda y sugiere oclusión proximal."
+        },
+        {
+          "id": "sudden_visual_field_cut_or_ataxia",
+          "name": "Hemianopsia homónima súbita, diplopía, vértigo central o ataxia aguda",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001123",
+          "snomed_ct": "77674003",
+          "lr_pos": {
+            "low": 2.8,
+            "high": 5.5
+          },
+          "lr_neg": {
+            "low": 0.65,
+            "high": 0.82
+          },
+          "independence_group": "posterior_circulation",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+          "clinical_pearl": "Clave para no pasar por alto infartos de circulación posterior (vertebrobasilar/cerebeloso), donde el NIHSS subestima la gravedad."
+        },
+        {
+          "id": "known_onset_or_last_known_well_lt_4_5h",
+          "name": "Inicio súbito confirmado ('última vez visto normal' <4.5 horas)",
+          "kind": "symptom",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": false,
+          "lr_pos": {
+            "low": 1.3,
+            "high": 1.9
+          },
+          "lr_neg": {
+            "low": 0.75,
+            "high": 0.92
+          },
+          "independence_group": "temporal_window",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "AHA_ASA_AIS_2019",
+          "clinical_pearl": "Define elegibilidad directa para trombólisis IV (ventana hasta 4.5 h; trombectomía mecánica hasta 24 h con imagen avanzada)."
+        },
+        {
+          "id": "acute_confusion",
+          "name": "Alteración aguda del sensorio o negligencia hemiespacial (GCS <15)",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001289",
+          "snomed_ct": "40917007",
+          "loinc_code": "9269-2",
+          "lr_pos": {
+            "low": 1.3,
+            "high": 2.1
+          },
+          "lr_neg": {
+            "low": 0.75,
+            "high": 0.92
+          },
+          "independence_group": "cns_arousal",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+          "clinical_pearl": "Si GCS <=8 evaluar protección inmediata de vía aérea y sospechar oclusión basilar o hemorragia intracerebral extensa."
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.02,
+        "treat_threshold": 0.72,
+        "is_time_critical_empiric": false,
+        "rationale": "Nunca iniciar trombolíticos ni aspirina empíricos antes de descartar hemorragia en TC craneal sin contraste (compuerta definitoria obligatoria)."
+      },
+      "pretest_priors_by_setting": {
+        "emergency": {
+          "low": 0.06,
+          "high": 0.14
+        },
+        "ward": {
+          "low": 0.03,
+          "high": 0.08
+        },
+        "icu": {
+          "low": 0.04,
+          "high": 0.1
+        }
+      },
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "emergency": 75.0,
+          "ward": 65.0,
+          "icu": 75.0
+        },
+        "fn_catastrophic_k": 5.0,
+        "fp_catastrophic_k": 2.5,
+        "delay_rate_per_hour_by_setting": {
+          "emergency": 1.4,
+          "ward": 0.9,
+          "icu": 1.4
+        },
+        "acute_instability_delay_rate_per_hour": 5.0,
+        "acute_instability_red_flag_ids": [
+          "sudden_unilateral_arm_leg_weakness",
+          "acute_aphasia_or_dysarthria",
+          "acute_confusion"
+        ],
+        "l_anchor_full_clu": 24.0,
+        "l_anchor_emp_clu": 20.0,
+        "default_tx_harm_full_clu": 12.0,
+        "default_tx_harm_emp_clu": 10.0,
+        "gamma_stop": 0.15
+      },
+      "definitional_gate": {
+        "criteria_id": "aha_ais_thrombolysis_readiness_criteria",
+        "required_item_ids": [
+          "noncontrast_ct_no_hemorrhage",
+          "capillary_glucose_hypoglycemia_excluded"
+        ],
+        "gold_standard_item_ids": [
+          "noncontrast_ct_no_hemorrhage"
+        ],
+        "blocking_message_es": "Compuerta de seguridad AHA/ASA 2019: obligatorio descartar hemorragia en TC craneal sin contraste (<=20 min) e hipoglucemia capilar (<70 mg/dL) antes de confirmar ACV isquémico y reperfundir."
+      },
+      "mandatory_stat_actions": [
+        {
+          "id": "ais_stat_glucose_and_ct_within_20min",
+          "name": "Código ACV STAT: Glucemia capilar minuto-0 + TC craneal sin contraste <=20 min + escala NIHSS + horario 'última vez visto normal'",
+          "category": "life_saving_stat",
+          "trigger_red_flag_ids": [
+            "sudden_unilateral_arm_leg_weakness",
+            "acute_facial_droop",
+            "acute_aphasia_or_dysarthria",
+            "sudden_visual_field_cut_or_ataxia"
+          ],
+          "reason_es": "Guía AHA/ASA 2019 Clase I: descartar hipoglucemia en minuto 0 y realizar TC craneal sin contraste inmediata para diferenciar isquemia vs hemorragia y cumplir puerta-aguja <=60 min.",
+          "turnaround_hours": 0.3,
+          "feeds_pascal_rx_labs": [
+            "platelets_k",
+            "gfr_ml_min"
+          ]
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "ct_head_noncontrast_stroke",
+          "name": "TC craneal sin contraste STAT (descarta hemorragia + signos tempranos de isquemia / ASPECTS)",
+          "category": "imaging",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Estudio obligatorio <=20 min que excluye hemorragia intracerebral (mutuamente excluyente) y habilita trombólisis IV.",
+          "expected_findings": "Ausencia de sangrado parenquimatoso; puede ser normal en fase hiperaguda o mostrar signo de arteria cerebral media hiperdensa / borramiento insular.",
+          "lr_pos": {
+            "low": 1.3,
+            "high": 4.2
+          },
+          "lr_neg": {
+            "low": 0.01,
+            "high": 0.05
+          },
+          "result_mode": "ordinal_strata",
+          "default_positive_stratum": "hyperdense_mca_or_early_ischemia",
+          "default_negative_stratum": "intracerebral_hemorrhage_detected",
+          "strata": [
+            {
+              "stratum_id": "intracerebral_hemorrhage_detected",
+              "label": "Hemorragia intracerebral visible en TC (EXCLUYE ACV isquémico — activar protocolo HIC)",
+              "sslr": {
+                "low": 0.01,
+                "high": 0.05
+              },
+              "p_given_disease": 0.01,
+              "p_given_no_disease": 0.4
+            },
+            {
+              "stratum_id": "normal_early_or_hypodense_no_bleed",
+              "label": "Sin hemorragia (TC normal hiperaguda o hipodensidad precoz compatible con isquemia)",
+              "sslr": {
+                "low": 1.1,
+                "high": 1.7
+              },
+              "p_given_disease": 0.69,
+              "p_given_no_disease": 0.52
+            },
+            {
+              "stratum_id": "hyperdense_mca_or_early_ischemia",
+              "label": "Sin hemorragia + signo de ACM hiperdensa o borramiento cortical/ASPECTS alterado",
+              "sslr": {
+                "low": 2.8,
+                "high": 5.5
+              },
+              "p_given_disease": 0.3,
+              "p_given_no_disease": 0.08
+            }
+          ],
+          "evidence_grade": "A",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "Kidwell_JAMA_2004",
+          "turnaround_hours": 0.35,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.3,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "acute_stroke_ct",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "AHA_ASA_AIS_2019"
+          ]
+        },
+        {
+          "id": "ct_angiography_head_neck_lvo",
+          "name": "Angio-TC de vasos intracraneales y cuello (detección de oclusión de gran vaso — candidato a trombectomía)",
+          "category": "imaging",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Confirmar oclusión de gran vaso (ACI, ACM M1/M2, basilar) para activar trombectomía mecánica (hasta 24 h) sin demorar la trombólisis IV.",
+          "expected_findings": "Stop abrupto arterial en circulación anterior o basilar y evaluación de circulación colateral.",
+          "sensitivity": {
+            "low": 0.8,
+            "high": 0.92
+          },
+          "specificity": {
+            "low": 0.92,
+            "high": 0.98
+          },
+          "lr_pos": {
+            "low": 12.0,
+            "high": 30.0
+          },
+          "lr_neg": {
+            "low": 0.09,
+            "high": 0.22
+          },
+          "result_mode": "binary",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "AHA_ASA_AIS_2019",
+          "turnaround_hours": 0.5,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.7,
+          "care_settings": [
+            "emergency",
+            "icu"
+          ],
+          "independence_group": "cerebral_angiography",
+          "axis_correlation_tier": "same_organ_system",
+          "guideline_refs": [
+            "AHA_ASA_AIS_2019"
+          ]
+        },
+        {
+          "id": "brain_mri_dwi_ischemia",
+          "name": "Resonancia magnética cerebral con difusión (RM-DWI / FLAIR)",
+          "category": "imaging",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Estándar de oro para confirmar isquemia aguda (especialmente fosa posterior/tronco y ACV del despertar con mismatch DWI-FLAIR).",
+          "expected_findings": "Restricción aguda en secuencia DWI con correlación ADC hipointensa y exclusión de sangrado en GRE/SWI.",
+          "sensitivity": {
+            "low": 0.88,
+            "high": 0.96
+          },
+          "specificity": {
+            "low": 0.95,
+            "high": 0.99
+          },
+          "lr_pos": {
+            "low": 22.0,
+            "high": 55.0
+          },
+          "lr_neg": {
+            "low": 0.05,
+            "high": 0.14
+          },
+          "result_mode": "binary",
+          "is_gold_standard": true,
+          "subsumes_ids": [
+            "ct_head_noncontrast_stroke"
+          ],
+          "evidence_grade": "A",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "Kidwell_JAMA_2004",
+          "turnaround_hours": 1.5,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.4,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "brain_mri_dwi",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "AHA_ASA_AIS_2019"
+          ]
+        },
+        {
+          "id": "ais_baseline_glucose_coag_platelets",
+          "name": "Batería basal Código ACV (glucemia capilar, plaquetas, RIN/KPTT, troponina, ECG 12d)",
+          "category": "laboratory",
+          "role": "baseline_before_rx",
+          "hypothesis_purpose": "Descartar hipoglucemia en minuto 0, confirmar plaquetas >=100.000/uL y detectar FA/IAM concomitante.",
+          "expected_findings": "Glucemia >70 mg/dL, plaquetas, coagulación (solo esperar antes de rtPA si toma anticoagulantes) y ritmo ECG.",
+          "lr_pos": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "lr_neg": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "result_mode": "binary",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "AHA_ASA_AIS_2019",
+          "turnaround_hours": 0.2,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "baseline_rx_safety",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "AHA_ASA_AIS_2019"
+          ],
+          "feeds_pascal_rx_labs": [
+            "platelets_k",
+            "gfr_ml_min",
+            "qtc_ms"
+          ]
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "aha_ais_thrombolysis_readiness_criteria",
+          "name": "Criterios de Seguridad Diagnóstica y Elegibilidad de Reperfusión (AHA/ASA 2019)",
+          "source_guideline_ref": "AHA_ASA_AIS_2019",
+          "criteria_type": "categorical_rules",
+          "summary": "Asegura exclusión obligatoria de hemorragia intracerebral en TC y de hipoglucemia imitadora antes de confirmar ACV isquémico y activar trombólisis IV.",
+          "items": [
+            {
+              "id": "noncontrast_ct_no_hemorrhage",
+              "label": "TC craneal sin contraste (o RM) EXCLUYE hemorragia intracerebral aguda",
+              "group": "mandatory_safety",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "test_state",
+                      "id": "ct_head_noncontrast_stroke",
+                      "values": [
+                        "normal_early_or_hypodense_no_bleed",
+                        "hyperdense_mca_or_early_ischemia",
+                        "positive"
+                      ]
+                    },
+                    {
+                      "op": "test_state",
+                      "id": "brain_mri_dwi_ischemia",
+                      "values": [
+                        "positive"
+                      ]
+                    }
+                  ]
+                },
+                "false_when": {
+                  "op": "test_state",
+                  "id": "ct_head_noncontrast_stroke",
+                  "values": [
+                    "intracerebral_hemorrhage_detected",
+                    "negative"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "capillary_glucose_hypoglycemia_excluded",
+              "label": "Glucemia capilar >=70 mg/dL (hipoglucemia imitadora descartada)",
+              "group": "mandatory_safety",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "vital",
+                  "field": "capillary_glucose_mg_dl",
+                  "compare": ">=",
+                  "value": 70
+                },
+                "false_when": {
+                  "op": "vital",
+                  "field": "capillary_glucose_mg_dl",
+                  "compare": "<",
+                  "value": 70
+                }
+              }
+            },
+            {
+              "id": "within_4_5h_and_no_doac_48h",
+              "label": "Ventana <=4.5 h desde última vez visto normal, PA <185/110 y sin DOAC <48 h",
+              "group": "reperfusion_window",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "known_onset_or_last_known_well_lt_4_5h",
+                  "state": "present"
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "AIS_REPERFUSION_CANDIDATE",
+              "label": "ACV Isquémico confirmado elegible para evaluación de trombólisis IV / trombectomía",
+              "required_item_ids": [
+                "noncontrast_ct_no_hemorrhage",
+                "capillary_glucose_hypoglycemia_excluded",
+                "within_4_5h_and_no_doac_48h"
+              ],
+              "clinical_action": "Administrar alteplasa IV (0.9 mg/kg) tras verificar ausencia de contraindicaciones y completar angio-TC para trombectomía mecánica si oclusión de gran vaso."
+            },
+            {
+              "classification": "AIS_CONFIRMED_NON_THROMBOLYSIS",
+              "label": "ACV Isquémico confirmado (fuera de ventana IV o no trombolizable)",
+              "required_item_ids": [
+                "noncontrast_ct_no_hemorrhage",
+                "capillary_glucose_hypoglycemia_excluded"
+              ],
+              "clinical_action": "Evaluar ventana extendida de trombectomía mecánica (<=24 h por angio-TC/perfusión), iniciar aspirina precoz y estatina de alta intensidad."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Infarto cerebral extenso con secuelas motoras/afásicas permanentes, edema cerebral maligno en días 2–5 y mortalidad de 15–25% a 30 días.",
+        "expected_course_treated": "La trombólisis IV precoz y la trombectomía mecánica en oclusión de gran vaso multiplican la probabilidad de independencia funcional (mRS 0–2 a 90 días).",
+        "response_milestones": [
+          {
+            "timeframe": "0–24 horas",
+            "expected_markers": "Estabilidad neurológica o descenso del NIHSS >=4 puntos; TC control a 24 h sin transformación hemorrágica antes de iniciar antiagregantes.",
+            "action_if_no_response": "Si deterioro agudo durante/tras rtPA, suspender infusión de inmediato, TC craneal urgente y activar protocolo de reversión de hemorragia post-trombólisis."
+          },
+          {
+            "timeframe": "2–7 días",
+            "expected_markers": "Estudio etiológico completo (Holter/ECG, ecocardiograma, Doppler vasos de cuello), prevención de disfagia/neumonía aspirativa y rehabilitación precoz.",
+            "action_if_no_response": "Vigilar edema cerebral maligno en infarto extenso de ACM (evaluar craniectomía descompresiva <=48 h)."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "ACV isquémico hiperagudo elegible para trombólisis IV (<=4.5 h)",
+          "Oclusión de gran vaso elegible para trombectomía mecánica (<=24 h)",
+          "ACV isquémico cardioembólico (FA) vs aterotrombótico / lacunar"
+        ],
+        "complications": [
+          {
+            "name": "Transformación hemorrágica sintomática",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Empeoramiento súbito del NIHSS >=4 puntos, cefalea intensa, vómitos o hipertensión aguda tras reperfusión."
+          },
+          {
+            "name": "Edema cerebral maligno y neumonía aspirativa por disfagia",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Deterioro del sensorio en días 2–5; obligatoriedad de tamizaje formal de deglución antes de cualquier vía oral."
+          }
+        ],
+        "prognosis": "Determinada por el puntaje NIHSS basal, rapidez de reperfusión, edad y volumen de infarto; la unidad de ACV reduce mortalidad y discapacidad ~20%.",
+        "escalation_or_hospitalization_criteria": [
+          "Todo ACV agudo requiere ingreso a Unidad de ACV o UCI neurocrítica",
+          "Post-trombólisis IV, trombectomía, NIHSS alto o deterioro de conciencia → monitoreo intensivo horario 24 h"
+        ],
+        "follow_up_and_monitoring": "Control neurológico y PA cada 15 min × 2 h post-rtPA, tamizaje de disfagia antes de medicamentos orales, profilaxis TVP mecánica (compresión neumática) y prevención secundaria intensiva (LDL <55–70 mg/dL, control PA, anticoagulación en FA)."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "ais_hyperacute_reperfusion",
+          "scenario_label": "ACV Isquémico Agudo — Reperfusión Hiperaguda y Prevención Secundaria (AHA/ASA 2019)",
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "patient_population": "Adultos con ACV isquémico confirmado tras exclusión obligatoria de hemorragia en TC",
+          "default_horizon_days": 90,
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "ais_1L_iv_thrombolysis_alteplase",
+              "line_kind": "1L_preferred",
+              "line_rank": 1,
+              "line_label": "1.ª Línea Hiperaguda (<=4.5 h sin contraindicaciones): Alteplasa (rtPA) IV",
+              "selection_criteria": "Déficit incapacitante <=4.5 h desde última vez visto normal, TC sin hemorragia, PA <185/110 mmHg y SIN uso de DOAC en las últimas 48 h.",
+              "non_pharmacological_measures": [
+                "Trombectomía mecánica urgente si angio-TC demuestra oclusión de gran vaso (no esperar respuesta a rtPA para activar hemodinamia)",
+                "Mantener PA <180/105 mmHg durante 24 h post-rtPA; NO administrar antiagregantes ni heparina durante 24 h hasta TC control",
+                "Prueba de deglución obligatoria antes de administrar cualquier fármaco o líquido por vía oral"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "AHA_ASA_AIS_2019",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level A",
+                  "section_or_note": "Alteplasa IV 0.9 mg/kg (máx 90 mg) recomendada en pacientes seleccionados <=3–4.5 h tras excluir hemorragia en TC."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Alteplasa (rtPA)",
+                  "inn_en": "alteplase",
+                  "drug_class": "Trombolítico fibrinolítico IV",
+                  "rxcui": "8410",
+                  "atc": [
+                    "B01AD02"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "10% de la dosis total (0.09 mg/kg) en bolo IV en 1 minuto",
+                    "maintenance_dose": "90% restante (0.81 mg/kg) en infusión IV continua durante 60 minutos (dosis total 0.9 mg/kg, máximo 90 mg)",
+                    "route": "iv",
+                    "frequency_label": "Infusión única de 60 minutos",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "90 mg dosis total máxima",
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 1,
+                      "label": "Dosis única hiperaguda"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Evaluar coagulopatía/RIN (>1.7 contraindica).",
+                      "elderly_frail": "Beneficio mantenido en >80 años dentro de ventana <=3–4.5 h.",
+                      "pregnancy_lactation": "Considerar en ACV incapacitante moderado-grave cuando beneficio supera riesgo."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "NIHSS y PA cada 15 min × 2 h, cada 30 min × 6 h",
+                      "TC craneal control a 24 h",
+                      "Revisión estricta de DOACs <48 h en Concomitant Pascal"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 63.0,
+                      "dose_mg_per_kg_day": 0.9,
+                      "route": "iv",
+                      "infusion_mode": "extended",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": true,
+                      "indication": "acute_ischemic_stroke_iv_thrombolysis",
+                      "indication_criticality": 100,
+                      "relapse_daily_hazard": 0.1
+                    },
+                    "interaction_watch_notes": "Protegida automáticamente por Matriz Tier-2 ATC (B01AD -> THROMBOLYTIC) frente a DOACs (<48 h)."
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "ais_1L_antiplatelet_high_intensity_statin",
+              "line_kind": "1L_alternative",
+              "line_rank": 2,
+              "line_label": "Prevención Secundaria Precoz (No trombolizable o >24 h post-rtPA): Aspirina + Atorvastatina 80 mg/d",
+              "selection_criteria": "Iniciar aspirina 160–325 mg en 24–48 h si no recibió trombólisis (o >24 h post-rtPA tras TC libre de sangrado) junto con estatina de alta intensidad.",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "AHA_ASA_AIS_2019",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level A",
+                  "section_or_note": "Aspirina precoz reduce recurrencia temprana; atorvastatina 80 mg/d reduce ACV recurrente (ensayo SPARCL)."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Atorvastatina",
+                  "inn_en": "atorvastatin",
+                  "drug_class": "Estatina de alta intensidad",
+                  "rxcui": "83367",
+                  "atc": [
+                    "C10AA05"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "80 mg VO cada 24 h (40 mg si intolerancia o adulto frágil)",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 365,
+                      "max_days": null,
+                      "label": "Indefinido (meta LDL <70 mg/dL)"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Contraindicada en hepatopatía activa.",
+                      "elderly_frail": "Valorar 40 mg/d.",
+                      "pregnancy_lactation": "Contraindicada."
+                    },
+                    "tdm_target": "LDL <70 mg/dL",
+                    "monitoring_parameters": [
+                      "Perfil lipídico",
+                      "Transaminasas",
+                      "Interacciones CYP3A4 en Concomitant Pascal"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "atorvastatin",
+                    "medication_order_template": {
+                      "daily_dose_mg": 80.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "ischemic_stroke_secondary_prevention",
+                      "indication_criticality": 85,
+                      "relapse_daily_hazard": 0.015
+                    }
+                  }
+                },
+                {
+                  "drug_name_es": "Ácido acetilsalicílico (Aspirina)",
+                  "inn_en": "aspirin",
+                  "drug_class": "Antiagregante plaquetario",
+                  "rxcui": "1191",
+                  "atc": [
+                    "B01AC06"
+                  ],
+                  "role_in_regimen": "combination_partner",
+                  "posology": {
+                    "loading_dose": "160–325 mg VO (o sonda enteral si disfagia) dentro de 24–48 h (diferir 24 h si recibió rtPA)",
+                    "maintenance_dose": "100 mg VO cada 24 h",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 365,
+                      "max_days": null,
+                      "label": "Crónico (salvo transición a anticoagulación por FA)"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste.",
+                      "hepatic": "Precaución si sangrado variceal.",
+                      "elderly_frail": "Valorar gastroprotección si alto riesgo GI.",
+                      "pregnancy_lactation": "Dosis bajas compatibles."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Sangrado digestivo",
+                      "Evaluar deglución antes de VO"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 100.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": true,
+                      "indication": "ischemic_stroke_early_antiplatelet",
+                      "indication_criticality": 92,
+                      "relapse_daily_hazard": 0.025
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "ais_maint_cardioembolic_apixaban",
+              "line_kind": "maintenance",
+              "line_rank": 3,
+              "line_label": "Prevención Secundaria Cardioembólica (FA): Apixabán VO (inicio diferido 4–14 días post-ACV)",
+              "selection_criteria": "ACV isquémico atribuido a fibrilación auricular no valvular una vez descartada transformación hemorrágica (regla 4–14 días según tamaño de infarto).",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "AHA_ASA_AIS_2019",
+                  "recommendation_class": "Class IIa",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Iniciar anticoagulación oral entre los días 4 y 14 (o antes en infarto menor) en ACV con fibrilación auricular."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Apixabán",
+                  "inn_en": "apixaban",
+                  "drug_class": "DOAC inhibidor del Factor Xa",
+                  "rxcui": "1364430",
+                  "atc": [
+                    "B01AF02"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "5 mg VO cada 12 h (2.5 mg c/12 h si >=2 criterios: edad >=80 a, peso <=60 kg, creatinina >=1.5 mg/dL)",
+                    "route": "oral",
+                    "frequency_label": "Cada 12 horas",
+                    "dosing_interval_days": 0.5,
+                    "duration": {
+                      "min_days": 365,
+                      "max_days": null,
+                      "label": "Indefinido en fibrilación auricular"
+                    },
+                    "adjustments": {
+                      "renal": "Ajustar según criterios ABC; evitar si ClCr <15 mL/min.",
+                      "hepatic": "Evitar en Child-Pugh C.",
+                      "elderly_frail": "Aplicar regla de reducción 2.5 mg c/12 h si cumple >=2 criterios.",
+                      "pregnancy_lactation": "Contraindicado."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Función renal",
+                      "Hemoglobina",
+                      "Interacciones CYP3A4/P-gp en Concomitant Pascal"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "apixaban",
+                    "medication_order_template": {
+                      "daily_dose_mg": 10.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "cardioembolic_stroke_af_prevention",
+                      "indication_criticality": 92,
+                      "relapse_daily_hazard": 0.02
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_AIS_THROMBOLYSIS_ON_DOAC",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "apixaban"
+          ],
+          "trigger_atc_prefixes": [
+            "B01AF"
+          ],
+          "trigger_rx_tags": [
+            "DOAC"
+          ],
+          "message": "CONTRAINDICACIÓN AHA/ASA: Toma reciente de DOAC (<48 h) contraindica trombólisis IV (alteplasa/tenecteplasa) por altísimo riesgo de hemorragia intracerebral, salvo anti-Xa normal o reversión específica. Evaluar trombectomía mecánica directa.",
+          "guideline_ref": "AHA_ASA_AIS_2019"
+        },
+        {
+          "id": "DXGR_AIS_NSAIDS_STROKE_BLEED",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "ibuprofen"
+          ],
+          "trigger_atc_prefixes": [
+            "M01A"
+          ],
+          "trigger_rx_tags": [
+            "NSAID"
+          ],
+          "message": "Evitar AINEs en ACV isquémico: elevan la presión arterial, aumentan riesgo trombótico y hemorrágico y bloquean la antiagregación de la aspirina (ibuprofeno).",
+          "guideline_ref": "AHA_ASA_AIS_2019"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "AHA_ASA_AIS_2019"
+        },
+        {
+          "type": "PMID",
+          "id": "15900010",
+          "note": "Goldstein & Simel JAMA RCE 2005 (Semiología focal de ACV)"
+        },
+        {
+          "type": "PMID",
+          "id": "15494582",
+          "note": "Kidwell et al. JAMA 2004 (TC vs RM en ACV agudo)"
+        },
+        {
+          "type": "ICD11",
+          "id": "8B11"
+        }
+      ],
+      "editorial_governance": {
+        "status": "seed_verified_pending_institutional_signoff",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "c12baa9a65541014",
+        "last_verified_at": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "reviewers": [
+          {
+            "role": "clinical_knowledge_engineer",
+            "status": "verified",
+            "date": "2026-12-15"
+          }
+        ]
+      }
+    },
+    "bipolar_disorder": {
+      "id": "bipolar_disorder",
+      "name_es": "Trastorno Bipolar (Tipo I y Tipo II)",
+      "name_en": "Bipolar Disorder (Type I and Type II)",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "criteria_driven",
+      "last_reviewed_at": "2026-12-15",
+      "taxonomy": {
+        "icd11": {
+          "code": "6A60",
+          "title_es": "Trastorno bipolar tipo I (y 6A61 tipo II)",
+          "title_en": "Bipolar type I disorder (and 6A61 type II)",
+          "chapter_code": "06",
+          "chapter_name_es": "Trastornos mentales, del comportamiento y del neurodesarrollo",
+          "foundation_uri": "http://id.who.int/icd/entity/1463506910"
+        },
+        "cross_maps": {
+          "icd10": [
+            "F31.9",
+            "F31.1",
+            "F31.3",
+            "F31.81"
+          ],
+          "snomed_ct": [
+            "13746004"
+          ],
+          "mondo": [
+            "MONDO:0004985"
+          ],
+          "orpha": [],
+          "mesh": [
+            "D001714"
+          ],
+          "dsm5_tr": [
+            "296.4x",
+            "296.5x",
+            "296.89"
+          ]
+        },
+        "synonyms_es": [
+          "Trastorno afectivo bipolar",
+          "TAB",
+          "Depresión bipolar",
+          "Manía aguda"
+        ],
+        "synonyms_en": [
+          "Bipolar disorder",
+          "Bipolar affective disorder",
+          "Acute mania",
+          "Bipolar depression"
+        ],
+        "specialties": [
+          "Psiquiatría",
+          "Medicina Familiar",
+          "Medicina Interna",
+          "Emergentología"
+        ],
+        "organ_systems": [
+          "Sistema Nervioso Central",
+          "Salud Mental"
+        ],
+        "etiology_category": "psychiatric_behavioral",
+        "temporal_pattern": "relapsing_remitting",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Trastorno afectivo crónico y episódico definido por la ocurrencia actual o histórica de al menos un episodio de manía (>=7 días o cualquier duración si requiere internación o presenta psicosis — Bipolar I) o hipomanía (>=4 días con episodios depresivos mayores — Bipolar II). El diagnóstico diferencial con el Trastorno Depresivo Mayor unipolar es crítico porque los pacientes bipolares pasan ~70–80% del tiempo sintomático en fase depresiva y prescribir antidepresivos en monoterapia (especialmente IRSN) puede desencadenar viraje maníaco, ciclado rápido o agitación suicida. Las guías CANMAT/ISBD posicionan como 1.ª línea a Quetiapina, Litio (único con efecto antisuicida demostrado) y Divalproato/Valproato (en manía/mixtos, evitando mujeres en edad fértil).",
+        "fisiopatologia_esencial": "Alta heredabilidad poligénica (~70–80%) con desregulación de circuitos fronto-límbicos de recompensa y emoción, alteración de ritmos circadianos/sueño, disfunción mitocondrial/señalización intracelular (GSK-3beta/inositol modulados por Litio) y vulnerabilidad a estrés y deprivación de sueño.",
+        "epidemiologia_clave": "Prevalencia vital del espectro bipolar ~1–2.4% (inicio habitual entre los 15 y 25 años). Presenta una de las tasas más altas de suicidio entre los trastornos psiquiátricos (hasta 15–20× la población general) y un retraso diagnóstico promedio de 6–10 años por confusión inicial con TDM unipolar.",
+        "factores_de_riesgo": [
+          "Antecedente familiar de primer grado de trastorno bipolar o suicidio",
+          "Inicio temprano de episodio depresivo (<25 años), episodios depresivos atípicos/psicóticos o postparto",
+          "Deprivación severa de sueño, abuso de estimulantes/alcohol o exposición a corticoides sistémicos",
+          "Antecedente de agitación, insomnio extremo o viraje afectivo tras iniciar antidepresivos ISRS/IRSN"
+        ],
+        "contextos_atencion": [
+          "outpatient",
+          "emergency",
+          "ward"
+        ],
+        "perlas_clinicas": [
+          "REGLA DE ORO EN DEPRESIÓN: investigar SIEMPRE antecedentes vitales de euforia/irritabilidad con menor necesidad de sueño (MDQ + informante familiar) ANTES de prescribir cualquier antidepresivo.",
+          "CANMAT/ISBD: la MONOTERAPIA con antidepresivos (especialmente IRSN como venlafaxina o tricíclicos) está CONTRAINDICADA en Trastorno Bipolar I por riesgo de viraje maníaco y ciclado rápido.",
+          "Quetiapina VO (300 mg/día en depresión bipolar; 400–800 mg/día en manía) y Litio son pilares de 1.ª línea Nivel 1 con cobertura bidireccional; el Litio exige vigilar estrictamente interacciones renales (AINEs y diuréticos de asa/tiazidas disparan la litemia).",
+          "NUNCA prescribir Ácido Valproico en mujeres con potencial reproductivo sin anticoncepción altamente efectiva (teratogenicidad y neurodesarrollo) ni co-administrar con carbapenémicos (meropenem desploma niveles 60–90%)."
+        ],
+        "trampas_diagnosticas": [
+          "Diagnosticar TDM unipolar ante un episodio depresivo sin preguntar por hipomanías previas (el paciente rara vez consulta durante la hipomanía porque se siente 'productivo').",
+          "Omitir causas orgánicas o tóxicas de manía secundaria: hipertiroidismo (TSH), corticoides en dosis altas, estimulantes (cocaína/anfetaminas) o lesiones frontales.",
+          "Iniciar AINEs (ibuprofeno) o Furosemida en un paciente estabilizado con Litio sin ajustar dosis ni medir litemia -> intoxicación lítica grave."
+        ],
+        "diagnosticos_diferenciales": [
+          {
+            "disease_id": "major_depressive_disorder",
+            "icd11_code": "6A70",
+            "name_es": "Trastorno Depresivo Mayor (unipolar)",
+            "distinguishing_clue": "Diagnóstico mutuamente excluyente: el TDM exige ausencia total de episodios vitales de manía o hipomanía."
+          },
+          {
+            "disease_id": null,
+            "icd11_code": "6A20",
+            "name_es": "Esquizofrenia / Trastorno esquizoafectivo",
+            "distinguishing_clue": "Psicosis persistente (>=2 semanas) en ausencia total de síntomas afectivos mayores."
+          },
+          {
+            "disease_id": null,
+            "icd11_code": "6C45",
+            "name_es": "Manía inducida por sustancias o causa médica (corticoides, cocaína, hipertiroidismo)",
+            "distinguishing_clue": "Relación temporal directa con tóxico, fármaco o tirotoxicosis (TSH suprimida); se resuelve al retirar la causa."
+          }
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "prior_or_current_mania_hypomania",
+          "name": "Episodio actual o previo de manía (>=7 días o internación/psicosis) o hipomanía (>=4 días) con ánimo expansivo/irritable y energía anormalmente elevada",
+          "kind": "symptom",
+          "frequency": "very_common",
+          "phase": "established",
+          "is_red_flag": true,
+          "hpo_id": "HP:0100754",
+          "snomed_ct": "231494001",
+          "lr_pos": {
+            "low": 8.0,
+            "high": 18.0
+          },
+          "lr_neg": {
+            "low": 0.06,
+            "high": 0.16
+          },
+          "independence_group": "mania_elevation_core",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "DSM5_TR_2022",
+          "clinical_pearl": "Criterio cardinal diferenciador frente al TDM unipolar; siempre corroborar con familiar/informante colateral."
+        },
+        {
+          "id": "decreased_need_for_sleep_grandiosity",
+          "name": "Disminución marcada de la necesidad de sueño (descansado con 2–3 h) y/o autoestima exagerada / grandiosidad",
+          "kind": "symptom",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "hpo_id": "HP:0031354",
+          "snomed_ct": "247755007",
+          "lr_pos": {
+            "low": 4.5,
+            "high": 9.0
+          },
+          "lr_neg": {
+            "low": 0.32,
+            "high": 0.52
+          },
+          "independence_group": "mania_elevation_core",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "CANMAT_ISBD_BIPOLAR_2018",
+          "clinical_pearl": "A diferencia del insomnio depresivo (fatiga diurna), el paciente maníaco duerme 2–3 h y se siente pletórico de energía."
+        },
+        {
+          "id": "pressured_speech_racing_thoughts_impulsivity",
+          "name": "Verborrea (habla apresurada), fuga de ideas o conductas impulsivas de alto riesgo (gastos, desinhibición)",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": true,
+          "hpo_id": "HP:0100710",
+          "snomed_ct": "59923000",
+          "lr_pos": {
+            "low": 3.8,
+            "high": 7.5
+          },
+          "lr_neg": {
+            "low": 0.38,
+            "high": 0.58
+          },
+          "independence_group": "mania_psychomotor_activation",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "id": "depressed_mood_2w",
+          "name": "Ánimo deprimido persistente (>=2 semanas) — fase depresiva bipolar",
+          "kind": "symptom",
+          "frequency": "very_common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0000716",
+          "snomed_ct": "366979004",
+          "lr_pos": {
+            "low": 1.5,
+            "high": 2.3
+          },
+          "lr_neg": {
+            "low": 0.55,
+            "high": 0.78
+          },
+          "independence_group": "bipolar_depressive_phase",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "CANMAT_ISBD_BIPOLAR_2018",
+          "clinical_pearl": "Síntoma compartido con TDM unipolar: obliga a tamizar historia bipolar (MDQ/entrevista) antes de indicar ISRS/IRSN."
+        },
+        {
+          "id": "suicidal_ideation_or_plan",
+          "name": "Ideación suicida recurrente, plan estructurado o conducta autolesiva",
+          "kind": "symptom",
+          "frequency": "common",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "hpo_id": "HP:0031589",
+          "snomed_ct": "6471006",
+          "lr_pos": {
+            "low": 3.2,
+            "high": 6.5
+          },
+          "lr_neg": {
+            "low": 0.6,
+            "high": 0.85
+          },
+          "independence_group": "safety_crisis",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "CANMAT_ISBD_BIPOLAR_2018",
+          "clinical_pearl": "El trastorno bipolar (especialmente estados mixtos y fase depresiva) tiene riesgo suicida muy elevado; activar protocolo STAT de seguridad."
+        },
+        {
+          "id": "psychotic_features_or_catatonia",
+          "name": "Síntomas psicóticos (delirios megalomaníacos/persecutorios) o agitación psicomotriz severa",
+          "kind": "sign",
+          "frequency": "occasional",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "hpo_id": "HP:0000709",
+          "snomed_ct": "69322001",
+          "lr_pos": {
+            "low": 3.0,
+            "high": 6.8
+          },
+          "lr_neg": {
+            "low": 0.78,
+            "high": 0.92
+          },
+          "independence_group": "severity_psychosis",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "CANMAT_ISBD_BIPOLAR_2018",
+          "clinical_pearl": "La presencia de psicosis durante un episodio expansivo define automáticamente Manía (Trastorno Bipolar tipo I) e indica evaluación urgente."
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.06,
+        "treat_threshold": 0.68,
+        "is_time_critical_empiric": false,
+        "rationale": "Salvo crisis suicida o manía psicótica/agitación grave (que requiere contención urgente), el diagnóstico definitivo exige entrevista estructurada que documente manía/hipomanía vital y excluya causa médica/sustancia."
+      },
+      "pretest_priors_by_setting": {
+        "outpatient": {
+          "low": 0.04,
+          "high": 0.1
+        },
+        "emergency": {
+          "low": 0.08,
+          "high": 0.18
+        },
+        "ward": {
+          "low": 0.06,
+          "high": 0.15
+        }
+      },
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "outpatient": 22.0,
+          "emergency": 26.0,
+          "ward": 24.0
+        },
+        "fn_catastrophic_k": 55.0,
+        "fp_catastrophic_k": 42.0,
+        "delay_rate_per_hour_by_setting": {
+          "outpatient": 0.0,
+          "emergency": 0.01,
+          "ward": 0.002
+        },
+        "acute_instability_delay_rate_per_hour": 0.08,
+        "acute_instability_red_flag_ids": [
+          "suicidal_ideation_or_plan",
+          "psychotic_features_or_catatonia"
+        ],
+        "l_anchor_full_clu": 6.0,
+        "l_anchor_emp_clu": 0.5,
+        "default_tx_harm_full_clu": 3.5,
+        "default_tx_harm_emp_clu": 0.3,
+        "gamma_stop": 1.0
+      },
+      "definitional_gate": {
+        "criteria_id": "dsm5_tr_bipolar_criteria",
+        "required_item_ids": [
+          "lifetime_mania_or_hypomania_criterion",
+          "no_substance_or_medical_cause"
+        ],
+        "blocking_message_es": "Requiere confirmar episodio actual o previo de manía (>=7 días / internación / psicosis) o hipomanía (>=4 días) y excluir causa orgánica/sustancias (cocaína, corticoides, hipertiroidismo) antes de confirmar Trastorno Bipolar."
+      },
+      "mandatory_stat_actions": [
+        {
+          "id": "bipolar_crisis_safety_protocol",
+          "name": "Protocolo STAT de seguridad psiquiátrica (riesgo suicida, agitación maníaca grave o psicosis)",
+          "category": "life_saving_stat",
+          "trigger_red_flag_ids": [
+            "suicidal_ideation_or_plan",
+            "psychotic_features_or_catatonia"
+          ],
+          "reason_es": "Garantizar entorno seguro sin medios letales, evaluación psiquiátrica urgente y contención ante riesgo suicida o desorganización conductual grave.",
+          "turnaround_hours": 0.05,
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "bipolar_baseline_tsh_renal_metabolic_ecg",
+          "name": "Panel basal orgánico y de seguridad farmacológica: TSH, tóxicos urinarios si sospecha, TFG, Na+/K+, hepatograma, plaquetas, test de embarazo y ECG (QTc)",
+          "category": "rx_safety_baseline",
+          "reason_es": "Excluye hipertiroidismo/tóxicos y establece TFG/TSH basales para Litio, hepatograma/plaquetas/embarazo para Valproato y QTc/perfil metabólico para Quetiapina.",
+          "turnaround_hours": 6.0,
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "sodium_meq_l",
+            "potassium_meq_l",
+            "qtc_ms",
+            "platelets_k"
+          ]
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "mdq_bipolar_screen",
+          "name": "Cuestionario MDQ (Mood Disorder Questionnaire — tamizaje de espectro bipolar)",
+          "category": "functional",
+          "role": "screening_rule_out",
+          "hypothesis_purpose": "Tamizar antecedentes de hipomanía/manía en pacientes que consultan por depresión o inestabilidad afectiva antes de decidir psicofármacos.",
+          "expected_findings": "Positivo si >=7 de 13 síntomas maníacos, ocurridos simultáneamente y causando deterioro moderado o grave.",
+          "sensitivity": {
+            "low": 0.65,
+            "high": 0.8
+          },
+          "specificity": {
+            "low": 0.85,
+            "high": 0.93
+          },
+          "lr_pos": {
+            "low": 4.5,
+            "high": 9.5
+          },
+          "lr_neg": {
+            "low": 0.22,
+            "high": 0.42
+          },
+          "result_mode": "ordinal_strata",
+          "default_positive_stratum": "positive_ge_7_concurrent_impairment",
+          "default_negative_stratum": "negative_lt_7",
+          "strata": [
+            {
+              "stratum_id": "negative_lt_7",
+              "label": "MDQ Negativo (<7 ítems o sin concurrencia)",
+              "numeric_min": 0.0,
+              "numeric_max": 7.0,
+              "sslr": {
+                "low": 0.22,
+                "high": 0.44
+              },
+              "p_given_disease": 0.24,
+              "p_given_no_disease": 0.76
+            },
+            {
+              "stratum_id": "borderline_symptoms_only",
+              "label": "MDQ Limítrofe (>=7 ítems sin deterioro claro o subumbral)",
+              "numeric_min": 7.0,
+              "numeric_max": 10.0,
+              "sslr": {
+                "low": 0.7,
+                "high": 1.4
+              },
+              "p_given_disease": 0.14,
+              "p_given_no_disease": 0.14
+            },
+            {
+              "stratum_id": "positive_ge_7_concurrent_impairment",
+              "label": "MDQ Positivo (>=7 ítems concurrentes + deterioro moderado/grave)",
+              "numeric_min": 10.0,
+              "numeric_max": 13.0,
+              "sslr": {
+                "low": 4.5,
+                "high": 9.0
+              },
+              "p_given_disease": 0.62,
+              "p_given_no_disease": 0.1
+            }
+          ],
+          "evidence_grade": "A",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "Hirschfeld_MDQ_AJP_2000",
+          "turnaround_hours": 0.15,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.02,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward"
+          ],
+          "independence_group": "bipolar_screening",
+          "axis_correlation_tier": "same_organ_system",
+          "limitations_and_pitfalls": "Su sensibilidad es menor en Bipolar II; un MDQ positivo exige siempre confirmación mediante entrevista clínica estructurada (no diagnostica por sí solo).",
+          "guideline_refs": [
+            "CANMAT_ISBD_BIPOLAR_2018"
+          ],
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "structured_bipolar_dsm_interview",
+          "name": "Entrevista clínica semiestructurada (criterios DSM-5-TR / CIE-11 + informante colateral para historia de manía/hipomanía)",
+          "category": "bedside_physical",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Confirmar presencia actual o histórica de episodio maníaco (>=7 d) o hipomaníaco (>=4 d) y excluir causa médica/sustancia y TDM unipolar.",
+          "expected_findings": "Documentación estructurada de cambio episódico inequívoco de energía/ánimo con >=3 síntomas DIGFAST (>=4 si ánimo solo irritable) sin explicación tóxica/orgánica.",
+          "sensitivity": {
+            "low": 0.86,
+            "high": 0.94
+          },
+          "specificity": {
+            "low": 0.88,
+            "high": 0.96
+          },
+          "lr_pos": {
+            "low": 7.5,
+            "high": 18.0
+          },
+          "lr_neg": {
+            "low": 0.06,
+            "high": 0.16
+          },
+          "result_mode": "binary",
+          "is_gold_standard": true,
+          "subsumes_ids": [
+            "mdq_bipolar_screen"
+          ],
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "DSM5_TR_2022",
+          "turnaround_hours": 0.75,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward"
+          ],
+          "independence_group": "diagnostic_interview",
+          "axis_correlation_tier": "independent",
+          "limitations_and_pitfalls": "La falta de conciencia de enfermedad (anosognosia) en manía hace indispensable la historia colateral familiar.",
+          "guideline_refs": [
+            "DSM5_TR_2022",
+            "CANMAT_ISBD_BIPOLAR_2018"
+          ],
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "bipolar_baseline_tsh_renal_metabolic_ecg",
+          "name": "Laboratorio basal orgánico y de seguridad farmacológica (TSH, TFG, Na+/K+, hepatograma, plaquetas, embarazo, glucemia/lípidos y ECG QTc)",
+          "category": "laboratory",
+          "role": "baseline_before_rx",
+          "hypothesis_purpose": "Descartar hipertiroidismo y establecer parámetros de seguridad basales para Litio (TFG/TSH/Ca2+), Valproato (hígado/plaquetas/embarazo) y Quetiapina (QTc/metabólico).",
+          "expected_findings": "TSH normal, prueba de embarazo negativa en mujeres en edad fértil antes de Valproato, TFG/Na+ adecuados antes de Litio, QTc basal.",
+          "sensitivity": null,
+          "specificity": null,
+          "lr_pos": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "lr_neg": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "result_mode": "binary",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "CANMAT_ISBD_BIPOLAR_2018",
+          "turnaround_hours": 6.0,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward"
+          ],
+          "independence_group": "organic_ruleout_baseline",
+          "axis_correlation_tier": "independent",
+          "limitations_and_pitfalls": "Repetir litemia a los 5 días de cada ajuste (12 h post-dosis) y TSH/TFG cada 6 meses.",
+          "guideline_refs": [
+            "CANMAT_ISBD_BIPOLAR_2018"
+          ],
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "sodium_meq_l",
+            "potassium_meq_l",
+            "qtc_ms",
+            "platelets_k"
+          ]
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "dsm5_tr_bipolar_criteria",
+          "name": "Criterios DSM-5-TR / CIE-11 para Trastorno Bipolar (Tipo I / Tipo II)",
+          "source_guideline_ref": "DSM5_TR_2022",
+          "criteria_type": "categorical_rules",
+          "summary": "Requiere episodio actual o histórico de manía (>=7 días, o cualquier duración con internación/psicosis) o hipomanía (>=4 días + episodio depresivo mayor), con >=3 síntomas característicos (DIGFAST) y exclusión de causa médica o por sustancias.",
+          "items": [
+            {
+              "id": "lifetime_mania_or_hypomania_criterion",
+              "label": "Episodio actual o previo confirmado de manía (>=7 días / internación / psicosis) o hipomanía (>=4 días)",
+              "group": "core_bipolar",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "finding",
+                      "id": "prior_or_current_mania_hypomania",
+                      "state": "present"
+                    },
+                    {
+                      "op": "test_state",
+                      "id": "structured_bipolar_dsm_interview",
+                      "values": [
+                        "positive"
+                      ]
+                    }
+                  ]
+                },
+                "false_when": {
+                  "op": "test_state",
+                  "id": "structured_bipolar_dsm_interview",
+                  "values": [
+                    "negative"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "no_substance_or_medical_cause",
+              "label": "Excluida manía secundaria a sustancias (estimulantes/corticoides) o enfermedad médica (hipertiroidismo)",
+              "group": "exclusion",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "test_state",
+                  "id": "structured_bipolar_dsm_interview",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "digfast_sleep_grandiosity",
+              "label": "Disminución de la necesidad de sueño y/o grandiosidad",
+              "group": "digfast",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "decreased_need_for_sleep_grandiosity",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "decreased_need_for_sleep_grandiosity",
+                  "state": "absent"
+                }
+              }
+            },
+            {
+              "id": "digfast_speech_impulsivity",
+              "label": "Verborrea, fuga de ideas o conductas impulsivas de alto riesgo",
+              "group": "digfast",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "pressured_speech_racing_thoughts_impulsivity",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "pressured_speech_racing_thoughts_impulsivity",
+                  "state": "absent"
+                }
+              }
+            },
+            {
+              "id": "bipolar_depressive_episode_history",
+              "label": "Episodio depresivo mayor concomitante o previo (obligatorio en Bipolar II)",
+              "group": "depressive_component",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "depressed_mood_2w",
+                  "state": "present"
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "BIPOLAR_CONFIRMED",
+              "label": "Trastorno Bipolar CONFIRMADO (DSM-5-TR / CIE-11)",
+              "required_item_ids": [
+                "lifetime_mania_or_hypomania_criterion",
+                "no_substance_or_medical_cause"
+              ],
+              "clinical_action": "Suspender monoterapia antidepresiva si existiera; iniciar estabilizador del ánimo de 1.ª línea (Quetiapina, Litio o Valproato según fase/sexo/interacciones) y psicoeducación de ritmos circadianos."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Curso crónico recurrente con episodios afectivos progresivamente más frecuentes (fenómeno de kindling), deterioro funcional y cognitivo, abuso comórbido de sustancias, morbimortalidad cardiovascular temprana y riesgo elevado de suicidio (~10–15% sin estabilizador).",
+        "expected_course_treated": "En manía aguda la mejoría inicia en 1–2 semanas con Quetiapina, Litio o Valproato; en depresión bipolar la respuesta aparece en 2–6 semanas con Quetiapina o Litio. El mantenimiento prolongado con estabilizadores reduce drásticamente las recaídas y el riesgo suicida.",
+        "response_milestones": [
+          {
+            "timeframe": "Semana 1–2",
+            "expected_markers": "Normalización del ciclo sueño-vigilia, reducción de agitación/verborrea y control de seguridad suicida; litemia a los 5 días tras iniciar Litio.",
+            "action_if_no_response": "Optimizar dosis según niveles séricos (Litio 0.8–1.2 mEq/L en manía aguda; Valproato 75–100 mcg/mL) o combinar estabilizador + antipsicótico atípico."
+          },
+          {
+            "timeframe": "Semanas 4–8",
+            "expected_markers": "Remisión del episodio agudo (maníaco o depresivo) y tolerabilidad metabólica/neurológica adecuada.",
+            "action_if_no_response": "Reevaluar adherencia, consumo oculto de sustancias/corticoides y rotar o combinar opciones CANMAT de 1.ª/2.ª línea."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "Trastorno Bipolar tipo I: >=1 episodio maníaco completo (con o sin depresión previa)",
+          "Trastorno Bipolar tipo II: >=1 episodio hipomaníaco + >=1 episodio depresivo mayor (sin manía previa)",
+          "Episodios con características mixtas (síntomas depresivos + activación/irritabilidad — altísimo riesgo suicida)",
+          "Ciclado rápido (>=4 episodios afectivos distintos en 12 meses)"
+        ],
+        "complications": [
+          {
+            "name": "Conducta suicida / suicidio consumado (máximo en fase depresiva y estados mixtos)",
+            "timing": "any",
+            "severity": "life_threatening",
+            "clinical_clue": "Desesperanza, insomnio severo, agitación mixta o intento previo (el Litio reduce significativamente este riesgo)."
+          },
+          {
+            "name": "Viraje maníaco o ciclado rápido iatrogénico por antidepresivo en monoterapia",
+            "timing": "acute",
+            "severity": "severe",
+            "clinical_clue": "Insomnio súbito, agitación, verborrea o irritabilidad extrema a días/semanas de iniciar ISRS o IRSN (venlafaxina)."
+          },
+          {
+            "name": "Intoxicación por Litio (precipitada por AINEs, diuréticos o deshidratación)",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Temblor grueso, ataxia, disartria, confusión, vómitos y litemia >1.5–2.0 mEq/L."
+          },
+          {
+            "name": "Desplome de Valproato por Carbapenémico (Meropenem)",
+            "timing": "acute",
+            "severity": "severe",
+            "clinical_clue": "Caída 60–90% de valproemia en <48 h con desestabilización afectiva aguda o crisis."
+          }
+        ],
+        "prognosis": "Con diagnóstico oportuno, adherencia a estabilizador del ánimo, protección del sueño y psicoeducación familiar, la mayoría logra remisión sostenida y plena funcionalidad; el tratamiento de mantenimiento suele ser prolongado o indefinido.",
+        "escalation_or_hospitalization_criteria": [
+          "Ideación o plan suicida activo / intento reciente -> Internación psiquiátrica urgente",
+          "Manía grave con psicosis, desorganización conductual, riesgo hacia terceros o agotamiento físico",
+          "Intoxicación por Litio (litemia >1.5 mEq/L con clínica neurológica) -> Urgencias / Nefrología"
+        ],
+        "follow_up_and_monitoring": "Litemia a los 5 días de cada ajuste (12 h post-dosis) y luego cada 3–6 meses junto con TFG, TSH y calcio; perfil metabólico (peso, glucemia, lípidos) y ECG bajo Quetiapina; hepatograma y plaquetas bajo Valproato."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "bipolar_acute_and_maintenance",
+          "scenario_label": "Trastorno Bipolar (Depresión Bipolar, Manía Aguda y Mantenimiento — CANMAT/ISBD)",
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward"
+          ],
+          "patient_population": "Adultos con Trastorno Bipolar tipo I o II",
+          "default_horizon_days": 180,
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "bipolar_1L_quetiapine_and_lithium",
+              "line_kind": "1L_preferred",
+              "line_rank": 1,
+              "line_label": "1.ª Línea Bidireccional (CANMAT Nivel 1): Quetiapina VO y/o Carbonato de Litio VO",
+              "selection_criteria": "Quetiapina es 1.ª línea Nivel 1 tanto en depresión bipolar (I y II) como en manía aguda y mantenimiento; el Litio es el estabilizador de referencia en manía, mantenimiento y prevención del suicidio (monoterapia o combinación según severidad).",
+              "non_pharmacological_measures": [
+                "Psicoeducación estructurada (paciente y familia) sobre detección precoz de pródromos de manía/depresión",
+                "Terapia de Ritmos Interpersonales y Sociales (IPSRT): regularidad estricta de sueño-vigilia",
+                "Abstinencia de alcohol, estimulantes y suspensión de antidepresivos en monoterapia"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "CANMAT_ISBD_BIPOLAR_2018",
+                  "recommendation_class": "First-Line",
+                  "evidence_level": "Level 1",
+                  "section_or_note": "Quetiapina (300 mg/d depresión; 400–800 mg/d manía) y Litio son primera línea con máxima evidencia en fase aguda y mantenimiento."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Quetiapina",
+                  "inn_en": "quetiapine",
+                  "drug_class": "Antipsicótico atípico / estabilizador del ánimo",
+                  "rxcui": "51272",
+                  "atc": [
+                    "N05AH04"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "Titulación rápida: 50 mg día 1, 100 mg día 2, 200 mg día 3, 300 mg día 4 (noche)",
+                    "maintenance_dose": "300 mg VO c/24 h nocturno en depresión bipolar; 400–800 mg/día en manía aguda",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día por la noche (o c/12 h en dosis altas de manía)",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "800 mg/día",
+                    "duration": {
+                      "min_days": 180,
+                      "max_days": null,
+                      "label": "Fase aguda + mantenimiento prolongado según respuesta y perfil metabólico"
+                    },
+                    "titration_schedule": "Escalar progresivamente en 4 días hasta 300 mg/día vigilando sedación e hipotensión ortostática.",
+                    "adjustments": {
+                      "renal": "No requiere ajuste por TFG.",
+                      "hepatic": "Iniciar 25 mg/día con escalado lento de 25–50 mg/día en insuficiencia hepática.",
+                      "elderly_frail": "Iniciar 25 mg/día; vigilar caídas, ortostatismo y sedación excesiva.",
+                      "pregnancy_lactation": "Una de las opciones con mayor experiencia clínica cuando se requiere antipsicótico en embarazo (vigilar diabetes gestacional)."
+                    },
+                    "administration_notes": "Evitar co-administración con inhibidores potentes de CYP3A4 (claritromicina, voriconazol) que multiplican su concentración 5–6×.",
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Peso/IMC",
+                      "Glucemia y lípidos",
+                      "ECG (QTc)",
+                      "Sedación/ortostatismo"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "quetiapine",
+                    "medication_order_template": {
+                      "daily_dose_mg": 300.0,
+                      "dose_mg_per_kg_day": null,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 0.0,
+                      "loading_dose_given": false,
+                      "indication": "bipolar_disorder",
+                      "indication_criticality": 78.0,
+                      "relapse_daily_hazard": 0.006
+                    },
+                    "interaction_watch_notes": "Sustrato crítico CYP3A4 + QT_CONDITIONAL + SEDATIVE_FRID en PASCAL-Rx: vigilar con claritromicina, voriconazol y amiodarona."
+                  }
+                },
+                {
+                  "drug_name_es": "Carbonato de Litio",
+                  "inn_en": "lithium carbonate",
+                  "drug_class": "Estabilizador del ánimo (catión monovalente NTI)",
+                  "rxcui": "6448",
+                  "atc": [
+                    "N05AN01"
+                  ],
+                  "role_in_regimen": "combination_partner",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "600–1200 mg/día VO (dividido c/12 h o toma nocturna única de LP) guiado estrictamente por litemia",
+                    "route": "oral",
+                    "frequency_label": "Cada 12 horas o nocturno único (liberación prolongada)",
+                    "dosing_interval_days": 0.5,
+                    "max_daily_dose_text": "Según litemia terapéutica (rara vez >1800 mg/día)",
+                    "duration": {
+                      "min_days": 365,
+                      "max_days": null,
+                      "label": "Mantenimiento prolongado/indefinido (retiro siempre muy gradual por alto riesgo de recaída)"
+                    },
+                    "titration_schedule": "Iniciar 300 mg c/12 h (o 300 mg/d en >65 a); medir litemia a los 5 días (12 h post-última dosis) y ajustar.",
+                    "adjustments": {
+                      "renal": "TFG 30–60: reducir dosis y estrechar litemias. Evitar si TFG <30 mL/min.",
+                      "hepatic": "No requiere ajuste hepático (excreción 100% renal).",
+                      "elderly_frail": "Objetivo de litemia más conservador (0.4–0.6 mEq/L) por neurotoxicidad precoz.",
+                      "pregnancy_lactation": "Evaluación especializada (pequeño riesgo de anomalía de Ebstein en 1.er trimestre; evitar suspensión abrupta sin plan psiquiátrico)."
+                    },
+                    "administration_notes": "Mantener hidratación e ingesta constante de sodio. EVITAR AINEs (ibuprofeno) y vigilar diuréticos (furosemida/tiazidas) e IECA/ARA-II que disparan la litemia.",
+                    "tdm_target": "Mantenimiento: 0.6–0.8 mEq/L; Manía aguda: 0.8–1.2 mEq/L (extracción a 12 h post-dosis).",
+                    "monitoring_parameters": [
+                      "Litemia (día 5 y c/3–6 meses)",
+                      "TFG/creatinina",
+                      "TSH y calcio sérico",
+                      "Signos de neurotoxicidad"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 900.0,
+                      "dose_mg_per_kg_day": null,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 0.0,
+                      "loading_dose_given": false,
+                      "indication": "bipolar_mood_stabilizer",
+                      "indication_criticality": 84.0,
+                      "relapse_daily_hazard": 0.008
+                    },
+                    "interaction_watch_notes": "Protegido por matriz Tier-2 ATC (N05AN01): alertas activas GR_CLASS_LITHIUM_NSAID_TOXICITY con AINEs (ibuprofeno) y GR_CLASS_LITHIUM_LOOP_DIURETIC_TOXICITY con furosemida."
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "bipolar_1L_valproate_mania_mixed",
+              "line_kind": "1L_alternative",
+              "line_rank": 2,
+              "line_label": "1.ª Línea Alternativa (Manía Aguda / Estados Mixtos — NO en potencial reproductivo): Ácido Valproico VO",
+              "selection_criteria": "1.ª línea CANMAT Nivel 1 en manía aguda, estados mixtos y ciclado rápido; evitar en mujeres con potencial reproductivo (teratogenicidad grave) y confirmar ausencia de carbapenémicos.",
+              "non_pharmacological_measures": [
+                "Descartar embarazo antes del inicio y asegurar anticoncepción efectiva si aplica",
+                "Psicoeducación y protección del sueño"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "CANMAT_ISBD_BIPOLAR_2018",
+                  "recommendation_class": "First-Line",
+                  "evidence_level": "Level 1",
+                  "section_or_note": "Divalproato/Ácido valproico 1.ª línea en manía aguda y mantenimiento; eficaz en síntomas mixtos e irritables."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Ácido valproico (Divalproato sódico)",
+                  "inn_en": "valproate",
+                  "drug_class": "Anticonvulsivante / estabilizador del ánimo (NTI)",
+                  "rxcui": "11118",
+                  "atc": [
+                    "N03AG01"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "En manía aguda hospitalaria: carga oral 20–30 mg/kg/día (dividido) si buena tolerancia",
+                    "maintenance_dose": "750–1500 mg/día VO (dividido c/12 h o LP c/24 h) según valproemia",
+                    "route": "oral",
+                    "frequency_label": "Cada 12 horas (o cada 24 h en formulación LP)",
+                    "dosing_interval_days": 0.5,
+                    "max_daily_dose_text": "60 mg/kg/día (guiado por valproemia y plaquetas)",
+                    "duration": {
+                      "min_days": 180,
+                      "max_days": null,
+                      "label": "Fase aguda + mantenimiento según tolerabilidad"
+                    },
+                    "titration_schedule": "Medir valproemia valle a los 3–5 días; objetivo terapéutico 50–100 mcg/mL (manía aguda 80–120 mcg/mL).",
+                    "adjustments": {
+                      "renal": "No requiere ajuste de dosis (unión a proteínas alterada en uremia: considerar fracción libre).",
+                      "hepatic": "CONTRAINDICADO en hepatopatía significativa o trastornos del ciclo de la urea.",
+                      "elderly_frail": "Iniciar dosis menores (250–500 mg/d) por sedación, temblor y fracción libre elevada si hipoalbuminemia.",
+                      "pregnancy_lactation": "CONTRAINDICADO EN EMBARAZO (alto riesgo de defectos del tubo neural y déficit neurocognitivo)."
+                    },
+                    "administration_notes": "CONTRAINDICACIÓN CRÍTICA con Meropenem u otros carbapenémicos (desplome 60–90% de valproemia en <48 h).",
+                    "tdm_target": "Valproemia valle: 50–100 mcg/mL (manía aguda 75–100 mcg/mL).",
+                    "monitoring_parameters": [
+                      "Valproemia valle",
+                      "Hepatograma (AST/ALT)",
+                      "Plaquetas",
+                      "Amonio si confusión"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "valproate",
+                    "medication_order_template": {
+                      "daily_dose_mg": 1000.0,
+                      "dose_mg_per_kg_day": null,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 0.0,
+                      "loading_dose_given": false,
+                      "indication": "bipolar_acute_mania",
+                      "indication_criticality": 80.0,
+                      "relapse_daily_hazard": 0.008
+                    },
+                    "interaction_watch_notes": "Guardrail duro GR_CARBAPENEM_VALPROATE activo en PASCAL-Rx frente a Meropenem; NTI con monitoreo de fracción libre en hipoalbuminemia."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "paroxetine",
+            "venlafaxine"
+          ],
+          "trigger_atc_prefixes": [
+            "N06AB",
+            "N06AX16"
+          ],
+          "trigger_rx_tags": [
+            "SSRI_OR_SNRI",
+            "ANTIDEPRESSANT"
+          ],
+          "message": "CONTRAINDICADO (CANMAT/ISBD): La monoterapia con antidepresivos (especialmente IRSN como venlafaxina o ISRS sin estabilizador del ánimo) en Trastorno Bipolar conlleva alto riesgo de viraje maníaco, ciclado rápido y agitación suicida.",
+          "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "id": "DXGR_BIPOLAR_LITHIUM_NSAID_TOXICITY",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "ibuprofen"
+          ],
+          "trigger_atc_prefixes": [
+            "M01A"
+          ],
+          "trigger_rx_tags": [
+            "NSAID"
+          ],
+          "message": "Riesgo grave de intoxicación por Litio: los AINEs reducen la excreción renal de litio elevando su concentración sérica 25–60% (ataxia, confusión, nefrotoxicidad). Preferir Paracetamol si el paciente recibe Litio.",
+          "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "id": "DXGR_BIPOLAR_VALPROATE_CARBAPENEM",
+          "severity": "CONTRAINDICATED",
+          "requires_proposed_drug_ids": [
+            "valproate"
+          ],
+          "trigger_drug_ids": [
+            "meropenem"
+          ],
+          "trigger_atc_prefixes": [
+            "J01DH"
+          ],
+          "trigger_rx_tags": [
+            "CARBAPENEM"
+          ],
+          "message": "Contraindicación crítica (GR_CARBAPENEM_VALPROATE): Meropenem desploma niveles de Ácido Valproico 60–90% en <48 h con pérdida aguda de control maníaco.",
+          "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "id": "DXGR_BIPOLAR_QUETIAPINE_STRONG_3A4",
+          "severity": "AVOID",
+          "requires_proposed_drug_ids": [
+            "quetiapine"
+          ],
+          "trigger_drug_ids": [
+            "clarithromycin",
+            "voriconazole",
+            "posaconazole_susp"
+          ],
+          "trigger_atc_prefixes": [
+            "J01FA09",
+            "J02AC03",
+            "J02AC04"
+          ],
+          "trigger_rx_tags": [
+            "CYP3A4_STRONG_INH"
+          ],
+          "message": "Los inhibidores potentes de CYP3A4 (claritromicina, voriconazol, posaconazol) aumentan 5–6× la exposición de Quetiapina (sedación grave, hipotensión y QTc prolongado).",
+          "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "CANMAT_ISBD_BIPOLAR_2018"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "DSM5_TR_2022"
+        },
+        {
+          "type": "PMID",
+          "id": "29536616",
+          "note": "Yatham et al. CANMAT/ISBD 2018 Guidelines for the management of patients with bipolar disorder"
+        },
+        {
+          "type": "PMID",
+          "id": "11058490",
+          "note": "Hirschfeld et al. Mood Disorder Questionnaire (MDQ) Validation, Am J Psychiatry 2000"
+        },
+        {
+          "type": "ICD11",
+          "id": "6A60"
+        }
+      ],
+      "editorial_governance": {
+        "status": "seed_verified_pending_institutional_signoff",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "71421cbb02e890f6",
+        "last_verified_at": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "reviewers": [
+          {
+            "role": "clinical_knowledge_engineer",
+            "status": "verified",
+            "date": "2026-12-15"
+          }
+        ]
+      }
+    },
     "community_acquired_pneumonia": {
       "id": "community_acquired_pneumonia",
       "name_es": "Neumonía Adquirida en la Comunidad (NAC) en Adultos",
@@ -6429,6 +8693,1118 @@ const cube = {
         ]
       }
     },
+    "copd_acute_exacerbation": {
+      "id": "copd_acute_exacerbation",
+      "name_es": "Exacerbación Aguda de EPOC (EAEPOC)",
+      "name_en": "Acute Exacerbation of COPD (AECOPD)",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "criteria_driven",
+      "last_reviewed_at": "2026-12-15",
+      "taxonomy": {
+        "icd11": {
+          "code": "CA22.0",
+          "title_es": "Enfermedad pulmonar obstructiva crónica con exacerbación aguda",
+          "title_en": "Chronic obstructive pulmonary disease with acute exacerbation",
+          "chapter_code": "12",
+          "chapter_name_es": "Enfermedades del sistema respiratorio",
+          "foundation_uri": "http://id.who.int/icd/entity/1496897151"
+        },
+        "cross_maps": {
+          "icd10": [
+            "J44.1",
+            "J44.0"
+          ],
+          "snomed_ct": [
+            "195951007"
+          ],
+          "mondo": [
+            "MONDO:0005002"
+          ],
+          "orpha": [],
+          "mesh": [
+            "D029424"
+          ],
+          "dsm5_tr": []
+        },
+        "synonyms_es": [
+          "EAEPOC",
+          "EPOC reagudizado",
+          "EPOC exacerbado",
+          "Crisis de EPOC"
+        ],
+        "synonyms_en": [
+          "AECOPD",
+          "COPD exacerbation"
+        ],
+        "specialties": [
+          "Neumonología",
+          "Emergentología",
+          "Medicina Interna",
+          "Terapia Intensiva"
+        ],
+        "organ_systems": [
+          "Respiratorio"
+        ],
+        "etiology_category": "multifactorial_idiopathic",
+        "temporal_pattern": "acute_on_chronic",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Evento caracterizado por empeoramiento agudo (<14 días) de la disnea, tos y/o esputo (volumen o purulencia) acompañado de inflamación local y sistémica en un paciente con EPOC (Propuesta de Roma / GOLD 2023–2024). Su manejo pivota en oxigenoterapia controlada (meta SpO2 88–92% para evitar empeorar hipercapnia), broncodilatadores de acción corta (SABA/SAMA), corticoide sistémico corto (prednisona 40 mg/d × 5 días), antibiótico dirigido si purulencia o necesidad de soporte ventilatorio, y ventilación no invasiva (VNI) precoz en acidosis respiratoria hipercápnica (pH <=7.35, PaCO2 >=45 mmHg).",
+        "fisiopatologia_esencial": "Infecciones virales o bacterianas (H. influenzae, S. pneumoniae, M. catarrhalis, P. aeruginosa en EPOC grave) o contaminantes desencadenan inflamación bronquial aguda, broncoespasmo, hipersecreción mucosa e hiperinsuflación dinámica (atrapamiento aéreo), elevando el trabajo respiratorio hasta producir fatiga muscular e hipoventilación alveolar hipercápnica.",
+        "epidemiologia_clave": "Tercera causa global de mortalidad; las exacerbaciones graves que requieren internación presentan mortalidad intrahospitalaria del 5–10% y hasta 25% al año. En LATAM, la exposición a humo de biomasa/leña explica 25–35% de la EPOC en no fumadores.",
+        "factores_de_riesgo": [
+          "Tabaquismo acumulado (>=10–20 paquetes-año) o exposición crónica a biomasa/leña (clave en LATAM)",
+          "Antecedente de >=2 exacerbaciones moderadas o >=1 hospitalización en el último año",
+          "FEV1 basal <50% y mala adherencia o técnica inhalatoria defectuosa",
+          "Infecciones respiratorias estacionales (influenza, VSR, rinovirus, SARS-CoV-2) y comorbilidad cardíaca"
+        ],
+        "contextos_atencion": [
+          "outpatient",
+          "emergency",
+          "ward",
+          "icu"
+        ],
+        "perlas_clinicas": [
+          "TITULACIÓN SEGURA DE OXÍGENO (GOLD Evidencia A): mantener SpO2 en 88–92% (evitar hiperoxia >=95% que empeora el desequilibrio V/Q y precipita narcosis hipercápnica).",
+          "La ventilación no invasiva (BiPAP / VNI) es el estándar de oro (Evidencia A) ante acidosis respiratoria (pH <=7.35 y PaCO2 >=45 mmHg a nivel del mar) o fatiga muscular, reduciendo intubación y mortalidad.",
+          "Curso corto de corticoide oral (prednisona 40 mg/día × 5 días, ensayo REDUCE) es tan eficaz como 14 días y con menos hiperglucemia e infecciones.",
+          "Antes de rotular toda disnea en EPOC como exacerbación simple, descartar SIEMPRE los 3 grandes imitadores/coexistentes: Neumonía (NAC), Insuficiencia Cardíaca y TEP (hasta 15–20% en EAEPOC sin causa clara)."
+        ],
+        "trampas_diagnosticas": [
+          "Administrar oxígeno de alto flujo sin titulación en ambulancia/guardia provocando acidosis hipercápnica iatrogénica y obnubilación.",
+          "Prescribir benzodiacepinas u opioides para 'calmar la ansiedad/disnea' de un EPOC hipercápnico: deprimen el centro respiratorio y precipitan paro respiratorio.",
+          "Omitir la radiografía de tórax o el ECG/NT-proBNP: neumotórax, NAC e insuficiencia cardíaca descompensada simulan o coexisten con EAEPOC."
+        ],
+        "diagnosticos_diferenciales": [
+          {
+            "disease_id": "community_acquired_pneumonia",
+            "icd11_code": "CA40.0",
+            "name_es": "Neumonía Adquirida en la Comunidad (frecuente coexistencia)",
+            "distinguishing_clue": "Consolidación alveolar focal en Rx/ecografía pulmonar, fiebre alta y PCR elevada."
+          },
+          {
+            "disease_id": "heart_failure_reduced_ef",
+            "icd11_code": "BD10",
+            "name_es": "Insuficiencia Cardíaca Descompensada (IC-FEr / IC-FEp)",
+            "distinguishing_clue": "Ortopnea, PVY elevada, líneas B difusas en POCUS y NT-proBNP marcadamente elevado."
+          },
+          {
+            "disease_id": "pulmonary_embolism",
+            "icd11_code": "BB00",
+            "name_es": "Tromboembolismo Pulmonar Agudo (TEP)",
+            "distinguishing_clue": "Disnea súbita con auscultación sin broncoespasmo nuevo significativo o sin respuesta a broncodilatadores."
+          }
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "known_copd_or_smoking_biomass_history",
+          "name": "EPOC documentada o exposición significativa a tabaco/humo de biomasa con disnea basal",
+          "kind": "symptom",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "lr_pos": {
+            "low": 3.2,
+            "high": 5.5
+          },
+          "lr_neg": {
+            "low": 0.12,
+            "high": 0.25
+          },
+          "independence_group": "copd_baseline_substrate",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "GOLD_COPD_2023_2024",
+          "clinical_pearl": "Recordar en LATAM interrogar exposición crónica a humo de leña/biomasa además de tabaquismo."
+        },
+        {
+          "id": "worsening_dyspnea_and_sputum_purulence",
+          "name": "Aumento agudo (<14 días) de disnea, volumen de esputo y/o cambio a esputo purulento",
+          "kind": "symptom",
+          "frequency": "very_common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0002094",
+          "snomed_ct": "267036007",
+          "lr_pos": {
+            "low": 2.2,
+            "high": 3.8
+          },
+          "lr_neg": {
+            "low": 0.28,
+            "high": 0.46
+          },
+          "independence_group": "airway_exacerbation_symptoms",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "Celli_Rome_COPD_AJRCCM_2021",
+          "clinical_pearl": "La aparición de purulencia del esputo es el criterio cardinal de Anthonisen que respalda agregar antibiótico."
+        },
+        {
+          "id": "diffuse_expiratory_wheezing_prolonged_exp",
+          "name": "Sibilancias espiratorias difusas bilaterales y espiración prolongada",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0030828",
+          "snomed_ct": "56018004",
+          "lr_pos": {
+            "low": 2.4,
+            "high": 4.2
+          },
+          "lr_neg": {
+            "low": 0.42,
+            "high": 0.6
+          },
+          "independence_group": "bronchospasm_airflow",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "GOLD_COPD_2023_2024",
+          "clinical_pearl": "El 'tórax silente' (desaparición de sibilancias con tiraje extremo) anuncia fatiga respiratoria inminente."
+        },
+        {
+          "id": "hypoxemia_spo2_lt_92",
+          "name": "Hipoxemia aguda o descenso >=3% desde basal (SpO2 <88–92%)",
+          "kind": "vital_sign",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": true,
+          "hpo_id": "HP:0012418",
+          "snomed_ct": "389087006",
+          "loinc_code": "59408-5",
+          "lr_pos": {
+            "low": 1.7,
+            "high": 2.7
+          },
+          "lr_neg": {
+            "low": 0.58,
+            "high": 0.78
+          },
+          "independence_group": "gas_exchange_copd",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "Celli_Rome_COPD_AJRCCM_2021",
+          "clinical_pearl": "Titular oxígeno controlado para lograr objetivo SpO2 88–92% (nunca sobreoxigenar)."
+        },
+        {
+          "id": "tachypnea_ge_30",
+          "name": "Taquipnea severa (FR >=24–30 rpm)",
+          "kind": "vital_sign",
+          "frequency": "common",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "hpo_id": "HP:0002789",
+          "snomed_ct": "271823003",
+          "loinc_code": "9279-1",
+          "lr_pos": {
+            "low": 1.8,
+            "high": 3.0
+          },
+          "lr_neg": {
+            "low": 0.65,
+            "high": 0.82
+          },
+          "independence_group": "respiratory_mechanics",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "Celli_Rome_COPD_AJRCCM_2021",
+          "clinical_pearl": "Criterio de severidad moderada-grave en la Propuesta de Roma (FR >=24)."
+        },
+        {
+          "id": "accessory_muscle_use_or_hypercapnic_drowsiness",
+          "name": "Uso de musculatura accesoria, respiración paradójica o somnolencia hipercápnica (flapping)",
+          "kind": "sign",
+          "frequency": "occasional",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "lr_pos": {
+            "low": 2.6,
+            "high": 4.8
+          },
+          "lr_neg": {
+            "low": 0.68,
+            "high": 0.85
+          },
+          "independence_group": "respiratory_mechanics",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "GOLD_COPD_2023_2024",
+          "clinical_pearl": "Indicación inmediata de gasometría arterial y ventilación no invasiva (VNI / BiPAP)."
+        },
+        {
+          "id": "tachycardia_gt_100",
+          "name": "Taquicardia (FC >=95–100 lpm)",
+          "kind": "vital_sign",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0001649",
+          "snomed_ct": "3424008",
+          "loinc_code": "8867-4",
+          "lr_pos": {
+            "low": 1.35,
+            "high": 1.9
+          },
+          "lr_neg": {
+            "low": 0.6,
+            "high": 0.78
+          },
+          "independence_group": "cardiopulmonary_stress",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "Celli_Rome_COPD_AJRCCM_2021"
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.04,
+        "treat_threshold": 0.68,
+        "is_time_critical_empiric": true,
+        "rationale": "Los broncodilatadores inhalados y O2 titulado 88–92% tienen bajísimo daño y alto beneficio temprano ante sospecha moderada-alta."
+      },
+      "pretest_priors_by_setting": {
+        "outpatient": {
+          "low": 0.06,
+          "high": 0.14
+        },
+        "emergency": {
+          "low": 0.08,
+          "high": 0.16
+        },
+        "ward": {
+          "low": 0.08,
+          "high": 0.16
+        },
+        "icu": {
+          "low": 0.06,
+          "high": 0.14
+        }
+      },
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "outpatient": 30.0,
+          "emergency": 52.0,
+          "ward": 50.0,
+          "icu": 68.0
+        },
+        "fn_catastrophic_k": 3.8,
+        "fp_catastrophic_k": 0.8,
+        "delay_rate_per_hour_by_setting": {
+          "outpatient": 0.1,
+          "emergency": 0.55,
+          "ward": 0.45,
+          "icu": 1.1
+        },
+        "acute_instability_delay_rate_per_hour": 4.5,
+        "acute_instability_red_flag_ids": [
+          "accessory_muscle_use_or_hypercapnic_drowsiness",
+          "hypoxemia_spo2_lt_92",
+          "tachypnea_ge_30"
+        ],
+        "l_anchor_full_clu": 11.0,
+        "l_anchor_emp_clu": 1.6,
+        "default_tx_harm_full_clu": 4.2,
+        "default_tx_harm_emp_clu": 1.0,
+        "gamma_stop": 0.15
+      },
+      "mandatory_stat_actions": [
+        {
+          "id": "aecopd_stat_controlled_o2_and_niv_eval",
+          "name": "Oxígeno titulado a SpO2 88–92% + gasometría arterial para evaluar VNI (si pH <=7.35 y PaCO2 >=45 mmHg)",
+          "category": "stabilization",
+          "trigger_red_flag_ids": [
+            "hypoxemia_spo2_lt_92",
+            "tachypnea_ge_30",
+            "accessory_muscle_use_or_hypercapnic_drowsiness"
+          ],
+          "reason_es": "Guía GOLD Evidencia A: evitar hiperoxia y detectar acidosis hipercápnica precoz para iniciar VNI (reduce mortalidad e intubación).",
+          "turnaround_hours": 0.25,
+          "feeds_pascal_rx_labs": [
+            "potassium_meq_l",
+            "qtc_ms"
+          ]
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "abg_hypercapnia_respiratory_acidosis",
+          "name": "Gasometría arterial (pH, PaCO2 y PaO2 — graduación Roma / indicación de VNI)",
+          "category": "laboratory",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Identificar falla ventilatoria hipercápnica aguda (pH <=7.35 y PaCO2 >=45 mmHg a nivel del mar) que define EAEPOC grave e indicación de VNI.",
+          "expected_findings": "pH <=7.35 con PaCO2 >=45 mmHg indica acidosis respiratoria aguda; PaCO2 >45 con pH normal sugiere retención crónica compensada.",
+          "lr_pos": {
+            "low": 2.2,
+            "high": 6.5
+          },
+          "lr_neg": {
+            "low": 0.35,
+            "high": 0.6
+          },
+          "result_mode": "ordinal_strata",
+          "default_positive_stratum": "acute_respiratory_acidosis_ph_le_7_35",
+          "default_negative_stratum": "normal_paco2_no_acidosis",
+          "is_gold_standard": true,
+          "strata": [
+            {
+              "stratum_id": "normal_paco2_no_acidosis",
+              "label": "Sin hipercapnia ni acidosis (PaCO2 <=45 mmHg, pH >7.35)",
+              "sslr": {
+                "low": 0.35,
+                "high": 0.6
+              },
+              "p_given_disease": 0.35,
+              "p_given_no_disease": 0.8
+            },
+            {
+              "stratum_id": "compensated_hypercapnia_gt_45",
+              "label": "Hipercapnia compensada (PaCO2 >45 mmHg con pH >7.35)",
+              "sslr": {
+                "low": 1.8,
+                "high": 3.5
+              },
+              "p_given_disease": 0.35,
+              "p_given_no_disease": 0.14
+            },
+            {
+              "stratum_id": "acute_respiratory_acidosis_ph_le_7_35",
+              "label": "Acidosis respiratoria aguda (pH <=7.35 y PaCO2 >=45 mmHg — INDICA VNI)",
+              "sslr": {
+                "low": 3.6,
+                "high": 7.5
+              },
+              "p_given_disease": 0.3,
+              "p_given_no_disease": 0.06
+            }
+          ],
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "Celli_Rome_COPD_AJRCCM_2021",
+          "turnaround_hours": 0.25,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.15,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "ventilatory_gas_exchange",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "GOLD_COPD_2023_2024"
+          ]
+        },
+        {
+          "id": "chest_xray_copd_ruleout_pna_pneumothorax",
+          "name": "Radiografía de tórax (hiperinsuflación + descarte de neumonía, neumotórax o edema pulmonar)",
+          "category": "imaging",
+          "role": "screening_rule_out",
+          "hypothesis_purpose": "Documentar atrapamiento aéreo y excluir diagnósticos diferenciales críticos que cambian conducta (neumotórax, NAC, IC).",
+          "expected_findings": "Aplanamiento diafragmático, hiperclaridad pulmonar y ausencia de consolidación focal o neumotórax.",
+          "sensitivity": {
+            "low": 0.62,
+            "high": 0.78
+          },
+          "specificity": {
+            "low": 0.65,
+            "high": 0.8
+          },
+          "lr_pos": {
+            "low": 1.8,
+            "high": 3.5
+          },
+          "lr_neg": {
+            "low": 0.3,
+            "high": 0.52
+          },
+          "result_mode": "binary",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "GOLD_COPD_2023_2024",
+          "turnaround_hours": 0.5,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "thoracic_radiology_copd",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "GOLD_COPD_2023_2024"
+          ]
+        },
+        {
+          "id": "crp_blood_eosinophils_aecopd",
+          "name": "PCR sérica (mg/L) y recuento de eosinófilos (guía de antibióticos y severidad Roma)",
+          "category": "laboratory",
+          "role": "severity_stratification",
+          "hypothesis_purpose": "Graduar severidad (PCR >=10 mg/L en Propuesta de Roma) y orientar indicación antibiótica (PCR >=40 mg/L apoya etiología bacteriana).",
+          "expected_findings": "PCR >=10 mg/L apoya exacerbación moderada-grave; PCR >=40 mg/L refuerza beneficio de antibioticoterapia.",
+          "lr_pos": {
+            "low": 1.7,
+            "high": 3.2
+          },
+          "lr_neg": {
+            "low": 0.35,
+            "high": 0.6
+          },
+          "result_mode": "ordinal_strata",
+          "default_positive_stratum": "crp_gt_40",
+          "default_negative_stratum": "crp_lt_10",
+          "strata": [
+            {
+              "stratum_id": "crp_lt_10",
+              "label": "PCR <10 mg/L (leve / baja probabilidad bacteriana)",
+              "numeric_min": 0.0,
+              "numeric_max": 9.99,
+              "sslr": {
+                "low": 0.35,
+                "high": 0.6
+              },
+              "p_given_disease": 0.3,
+              "p_given_no_disease": 0.68
+            },
+            {
+              "stratum_id": "crp_10_to_40",
+              "label": "PCR 10–40 mg/L (criterio Roma de exacerbación moderada)",
+              "numeric_min": 10.0,
+              "numeric_max": 40.0,
+              "sslr": {
+                "low": 1.5,
+                "high": 2.8
+              },
+              "p_given_disease": 0.45,
+              "p_given_no_disease": 0.22
+            },
+            {
+              "stratum_id": "crp_gt_40",
+              "label": "PCR >40 mg/L (alta probabilidad de desencadenante bacteriano / descartar NAC)",
+              "numeric_min": 40.01,
+              "numeric_max": null,
+              "sslr": {
+                "low": 1.8,
+                "high": 3.6
+              },
+              "p_given_disease": 0.25,
+              "p_given_no_disease": 0.1
+            }
+          ],
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "Celli_Rome_COPD_AJRCCM_2021",
+          "turnaround_hours": 0.75,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "inflammatory_copd",
+          "axis_correlation_tier": "same_pathophysiology",
+          "guideline_refs": [
+            "GOLD_COPD_2023_2024"
+          ]
+        },
+        {
+          "id": "aecopd_baseline_ecg_electrolytes_renal",
+          "name": "ECG basal, ionograma (K+ por SABA) y glucemia (por corticoides)",
+          "category": "laboratory",
+          "role": "baseline_before_rx",
+          "hypothesis_purpose": "Detectar arritmias/isquemia, vigilar hipokalemia por salbutamol en dosis repetidas y QTc previo a fluoroquinolonas.",
+          "expected_findings": "K+ sérico, QTc y ritmo cardíaco basal.",
+          "lr_pos": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "lr_neg": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "result_mode": "binary",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "GOLD_COPD_2023_2024",
+          "turnaround_hours": 0.5,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "baseline_rx_safety",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "GOLD_COPD_2023_2024"
+          ],
+          "feeds_pascal_rx_labs": [
+            "potassium_meq_l",
+            "qtc_ms",
+            "gfr_ml_min"
+          ]
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "rome_gold_aecopd_severity",
+          "name": "Clasificación de Severidad de EAEPOC (Propuesta de Roma / GOLD 2023–2024)",
+          "source_guideline_ref": "GOLD_COPD_2023_2024",
+          "criteria_type": "point_score",
+          "summary": "Gradúa severidad objetiva en Leve, Moderada o Grave (hipercapnia + acidosis respiratoria con indicación de VNI).",
+          "items": [
+            {
+              "id": "rome_rr_ge_24",
+              "label": "Frecuencia respiratoria >=24 rpm [+1]",
+              "group": "moderate_markers",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "vital",
+                      "field": "rr_bpm",
+                      "compare": ">=",
+                      "value": 24
+                    },
+                    {
+                      "op": "finding",
+                      "id": "tachypnea_ge_30",
+                      "state": "present"
+                    }
+                  ]
+                },
+                "false_when": {
+                  "op": "vital",
+                  "field": "rr_bpm",
+                  "compare": "<",
+                  "value": 24
+                }
+              }
+            },
+            {
+              "id": "rome_hr_ge_95",
+              "label": "Frecuencia cardíaca >=95 lpm [+1]",
+              "group": "moderate_markers",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "vital",
+                      "field": "hr_bpm",
+                      "compare": ">=",
+                      "value": 95
+                    },
+                    {
+                      "op": "finding",
+                      "id": "tachycardia_gt_100",
+                      "state": "present"
+                    }
+                  ]
+                },
+                "false_when": {
+                  "op": "vital",
+                  "field": "hr_bpm",
+                  "compare": "<",
+                  "value": 95
+                }
+              }
+            },
+            {
+              "id": "rome_spo2_lt_92",
+              "label": "SpO2 en reposo <92% (o caída >=3% del basal) [+1]",
+              "group": "moderate_markers",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "hypoxemia_spo2_lt_92",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "hypoxemia_spo2_lt_92",
+                  "state": "absent"
+                }
+              }
+            },
+            {
+              "id": "rome_crp_ge_10",
+              "label": "PCR sérica >=10 mg/L [+1]",
+              "group": "moderate_markers",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "test_state",
+                  "id": "crp_blood_eosinophils_aecopd",
+                  "values": [
+                    "crp_10_to_40",
+                    "crp_gt_40",
+                    "positive"
+                  ]
+                },
+                "false_when": {
+                  "op": "test_state",
+                  "id": "crp_blood_eosinophils_aecopd",
+                  "values": [
+                    "crp_lt_10",
+                    "negative"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rome_acidosis_hypercapnia",
+              "label": "Acidosis respiratoria hipercápnica (PaCO2 >45 mmHg y pH <7.35) [+4]",
+              "group": "severe_marker",
+              "points": 4,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "test_state",
+                  "id": "abg_hypercapnia_respiratory_acidosis",
+                  "values": [
+                    "acute_respiratory_acidosis_ph_le_7_35",
+                    "positive"
+                  ]
+                },
+                "false_when": {
+                  "op": "test_state",
+                  "id": "abg_hypercapnia_respiratory_acidosis",
+                  "values": [
+                    "normal_paco2_no_acidosis",
+                    "compensated_hypercapnia_gt_45",
+                    "negative"
+                  ]
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "AECOPD_SEVERE_NIV",
+              "label": "EAEPOC Grave con Acidosis Hipercápnica (>=4 puntos)",
+              "min_score": 4,
+              "clinical_action": "Iniciar VNI (BiPAP) inmediata, O2 titulado 88–92%, SABA/SAMA, corticoide sistémico 5 d, antibiótico e ingreso a UCI/intermedios."
+            },
+            {
+              "classification": "AECOPD_MODERATE",
+              "label": "EAEPOC Moderada (2–3 puntos)",
+              "min_score": 2,
+              "max_score": 3,
+              "clinical_action": "SABA/SAMA + prednisona 40 mg/d × 5 d + antibiótico si esputo purulento; evaluar observación o internación."
+            },
+            {
+              "classification": "AECOPD_MILD",
+              "label": "EAEPOC Leve (0–1 punto)",
+              "min_score": 0,
+              "max_score": 1,
+              "clinical_action": "Optimizar broncodilatadores de acción corta ambulatorios y reevaluación en 48 h."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Fatiga diafragmática progresiva, acidosis respiratoria severa, narcosis por CO2, cor pulmonale descompensado y necesidad de ventilación invasiva.",
+        "expected_course_treated": "Con broncodilatadores, prednisona 5 d, O2 88–92% y VNI si acidosis, el pH y la FR mejoran en 1–4 horas y la mayoría resuelve en 5–7 días.",
+        "response_milestones": [
+          {
+            "timeframe": "1–2 horas (post-VNI / broncodilatadores)",
+            "expected_markers": "Descenso de FR, mejoría de pH (>7.30–7.35), descenso de PaCO2 y mantenimiento de SpO2 88–92%.",
+            "action_if_no_response": "Si pH empeora (<7.25), deterioro del sensorio o inestabilidad hemodinámica tras 1–2 h de VNI → intubación orotraqueal."
+          },
+          {
+            "timeframe": "5 días (alta / control ambulatorio)",
+            "expected_markers": "Resolución de purulencia y disnea aguda; optimización de terapia inhalada de mantenimiento (LABA/LAMA +/- ICS según eosinófilos).",
+            "action_if_no_response": "Descartar TEP oculto, neumonía, IC descompensada o mala técnica inhalatoria."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "EAEPOC Leve (ambulatoria con SABA/SAMA)",
+          "EAEPOC Moderada (corticoide sistémico 5 d +/- antibiótico por purulencia)",
+          "EAEPOC Grave con acidosis hipercápnica (indicación de VNI en guardia/UCI)"
+        ],
+        "complications": [
+          {
+            "name": "Acidosis respiratoria severa y narcosis hipercápnica (agravada por hiperoxia o sedantes)",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Somnolencia progresiva, flapping y pH <7.25 con PaCO2 >65 mmHg."
+          },
+          {
+            "name": "Arritmias supraventriculares (FA / taquicardia auricular multifocal) y descompensación de VD",
+            "timing": "acute",
+            "severity": "severe",
+            "clinical_clue": "Palpitaciones, hipokalemia post-SABA o edema periférico progresivo."
+          }
+        ],
+        "prognosis": "La VNI precoz reduce mortalidad hospitalaria en ~40–50%; la prevención secundaria (cesación tabáquica, vacunación, rehabilitación pulmonar y LAMA/LABA) reduce nuevas hospitalizaciones.",
+        "escalation_or_hospitalization_criteria": [
+          "Acidosis respiratoria (pH <=7.35), disnea severa, hipoxemia nueva o falta de respuesta a tratamiento inicial → internación/VNI",
+          "Inestabilidad hemodinámica, deterioro del sensorio o fracaso de VNI → UCI"
+        ],
+        "follow_up_and_monitoring": "Control de técnica inhalatoria, espirometría estable a 4–8 semanas, vacunación (influenza, neumococo, VSR, COVID-19), cesación tabáquica y ajuste de terapia triple si eosinófilos >=300/uL y exacerbaciones frecuentes."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "aecopd_moderate_severe_acute",
+          "scenario_label": "EAEPOC Moderada a Grave — Broncodilatadores, Corticoide 5 d y Antibiótico Dirigido (GOLD 2023–2024)",
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "patient_population": "Adultos con EAEPOC moderada o grave (agregar antibiótico si aumento de purulencia + disnea/volumen o necesidad de VNI)",
+          "default_horizon_days": 5,
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "aecopd_1L_saba_prednisone_doxycycline",
+              "line_kind": "1L_preferred",
+              "line_rank": 1,
+              "line_label": "1.ª Línea: Salbutamol/Ipratropio + Prednisona 40 mg VO × 5 d + Doxiciclina (si esputo purulento)",
+              "selection_criteria": "Esquema de elección en EAEPOC moderada-grave sin riesgo de Pseudomonas (doxiciclina cubre H. influenzae, M. catarrhalis y atípicos sin prolongar QT).",
+              "non_pharmacological_measures": [
+                "Oxigenoterapia titulada exclusivamente a objetivo SpO2 88–92%",
+                "Ventilación no invasiva (VNI / BiPAP) inmediata si pH <=7.35 con PaCO2 >=45 mmHg o uso severo de musculatura accesoria",
+                "Evitar benzodiacepinas y opioides sedantes"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "GOLD_COPD_2023_2024",
+                  "recommendation_class": "Evidence A",
+                  "evidence_level": "Level A",
+                  "section_or_note": "SABA +/- SAMA inhalados, prednisona oral 40 mg/día durante 5 días y antibiótico 5 días cuando existe esputo purulento o requerimiento de VNI."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Doxiciclina",
+                  "inn_en": "doxycycline",
+                  "drug_class": "Tetraciclina (antibiótico respiratorio sin efecto QTc)",
+                  "rxcui": "3640",
+                  "atc": [
+                    "J01AA02"
+                  ],
+                  "role_in_regimen": "combination_partner",
+                  "posology": {
+                    "loading_dose": "200 mg VO el día 1 (100 mg c/12 h)",
+                    "maintenance_dose": "100 mg VO cada 12 horas (200 mg/día)",
+                    "route": "oral",
+                    "frequency_label": "Cada 12 horas",
+                    "dosing_interval_days": 0.5,
+                    "duration": {
+                      "min_days": 5,
+                      "max_days": 5,
+                      "label": "5 días (GOLD Evidencia B)"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Precaución en hepatopatía grave.",
+                      "elderly_frail": "Tomar con abundante agua en posición erguida (evitar esofagitis) y separar >=2 h de calcio/hierro.",
+                      "pregnancy_lactation": "Evitar en embarazo (preferir amoxicilina/clavulánico)."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Separación de cationes divalentes (calcio/antiácidos) en Concomitant Pascal",
+                      "Mejoría de purulencia a 48–72 h"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "doxycycline",
+                    "medication_order_template": {
+                      "daily_dose_mg": 200.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "aecopd_purulent_sputum_antibiotic",
+                      "indication_criticality": 78,
+                      "relapse_daily_hazard": 0.02
+                    }
+                  }
+                },
+                {
+                  "drug_name_es": "Prednisona",
+                  "inn_en": "prednisone",
+                  "drug_class": "Corticosteroide sistémico (curso corto 5 días)",
+                  "rxcui": "8640",
+                  "atc": [
+                    "H02AB07"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "40 mg VO cada 24 h (equivalente: metilprednisolona 40 mg IV solo si no tolera VO)",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día por la mañana",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 5,
+                      "max_days": 5,
+                      "label": "5 días exactos (no requiere descenso gradual)"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste.",
+                      "hepatic": "Preferir prednisolona/metilprednisolona en cirrosis grave.",
+                      "elderly_frail": "Vigilar glucemia y delirium.",
+                      "pregnancy_lactation": "Compatible en exacerbación aguda."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Glucemia capilar (riesgo de hiperglucemia/CAD)",
+                      "Presión arterial"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 40.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "aecopd_systemic_corticosteroid_5d",
+                      "indication_criticality": 88,
+                      "relapse_daily_hazard": 0.03
+                    }
+                  }
+                },
+                {
+                  "drug_name_es": "Salbutamol + Bromuro de ipratropio inhalado",
+                  "inn_en": "salbutamol_ipratropium",
+                  "drug_class": "Broncodilatador combinado SABA + SAMA",
+                  "rxcui": "214199",
+                  "atc": [
+                    "R03AL02"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "2–4 puffs con aerocámara (o nebulización) cada 20 min × 3 dosis en la 1.ª hora",
+                    "maintenance_dose": "Cada 4–6 horas según respuesta broncodilatadora",
+                    "route": "inhaled",
+                    "frequency_label": "Cada 4–6 horas",
+                    "dosing_interval_days": 0.25,
+                    "duration": {
+                      "min_days": 3,
+                      "max_days": 7,
+                      "label": "Hasta recuperación del broncoespasmo agudo"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste.",
+                      "hepatic": "Sin ajuste.",
+                      "elderly_frail": "Vigilar taquicardia, temblor e hipokalemia.",
+                      "pregnancy_lactation": "Compatible."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Frecuencia cardíaca",
+                      "K+ sérico si dosis frecuentes"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": null,
+                      "route": "inhaled",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": true,
+                      "indication": "aecopd_acute_bronchodilation",
+                      "indication_criticality": 95,
+                      "relapse_daily_hazard": 0.05
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "aecopd_1L_alt_levofloxacin_pseudomonas_risk",
+              "line_kind": "1L_alternative",
+              "line_rank": 2,
+              "line_label": "1.ª Línea Alternativa (Riesgo Pseudomonas / EPOC grave / Alergia): Levofloxacino 750 mg/d",
+              "selection_criteria": "Pacientes con hospitalización/antibióticos recientes, FEV1 <30%, bronquiectasias o aislamiento previo de Pseudomonas.",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "GOLD_COPD_2023_2024",
+                  "recommendation_class": "Evidence B",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Fluoroquinolona respiratoria reservada a riesgo de Pseudomonas o fracaso/alergia a primera línea."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Levofloxacino",
+                  "inn_en": "levofloxacin",
+                  "drug_class": "Fluoroquinolona respiratoria antipseudomónica",
+                  "rxcui": "82122",
+                  "atc": [
+                    "J01MA12"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "750 mg VO o IV cada 24 h",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 5,
+                      "max_days": 7,
+                      "label": "5–7 días"
+                    },
+                    "adjustments": {
+                      "renal": "ClCr 20–49: 750 mg cada 48 h.",
+                      "hepatic": "Sin ajuste.",
+                      "elderly_frail": "Vigilar QTc, tendinopatía (agravada por corticoides sistémicos!) y delirium.",
+                      "pregnancy_lactation": "Evitar."
+                    },
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "QTc en ECG",
+                      "Separar de calcio/cationes",
+                      "Signos de tendinitis (sinergia con prednisona)"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "levofloxacin",
+                    "medication_order_template": {
+                      "daily_dose_mg": 750.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "aecopd_complicated_pseudomonas_coverage",
+                      "indication_criticality": 82,
+                      "relapse_daily_hazard": 0.025
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_AECOPD_OPIOID_BZD_RESP_DEPRESSION",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "fentanyl"
+          ],
+          "trigger_atc_prefixes": [
+            "N05BA",
+            "N05CD",
+            "N02A"
+          ],
+          "trigger_rx_tags": [
+            "BENZODIAZEPINE",
+            "OPIOID",
+            "CNS_RESP_DEPRESSANT"
+          ],
+          "message": "Alto riesgo de depresión respiratoria hipercápnica en EAEPOC: evitar benzodiacepinas y opioides sedantes en pacientes con hipercapnia/acidosis respiratoria sin vía aérea protegida.",
+          "guideline_ref": "GOLD_COPD_2023_2024"
+        },
+        {
+          "id": "DXGR_AECOPD_DOXY_CATION_CHELATION",
+          "severity": "CAUTION_MONITOR",
+          "trigger_drug_ids": [
+            "calcium_carbonate"
+          ],
+          "trigger_atc_prefixes": [
+            "A12AA"
+          ],
+          "requires_proposed_drug_ids": [
+            "doxycycline",
+            "levofloxacin"
+          ],
+          "trigger_rx_tags": [
+            "POLYVALENT_CATION"
+          ],
+          "message": "Quelación intestinal con cationes polivalentes (calcio, hierro, magnesio): reduce drásticamente la absorción de doxiciclina y levofloxacino; separar administración >=2–4 horas.",
+          "guideline_ref": "GOLD_COPD_2023_2024"
+        },
+        {
+          "id": "DXGR_AECOPD_FQ_QT_AND_TENDON",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "amiodarone",
+            "ondansetron",
+            "quetiapine"
+          ],
+          "trigger_atc_prefixes": [
+            "C01BD01",
+            "A04AA01"
+          ],
+          "requires_proposed_drug_ids": [
+            "levofloxacin"
+          ],
+          "trigger_rx_tags": [
+            "QT_KNOWN"
+          ],
+          "message": "Levofloxacino + prolongador de QTc en EAEPOC (con riesgo simultáneo de hipokalemia por SABA y tendinopatía por prednisona): preferir doxiciclina o betalactámico si no hay riesgo de Pseudomonas.",
+          "guideline_ref": "GOLD_COPD_2023_2024"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "GOLD_COPD_2023_2024"
+        },
+        {
+          "type": "PMID",
+          "id": "36997202",
+          "note": "Agusti et al. GOLD 2023 Executive Summary Eur Respir J"
+        },
+        {
+          "type": "PMID",
+          "id": "34672740",
+          "note": "Celli et al. The Rome Proposal AJRCCM 2021 (EAEPOC)"
+        },
+        {
+          "type": "ICD11",
+          "id": "CA22.0"
+        }
+      ],
+      "editorial_governance": {
+        "status": "seed_verified_pending_institutional_signoff",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "50a49d3193927e49",
+        "last_verified_at": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "reviewers": [
+          {
+            "role": "clinical_knowledge_engineer",
+            "status": "verified",
+            "date": "2026-12-15"
+          }
+        ]
+      }
+    },
     "diabetic_ketoacidosis": {
       "id": "diabetic_ketoacidosis",
       "name_es": "Cetoacidosis Diabética (CAD)",
@@ -7459,6 +10835,1271 @@ const cube = {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
         "clinical_payload_sha256": "ddc3270d67ba3ba6",
+        "last_verified_at": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "reviewers": [
+          {
+            "role": "clinical_knowledge_engineer",
+            "status": "verified",
+            "date": "2026-12-15"
+          }
+        ]
+      }
+    },
+    "heart_failure_preserved_ef": {
+      "id": "heart_failure_preserved_ef",
+      "name_es": "Insuficiencia Cardíaca con Fracción de Eyección Preservada (IC-FEp)",
+      "name_en": "Heart Failure with Preserved Ejection Fraction (HFpEF)",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "bayesian_probabilistic",
+      "last_reviewed_at": "2026-12-15",
+      "taxonomy": {
+        "icd11": {
+          "code": "BD10",
+          "title_es": "Insuficiencia cardíaca congestiva (con FEVI preservada >=50%)",
+          "title_en": "Congestive heart failure (preserved LVEF >=50%)",
+          "chapter_code": "11",
+          "chapter_name_es": "Enfermedades del sistema circulatorio",
+          "foundation_uri": "http://id.who.int/icd/entity/1420933737"
+        },
+        "cross_maps": {
+          "icd10": [
+            "I50.3",
+            "I50.32",
+            "I50.9"
+          ],
+          "snomed_ct": [
+            "418304008",
+            "42343007"
+          ],
+          "mondo": [
+            "MONDO:0005252"
+          ],
+          "orpha": [],
+          "mesh": [
+            "D006333"
+          ],
+          "dsm5_tr": []
+        },
+        "synonyms_es": [
+          "IC-FEp",
+          "Insuficiencia cardíaca diastólica",
+          "Falla cardíaca con FEVI preservada"
+        ],
+        "synonyms_en": [
+          "HFpEF",
+          "Diastolic heart failure"
+        ],
+        "specialties": [
+          "Cardiología",
+          "Medicina Interna",
+          "Medicina Familiar",
+          "Emergentología"
+        ],
+        "organ_systems": [
+          "Cardiovascular",
+          "Renal",
+          "Endocrino-Metabólico"
+        ],
+        "etiology_category": "cardiovascular_vascular",
+        "temporal_pattern": "acute_on_chronic",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Síndrome clínico de insuficiencia cardíaca con fracción de eyección ventricular izquierda preservada (FEVI >=50%) acompañado de evidencia objetiva de anomalías estructurales y/o funcionales compatibles con disfunción diastólica y elevación de presiones de llenado del VI (en reposo o esfuerzo). Representa actualmente alrededor del 50% de todas las insuficiencias cardíacas. El enfoque ESC 2023 / AHA 2022 pivota en inhibidores SGLT2 (Clase I Nivel A — Empagliflozina/Dapagliflozina), diuréticos de asa para euvolemia, búsqueda activa de imitadores tratables (amiloidosis TTR, miocardiopatía hipertrófica, pericarditis constrictiva) y manejo agresivo de comorbilidades cardiometabólicas (HTA, obesidad, FA).",
+        "fisiopatologia_esencial": "La inflamación microvascular coronaria impulsada por comorbilidades (hipertensión, obesidad, diabetes, fibrilación auricular, edad avanzada) induce rigidez pasiva miocárdica, alteración de la relajación activa (disfunción diastólica), remodelado auricular izquierdo e incremento desproporcionado de la presión de llenado ventricular ante mínimos aumentos de precarga o esfuerzo.",
+        "epidemiologia_clave": "Constituye >=50% de los casos incidentes de insuficiencia cardíaca en mayores de 65 años, con mayor prevalencia en mujeres, hipertensos de larga data, obesidad y fibrilación auricular; su tasa de rehospitalización y mortalidad iguala prácticamente a la de IC-FEr.",
+        "factores_de_riesgo": [
+          "Hipertensión arterial crónica de larga evolución (hipertrofia ventricular izquierda concéntrica)",
+          "Obesidad (IMC >=30 kg/m2) y diabetes mellitus tipo 2",
+          "Fibrilación auricular paroxística o persistente (el predictor más fuerte del puntaje H2FPEF)",
+          "Edad avanzada (>60–65 años), enfermedad renal crónica y apnea obstructiva del sueño"
+        ],
+        "contextos_atencion": [
+          "outpatient",
+          "emergency",
+          "ward",
+          "icu"
+        ],
+        "perlas_clinicas": [
+          "ESC 2023 Update (Clase I, Nivel A): Empagliflozina o Dapagliflozina 10 mg/día reducen el compuesto de muerte cardiovascular y hospitalización por IC en todo el espectro de FEVI >=50%, con o sin diabetes.",
+          "TRAMPA DE LA OBESIDAD EN IC-FEp: hasta el 20–30% de los pacientes con IC-FEp y obesidad (IMC >=30) tienen NT-proBNP falsamente normal (<125 pg/mL) por aumento del aclaramiento y menor estrés parietal; usar puntaje H2FPEF y ecocardiograma Doppler.",
+          "Descartar activamente 'imitadores específicos' antes de rotular IC-FEp idiopática: amiloidosis cardíaca por transtiretina (túnel carpiano bilateral, bajo voltaje ECG con HVI), estenosis aórtica, pericarditis constrictiva o cardiopatía isquémica.",
+          "Evitar SIEMPRE AINEs (ibuprofeno) y exceso de corticoides sistémicos: precipitan retención hidrosalina, resistencia diurética y lesión renal aguda."
+        ],
+        "trampas_diagnosticas": [
+          "Descartar IC-FEp únicamente porque el NT-proBNP es <125 pg/mL en un paciente obeso (IMC >=30) con disnea de esfuerzo y FA.",
+          "Suponer que una 'FEVI normal (60%)' en el ecocardiograma descarta insuficiencia cardíaca: en IC-FEp la FEVI es >=50% por definición y el diagnóstico reposa en llenado diastólico (E/e', AI, PSAP) y congestión.",
+          "Prescribir vasodilatadores agresivos o depleción excesiva de volumen en ventrículos pequeños muy rígidos provocando hipotensión severa y empeoramiento renal."
+        ],
+        "diagnosticos_diferenciales": [
+          {
+            "disease_id": "heart_failure_reduced_ef",
+            "icd11_code": "BD10",
+            "name_es": "Insuficiencia Cardíaca con FEVI Reducida (IC-FEr)",
+            "distinguishing_clue": "Síndrome clínico superponible; el ecocardiograma discrimina de forma mutuamente excluyente (FEVI <=40% vs >=50%)."
+          },
+          {
+            "disease_id": "copd_acute_exacerbation",
+            "icd11_code": "CA22.0",
+            "name_es": "Exacerbación Aguda de EPOC / Neumopatía crónica",
+            "distinguishing_clue": "Sibilancias espiratorias difusas, esputo purulento, espirometría obstructiva; frecuentemente coexiste con IC-FEp."
+          },
+          {
+            "disease_id": "pulmonary_embolism",
+            "icd11_code": "BB00",
+            "name_es": "Tromboembolismo Pulmonar Agudo (TEP)",
+            "distinguishing_clue": "Disnea súbita con hipoxemia y dilatación aguda del VD sin congestión pulmonar izquierda ni hipertrofia concéntrica."
+          }
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "orthopnea",
+          "name": "Ortopnea (disnea en decúbito que alivia al incorporarse)",
+          "kind": "symptom",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0012764",
+          "snomed_ct": "62744007",
+          "lr_pos": {
+            "low": 1.9,
+            "high": 2.7
+          },
+          "lr_neg": {
+            "low": 0.62,
+            "high": 0.78
+          },
+          "independence_group": "pulmonary_congestion",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "JAMA_RCE_Wang_2005",
+          "clinical_pearl": "Síntoma de aumento de presión venocapilar pulmonar compartido con IC-FEr."
+        },
+        {
+          "id": "paroxysmal_nocturnal_dyspnea",
+          "name": "Disnea paroxística nocturna",
+          "kind": "symptom",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0031161",
+          "snomed_ct": "55442000",
+          "lr_pos": {
+            "low": 2.1,
+            "high": 3.3
+          },
+          "lr_neg": {
+            "low": 0.66,
+            "high": 0.8
+          },
+          "independence_group": "pulmonary_congestion",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "JAMA_RCE_Wang_2005"
+        },
+        {
+          "id": "elevated_jvp_hepatojugular",
+          "name": "Ingurgitación yugular (PVY >8 cm H2O) o reflujo hepatoyugular positivo",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001053",
+          "snomed_ct": "271653009",
+          "lr_pos": {
+            "low": 4.2,
+            "high": 7.5
+          },
+          "lr_neg": {
+            "low": 0.58,
+            "high": 0.78
+          },
+          "independence_group": "right_congestion_exam",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "JAMA_RCE_Wang_2005",
+          "clinical_pearl": "Alto LR+ para presiones de llenado elevadas tanto en IC-FEr como en IC-FEp."
+        },
+        {
+          "id": "pulmonary_crackles",
+          "name": "Estertores crepitantes bilaterales bibasales",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "established",
+          "is_red_flag": false,
+          "hpo_id": "HP:0030830",
+          "snomed_ct": "48409008",
+          "lr_pos": {
+            "low": 2.1,
+            "high": 3.5
+          },
+          "lr_neg": {
+            "low": 0.58,
+            "high": 0.78
+          },
+          "independence_group": "pulmonary_congestion",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "JAMA_RCE_Wang_2005"
+        },
+        {
+          "id": "peripheral_edema_weight_gain",
+          "name": "Edema bimaleolar simétrico con fóvea y aumento rápido de peso (>2 kg en 3 días)",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "hpo_id": "HP:0000969",
+          "snomed_ct": "271809000",
+          "lr_pos": {
+            "low": 1.9,
+            "high": 3.0
+          },
+          "lr_neg": {
+            "low": 0.58,
+            "high": 0.75
+          },
+          "independence_group": "right_congestion_exam",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "JAMA_RCE_Wang_2005"
+        },
+        {
+          "id": "acute_hypoxemia_spo2_lt_90",
+          "name": "Hipoxemia aguda (SpO2 <90%) / edema agudo de pulmón hipertensivo",
+          "kind": "vital_sign",
+          "frequency": "occasional",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "hpo_id": "HP:0012418",
+          "snomed_ct": "389087006",
+          "lr_pos": {
+            "low": 1.8,
+            "high": 3.0
+          },
+          "lr_neg": {
+            "low": 0.75,
+            "high": 0.9
+          },
+          "independence_group": "gas_exchange_hypoxemia",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "ESC_HF_2021_2023",
+          "clinical_pearl": "El edema pulmonar agudo 'flash' en crisis hipertensiva es presentación típica de IC-FEp."
+        },
+        {
+          "id": "atrial_fibrillation_or_cardiometabolic_phenotype",
+          "name": "Fibrilación auricular paroxística/persistente o fenotipo cardiometabólico (obesidad + HTA >=2 fármacos)",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "hpo_id": "HP:0005110",
+          "snomed_ct": "49436004",
+          "lr_pos": {
+            "low": 2.8,
+            "high": 5.2
+          },
+          "lr_neg": {
+            "low": 0.42,
+            "high": 0.62
+          },
+          "independence_group": "cardiometabolic_af_substrate",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "A",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "Reddy_H2FPEF_Circ_2018",
+          "clinical_pearl": "En el puntaje H2FPEF, la fibrilación auricular suma +3 puntos y la obesidad (IMC >30) suma +2 puntos hacia IC-FEp."
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.06,
+        "treat_threshold": 0.75,
+        "is_time_critical_empiric": false,
+        "rationale": "La confirmación de FEVI >=50% + disfunción diastólica/llenado por ecocardiograma es obligatoria para diferenciar IC-FEp de IC-FEr y descartar imitadores (valvulopatía, amiloidosis); ante edema pulmonar agudo se descongestione sin demora."
+      },
+      "pretest_priors_by_setting": {
+        "outpatient": {
+          "low": 0.12,
+          "high": 0.25
+        },
+        "emergency": {
+          "low": 0.2,
+          "high": 0.38
+        },
+        "ward": {
+          "low": 0.18,
+          "high": 0.35
+        },
+        "icu": {
+          "low": 0.15,
+          "high": 0.32
+        }
+      },
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "outpatient": 22.0,
+          "emergency": 28.0,
+          "ward": 26.0,
+          "icu": 32.0
+        },
+        "fn_catastrophic_k": 65.0,
+        "fp_catastrophic_k": 38.0,
+        "delay_rate_per_hour_by_setting": {
+          "outpatient": 0.0001,
+          "emergency": 0.01,
+          "ward": 0.005,
+          "icu": 0.04
+        },
+        "acute_instability_delay_rate_per_hour": 0.22,
+        "acute_instability_red_flag_ids": [
+          "acute_hypoxemia_spo2_lt_90"
+        ],
+        "l_anchor_full_clu": 5.5,
+        "l_anchor_emp_clu": 1.0,
+        "default_tx_harm_full_clu": 5.5,
+        "default_tx_harm_emp_clu": 0.8,
+        "gamma_stop": 1.0
+      },
+      "definitional_gate": {
+        "criteria_id": "universal_hfpef_2021",
+        "required_item_ids": [
+          "lvef_ge_50_diastolic_dysfunction"
+        ],
+        "blocking_message_es": "Imposible confirmar fenotipo IC-FEp sin objetivar FEVI >=50% y evidencia estructural/diastólica en ecocardiograma (puede corresponder a IC-FEr, valvulopatía o neumopatía)."
+      },
+      "mandatory_stat_actions": [
+        {
+          "id": "hfpef_renal_electrolytes_ecg_baseline",
+          "name": "Panel basal cardiometabólico y PASCAL Concomitant: ECG (ritmo FA/HVI/QTc), TFG, K+, Na+, Mg2+, hemograma y perfil glucémico",
+          "category": "rx_safety_baseline",
+          "reason_es": "Define seguridad para iSGLT2 (TFG >=20), diuréticos de asa y ARM (K+/TFG) e identifica fibrilación auricular para anticoagulación.",
+          "turnaround_hours": 2.0,
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "potassium_meq_l",
+            "magnesium_mg_dl",
+            "sodium_meq_l",
+            "qtc_ms",
+            "heart_rate_bpm"
+          ]
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "nt_probnp",
+          "name": "NT-proBNP sérico (>=125 pg/mL en ritmo sinusal o >=365 en FA ambulatorio; >=300 agudo)",
+          "category": "laboratory",
+          "role": "screening_rule_out",
+          "hypothesis_purpose": "Apoyar congestión/estrés parietal, recordando que en IC-FEp con obesidad puede resultar falsamente bajo.",
+          "expected_findings": "Elevado según edad/entorno (>=450 <50 a, >=900 50–75 a, >=1800 >75 a en agudo); en obesidad (IMC >=30) un valor normal NO descarta IC-FEp.",
+          "sensitivity": {
+            "low": 0.82,
+            "high": 0.91
+          },
+          "specificity": {
+            "low": 0.66,
+            "high": 0.8
+          },
+          "lr_pos": {
+            "low": 2.4,
+            "high": 4.5
+          },
+          "lr_neg": {
+            "low": 0.11,
+            "high": 0.25
+          },
+          "result_mode": "ordinal_strata",
+          "default_positive_stratum": "age_cutoff_to_5000",
+          "default_negative_stratum": "lt_300",
+          "strata": [
+            {
+              "stratum_id": "lt_300",
+              "label": "NT-proBNP < 125 ambulatorio / < 300 pg/mL agudo (Bajo)",
+              "numeric_min": 0.0,
+              "numeric_max": 300.0,
+              "sslr": {
+                "low": 0.1,
+                "high": 0.24
+              },
+              "p_given_disease": 0.1,
+              "p_given_no_disease": 0.62,
+              "spectrum_overrides": [
+                {
+                  "modifier_key": "obesity_bmi_ge_30",
+                  "modifier_value": true,
+                  "override_lr_neg": {
+                    "low": 0.35,
+                    "high": 0.62
+                  },
+                  "rationale": "En IC-FEp con obesidad (IMC >=30), hasta 20–30% tienen NT-proBNP normal pese a presiones de llenado altas; NO descartar sin ecocardiograma/H2FPEF."
+                }
+              ]
+            },
+            {
+              "stratum_id": "300_to_age_cutoff",
+              "label": "Zona gris (300 pg/mL a corte etario: 450/900/1800)",
+              "numeric_min": 300.0,
+              "numeric_max": 900.0,
+              "sslr": {
+                "low": 0.85,
+                "high": 1.65
+              },
+              "p_given_disease": 0.22,
+              "p_given_no_disease": 0.18
+            },
+            {
+              "stratum_id": "age_cutoff_to_5000",
+              "label": "Elevado (corte etario a 5000 pg/mL)",
+              "numeric_min": 900.0,
+              "numeric_max": 5000.0,
+              "sslr": {
+                "low": 2.2,
+                "high": 4.0
+              },
+              "p_given_disease": 0.46,
+              "p_given_no_disease": 0.16,
+              "spectrum_overrides": [
+                {
+                  "modifier_key": "ckd_gfr_lt_30",
+                  "modifier_value": true,
+                  "kappa_reliability": 0.65,
+                  "epistemic_margin": 0.2,
+                  "rationale": "La ERC avanzada (TFG <30) eleva NT-proBNP independientemente de congestión ventricular."
+                }
+              ]
+            },
+            {
+              "stratum_id": "gt_5000",
+              "label": "Muy elevado (> 5000 pg/mL)",
+              "numeric_min": 5000.0,
+              "numeric_max": null,
+              "sslr": {
+                "low": 4.2,
+                "high": 8.5
+              },
+              "p_given_disease": 0.22,
+              "p_given_no_disease": 0.04
+            }
+          ],
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "UNIVERSAL_DEF_HF_2021",
+          "turnaround_hours": 1.5,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.12,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "natriuretic_peptide",
+          "axis_correlation_tier": "independent",
+          "limitations_and_pitfalls": "En IC-FEp la pared gruesa reduce el estrés parietal y la obesidad acelera el aclaramiento de péptidos; un valor bajo en IMC >=30 no descarta IC-FEp.",
+          "guideline_refs": [
+            "ESC_HF_2021_2023",
+            "UNIVERSAL_DEF_HF_2021"
+          ],
+          "feeds_pascal_rx_labs": [],
+          "cutoff_policy": {
+            "kind": "setting_age_strata",
+            "rule_out_by_setting": {
+              "outpatient": 125.0,
+              "emergency": 300.0,
+              "ward": 300.0,
+              "icu": 300.0
+            },
+            "age_bands": [
+              {
+                "max_age_exclusive": 50.0,
+                "cutoff": 450.0
+              },
+              {
+                "max_age_exclusive": 75.0001,
+                "cutoff": 900.0
+              },
+              {
+                "max_age_exclusive": null,
+                "cutoff": 1800.0
+              }
+            ],
+            "default_age_cutoff": 900.0,
+            "high_cutoff": 5000.0,
+            "stratum_ids": {
+              "below_rule_out": "lt_300",
+              "gray_zone": "300_to_age_cutoff",
+              "above_age_cutoff": "age_cutoff_to_5000",
+              "very_high": "gt_5000"
+            }
+          }
+        },
+        {
+          "id": "transthoracic_echocardiogram_hfpef",
+          "name": "Ecocardiograma transtorácico Doppler: FEVI >=50% + remodelado/disfunción diastólica (E/e' >9, LAVI >34 mL/m2, HVI o PSAP >35 mmHg)",
+          "category": "imaging",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Confirmar fenotipo IC-FEp (FEVI >=50% + disfunción diastólica/estructural) y excluir IC-FEr (FEVI <=40%) o valvulopatía primaria.",
+          "expected_findings": "FEVI >=50%, hipertrofia concéntrica VI, dilatación auricular izquierda (LAVI >34 mL/m2), E/e' medio >9 y/o velocidad de regurgitación tricuspídea >2.8 m/s (PSAP >35 mmHg).",
+          "sensitivity": {
+            "low": 0.84,
+            "high": 0.93
+          },
+          "specificity": {
+            "low": 0.88,
+            "high": 0.95
+          },
+          "lr_pos": {
+            "low": 7.5,
+            "high": 16.5
+          },
+          "lr_neg": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "result_mode": "binary",
+          "is_gold_standard": true,
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ESC_HF_2021_2023",
+          "turnaround_hours": 24.0,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.2,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "cardiac_imaging",
+          "axis_correlation_tier": "independent",
+          "limitations_and_pitfalls": "Si los parámetros en reposo son dudosos con alta sospecha (H2FPEF intermedio), considerar ecocardiograma de esfuerzo diastólico o cateterismo derecho de ejercicio.",
+          "guideline_refs": [
+            "ESC_HF_2021_2023",
+            "AHA_ACC_HFSA_HF_2022"
+          ],
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "lung_ultrasound_b_lines_hfpef",
+          "name": "Ecografía pulmonar bedside (>=3 líneas B en >=2 zonas bilaterales)",
+          "category": "imaging",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Objetivar congestión intersticial pulmonar en disnea aguda con mayor sensibilidad que la radiografía de tórax.",
+          "expected_findings": "Patrón intersticial bilateral difuso (>=3 líneas B por espacio intercostal bilateral) + derrame pleural.",
+          "sensitivity": {
+            "low": 0.84,
+            "high": 0.93
+          },
+          "specificity": {
+            "low": 0.84,
+            "high": 0.93
+          },
+          "lr_pos": {
+            "low": 5.2,
+            "high": 12.0
+          },
+          "lr_neg": {
+            "low": 0.08,
+            "high": 0.19
+          },
+          "result_mode": "binary",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "ESC_HF_2021_2023",
+          "turnaround_hours": 0.15,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "pulmonary_congestion",
+          "axis_correlation_tier": "same_pathophysiology",
+          "limitations_and_pitfalls": "Las líneas B bilaterales también aparecen en SDRA, IC-FEr y fibrosis intersticial.",
+          "guideline_refs": [
+            "ESC_HF_2021_2023"
+          ],
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "hfpef_renal_electrolytes_ecg_baseline",
+          "name": "Panel basal cardiometabólico y PASCAL Concomitant: ECG (FA/HVI/QTc), TFG, K+, Na+, Mg2+, hemograma y HbA1c",
+          "category": "laboratory",
+          "role": "baseline_before_rx",
+          "hypothesis_purpose": "Evaluar elegibilidad para iSGLT2, ARM y diuréticos de asa, y detectar FA oculta o anemia.",
+          "expected_findings": "TFG >=20 mL/min para Empagliflozina, K+ <5.0 mEq/L antes de ARM, ECG buscando FA o HVI/bajo voltaje.",
+          "sensitivity": null,
+          "specificity": null,
+          "lr_pos": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "lr_neg": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "result_mode": "binary",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ESC_HF_2021_2023",
+          "turnaround_hours": 2.0,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "rx_safety_baseline",
+          "axis_correlation_tier": "independent",
+          "limitations_and_pitfalls": "Monitorizar K+ y creatinina 7–14 días tras iniciar o ajustar ARM/diuréticos.",
+          "guideline_refs": [
+            "ESC_HF_2021_2023",
+            "AHA_ACC_HFSA_HF_2022"
+          ],
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "potassium_meq_l",
+            "magnesium_mg_dl",
+            "sodium_meq_l",
+            "qtc_ms",
+            "heart_rate_bpm"
+          ]
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "universal_hfpef_2021",
+          "name": "Definición Universal y Criterios ESC 2023 para IC con FEVI Preservada (IC-FEp)",
+          "source_guideline_ref": "UNIVERSAL_DEF_HF_2021",
+          "criteria_type": "categorical_rules",
+          "summary": "Requiere síntomas/signos de IC + FEVI >=50% con evidencia estructural/diastólica en ecocardiograma + al menos un marcador objetivo de presiones de llenado elevadas (NT-proBNP o congestión en imagen/hemodinamia).",
+          "items": [
+            {
+              "id": "symptoms_or_signs_hf",
+              "label": "Síntomas típicos (disnea, ortopnea, intolerancia al esfuerzo) y/o signos de congestión (PVY, edemas, crepitantes)",
+              "group": "clinical",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "finding",
+                      "id": "orthopnea",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "paroxysmal_nocturnal_dyspnea",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "elevated_jvp_hepatojugular",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "pulmonary_crackles",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "peripheral_edema_weight_gain",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "acute_hypoxemia_spo2_lt_90",
+                      "state": "present"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "lvef_ge_50_diastolic_dysfunction",
+              "label": "FEVI >=50% + disfunción diastólica o anomalía estructural (HVI, AI dilatada, E/e' >9 o PSAP >35 mmHg)",
+              "group": "structural",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "test_state",
+                  "id": "transthoracic_echocardiogram_hfpef",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                "false_when": {
+                  "op": "test_state",
+                  "id": "transthoracic_echocardiogram_hfpef",
+                  "values": [
+                    "negative"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "elevated_natriuretic_peptides",
+              "label": "Péptidos natriuréticos elevados (NT-proBNP >=125 ambulatorio o >=300 agudo)",
+              "group": "objective_congestion",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "test_state",
+                      "id": "nt_probnp",
+                      "values": [
+                        "300_to_age_cutoff",
+                        "age_cutoff_to_5000",
+                        "gt_5000",
+                        "positive"
+                      ]
+                    },
+                    {
+                      "op": "test_numeric_setting_cutoff",
+                      "id": "nt_probnp",
+                      "compare": ">=",
+                      "default_cutoff": 300.0,
+                      "by_setting": {
+                        "outpatient": 125.0
+                      }
+                    }
+                  ]
+                },
+                "false_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "test_state",
+                      "id": "nt_probnp",
+                      "values": [
+                        "lt_300",
+                        "negative"
+                      ]
+                    },
+                    {
+                      "op": "test_numeric_setting_cutoff",
+                      "id": "nt_probnp",
+                      "compare": "<",
+                      "default_cutoff": 300.0,
+                      "by_setting": {
+                        "outpatient": 125.0
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "objective_congestion_imaging_hemo",
+              "label": "Evidencia objetiva de congestión pulmonar o presiones de llenado altas (ecografía pulmonar / Doppler / cateterismo)",
+              "group": "objective_congestion",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "test_state",
+                      "id": "lung_ultrasound_b_lines_hfpef",
+                      "values": [
+                        "positive"
+                      ]
+                    },
+                    {
+                      "op": "test_state",
+                      "id": "transthoracic_echocardiogram_hfpef",
+                      "values": [
+                        "positive"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "HFPEF_CONFIRMED",
+              "label": "Insuficiencia Cardíaca con FEVI Preservada (IC-FEp) CONFIRMADA",
+              "required_item_ids": [
+                "symptoms_or_signs_hf",
+                "lvef_ge_50_diastolic_dysfunction"
+              ],
+              "group_requirements": [
+                {
+                  "group": "objective_congestion",
+                  "min_count": 1
+                }
+              ],
+              "clinical_action": "Iniciar iSGLT2 (Empagliflozina/Dapagliflozina Clase I Nivel A), titular diurético de asa si hay congestión, descartar imitadores (amiloidosis) y tratar HTA/FA/obesidad."
+            }
+          ]
+        },
+        {
+          "id": "h2fpef_score",
+          "name": "Puntaje H2FPEF (Reddy et al., Circulation 2018 — Probabilidad de IC-FEp)",
+          "source_guideline_ref": "AHA_ACC_HFSA_HF_2022",
+          "criteria_type": "point_score",
+          "summary": "Escala clínica-ecocardiográfica de 0 a 9 puntos que estima la probabilidad de IC-FEp en pacientes con disnea inexplicada y FEVI >=50%.",
+          "items": [
+            {
+              "id": "h2fpef_heavy_bmi_gt_30",
+              "label": "Heavy — Obesidad (IMC >30 kg/m2) (+2 pts)",
+              "group": "clinical",
+              "points": 2,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "modifier_bool",
+                  "key": "obesity_bmi_ge_30",
+                  "value": true
+                },
+                "false_when": {
+                  "op": "modifier_bool",
+                  "key": "obesity_bmi_ge_30",
+                  "value": false
+                }
+              }
+            },
+            {
+              "id": "h2fpef_hypertensive_ge_2_drugs",
+              "label": "Hypertensive — Hipertensión tratada con >=2 antihipertensivos (+1 pt)",
+              "group": "clinical",
+              "points": 1
+            },
+            {
+              "id": "h2fpef_atrial_fibrillation",
+              "label": "Atrial Fibrillation — Fibrilación auricular paroxística o persistente (+3 pts)",
+              "group": "clinical",
+              "points": 3,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "atrial_fibrillation_or_cardiometabolic_phenotype",
+                  "state": "present"
+                }
+              }
+            },
+            {
+              "id": "h2fpef_pulmonary_htn_pasp_gt_35",
+              "label": "Pulmonary Hypertension — PSAP estimada >35 mmHg por Doppler (+1 pt)",
+              "group": "echo",
+              "points": 1
+            },
+            {
+              "id": "h2fpef_elder_age_gt_60",
+              "label": "Elder — Edad >60 años (+1 pt)",
+              "group": "clinical",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "demographic",
+                  "field": "age_years",
+                  "compare": ">",
+                  "value": 60
+                },
+                "false_when": {
+                  "op": "demographic",
+                  "field": "age_years",
+                  "compare": "<=",
+                  "value": 60
+                }
+              }
+            },
+            {
+              "id": "h2fpef_filling_pressure_ee_gt_9",
+              "label": "Filling Pressure — Relación Doppler E/e' >9 (+1 pt)",
+              "group": "echo",
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "test_state",
+                  "id": "transthoracic_echocardiogram_hfpef",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "H2FPEF_LOW",
+              "label": "H2FPEF 0–1: Probabilidad baja (<20%)",
+              "min_score": 0,
+              "max_score": 1,
+              "clinical_action": "Investigar causas no cardíacas de disnea (EPOC, asma, anemia, desacondicionamiento)."
+            },
+            {
+              "classification": "H2FPEF_INTERMEDIATE",
+              "label": "H2FPEF 2–5: Probabilidad intermedia",
+              "min_score": 2,
+              "max_score": 5,
+              "clinical_action": "Requiere evaluación diastólica adicional (ecocardiograma de esfuerzo o hemodinamia de ejercicio) y excluir imitadores."
+            },
+            {
+              "classification": "H2FPEF_HIGH",
+              "label": "H2FPEF 6–9: Probabilidad alta (>90%)",
+              "min_score": 6,
+              "max_score": 9,
+              "clinical_action": "Diagnóstico de IC-FEp altamente probable; iniciar iSGLT2, descongestión y manejo integral de comorbilidades."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Intolerancia progresiva al esfuerzo, descompensaciones congestivas recurrentes (frecuentemente desencadenadas por crisis hipertensivas o FA con alta respuesta ventricular), hipertensión pulmonar postcapilar, disfunción ventricular derecha y mortalidad a 5 años ~35–50%.",
+        "expected_course_treated": "Los iSGLT2 reducen ~20–25% el riesgo combinado de muerte cardiovascular u hospitalización por IC independientemente de la presencia de diabetes, con mejoría temprana en síntomas y calidad de vida en 4–12 semanas.",
+        "response_milestones": [
+          {
+            "timeframe": "Días 3–7 (si descompensación aguda)",
+            "expected_markers": "Resolución de congestión pulmonar/edemas, descenso hacia peso seco y control de TA/frecuencia en FA.",
+            "action_if_no_response": "Ajustar dosis de Furosemida (cuidando no provocar hipovolemia en ventrículo rígido) y descartar infección/isquemia/FA rápida."
+          },
+          {
+            "timeframe": "Semanas 2–6",
+            "expected_markers": "Empagliflozina/Dapagliflozina tolerada (descenso leve inicial de TFG 10–15% es esperado y nefroprotector), TA controlada (<130/80 mmHg) y mejora clase funcional NYHA.",
+            "action_if_no_response": "Evaluar adherencia, AINEs ocultos, agregar ARM (espironolactona si K+ <5.0 y TFG >=30) o referir para descartar amiloidosis."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "Fenotipo cardiometabólico / obesidad (NT-proBNP puede ser falsamente bajo)",
+          "Fenotipo hipertensivo con hipertrofia concéntrica y edema agudo 'flash'",
+          "Fenotipo predominante de fibrilación auricular e hipertensión pulmonar",
+          "Imitadores específicos que requieren tratamiento dirigido (amiloidosis TTR, MCH, constricción)"
+        ],
+        "complications": [
+          {
+            "name": "Edema agudo de pulmón hipertensivo ('flash pulmonary edema')",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Disnea súbita con SpO2 <90%, PAS >180 mmHg y líneas B difusas bilaterales."
+          },
+          {
+            "name": "Fibrilación auricular con descompensación aguda y ACV cardioembólico",
+            "timing": "any",
+            "severity": "severe",
+            "clinical_clue": "Pérdida de patada auricular en ventrículo rígido que precipita congestión severa; requiere anticoagulación según CHA2DS2-VASc."
+          },
+          {
+            "name": "Lesión renal aguda / síndrome cardiorrenal (agravado por AINEs o depleción excesiva)",
+            "timing": "subacute",
+            "severity": "severe",
+            "clinical_clue": "Alza aguda de creatinina e hiperpotasemia/hipopotasemia durante ajuste diurético o co-ingesta de AINEs."
+          }
+        ],
+        "prognosis": "Mortalidad y tasa de rehospitalización comparables a IC-FEr, con mayor proporción de eventos no cardiovasculares; el control temprano con iSGLT2, descongestión racional, actividad física y manejo de obesidad/HTA/FA mejora significativamente la sobrevida libre de internación.",
+        "escalation_or_hospitalization_criteria": [
+          "Edema agudo de pulmón, hipoxemia (SpO2 <90%) o emergencia hipertensiva -> Urgencias / Unidad Coronaria",
+          "Congestión refractaria a diuréticos orales o FA con alta respuesta hemodinámicamente inestable",
+          "Banderas rojas de amiloidosis (túnel carpiano bilateral, neuropatía, bajo voltaje ECG + HVI) -> Derivación a Cardiología especializada"
+        ],
+        "follow_up_and_monitoring": "Control clínico a las 1–2 semanas post-alta o ajuste terapéutico (peso, TA, FC/ritmo, K+, creatinina/TFG), programa de ejercicio aeróbico y conciliación periódica de interacciones (AINEs, corticoides)."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "hfpef_gdmt_and_decongestion",
+          "scenario_label": "IC-FEp (FEVI >=50%): Terapia Modificadora de Pronóstico (iSGLT2) y Descongestión",
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward"
+          ],
+          "patient_population": "Adultos con IC-FEp confirmada (FEVI >=50%)",
+          "default_horizon_days": 90,
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "hfpef_1L_sglt2i_and_furosemide",
+              "line_kind": "1L_preferred",
+              "line_rank": 1,
+              "line_label": "1.ª Línea Modificadora de Pronóstico (ESC 2023 Clase I-A) + Descongestión: Empagliflozina + Furosemida",
+              "selection_criteria": "Indicación Clase I Nivel A (ESC 2023) de iSGLT2 para todo paciente con IC-FEp independientemente del estado diabético, combinada con diurético de asa a la dosis mínima euvolémica ante congestión.",
+              "non_pharmacological_measures": [
+                "Programa de ejercicio aeróbico y descenso de peso estructurado en fenotipo obesidad",
+                "Control diario de peso, restricción moderada de sodio y vacunación respiratoria",
+                "Suspender absolutamente AINEs (ibuprofeno/diclofenac) y optimizar control de HTA/FA"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "ESC_HF_2021_2023",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "A",
+                  "section_or_note": "Actualización ESC 2023: Empagliflozina o Dapagliflozina son Clase I Nivel A en IC-FEp (EMPEROR-Preserved / DELIVER); diuréticos de asa Clase I-C para congestión."
+                },
+                {
+                  "guideline_id": "AHA_ACC_HFSA_HF_2022",
+                  "recommendation_class": "COR 2a",
+                  "evidence_level": "LOE B-R",
+                  "section_or_note": "iSGLT2 recomendados para reducir hospitalizaciones por IC y mortalidad CV en IC-FEp; diuréticos COR 1 para alivio de congestión."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Empagliflozina",
+                  "inn_en": "empagliflozin",
+                  "drug_class": "Inhibidor del cotransportador SGLT2 (iSGLT2)",
+                  "rxcui": "1545653",
+                  "atc": [
+                    "A10BK03"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "10 mg VO c/24 h (dosis fija, con o sin diabetes mellitus)",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día por la mañana",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "10 mg/día para indicación de IC-FEp",
+                    "duration": {
+                      "min_days": 365,
+                      "max_days": null,
+                      "label": "Crónico indefinido"
+                    },
+                    "titration_schedule": null,
+                    "adjustments": {
+                      "renal": "Seguro iniciar hasta TFG >=20 mL/min/1.73 m2; no suspender ante caída inicial leve y esperada de TFG (10–15%).",
+                      "hepatic": "No requiere ajuste en insuficiencia hepática leve/moderada.",
+                      "elderly_frail": "Vigilar depleción de volumen (ajustar diurético de asa) e infecciones micóticas genitales.",
+                      "pregnancy_lactation": "Evitar en embarazo y lactancia."
+                    },
+                    "administration_notes": "Aplicar 'sick-day rules': suspender temporalmente durante enfermedad aguda con ayuno/deshidratación o 3 días antes de cirugía mayor (riesgo raro de cetoacidosis euglucémica).",
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Estado de volumen",
+                      "TFG",
+                      "Infecciones micóticas genitales",
+                      "Cetonas si malestar en ayuno"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 10.0,
+                      "dose_mg_per_kg_day": null,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "chronic",
+                      "days_on_therapy": 30.0,
+                      "loading_dose_given": false,
+                      "indication": "hfpef_gdmt_sglt2i",
+                      "indication_criticality": 84.0,
+                      "relapse_daily_hazard": 0.002
+                    },
+                    "interaction_watch_notes": "Pendiente monografía PK en PASCAL-Rx; potencia natriuresis de Furosemida (ajustar diurético para evitar hipotensión/AKI en ventrículo rígido)."
+                  }
+                },
+                {
+                  "drug_name_es": "Furosemida",
+                  "inn_en": "furosemide",
+                  "drug_class": "Diurético de asa",
+                  "rxcui": "4603",
+                  "atc": [
+                    "C03CA01"
+                  ],
+                  "role_in_regimen": "combination_partner",
+                  "posology": {
+                    "loading_dose": "En congestión aguda IV: 20–40 mg IV (o 1–2× dosis oral habitual) vigilando evitar depleción brusca",
+                    "maintenance_dose": "20–40 mg VO c/24 h (titular a la mínima dosis euvolémica)",
+                    "route": "oral",
+                    "frequency_label": "Cada 12–24 horas según peso y congestión",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "160–240 mg/día bajo vigilancia estricta de TFG/electrolitos",
+                    "duration": {
+                      "min_days": 7,
+                      "max_days": null,
+                      "label": "Mientras exista sobrecarga de volumen; evitar sobre-diuresis en cavidad VI pequeña"
+                    },
+                    "titration_schedule": "Titular por peso diario y signos de congestión; en IC-FEp la curva de presión-volumen es empinada (evitar hipovolemia).",
+                    "adjustments": {
+                      "renal": "En ERC requiere dosis umbral mayores por competencia OAT1/3; monitorizar creatinina y K+.",
+                      "hepatic": "Riesgo de hipopotasemia y alcalosis metabólica.",
+                      "elderly_frail": "Alto riesgo de hipotensión ortostática y caídas si sobre-diuresis.",
+                      "pregnancy_lactation": "Solo si congestión materna clara."
+                    },
+                    "administration_notes": "Evitar co-prescripción absoluta de AINEs (sinergia AKI syn_loop_nsaid_aki en PASCAL-Rx).",
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "Peso diario",
+                      "K+ y Mg2+",
+                      "Creatinina/TFG",
+                      "TA ortostática"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "furosemide",
+                    "medication_order_template": {
+                      "daily_dose_mg": 40.0,
+                      "dose_mg_per_kg_day": null,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "chronic",
+                      "days_on_therapy": 30.0,
+                      "loading_dose_given": false,
+                      "indication": "hfpef_decongestion",
+                      "indication_criticality": 76.0,
+                      "relapse_daily_hazard": 0.01
+                    },
+                    "interaction_watch_notes": "Dominio AKI crítico con AINEs (ibuprofeno -> syn_loop_nsaid_aki) y depleción K+/Mg2+ potenciadora de QTc."
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "hfpef_1L_adjunct_spironolactone",
+              "line_kind": "1L_alternative",
+              "line_rank": 2,
+              "line_label": "Terapia Coadyuvante Seleccionada (HTA resistente / FEVI 50–55%): Espironolactona VO",
+              "selection_criteria": "Recomendada (AHA/ACC COR 2b; subanálisis TOPCAT Américas) para reducir hospitalizaciones en IC-FEp seleccionada (especialmente con HTA resistente o FEVI en rango inferior 50–55%) siempre que K+ <5.0 mEq/L y TFG >=30 mL/min.",
+              "non_pharmacological_measures": [
+                "Dieta controlada en potasio y vigilancia estricta de función renal",
+                "Conciliación estricta evitando AINEs y suplementos de potasio no indicados"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "AHA_ACC_HFSA_HF_2022",
+                  "recommendation_class": "COR 2b",
+                  "evidence_level": "LOE B-R",
+                  "section_or_note": "ARM (espironolactona) puede considerarse en pacientes seleccionados con IC-FEp para disminuir hospitalizaciones, vigilando K+ y TFG."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Espironolactona",
+                  "inn_en": "spironolactone",
+                  "drug_class": "Antagonista del receptor mineralocorticoide (ARM)",
+                  "rxcui": "9997",
+                  "atc": [
+                    "C03DA01"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "12.5–25 mg VO c/24 h (objetivo 25–50 mg/día si K+ <5.0 y TFG estable)",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "50 mg/día",
+                    "duration": {
+                      "min_days": 180,
+                      "max_days": null,
+                      "label": "Crónico mientras mantenga K+ <=5.5 mEq/L y TFG >=30 mL/min"
+                    },
+                    "titration_schedule": "Control de K+ y creatinina a los 7–14 días de inicio o ajuste.",
+                    "adjustments": {
+                      "renal": "No iniciar si TFG <30 mL/min o K+ >5.0 mEq/L.",
+                      "hepatic": "Precaución en cirrosis avanzada.",
+                      "elderly_frail": "Alto riesgo de hiperpotasemia si deshidratación o AINEs.",
+                      "pregnancy_lactation": "Evitar en embarazo."
+                    },
+                    "administration_notes": "Si ginecomastia dolorosa considerar Eplerenona.",
+                    "tdm_target": null,
+                    "monitoring_parameters": [
+                      "K+ sérico",
+                      "Creatinina/TFG",
+                      "Presión arterial"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "spironolactone",
+                    "medication_order_template": {
+                      "daily_dose_mg": 25.0,
+                      "dose_mg_per_kg_day": null,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "chronic",
+                      "days_on_therapy": 30.0,
+                      "loading_dose_given": false,
+                      "indication": "hfpef_mra_adjunct",
+                      "indication_criticality": 72.0,
+                      "relapse_daily_hazard": 0.002
+                    },
+                    "interaction_watch_notes": "Dominios HYPER_K y AKI activos en PASCAL-Rx; evitar combinación con AINEs y vigilar con IECA/ARA-II."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_HFPEF_NSAIDS_HARM",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "ibuprofen"
+          ],
+          "trigger_atc_prefixes": [
+            "M01A"
+          ],
+          "trigger_rx_tags": [
+            "NSAID"
+          ],
+          "message": "CLASE III (DAÑO — ESC/AHA): Los AINEs precipitan retención hidrosalina, hipertensión, descompensación de IC-FEp y lesión renal aguda sinérgica con Furosemida/ARM (syn_loop_nsaid_aki).",
+          "guideline_ref": "AHA_ACC_HFSA_HF_2022"
+        },
+        {
+          "id": "DXGR_HFPEF_SYSTEMIC_STEROIDS_FLUID",
+          "severity": "CAUTION_MONITOR",
+          "trigger_drug_ids": [],
+          "trigger_atc_prefixes": [
+            "H02AB"
+          ],
+          "trigger_rx_tags": [
+            "CORTICOSTEROID_SYSTEMIC"
+          ],
+          "message": "Los corticoides sistémicos (prednisona/metilprednisolona) producen retención hidrosalina e hipertensión que descompensan rápidamente la IC-FEp; monitorizar peso y ajustar diurético si son imprescindibles.",
+          "guideline_ref": "ESC_HF_2021_2023"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "ESC_HF_2021_2023"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "AHA_ACC_HFSA_HF_2022"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "UNIVERSAL_DEF_HF_2021"
+        },
+        {
+          "type": "PMID",
+          "id": "30354188",
+          "note": "Reddy et al. H2FPEF Score, Circulation 2018"
+        },
+        {
+          "type": "PMID",
+          "id": "37622666",
+          "note": "McDonagh et al. 2023 ESC Focused Update HF Guidelines (iSGLT2 Class I-A en HFpEF)"
+        },
+        {
+          "type": "ICD11",
+          "id": "BD10"
+        }
+      ],
+      "editorial_governance": {
+        "status": "seed_verified_pending_institutional_signoff",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "3c7c20027d25fe50",
         "last_verified_at": "2026-12-15",
         "next_review_due": "2027-12-15",
         "reviewers": [
@@ -8705,6 +13346,837 @@ const cube = {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
         "clinical_payload_sha256": "01546bad62e14190",
+        "last_verified_at": "2026-12-15",
+        "next_review_due": "2027-12-15",
+        "reviewers": [
+          {
+            "role": "clinical_knowledge_engineer",
+            "status": "verified",
+            "date": "2026-12-15"
+          }
+        ]
+      }
+    },
+    "intracerebral_hemorrhage": {
+      "id": "intracerebral_hemorrhage",
+      "name_es": "Hemorragia Intracerebral Espontánea (HIC)",
+      "name_en": "Spontaneous Intracerebral Hemorrhage (ICH)",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "definitional_gold_standard",
+      "last_reviewed_at": "2026-12-15",
+      "taxonomy": {
+        "icd11": {
+          "code": "8B00",
+          "title_es": "Hemorragia intracerebral",
+          "title_en": "Intracerebral haemorrhage",
+          "chapter_code": "08",
+          "chapter_name_es": "Enfermedades del sistema nervioso",
+          "foundation_uri": "http://id.who.int/icd/entity/1442995018"
+        },
+        "cross_maps": {
+          "icd10": [
+            "I61.9",
+            "I61.0",
+            "I61.1"
+          ],
+          "snomed_ct": [
+            "274100004"
+          ],
+          "mondo": [
+            "MONDO:0002279"
+          ],
+          "orpha": [],
+          "mesh": [
+            "D002543"
+          ],
+          "dsm5_tr": []
+        },
+        "synonyms_es": [
+          "HIC",
+          "ACV hemorrágico",
+          "Hemorragia intraparenquimatosa",
+          "Hematoma intracerebral"
+        ],
+        "synonyms_en": [
+          "ICH",
+          "Intracerebral hemorrhage",
+          "Hemorrhagic stroke"
+        ],
+        "specialties": [
+          "Neurología",
+          "Neurocirugía",
+          "Terapia Intensiva",
+          "Emergentología"
+        ],
+        "organ_systems": [
+          "Sistema Nervioso Central",
+          "Cardiovascular"
+        ],
+        "etiology_category": "cardiovascular_vascular",
+        "temporal_pattern": "hyperacute",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Extravasación aguda de sangre dentro del parénquima encefálico causada habitualmente por microangiopatía hipertensiva (ganglios basales, tálamo, protuberancia, cerebelo) o angiopatía amiloide cerebral (lobar en mayores). Representa una emergencia neurocrítica con mortalidad de 30–40% a 30 días donde el diagnóstico definitivo es la TC craneal sin contraste y las intervenciones que salvan vidas en la primera hora son la reversión inmediata de anticoagulación y el descenso suave y sostenido de la presión arterial sistólica hacia ~140 mmHg.",
+        "fisiopatologia_esencial": "La rotura de arteriolas perforantes genera un hematoma que comprime mecánicamente el parénquima; hasta 30–40% de los hematomas se expanden en las primeras 3–6 horas (principal predictor modificable de muerte), seguido de edema perilesional inflamatorio, hidrocefalia obstructiva y riesgo de herniación.",
+        "epidemiologia_clave": "Constituye 10–20% de los ACV (hasta 25% en LATAM y Asia); incidencia creciente de HIC asociada a anticoagulantes orales.",
+        "factores_de_riesgo": [
+          "Hipertensión arterial crónica no controlada (principal causa de HIC profunda)",
+          "Anticoagulación oral (AVK o DOACs) y trombólisis reciente",
+          "Angiopatía amiloide cerebral (HIC lobar recurrente en >60 años)",
+          "Malformaciones arteriovenosas, aneurismas, cocaína/simpaticomiméticos y coagulopatía"
+        ],
+        "contextos_atencion": [
+          "emergency",
+          "ward",
+          "icu"
+        ],
+        "perlas_clinicas": [
+          "La TC craneal sin contraste tiene sensibilidad >95% en fase hiperaguda y es el estándar definitorio obligatorio (mutuamente excluyente con ACV isquémico).",
+          "Si el paciente recibe anticoagulantes (warfarina, apixabán, rivaroxabán, dabigatrán, heparina), revertir la anticoagulación DE INMEDIATO sin esperar el RIN/anti-Xa completo si la clínica y el fármaco son conocidos (AHA/ASA 2022 Clase I).",
+          "Descender la PAS suavemente hacia ~140 mmHg (rango 130–150 mmHg) en las primeras horas con labetalol o nicardipina IV, evitando caídas bruscas >70 mmHg en 1 hora ni PAS <130 mmHg (riesgo de isquemia/AKI).",
+          "NO prescribir fenitoína profiláctica sin crisis convulsivas (AHA/ASA 2022 Clase III Daño: empeora el pronóstico funcional)."
+        ],
+        "trampas_diagnosticas": [
+          "Confiar en la ausencia de cefalea o vómitos para asumir que un déficit focal es isquémico: hasta 40–50% de las HIC pequeñas cursan sin cefalea intensa ni coma.",
+          "Retrasar la consulta neuroquirúrgica en hematomas cerebelosos (>3 cm o compresión del tronco/hidrocefalia), donde la evacuación urgente salva la vida.",
+          "Mantener aspirina, AINEs o profilaxis farmacológica con heparina el primer día antes de comprobar estabilidad del hematoma."
+        ],
+        "diagnosticos_diferenciales": [
+          {
+            "disease_id": "acute_ischemic_stroke",
+            "icd11_code": "8B11",
+            "name_es": "ACV Isquémico Agudo (mutuamente excluyente en TC sin contraste)",
+            "distinguishing_clue": "Ausencia de hiperdensidad hemática en TC craneal sin contraste."
+          },
+          {
+            "disease_id": "convulsive_status_epilepticus",
+            "icd11_code": "8A62",
+            "name_es": "Estatus Epiléptico / Hemorragia Subaracnoidea",
+            "distinguishing_clue": "La HIC lobar puede debutar con convulsiones; la HSA muestra sangre en cisternas basales/surcos."
+          }
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "sudden_unilateral_arm_leg_weakness",
+          "name": "Hemiparesia o déficit motor focal súbito unilateral",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001269",
+          "snomed_ct": "50582007",
+          "lr_pos": {
+            "low": 3.2,
+            "high": 5.5
+          },
+          "lr_neg": {
+            "low": 0.35,
+            "high": 0.55
+          },
+          "independence_group": "focal_motor_deficit",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+          "clinical_pearl": "Compartido con ACV isquémico; la diferenciación definitiva exige TC craneal sin contraste."
+        },
+        {
+          "id": "acute_facial_droop",
+          "name": "Asimetría facial central aguda",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0010628",
+          "snomed_ct": "398979000",
+          "lr_pos": {
+            "low": 2.8,
+            "high": 5.0
+          },
+          "lr_neg": {
+            "low": 0.45,
+            "high": 0.65
+          },
+          "independence_group": "focal_motor_deficit",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005"
+        },
+        {
+          "id": "acute_aphasia_or_dysarthria",
+          "name": "Afasia o disartria aguda",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0002381",
+          "snomed_ct": "87486003",
+          "lr_pos": {
+            "low": 2.5,
+            "high": 4.5
+          },
+          "lr_neg": {
+            "low": 0.48,
+            "high": 0.68
+          },
+          "independence_group": "cortical_language",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Goldstein_JAMA_RCE_Stroke_2005"
+        },
+        {
+          "id": "severe_thunderclap_headache_vomiting_ich",
+          "name": "Cefalea intensa súbita acompañada de vómitos agudos",
+          "kind": "symptom",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": true,
+          "hpo_id": "HP:0002315",
+          "snomed_ct": "25064002",
+          "lr_pos": {
+            "low": 2.4,
+            "high": 4.2
+          },
+          "lr_neg": {
+            "low": 0.55,
+            "high": 0.72
+          },
+          "independence_group": "intracranial_pressure_rise",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Runchey_JAMA_RCE_ICH_2010",
+          "clinical_pearl": "Aumenta la probabilidad de HIC frente a isquemia (JAMA RCE 2010), pero su ausencia no excluye sangrado."
+        },
+        {
+          "id": "severe_hypertension_sbp_gt_220",
+          "name": "Crisis hipertensiva severa al ingreso (PAS >220 mmHg)",
+          "kind": "vital_sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": true,
+          "lr_pos": {
+            "low": 2.5,
+            "high": 5.0
+          },
+          "lr_neg": {
+            "low": 0.72,
+            "high": 0.88
+          },
+          "independence_group": "hypertensive_surge",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Runchey_JAMA_RCE_ICH_2010",
+          "clinical_pearl": "PAS >220 mmHg es un fuerte predictor clínico de HIC y motor de expansión precoz del hematoma."
+        },
+        {
+          "id": "acute_confusion",
+          "name": "Deterioro progresivo del sensorio o coma (GCS <15)",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "severe_complicated",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001289",
+          "snomed_ct": "40917007",
+          "loinc_code": "9269-2",
+          "lr_pos": {
+            "low": 2.6,
+            "high": 4.8
+          },
+          "lr_neg": {
+            "low": 0.48,
+            "high": 0.68
+          },
+          "independence_group": "intracranial_pressure_rise",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "A",
+          "evidence_origin": "meta_analysis_dta",
+          "source_ref": "Runchey_JAMA_RCE_ICH_2010",
+          "clinical_pearl": "Principal determinante pronóstico del puntaje ICH Score; si GCS <=8 proteger vía aérea de inmediato."
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.015,
+        "treat_threshold": 0.75,
+        "is_time_critical_empiric": false,
+        "rationale": "La reversión de anticoagulantes y metas intensivas de PA requieren confirmación inmediata por TC craneal sin contraste (<=20 min)."
+      },
+      "pretest_priors_by_setting": {
+        "emergency": {
+          "low": 0.02,
+          "high": 0.06
+        },
+        "ward": {
+          "low": 0.01,
+          "high": 0.03
+        },
+        "icu": {
+          "low": 0.05,
+          "high": 0.12
+        }
+      },
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "emergency": 82.0,
+          "ward": 75.0,
+          "icu": 85.0
+        },
+        "fn_catastrophic_k": 5.5,
+        "fp_catastrophic_k": 2.2,
+        "delay_rate_per_hour_by_setting": {
+          "emergency": 1.6,
+          "ward": 1.2,
+          "icu": 1.8
+        },
+        "acute_instability_delay_rate_per_hour": 6.0,
+        "acute_instability_red_flag_ids": [
+          "acute_confusion",
+          "severe_hypertension_sbp_gt_220",
+          "severe_thunderclap_headache_vomiting_ich"
+        ],
+        "l_anchor_full_clu": 22.0,
+        "l_anchor_emp_clu": 18.0,
+        "default_tx_harm_full_clu": 9.0,
+        "default_tx_harm_emp_clu": 8.0,
+        "gamma_stop": 0.15
+      },
+      "definitional_gate": {
+        "criteria_id": "aha_ich_2022_diagnostic_criteria",
+        "required_item_ids": [
+          "ct_head_confirmed_parenchymal_blood"
+        ],
+        "gold_standard_item_ids": [
+          "ct_head_confirmed_parenchymal_blood"
+        ],
+        "blocking_message_es": "Estándar definitorio AHA/ASA 2022: requiere confirmación objetiva de sangre intraparenquimatosa en TC craneal sin contraste (o RM GRE/SWI)."
+      },
+      "mandatory_stat_actions": [
+        {
+          "id": "ich_stat_ct_reversal_bp_bundle",
+          "name": "Paquete HIC STAT: TC craneal <=20 min + verificar anticoagulación para reversión inmediata + control suave de PAS (~140 mmHg) + vía aérea si GCS <=8",
+          "category": "life_saving_stat",
+          "trigger_red_flag_ids": [
+            "acute_confusion",
+            "severe_hypertension_sbp_gt_220",
+            "severe_thunderclap_headache_vomiting_ich"
+          ],
+          "reason_es": "Guía AHA/ASA 2022 Clase I: revertir anticoagulantes y controlar hipertensión en la 1.ª hora frena la expansión letal del hematoma.",
+          "turnaround_hours": 0.25,
+          "feeds_pascal_rx_labs": [
+            "platelets_k",
+            "gfr_ml_min"
+          ]
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "ct_head_noncontrast_ich",
+          "name": "TC craneal sin contraste STAT (confirmación de hematoma intraparenquimatoso, volumen ABC/2 e intraventricular)",
+          "category": "imaging",
+          "role": "confirmatory_rule_in",
+          "hypothesis_purpose": "Estándar de oro inmediato para confirmar o excluir hemorragia intracerebral aguda y cuantificar volumen/efecto de masa.",
+          "expected_findings": "Colección hiperdensa intraparenquimatosa (40–80 UH), eventual volcado intraventricular o desviación de línea media.",
+          "sensitivity": {
+            "low": 0.94,
+            "high": 0.99
+          },
+          "specificity": {
+            "low": 0.97,
+            "high": 0.99
+          },
+          "lr_pos": {
+            "low": 35.0,
+            "high": 90.0
+          },
+          "lr_neg": {
+            "low": 0.015,
+            "high": 0.06
+          },
+          "result_mode": "binary",
+          "is_gold_standard": true,
+          "evidence_grade": "A",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "Kidwell_JAMA_2004",
+          "turnaround_hours": 0.35,
+          "invasiveness": "non_invasive",
+          "procedural_harm_clu": 0.3,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "acute_ich_ct",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "AHA_ASA_ICH_2022"
+          ]
+        },
+        {
+          "id": "ct_angiography_spot_sign_ich",
+          "name": "Angio-TC cerebral (signo del punto 'spot sign' y exclusión de MAV/aneurisma subyacente)",
+          "category": "imaging",
+          "role": "etiology_identification",
+          "hypothesis_purpose": "Identificar extravasación activa (alto riesgo de expansión) y descartar lesión vascular estructural en <70 años o HIC lobar.",
+          "expected_findings": "Foco de contraste dentro del hematoma (spot sign) o malformación arteriovenosa / aneurisma.",
+          "sensitivity": {
+            "low": 0.6,
+            "high": 0.78
+          },
+          "specificity": {
+            "low": 0.85,
+            "high": 0.94
+          },
+          "lr_pos": {
+            "low": 4.5,
+            "high": 11.0
+          },
+          "lr_neg": {
+            "low": 0.24,
+            "high": 0.44
+          },
+          "result_mode": "binary",
+          "evidence_grade": "B",
+          "evidence_origin": "cohort_study_dta",
+          "source_ref": "AHA_ASA_ICH_2022",
+          "turnaround_hours": 0.5,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.6,
+          "care_settings": [
+            "emergency",
+            "icu"
+          ],
+          "independence_group": "ich_vascular_imaging",
+          "axis_correlation_tier": "same_organ_system",
+          "guideline_refs": [
+            "AHA_ASA_ICH_2022"
+          ]
+        },
+        {
+          "id": "ich_baseline_coag_platelets_glucose",
+          "name": "Batería basal neurocrítica HIC (RIN/TP, KPTT, plaquetas, fibrinógeno, creatinina, glucemia)",
+          "category": "laboratory",
+          "role": "baseline_before_rx",
+          "hypothesis_purpose": "Guiar reversión inmediata de coagulopatía/anticoagulantes y control glucémico/renal en UCI.",
+          "expected_findings": "Detección de RIN elevado, trombocitopenia o efecto DOAC.",
+          "lr_pos": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "lr_neg": {
+            "low": 1.0,
+            "high": 1.0
+          },
+          "result_mode": "binary",
+          "evidence_grade": "A",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "AHA_ASA_ICH_2022",
+          "turnaround_hours": 0.25,
+          "invasiveness": "minimally_invasive",
+          "procedural_harm_clu": 0.05,
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "independence_group": "baseline_rx_safety",
+          "axis_correlation_tier": "independent",
+          "guideline_refs": [
+            "AHA_ASA_ICH_2022"
+          ],
+          "feeds_pascal_rx_labs": [
+            "platelets_k",
+            "gfr_ml_min"
+          ]
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "aha_ich_2022_diagnostic_criteria",
+          "name": "Criterio Definitorio y Estratificación Temprana de HIC (AHA/ASA 2022)",
+          "source_guideline_ref": "AHA_ASA_ICH_2022",
+          "criteria_type": "categorical_rules",
+          "summary": "Confirmación por neuroimagen sin contraste y evaluación de señales de alarma neuroquirúrgica (fosa posterior / volumen >=30 mL / hidrocefalia).",
+          "items": [
+            {
+              "id": "ct_head_confirmed_parenchymal_blood",
+              "label": "Hematoma intraparenquimatoso confirmado en TC craneal sin contraste (o RM GRE/SWI)",
+              "group": "gold_standard",
+              "required": true,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "test_state",
+                  "id": "ct_head_noncontrast_ich",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                "false_when": {
+                  "op": "test_state",
+                  "id": "ct_head_noncontrast_ich",
+                  "values": [
+                    "negative"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ich_gcs_le_12_or_infratentorial",
+              "label": "Compromiso severo del sensorio (GCS <=12), localización cerebelosa o volcado intraventricular",
+              "group": "severity",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "vital",
+                  "field": "gcs_total",
+                  "compare": "<=",
+                  "value": 12
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "ICH_CONFIRMED_NEUROSURG_ALERT",
+              "label": "HIC Confirmada con Criterio de Neurocirugía / UCI Neurocrítica",
+              "required_item_ids": [
+                "ct_head_confirmed_parenchymal_blood",
+                "ich_gcs_le_12_or_infratentorial"
+              ],
+              "clinical_action": "Interconsulta neuroquirúrgica inmediata (drenaje ventricular / evacuación cerebelosa), reversión de anticoagulación y control IV de PAS ~140 mmHg."
+            },
+            {
+              "classification": "ICH_CONFIRMED_STANDARD",
+              "label": "HIC Espontánea Confirmada",
+              "required_item_ids": [
+                "ct_head_confirmed_parenchymal_blood"
+              ],
+              "clinical_action": "Suspender/revertir anticoagulantes, controlar PAS suavemente ~140 mmHg, normotermia, normoglucemia y repetir TC a 6–24 h."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Expansión del hematoma en primeras 6 h, hipertensión intracraneal, herniación uncal/amigdalina y mortalidad >50% en hematomas extensos o anticoagulados.",
+        "expected_course_treated": "El paquete de cuidados intensivos precoces (INTERACT3: control suave PAS, reversión anticoagulación, normoglucemia y normotermia) reduce expansión del hematoma y mejora pronóstico funcional.",
+        "response_milestones": [
+          {
+            "timeframe": "1–6 horas",
+            "expected_markers": "PAS estable en 130–145 mmHg sin caídas bruscas, anticoagulación revertida (RIN <1.3) y TC control sin expansión significativa.",
+            "action_if_no_response": "Si deterioro neurológico o hidrocefalia aguda, TC inmediata y evaluación neuroquirúrgica de drenaje ventricular externo o cirugía mínimamente invasiva."
+          },
+          {
+            "timeframe": "48–72 horas",
+            "expected_markers": "Estabilidad del edema perilesional, transición a antihipertensivos orales (amlodipino/IECA) y compresión neumática intermitente para profilaxis de TVP.",
+            "action_if_no_response": "Vigilar síndrome de hipertensión endocraneana (pico edema días 3–7), fiebre neurogénica o infección respiratoria."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "HIC hipertensiva profunda (putamen, tálamo, puente, cerebelo)",
+          "HIC lobar (angiopatía amiloide cerebral o malformación vascular)",
+          "HIC asociada a anticoagulantes (AVK o DOACs — máxima urgencia de reversión)"
+        ],
+        "complications": [
+          {
+            "name": "Expansión precoz del hematoma y herniación cerebral",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Caída del GCS >=2 puntos, anisocoria o aparición de bradicardia/hipertensión en las primeras 6–24 h."
+          },
+          {
+            "name": "Hidrocefalia obstructiva aguda por volcado intraventricular",
+            "timing": "acute",
+            "severity": "life_threatening",
+            "clinical_clue": "Somnolencia progresiva con dilatación ventricular en TC control (requiere DVE)."
+          }
+        ],
+        "prognosis": "Estratificada por el ICH Score (GCS, volumen >=30 mL, volcado intraventricular, infratentorial, edad >=80); evitar decisiones prematuras de limitación del esfuerzo en las primeras 24–48 h.",
+        "escalation_or_hospitalization_criteria": [
+          "Toda HIC confirmada requiere ingreso a UCI neurocrítica o Unidad de ACV especializada",
+          "Hematoma cerebeloso >3 cm, hidrocefalia o deterioro progresivo → neurocirugía urgente"
+        ],
+        "follow_up_and_monitoring": "Examen neurológico horario, control estricto de PA a largo plazo (<130/80 mmHg para prevenir recurrencia), RM diferida tras reabsorción para descartar lesión estructural/angiopatía amiloide y rehabilitación integral."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "ich_acute_neurocritical_bundle",
+          "scenario_label": "Hemorragia Intracerebral Aguda — Control de PA, Reversión y Neuroprotección (AHA/ASA 2022)",
+          "care_settings": [
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "patient_population": "Adultos con HIC espontánea confirmada en TC craneal",
+          "default_horizon_days": 14,
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "ich_1L_iv_bp_control_and_reversal",
+              "line_kind": "1L_preferred",
+              "line_rank": 1,
+              "line_label": "1.ª Línea Aguda: Labetalol IV (titulado a PAS ~140 mmHg) + Reversión inmediata de anticoagulación si aplica",
+              "selection_criteria": "Control suave y sostenido de PAS entre 130–150 mmHg en pacientes con PAS 150–220 mmHg (evitando descenso >70 mmHg en 1 h) y reversión STAT de AVK (4F-PCC + Vit K) o DOACs.",
+              "non_pharmacological_measures": [
+                "Cabecera a 30°, protección de vía aérea si GCS <=8 y compresión neumática intermitente desde día 0 (profilaxis TVP mecánica)",
+                "Control glucémico evitando hipoglucemia (<70 mg/dL) e hiperglucemia severa (>180 mg/dL)",
+                "Consulta neuroquirúrgica urgente si hematoma cerebeloso >3 cm, hidrocefalia o deterioro progresivo"
+              ],
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "AHA_ASA_ICH_2022",
+                  "recommendation_class": "Class IIa",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Meta PAS ~140 mmHg suave y sostenida (evitar <130 mmHg); reversión de anticoagulantes es Clase I Nivel B."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Labetalol IV (control agudo de PA)",
+                  "inn_en": "labetalol",
+                  "drug_class": "Betabloqueante con bloqueo alfa-1 titulable IV",
+                  "rxcui": "6185",
+                  "atc": [
+                    "C07AG01"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "10–20 mg IV lento en 2 min",
+                    "maintenance_dose": "Bolos de 10–20 mg IV cada 10–15 min o infusión continua 0.5–2 mg/min titulada a PAS 130–150 mmHg (alternativa: nicardipina IV 5–15 mg/h)",
+                    "route": "iv",
+                    "frequency_label": "Infusión IV titulada a meta de PAS",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "300 mg acumulados en bolos",
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 3,
+                      "label": "Primeras 24–72 h hasta transición a antihipertensivos orales"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Reducir dosis en insuficiencia hepática.",
+                      "elderly_frail": "Vigilar bradicardia y evitar descensos abruptos de PAS.",
+                      "pregnancy_lactation": "Elección de preferencia en embarazo."
+                    },
+                    "tdm_target": "PAS 130–150 mmHg (evitar descenso >70 mmHg en 1 h)",
+                    "monitoring_parameters": [
+                      "Presión arterial invasiva continua",
+                      "Frecuencia cardíaca",
+                      "Examen neurológico horario"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 150.0,
+                      "route": "iv",
+                      "infusion_mode": "continuous",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": true,
+                      "indication": "ich_acute_bp_lowering",
+                      "indication_criticality": 98,
+                      "relapse_daily_hazard": 0.1
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "ich_adj_normothermia_and_oral_bp_transition",
+              "line_kind": "adjunctive",
+              "line_rank": 2,
+              "line_label": "Soporte Neuroprotector y Transición Oral: Paracetamol (normotermia) + Amlodipino VO",
+              "selection_criteria": "Control estricto de normotermia (T <37.5 °C) con paracetamol sin riesgo hemorrágico (evitando AINEs) y transición a amlodipino oral para control sostenido de PA.",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "AHA_ASA_ICH_2022",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Control sostenido de PA (<130/80 mmHg a largo plazo) y tratamiento de fiebre para prevenir lesión cerebral secundaria."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Paracetamol",
+                  "inn_en": "acetaminophen",
+                  "drug_class": "Antipirético / analgésico no AINE",
+                  "rxcui": "161",
+                  "atc": [
+                    "N02BE01"
+                  ],
+                  "role_in_regimen": "adjunctive",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "1000 mg IV o VO cada 8 horas si T >=37.5 °C o cefalea (máx 3000 mg/día)",
+                    "route": "iv",
+                    "frequency_label": "Cada 8 horas",
+                    "dosing_interval_days": 0.333,
+                    "max_daily_dose_text": "3000 mg/día (2000 mg/día en hepatopatía/alcoholismo)",
+                    "duration": {
+                      "min_days": 2,
+                      "max_days": 7,
+                      "label": "Durante fase neurocrítica aguda"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste habitual.",
+                      "hepatic": "Reducir a <=2000 mg/día en cirrosis/hepatopatía.",
+                      "elderly_frail": "No superar 3000 mg/día.",
+                      "pregnancy_lactation": "Compatible."
+                    },
+                    "tdm_target": "Temperatura central <37.5 °C",
+                    "monitoring_parameters": [
+                      "Temperatura cada 4 h",
+                      "Transaminasas si uso prolongado"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "acetaminophen",
+                    "medication_order_template": {
+                      "daily_dose_mg": 3000.0,
+                      "route": "iv",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "ich_normothermia_fever_control",
+                      "indication_criticality": 70,
+                      "relapse_daily_hazard": 0.01
+                    }
+                  }
+                },
+                {
+                  "drug_name_es": "Amlodipino",
+                  "inn_en": "amlodipine",
+                  "drug_class": "Calcioantagonista dihidropiridínico (transición oral)",
+                  "rxcui": "17767",
+                  "atc": [
+                    "C08CA01"
+                  ],
+                  "role_in_regimen": "combination_partner",
+                  "posology": {
+                    "loading_dose": null,
+                    "maintenance_dose": "5–10 mg VO cada 24 h (iniciar tras estabilidad de las primeras 24–48 h y prueba de deglución segura)",
+                    "route": "oral",
+                    "frequency_label": "Una vez al día",
+                    "dosing_interval_days": 1.0,
+                    "max_daily_dose_text": "10 mg/día",
+                    "duration": {
+                      "min_days": 90,
+                      "max_days": null,
+                      "label": "Prevención secundaria crónica de recurrencia de HIC (meta <130/80 mmHg)"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Iniciar con 2.5 mg/d en insuficiencia hepática.",
+                      "elderly_frail": "Iniciar con 2.5–5 mg/d.",
+                      "pregnancy_lactation": "Evaluar alternativas en embarazo (nifedipina/labetalol)."
+                    },
+                    "tdm_target": "PA sostenida <130/80 mmHg al alta",
+                    "monitoring_parameters": [
+                      "Presión arterial diaria",
+                      "Edema maleolar"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "amlodipine",
+                    "medication_order_template": {
+                      "daily_dose_mg": 5.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 1,
+                      "loading_dose_given": false,
+                      "indication": "ich_secondary_hypertension_control",
+                      "indication_criticality": 88,
+                      "relapse_daily_hazard": 0.02
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_ICH_ANTICOAGULANTS_CONTRAINDICATED",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "apixaban"
+          ],
+          "trigger_atc_prefixes": [
+            "B01AF",
+            "B01AB",
+            "B01AA"
+          ],
+          "trigger_rx_tags": [
+            "ANTICOAGULANT",
+            "DOAC"
+          ],
+          "message": "EMERGENCIA HIC: Anticoagulante activo (DOAC/AVK/heparina) CONTRAINDICADO en hemorragia intracerebral aguda — SUSPENDER Y REVERTIR DE INMEDIATO (4F-PCC / andexanet / idarucizumab / vitamina K IV).",
+          "guideline_ref": "AHA_ASA_ICH_2022"
+        },
+        {
+          "id": "DXGR_ICH_PHENYTOIN_PROPHYLAXIS_HARM",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "phenytoin"
+          ],
+          "trigger_atc_prefixes": [
+            "N03AB02"
+          ],
+          "trigger_rx_tags": [
+            "NONLINEAR_MM"
+          ],
+          "message": "CLASE III (DAÑO — AHA/ASA 2022): NO utilizar fenitoína como profilaxis anticonvulsiva rutinaria en HIC (se asocia a peor desenlace funcional y fiebre/hepatotoxicidad). Si hay crisis clínica, preferir levetiracetam.",
+          "guideline_ref": "AHA_ASA_ICH_2022"
+        },
+        {
+          "id": "DXGR_ICH_NSAIDS_BLEED",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "ibuprofen"
+          ],
+          "trigger_atc_prefixes": [
+            "M01A"
+          ],
+          "trigger_rx_tags": [
+            "NSAID"
+          ],
+          "message": "AINEs contraindicados en HIC aguda: alteran la función plaquetaria, elevan la PA y favorecen la expansión del hematoma. Utilizar paracetamol para cefalea o fiebre.",
+          "guideline_ref": "AHA_ASA_ICH_2022"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "AHA_ASA_ICH_2022"
+        },
+        {
+          "type": "PMID",
+          "id": "20530782",
+          "note": "Runchey & McGee JAMA RCE 2010 (Semiología HIC vs isquemia)"
+        },
+        {
+          "type": "PMID",
+          "id": "15494582",
+          "note": "Kidwell et al. JAMA 2004 (TC sin contraste en HIC hiperaguda)"
+        },
+        {
+          "type": "ICD11",
+          "id": "8B00"
+        }
+      ],
+      "editorial_governance": {
+        "status": "seed_verified_pending_institutional_signoff",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "a15793f2f7ab2bc8",
         "last_verified_at": "2026-12-15",
         "next_review_due": "2027-12-15",
         "reviewers": [
@@ -13518,10 +18990,225 @@ const cube = {
           }
         }
       ]
+    },
+    "acute_focal_neurologic_deficit": {
+      "syndrome_id": "acute_focal_neurologic_deficit",
+      "name_es": "Código ACV: Déficit Neurológico Focal Agudo (Isquemia vs Hemorragia)",
+      "description_es": "Panel sindrómico mutuamente excluyente para déficit focal agudo: evalúa ACV isquémico vs Hemorragia Intracerebral (HIC) mediante TC craneal STAT <=20 min y glucemia minuto 0.",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "candidate_disease_ids": [
+        "acute_ischemic_stroke",
+        "intracerebral_hemorrhage"
+      ],
+      "cant_miss_disease_ids": [
+        "acute_ischemic_stroke",
+        "intracerebral_hemorrhage"
+      ],
+      "other_causes_prior_weight": 0.2,
+      "mutually_exclusive_clusters": [
+        [
+          "acute_ischemic_stroke",
+          "intracerebral_hemorrhage"
+        ]
+      ],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_focal_neuro_weakness",
+          "label_es": "Hemiparesia súbita unilateral (FAST/Cincinnati)",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_ischemic_stroke": "sudden_unilateral_arm_leg_weakness",
+            "intracerebral_hemorrhage": "sudden_unilateral_arm_leg_weakness"
+          }
+        },
+        {
+          "concept_id": "concept_facial_droop",
+          "label_es": "Asimetría facial central aguda",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_ischemic_stroke": "acute_facial_droop",
+            "intracerebral_hemorrhage": "acute_facial_droop"
+          }
+        },
+        {
+          "concept_id": "concept_speech_deficit",
+          "label_es": "Afasia o disartria aguda",
+          "kind": "finding",
+          "disease_targets": {
+            "acute_ischemic_stroke": "acute_aphasia_or_dysarthria",
+            "intracerebral_hemorrhage": "acute_aphasia_or_dysarthria"
+          }
+        }
+      ]
+    },
+    "acute_heart_failure_phenotype": {
+      "syndrome_id": "acute_heart_failure_phenotype",
+      "name_es": "Fenotipado de Insuficiencia Cardíaca (IC-FEr <=40% vs IC-FEp >=50%)",
+      "description_es": "Panel mutuamente excluyente por fracción de eyección ventricular izquierda: integra congestión y NT-proBNP compartidos y separa ambos fenotipos mediante ecocardiograma transtorácico.",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "candidate_disease_ids": [
+        "heart_failure_reduced_ef",
+        "heart_failure_preserved_ef"
+      ],
+      "cant_miss_disease_ids": [
+        "heart_failure_reduced_ef",
+        "heart_failure_preserved_ef"
+      ],
+      "other_causes_prior_weight": 0.2,
+      "mutually_exclusive_clusters": [
+        [
+          "heart_failure_reduced_ef",
+          "heart_failure_preserved_ef"
+        ]
+      ],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_orthopnea",
+          "label_es": "Ortopnea",
+          "kind": "finding",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "orthopnea",
+            "heart_failure_preserved_ef": "orthopnea"
+          }
+        },
+        {
+          "concept_id": "concept_elevated_jvp",
+          "label_es": "Ingurgitación yugular / reflujo hepatoyugular",
+          "kind": "finding",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "elevated_jvp_hepatojugular",
+            "heart_failure_preserved_ef": "elevated_jvp_hepatojugular"
+          }
+        },
+        {
+          "concept_id": "nt_probnp",
+          "label_es": "NT-proBNP sérico",
+          "kind": "test",
+          "disease_targets": {
+            "heart_failure_reduced_ef": "nt_probnp",
+            "heart_failure_preserved_ef": "nt_probnp"
+          }
+        }
+      ]
+    },
+    "depressive_mood_spectrum": {
+      "syndrome_id": "depressive_mood_spectrum",
+      "name_es": "Espectro Afectivo Depresivo (TDM Unipolar vs Trastorno Bipolar)",
+      "description_es": "Panel mutuamente excluyente: ante ánimo deprimido e ideación suicida exige investigar historia de manía/hipomanía (MDQ + entrevista DSM-5-TR) antes de indicar antidepresivos en monoterapia.",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "major_depressive_disorder",
+        "bipolar_disorder"
+      ],
+      "cant_miss_disease_ids": [
+        "bipolar_disorder",
+        "major_depressive_disorder"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [
+        [
+          "major_depressive_disorder",
+          "bipolar_disorder"
+        ]
+      ],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_depressed_mood",
+          "label_es": "Ánimo deprimido persistente (>=2 semanas)",
+          "kind": "finding",
+          "disease_targets": {
+            "major_depressive_disorder": "depressed_mood_2w",
+            "bipolar_disorder": "depressed_mood_2w"
+          }
+        },
+        {
+          "concept_id": "concept_suicidal_ideation",
+          "label_es": "Ideación suicida o plan estructurado",
+          "kind": "finding",
+          "disease_targets": {
+            "major_depressive_disorder": "suicidal_ideation_or_plan",
+            "bipolar_disorder": "suicidal_ideation_or_plan"
+          }
+        }
+      ]
+    },
+    "acute_copd_cardiopulmonary_overlap": {
+      "syndrome_id": "acute_copd_cardiopulmonary_overlap",
+      "name_es": "Disnea Cardiopulmonar Mixta (EAEPOC + NAC + IC-FEp/IC-FEr + TEP)",
+      "description_es": "Evalúa exacerbación de EPOC junto con sus grandes imitadores y condiciones frecuentemente coexistentes (neumonía, insuficiencia cardíaca y tromboembolismo pulmonar).",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "candidate_disease_ids": [
+        "copd_acute_exacerbation",
+        "community_acquired_pneumonia",
+        "heart_failure_preserved_ef",
+        "heart_failure_reduced_ef",
+        "pulmonary_embolism"
+      ],
+      "cant_miss_disease_ids": [
+        "pulmonary_embolism",
+        "copd_acute_exacerbation"
+      ],
+      "other_causes_prior_weight": 0.2,
+      "mutually_exclusive_clusters": [
+        [
+          "heart_failure_reduced_ef",
+          "heart_failure_preserved_ef"
+        ]
+      ],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "copd_acute_exacerbation",
+            "community_acquired_pneumonia"
+          ],
+          "clinical_note_es": "Frecuente coexistencia: una neumonía puede desencadenar EAEPOC grave y cambia el esquema antimicrobiano (cobertura neumónica completa)."
+        },
+        {
+          "diseases": [
+            "copd_acute_exacerbation",
+            "heart_failure_preserved_ef"
+          ],
+          "clinical_note_es": "Coexistencia cardiopulmonar muy frecuente en adultos mayores: tratar broncoespasmo/VNI sin descuidar congestión y vigilar corticoides + retención hidrosalina."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_hypoxemia",
+          "label_es": "Hipoxemia aguda (SpO2 <90–92%)",
+          "kind": "finding",
+          "disease_targets": {
+            "copd_acute_exacerbation": "hypoxemia_spo2_lt_92",
+            "community_acquired_pneumonia": "hypoxemia_spo2_lt_92",
+            "heart_failure_preserved_ef": "acute_hypoxemia_spo2_lt_90",
+            "heart_failure_reduced_ef": "acute_hypoxemia_spo2_lt_90",
+            "pulmonary_embolism": "hypoxemia_spo2_lt_92"
+          }
+        }
+      ]
     }
   },
   "explorer_concepts": {
-    "concepts_version": "2.2.0-canonical",
+    "concepts_version": "2.4.0-canonical",
     "last_updated": "2026-12-15",
     "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
     "chief_complaints": [
@@ -13531,7 +19218,9 @@ const cube = {
         "subtitle_es": "Evalúa causas respiratorias, tromboembólicas y cardiológicas agudas, detectando coexistencia.",
         "focus_disease_ids": [
           "community_acquired_pneumonia",
+          "copd_acute_exacerbation",
           "heart_failure_reduced_ef",
+          "heart_failure_preserved_ef",
           "pulmonary_embolism",
           "acute_coronary_syndrome",
           "invasive_pulmonary_aspergillosis"
@@ -13584,7 +19273,8 @@ const cube = {
         "label_es": "Edema / aumento de peso / ortopnea",
         "subtitle_es": "Focaliza congestión sistémica/pulmonar, signos hemodinámicos y péptidos natriuréticos.",
         "focus_disease_ids": [
-          "heart_failure_reduced_ef"
+          "heart_failure_reduced_ef",
+          "heart_failure_preserved_ef"
         ],
         "focus_domains": [
           "cardiovascular",
@@ -13599,6 +19289,8 @@ const cube = {
         "subtitle_es": "Prioriza carril STAT neurológico (glucemia minuto 0), estatus epiléptico, meningitis bacteriana, sepsis y CAD.",
         "focus_disease_ids": [
           "convulsive_status_epilepticus",
+          "acute_ischemic_stroke",
+          "intracerebral_hemorrhage",
           "acute_bacterial_meningitis",
           "sepsis_septic_shock",
           "diabetic_ketoacidosis",
@@ -13614,11 +19306,29 @@ const cube = {
         ]
       },
       {
+        "complaint_id": "cc_headache_focal_neuro",
+        "label_es": "Déficit neurológico focal agudo / Código ACV / cefalea súbita",
+        "subtitle_es": "Prioriza Código ACV (glucemia minuto 0 + TC craneal <=20 min), diferenciación isquemia vs hemorragia intracerebral y exclusión de meningitis.",
+        "focus_disease_ids": [
+          "acute_ischemic_stroke",
+          "intracerebral_hemorrhage",
+          "acute_bacterial_meningitis",
+          "convulsive_status_epilepticus"
+        ],
+        "focus_domains": [
+          "neurologico",
+          "infeccioso",
+          "imagenes",
+          "laboratorio_y_biomarcadores"
+        ]
+      },
+      {
         "complaint_id": "cc_mood_suicidal",
         "label_es": "Ánimo deprimido / anhedonia / riesgo suicida",
-        "subtitle_es": "Prioriza anamnesis afectiva, tamizaje de riesgo suicida y exclusión de antecedente bipolar.",
+        "subtitle_es": "Prioriza anamnesis afectiva, tamizaje de riesgo suicida y diferenciación obligatoria entre depresión unipolar y trastorno bipolar.",
         "focus_disease_ids": [
-          "major_depressive_disorder"
+          "major_depressive_disorder",
+          "bipolar_disorder"
         ],
         "focus_domains": [
           "psiquiatrico",
@@ -14041,6 +19751,221 @@ const cube = {
         "replaces_native_keys": [],
         "disease_targets": {},
         "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_focal_neuro_weakness",
+        "label_es": "Hemiparesia o caída súbita unilateral de brazo/pierna (FAST / Cincinnati)",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "neurological",
+        "exam_technique": "neuro_focal",
+        "domain": "neurologico",
+        "is_red_flag": true,
+        "hpo_id": "HP:0001269",
+        "snomed_ct": "50582007",
+        "matches_native_finding_ids": [
+          "sudden_unilateral_arm_leg_weakness"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_facial_droop",
+        "label_es": "Asimetría facial central aguda (paresia facial inferior unilateral)",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "neurological",
+        "exam_technique": "neuro_focal",
+        "domain": "neurologico",
+        "is_red_flag": true,
+        "hpo_id": "HP:0010628",
+        "snomed_ct": "398979000",
+        "matches_native_finding_ids": [
+          "acute_facial_droop"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_speech_deficit",
+        "label_es": "Afasia o disartria aguda de instalación súbita",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "neurological",
+        "exam_technique": "neuro_focal",
+        "domain": "neurologico",
+        "is_red_flag": true,
+        "hpo_id": "HP:0002381",
+        "snomed_ct": "87486003",
+        "matches_native_finding_ids": [
+          "acute_aphasia_or_dysarthria"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_orthopnea",
+        "label_es": "Ortopnea (disnea en decúbito que alivia al incorporarse)",
+        "kind": "finding",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0012764",
+        "snomed_ct": "62744007",
+        "matches_native_finding_ids": [
+          "orthopnea"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_paroxysmal_nocturnal_dyspnea",
+        "label_es": "Disnea paroxística nocturna (despertar súbito con ahogo)",
+        "kind": "finding",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0031161",
+        "snomed_ct": "55442000",
+        "matches_native_finding_ids": [
+          "paroxysmal_nocturnal_dyspnea"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_elevated_jvp",
+        "label_es": "Ingurgitación yugular (PVY >8 cm H2O) o reflujo hepatoyugular positivo",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "cardiovascular",
+        "exam_technique": "bedside_maneuver",
+        "domain": "cardiovascular",
+        "is_red_flag": true,
+        "hpo_id": "HP:0001053",
+        "snomed_ct": "271653009",
+        "matches_native_finding_ids": [
+          "elevated_jvp_hepatojugular"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_pulmonary_crackles",
+        "label_es": "Estertores crepitantes bilaterales bibasales",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "respiratory",
+        "exam_technique": "auscultation",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0030830",
+        "snomed_ct": "48409008",
+        "matches_native_finding_ids": [
+          "pulmonary_crackles"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_peripheral_edema",
+        "label_es": "Edema bimaleolar simétrico con fóvea y aumento rápido de peso (>2 kg en 3 días)",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "perfusion_abdomen_skin",
+        "exam_technique": "palpation",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0000969",
+        "snomed_ct": "271809000",
+        "matches_native_finding_ids": [
+          "peripheral_edema_weight_gain"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_depressed_mood",
+        "label_es": "Ánimo deprimido persistente la mayor parte del día (>=2 semanas)",
+        "kind": "finding",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "psiquiatrico",
+        "is_red_flag": false,
+        "hpo_id": "HP:0000716",
+        "snomed_ct": "366979004",
+        "matches_native_finding_ids": [
+          "depressed_mood_2w"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_suicidal_ideation",
+        "label_es": "Ideación suicida recurrente, plan estructurado o conducta autolesiva",
+        "kind": "finding",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "psiquiatrico",
+        "is_red_flag": true,
+        "hpo_id": "HP:0031589",
+        "snomed_ct": "6471006",
+        "matches_native_finding_ids": [
+          "suicidal_ideation_or_plan"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "concept_psychotic_features",
+        "label_es": "Síntomas psicóticos (delirios/alucinaciones), catatonía o agitación grave",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "mental_status",
+        "exam_technique": "mental_status_exam",
+        "domain": "psiquiatrico",
+        "is_red_flag": true,
+        "hpo_id": "HP:0000709",
+        "snomed_ct": "69322001",
+        "matches_native_finding_ids": [
+          "psychotic_features_or_catatonia"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
+      },
+      {
+        "concept_id": "nt_probnp",
+        "label_es": "NT-proBNP sérico (>=125 pg/mL ambulatorio; >=300 agudo / corte etario)",
+        "kind": "test",
+        "semiology_layer": "diagnostic_test",
+        "exam_system": "diagnostic_test",
+        "exam_technique": "diagnostic_test",
+        "domain": "laboratorio_y_biomarcadores",
+        "is_red_flag": false,
+        "loinc_code": "33762-6",
+        "matches_native_test_ids": [
+          "nt_probnp"
+        ],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {}
       }
     ],
     "concept_aliases": {
@@ -14052,7 +19977,18 @@ const cube = {
       "acute_confusion": "concept_acute_confusion",
       "hyperglycemia_ge_200": "concept_hyperglycemia_ge_200",
       "pleuritic_chest_pain": "concept_pleuritic_chest_pain",
-      "hemoptysis": "concept_hemoptysis"
+      "hemoptysis": "concept_hemoptysis",
+      "sudden_unilateral_arm_leg_weakness": "concept_focal_neuro_weakness",
+      "acute_facial_droop": "concept_facial_droop",
+      "acute_aphasia_or_dysarthria": "concept_speech_deficit",
+      "orthopnea": "concept_orthopnea",
+      "paroxysmal_nocturnal_dyspnea": "concept_paroxysmal_nocturnal_dyspnea",
+      "elevated_jvp_hepatojugular": "concept_elevated_jvp",
+      "pulmonary_crackles": "concept_pulmonary_crackles",
+      "peripheral_edema_weight_gain": "concept_peripheral_edema",
+      "depressed_mood_2w": "concept_depressed_mood",
+      "suicidal_ideation_or_plan": "concept_suicidal_ideation",
+      "psychotic_features_or_catatonia": "concept_psychotic_features"
     },
     "concept_relations": {
       "implies": [
@@ -14099,7 +20035,16 @@ const cube = {
       "unresponsive_coma_post_motor": "neurological",
       "lateral_tongue_biting_cyanosis": "neurological",
       "airway_hypoxia_autonomic_instability": "abcde_general",
-      "psychotic_features_or_catatonia": "mental_status"
+      "psychotic_features_or_catatonia": "mental_status",
+      "concept_focal_neuro_weakness": "neurological",
+      "concept_facial_droop": "neurological",
+      "concept_speech_deficit": "neurological",
+      "sudden_visual_field_cut_or_ataxia": "neurological",
+      "severe_hypertension_sbp_gt_220": "cardiovascular",
+      "diffuse_expiratory_wheezing_prolonged_exp": "respiratory",
+      "accessory_muscle_use_or_hypercapnic_drowsiness": "respiratory",
+      "atrial_fibrillation_or_cardiometabolic_phenotype": "cardiovascular",
+      "pressured_speech_racing_thoughts_impulsivity": "mental_status"
     },
     "exam_technique_overrides": {
       "concept_fever": "vital_measurement",
@@ -14131,7 +20076,16 @@ const cube = {
       "continuous_gtc_ge_5min": "inspection",
       "unresponsive_coma_post_motor": "neuro_focal",
       "lateral_tongue_biting_cyanosis": "inspection",
-      "psychotic_features_or_catatonia": "mental_status_exam"
+      "psychotic_features_or_catatonia": "mental_status_exam",
+      "concept_focal_neuro_weakness": "neuro_focal",
+      "concept_facial_droop": "neuro_focal",
+      "concept_speech_deficit": "neuro_focal",
+      "sudden_visual_field_cut_or_ataxia": "neuro_focal",
+      "severe_hypertension_sbp_gt_220": "vital_measurement",
+      "diffuse_expiratory_wheezing_prolonged_exp": "auscultation",
+      "accessory_muscle_use_or_hypercapnic_drowsiness": "inspection",
+      "atrial_fibrillation_or_cardiometabolic_phenotype": "auscultation",
+      "pressured_speech_racing_thoughts_impulsivity": "mental_status_exam"
     },
     "colloquial_synonyms_es": {
       "concept_hypoxemia": [
@@ -14470,6 +20424,109 @@ const cube = {
         "entrevista dsm",
         "tamizaje bipolar",
         "mdq"
+      ],
+      "concept_focal_neuro_weakness": [
+        "hemiparesia",
+        "paralisis brazo",
+        "debilidad mitad cuerpo",
+        "acv",
+        "stroke",
+        "fast",
+        "cincinnati"
+      ],
+      "concept_facial_droop": [
+        "boca torcida",
+        "paralisis facial",
+        "asimetria facial",
+        "acv"
+      ],
+      "concept_speech_deficit": [
+        "afasia",
+        "disartria",
+        "habla arrastrada",
+        "no puede hablar",
+        "acv"
+      ],
+      "severe_thunderclap_headache_vomiting_ich": [
+        "cefalea explosiva",
+        "dolor cabeza intenso",
+        "vomitos",
+        "hemorragia cerebral",
+        "hic"
+      ],
+      "severe_hypertension_sbp_gt_220": [
+        "presion muy alta",
+        "crisis hipertensiva",
+        "pas 220",
+        "hipertension severa"
+      ],
+      "ct_head_noncontrast_stroke": [
+        "tc cerebro",
+        "tomografia craneo",
+        "tac sin contraste",
+        "acv"
+      ],
+      "ct_head_noncontrast_ich": [
+        "tc cerebro",
+        "hematoma cerebral",
+        "hemorragia intracerebral",
+        "tac craneo"
+      ],
+      "diffuse_expiratory_wheezing_prolonged_exp": [
+        "sibilancias",
+        "silbido pecho",
+        "broncoespasmo",
+        "epoc"
+      ],
+      "worsening_dyspnea_and_sputum_purulence": [
+        "epoc exacerbado",
+        "esputo purulento",
+        "flema verde",
+        "catarro epoc"
+      ],
+      "abg_hypercapnia_respiratory_acidosis": [
+        "gasometria arterial",
+        "eag",
+        "paco2",
+        "hipercapnia",
+        "vni",
+        "bipap"
+      ],
+      "transthoracic_echocardiogram_hfpef": [
+        "ecocardiograma diastolico",
+        "fevi preservada",
+        "icfep",
+        "h2fpef"
+      ],
+      "prior_or_current_mania_hypomania": [
+        "mania",
+        "hipomania",
+        "euforia",
+        "bipolar",
+        "antecedente bipolar"
+      ],
+      "decreased_need_for_sleep_grandiosity": [
+        "no duerme",
+        "grandiosidad",
+        "hiperenergia",
+        "mania"
+      ],
+      "pressured_speech_racing_thoughts_impulsivity": [
+        "verborrea",
+        "habla rapido",
+        "gastos impulsivos",
+        "fuga de ideas",
+        "mania"
+      ],
+      "mdq_bipolar_screen": [
+        "mdq",
+        "tamizaje bipolar",
+        "cuestionario bipolar"
+      ],
+      "structured_bipolar_dsm_interview": [
+        "entrevista bipolar",
+        "dsm bipolar",
+        "informante familiar"
       ]
     },
     "modality_bundles": [
@@ -14481,7 +20538,30 @@ const cube = {
         "invasiveness": "non_invasive",
         "disease_targets": {
           "community_acquired_pneumonia": "lung_ultrasound_consolidation",
-          "heart_failure_reduced_ef": "lung_ultrasound_b_lines"
+          "heart_failure_reduced_ef": "lung_ultrasound_b_lines",
+          "heart_failure_preserved_ef": "lung_ultrasound_b_lines_hfpef"
+        }
+      },
+      {
+        "bundle_id": "bundle_ct_head_noncontrast",
+        "label_es": "TC craneal sin contraste STAT <=20 min (diferencia ACV isquémico vs Hemorragia Intracerebral)",
+        "domain": "imagenes",
+        "turnaround_hours": 0.35,
+        "invasiveness": "non_invasive",
+        "disease_targets": {
+          "acute_ischemic_stroke": "ct_head_noncontrast_stroke",
+          "intracerebral_hemorrhage": "ct_head_noncontrast_ich"
+        }
+      },
+      {
+        "bundle_id": "bundle_structured_mood_dsm_interview",
+        "label_es": "Entrevista clínica estructurada DSM-5-TR / CIE-11 (TDM unipolar + tamizaje vital de manía/bipolaridad)",
+        "domain": "escalas_y_neurofisiologia",
+        "turnaround_hours": 0.75,
+        "invasiveness": "non_invasive",
+        "disease_targets": {
+          "major_depressive_disorder": "structured_clinical_interview_dsm_icd",
+          "bipolar_disorder": "structured_bipolar_dsm_interview"
         }
       },
       {

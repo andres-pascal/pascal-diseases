@@ -1,0 +1,997 @@
+{
+  "id": "acute_ischemic_stroke",
+  "name_es": "Accidente Cerebrovascular Isquémico Agudo (ACV Isquémico)",
+  "name_en": "Acute Ischemic Stroke (AIS)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "8B11",
+      "title_es": "Accidente cerebrovascular isquémico cerebral",
+      "title_en": "Cerebral ischaemic stroke",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/636274910"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I63.9",
+        "I63.5",
+        "I63.4"
+      ],
+      "snomed_ct": [
+        "422504002"
+      ],
+      "mondo": [
+        "MONDO:0005051"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000083242"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "ACV isquémico",
+      "Ictus isquémico",
+      "Infarto cerebral agudo",
+      "Código ACV"
+    ],
+    "synonyms_en": [
+      "AIS",
+      "Acute ischemic stroke",
+      "Cerebral infarction"
+    ],
+    "specialties": [
+      "Neurología",
+      "Emergentología",
+      "Terapia Intensiva",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central",
+      "Cardiovascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Déficit neurológico focal de instalación súbita producido por oclusión arterial cerebral (trombótica, cardioembólica o lacunar). El tiempo es cerebro (~1.9 millones de neuronas perdidas por minuto): la prioridad minuto-0 es descartar hipoglucemia (imitador reversible) y realizar TC craneal sin contraste en <=20 minutos para excluir hemorragia intracerebral y evaluar trombólisis IV (<=4.5 h) y trombectomía mecánica (hasta 24 h en oclusión de gran vaso).",
+    "fisiopatologia_esencial": "La interrupción del flujo sanguíneo cerebral crea un núcleo necrótico irreversible rodeado de una zona de penumbra isquémica funcionalmente silente pero viable si se restablece la perfusión mediante trombólisis IV o trombectomía endovascular.",
+    "epidemiologia_clave": "Representa ~80–85% de todos los accidentes cerebrovasculares; segunda causa mundial de muerte y primera de discapacidad adquirida en adultos.",
+    "factores_de_riesgo": [
+      "Hipertensión arterial crónica (principal factor modificable)",
+      "Fibrilación auricular no anticoagulada o cardiopatía embolígena",
+      "Diabetes mellitus, dislipidemia, tabaquismo y estenosis carotídea aterosclerótica",
+      "ACV o AIT previo, foramen oval permeable en jóvenes y estados protrombóticos"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "La glucemia capilar minuto-0 es el único análisis que debe realizarse ANTES de activar trombólisis (la hipoglucemia puede simular exactamente una hemiparesia/afasia).",
+      "Una TC craneal sin contraste NORMAL en las primeras 3–6 horas NO descarta ACV isquémico: su rol primordial es EXCLUIR hemorragia intracerebral para habilitar reperfusión IV inmediata.",
+      "No descender bruscamente la presión arterial en ACV isquémico agudo salvo que PA >=185/110 mmHg en candidato a trombólisis IV (mantener <180/105) o >=220/120 mmHg sin reperfusión.",
+      "Verificar siempre uso de DOACs (apixabán/rivaroxabán) en las últimas 48 h en Concomitant Pascal: contraindican alteplasa IV salvo reversión o anti-Xa normal."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir un ACV isquémico con una hemorragia intracerebral solo por la clínica: es clínicamente imposible excluir HIC sin TC/RM; jamás administrar trombolíticos ni aspirina sin neuroimagen previa.",
+      "Omitir el horario de 'última vez visto normal' (LKW): en ACV del despertar se requiere neuroimagen avanzada (RM DWI-FLAIR mismatch o TC perfusión) para evaluar reperfusión.",
+      "Retrasar la trombólisis IV esperando resultados de coagulograma en pacientes sin antecedentes de anticoagulación ni coagulopatía conocida."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "intracerebral_hemorrhage",
+        "icd11_code": "8B00",
+        "name_es": "Hemorragia Intracerebral Espontánea (HIC — mutuamente excluyente en TC)",
+        "distinguishing_clue": "Hiperdensidad parenquimatosa inmediata en TC sin contraste; contraindicación absoluta de trombólisis y antiagregantes."
+      },
+      {
+        "disease_id": "convulsive_status_epilepticus",
+        "icd11_code": "8A62",
+        "name_es": "Parálisis posictal de Todd / Estatus Epiléptico",
+        "distinguishing_clue": "Antecedente de crisis motora previa con recuperación progresiva en horas; descartar hipoglucemia minuto 0."
+      },
+      {
+        "disease_id": "acute_bacterial_meningitis",
+        "icd11_code": "1D01.0",
+        "name_es": "Meningitis Bacteriana / Absceso Cerebral / Hipoglucemia",
+        "distinguishing_clue": "Fiebre con rigidez nucal o glucemia capilar <70 mg/dL con reversión tras dextrosa IV."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sudden_unilateral_arm_leg_weakness",
+      "name": "Hemiparesia o caída súbita de brazo/pierna unilateral (FAST / Cincinnati)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "50582007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.38
+      },
+      "independence_group": "focal_motor_deficit",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+      "clinical_pearl": "Signo focal de mayor rendimiento junto con la asimetría facial en la escala de Cincinnati (JAMA RCE)."
+    },
+    {
+      "id": "acute_facial_droop",
+      "name": "Asimetría facial central aguda (paresia facial inferior unilateral)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0010628",
+      "snomed_ct": "398979000",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.55
+      },
+      "independence_group": "focal_motor_deficit",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+      "clinical_pearl": "Respeta la musculatura frontal (a diferencia de la parálisis facial periférica de Bell)."
+    },
+    {
+      "id": "acute_aphasia_or_dysarthria",
+      "name": "Afasia o disartria aguda de instalación súbita",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002381",
+      "snomed_ct": "87486003",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.38,
+        "high": 0.58
+      },
+      "independence_group": "cortical_language",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+      "clinical_pearl": "La afasia cortical (Broca/Wernicke) es signo altamente específico de territorio de arteria cerebral media izquierda y sugiere oclusión proximal."
+    },
+    {
+      "id": "sudden_visual_field_cut_or_ataxia",
+      "name": "Hemianopsia homónima súbita, diplopía, vértigo central o ataxia aguda",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001123",
+      "snomed_ct": "77674003",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.82
+      },
+      "independence_group": "posterior_circulation",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+      "clinical_pearl": "Clave para no pasar por alto infartos de circulación posterior (vertebrobasilar/cerebeloso), donde el NIHSS subestima la gravedad."
+    },
+    {
+      "id": "known_onset_or_last_known_well_lt_4_5h",
+      "name": "Inicio súbito confirmado ('última vez visto normal' <4.5 horas)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.3,
+        "high": 1.9
+      },
+      "lr_neg": {
+        "low": 0.75,
+        "high": 0.92
+      },
+      "independence_group": "temporal_window",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_ASA_AIS_2019",
+      "clinical_pearl": "Define elegibilidad directa para trombólisis IV (ventana hasta 4.5 h; trombectomía mecánica hasta 24 h con imagen avanzada)."
+    },
+    {
+      "id": "acute_confusion",
+      "name": "Alteración aguda del sensorio o negligencia hemiespacial (GCS <15)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "loinc_code": "9269-2",
+      "lr_pos": {
+        "low": 1.3,
+        "high": 2.1
+      },
+      "lr_neg": {
+        "low": 0.75,
+        "high": 0.92
+      },
+      "independence_group": "cns_arousal",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+      "clinical_pearl": "Si GCS <=8 evaluar protección inmediata de vía aérea y sospechar oclusión basilar o hemorragia intracerebral extensa."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Nunca iniciar trombolíticos ni aspirina empíricos antes de descartar hemorragia en TC craneal sin contraste (compuerta definitoria obligatoria)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.06,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 75.0,
+      "ward": 65.0,
+      "icu": 75.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 2.5,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.4,
+      "ward": 0.9,
+      "icu": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 5.0,
+    "acute_instability_red_flag_ids": [
+      "sudden_unilateral_arm_leg_weakness",
+      "acute_aphasia_or_dysarthria",
+      "acute_confusion"
+    ],
+    "l_anchor_full_clu": 24.0,
+    "l_anchor_emp_clu": 20.0,
+    "default_tx_harm_full_clu": 12.0,
+    "default_tx_harm_emp_clu": 10.0,
+    "gamma_stop": 0.15
+  },
+  "definitional_gate": {
+    "criteria_id": "aha_ais_thrombolysis_readiness_criteria",
+    "required_item_ids": [
+      "noncontrast_ct_no_hemorrhage",
+      "capillary_glucose_hypoglycemia_excluded"
+    ],
+    "gold_standard_item_ids": [
+      "noncontrast_ct_no_hemorrhage"
+    ],
+    "blocking_message_es": "Compuerta de seguridad AHA/ASA 2019: obligatorio descartar hemorragia en TC craneal sin contraste (<=20 min) e hipoglucemia capilar (<70 mg/dL) antes de confirmar ACV isquémico y reperfundir."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ais_stat_glucose_and_ct_within_20min",
+      "name": "Código ACV STAT: Glucemia capilar minuto-0 + TC craneal sin contraste <=20 min + escala NIHSS + horario 'última vez visto normal'",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "sudden_unilateral_arm_leg_weakness",
+        "acute_facial_droop",
+        "acute_aphasia_or_dysarthria",
+        "sudden_visual_field_cut_or_ataxia"
+      ],
+      "reason_es": "Guía AHA/ASA 2019 Clase I: descartar hipoglucemia en minuto 0 y realizar TC craneal sin contraste inmediata para diferenciar isquemia vs hemorragia y cumplir puerta-aguja <=60 min.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_head_noncontrast_stroke",
+      "name": "TC craneal sin contraste STAT (descarta hemorragia + signos tempranos de isquemia / ASPECTS)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estudio obligatorio <=20 min que excluye hemorragia intracerebral (mutuamente excluyente) y habilita trombólisis IV.",
+      "expected_findings": "Ausencia de sangrado parenquimatoso; puede ser normal en fase hiperaguda o mostrar signo de arteria cerebral media hiperdensa / borramiento insular.",
+      "lr_pos": {
+        "low": 1.3,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "hyperdense_mca_or_early_ischemia",
+      "default_negative_stratum": "intracerebral_hemorrhage_detected",
+      "strata": [
+        {
+          "stratum_id": "intracerebral_hemorrhage_detected",
+          "label": "Hemorragia intracerebral visible en TC (EXCLUYE ACV isquémico — activar protocolo HIC)",
+          "sslr": {
+            "low": 0.01,
+            "high": 0.05
+          },
+          "p_given_disease": 0.01,
+          "p_given_no_disease": 0.4
+        },
+        {
+          "stratum_id": "normal_early_or_hypodense_no_bleed",
+          "label": "Sin hemorragia (TC normal hiperaguda o hipodensidad precoz compatible con isquemia)",
+          "sslr": {
+            "low": 1.1,
+            "high": 1.7
+          },
+          "p_given_disease": 0.69,
+          "p_given_no_disease": 0.52
+        },
+        {
+          "stratum_id": "hyperdense_mca_or_early_ischemia",
+          "label": "Sin hemorragia + signo de ACM hiperdensa o borramiento cortical/ASPECTS alterado",
+          "sslr": {
+            "low": 2.8,
+            "high": 5.5
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.08
+        }
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Kidwell_JAMA_2004",
+      "turnaround_hours": 0.35,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.3,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "acute_stroke_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_AIS_2019"
+      ]
+    },
+    {
+      "id": "ct_angiography_head_neck_lvo",
+      "name": "Angio-TC de vasos intracraneales y cuello (detección de oclusión de gran vaso — candidato a trombectomía)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar oclusión de gran vaso (ACI, ACM M1/M2, basilar) para activar trombectomía mecánica (hasta 24 h) sin demorar la trombólisis IV.",
+      "expected_findings": "Stop abrupto arterial en circulación anterior o basilar y evaluación de circulación colateral.",
+      "sensitivity": {
+        "low": 0.8,
+        "high": 0.92
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 12.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.09,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_ASA_AIS_2019",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.7,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "cerebral_angiography",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "AHA_ASA_AIS_2019"
+      ]
+    },
+    {
+      "id": "brain_mri_dwi_ischemia",
+      "name": "Resonancia magnética cerebral con difusión (RM-DWI / FLAIR)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro para confirmar isquemia aguda (especialmente fosa posterior/tronco y ACV del despertar con mismatch DWI-FLAIR).",
+      "expected_findings": "Restricción aguda en secuencia DWI con correlación ADC hipointensa y exclusión de sangrado en GRE/SWI.",
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 22.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "ct_head_noncontrast_stroke"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Kidwell_JAMA_2004",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.4,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "brain_mri_dwi",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_AIS_2019"
+      ]
+    },
+    {
+      "id": "ais_baseline_glucose_coag_platelets",
+      "name": "Batería basal Código ACV (glucemia capilar, plaquetas, RIN/KPTT, troponina, ECG 12d)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descartar hipoglucemia en minuto 0, confirmar plaquetas >=100.000/uL y detectar FA/IAM concomitante.",
+      "expected_findings": "Glucemia >70 mg/dL, plaquetas, coagulación (solo esperar antes de rtPA si toma anticoagulantes) y ritmo ECG.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_ASA_AIS_2019",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "baseline_rx_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_AIS_2019"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aha_ais_thrombolysis_readiness_criteria",
+      "name": "Criterios de Seguridad Diagnóstica y Elegibilidad de Reperfusión (AHA/ASA 2019)",
+      "source_guideline_ref": "AHA_ASA_AIS_2019",
+      "criteria_type": "categorical_rules",
+      "summary": "Asegura exclusión obligatoria de hemorragia intracerebral en TC y de hipoglucemia imitadora antes de confirmar ACV isquémico y activar trombólisis IV.",
+      "items": [
+        {
+          "id": "noncontrast_ct_no_hemorrhage",
+          "label": "TC craneal sin contraste (o RM) EXCLUYE hemorragia intracerebral aguda",
+          "group": "mandatory_safety",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ct_head_noncontrast_stroke",
+                  "values": [
+                    "normal_early_or_hypodense_no_bleed",
+                    "hyperdense_mca_or_early_ischemia",
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "brain_mri_dwi_ischemia",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ct_head_noncontrast_stroke",
+              "values": [
+                "intracerebral_hemorrhage_detected",
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "capillary_glucose_hypoglycemia_excluded",
+          "label": "Glucemia capilar >=70 mg/dL (hipoglucemia imitadora descartada)",
+          "group": "mandatory_safety",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "vital",
+              "field": "capillary_glucose_mg_dl",
+              "compare": ">=",
+              "value": 70
+            },
+            "false_when": {
+              "op": "vital",
+              "field": "capillary_glucose_mg_dl",
+              "compare": "<",
+              "value": 70
+            }
+          }
+        },
+        {
+          "id": "within_4_5h_and_no_doac_48h",
+          "label": "Ventana <=4.5 h desde última vez visto normal, PA <185/110 y sin DOAC <48 h",
+          "group": "reperfusion_window",
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "known_onset_or_last_known_well_lt_4_5h",
+              "state": "present"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AIS_REPERFUSION_CANDIDATE",
+          "label": "ACV Isquémico confirmado elegible para evaluación de trombólisis IV / trombectomía",
+          "required_item_ids": [
+            "noncontrast_ct_no_hemorrhage",
+            "capillary_glucose_hypoglycemia_excluded",
+            "within_4_5h_and_no_doac_48h"
+          ],
+          "clinical_action": "Administrar alteplasa IV (0.9 mg/kg) tras verificar ausencia de contraindicaciones y completar angio-TC para trombectomía mecánica si oclusión de gran vaso."
+        },
+        {
+          "classification": "AIS_CONFIRMED_NON_THROMBOLYSIS",
+          "label": "ACV Isquémico confirmado (fuera de ventana IV o no trombolizable)",
+          "required_item_ids": [
+            "noncontrast_ct_no_hemorrhage",
+            "capillary_glucose_hypoglycemia_excluded"
+          ],
+          "clinical_action": "Evaluar ventana extendida de trombectomía mecánica (<=24 h por angio-TC/perfusión), iniciar aspirina precoz y estatina de alta intensidad."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Infarto cerebral extenso con secuelas motoras/afásicas permanentes, edema cerebral maligno en días 2–5 y mortalidad de 15–25% a 30 días.",
+    "expected_course_treated": "La trombólisis IV precoz y la trombectomía mecánica en oclusión de gran vaso multiplican la probabilidad de independencia funcional (mRS 0–2 a 90 días).",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Estabilidad neurológica o descenso del NIHSS >=4 puntos; TC control a 24 h sin transformación hemorrágica antes de iniciar antiagregantes.",
+        "action_if_no_response": "Si deterioro agudo durante/tras rtPA, suspender infusión de inmediato, TC craneal urgente y activar protocolo de reversión de hemorragia post-trombólisis."
+      },
+      {
+        "timeframe": "2–7 días",
+        "expected_markers": "Estudio etiológico completo (Holter/ECG, ecocardiograma, Doppler vasos de cuello), prevención de disfagia/neumonía aspirativa y rehabilitación precoz.",
+        "action_if_no_response": "Vigilar edema cerebral maligno en infarto extenso de ACM (evaluar craniectomía descompresiva <=48 h)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "ACV isquémico hiperagudo elegible para trombólisis IV (<=4.5 h)",
+      "Oclusión de gran vaso elegible para trombectomía mecánica (<=24 h)",
+      "ACV isquémico cardioembólico (FA) vs aterotrombótico / lacunar"
+    ],
+    "complications": [
+      {
+        "name": "Transformación hemorrágica sintomática",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Empeoramiento súbito del NIHSS >=4 puntos, cefalea intensa, vómitos o hipertensión aguda tras reperfusión."
+      },
+      {
+        "name": "Edema cerebral maligno y neumonía aspirativa por disfagia",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Deterioro del sensorio en días 2–5; obligatoriedad de tamizaje formal de deglución antes de cualquier vía oral."
+      }
+    ],
+    "prognosis": "Determinada por el puntaje NIHSS basal, rapidez de reperfusión, edad y volumen de infarto; la unidad de ACV reduce mortalidad y discapacidad ~20%.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo ACV agudo requiere ingreso a Unidad de ACV o UCI neurocrítica",
+      "Post-trombólisis IV, trombectomía, NIHSS alto o deterioro de conciencia → monitoreo intensivo horario 24 h"
+    ],
+    "follow_up_and_monitoring": "Control neurológico y PA cada 15 min × 2 h post-rtPA, tamizaje de disfagia antes de medicamentos orales, profilaxis TVP mecánica (compresión neumática) y prevención secundaria intensiva (LDL <55–70 mg/dL, control PA, anticoagulación en FA)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ais_hyperacute_reperfusion",
+      "scenario_label": "ACV Isquémico Agudo — Reperfusión Hiperaguda y Prevención Secundaria (AHA/ASA 2019)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con ACV isquémico confirmado tras exclusión obligatoria de hemorragia en TC",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ais_1L_iv_thrombolysis_alteplase",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Hiperaguda (<=4.5 h sin contraindicaciones): Alteplasa (rtPA) IV",
+          "selection_criteria": "Déficit incapacitante <=4.5 h desde última vez visto normal, TC sin hemorragia, PA <185/110 mmHg y SIN uso de DOAC en las últimas 48 h.",
+          "non_pharmacological_measures": [
+            "Trombectomía mecánica urgente si angio-TC demuestra oclusión de gran vaso (no esperar respuesta a rtPA para activar hemodinamia)",
+            "Mantener PA <180/105 mmHg durante 24 h post-rtPA; NO administrar antiagregantes ni heparina durante 24 h hasta TC control",
+            "Prueba de deglución obligatoria antes de administrar cualquier fármaco o líquido por vía oral"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_AIS_2019",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level A",
+              "section_or_note": "Alteplasa IV 0.9 mg/kg (máx 90 mg) recomendada en pacientes seleccionados <=3–4.5 h tras excluir hemorragia en TC."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Alteplasa (rtPA)",
+              "inn_en": "alteplase",
+              "drug_class": "Trombolítico fibrinolítico IV",
+              "rxcui": "8410",
+              "atc": [
+                "B01AD02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10% de la dosis total (0.09 mg/kg) en bolo IV en 1 minuto",
+                "maintenance_dose": "90% restante (0.81 mg/kg) en infusión IV continua durante 60 minutos (dosis total 0.9 mg/kg, máximo 90 mg)",
+                "route": "iv",
+                "frequency_label": "Infusión única de 60 minutos",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "90 mg dosis total máxima",
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única hiperaguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Evaluar coagulopatía/RIN (>1.7 contraindica).",
+                  "elderly_frail": "Beneficio mantenido en >80 años dentro de ventana <=3–4.5 h.",
+                  "pregnancy_lactation": "Considerar en ACV incapacitante moderado-grave cuando beneficio supera riesgo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "NIHSS y PA cada 15 min × 2 h, cada 30 min × 6 h",
+                  "TC craneal control a 24 h",
+                  "Revisión estricta de DOACs <48 h en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 63.0,
+                  "dose_mg_per_kg_day": 0.9,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_ischemic_stroke_iv_thrombolysis",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.1
+                },
+                "interaction_watch_notes": "Protegida automáticamente por Matriz Tier-2 ATC (B01AD -> THROMBOLYTIC) frente a DOACs (<48 h)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ais_1L_antiplatelet_high_intensity_statin",
+          "line_kind": "1L_alternative",
+          "line_rank": 2,
+          "line_label": "Prevención Secundaria Precoz (No trombolizable o >24 h post-rtPA): Aspirina + Atorvastatina 80 mg/d",
+          "selection_criteria": "Iniciar aspirina 160–325 mg en 24–48 h si no recibió trombólisis (o >24 h post-rtPA tras TC libre de sangrado) junto con estatina de alta intensidad.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_AIS_2019",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level A",
+              "section_or_note": "Aspirina precoz reduce recurrencia temprana; atorvastatina 80 mg/d reduce ACV recurrente (ensayo SPARCL)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Atorvastatina",
+              "inn_en": "atorvastatin",
+              "drug_class": "Estatina de alta intensidad",
+              "rxcui": "83367",
+              "atc": [
+                "C10AA05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "80 mg VO cada 24 h (40 mg si intolerancia o adulto frágil)",
+                "route": "oral",
+                "frequency_label": "Una vez al día",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 365,
+                  "max_days": null,
+                  "label": "Indefinido (meta LDL <70 mg/dL)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Contraindicada en hepatopatía activa.",
+                  "elderly_frail": "Valorar 40 mg/d.",
+                  "pregnancy_lactation": "Contraindicada."
+                },
+                "tdm_target": "LDL <70 mg/dL",
+                "monitoring_parameters": [
+                  "Perfil lipídico",
+                  "Transaminasas",
+                  "Interacciones CYP3A4 en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "atorvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ischemic_stroke_secondary_prevention",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ácido acetilsalicílico (Aspirina)",
+              "inn_en": "aspirin",
+              "drug_class": "Antiagregante plaquetario",
+              "rxcui": "1191",
+              "atc": [
+                "B01AC06"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "160–325 mg VO (o sonda enteral si disfagia) dentro de 24–48 h (diferir 24 h si recibió rtPA)",
+                "maintenance_dose": "100 mg VO cada 24 h",
+                "route": "oral",
+                "frequency_label": "Una vez al día",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 365,
+                  "max_days": null,
+                  "label": "Crónico (salvo transición a anticoagulación por FA)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución si sangrado variceal.",
+                  "elderly_frail": "Valorar gastroprotección si alto riesgo GI.",
+                  "pregnancy_lactation": "Dosis bajas compatibles."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Sangrado digestivo",
+                  "Evaluar deglución antes de VO"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ischemic_stroke_early_antiplatelet",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.025
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ais_maint_cardioembolic_apixaban",
+          "line_kind": "maintenance",
+          "line_rank": 3,
+          "line_label": "Prevención Secundaria Cardioembólica (FA): Apixabán VO (inicio diferido 4–14 días post-ACV)",
+          "selection_criteria": "ACV isquémico atribuido a fibrilación auricular no valvular una vez descartada transformación hemorrágica (regla 4–14 días según tamaño de infarto).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_AIS_2019",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "Level B",
+              "section_or_note": "Iniciar anticoagulación oral entre los días 4 y 14 (o antes en infarto menor) en ACV con fibrilación auricular."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Apixabán",
+              "inn_en": "apixaban",
+              "drug_class": "DOAC inhibidor del Factor Xa",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg VO cada 12 h (2.5 mg c/12 h si >=2 criterios: edad >=80 a, peso <=60 kg, creatinina >=1.5 mg/dL)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 365,
+                  "max_days": null,
+                  "label": "Indefinido en fibrilación auricular"
+                },
+                "adjustments": {
+                  "renal": "Ajustar según criterios ABC; evitar si ClCr <15 mL/min.",
+                  "hepatic": "Evitar en Child-Pugh C.",
+                  "elderly_frail": "Aplicar regla de reducción 2.5 mg c/12 h si cumple >=2 criterios.",
+                  "pregnancy_lactation": "Contraindicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Función renal",
+                  "Hemoglobina",
+                  "Interacciones CYP3A4/P-gp en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cardioembolic_stroke_af_prevention",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AIS_THROMBOLYSIS_ON_DOAC",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF"
+      ],
+      "trigger_rx_tags": [
+        "DOAC"
+      ],
+      "message": "CONTRAINDICACIÓN AHA/ASA: Toma reciente de DOAC (<48 h) contraindica trombólisis IV (alteplasa/tenecteplasa) por altísimo riesgo de hemorragia intracerebral, salvo anti-Xa normal o reversión específica. Evaluar trombectomía mecánica directa.",
+      "guideline_ref": "AHA_ASA_AIS_2019"
+    },
+    {
+      "id": "DXGR_AIS_NSAIDS_STROKE_BLEED",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en ACV isquémico: elevan la presión arterial, aumentan riesgo trombótico y hemorrágico y bloquean la antiagregación de la aspirina (ibuprofeno).",
+      "guideline_ref": "AHA_ASA_AIS_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_ASA_AIS_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "15900010",
+      "note": "Goldstein & Simel JAMA RCE 2005 (Semiología focal de ACV)"
+    },
+    {
+      "type": "PMID",
+      "id": "15494582",
+      "note": "Kidwell et al. JAMA 2004 (TC vs RM en ACV agudo)"
+    },
+    {
+      "type": "ICD11",
+      "id": "8B11"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c12baa9a65541014",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

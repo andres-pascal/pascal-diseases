@@ -1,0 +1,831 @@
+{
+  "id": "intracerebral_hemorrhage",
+  "name_es": "Hemorragia Intracerebral Espontánea (HIC)",
+  "name_en": "Spontaneous Intracerebral Hemorrhage (ICH)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "8B00",
+      "title_es": "Hemorragia intracerebral",
+      "title_en": "Intracerebral haemorrhage",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1442995018"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I61.9",
+        "I61.0",
+        "I61.1"
+      ],
+      "snomed_ct": [
+        "274100004"
+      ],
+      "mondo": [
+        "MONDO:0002279"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002543"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "HIC",
+      "ACV hemorrágico",
+      "Hemorragia intraparenquimatosa",
+      "Hematoma intracerebral"
+    ],
+    "synonyms_en": [
+      "ICH",
+      "Intracerebral hemorrhage",
+      "Hemorrhagic stroke"
+    ],
+    "specialties": [
+      "Neurología",
+      "Neurocirugía",
+      "Terapia Intensiva",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central",
+      "Cardiovascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Extravasación aguda de sangre dentro del parénquima encefálico causada habitualmente por microangiopatía hipertensiva (ganglios basales, tálamo, protuberancia, cerebelo) o angiopatía amiloide cerebral (lobar en mayores). Representa una emergencia neurocrítica con mortalidad de 30–40% a 30 días donde el diagnóstico definitivo es la TC craneal sin contraste y las intervenciones que salvan vidas en la primera hora son la reversión inmediata de anticoagulación y el descenso suave y sostenido de la presión arterial sistólica hacia ~140 mmHg.",
+    "fisiopatologia_esencial": "La rotura de arteriolas perforantes genera un hematoma que comprime mecánicamente el parénquima; hasta 30–40% de los hematomas se expanden en las primeras 3–6 horas (principal predictor modificable de muerte), seguido de edema perilesional inflamatorio, hidrocefalia obstructiva y riesgo de herniación.",
+    "epidemiologia_clave": "Constituye 10–20% de los ACV (hasta 25% en LATAM y Asia); incidencia creciente de HIC asociada a anticoagulantes orales.",
+    "factores_de_riesgo": [
+      "Hipertensión arterial crónica no controlada (principal causa de HIC profunda)",
+      "Anticoagulación oral (AVK o DOACs) y trombólisis reciente",
+      "Angiopatía amiloide cerebral (HIC lobar recurrente en >60 años)",
+      "Malformaciones arteriovenosas, aneurismas, cocaína/simpaticomiméticos y coagulopatía"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "La TC craneal sin contraste tiene sensibilidad >95% en fase hiperaguda y es el estándar definitorio obligatorio (mutuamente excluyente con ACV isquémico).",
+      "Si el paciente recibe anticoagulantes (warfarina, apixabán, rivaroxabán, dabigatrán, heparina), revertir la anticoagulación DE INMEDIATO sin esperar el RIN/anti-Xa completo si la clínica y el fármaco son conocidos (AHA/ASA 2022 Clase I).",
+      "Descender la PAS suavemente hacia ~140 mmHg (rango 130–150 mmHg) en las primeras horas con labetalol o nicardipina IV, evitando caídas bruscas >70 mmHg en 1 hora ni PAS <130 mmHg (riesgo de isquemia/AKI).",
+      "NO prescribir fenitoína profiláctica sin crisis convulsivas (AHA/ASA 2022 Clase III Daño: empeora el pronóstico funcional)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en la ausencia de cefalea o vómitos para asumir que un déficit focal es isquémico: hasta 40–50% de las HIC pequeñas cursan sin cefalea intensa ni coma.",
+      "Retrasar la consulta neuroquirúrgica en hematomas cerebelosos (>3 cm o compresión del tronco/hidrocefalia), donde la evacuación urgente salva la vida.",
+      "Mantener aspirina, AINEs o profilaxis farmacológica con heparina el primer día antes de comprobar estabilidad del hematoma."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_ischemic_stroke",
+        "icd11_code": "8B11",
+        "name_es": "ACV Isquémico Agudo (mutuamente excluyente en TC sin contraste)",
+        "distinguishing_clue": "Ausencia de hiperdensidad hemática en TC craneal sin contraste."
+      },
+      {
+        "disease_id": "convulsive_status_epilepticus",
+        "icd11_code": "8A62",
+        "name_es": "Estatus Epiléptico / Hemorragia Subaracnoidea",
+        "distinguishing_clue": "La HIC lobar puede debutar con convulsiones; la HSA muestra sangre en cisternas basales/surcos."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sudden_unilateral_arm_leg_weakness",
+      "name": "Hemiparesia o déficit motor focal súbito unilateral",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "50582007",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.55
+      },
+      "independence_group": "focal_motor_deficit",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005",
+      "clinical_pearl": "Compartido con ACV isquémico; la diferenciación definitiva exige TC craneal sin contraste."
+    },
+    {
+      "id": "acute_facial_droop",
+      "name": "Asimetría facial central aguda",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0010628",
+      "snomed_ct": "398979000",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.65
+      },
+      "independence_group": "focal_motor_deficit",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005"
+    },
+    {
+      "id": "acute_aphasia_or_dysarthria",
+      "name": "Afasia o disartria aguda",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002381",
+      "snomed_ct": "87486003",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.68
+      },
+      "independence_group": "cortical_language",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Goldstein_JAMA_RCE_Stroke_2005"
+    },
+    {
+      "id": "severe_thunderclap_headache_vomiting_ich",
+      "name": "Cefalea intensa súbita acompañada de vómitos agudos",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "25064002",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.72
+      },
+      "independence_group": "intracranial_pressure_rise",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Runchey_JAMA_RCE_ICH_2010",
+      "clinical_pearl": "Aumenta la probabilidad de HIC frente a isquemia (JAMA RCE 2010), pero su ausencia no excluye sangrado."
+    },
+    {
+      "id": "severe_hypertension_sbp_gt_220",
+      "name": "Crisis hipertensiva severa al ingreso (PAS >220 mmHg)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.72,
+        "high": 0.88
+      },
+      "independence_group": "hypertensive_surge",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Runchey_JAMA_RCE_ICH_2010",
+      "clinical_pearl": "PAS >220 mmHg es un fuerte predictor clínico de HIC y motor de expansión precoz del hematoma."
+    },
+    {
+      "id": "acute_confusion",
+      "name": "Deterioro progresivo del sensorio o coma (GCS <15)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "loinc_code": "9269-2",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.68
+      },
+      "independence_group": "intracranial_pressure_rise",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Runchey_JAMA_RCE_ICH_2010",
+      "clinical_pearl": "Principal determinante pronóstico del puntaje ICH Score; si GCS <=8 proteger vía aérea de inmediato."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "La reversión de anticoagulantes y metas intensivas de PA requieren confirmación inmediata por TC craneal sin contraste (<=20 min)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 82.0,
+      "ward": 75.0,
+      "icu": 85.0
+    },
+    "fn_catastrophic_k": 5.5,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.6,
+      "ward": 1.2,
+      "icu": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 6.0,
+    "acute_instability_red_flag_ids": [
+      "acute_confusion",
+      "severe_hypertension_sbp_gt_220",
+      "severe_thunderclap_headache_vomiting_ich"
+    ],
+    "l_anchor_full_clu": 22.0,
+    "l_anchor_emp_clu": 18.0,
+    "default_tx_harm_full_clu": 9.0,
+    "default_tx_harm_emp_clu": 8.0,
+    "gamma_stop": 0.15
+  },
+  "definitional_gate": {
+    "criteria_id": "aha_ich_2022_diagnostic_criteria",
+    "required_item_ids": [
+      "ct_head_confirmed_parenchymal_blood"
+    ],
+    "gold_standard_item_ids": [
+      "ct_head_confirmed_parenchymal_blood"
+    ],
+    "blocking_message_es": "Estándar definitorio AHA/ASA 2022: requiere confirmación objetiva de sangre intraparenquimatosa en TC craneal sin contraste (o RM GRE/SWI)."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ich_stat_ct_reversal_bp_bundle",
+      "name": "Paquete HIC STAT: TC craneal <=20 min + verificar anticoagulación para reversión inmediata + control suave de PAS (~140 mmHg) + vía aérea si GCS <=8",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "acute_confusion",
+        "severe_hypertension_sbp_gt_220",
+        "severe_thunderclap_headache_vomiting_ich"
+      ],
+      "reason_es": "Guía AHA/ASA 2022 Clase I: revertir anticoagulantes y controlar hipertensión en la 1.ª hora frena la expansión letal del hematoma.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_head_noncontrast_ich",
+      "name": "TC craneal sin contraste STAT (confirmación de hematoma intraparenquimatoso, volumen ABC/2 e intraventricular)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro inmediato para confirmar o excluir hemorragia intracerebral aguda y cuantificar volumen/efecto de masa.",
+      "expected_findings": "Colección hiperdensa intraparenquimatosa (40–80 UH), eventual volcado intraventricular o desviación de línea media.",
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 35.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.015,
+        "high": 0.06
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Kidwell_JAMA_2004",
+      "turnaround_hours": 0.35,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.3,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "acute_ich_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_ICH_2022"
+      ]
+    },
+    {
+      "id": "ct_angiography_spot_sign_ich",
+      "name": "Angio-TC cerebral (signo del punto 'spot sign' y exclusión de MAV/aneurisma subyacente)",
+      "category": "imaging",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Identificar extravasación activa (alto riesgo de expansión) y descartar lesión vascular estructural en <70 años o HIC lobar.",
+      "expected_findings": "Foco de contraste dentro del hematoma (spot sign) o malformación arteriovenosa / aneurisma.",
+      "sensitivity": {
+        "low": 0.6,
+        "high": 0.78
+      },
+      "specificity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.24,
+        "high": 0.44
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "AHA_ASA_ICH_2022",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.6,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "ich_vascular_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "AHA_ASA_ICH_2022"
+      ]
+    },
+    {
+      "id": "ich_baseline_coag_platelets_glucose",
+      "name": "Batería basal neurocrítica HIC (RIN/TP, KPTT, plaquetas, fibrinógeno, creatinina, glucemia)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Guiar reversión inmediata de coagulopatía/anticoagulantes y control glucémico/renal en UCI.",
+      "expected_findings": "Detección de RIN elevado, trombocitopenia o efecto DOAC.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_ASA_ICH_2022",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "baseline_rx_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_ASA_ICH_2022"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aha_ich_2022_diagnostic_criteria",
+      "name": "Criterio Definitorio y Estratificación Temprana de HIC (AHA/ASA 2022)",
+      "source_guideline_ref": "AHA_ASA_ICH_2022",
+      "criteria_type": "categorical_rules",
+      "summary": "Confirmación por neuroimagen sin contraste y evaluación de señales de alarma neuroquirúrgica (fosa posterior / volumen >=30 mL / hidrocefalia).",
+      "items": [
+        {
+          "id": "ct_head_confirmed_parenchymal_blood",
+          "label": "Hematoma intraparenquimatoso confirmado en TC craneal sin contraste (o RM GRE/SWI)",
+          "group": "gold_standard",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "ct_head_noncontrast_ich",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ct_head_noncontrast_ich",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "ich_gcs_le_12_or_infratentorial",
+          "label": "Compromiso severo del sensorio (GCS <=12), localización cerebelosa o volcado intraventricular",
+          "group": "severity",
+          "prefill_rule": {
+            "true_when": {
+              "op": "vital",
+              "field": "gcs_total",
+              "compare": "<=",
+              "value": 12
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ICH_CONFIRMED_NEUROSURG_ALERT",
+          "label": "HIC Confirmada con Criterio de Neurocirugía / UCI Neurocrítica",
+          "required_item_ids": [
+            "ct_head_confirmed_parenchymal_blood",
+            "ich_gcs_le_12_or_infratentorial"
+          ],
+          "clinical_action": "Interconsulta neuroquirúrgica inmediata (drenaje ventricular / evacuación cerebelosa), reversión de anticoagulación y control IV de PAS ~140 mmHg."
+        },
+        {
+          "classification": "ICH_CONFIRMED_STANDARD",
+          "label": "HIC Espontánea Confirmada",
+          "required_item_ids": [
+            "ct_head_confirmed_parenchymal_blood"
+          ],
+          "clinical_action": "Suspender/revertir anticoagulantes, controlar PAS suavemente ~140 mmHg, normotermia, normoglucemia y repetir TC a 6–24 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Expansión del hematoma en primeras 6 h, hipertensión intracraneal, herniación uncal/amigdalina y mortalidad >50% en hematomas extensos o anticoagulados.",
+    "expected_course_treated": "El paquete de cuidados intensivos precoces (INTERACT3: control suave PAS, reversión anticoagulación, normoglucemia y normotermia) reduce expansión del hematoma y mejora pronóstico funcional.",
+    "response_milestones": [
+      {
+        "timeframe": "1–6 horas",
+        "expected_markers": "PAS estable en 130–145 mmHg sin caídas bruscas, anticoagulación revertida (RIN <1.3) y TC control sin expansión significativa.",
+        "action_if_no_response": "Si deterioro neurológico o hidrocefalia aguda, TC inmediata y evaluación neuroquirúrgica de drenaje ventricular externo o cirugía mínimamente invasiva."
+      },
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Estabilidad del edema perilesional, transición a antihipertensivos orales (amlodipino/IECA) y compresión neumática intermitente para profilaxis de TVP.",
+        "action_if_no_response": "Vigilar síndrome de hipertensión endocraneana (pico edema días 3–7), fiebre neurogénica o infección respiratoria."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "HIC hipertensiva profunda (putamen, tálamo, puente, cerebelo)",
+      "HIC lobar (angiopatía amiloide cerebral o malformación vascular)",
+      "HIC asociada a anticoagulantes (AVK o DOACs — máxima urgencia de reversión)"
+    ],
+    "complications": [
+      {
+        "name": "Expansión precoz del hematoma y herniación cerebral",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Caída del GCS >=2 puntos, anisocoria o aparición de bradicardia/hipertensión en las primeras 6–24 h."
+      },
+      {
+        "name": "Hidrocefalia obstructiva aguda por volcado intraventricular",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Somnolencia progresiva con dilatación ventricular en TC control (requiere DVE)."
+      }
+    ],
+    "prognosis": "Estratificada por el ICH Score (GCS, volumen >=30 mL, volcado intraventricular, infratentorial, edad >=80); evitar decisiones prematuras de limitación del esfuerzo en las primeras 24–48 h.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda HIC confirmada requiere ingreso a UCI neurocrítica o Unidad de ACV especializada",
+      "Hematoma cerebeloso >3 cm, hidrocefalia o deterioro progresivo → neurocirugía urgente"
+    ],
+    "follow_up_and_monitoring": "Examen neurológico horario, control estricto de PA a largo plazo (<130/80 mmHg para prevenir recurrencia), RM diferida tras reabsorción para descartar lesión estructural/angiopatía amiloide y rehabilitación integral."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ich_acute_neurocritical_bundle",
+      "scenario_label": "Hemorragia Intracerebral Aguda — Control de PA, Reversión y Neuroprotección (AHA/ASA 2022)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con HIC espontánea confirmada en TC craneal",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ich_1L_iv_bp_control_and_reversal",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Aguda: Labetalol IV (titulado a PAS ~140 mmHg) + Reversión inmediata de anticoagulación si aplica",
+          "selection_criteria": "Control suave y sostenido de PAS entre 130–150 mmHg en pacientes con PAS 150–220 mmHg (evitando descenso >70 mmHg en 1 h) y reversión STAT de AVK (4F-PCC + Vit K) o DOACs.",
+          "non_pharmacological_measures": [
+            "Cabecera a 30°, protección de vía aérea si GCS <=8 y compresión neumática intermitente desde día 0 (profilaxis TVP mecánica)",
+            "Control glucémico evitando hipoglucemia (<70 mg/dL) e hiperglucemia severa (>180 mg/dL)",
+            "Consulta neuroquirúrgica urgente si hematoma cerebeloso >3 cm, hidrocefalia o deterioro progresivo"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_ICH_2022",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "Level B",
+              "section_or_note": "Meta PAS ~140 mmHg suave y sostenida (evitar <130 mmHg); reversión de anticoagulantes es Clase I Nivel B."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Labetalol IV (control agudo de PA)",
+              "inn_en": "labetalol",
+              "drug_class": "Betabloqueante con bloqueo alfa-1 titulable IV",
+              "rxcui": "6185",
+              "atc": [
+                "C07AG01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10–20 mg IV lento en 2 min",
+                "maintenance_dose": "Bolos de 10–20 mg IV cada 10–15 min o infusión continua 0.5–2 mg/min titulada a PAS 130–150 mmHg (alternativa: nicardipina IV 5–15 mg/h)",
+                "route": "iv",
+                "frequency_label": "Infusión IV titulada a meta de PAS",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "300 mg acumulados en bolos",
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Primeras 24–72 h hasta transición a antihipertensivos orales"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Reducir dosis en insuficiencia hepática.",
+                  "elderly_frail": "Vigilar bradicardia y evitar descensos abruptos de PAS.",
+                  "pregnancy_lactation": "Elección de preferencia en embarazo."
+                },
+                "tdm_target": "PAS 130–150 mmHg (evitar descenso >70 mmHg en 1 h)",
+                "monitoring_parameters": [
+                  "Presión arterial invasiva continua",
+                  "Frecuencia cardíaca",
+                  "Examen neurológico horario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 150.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ich_acute_bp_lowering",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ich_adj_normothermia_and_oral_bp_transition",
+          "line_kind": "adjunctive",
+          "line_rank": 2,
+          "line_label": "Soporte Neuroprotector y Transición Oral: Paracetamol (normotermia) + Amlodipino VO",
+          "selection_criteria": "Control estricto de normotermia (T <37.5 °C) con paracetamol sin riesgo hemorrágico (evitando AINEs) y transición a amlodipino oral para control sostenido de PA.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_ASA_ICH_2022",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level B",
+              "section_or_note": "Control sostenido de PA (<130/80 mmHg a largo plazo) y tratamiento de fiebre para prevenir lesión cerebral secundaria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol",
+              "inn_en": "acetaminophen",
+              "drug_class": "Antipirético / analgésico no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1000 mg IV o VO cada 8 horas si T >=37.5 °C o cefalea (máx 3000 mg/día)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "max_daily_dose_text": "3000 mg/día (2000 mg/día en hepatopatía/alcoholismo)",
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Durante fase neurocrítica aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste habitual.",
+                  "hepatic": "Reducir a <=2000 mg/día en cirrosis/hepatopatía.",
+                  "elderly_frail": "No superar 3000 mg/día.",
+                  "pregnancy_lactation": "Compatible."
+                },
+                "tdm_target": "Temperatura central <37.5 °C",
+                "monitoring_parameters": [
+                  "Temperatura cada 4 h",
+                  "Transaminasas si uso prolongado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ich_normothermia_fever_control",
+                  "indication_criticality": 70,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Amlodipino",
+              "inn_en": "amlodipine",
+              "drug_class": "Calcioantagonista dihidropiridínico (transición oral)",
+              "rxcui": "17767",
+              "atc": [
+                "C08CA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5–10 mg VO cada 24 h (iniciar tras estabilidad de las primeras 24–48 h y prueba de deglución segura)",
+                "route": "oral",
+                "frequency_label": "Una vez al día",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "10 mg/día",
+                "duration": {
+                  "min_days": 90,
+                  "max_days": null,
+                  "label": "Prevención secundaria crónica de recurrencia de HIC (meta <130/80 mmHg)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Iniciar con 2.5 mg/d en insuficiencia hepática.",
+                  "elderly_frail": "Iniciar con 2.5–5 mg/d.",
+                  "pregnancy_lactation": "Evaluar alternativas en embarazo (nifedipina/labetalol)."
+                },
+                "tdm_target": "PA sostenida <130/80 mmHg al alta",
+                "monitoring_parameters": [
+                  "Presión arterial diaria",
+                  "Edema maleolar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amlodipine",
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ich_secondary_hypertension_control",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ICH_ANTICOAGULANTS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AB",
+        "B01AA"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT",
+        "DOAC"
+      ],
+      "message": "EMERGENCIA HIC: Anticoagulante activo (DOAC/AVK/heparina) CONTRAINDICADO en hemorragia intracerebral aguda — SUSPENDER Y REVERTIR DE INMEDIATO (4F-PCC / andexanet / idarucizumab / vitamina K IV).",
+      "guideline_ref": "AHA_ASA_ICH_2022"
+    },
+    {
+      "id": "DXGR_ICH_PHENYTOIN_PROPHYLAXIS_HARM",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "NONLINEAR_MM"
+      ],
+      "message": "CLASE III (DAÑO — AHA/ASA 2022): NO utilizar fenitoína como profilaxis anticonvulsiva rutinaria en HIC (se asocia a peor desenlace funcional y fiebre/hepatotoxicidad). Si hay crisis clínica, preferir levetiracetam.",
+      "guideline_ref": "AHA_ASA_ICH_2022"
+    },
+    {
+      "id": "DXGR_ICH_NSAIDS_BLEED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "AINEs contraindicados en HIC aguda: alteran la función plaquetaria, elevan la PA y favorecen la expansión del hematoma. Utilizar paracetamol para cefalea o fiebre.",
+      "guideline_ref": "AHA_ASA_ICH_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_ASA_ICH_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "20530782",
+      "note": "Runchey & McGee JAMA RCE 2010 (Semiología HIC vs isquemia)"
+    },
+    {
+      "type": "PMID",
+      "id": "15494582",
+      "note": "Kidwell et al. JAMA 2004 (TC sin contraste en HIC hiperaguda)"
+    },
+    {
+      "type": "ICD11",
+      "id": "8B00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a15793f2f7ab2bc8",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

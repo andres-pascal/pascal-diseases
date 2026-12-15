@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "2.3.0-ola1a1"
+CUBE_VERSION = "2.4.0-ola1a"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -2225,6 +2225,27 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
         default_layer = "objective_physical_exam" if sc["kind"] == "finding" else "diagnostic_test"
         layer = sc.get("semiology_layer", default_layer)
         cid = sc["concept_id"]
+        sorted_targets = dict(sorted(targets.items()))
+        res_mode = "binary"
+        strata_summary: list[dict[str, Any]] = []
+        turnaround_hours = 0.02 if sc["kind"] == "finding" else 1.0
+        invasiveness = "non_invasive"
+        if sc["kind"] == "test" and sorted_targets:
+            first_did = next(iter(sorted_targets.keys()))
+            first_tid = sorted_targets[first_did]
+            first_t = next((t for t in diseases.get(first_did, {}).get("hypothesis_validation_tests", []) if t["id"] == first_tid), None)
+            if first_t is not None:
+                res_mode = first_t.get("result_mode", "binary")
+                turnaround_hours = float(first_t.get("turnaround_hours", 1.0))
+                invasiveness = first_t.get("invasiveness", "non_invasive")
+                if res_mode in ("ordinal_strata", "continuous_cutoffs", "dynamic_delta") and first_t.get("strata"):
+                    for st in first_t["strata"]:
+                        strata_summary.append({
+                            "stratum_id": st["stratum_id"],
+                            "label": st["label"],
+                            "numeric_min": st.get("numeric_min"),
+                            "numeric_max": st.get("numeric_max"),
+                        })
         catalog.append({
             "concept_id": cid,
             "label_es": sc["label_es"],
@@ -2239,12 +2260,12 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             "loinc_code": sc.get("loinc_code"),
             "lr_pos": None,
             "lr_neg": None,
-            "result_mode": "binary",
-            "strata": [],
-            "turnaround_hours": 0.02 if sc["kind"] == "finding" else 1.0,
-            "invasiveness": "non_invasive",
+            "result_mode": res_mode,
+            "strata": strata_summary,
+            "turnaround_hours": turnaround_hours,
+            "invasiveness": invasiveness,
             "care_settings": sorted(settings_union),
-            "disease_targets": dict(sorted(targets.items())),
+            "disease_targets": sorted_targets,
             "target_propagation": dict(sorted((sc.get("target_propagation") or {}).items())),
             "synonyms_es": list(syn_map.get(cid, [])),
         })
@@ -3825,7 +3846,11 @@ def evaluate_explorer_pool(
             if not changed:
                 break
 
-    c_tests = dict(concept_tests or {})
+    c_tests: dict[str, Any] = {}
+    for k, v in (concept_tests or {}).items():
+        ck = aliases.get(k, k)
+        if v not in ("not_done", "unknown", None):
+            c_tests[ck] = v
     pdf: dict[str, dict[str, str]] = {}
     pdt: dict[str, dict[str, Any]] = {}
 
@@ -4632,7 +4657,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     gmap = cube["guidelines_registry"]["guidelines"]
     cmap = (cube.get("citations_registry") or {}).get("citations")
     passed = 0
-    total = 60
+    total = 65
 
     def check(code: str, desc: str, cond: bool) -> None:
         nonlocal passed
@@ -4860,11 +4885,11 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         concept_findings={"depressed_mood_2w": "present", "suicidal_ideation_or_plan": "present"},
         concept_tests={"phq9_screen": 14},
     )
-    check("A33", "Global Explorer outpatient depression puts MDD #1 with suicidal red flag & ranks structured interview #1",
-          len(ex_mdd["active_hypotheses"]) == 1
-          and ex_mdd["active_hypotheses"][0]["disease_id"] == "major_depressive_disorder"
+    check("A33", "Global Explorer outpatient depression puts MDD #1 with Bipolar differential active, suicidal red flag & joint DSM mood interview #1",
+          ex_mdd["active_hypotheses"][0]["disease_id"] == "major_depressive_disorder"
+          and any(h["disease_id"] == "bipolar_disorder" for h in ex_mdd["active_hypotheses"])
           and "suicidal_ideation_or_plan" in ex_mdd["active_hypotheses"][0]["pascal_badge"]["active_red_flags"]
-          and ex_mdd["recommended_pool_tests"][0]["concept_id"] == "structured_clinical_interview_dsm_icd")
+          and ex_mdd["recommended_pool_tests"][0]["concept_id"] == "bundle_structured_mood_dsm_interview")
 
     ex_cse = evaluate_explorer_pool(
         cube, "emergency",
@@ -4910,7 +4935,8 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         chief_complaint_id="cc_dyspnea_respiratory",
     )
     check("A38", "Chief complaint focuses initial semiology without tunnel vision (out-of-complaint seizure still triggers CSE #1)",
-          all(r["diseases_informed"] == ["major_depressive_disorder"] for r in ex_cc_empty["recommended_pool_subjective"])
+          len(ex_cc_empty["recommended_pool_subjective"]) >= 1
+          and all(set(r["diseases_informed"]).issubset({"major_depressive_disorder", "bipolar_disorder"}) for r in ex_cc_empty["recommended_pool_subjective"])
           and ex_cc_tunnel["active_hypotheses"][0]["disease_id"] == "convulsive_status_epilepticus"
           and ex_cc_tunnel["active_hypotheses"][0]["decision"] == "RULED_IN_TREAT")
 
@@ -5394,6 +5420,131 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(t["concept_id"] == "bundle_vbg_lactate_ketones_bmp" and t["joint_enbs_clu"] > 0 for t in ex_dka["recommended_pool_tests"])
           and abs(dka_sup["posterior_mid"] - dka_alone["posterior_mid"]) < 1e-12
           and not any(ae["id"] == "urine_ketones_dipstick" for ae in dka_sup["applied_evidence"]))
+
+    # A61: Ola 1A-2 AIS vs ICH — Mutually exclusive CT gate, cc_headache_focal_neuro CT bundle & Alteplase+Apixaban Tier-2
+    diff_stroke = evaluate_differential_panel(
+        cube, "acute_focal_neurologic_deficit", "emergency",
+        shared_concept_results={"concept_focal_neuro_weakness": "present", "concept_facial_droop": "present"},
+        per_disease_tests={
+            "acute_ischemic_stroke": {"ct_head_noncontrast_stroke": "intracerebral_hemorrhage_detected"},
+            "intracerebral_hemorrhage": {"ct_head_noncontrast_ich": "positive"},
+        },
+        per_disease_criteria={
+            "acute_ischemic_stroke": {"noncontrast_ct_no_hemorrhage": "false"},
+            "intracerebral_hemorrhage": {"ct_head_confirmed_parenchymal_blood": "true"},
+        },
+    )
+    ais_row = next(h for h in diff_stroke["ranked_hypotheses"] if h["disease_id"] == "acute_ischemic_stroke")
+    ich_row = next(h for h in diff_stroke["ranked_hypotheses"] if h["disease_id"] == "intracerebral_hemorrhage")
+    ex_stroke = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"concept_focal_neuro_weakness": "present", "concept_facial_droop": "present"},
+        chief_complaint_id="cc_headache_focal_neuro",
+    )
+    ais_pkg_doac = compile_treatment_line_for_pascal_rx_py(
+        ds["acute_ischemic_stroke"], "ais_hyperacute_reperfusion", "ais_1L_iv_thrombolysis_alteplase",
+        baseline_orders=[{"drug_id": "apixaban", "daily_dose_mg": 10.0, "route": "oral", "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 60, "loading_dose_given": False, "indication": "AF", "indication_criticality": 85, "relapse_daily_hazard": 0.01}],
+        cube=cube,
+    )
+    check("A61", "Ola 1A-2 AIS vs ICH: CT blood excludes AIS & confirms ICH (mutually_exclusive_clusters), cc_headache_focal_neuro surfaces CT bundle & Alteplase+Apixaban Tier-2",
+          ich_row["decision"] == "RULED_IN_TREAT"
+          and ais_row["decision"] == "RULED_OUT_EXCLUDE" and ais_row["reason_code"] == "DEFINITIONAL_EXCLUSION"
+          and (ich_row["competitive_probability"] or 0.0) > (ais_row["competitive_probability"] or 0.0) * 5.0
+          and any(t["concept_id"] == "bundle_ct_head_noncontrast" and t["joint_enbs_clu"] > 0 for t in ex_stroke["recommended_pool_tests"])
+          and any(sa["id"] == "ais_stat_glucose_and_ct_within_20min" for sa in ex_stroke["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_AIS_THROMBOLYSIS_ON_DOAC" for a in ais_pkg_doac["disease_drug_alerts"])
+          and any(a["id"] == "GR_CLASS_THROMBOLYTIC_DOAC_BLEED" and a["resolution_tier"] == "atc_class_fallback" for a in ais_pkg_doac["disease_drug_alerts"]))
+
+    # A62: Ola 1A-2 AECOPD — Hypercapnic acidosis confirms + Rome severe NIV + Doxy+Calcium chelation & Opioid respiratory depression
+    copd_sev = evaluate_hypothesis_v2(
+        ds["copd_acute_exacerbation"], "emergency",
+        {"abg_hypercapnia_respiratory_acidosis": "acute_respiratory_acidosis_ph_le_7_35"},
+        {"known_copd_or_smoking_biomass_history": "present", "worsening_dyspnea_and_sputum_purulence": "present", "diffuse_expiratory_wheezing_prolonged_exp": "present", "accessory_muscle_use_or_hypercapnic_drowsiness": "present"},
+    )
+    rome_sev = evaluate_diagnostic_criteria_py(ds["copd_acute_exacerbation"], "rome_gold_aecopd_severity", {
+        "rome_rr_ge_24": "true",
+        "rome_hr_ge_95": "true",
+        "rome_spo2_lt_92": "true",
+        "rome_crp_ge_10": "unknown",
+        "rome_acidosis_hypercapnia": "true",
+    })
+    copd_pkg = compile_treatment_line_for_pascal_rx_py(
+        ds["copd_acute_exacerbation"], "aecopd_moderate_severe_acute", "aecopd_1L_saba_prednisone_doxycycline",
+        baseline_orders=[
+            {"drug_id": "calcium_carbonate", "daily_dose_mg": 1500.0, "route": "oral", "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 90, "loading_dose_given": False, "indication": "Osteopenia", "indication_criticality": 20, "relapse_daily_hazard": 0.001},
+            {"drug_id": "fentanyl", "daily_dose_mg": 1.2, "route": "iv", "infusion_mode": "continuous", "therapy_status": "new_start", "days_on_therapy": 1, "loading_dose_given": False, "indication": "Pain", "indication_criticality": 40, "relapse_daily_hazard": 0.01},
+        ],
+        cube=cube,
+    )
+    check("A62", "Ola 1A-2 AECOPD: Hypercapnic ABG confirms + STAT O2/NIV lane + Rome AECOPD_SEVERE_NIV + Doxy/Calcium & Opioid guardrails",
+          copd_sev["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "aecopd_stat_controlled_o2_and_niv_eval" for sa in copd_sev["mandatory_stat_actions"])
+          and "AECOPD_SEVERE_NIV" in rome_sev["matched_classifications"]
+          and any(a["id"] == "DXGR_AECOPD_DOXY_CATION_CHELATION" for a in copd_pkg["disease_drug_alerts"])
+          and any(a["id"] == "DXGR_AECOPD_OPIOID_BZD_RESP_DEPRESSION" for a in copd_pkg["disease_drug_alerts"]))
+
+    # A63: Ola 1A-2 HFpEF vs HFrEF — Shared nt_probnp informs both, HFpEF echo unlocks HFpEF while keeping HFrEF blocked, obesity override & NSAID harm
+    ex_hfpef = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"orthopnea": "present", "elevated_jvp_hepatojugular": "present", "atrial_fibrillation_or_cardiometabolic_phenotype": "present"},
+        concept_tests={"nt_probnp": 1600, "transthoracic_echocardiogram_hfpef": "positive"},
+        demographics={"age_years": 72, "weight_kg": 96, "height_cm": 168},
+        chief_complaint_id="cc_edema_congestion",
+    )
+    hfpef_row = next(h for h in ex_hfpef["active_hypotheses"] if h["disease_id"] == "heart_failure_preserved_ef")
+    hfref_row = next(h for h in ex_hfpef["active_hypotheses"] if h["disease_id"] == "heart_failure_reduced_ef")
+    hfpef_obese = evaluate_hypothesis_v2(
+        ds["heart_failure_preserved_ef"], "outpatient",
+        {"nt_probnp": "lt_300"},
+        {"orthopnea": "present", "atrial_fibrillation_or_cardiometabolic_phenotype": "present"},
+        patient_modifiers={"obesity_bmi_ge_30": True},
+    )
+    hfpef_nsaid = estimate_disease_rx_coupling(ds["heart_failure_preserved_ef"], "outpatient", ["ibuprofen"], [], cube=cube)
+    check("A63", "Ola 1A-2 HFpEF vs HFrEF: Shared NT-proBNP activates both, Echo HFpEF unlocks HFpEF while HFrEF awaits LVEF<=40%, obese override & NSAID harm",
+          hfpef_row["decision"] == "RULED_IN_TREAT"
+          and hfref_row["decision"] != "RULED_IN_TREAT" and "lvef_le_40" in hfref_row["pascal_badge"]["missing_definitional_items"]
+          and hfpef_obese["decision"] != "RULED_OUT_EXCLUDE"
+          and any(c["criteria_id"] == "h2fpef_score" and c["score_interval"]["low"] >= 7.0 for c in hfpef_row["criteria_summaries"])
+          and any(a["id"] == "DXGR_HFPEF_NSAIDS_HARM" for a in hfpef_nsaid["alerts"]))
+
+    # A64: Ola 1A-2 Bipolar vs MDD — Mutually exclusive mania confirms Bipolar & excludes unipolar MDD + Antidepressant switch & Lithium+NSAID Tier-2
+    diff_mood = evaluate_differential_panel(
+        cube, "depressive_mood_spectrum", "outpatient",
+        shared_concept_results={"concept_depressed_mood": "present", "concept_suicidal_ideation": "present"},
+        per_disease_findings={"bipolar_disorder": {"prior_or_current_mania_hypomania": "present", "decreased_need_for_sleep_grandiosity": "present"}},
+        per_disease_tests={"bipolar_disorder": {"structured_bipolar_dsm_interview": "positive"}},
+        per_disease_criteria={
+            "bipolar_disorder": {"lifetime_mania_or_hypomania_criterion": "true", "no_substance_or_medical_cause": "true"},
+            "major_depressive_disorder": {"no_prior_mania_or_organic": "false"},
+        },
+    )
+    bip_row = next(h for h in diff_mood["ranked_hypotheses"] if h["disease_id"] == "bipolar_disorder")
+    mdd_row = next(h for h in diff_mood["ranked_hypotheses"] if h["disease_id"] == "major_depressive_disorder")
+    bip_pkg = compile_treatment_line_for_pascal_rx_py(
+        ds["bipolar_disorder"], "bipolar_acute_and_maintenance", "bipolar_1L_quetiapine_and_lithium",
+        baseline_orders=[
+            {"drug_id": "ibuprofen", "daily_dose_mg": 1200.0, "route": "oral", "infusion_mode": "bolus", "therapy_status": "new_start", "days_on_therapy": 2, "loading_dose_given": False, "indication": "Pain", "indication_criticality": 20, "relapse_daily_hazard": 0.001},
+            {"drug_id": "venlafaxine", "daily_dose_mg": 75.0, "route": "oral", "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 30, "loading_dose_given": False, "indication": "Depression", "indication_criticality": 40, "relapse_daily_hazard": 0.002},
+        ],
+        cube=cube,
+    )
+    check("A64", "Ola 1A-2 Bipolar vs MDD: Prior mania confirms Bipolar & excludes MDD (mutually_exclusive_clusters) + Antidepressant switch & Lithium+NSAID Tier-2",
+          bip_row["decision"] == "RULED_IN_TREAT"
+          and mdd_row["decision"] == "RULED_OUT_EXCLUDE" and mdd_row["reason_code"] == "DEFINITIONAL_EXCLUSION"
+          and (bip_row["competitive_probability"] or 0.0) > (mdd_row["competitive_probability"] or 0.0) * 3.0
+          and any(a["id"] == "DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH" for a in bip_pkg["disease_drug_alerts"])
+          and any(a["id"] == "GR_CLASS_LITHIUM_NSAID_TOXICITY" and a["resolution_tier"] == "atc_class_fallback" for a in bip_pkg["disease_drug_alerts"]))
+
+    # A65: Ola 1A Full Closure — 15/15 L4 diseases, 45/45 declarative vignettes & 3 real mutually_exclusive_clusters panels
+    syn_map = cube.get("syndromes") or {}
+    me_clusters_ok = all(
+        sid in syn_map and len(syn_map[sid].get("mutually_exclusive_clusters") or []) >= 1
+        for sid in ("acute_focal_neurologic_deficit", "acute_heart_failure_phenotype", "depressive_mood_spectrum")
+    )
+    check("A65", f"Ola 1A Full Closure: {len(ds)}/15 L4 diseases (D3-E1-Rx2), {len(v_run)}/45 declarative vignettes & 3 mutually_exclusive_clusters panels verified",
+          len(ds) == 15
+          and len(v_run) >= 45
+          and me_clusters_ok)
 
     return passed, total
 

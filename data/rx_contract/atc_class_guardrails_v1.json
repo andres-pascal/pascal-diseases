@@ -242,6 +242,30 @@
       "inferred_tags": ["INSULIN", "HYPOKALEMIA_SHIFT", "HYPOGLYCEMIC"],
       "safety_scope": "pd_class_verified",
       "provenance_ref": "ADA_EASD_JBDS_DKA_2024"
+    },
+    {
+      "rule_id": "ATC_LITHIUM",
+      "atc_prefix": "N05AN01",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["LITHIUM_NTI", "NTI_TDM", "MOOD_STABILIZER"],
+      "safety_scope": "pk_class_sentinel",
+      "provenance_ref": "CANMAT_ISBD_BIPOLAR_2018"
+    },
+    {
+      "rule_id": "ATC_PREDNISONE_METHYLPRED",
+      "atc_prefix": "H02AB",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["SYSTEMIC_CORTICOSTEROID", "HYPERGLYCEMIC"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "GOLD_COPD_2023_2024"
+    },
+    {
+      "rule_id": "ATC_NONSELECTIVE_BB",
+      "atc_prefix": "C07AA",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["NONSELECTIVE_BETA_BLOCKER", "BRONCHOSPASM_RISK"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "GOLD_COPD_2023_2024"
     }
   ],
   "class_guardrails": [
@@ -321,6 +345,27 @@
       "required_tags": ["INSULIN", "LOOP_DIURETIC"],
       "message": "Insulina IV + diurético de asa (Tier-2 clase ATC): riesgo aditivo de hipokalemia severa y arritmias durante el tratamiento de CAD; medir K+ cada 2 h y reponer agresivamente.",
       "guideline_ref": "ADA_EASD_JBDS_DKA_2024"
+    },
+    {
+      "id": "GR_CLASS_LITHIUM_NSAID_TOXICITY",
+      "severity": "AVOID",
+      "required_tags": ["LITHIUM_NTI", "NSAID"],
+      "message": "Litio + AINE (Tier-2 clase ATC): los AINEs reducen el aclaramiento renal de litio hasta 25-60%, precipitando intoxicación lítica grave (temblor, ataxia, encefalopatía, AKI). Usar paracetamol.",
+      "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+    },
+    {
+      "id": "GR_CLASS_LITHIUM_LOOP_DIURETIC_TOXICITY",
+      "severity": "CAUTION_MONITOR",
+      "required_tags": ["LITHIUM_NTI", "LOOP_DIURETIC"],
+      "message": "Litio + diurético de asa (Tier-2 clase ATC): la depleción de sodio/volumen eleva la litemia; monitorizar litemia y función renal estrechamente.",
+      "guideline_ref": "CANMAT_ISBD_BIPOLAR_2018"
+    },
+    {
+      "id": "GR_CLASS_THROMBOLYTIC_DOAC_BLEED",
+      "severity": "CONTRAINDICATED",
+      "required_tags": ["THROMBOLYTIC", "DOAC"],
+      "message": "Trombolítico IV (Alteplasa/Tenecteplasa) + DOAC reciente (<48 h, Tier-2 clase ATC): alto riesgo de hemorragia intracerebral fatal; contraindicado salvo pruebas de coagulación/anti-Xa normales o reversión específica (AHA/ASA 2019).",
+      "guideline_ref": "AHA_ASA_AIS_2019"
     }
   ]
 }

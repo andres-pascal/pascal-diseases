@@ -127,6 +127,7 @@ const ANTECEDENT_FLAGS = [
 ];
 
 const QUICK_BASELINE_DRUG_IDS = [
+  "apixaban",
   "meropenem",
   "ibuprofen",
   "amiodarone",
@@ -137,9 +138,13 @@ const QUICK_BASELINE_DRUG_IDS = [
   "linezolid",
   "omeprazole",
   "valproate",
+  "venlafaxine",
+  "fentanyl",
+  "calcium_carbonate",
 ];
 
 const BASELINE_ORDER_META = {
+  apixaban: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 90, indication: "Fibrilación auricular", indication_criticality: 88, relapse_daily_hazard: 0.015 },
   meropenem: { infusion_mode: "extended", therapy_status: "days_known", days_on_therapy: 3, indication: "Sepsis nosocomial", indication_criticality: 90, relapse_daily_hazard: 0.08 },
   ibuprofen: { infusion_mode: "bolus", therapy_status: "new_start", days_on_therapy: 2, indication: "Dolor musculoesquelético", indication_criticality: 30, relapse_daily_hazard: 0.01 },
   amiodarone: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 90, indication: "Fibrilación auricular", indication_criticality: 75, relapse_daily_hazard: 0.04 },
@@ -150,6 +155,9 @@ const BASELINE_ORDER_META = {
   linezolid: { infusion_mode: "bolus", therapy_status: "days_known", days_on_therapy: 4, indication: "Infección SAMR", indication_criticality: 85, relapse_daily_hazard: 0.06 },
   omeprazole: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 90, indication: "ERGE / gastroprotección", indication_criticality: 35, relapse_daily_hazard: 0.01 },
   valproate: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 180, indication: "Epilepsia generalizada", indication_criticality: 85, relapse_daily_hazard: 0.05 },
+  venlafaxine: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 45, indication: "Episodio depresivo previo", indication_criticality: 45, relapse_daily_hazard: 0.004 },
+  fentanyl: { infusion_mode: "continuous", therapy_status: "new_start", days_on_therapy: 1, indication: "Analgesia aguda", indication_criticality: 40, relapse_daily_hazard: 0.01 },
+  calcium_carbonate: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 120, indication: "Osteopenia", indication_criticality: 20, relapse_daily_hazard: 0.001 },
 };
 
 const EXPLORER_PRESETS = [
@@ -165,8 +173,8 @@ const EXPLORER_PRESETS = [
     abcdeFlags: {},
     findings: {
       focal_crackles_or_consolidation: "present",
-      orthopnea: "present",
-      elevated_jvp_hepatojugular: "present",
+      concept_orthopnea: "present",
+      concept_elevated_jvp: "present",
     },
     tests: {},
     modifiers: { host_immune_status: "immunocompetent" },
@@ -218,7 +226,7 @@ const EXPLORER_PRESETS = [
     demographics: { age_years: 36, sex: "female", weight_kg: 64, height_cm: 164 },
     bedsideVitals: {},
     abcdeFlags: {},
-    findings: { depressed_mood_2w: "present", suicidal_ideation_or_plan: "present" },
+    findings: { concept_depressed_mood: "present", concept_suicidal_ideation: "present" },
     tests: { phq9_screen: 14 },
     modifiers: { host_immune_status: "immunocompetent" },
     baselineDrugIds: ["tamoxifen"],
@@ -273,6 +281,50 @@ const EXPLORER_PRESETS = [
     tests: { capillary_beta_hydroxybutyrate: 4.6 },
     modifiers: { host_immune_status: "immunocompetent" },
     baselineDrugIds: ["furosemide"],
+    allergies: [],
+    criteria: {},
+  },
+  {
+    id: "code_stroke_doac",
+    label: "Demo: Código ACV + TC / Apixabán",
+    setting: "emergency",
+    chiefComplaintId: "cc_headache_focal_neuro",
+    onsetTempo: "hyperacute_min",
+    step: "tests",
+    demographics: { age_years: 71, sex: "male", weight_kg: 78, height_cm: 173 },
+    bedsideVitals: { hr_bpm: 88, rr_bpm: 18, sbp_mmhg: 176, dbp_mmhg: 96, spo2_pct: 97, gcs_total: 14, capillary_glucose_mg_dl: 118 },
+    abcdeFlags: {},
+    findings: {
+      concept_focal_neuro_weakness: "present",
+      concept_facial_droop: "present",
+      concept_speech_deficit: "present",
+      known_onset_or_last_known_well_lt_4_5h: "present",
+    },
+    tests: {},
+    modifiers: { host_immune_status: "immunocompetent", atrial_fibrillation: true },
+    baselineDrugIds: ["apixaban"],
+    allergies: [],
+    criteria: {},
+  },
+  {
+    id: "bipolar_vs_mdd_lithium",
+    label: "Demo: Bipolar vs TDM + AINE/IRSN",
+    setting: "outpatient",
+    chiefComplaintId: "cc_mood_suicidal",
+    onsetTempo: "subacute_weeks",
+    step: "tests",
+    demographics: { age_years: 32, sex: "female", weight_kg: 65, height_cm: 166 },
+    bedsideVitals: {},
+    abcdeFlags: {},
+    findings: {
+      concept_depressed_mood: "present",
+      concept_suicidal_ideation: "present",
+      prior_or_current_mania_hypomania: "present",
+      decreased_need_for_sleep_grandiosity: "present",
+    },
+    tests: { mdq_bipolar_screen: "positive_ge_7_concurrent_impairment" },
+    modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["venlafaxine", "ibuprofen"],
     allergies: [],
     criteria: {},
   },

@@ -242,6 +242,31 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
     const defaultLayer: SemiologyLayer = sc.kind === "finding" ? "objective_physical_exam" : "diagnostic_test";
     const layer = sc.semiology_layer ?? defaultLayer;
     const cid = sc.concept_id;
+    let resMode: ExplorerConceptCatalogEntry["result_mode"] = "binary";
+    const strataSummary: ExplorerConceptStratumSummary[] = [];
+    let turnaroundHours = sc.kind === "finding" ? 0.02 : 1.0;
+    let invasiveness: ExplorerConceptCatalogEntry["invasiveness"] = "non_invasive";
+    if (sc.kind === "test") {
+      const firstDid = Object.keys(sortedTargets)[0];
+      const firstT = firstDid
+        ? (diseases[firstDid]?.hypothesis_validation_tests ?? []).find((t) => t.id === sortedTargets[firstDid])
+        : undefined;
+      if (firstT) {
+        resMode = firstT.result_mode ?? "binary";
+        turnaroundHours = Number(firstT.turnaround_hours ?? 1.0);
+        invasiveness = firstT.invasiveness ?? "non_invasive";
+        if ((resMode === "ordinal_strata" || resMode === "continuous_cutoffs" || resMode === "dynamic_delta") && firstT.strata) {
+          for (const st of firstT.strata) {
+            strataSummary.push({
+              stratum_id: st.stratum_id,
+              label: st.label,
+              numeric_min: st.numeric_min ?? null,
+              numeric_max: st.numeric_max ?? null,
+            });
+          }
+        }
+      }
+    }
     catalog.push({
       concept_id: cid,
       label_es: sc.label_es,
@@ -256,10 +281,10 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
       loinc_code: sc.loinc_code ?? null,
       lr_pos: null,
       lr_neg: null,
-      result_mode: "binary",
-      strata: [],
-      turnaround_hours: sc.kind === "finding" ? 0.02 : 1.0,
-      invasiveness: "non_invasive",
+      result_mode: resMode,
+      strata: strataSummary,
+      turnaround_hours: turnaroundHours,
+      invasiveness,
       care_settings: Array.from(settingsUnion).sort(cmpAscii),
       disease_targets: sortedTargets,
       target_propagation: sortedProp,
@@ -1543,7 +1568,13 @@ export function evaluateExplorerPool(
     }
   }
 
-  const cTests = options.conceptTests ?? {};
+  const cTests: Record<string, TestResultInput> = {};
+  for (const [k, v] of Object.entries(options.conceptTests ?? {})) {
+    const ck = aliases[k] ?? k;
+    if (v !== "not_done" && v !== "unknown" && v !== null && v !== undefined) {
+      cTests[ck] = v;
+    }
+  }
   const pdf: Record<string, Record<string, FindingObservationState>> = {};
   const pdt: Record<string, Record<string, TestResultInput>> = {};
 

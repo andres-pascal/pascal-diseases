@@ -330,6 +330,219 @@
       "line_id": "dka_1L_fluids_insulin_iv_potassium",
       "baseline_drug_ids": ["furosemide"],
       "expected_alert_ids": ["DXGR_DKA_LOOP_DIURETIC_HYPOKALEMIA", "GR_CLASS_INSULIN_LOOP_HYPOKALEMIA"]
+    },
+    {
+      "vignette_id": "ais_v1_er_fast_ct_no_bleed_confirmed",
+      "disease_id": "acute_ischemic_stroke",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sudden_unilateral_arm_leg_weakness": "present",
+        "acute_facial_droop": "present",
+        "acute_aphasia_or_dysarthria": "present"
+      },
+      "test_results": {
+        "ct_head_noncontrast_stroke": "hyperdense_mca_or_early_ischemia"
+      },
+      "criteria_answers": {
+        "noncontrast_ct_no_hemorrhage": "true",
+        "capillary_glucose_hypoglycemia_excluded": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ais_v2_er_ct_hemorrhage_definitional_exclusion",
+      "disease_id": "acute_ischemic_stroke",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sudden_unilateral_arm_leg_weakness": "present",
+        "acute_facial_droop": "present"
+      },
+      "test_results": {
+        "ct_head_noncontrast_stroke": "intracerebral_hemorrhage_detected"
+      },
+      "criteria_answers": {
+        "noncontrast_ct_no_hemorrhage": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ais_v3_rx_alteplase_apixaban_tier2",
+      "disease_id": "acute_ischemic_stroke",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ais_hyperacute_reperfusion",
+      "line_id": "ais_1L_iv_thrombolysis_alteplase",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_AIS_THROMBOLYSIS_ON_DOAC", "GR_CLASS_THROMBOLYTIC_DOAC_BLEED"]
+    },
+    {
+      "vignette_id": "ich_v1_er_ct_confirmed_parenchymal_blood",
+      "disease_id": "intracerebral_hemorrhage",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sudden_unilateral_arm_leg_weakness": "present",
+        "severe_thunderclap_headache_vomiting_ich": "present"
+      },
+      "test_results": {
+        "ct_head_noncontrast_ich": "positive"
+      },
+      "criteria_answers": {
+        "ct_head_confirmed_parenchymal_blood": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ich_v2_er_ct_negative_exclusion",
+      "disease_id": "intracerebral_hemorrhage",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sudden_unilateral_arm_leg_weakness": "present"
+      },
+      "test_results": {
+        "ct_head_noncontrast_ich": "negative"
+      },
+      "criteria_answers": {
+        "ct_head_confirmed_parenchymal_blood": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ich_v3_rx_apixaban_and_phenytoin_harm",
+      "disease_id": "intracerebral_hemorrhage",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ich_acute_neurocritical_bundle",
+      "line_id": "ich_1L_iv_bp_control_and_reversal",
+      "baseline_drug_ids": ["apixaban", "phenytoin"],
+      "expected_alert_ids": ["DXGR_ICH_ANTICOAGULANTS_CONTRAINDICATED", "DXGR_ICH_PHENYTOIN_PROPHYLAXIS_HARM"]
+    },
+    {
+      "vignette_id": "aecopd_v1_er_hypercapnic_acidosis_confirmed",
+      "disease_id": "copd_acute_exacerbation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "known_copd_or_smoking_biomass_history": "present",
+        "worsening_dyspnea_and_sputum_purulence": "present",
+        "diffuse_expiratory_wheezing_prolonged_exp": "present"
+      },
+      "test_results": {
+        "abg_hypercapnia_respiratory_acidosis": "acute_respiratory_acidosis_ph_le_7_35"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aecopd_v2_er_no_copd_normal_abg_ruleout",
+      "disease_id": "copd_acute_exacerbation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "known_copd_or_smoking_biomass_history": "absent",
+        "diffuse_expiratory_wheezing_prolonged_exp": "absent"
+      },
+      "test_results": {
+        "abg_hypercapnia_respiratory_acidosis": "normal_paco2_no_acidosis",
+        "chest_xray_copd_ruleout_pna_pneumothorax": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aecopd_v3_rx_doxy_calcium_and_fentanyl",
+      "disease_id": "copd_acute_exacerbation",
+      "kind": "concomitant_bridge",
+      "scenario_id": "aecopd_moderate_severe_acute",
+      "line_id": "aecopd_1L_saba_prednisone_doxycycline",
+      "baseline_drug_ids": ["calcium_carbonate", "fentanyl"],
+      "expected_alert_ids": ["DXGR_AECOPD_DOXY_CATION_CHELATION", "DXGR_AECOPD_OPIOID_BZD_RESP_DEPRESSION"]
+    },
+    {
+      "vignette_id": "hfpef_v1_outpatient_echo_confirmed",
+      "disease_id": "heart_failure_preserved_ef",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "orthopnea": "present",
+        "elevated_jvp_hepatojugular": "present",
+        "atrial_fibrillation_or_cardiometabolic_phenotype": "present"
+      },
+      "test_results": {
+        "nt_probnp": 1450,
+        "transthoracic_echocardiogram_hfpef": "positive"
+      },
+      "criteria_answers": {
+        "lvef_ge_50_diastolic_dysfunction": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hfpef_v2_obese_low_ntprobnp_pitfall",
+      "disease_id": "heart_failure_preserved_ef",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "orthopnea": "present",
+        "atrial_fibrillation_or_cardiometabolic_phenotype": "present"
+      },
+      "test_results": {
+        "nt_probnp": "lt_300"
+      },
+      "patient_modifiers": { "obesity_bmi_ge_30": true },
+      "expected_decision_not": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hfpef_v3_rx_furosemide_ibuprofen_nsaid",
+      "disease_id": "heart_failure_preserved_ef",
+      "kind": "concomitant_bridge",
+      "scenario_id": "hfpef_gdmt_and_decongestion",
+      "line_id": "hfpef_1L_sglt2i_and_furosemide",
+      "baseline_drug_ids": ["ibuprofen"],
+      "expected_alert_ids": ["DXGR_HFPEF_NSAIDS_HARM"]
+    },
+    {
+      "vignette_id": "bipolar_v1_outpatient_mania_dsm_confirmed",
+      "disease_id": "bipolar_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "prior_or_current_mania_hypomania": "present",
+        "decreased_need_for_sleep_grandiosity": "present"
+      },
+      "test_results": {
+        "structured_bipolar_dsm_interview": "positive"
+      },
+      "criteria_answers": {
+        "lifetime_mania_or_hypomania_criterion": "true",
+        "no_substance_or_medical_cause": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "bipolar_v2_outpatient_no_mania_dsm_excluded",
+      "disease_id": "bipolar_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "depressed_mood_2w": "present",
+        "prior_or_current_mania_hypomania": "absent"
+      },
+      "test_results": {
+        "structured_bipolar_dsm_interview": "negative"
+      },
+      "criteria_answers": {
+        "lifetime_mania_or_hypomania_criterion": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "bipolar_v3_rx_lithium_ibuprofen_and_venlafaxine_switch",
+      "disease_id": "bipolar_disorder",
+      "kind": "concomitant_bridge",
+      "scenario_id": "bipolar_acute_and_maintenance",
+      "line_id": "bipolar_1L_quetiapine_and_lithium",
+      "baseline_drug_ids": ["ibuprofen", "venlafaxine"],
+      "expected_alert_ids": ["DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH", "DXGR_BIPOLAR_LITHIUM_NSAID_TOXICITY", "GR_CLASS_LITHIUM_NSAID_TOXICITY"]
     }
   ]
 }

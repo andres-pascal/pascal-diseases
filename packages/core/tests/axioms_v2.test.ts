@@ -59,7 +59,7 @@ const DS = DEFAULT_CUBE_V2.diseases;
 const GMAP = DEFAULT_CUBE_V2.guidelines_registry.guidelines;
 const CMAP = DEFAULT_CUBE_V2.citations_registry?.citations ?? null;
 
-describe("@pascal-dx/core v2.2.0 — 60 Formal Clinical, Statistical, Scaling & Ola 1A-1 Axioms (A01–A60)", () => {
+describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & Ola 1A Axioms (A01–A65)", () => {
   // ---------------------------------------------------------------------------
   // A01–A04: Cube & Provenance Integrity
   // ---------------------------------------------------------------------------
@@ -492,15 +492,15 @@ describe("@pascal-dx/core v2.2.0 — 60 Formal Clinical, Statistical, Scaling & 
     );
   });
 
-  it("A33: Global Explorer outpatient depression puts MDD #1 with suicidal red flag & ranks structured interview #1", () => {
+  it("A33: Global Explorer outpatient depression puts MDD #1 with Bipolar differential active, suicidal red flag & joint DSM mood interview #1", () => {
     const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
       conceptFindings: { depressed_mood_2w: "present", suicidal_ideation_or_plan: "present" },
       conceptTests: { phq9_screen: 14 },
     });
-    assert.equal(ex.active_hypotheses.length, 1);
-    assert.equal(ex.active_hypotheses[0].disease_id, "major_depressive_disorder");
+    assert.equal(ex.active_hypotheses[0]?.disease_id, "major_depressive_disorder");
+    assert.ok(ex.active_hypotheses.some((h) => h.disease_id === "bipolar_disorder"));
     assert.ok(ex.active_hypotheses[0].pascal_badge.active_red_flags.includes("suicidal_ideation_or_plan"));
-    assert.equal(ex.recommended_pool_tests[0]?.concept_id, "structured_clinical_interview_dsm_icd");
+    assert.equal(ex.recommended_pool_tests[0]?.concept_id, "bundle_structured_mood_dsm_interview");
   });
 
   it("A34: Global Explorer active seizure confirms CSE [URGENTE] #1 and exposes bedside_capillary_glucose STAT lane", () => {
@@ -577,10 +577,10 @@ describe("@pascal-dx/core v2.2.0 — 60 Formal Clinical, Statistical, Scaling & 
     const exEmpty = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
       chiefComplaintId: "cc_mood_suicidal",
     });
+    const allowedMood = new Set(["major_depressive_disorder", "bipolar_disorder"]);
+    assert.ok(exEmpty.recommended_pool_subjective.length >= 1);
     assert.ok(
-      exEmpty.recommended_pool_subjective.every(
-        (r) => r.diseases_informed.length === 1 && r.diseases_informed[0] === "major_depressive_disorder",
-      ),
+      exEmpty.recommended_pool_subjective.every((r) => r.diseases_informed.every((did) => allowedMood.has(did))),
     );
     const exTunnel = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
       conceptFindings: { continuous_gtc_ge_5min: "present" },
@@ -1204,6 +1204,177 @@ describe("@pascal-dx/core v2.2.0 — 60 Formal Clinical, Statistical, Scaling & 
     );
     assert.ok(Math.abs(dkaSup.posterior_mid - dkaAlone.posterior_mid) < 1e-12);
     assert.ok(!dkaSup.applied_evidence.some((ae) => ae.id === "urine_ketones_dipstick"));
+  });
+
+  it("A61: Ola 1A-2 AIS vs ICH — CT blood excludes AIS & confirms ICH (mutually_exclusive_clusters), CT bundle & Alteplase+Apixaban Tier-2", () => {
+    const diffStroke = evaluateDifferentialPanel(DEFAULT_CUBE_V2, "acute_focal_neurologic_deficit", "emergency", {
+      sharedConceptResults: { concept_focal_neuro_weakness: "present", concept_facial_droop: "present" },
+      perDiseaseTests: {
+        acute_ischemic_stroke: { ct_head_noncontrast_stroke: "intracerebral_hemorrhage_detected" },
+        intracerebral_hemorrhage: { ct_head_noncontrast_ich: "positive" },
+      },
+      perDiseaseCriteria: {
+        acute_ischemic_stroke: { noncontrast_ct_no_hemorrhage: "false" },
+        intracerebral_hemorrhage: { ct_head_confirmed_parenchymal_blood: "true" },
+      },
+    });
+    const aisRow = diffStroke.ranked_hypotheses.find((h) => h.disease_id === "acute_ischemic_stroke")!;
+    const ichRow = diffStroke.ranked_hypotheses.find((h) => h.disease_id === "intracerebral_hemorrhage")!;
+    const exStroke = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_focal_neuro_weakness: "present", concept_facial_droop: "present" },
+      chiefComplaintId: "cc_headache_focal_neuro",
+    });
+    const aisPkg = compileTreatmentLineForPascalRx(
+      DS.acute_ischemic_stroke,
+      "ais_hyperacute_reperfusion",
+      "ais_1L_iv_thrombolysis_alteplase",
+      {
+        baselineOrders: [{
+          drug_id: "apixaban", daily_dose_mg: 10, route: "oral", infusion_mode: "bolus",
+          therapy_status: "chronic", days_on_therapy: 60, loading_dose_given: false,
+          indication: "AF", indication_criticality: 85, relapse_daily_hazard: 0.01,
+        }],
+        cube: DEFAULT_CUBE_V2,
+      },
+    );
+    assert.equal(ichRow.decision, "RULED_IN_TREAT");
+    assert.equal(aisRow.decision, "RULED_OUT_EXCLUDE");
+    assert.equal(aisRow.reason_code, "DEFINITIONAL_EXCLUSION");
+    assert.ok((ichRow.competitive_probability ?? 0) > (aisRow.competitive_probability ?? 0) * 5.0);
+    assert.ok(exStroke.recommended_pool_tests.some((t) => t.concept_id === "bundle_ct_head_noncontrast" && t.joint_enbs_clu > 0));
+    assert.ok(exStroke.mandatory_stat_actions.some((sa) => sa.id === "ais_stat_glucose_and_ct_within_20min"));
+    assert.ok(aisPkg.disease_drug_alerts.some((a) => a.id === "DXGR_AIS_THROMBOLYSIS_ON_DOAC"));
+    assert.ok(aisPkg.disease_drug_alerts.some((a) => a.id === "GR_CLASS_THROMBOLYTIC_DOAC_BLEED" && a.resolution_tier === "atc_class_fallback"));
+  });
+
+  it("A62: Ola 1A-2 AECOPD — Hypercapnic ABG confirms + STAT O2/NIV lane + Rome AECOPD_SEVERE_NIV + Doxy/Calcium & Opioid guardrails", () => {
+    const copdSev = evaluateHypothesisV2(
+      DS.copd_acute_exacerbation,
+      "emergency",
+      { abg_hypercapnia_respiratory_acidosis: "acute_respiratory_acidosis_ph_le_7_35" },
+      {
+        findingResults: {
+          known_copd_or_smoking_biomass_history: "present",
+          worsening_dyspnea_and_sputum_purulence: "present",
+          diffuse_expiratory_wheezing_prolonged_exp: "present",
+          accessory_muscle_use_or_hypercapnic_drowsiness: "present",
+        },
+      },
+    );
+    const romeSev = evaluateDiagnosticCriteria(DS.copd_acute_exacerbation, "rome_gold_aecopd_severity", {
+      rome_rr_ge_24: "true",
+      rome_hr_ge_95: "true",
+      rome_spo2_lt_92: "true",
+      rome_crp_ge_10: "unknown",
+      rome_acidosis_hypercapnia: "true",
+    });
+    const copdPkg = compileTreatmentLineForPascalRx(
+      DS.copd_acute_exacerbation,
+      "aecopd_moderate_severe_acute",
+      "aecopd_1L_saba_prednisone_doxycycline",
+      {
+        baselineOrders: [
+          {
+            drug_id: "calcium_carbonate", daily_dose_mg: 1500, route: "oral", infusion_mode: "bolus",
+            therapy_status: "chronic", days_on_therapy: 90, loading_dose_given: false,
+            indication: "Osteopenia", indication_criticality: 20, relapse_daily_hazard: 0.001,
+          },
+          {
+            drug_id: "fentanyl", daily_dose_mg: 1.2, route: "iv", infusion_mode: "continuous",
+            therapy_status: "new_start", days_on_therapy: 1, loading_dose_given: false,
+            indication: "Pain", indication_criticality: 40, relapse_daily_hazard: 0.01,
+          },
+        ],
+        cube: DEFAULT_CUBE_V2,
+      },
+    );
+    assert.equal(copdSev.decision, "RULED_IN_TREAT");
+    assert.ok(copdSev.mandatory_stat_actions.some((sa) => sa.id === "aecopd_stat_controlled_o2_and_niv_eval"));
+    assert.ok(romeSev.matched_classifications.includes("AECOPD_SEVERE_NIV"));
+    assert.ok(copdPkg.disease_drug_alerts.some((a) => a.id === "DXGR_AECOPD_DOXY_CATION_CHELATION"));
+    assert.ok(copdPkg.disease_drug_alerts.some((a) => a.id === "DXGR_AECOPD_OPIOID_BZD_RESP_DEPRESSION"));
+  });
+
+  it("A63: Ola 1A-2 HFpEF vs HFrEF — Shared NT-proBNP activates both, Echo HFpEF unlocks HFpEF while HFrEF awaits LVEF<=40%, obese override & NSAID harm", () => {
+    const exHfpef = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: {
+        orthopnea: "present",
+        elevated_jvp_hepatojugular: "present",
+        atrial_fibrillation_or_cardiometabolic_phenotype: "present",
+      },
+      conceptTests: { nt_probnp: 1600, transthoracic_echocardiogram_hfpef: "positive" },
+      demographics: { age_years: 72, weight_kg: 96, height_cm: 168 },
+      chiefComplaintId: "cc_edema_congestion",
+    });
+    const hfpefRow = exHfpef.active_hypotheses.find((h) => h.disease_id === "heart_failure_preserved_ef")!;
+    const hfrefRow = exHfpef.active_hypotheses.find((h) => h.disease_id === "heart_failure_reduced_ef")!;
+    const hfpefObese = evaluateHypothesisV2(
+      DS.heart_failure_preserved_ef,
+      "outpatient",
+      { nt_probnp: "lt_300" },
+      {
+        findingResults: { orthopnea: "present", atrial_fibrillation_or_cardiometabolic_phenotype: "present" },
+        patientModifiers: { obesity_bmi_ge_30: true },
+      },
+    );
+    const hfpefNsaid = estimateDiseaseRxCoupling(DS.heart_failure_preserved_ef, "outpatient", ["ibuprofen"], [], { cube: DEFAULT_CUBE_V2 });
+    assert.equal(hfpefRow.decision, "RULED_IN_TREAT");
+    assert.notEqual(hfrefRow.decision, "RULED_IN_TREAT");
+    assert.ok(hfrefRow.pascal_badge.missing_definitional_items.includes("lvef_le_40"));
+    assert.notEqual(hfpefObese.decision, "RULED_OUT_EXCLUDE");
+    assert.ok(hfpefRow.criteria_summaries.some((c) => c.criteria_id === "h2fpef_score" && (c.score_interval?.low ?? 0) >= 7.0));
+    assert.ok(hfpefNsaid.alerts.some((a) => a.id === "DXGR_HFPEF_NSAIDS_HARM"));
+  });
+
+  it("A64: Ola 1A-2 Bipolar vs MDD — Prior mania confirms Bipolar & excludes MDD (mutually_exclusive_clusters) + Antidepressant switch & Lithium+NSAID Tier-2", () => {
+    const diffMood = evaluateDifferentialPanel(DEFAULT_CUBE_V2, "depressive_mood_spectrum", "outpatient", {
+      sharedConceptResults: { concept_depressed_mood: "present", concept_suicidal_ideation: "present" },
+      perDiseaseFindings: {
+        bipolar_disorder: { prior_or_current_mania_hypomania: "present", decreased_need_for_sleep_grandiosity: "present" },
+      },
+      perDiseaseTests: { bipolar_disorder: { structured_bipolar_dsm_interview: "positive" } },
+      perDiseaseCriteria: {
+        bipolar_disorder: { lifetime_mania_or_hypomania_criterion: "true", no_substance_or_medical_cause: "true" },
+        major_depressive_disorder: { no_prior_mania_or_organic: "false" },
+      },
+    });
+    const bipRow = diffMood.ranked_hypotheses.find((h) => h.disease_id === "bipolar_disorder")!;
+    const mddRow = diffMood.ranked_hypotheses.find((h) => h.disease_id === "major_depressive_disorder")!;
+    const bipPkg = compileTreatmentLineForPascalRx(
+      DS.bipolar_disorder,
+      "bipolar_acute_and_maintenance",
+      "bipolar_1L_quetiapine_and_lithium",
+      {
+        baselineOrders: [
+          {
+            drug_id: "ibuprofen", daily_dose_mg: 1200, route: "oral", infusion_mode: "bolus",
+            therapy_status: "new_start", days_on_therapy: 2, loading_dose_given: false,
+            indication: "Pain", indication_criticality: 20, relapse_daily_hazard: 0.001,
+          },
+          {
+            drug_id: "venlafaxine", daily_dose_mg: 75, route: "oral", infusion_mode: "bolus",
+            therapy_status: "chronic", days_on_therapy: 30, loading_dose_given: false,
+            indication: "Depression", indication_criticality: 40, relapse_daily_hazard: 0.002,
+          },
+        ],
+        cube: DEFAULT_CUBE_V2,
+      },
+    );
+    assert.equal(bipRow.decision, "RULED_IN_TREAT");
+    assert.equal(mddRow.decision, "RULED_OUT_EXCLUDE");
+    assert.equal(mddRow.reason_code, "DEFINITIONAL_EXCLUSION");
+    assert.ok((bipRow.competitive_probability ?? 0) > (mddRow.competitive_probability ?? 0) * 3.0);
+    assert.ok(bipPkg.disease_drug_alerts.some((a) => a.id === "DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH"));
+    assert.ok(bipPkg.disease_drug_alerts.some((a) => a.id === "GR_CLASS_LITHIUM_NSAID_TOXICITY" && a.resolution_tier === "atc_class_fallback"));
+  });
+
+  it("A65: Ola 1A Full Closure — 15/15 L4 diseases (D3-E1-Rx2), 45+ vignettes & 3 mutually_exclusive_clusters panels verified", () => {
+    assert.equal(Object.keys(DS).length, 15);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 45);
+    for (const sid of ["acute_focal_neurologic_deficit", "acute_heart_failure_phenotype", "depressive_mood_spectrum"]) {
+      assert.ok((DEFAULT_CUBE_V2.syndromes[sid]?.mutually_exclusive_clusters.length ?? 0) >= 1);
+    }
   });
 });
 

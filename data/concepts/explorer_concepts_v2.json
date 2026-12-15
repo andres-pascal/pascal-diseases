@@ -1,5 +1,5 @@
 {
-  "concepts_version": "2.2.0-canonical",
+  "concepts_version": "2.4.0-canonical",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -9,7 +9,9 @@
       "subtitle_es": "Evalúa causas respiratorias, tromboembólicas y cardiológicas agudas, detectando coexistencia.",
       "focus_disease_ids": [
         "community_acquired_pneumonia",
+        "copd_acute_exacerbation",
         "heart_failure_reduced_ef",
+        "heart_failure_preserved_ef",
         "pulmonary_embolism",
         "acute_coronary_syndrome",
         "invasive_pulmonary_aspergillosis"
@@ -45,7 +47,8 @@
       "label_es": "Edema / aumento de peso / ortopnea",
       "subtitle_es": "Focaliza congestión sistémica/pulmonar, signos hemodinámicos y péptidos natriuréticos.",
       "focus_disease_ids": [
-        "heart_failure_reduced_ef"
+        "heart_failure_reduced_ef",
+        "heart_failure_preserved_ef"
       ],
       "focus_domains": ["cardiovascular", "respiratorio", "laboratorio_y_biomarcadores", "imagenes"]
     },
@@ -55,6 +58,8 @@
       "subtitle_es": "Prioriza carril STAT neurológico (glucemia minuto 0), estatus epiléptico, meningitis bacteriana, sepsis y CAD.",
       "focus_disease_ids": [
         "convulsive_status_epilepticus",
+        "acute_ischemic_stroke",
+        "intracerebral_hemorrhage",
         "acute_bacterial_meningitis",
         "sepsis_septic_shock",
         "diabetic_ketoacidosis",
@@ -63,11 +68,24 @@
       "focus_domains": ["neurologico", "infeccioso", "endocrino_metabolico", "respiratorio", "escalas_y_neurofisiologia", "imagenes"]
     },
     {
+      "complaint_id": "cc_headache_focal_neuro",
+      "label_es": "Déficit neurológico focal agudo / Código ACV / cefalea súbita",
+      "subtitle_es": "Prioriza Código ACV (glucemia minuto 0 + TC craneal <=20 min), diferenciación isquemia vs hemorragia intracerebral y exclusión de meningitis.",
+      "focus_disease_ids": [
+        "acute_ischemic_stroke",
+        "intracerebral_hemorrhage",
+        "acute_bacterial_meningitis",
+        "convulsive_status_epilepticus"
+      ],
+      "focus_domains": ["neurologico", "infeccioso", "imagenes", "laboratorio_y_biomarcadores"]
+    },
+    {
       "complaint_id": "cc_mood_suicidal",
       "label_es": "Ánimo deprimido / anhedonia / riesgo suicida",
-      "subtitle_es": "Prioriza anamnesis afectiva, tamizaje de riesgo suicida y exclusión de antecedente bipolar.",
+      "subtitle_es": "Prioriza anamnesis afectiva, tamizaje de riesgo suicida y diferenciación obligatoria entre depresión unipolar y trastorno bipolar.",
       "focus_disease_ids": [
-        "major_depressive_disorder"
+        "major_depressive_disorder",
+        "bipolar_disorder"
       ],
       "focus_domains": ["psiquiatrico", "escalas_y_neurofisiologia"]
     },
@@ -368,6 +386,197 @@
       "replaces_native_keys": [],
       "disease_targets": {},
       "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_focal_neuro_weakness",
+      "label_es": "Hemiparesia o caída súbita unilateral de brazo/pierna (FAST / Cincinnati)",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "neurological",
+      "exam_technique": "neuro_focal",
+      "domain": "neurologico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "50582007",
+      "matches_native_finding_ids": ["sudden_unilateral_arm_leg_weakness"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_facial_droop",
+      "label_es": "Asimetría facial central aguda (paresia facial inferior unilateral)",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "neurological",
+      "exam_technique": "neuro_focal",
+      "domain": "neurologico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0010628",
+      "snomed_ct": "398979000",
+      "matches_native_finding_ids": ["acute_facial_droop"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_speech_deficit",
+      "label_es": "Afasia o disartria aguda de instalación súbita",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "neurological",
+      "exam_technique": "neuro_focal",
+      "domain": "neurologico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002381",
+      "snomed_ct": "87486003",
+      "matches_native_finding_ids": ["acute_aphasia_or_dysarthria"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_orthopnea",
+      "label_es": "Ortopnea (disnea en decúbito que alivia al incorporarse)",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012764",
+      "snomed_ct": "62744007",
+      "matches_native_finding_ids": ["orthopnea"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_paroxysmal_nocturnal_dyspnea",
+      "label_es": "Disnea paroxística nocturna (despertar súbito con ahogo)",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031161",
+      "snomed_ct": "55442000",
+      "matches_native_finding_ids": ["paroxysmal_nocturnal_dyspnea"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_elevated_jvp",
+      "label_es": "Ingurgitación yugular (PVY >8 cm H2O) o reflujo hepatoyugular positivo",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "cardiovascular",
+      "exam_technique": "bedside_maneuver",
+      "domain": "cardiovascular",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001053",
+      "snomed_ct": "271653009",
+      "matches_native_finding_ids": ["elevated_jvp_hepatojugular"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_pulmonary_crackles",
+      "label_es": "Estertores crepitantes bilaterales bibasales",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "respiratory",
+      "exam_technique": "auscultation",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030830",
+      "snomed_ct": "48409008",
+      "matches_native_finding_ids": ["pulmonary_crackles"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_peripheral_edema",
+      "label_es": "Edema bimaleolar simétrico con fóvea y aumento rápido de peso (>2 kg en 3 días)",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "palpation",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000969",
+      "snomed_ct": "271809000",
+      "matches_native_finding_ids": ["peripheral_edema_weight_gain"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_depressed_mood",
+      "label_es": "Ánimo deprimido persistente la mayor parte del día (>=2 semanas)",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "psiquiatrico",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000716",
+      "snomed_ct": "366979004",
+      "matches_native_finding_ids": ["depressed_mood_2w"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_suicidal_ideation",
+      "label_es": "Ideación suicida recurrente, plan estructurado o conducta autolesiva",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "history",
+      "exam_technique": "interview",
+      "domain": "psiquiatrico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031589",
+      "snomed_ct": "6471006",
+      "matches_native_finding_ids": ["suicidal_ideation_or_plan"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_psychotic_features",
+      "label_es": "Síntomas psicóticos (delirios/alucinaciones), catatonía o agitación grave",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "mental_status",
+      "exam_technique": "mental_status_exam",
+      "domain": "psiquiatrico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000709",
+      "snomed_ct": "69322001",
+      "matches_native_finding_ids": ["psychotic_features_or_catatonia"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "nt_probnp",
+      "label_es": "NT-proBNP sérico (>=125 pg/mL ambulatorio; >=300 agudo / corte etario)",
+      "kind": "test",
+      "semiology_layer": "diagnostic_test",
+      "exam_system": "diagnostic_test",
+      "exam_technique": "diagnostic_test",
+      "domain": "laboratorio_y_biomarcadores",
+      "is_red_flag": false,
+      "loinc_code": "33762-6",
+      "matches_native_test_ids": ["nt_probnp"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
     }
   ],
   "concept_aliases": {
@@ -379,7 +588,18 @@
     "acute_confusion": "concept_acute_confusion",
     "hyperglycemia_ge_200": "concept_hyperglycemia_ge_200",
     "pleuritic_chest_pain": "concept_pleuritic_chest_pain",
-    "hemoptysis": "concept_hemoptysis"
+    "hemoptysis": "concept_hemoptysis",
+    "sudden_unilateral_arm_leg_weakness": "concept_focal_neuro_weakness",
+    "acute_facial_droop": "concept_facial_droop",
+    "acute_aphasia_or_dysarthria": "concept_speech_deficit",
+    "orthopnea": "concept_orthopnea",
+    "paroxysmal_nocturnal_dyspnea": "concept_paroxysmal_nocturnal_dyspnea",
+    "elevated_jvp_hepatojugular": "concept_elevated_jvp",
+    "pulmonary_crackles": "concept_pulmonary_crackles",
+    "peripheral_edema_weight_gain": "concept_peripheral_edema",
+    "depressed_mood_2w": "concept_depressed_mood",
+    "suicidal_ideation_or_plan": "concept_suicidal_ideation",
+    "psychotic_features_or_catatonia": "concept_psychotic_features"
   },
   "concept_relations": {
     "implies": [
@@ -419,7 +639,16 @@
     "unresponsive_coma_post_motor": "neurological",
     "lateral_tongue_biting_cyanosis": "neurological",
     "airway_hypoxia_autonomic_instability": "abcde_general",
-    "psychotic_features_or_catatonia": "mental_status"
+    "psychotic_features_or_catatonia": "mental_status",
+    "concept_focal_neuro_weakness": "neurological",
+    "concept_facial_droop": "neurological",
+    "concept_speech_deficit": "neurological",
+    "sudden_visual_field_cut_or_ataxia": "neurological",
+    "severe_hypertension_sbp_gt_220": "cardiovascular",
+    "diffuse_expiratory_wheezing_prolonged_exp": "respiratory",
+    "accessory_muscle_use_or_hypercapnic_drowsiness": "respiratory",
+    "atrial_fibrillation_or_cardiometabolic_phenotype": "cardiovascular",
+    "pressured_speech_racing_thoughts_impulsivity": "mental_status"
   },
   "exam_technique_overrides": {
     "concept_fever": "vital_measurement",
@@ -451,7 +680,16 @@
     "continuous_gtc_ge_5min": "inspection",
     "unresponsive_coma_post_motor": "neuro_focal",
     "lateral_tongue_biting_cyanosis": "inspection",
-    "psychotic_features_or_catatonia": "mental_status_exam"
+    "psychotic_features_or_catatonia": "mental_status_exam",
+    "concept_focal_neuro_weakness": "neuro_focal",
+    "concept_facial_droop": "neuro_focal",
+    "concept_speech_deficit": "neuro_focal",
+    "sudden_visual_field_cut_or_ataxia": "neuro_focal",
+    "severe_hypertension_sbp_gt_220": "vital_measurement",
+    "diffuse_expiratory_wheezing_prolonged_exp": "auscultation",
+    "accessory_muscle_use_or_hypercapnic_drowsiness": "inspection",
+    "atrial_fibrillation_or_cardiometabolic_phenotype": "auscultation",
+    "pressured_speech_racing_thoughts_impulsivity": "mental_status_exam"
   },
   "colloquial_synonyms_es": {
     "concept_hypoxemia": ["desaturacion", "baja saturacion", "spo2", "falta de oxigeno", "cianosis"],
@@ -511,7 +749,23 @@
     "bal_galactomannan": ["lba", "lavado broncoalveolar", "galactomanano", "aspergillus"],
     "serum_galactomannan": ["galactomanano sangre", "gm serico"],
     "phq9_screen": ["phq9", "phq-9", "cuestionario depresion"],
-    "structured_clinical_interview_dsm_icd": ["entrevista dsm", "tamizaje bipolar", "mdq"]
+    "structured_clinical_interview_dsm_icd": ["entrevista dsm", "tamizaje bipolar", "mdq"],
+    "concept_focal_neuro_weakness": ["hemiparesia", "paralisis brazo", "debilidad mitad cuerpo", "acv", "stroke", "fast", "cincinnati"],
+    "concept_facial_droop": ["boca torcida", "paralisis facial", "asimetria facial", "acv"],
+    "concept_speech_deficit": ["afasia", "disartria", "habla arrastrada", "no puede hablar", "acv"],
+    "severe_thunderclap_headache_vomiting_ich": ["cefalea explosiva", "dolor cabeza intenso", "vomitos", "hemorragia cerebral", "hic"],
+    "severe_hypertension_sbp_gt_220": ["presion muy alta", "crisis hipertensiva", "pas 220", "hipertension severa"],
+    "ct_head_noncontrast_stroke": ["tc cerebro", "tomografia craneo", "tac sin contraste", "acv"],
+    "ct_head_noncontrast_ich": ["tc cerebro", "hematoma cerebral", "hemorragia intracerebral", "tac craneo"],
+    "diffuse_expiratory_wheezing_prolonged_exp": ["sibilancias", "silbido pecho", "broncoespasmo", "epoc"],
+    "worsening_dyspnea_and_sputum_purulence": ["epoc exacerbado", "esputo purulento", "flema verde", "catarro epoc"],
+    "abg_hypercapnia_respiratory_acidosis": ["gasometria arterial", "eag", "paco2", "hipercapnia", "vni", "bipap"],
+    "transthoracic_echocardiogram_hfpef": ["ecocardiograma diastolico", "fevi preservada", "icfep", "h2fpef"],
+    "prior_or_current_mania_hypomania": ["mania", "hipomania", "euforia", "bipolar", "antecedente bipolar"],
+    "decreased_need_for_sleep_grandiosity": ["no duerme", "grandiosidad", "hiperenergia", "mania"],
+    "pressured_speech_racing_thoughts_impulsivity": ["verborrea", "habla rapido", "gastos impulsivos", "fuga de ideas", "mania"],
+    "mdq_bipolar_screen": ["mdq", "tamizaje bipolar", "cuestionario bipolar"],
+    "structured_bipolar_dsm_interview": ["entrevista bipolar", "dsm bipolar", "informante familiar"]
   },
   "modality_bundles": [
     {
@@ -522,7 +776,30 @@
       "invasiveness": "non_invasive",
       "disease_targets": {
         "community_acquired_pneumonia": "lung_ultrasound_consolidation",
-        "heart_failure_reduced_ef": "lung_ultrasound_b_lines"
+        "heart_failure_reduced_ef": "lung_ultrasound_b_lines",
+        "heart_failure_preserved_ef": "lung_ultrasound_b_lines_hfpef"
+      }
+    },
+    {
+      "bundle_id": "bundle_ct_head_noncontrast",
+      "label_es": "TC craneal sin contraste STAT <=20 min (diferencia ACV isquémico vs Hemorragia Intracerebral)",
+      "domain": "imagenes",
+      "turnaround_hours": 0.35,
+      "invasiveness": "non_invasive",
+      "disease_targets": {
+        "acute_ischemic_stroke": "ct_head_noncontrast_stroke",
+        "intracerebral_hemorrhage": "ct_head_noncontrast_ich"
+      }
+    },
+    {
+      "bundle_id": "bundle_structured_mood_dsm_interview",
+      "label_es": "Entrevista clínica estructurada DSM-5-TR / CIE-11 (TDM unipolar + tamizaje vital de manía/bipolaridad)",
+      "domain": "escalas_y_neurofisiologia",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "disease_targets": {
+        "major_depressive_disorder": "structured_clinical_interview_dsm_icd",
+        "bipolar_disorder": "structured_bipolar_dsm_interview"
       }
     },
     {
