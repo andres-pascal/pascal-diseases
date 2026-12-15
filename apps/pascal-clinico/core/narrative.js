@@ -10,7 +10,7 @@ function isWordChar(ch) {
     return ch !== undefined && /[a-z0-9]/.test(ch);
 }
 const PRE_NEGATION_RE = /\b(?:sin(?:\s+antecedentes?\s+de|\s+evidencia\s+de|\s+signos?\s+de|\s+historia\s+de)?|niega|negando|suspendio|no\s+(?:presenta|refiere|tiene|muestra|evidencia|se\s+evidencia|se\s+observa|impresiona|reporta|registra|cursa\s+con|hay|toma|recibe|usa|consume)|ausencia\s+de|libre\s+de|negativ[oa]\s+para|descarta(?:do|da)?|excluid[oa]|ni)\b/g;
-const NEGATION_TERMINATOR_RE = /\b(?:pero|aunque|sin\s+embargo|no\s+obstante|salvo|excepto|mientras\s+que|con\s+(?:presencia\s+de|hallazgo\s+de)?|presenta|refiere|evidencia|muestra|asociad[oa]\s+a|acompanad[oa]\s+de|ademas|cursa\s+con|(?<!no\s)toma|(?<!no\s)recibe|(?<!no\s)usa|en\s+tratamiento\s+con)\b/g;
+const NEGATION_TERMINATOR_RE = /\b(?:pero|aunque|sin\s+embargo|no\s+obstante|salvo|excepto|mientras\s+que|con\s+(?:presencia\s+de|hallazgo\s+de)?|presenta|refiere|evidencia|muestra|asociad[oa]\s+a|acompanad[oa]\s+de|ademas|cursa\s+con|toma|recibe|usa|en\s+tratamiento\s+con)\b/g;
 const POST_NEGATION_RE = /^\s*(?:es\s+|esta\s+|son\s+)?(?:ausente|ausentes|negativ[oa]s?|descartad[oa]s?|normal|normales|no\s+presente|no\s+evidenciad[oa])\b/;
 const CLAUSE_BREAK_RE = /[.;:\n!?]/;
 const NARRATIVE_FINDING_RULES = [
@@ -967,7 +967,11 @@ function isSpanNegated(normText, start, end) {
     let lastTermIdx = -1;
     NEGATION_TERMINATOR_RE.lastIndex = 0;
     while((m = NEGATION_TERMINATOR_RE.exec(before)) !== null){
-        lastTermIdx = m.index + m[0].length;
+        const token = m[0];
+        if ((token === "toma" || token === "recibe" || token === "usa") && m.index >= 3 && before.slice(m.index - 3, m.index) === "no ") {
+            continue;
+        }
+        lastTermIdx = m.index + token.length;
     }
     if (lastNegIdx > lastTermIdx && start - (clauseStart + lastNegIdx) <= 75) {
         return true;

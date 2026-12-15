@@ -1979,99 +1979,113 @@ function renderExplorerView() {
   return `
     ${pulseBarHtml}
 
+    <section class="card narrative-hero-card" style="margin-bottom:14px;">
+      <div class="narrative-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:1rem;color:#0f172a;">✍️ Enfermedad Actual</strong>
+            <span class="pill pill-teal">Reconocimiento en tiempo real · 100% Offline</span>
+            ${
+              state.narrativeMatches.length > 0
+                ? `<span class="pill pill-blue">${state.narrativeMatches.length} dato(s) reconocido(s) → ${res.active_hypotheses.length} dx posible(s)</span>`
+                : ""
+            }
+          </div>
+          <div class="small muted" style="margin-top:2px;">
+            Escribí el relato clínico del paciente (síntomas, negaciones, signos vitales, tiempo de evolución, estudios o medicación) y Pascal enlista los posibles diagnósticos al instante.
+          </div>
+        </div>
+        <div class="chip-row">
+          ${Object.entries(NARRATIVE_EXAMPLES)
+            .map(([ek, ex]) => `<button class="chip chip-preset" data-narrative-example="${esc(ek)}">${esc(ex.label)}</button>`)
+            .join("")}
+          ${state.narrativeText ? `<button class="chip" id="btn-clear-narrative">Limpiar relato</button>` : ""}
+          <button class="chip" id="btn-clear-explorer">Nuevo paciente (${totalEntered})</button>
+        </div>
+      </div>
+
+      <textarea
+        id="clinical-narrative-input"
+        class="narrative-textarea"
+        rows="3"
+        placeholder="Escribí aquí la enfermedad actual... Ej: 'Hombre de 72 años, obeso, con fiebre 38.9 °C, SpO2 89%, FR 31, disnea aguda hace 2 días, crepitantes en base derecha y ortopnea; sin rigidez de nuca ni hemoptisis. Toma ibuprofeno y apixabán.'"
+      >${esc(state.narrativeText)}</textarea>
+      ${
+        state.narrativeMatches.length > 0
+          ? `<div class="narrative-chips-wrap">
+              <div class="small muted" style="margin-bottom:5px;font-weight:700;">
+                Palabras clave reconocidas (${state.narrativeMatches.length}) — clic en un hallazgo para invertir +Sí/−No o × para quitar:
+              </div>
+              <div class="narrative-chips">
+                ${state.narrativeMatches
+                  .map((mt) => {
+                    const key = `${mt.kind}:${mt.id}`;
+                    const curVal = mt.kind === "finding" ? state.conceptFindings[mt.id] ?? mt.polarity : mt.value;
+                    const cls =
+                      mt.kind === "finding"
+                        ? curVal === "absent"
+                          ? "nchip nchip-absent"
+                          : "nchip nchip-present"
+                        : mt.kind === "vital"
+                          ? "nchip nchip-vital"
+                          : mt.kind === "test"
+                            ? "nchip nchip-test"
+                            : mt.kind === "drug"
+                              ? "nchip nchip-drug"
+                              : "nchip nchip-meta";
+                    const icon =
+                      mt.kind === "finding"
+                        ? curVal === "absent"
+                          ? "−No"
+                          : "+Sí"
+                        : mt.kind === "vital"
+                          ? "🩺"
+                          : mt.kind === "test"
+                            ? "🧪"
+                            : mt.kind === "drug"
+                              ? "💊"
+                              : mt.kind === "tempo"
+                                ? "⏱"
+                                : "👤";
+                    const shortLbl = mt.label_es.length > 48 ? `${mt.label_es.slice(0, 46)}…` : mt.label_es;
+                    const flipAttr =
+                      mt.kind === "finding"
+                        ? `data-narrative-flip="${esc(mt.id)}" title="Clic para cambiar entre Presente (+Sí) y Ausente (−No) · Detectado en: &quot;${esc(mt.matched_text)}&quot;"`
+                        : `title="Detectado en: &quot;${esc(mt.matched_text)}&quot;"`;
+                    return `
+                      <span class="${cls}">
+                        <button type="button" class="nchip-main" ${flipAttr}>
+                          <span class="nchip-tag">${icon}</span>
+                          <span>${esc(shortLbl)}</span>
+                          <span class="nchip-quote">“${esc(mt.matched_text)}”</span>
+                        </button>
+                        <button type="button" class="nchip-x" data-dismiss-narrative="${esc(key)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar de la evaluación">×</button>
+                      </span>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : state.narrativeText.trim().length >= 8
+            ? `<div class="small muted" style="margin-top:6px;">Todavía sin términos semiológicos reconocidos — probá incluir síntomas, signos, vitales (ej. <code>SpO2 89%</code>, <code>TA 85/50</code>, <code>38.8 °C</code>), tiempos (<code>hace 2 horas</code>) o fármacos.</div>`
+            : `<div class="small muted" style="margin-top:6px;">Reconoce síntomas y signos (incluyendo <strong>negaciones</strong> como <em>“sin fiebre”</em>, <em>“niega rigidez de nuca”</em>, <em>“afebril”</em>), vitales numéricos, curso ALICIA, estudios y medicación basal para <strong>Concomitant Pascal</strong>.</div>`
+      }
+    </section>
+
     <section class="card" style="margin-bottom:14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <p class="section-label" style="margin-bottom:3px;">Modo Explorador Semiológico · Pool Completo PASCAL-Dx v2.1</p>
+          <p class="section-label" style="margin-bottom:3px;">Modo Explorador Semiológico · Pool Completo PASCAL-Dx v2.5</p>
           <div class="small muted">
             <strong>${esc(SETTING_LABELS[state.setting])}</strong> · Motivo: <strong>${esc(activeCc?.label_es ?? "Exploración abierta")}</strong>
             ${state.onsetTempo !== "unknown" ? ` · Curso: <strong>${esc(ONSET_TEMPOS.find((t) => t.tempo_id === state.onsetTempo)?.label_es ?? state.onsetTempo)}</strong>` : ""}
           </div>
         </div>
-        <div class="chip-row">
-          ${EXPLORER_PRESETS.map((p) => `<button class="chip chip-preset" data-preset="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
-          <button class="chip" id="btn-clear-explorer">Nuevo paciente (${totalEntered})</button>
-        </div>
-      </div>
-
-      <div class="narrative-card">
-        <div class="narrative-header">
-          <div>
-            <span class="pill pill-teal">✨ Reconocimiento clínico en tiempo real · 100% Offline</span>
-            <strong style="margin-left:6px;font-size:0.9rem;">Historia natural / Relato del caso</strong>
+        <details>
+          <summary style="font-size:0.8rem;">Casos Demo estructurados (${EXPLORER_PRESETS.length})</summary>
+          <div class="chip-row" style="margin-top:8px;">
+            ${EXPLORER_PRESETS.map((p) => `<button class="chip chip-preset" data-preset="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
           </div>
-          <div class="chip-row">
-            ${Object.entries(NARRATIVE_EXAMPLES)
-              .map(([ek, ex]) => `<button class="chip chip-preset" data-narrative-example="${esc(ek)}">${esc(ex.label)}</button>`)
-              .join("")}
-            ${state.narrativeText ? `<button class="chip" id="btn-clear-narrative">Limpiar relato</button>` : ""}
-          </div>
-        </div>
-        <textarea
-          id="clinical-narrative-input"
-          class="narrative-textarea"
-          rows="3"
-          placeholder="Escribí la historia natural del paciente como en la evolución clínica... Ej: 'Hombre de 72 años, obeso, con fiebre 38.9 °C, SpO2 89%, FR 31, disnea aguda hace 2 días, crepitantes en base derecha y ortopnea; sin rigidez de nuca ni hemoptisis. Toma ibuprofeno y apixabán.'"
-        >${esc(state.narrativeText)}</textarea>
-        ${
-          state.narrativeMatches.length > 0
-            ? `<div class="narrative-chips-wrap">
-                <div class="small muted" style="margin-bottom:5px;font-weight:700;">
-                  Reconocidos automáticamente (${state.narrativeMatches.length}) — clic en un hallazgo para invertir +Sí/−No o × para descartar:
-                </div>
-                <div class="narrative-chips">
-                  ${state.narrativeMatches
-                    .map((mt) => {
-                      const key = `${mt.kind}:${mt.id}`;
-                      const curVal = mt.kind === "finding" ? state.conceptFindings[mt.id] ?? mt.polarity : mt.value;
-                      const cls =
-                        mt.kind === "finding"
-                          ? curVal === "absent"
-                            ? "nchip nchip-absent"
-                            : "nchip nchip-present"
-                          : mt.kind === "vital"
-                            ? "nchip nchip-vital"
-                            : mt.kind === "test"
-                              ? "nchip nchip-test"
-                              : mt.kind === "drug"
-                                ? "nchip nchip-drug"
-                                : "nchip nchip-meta";
-                      const icon =
-                        mt.kind === "finding"
-                          ? curVal === "absent"
-                            ? "−No"
-                            : "+Sí"
-                          : mt.kind === "vital"
-                            ? "🩺"
-                            : mt.kind === "test"
-                              ? "🧪"
-                              : mt.kind === "drug"
-                                ? "💊"
-                                : mt.kind === "tempo"
-                                  ? "⏱"
-                                  : "👤";
-                      const shortLbl = mt.label_es.length > 48 ? `${mt.label_es.slice(0, 46)}…` : mt.label_es;
-                      const flipAttr =
-                        mt.kind === "finding"
-                          ? `data-narrative-flip="${esc(mt.id)}" title="Clic para cambiar entre Presente (+Sí) y Ausente (−No) · Detectado en: &quot;${esc(mt.matched_text)}&quot;"`
-                          : `title="Detectado en: &quot;${esc(mt.matched_text)}&quot;"`;
-                      return `
-                        <span class="${cls}">
-                          <button type="button" class="nchip-main" ${flipAttr}>
-                            <span class="nchip-tag">${icon}</span>
-                            <span>${esc(shortLbl)}</span>
-                            <span class="nchip-quote">“${esc(mt.matched_text)}”</span>
-                          </button>
-                          <button type="button" class="nchip-x" data-dismiss-narrative="${esc(key)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar de la evaluación">×</button>
-                        </span>`;
-                    })
-                    .join("")}
-                </div>
-              </div>`
-            : state.narrativeText.trim().length >= 8
-              ? `<div class="small muted" style="margin-top:6px;">Todavía sin términos semiológicos reconocidos — probá incluir síntomas, signos, vitales (ej. <code>SpO2 89%</code>, <code>TA 85/50</code>, <code>38.8 °C</code>), tiempos (<code>hace 2 horas</code>) o fármacos.</div>`
-              : `<div class="small muted" style="margin-top:6px;">Reconoce síntomas y signos (incluyendo <strong>negaciones</strong> como <em>“sin fiebre”</em>, <em>“niega rigidez de nuca”</em>, <em>“afebril”</em>), signos vitales numéricos, curso ALICIA, estudios y medicación basal para <strong>Concomitant Pascal</strong>.</div>`
-        }
+        </details>
       </div>
 
       <div style="margin-top:10px;">
