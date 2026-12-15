@@ -554,6 +554,8 @@ const state = {
   // Library state
   librarySearch: "",
   libraryChapter: "all",
+  librarySpecialty: "all",
+  libraryPriority: "all", // "all" | "P0_CRITICAL_ER" | "P1_CORE_HOSPITAL_APS"
   selectedDiseaseId: null,
   diseaseSection: "overview",
   selectedScenarioIdx: 0,
@@ -2946,34 +2948,103 @@ function renderLibraryView() {
     return renderDiseaseDetail(selectedDisease);
   }
 
-  const results = queryCube(CUBE, {
+  const specialtyCatalog = MANIFEST_V3?.specialty_catalog ?? [];
+  const d2s = MANIFEST_V3?.disease_to_specialty ?? {};
+  const d2p = MANIFEST_V3?.disease_to_priority ?? {};
+  const specMetaById = new Map(specialtyCatalog.map((s) => [s.specialty_id, s]));
+
+  let results = queryCube(CUBE, {
     chapterCode: state.libraryChapter === "all" ? undefined : state.libraryChapter,
     textQuery: state.librarySearch || undefined,
   });
 
+  if (state.librarySpecialty !== "all") {
+    results = results.filter((d) => d2s[d.id] === state.librarySpecialty);
+  }
+  if (state.libraryPriority !== "all") {
+    results = results.filter((d) => d2p[d.id] === state.libraryPriority);
+  }
+
   const activeChaptersCount = Object.keys(MANIFEST_V3?.chapters ?? {}).length;
   const nosoCov = MANIFEST_V3?.nosology_coverage ?? null;
+  const selectedSpecMeta = state.librarySpecialty !== "all" ? specMetaById.get(state.librarySpecialty) ?? null : null;
+
+  const PRIORITY_LABELS = {
+    P0_CRITICAL_ER: "P0 Urgencias",
+    P1_CORE_HOSPITAL_APS: "P1 Hospital/APS",
+    P2_SPECIALTY_CORE: "P2 Especialidad",
+    P3_RARE_ACTIONABLE: "P3 Poco frecuente",
+  };
 
   return `
     <section class="card">
       <div class="card-title">
-        <span>Biblioteca Clínica · Cubo de Enfermedades CIE-11</span>
+        <span>Biblioteca Clínica · Catálogo por Especialidad y Cubo CIE-11</span>
         <span class="pill pill-teal">${Object.keys(ENGINE_CUBE.diseases).length} fichas L4 · ${activeChaptersCount}/26 cap. CIE-11 · Shards v3</span>
       </div>
       ${
         nosoCov
           ? `<div class="chip-row" style="margin:0 0 10px;">
               <span class="pill pill-blue">Índice Maestro CIE-11: ${nosoCov.l4_verified_count} / ${nosoCov.total_target_entities} (${nosoCov.coverage_pct}%)</span>
-              <span class="pill pill-teal">P0 Críticas/Urgencias: ${nosoCov.p0_verified} / ${nosoCov.p0_total} (${nosoCov.p0_coverage_pct}%)</span>
-              <span class="pill pill-slate">${nosoCov.icd11_chapters_mapped}/26 cap. · ${nosoCov.specialty_tracks_mapped} especialidades mapeadas</span>
+              <span class="pill pill-teal">P0 Urgencias: ${nosoCov.p0_verified} / ${nosoCov.p0_total} (${nosoCov.p0_coverage_pct}%)</span>
+              ${
+                nosoCov.p1_total != null
+                  ? `<span class="pill pill-amber">P1 Hospital/APS: ${nosoCov.p1_verified} / ${nosoCov.p1_total} (${nosoCov.p1_coverage_pct}%)</span>`
+                  : ""
+              }
+              <span class="pill pill-slate">${nosoCov.active_specialties_count ?? specialtyCatalog.filter((s) => s.l4_verified > 0).length}/${nosoCov.specialty_tracks_mapped} especialidades activas</span>
             </div>`
           : ""
       }
       <p class="small muted" style="margin:0 0 10px;">
-        Elegí cualquier enfermedad para consultar síntesis Nivel Pascal Clínico: descripción breve, epidemiología, semiología con LR, tests SSLR, criterios computables, evolución, guías trazables con DOI y posología por líneas enlazada a Concomitant Pascal.
+        Explorá por <strong>especialidad médica</strong> (combinando Urgencias <strong>P0</strong> + Medicina Interna/APS <strong>P1</strong>), capítulo CIE-11 o búsqueda libre. Cada ficha L4 reúne epidemiología, semiología con LR, tests SSLR, criterios, evolución, guías con DOI y posología acoplada a Concomitant Pascal.
       </p>
-      <input id="library-search" class="search-input" type="search" placeholder="Buscar sin tildes por nombre, sinónimo, CIE-11 o CIE-10 (ej. neumonia, depresion)..." value="${esc(state.librarySearch)}" />
+
+      ${
+        specialtyCatalog.length
+          ? `<div style="margin:10px 0 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <span class="small" style="font-weight:700;color:var(--ink);">Catálogo por Especialidad (${specialtyCatalog.length} áreas clínicas · P0 + P1)</span>
+                ${
+                  state.librarySpecialty !== "all"
+                    ? `<button class="btn btn-sm btn-ghost" data-lib-spec="all">Ver todas las especialidades</button>`
+                    : `<span class="small muted">Tocá una especialidad para filtrar y ver su mapa P0+P1</span>`
+                }
+              </div>
+              <div class="spec-grid">
+                ${specialtyCatalog
+                  .map((sp) => {
+                    const isActive = state.librarySpecialty === sp.specialty_id;
+                    const pct = Math.min(100, Math.max(0, Number(sp.p0_p1_coverage_pct ?? 0)));
+                    return `
+                    <button type="button" class="spec-card ${isActive ? "active" : ""} ${sp.l4_verified === 0 ? "spec-empty" : ""}" data-lib-spec="${esc(sp.specialty_id)}">
+                      <div class="spec-card-top">
+                        <span class="spec-name">${esc(sp.name_es)}</span>
+                        <span class="spec-badge ${sp.l4_verified > 0 ? "live" : ""}">${sp.l4_verified} L4</span>
+                      </div>
+                      <div class="spec-counts">
+                        <span>P0: <strong>${sp.p0_verified}/${sp.p0_total}</strong></span>
+                        <span>P1: <strong>${sp.p1_verified}/${sp.p1_total}</strong></span>
+                        <span class="mono">${pct.toFixed(0)}%</span>
+                      </div>
+                      <div class="spec-bar"><div class="spec-bar-fill" style="width:${pct}%;"></div></div>
+                    </button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+
+      <input id="library-search" class="search-input" type="search" placeholder="Buscar sin tildes por nombre, sinónimo, CIE-11 o CIE-10 (ej. neumonia, hipertension, diabetes)..." value="${esc(state.librarySearch)}" />
+
       <div class="chip-row" style="margin-top:10px;">
+        <button class="chip ${state.libraryPriority === "all" ? "active" : ""}" data-lib-prio="all">Todos los niveles</button>
+        <button class="chip ${state.libraryPriority === "P0_CRITICAL_ER" ? "active" : ""}" data-lib-prio="P0_CRITICAL_ER">P0 · Urgencias / Críticas</button>
+        <button class="chip ${state.libraryPriority === "P1_CORE_HOSPITAL_APS" ? "active" : ""}" data-lib-prio="P1_CORE_HOSPITAL_APS">P1 · Hospital / APS Crónicas</button>
+      </div>
+
+      <div class="chip-row" style="margin-top:8px;">
         <button class="chip ${state.libraryChapter === "all" ? "active" : ""}" data-lib-ch="all">Todos los capítulos</button>
         ${CUBE.icd11_chapters_covered
           .map((ch) => `<button class="chip ${state.libraryChapter === ch ? "active" : ""}" data-lib-ch="${esc(ch)}">Cap. ${esc(ch)}</button>`)
@@ -2981,15 +3052,62 @@ function renderLibraryView() {
       </div>
     </section>
 
+    ${
+      selectedSpecMeta
+        ? `<section class="card" style="border-left:4px solid var(--teal);">
+            <div class="card-title">
+              <span>${esc(selectedSpecMeta.name_es)} · Mapa de Especialidad (P0 + P1)</span>
+              <span class="pill pill-teal">${selectedSpecMeta.l4_verified} / ${selectedSpecMeta.p0_p1_total} núcleo A+B (${selectedSpecMeta.p0_p1_coverage_pct}%)</span>
+            </div>
+            <p class="small muted" style="margin:0 0 8px;">${esc(selectedSpecMeta.focus_es)} · Capítulos CIE-11: ${selectedSpecMeta.icd11_chapters.map((c) => `Cap. ${c}`).join(", ")} · Universo total especialidad: ${selectedSpecMeta.total_entities} entidades.</p>
+            <details>
+              <summary class="small" style="cursor:pointer;font-weight:700;color:var(--teal-dark);">Ver próximas entidades planificadas de ${esc(selectedSpecMeta.short_es)} (P0 Urgencias: ${selectedSpecMeta.p0_total - selectedSpecMeta.p0_verified} · P1 Hospital/APS: ${selectedSpecMeta.p1_total - selectedSpecMeta.p1_verified})</summary>
+              <div class="spec-roadmap-cols" style="margin-top:8px;">
+                <div>
+                  <div class="small" style="font-weight:700;margin-bottom:4px;">Próximas P0 Urgencias / Críticas</div>
+                  <div class="chip-row">
+                    ${
+                      (selectedSpecMeta.next_p0_targets ?? []).length
+                        ? selectedSpecMeta.next_p0_targets.map((t) => `<span class="pill pill-slate">${esc(t.name_es)}</span>`).join("")
+                        : `<span class="small muted">Todas las P0 iniciales cubiertas.</span>`
+                    }
+                  </div>
+                </div>
+                <div>
+                  <div class="small" style="font-weight:700;margin-bottom:4px;">Próximas P1 Hospital / APS Crónicas</div>
+                  <div class="chip-row">
+                    ${
+                      (selectedSpecMeta.next_p1_targets ?? []).length
+                        ? selectedSpecMeta.next_p1_targets.map((t) => `<span class="pill pill-slate">${esc(t.name_es)}</span>`).join("")
+                        : `<span class="small muted">Todas las P1 iniciales cubiertas.</span>`
+                    }
+                  </div>
+                </div>
+              </div>
+            </details>
+          </section>`
+        : ""
+    }
+
     <div class="disease-grid">
-      ${results
-        .map((d) => {
-          const mat = auditDiseaseMaturityV2(d, GMAP, null, true, CMAP);
-          const gList = collectDiseaseGuidelines(d);
-          return `
+      ${
+        results.length
+          ? results
+              .map((d) => {
+                const mat = auditDiseaseMaturityV2(d, GMAP, null, true, CMAP);
+                const gList = collectDiseaseGuidelines(d);
+                const spId = d2s[d.id];
+                const spLabel = spId ? specMetaById.get(spId)?.short_es ?? spId : null;
+                const prio = d2p[d.id];
+                const prioLabel = prio ? PRIORITY_LABELS[prio] ?? prio : null;
+                return `
           <article class="disease-card" data-open-disease="${esc(d.id)}" data-open-section="overview">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span class="pill pill-teal mono">${esc(d.taxonomy.icd11.code)}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <span class="pill pill-teal mono">${esc(d.taxonomy.icd11.code)}</span>
+                ${spLabel ? `<span class="pill pill-blue">${esc(spLabel)}</span>` : ""}
+                ${prioLabel ? `<span class="pill ${prio === "P0_CRITICAL_ER" ? "pill-red" : "pill-amber"}">${esc(prioLabel)}</span>` : ""}
+              </div>
               <span class="pill pill-slate">${esc(mat.vector_maturity)}</span>
             </div>
             <h3 style="margin:2px 0;font-size:1.02rem;">${esc(d.name_es)}</h3>
@@ -3000,8 +3118,10 @@ function renderLibraryView() {
               ${gList.slice(0, 2).map((g) => `<span class="pill pill-teal">${esc(g.entry ? `${g.entry.organization} ${g.entry.year}` : g.guideline_id)}</span>`).join("")}
             </div>
           </article>`;
-        })
-        .join("")}
+              })
+              .join("")
+          : `<section class="card" style="grid-column:1/-1;"><p class="small muted" style="margin:0;">Sin fichas L4 coincidentes con este filtro todavía. Probá cambiar el nivel (P0/P1) o explorar el mapa de la especialidad arriba.</p></section>`
+      }
     </div>
   `;
 }
@@ -3414,6 +3534,21 @@ function bindEvents() {
   root.querySelectorAll("[data-lib-ch]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.libraryChapter = btn.dataset.libCh;
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-lib-spec]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.libSpec;
+      state.librarySpecialty = state.librarySpecialty === target && target !== "all" ? "all" : target;
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-lib-prio]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.libraryPriority = btn.dataset.libPrio;
       render();
     });
   });

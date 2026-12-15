@@ -1123,6 +1123,101 @@ summary {
 .nchip-drug { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 .nchip-meta { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
 
+/* Catálogo Clínico por Especialidad (16 Especialidades · P0 + P1) */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.spec-card:hover {
+  border-color: var(--teal);
+  background: #f0fdfa;
+}
+
+.spec-card.active {
+  border-color: var(--teal-dark);
+  background: #ecfdf5;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+}
+
+.spec-card.spec-empty {
+  opacity: 0.78;
+  background: #f8fafc;
+}
+
+.spec-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.spec-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.spec-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.spec-badge.live {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.spec-counts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  gap: 6px;
+}
+
+.spec-bar {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.spec-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d9488, #0284c7);
+}
+
+.spec-roadmap-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
 @media (max-width: 919px) {
   .tri-btn {
     min-height: 42px;

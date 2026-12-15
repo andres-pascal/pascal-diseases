@@ -53,8 +53,43 @@ export interface NosologyCoverageSummary {
   readonly p0_total: number;
   readonly p0_verified: number;
   readonly p0_coverage_pct: number;
+  readonly p1_total?: number;
+  readonly p1_verified?: number;
+  readonly p1_coverage_pct?: number;
+  readonly p0_p1_total?: number;
+  readonly p0_p1_verified?: number;
+  readonly p0_p1_coverage_pct?: number;
   readonly icd11_chapters_mapped: number;
   readonly specialty_tracks_mapped: number;
+  readonly active_specialties_count?: number;
+}
+
+export interface SpecialtyPlannedTarget {
+  readonly id: string;
+  readonly name_es: string;
+  readonly icd11_chapter: string;
+}
+
+export interface SpecialtyCatalogTrackMeta {
+  readonly specialty_id: string;
+  readonly order: number;
+  readonly name_es: string;
+  readonly short_es: string;
+  readonly focus_es: string;
+  readonly icd11_chapters: readonly string[];
+  readonly total_entities: number;
+  readonly l4_verified: number;
+  readonly total_coverage_pct: number;
+  readonly p0_total: number;
+  readonly p0_verified: number;
+  readonly p1_total: number;
+  readonly p1_verified: number;
+  readonly p0_p1_total: number;
+  readonly p0_p1_verified: number;
+  readonly p0_p1_coverage_pct: number;
+  readonly l4_disease_ids: readonly string[];
+  readonly next_p0_targets: readonly SpecialtyPlannedTarget[];
+  readonly next_p1_targets: readonly SpecialtyPlannedTarget[];
 }
 
 export interface ShardManifestV3 {
@@ -68,6 +103,9 @@ export interface ShardManifestV3 {
   readonly full_cube_bytes: number;
   readonly compression_ratio: number;
   readonly nosology_coverage?: NosologyCoverageSummary | null;
+  readonly specialty_catalog?: readonly SpecialtyCatalogTrackMeta[];
+  readonly disease_to_specialty?: Readonly<Record<string, string>>;
+  readonly disease_to_priority?: Readonly<Record<string, string>>;
   readonly chapters: Readonly<Record<string, ShardChapterMeta>>;
   readonly disease_to_chapter: Readonly<Record<string, string>>;
   readonly library_index: readonly LibraryIndexItem[];

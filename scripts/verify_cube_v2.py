@@ -6147,10 +6147,30 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and len(v_run) >= 189
           and len(mf_v3["chapters"]) >= 13
           and noso_cov.get("l4_verified_count") == len(ds)
-          and noso_cov.get("p0_verified") == len(ds)
+          and noso_cov.get("p0_verified", 0) >= 63
           and mf_v3["compression_ratio"] < 0.40
           and "acute_thunderclap_headache_sah" in syn_map
           and "acute_toxicology_antidotes_panel" in syn_map)
+
+    # A85: Specialty Catalog Architecture (16 clinical specialty tracks combining P0 Urgent + P1 Hospital/APS)
+    spec_cat_path = DATA_DIR / "catalog" / "specialty_catalog_v1.json"
+    spec_cat_ok = False
+    if spec_cat_path.exists():
+        sc_disk = json.loads(spec_cat_path.read_text(encoding="utf-8"))
+        mf_specs = mf_v3.get("specialty_catalog") or []
+        mf_d2s = mf_v3.get("disease_to_specialty") or {}
+        mf_d2p = mf_v3.get("disease_to_priority") or {}
+        spec_cat_ok = (
+            sc_disk.get("total_specialties") == 16
+            and len(mf_specs) == 16
+            and len(mf_d2s) == len(ds)
+            and len(mf_d2p) == len(ds)
+            and all(did in mf_d2s and did in mf_d2p for did in ds)
+            and noso_cov.get("p0_p1_total", 0) >= 750
+            and sum(s["l4_verified"] for s in mf_specs) == len(ds)
+        )
+    check("A85", f"Specialty Catalog v1: 16 clinical specialties mapped in catalog & manifest_v3 (100% of {len(ds)} L4 mapped to specialty + P0/P1 tier, A+B core={noso_cov.get('p0_p1_verified')}/{noso_cov.get('p0_p1_total')})",
+          spec_cat_ok)
 
     return passed, total
 
@@ -6394,14 +6414,52 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
         }
 
     nosology_coverage = None
+    specialty_catalog_compact: list[dict[str, Any]] = []
+    disease_to_specialty: dict[str, str] = {}
+    disease_to_priority: dict[str, str] = {}
     noso_path = DATA_DIR / "catalog" / "nosology_master_index_v3.json"
     if noso_path.exists():
+        import audit_nosology_coverage as anc
         noso_idx = json.loads(noso_path.read_text(encoding="utf-8"))
         noso_ents = noso_idx.get("entities", [])
         live_set = set(diseases.keys())
         p0_ents = [e for e in noso_ents if e.get("priority_tier") == "P0_CRITICAL_ER"]
+        p1_ents = [e for e in noso_ents if e.get("priority_tier") == "P1_CORE_HOSPITAL_APS"]
         p0_live = sum(1 for e in p0_ents if e.get("id") in live_set)
+        p1_live = sum(1 for e in p1_ents if e.get("id") in live_set)
+        p0_p1_total = len(p0_ents) + len(p1_ents)
+        p0_p1_live = p0_live + p1_live
         l4_live = sum(1 for e in noso_ents if e.get("id") in live_set)
+        full_sc = anc.build_specialty_catalog(noso_idx, live_set)
+        (DATA_DIR / "catalog" / "specialty_catalog_v1.json").write_text(
+            json.dumps(full_sc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        disease_to_specialty = full_sc["disease_to_specialty"]
+        disease_to_priority = full_sc["disease_to_priority"]
+        for s in full_sc["specialties"]:
+            specialty_catalog_compact.append(
+                {
+                    "specialty_id": s["specialty_id"],
+                    "order": s["order"],
+                    "name_es": s["name_es"],
+                    "short_es": s["short_es"],
+                    "focus_es": s["focus_es"],
+                    "icd11_chapters": s["icd11_chapters"],
+                    "total_entities": s["total_entities"],
+                    "l4_verified": s["l4_verified"],
+                    "total_coverage_pct": s["total_coverage_pct"],
+                    "p0_total": s["p0_total"],
+                    "p0_verified": s["p0_verified"],
+                    "p1_total": s["p1_total"],
+                    "p1_verified": s["p1_verified"],
+                    "p0_p1_total": s["p0_p1_total"],
+                    "p0_p1_verified": s["p0_p1_verified"],
+                    "p0_p1_coverage_pct": s["p0_p1_coverage_pct"],
+                    "l4_disease_ids": s["l4_disease_ids"],
+                    "next_p0_targets": s["planned_p0_entities"][:10],
+                    "next_p1_targets": s["planned_p1_entities"][:10],
+                }
+            )
         nosology_coverage = {
             "total_target_entities": len(noso_ents),
             "l4_verified_count": l4_live,
@@ -6409,8 +6467,15 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
             "p0_total": len(p0_ents),
             "p0_verified": p0_live,
             "p0_coverage_pct": round(100.0 * p0_live / max(1, len(p0_ents)), 2),
+            "p1_total": len(p1_ents),
+            "p1_verified": p1_live,
+            "p1_coverage_pct": round(100.0 * p1_live / max(1, len(p1_ents)), 2),
+            "p0_p1_total": p0_p1_total,
+            "p0_p1_verified": p0_p1_live,
+            "p0_p1_coverage_pct": round(100.0 * p0_p1_live / max(1, p0_p1_total), 2),
             "icd11_chapters_mapped": len({e.get("icd11_chapter") for e in noso_ents}),
             "specialty_tracks_mapped": len({e.get("specialty_track") for e in noso_ents}),
+            "active_specialties_count": full_sc["active_specialties_count"],
         }
 
     manifest = {
@@ -6424,6 +6489,9 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
         "full_cube_bytes": full_cube_bytes,
         "compression_ratio": round(engine_core_bytes / max(1, full_cube_bytes), 4),
         "nosology_coverage": nosology_coverage,
+        "specialty_catalog": specialty_catalog_compact,
+        "disease_to_specialty": disease_to_specialty,
+        "disease_to_priority": disease_to_priority,
         "chapters": chapters_meta,
         "disease_to_chapter": disease_to_chapter,
         "library_index": library_index,

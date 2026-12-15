@@ -2449,4 +2449,23 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(pOp.concept_findings.op_killer_bs_bronchorrhea_bronchospasm_bradycardia, "present");
     assert.equal(pOp.concept_findings.op_dumbels_miosis_salivation_diaphoresis_diarrhea, "present");
   });
+
+  it("A85: Specialty Catalog v1 — 16 clinical specialties mapped in catalog & manifest_v3 (100% L4 specialty + P0/P1 tier parity)", () => {
+    const scPath = path.join(ROOT, "data", "catalog", "specialty_catalog_v1.json");
+    assert.ok(fs.existsSync(scPath), "specialty_catalog_v1.json must exist");
+    const sc = JSON.parse(fs.readFileSync(scPath, "utf-8"));
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.equal(sc.total_specialties, 16);
+    assert.equal(mfRaw.specialty_catalog?.length, 16);
+    const liveIds = Object.keys(DS);
+    assert.equal(Object.keys(mfRaw.disease_to_specialty ?? {}).length, liveIds.length);
+    assert.equal(Object.keys(mfRaw.disease_to_priority ?? {}).length, liveIds.length);
+    for (const did of liveIds) {
+      assert.ok(mfRaw.disease_to_specialty[did], `${did} must have a specialty_track`);
+      assert.ok(mfRaw.disease_to_priority[did], `${did} must have a priority_tier`);
+    }
+    const sumL4 = (mfRaw.specialty_catalog as Array<{ l4_verified: number }>).reduce((acc, s) => acc + s.l4_verified, 0);
+    assert.equal(sumL4, liveIds.length);
+    assert.ok((mfRaw.nosology_coverage?.p0_p1_total ?? 0) >= 750);
+  });
 });
