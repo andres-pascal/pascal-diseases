@@ -9,6 +9,7 @@ export * from "./criteria.js";
 export * from "./concomitant_bridge.js";
 export * from "./cube.js";
 export * from "./narrative.js";
+export * from "./shards.js";
 
 
 //# sourceURL=index.ts

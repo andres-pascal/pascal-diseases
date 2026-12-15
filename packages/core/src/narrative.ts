@@ -325,10 +325,190 @@ function parseLocaleFloat(s: string): number {
   return Number(s.replace(",", "."));
 }
 
+interface CompiledNarrativeLexicon {
+  readonly diseaseCount: number;
+  readonly findingRules: readonly PhraseRule[];
+  readonly dynamicNumTests: readonly {
+    readonly testId: string;
+    readonly labelPrefix: string;
+    readonly unit: string;
+    readonly re: RegExp;
+    readonly min: number;
+    readonly max: number;
+  }[];
+  readonly dynamicQualTests: readonly {
+    readonly testId: string;
+    readonly value: string;
+    readonly label: string;
+    readonly re: RegExp;
+  }[];
+}
+
+const NARRATIVE_LEXICON_CACHE = new WeakMap<DiseaseCubeV2, CompiledNarrativeLexicon>();
+
+const AMBIGUOUS_OMNIBOX_TOKENS = new Set([
+  "temperatura",
+  "spo2",
+  "frio",
+  "cuello",
+  "hombro",
+  "mandibula",
+  "presion",
+  "dolor toracico",
+  "dolor pecho",
+  "infarto",
+  "stroke",
+  "cincinnati",
+  "epoc",
+  "mania",
+  "bipolar",
+  "coma",
+  "shock",
+]);
+
+function compileNarrativeLexicon(
+  cube: DiseaseCubeV2,
+  catalog: readonly ExplorerConceptCatalogEntry[],
+): CompiledNarrativeLexicon {
+  const diseases = cube.diseases ?? {};
+  const dCount = Object.keys(diseases).length;
+  const cached = NARRATIVE_LEXICON_CACHE.get(cube);
+  if (cached && cached.diseaseCount === dCount) return cached;
+
+  // Map native "did:fid" -> canonical concept_id (so disease-declared narrative_phrases_es bind to shared concepts!)
+  const nativeFindingToCid = new Map<string, string>();
+  const nativeTestToCid = new Map<string, string>();
+  for (const c of catalog) {
+    for (const [did, nid] of Object.entries(c.disease_targets)) {
+      if (c.kind === "finding") nativeFindingToCid.set(`${did}:${nid}`, c.concept_id);
+      else nativeTestToCid.set(`${did}:${nid}`, c.concept_id);
+    }
+  }
+
+  const extraPresentByCid = new Map<string, Set<string>>();
+  const extraAbsentByCid = new Map<string, Set<string>>();
+  const addPhrase = (map: Map<string, Set<string>>, cid: string, rawPhrase: string) => {
+    const p = normalizeNarrativeEs(rawPhrase).trim();
+    if (p.length < 4) return;
+    let s = map.get(cid);
+    if (!s) {
+      s = new Set<string>();
+      map.set(cid, s);
+    }
+    s.add(p);
+  };
+
+  // 1. Collect declarative phrases from shared_concepts
+  const ec = cube.explorer_concepts as (DiseaseCubeV2["explorer_concepts"] & {
+    readonly shared_concepts?: ReadonlyArray<{
+      readonly concept_id: string;
+      readonly narrative_phrases_es?: readonly string[];
+      readonly narrative_intrinsic_absent_es?: readonly string[];
+    }>;
+  }) | undefined;
+  for (const sc of ec?.shared_concepts ?? []) {
+    for (const p of sc.narrative_phrases_es ?? []) addPhrase(extraPresentByCid, sc.concept_id, p);
+    for (const p of sc.narrative_intrinsic_absent_es ?? []) addPhrase(extraAbsentByCid, sc.concept_id, p);
+  }
+
+  // 2. Collect declarative phrases & test extractors from ALL diseases in cube (zero-code scaling to N=2,500+!)
+  const dynamicNumTests: Array<{
+    testId: string;
+    labelPrefix: string;
+    unit: string;
+    re: RegExp;
+    min: number;
+    max: number;
+  }> = [];
+  const dynamicQualTests: Array<{
+    testId: string;
+    value: string;
+    label: string;
+    re: RegExp;
+  }> = [];
+
+  for (const did of Object.keys(diseases).sort()) {
+    const d = diseases[did];
+    for (const f of d.signs_and_symptoms ?? []) {
+      const cid = nativeFindingToCid.get(`${did}:${f.id}`) ?? f.id;
+      for (const p of f.narrative_phrases_es ?? []) addPhrase(extraPresentByCid, cid, p);
+      for (const p of f.narrative_intrinsic_absent_es ?? []) addPhrase(extraAbsentByCid, cid, p);
+    }
+    for (const t of d.hypothesis_validation_tests ?? []) {
+      const cid = nativeTestToCid.get(`${did}:${t.id}`) ?? t.id;
+      for (const nr of t.narrative_numeric_prefixes ?? []) {
+        try {
+          dynamicNumTests.push({
+            testId: cid,
+            labelPrefix: nr.label_es,
+            unit: nr.unit ?? "",
+            re: new RegExp(`\\b(?:${nr.prefix_re})\\s*(?:de|:|=|en)?\\s*(\\d+(?:[.,]\\d+)?)\\b`, "i"),
+            min: nr.min,
+            max: nr.max,
+          });
+        } catch {
+          // Ignore malformed regex safely
+        }
+      }
+      for (const qr of t.narrative_qualitative_rules ?? []) {
+        const cleanPhrases = (qr.phrases ?? []).map((p) => normalizeNarrativeEs(p).trim()).filter((p) => p.length >= 4);
+        if (cleanPhrases.length > 0) {
+          dynamicQualTests.push({
+            testId: cid,
+            value: qr.value,
+            label: qr.label_es,
+            re: new RegExp(`\\b(?:${cleanPhrases.map(escapeRegex).join("|")})\\b`, "i"),
+          });
+        }
+      }
+    }
+  }
+
+  // 3. Safe fallback from multi-word colloquial_synonyms_es for new concepts without explicit base rule
+  const baseCoveredCids = new Set(NARRATIVE_FINDING_RULES.map((r) => r.conceptId));
+  for (const c of catalog) {
+    if (c.kind !== "finding" || baseCoveredCids.has(c.concept_id)) continue;
+    for (const syn of c.synonyms_es ?? []) {
+      const p = normalizeNarrativeEs(syn).trim();
+      if (p.length >= 6 && !AMBIGUOUS_OMNIBOX_TOKENS.has(p)) {
+        addPhrase(extraPresentByCid, c.concept_id, p);
+      }
+    }
+  }
+
+  const mergedRules: PhraseRule[] = [
+    ...NARRATIVE_FINDING_RULES.map((r) => ({
+      ...r,
+      phrases: r.phrases.map((p) => normalizeNarrativeEs(p).trim()).filter(Boolean),
+    })),
+  ];
+  for (const [cid, pset] of extraPresentByCid.entries()) {
+    mergedRules.push({ conceptId: cid, phrases: Array.from(pset) });
+  }
+  for (const [cid, aset] of extraAbsentByCid.entries()) {
+    mergedRules.push({
+      conceptId: cid,
+      phrases: Array.from(aset),
+      intrinsicPolarity: "absent",
+      allowNegation: false,
+    });
+  }
+
+  const compiled: CompiledNarrativeLexicon = {
+    diseaseCount: dCount,
+    findingRules: mergedRules,
+    dynamicNumTests,
+    dynamicQualTests,
+  };
+  NARRATIVE_LEXICON_CACHE.set(cube, compiled);
+  return compiled;
+}
+
 /**
  * Deterministic, 100% offline Spanish clinical narrative parser.
  * Extracts findings (with NegEx polarity), continuous vitals, demographics, ALICIA tempo,
  * modifiers, tests, and baseline PASCAL-Rx drugs in <1 ms.
+ * Automatically compiles declarative `narrative_phrases_es` from every disease in the cube (N=15..2,500+).
  */
 export function parseClinicalNarrative(
   rawText: string,
@@ -344,6 +524,7 @@ export function parseClinicalNarrative(
   const catById = compiledIndex
     ? compiledIndex.catById
     : new Map<string, ExplorerConceptCatalogEntry>(catalog.map((c) => [c.concept_id, c]));
+  const lexicon = compileNarrativeLexicon(cube, catalog);
 
   const conceptFindings: Record<string, FindingObservationState> = {};
   const conceptTests: Record<string, TestResultInput> = {};
@@ -683,8 +864,8 @@ export function parseClinicalNarrative(
     { testId: "crp_or_procalcitonin", labelPrefix: "PCR", unit: " mg/L", re: /\b(?:pcr|proteina\s+c\s+reactiva)\s*(?:de|:|=|en)?\s*(\d+(?:[.,]\d+)?)\b/i, min: 0, max: 1000 },
   ];
 
-  for (const nt of numTestExtractors) {
-    if (!catById.has(nt.testId)) continue;
+  for (const nt of [...numTestExtractors, ...lexicon.dynamicNumTests]) {
+    if (!catById.has(nt.testId) || nt.testId in conceptTests) continue;
     const nm = nt.re.exec(norm);
     if (nm) {
       const val = parseLocaleFloat(nm[1]);
@@ -778,7 +959,7 @@ export function parseClinicalNarrative(
     },
   ];
 
-  for (const qt of qualTestRules) {
+  for (const qt of [...qualTestRules, ...lexicon.dynamicQualTests]) {
     if (!catById.has(qt.testId) || qt.testId in conceptTests) continue;
     const qm = qt.re.exec(norm);
     if (qm) {
@@ -874,16 +1055,15 @@ export function parseClinicalNarrative(
   }
 
   const candidates: CandidateSpan[] = [];
-  for (const rule of NARRATIVE_FINDING_RULES) {
+  for (const rule of lexicon.findingRules) {
     if (!catById.has(rule.conceptId)) continue;
-    for (const phrase of rule.phrases) {
-      const pNorm = normalizeNarrativeEs(phrase);
+    for (const pNorm of rule.phrases) {
       if (!pNorm) continue;
-      const re = new RegExp(escapeRegex(pNorm), "g");
-      let fm: RegExpExecArray | null;
-      while ((fm = re.exec(norm)) !== null) {
-        const s = fm.index;
-        const e = s + fm[0].length;
+      let pos = 0;
+      while ((pos = norm.indexOf(pNorm, pos)) !== -1) {
+        const s = pos;
+        const e = s + pNorm.length;
+        pos = s + 1;
         if (isWordChar(norm[s - 1]) || isWordChar(norm[e])) continue;
         if (overlaps(s, e)) continue;
         let polarity: FindingObservationState = rule.intrinsicPolarity ?? "present";

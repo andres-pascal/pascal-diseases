@@ -15,16 +15,44 @@ const ROOT = path.resolve(HERE, "..");
 const SRC_DIR = path.join(ROOT, "packages", "core", "src");
 const DIST_DIR = path.join(ROOT, "packages", "core", "dist");
 const APP_CORE_DIR = path.join(ROOT, "apps", "pascal-clinico", "core");
+const SHARDS_SRC_DIR = path.join(ROOT, "data", "shards");
+const APP_SHARDS_DIR = path.join(ROOT, "apps", "pascal-clinico", "data", "shards");
 
 fs.mkdirSync(DIST_DIR, { recursive: true });
 fs.mkdirSync(APP_CORE_DIR, { recursive: true });
 
-// 1. Emit cube_seed_v2.js (universal ESM without requiring import attributes in older WebViews)
+// 1. Emit minified cube_seed_v2.js (~40% smaller payload, universal ESM for WebViews/Safari)
 const cubeJsonPath = path.join(SRC_DIR, "cube_seed_v2.json");
-const cubeJsonRaw = fs.readFileSync(cubeJsonPath, "utf-8").trim();
-const cubeJsContent = `// Auto-generated from packages/core/src/cube_seed_v2.json\nconst cube = ${cubeJsonRaw};\nexport default cube;\n`;
+const cubeJsonMin = JSON.stringify(JSON.parse(fs.readFileSync(cubeJsonPath, "utf-8")));
+const cubeJsContent = `// Auto-generated minified from packages/core/src/cube_seed_v2.json\nconst cube = ${cubeJsonMin};\nexport default cube;\n`;
 fs.writeFileSync(path.join(DIST_DIR, "cube_seed_v2.js"), cubeJsContent, "utf-8");
 fs.writeFileSync(path.join(APP_CORE_DIR, "cube_seed_v2.js"), cubeJsContent, "utf-8");
+
+// 1b. Sync ICD-11 Chapter Shards & Compact Engine Core v3 into apps/pascal-clinico/data/shards/
+let syncedShards = 0;
+if (fs.existsSync(SHARDS_SRC_DIR)) {
+  fs.mkdirSync(APP_SHARDS_DIR, { recursive: true });
+  for (const oldF of fs.readdirSync(APP_SHARDS_DIR)) {
+    if (oldF.endsWith(".json")) fs.unlinkSync(path.join(APP_SHARDS_DIR, oldF));
+  }
+  for (const f of fs.readdirSync(SHARDS_SRC_DIR).filter((x) => x.endsWith(".json")).sort()) {
+    fs.copyFileSync(path.join(SHARDS_SRC_DIR, f), path.join(APP_SHARDS_DIR, f));
+    syncedShards += 1;
+  }
+  // Emit ESM engine_core_v3.js & manifest_v3.js for zero-fetch offline hydration
+  const ecPath = path.join(SHARDS_SRC_DIR, "engine_core_v3.json");
+  const mfPath = path.join(SHARDS_SRC_DIR, "manifest_v3.json");
+  if (fs.existsSync(ecPath)) {
+    const ecJs = `// Auto-generated from data/shards/engine_core_v3.json\nconst engineCore = ${fs.readFileSync(ecPath, "utf-8").trim()};\nexport default engineCore;\n`;
+    fs.writeFileSync(path.join(DIST_DIR, "engine_core_v3.js"), ecJs, "utf-8");
+    fs.writeFileSync(path.join(APP_CORE_DIR, "engine_core_v3.js"), ecJs, "utf-8");
+  }
+  if (fs.existsSync(mfPath)) {
+    const mfJs = `// Auto-generated from data/shards/manifest_v3.json\nconst manifest = ${fs.readFileSync(mfPath, "utf-8").trim()};\nexport default manifest;\n`;
+    fs.writeFileSync(path.join(DIST_DIR, "manifest_v3.js"), mfJs, "utf-8");
+    fs.writeFileSync(path.join(APP_CORE_DIR, "manifest_v3.js"), mfJs, "utf-8");
+  }
+}
 
 // 2. Strip TypeScript types from every .ts file and rewrite relative imports to .js
 const files = fs.readdirSync(SRC_DIR).filter((f) => f.endsWith(".ts")).sort();
@@ -49,4 +77,4 @@ for (const file of files) {
   emitted += 1;
 }
 
-console.log(`Built @pascal-dx/core ESM (${emitted} modules + cube_seed_v2.js) -> packages/core/dist/ & apps/pascal-clinico/core/`);
+console.log(`Built @pascal-dx/core ESM (${emitted} modules + minified cube_seed_v2.js + ${syncedShards} shard files) -> packages/core/dist/ & apps/pascal-clinico/core/`);

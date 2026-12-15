@@ -420,6 +420,8 @@ export interface ClinicalFinding {
   readonly evidence_origin?: EvidenceOrigin;
   readonly source_ref?: string;
   readonly spectrum_overrides?: readonly SpectrumOverrideSpec[];
+  readonly narrative_phrases_es?: readonly string[];
+  readonly narrative_intrinsic_absent_es?: readonly string[];
   readonly clinical_pearl?: string;
 }
 
@@ -509,6 +511,18 @@ export interface HypothesisTestSpec {
   readonly limitations_and_pitfalls?: string;
   readonly guideline_refs?: readonly string[];
   readonly feeds_pascal_rx_labs?: readonly PascalRxLabField[];
+  readonly narrative_numeric_prefixes?: readonly {
+    readonly label_es: string;
+    readonly unit?: string;
+    readonly prefix_re: string;
+    readonly min: number;
+    readonly max: number;
+  }[];
+  readonly narrative_qualitative_rules?: readonly {
+    readonly value: string;
+    readonly label_es: string;
+    readonly phrases: readonly string[];
+  }[];
 }
 
 export type NumCompareOp = "<" | "<=" | ">" | ">=" | "==";
@@ -896,6 +910,8 @@ export interface SharedExplorerConceptSpec {
   readonly replaces_native_keys?: readonly string[];
   readonly disease_targets: Readonly<Record<string, string>>;
   readonly target_propagation?: Readonly<Record<string, "bidirectional" | "present_only">>;
+  readonly narrative_phrases_es?: readonly string[];
+  readonly narrative_intrinsic_absent_es?: readonly string[];
 }
 
 export interface ConceptRelationsSpec {
@@ -1279,6 +1295,7 @@ export interface VectorialMaturityReport {
   readonly tier_matches_declared: boolean;
   readonly validation_error_count: number;
   readonly rx_linked_drug_count: number;
+  readonly rx_tier2_covered_drug_count?: number;
   readonly rx_total_drug_count: number;
 }
 

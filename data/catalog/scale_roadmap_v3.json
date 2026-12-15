@@ -1,0 +1,60 @@
+{
+  "roadmap_version": "3.0.0",
+  "last_updated": "2026-12-15",
+  "goal_es": "Escalar el Cubo PASCAL Clínico desde las 15 fichas L4 actuales hasta cubrir toda la nosología clínica tratada en medicina actual (26 capítulos CIE-11 OMS), conservando rigor L4 (D3-E1-Rx2, DOIs/PMIDs verificados, paridad Python<->TS 0.0 y arquitectura particionada offline).",
+  "architecture": {
+    "engine_core": "data/shards/engine_core_v3.json (motor inferencial compacto sin prosa editorial; paridad 0.0 con cubo completo)",
+    "chapter_shards": "data/shards/ch01.json .. ch26.json (carga diferida por capítulo CIE-11 con caché Service Worker)",
+    "narrative_parser": "100% guiado por datos (`narrative_phrases_es`, `narrative_numeric_prefixes`, `narrative_qualitative_rules`)",
+    "rx_safety_tiers": "Tier-1 Monografías PK PASCAL-Rx v2.1 + Tier-2 Matriz ATC-7 Esencial OMS v1.2.0"
+  },
+  "waves": [
+    {
+      "wave_id": "OLA_1A",
+      "status": "completed",
+      "target_l4_count": 15,
+      "focus_es": "Núcleo vital de Guardia/Internación/APS: NAC, IC-FEr, Sepsis, IAM/SCA, TEP, Meningitis, TDM, Aspergilosis, Estatus Epiléptico, CAD, ACV Isquémico, HIC, Exacerbación EPOC, IC-FEp, Trastorno Bipolar",
+      "chapters_touched": ["01", "05", "06", "08", "11", "12"]
+    },
+    {
+      "wave_id": "OLA_1B",
+      "status": "in_progress",
+      "target_l4_count": 25,
+      "focus_es": "Top-10 urgencias/internación de alto impacto: Pielonefritis Aguda, Hemorragia Digestiva Alta, Fibrilación Auricular Aguda, Crisis Asmática Grave, Pancreatitis Aguda, Apendicitis Aguda, Celulitis/Infección Necrotizante de Partes Blandas, TVP, Emergencia Hipertensiva, Lesión Renal Aguda (AKI)",
+      "chapters_touched": ["01", "11", "12", "13", "14", "16", "21"],
+      "planned_disease_ids": [
+        "acute_pyelonephritis",
+        "upper_gi_bleeding",
+        "acute_atrial_fibrillation",
+        "acute_severe_asthma",
+        "acute_pancreatitis",
+        "acute_appendicitis",
+        "cellulitis_necrotizing_ssti",
+        "deep_vein_thrombosis",
+        "hypertensive_emergency",
+        "acute_kidney_injury"
+      ]
+    },
+    {
+      "wave_id": "OLA_2",
+      "status": "planned",
+      "target_l4_count": 50,
+      "focus_es": "Completar Top-50 de urgencias, clínica médica, infectología y obstetricia crítica: Colecistitis/Colangitis, Obstrucción Intestinal, Peritonitis Bacteriana Espontánea, Encefalopatía Hepática, Síndrome Hepatorrenal, Endocarditis Infecciosa, Pericarditis/Taponamiento, Disección Aórtica, Neumotórax a Tensión, Dengue Grave, Malaria, Tuberculosis Pulmonar, VIH/Infecciones Oportunistas, Preeclampsia/Eclampsia, Embarazo Ectópico, Hemorragia Posparto, Crisis Tirotóxica, Coma Mixedematoso, Crisis Suprarrenal, Hipoglucemia Grave, Estado Hiperosmolar (EHH), Anafilaxia, Intoxicación por Paracetamol/Opioides/Organofosforados, Artritis Séptica, Hemorragia Subaracnoidea",
+      "chapters_touched": ["01", "04", "05", "08", "11", "12", "13", "15", "16", "18", "22"]
+    },
+    {
+      "wave_id": "OLA_3",
+      "status": "planned",
+      "target_l4_count": 150,
+      "focus_es": "Medicina Interna completa, Crónicas prevalentes (DM2, HTA esencial, Dislipidemia, ERC, Cirrosis, AR, LES, Vasculitis, Gota, Hipotiroidismo, Osteoporosis), Hematología/Oncología (Anemias, Neutropenia Febril, Lisis Tumoral, Mieloma, Leucemias), Psiquiatría (Esquizofrenia, TAG, TOC, TEPT, Delirium, Abstinencia Alcohólica), Pediatría esencial (Bronquiolitis, Crup, OMA, Kawasaki, Meningitis pediátrica)",
+      "chapters_touched": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]
+    },
+    {
+      "wave_id": "OLA_4_FULL_NOSOLOGY",
+      "status": "planned",
+      "target_l4_count": 1500,
+      "focus_es": "Cobertura sistemática de los 26 capítulos CIE-11 OMS (incluyendo oftalmología, ORL, dermatología, gineco-obstetricia, enfermedades raras Orphanet/MONDO con guías curadas y trazabilidad clínica institucional)",
+      "chapters_touched": ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26"]
+    }
+  ]
+}

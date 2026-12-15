@@ -18,24 +18,34 @@ import {
   buildExplorerConceptCatalog,
   compileCubeIndex,
   compileTreatmentLineForPascalRx,
+  createShardedCubeStore,
   evaluateDiagnosticCriteria,
   evaluateExplorerPool,
   parseClinicalNarrative,
   queryCube,
 } from "./core/index.js";
+import ENGINE_CORE_V3 from "./core/engine_core_v3.js";
+import MANIFEST_V3 from "./core/manifest_v3.js";
 import { renderPascalMascotSvg } from "./pascal_mascot.js";
 
 const CUBE = DEFAULT_CUBE_V2;
-const COMPILED_INDEX = compileCubeIndex(CUBE);
+const ENGINE_CUBE = ENGINE_CORE_V3;
+const SHARD_STORE = createShardedCubeStore({
+  engineCore: ENGINE_CORE_V3,
+  manifest: MANIFEST_V3,
+  fallbackFullCube: DEFAULT_CUBE_V2,
+  shardBaseUrl: "./data/shards",
+});
+const COMPILED_INDEX = compileCubeIndex(ENGINE_CUBE);
 const CATALOG = COMPILED_INDEX.catalog;
 const CATALOG_BY_ID = COMPILED_INDEX.catById;
-const CHIEF_COMPLAINTS = CUBE.explorer_concepts?.chief_complaints ?? [];
-const ONSET_TEMPOS = CUBE.explorer_concepts?.onset_tempo_strata ?? [];
-const MODALITY_BUNDLES = CUBE.explorer_concepts?.modality_bundles ?? [];
+const CHIEF_COMPLAINTS = ENGINE_CUBE.explorer_concepts?.chief_complaints ?? [];
+const ONSET_TEMPOS = ENGINE_CUBE.explorer_concepts?.onset_tempo_strata ?? [];
+const MODALITY_BUNDLES = ENGINE_CUBE.explorer_concepts?.modality_bundles ?? [];
 const BUNDLE_BY_ID = new Map(MODALITY_BUNDLES.map((b) => [b.bundle_id, b]));
-const GMAP = CUBE.guidelines_registry.guidelines;
-const CMAP = CUBE.citations_registry?.citations ?? {};
-const REGIONAL_OVERLAYS = CUBE.regional_overlays ?? {};
+const GMAP = { ...(CUBE.guidelines_registry?.guidelines ?? {}) };
+const CMAP = { ...(CUBE.citations_registry?.citations ?? {}) };
+const REGIONAL_OVERLAYS = ENGINE_CUBE.regional_overlays ?? {};
 
 const CONCOMITANT_PASCAL_BASE_URL = "https://drugsconcomitant.com/";
 const CURRENT_REFERENCE_YEAR = 2026;
@@ -396,7 +406,7 @@ let narrativeDebounceTimer = null;
 
 function syncNarrativeToState(rawText) {
   state.narrativeText = rawText;
-  const parsed = parseClinicalNarrative(rawText, CUBE, COMPILED_INDEX);
+  const parsed = parseClinicalNarrative(rawText, ENGINE_CUBE, COMPILED_INDEX);
   const owned = state.narrativeOwned;
   const dismissed = state.narrativeDismissed;
 
@@ -632,7 +642,7 @@ function switchTab(nextTab) {
 function openDiseaseSheet(diseaseId, section = "overview") {
   state.selectedDiseaseId = diseaseId;
   state.diseaseSection = section;
-  const d = CUBE.diseases[diseaseId];
+  const d = SHARD_STORE.getDiseaseImmediate(diseaseId);
   const schemes = d?.treatment_schemes ?? [];
   const matchingIdx = schemes.findIndex((s) => (s.care_settings ?? []).includes(state.setting));
   state.selectedScenarioIdx = matchingIdx >= 0 ? matchingIdx : 0;
@@ -640,6 +650,12 @@ function openDiseaseSheet(diseaseId, section = "overview") {
   if (state.demographics.weight_kg && state.demographics.weight_kg >= 20) {
     state.patientWeightKg = state.demographics.weight_kg;
   }
+  // Pre-warm ICD-11 chapter shard asynchronously (for scaled 100..2,500+ offline catalog)
+  SHARD_STORE.getFullDisease(diseaseId).then((hydrated) => {
+    if (hydrated && state.tab === "library" && state.selectedDiseaseId === diseaseId && !d?.evolution && hydrated.evolution) {
+      render();
+    }
+  });
   switchTab("library");
 }
 
@@ -1835,7 +1851,7 @@ function renderExplorerStepPanel(res) {
 
 function renderExplorerView() {
   const t0 = performance.now();
-  const res = evaluateExplorerPool(CUBE, state.setting, {
+  const res = evaluateExplorerPool(ENGINE_CUBE, state.setting, {
     conceptFindings: state.conceptFindings,
     conceptTests: state.conceptTests,
     patientModifiers: state.patientModifiers,
@@ -2890,8 +2906,9 @@ function renderDiseaseDetail(disease) {
 }
 
 function renderLibraryView() {
-  if (state.selectedDiseaseId && CUBE.diseases[state.selectedDiseaseId]) {
-    return renderDiseaseDetail(CUBE.diseases[state.selectedDiseaseId]);
+  const selectedDisease = state.selectedDiseaseId ? SHARD_STORE.getDiseaseImmediate(state.selectedDiseaseId) : null;
+  if (selectedDisease) {
+    return renderDiseaseDetail(selectedDisease);
   }
 
   const results = queryCube(CUBE, {
@@ -2899,11 +2916,13 @@ function renderLibraryView() {
     textQuery: state.librarySearch || undefined,
   });
 
+  const activeChaptersCount = Object.keys(MANIFEST_V3?.chapters ?? {}).length;
+
   return `
     <section class="card">
       <div class="card-title">
         <span>Biblioteca Clínica · Cubo de Enfermedades CIE-11</span>
-        <span class="pill pill-teal">${Object.keys(CUBE.diseases).length} pilotos L4 · 26 cap. CIE-11</span>
+        <span class="pill pill-teal">${Object.keys(ENGINE_CUBE.diseases).length} fichas L4 · ${activeChaptersCount}/26 cap. CIE-11 · Shards v3</span>
       </div>
       <p class="small muted" style="margin:0 0 10px;">
         Elegí cualquier enfermedad para consultar síntesis Nivel Pascal Clínico: descripción breve, epidemiología, semiología con LR, tests SSLR, criterios computables, evolución, guías trazables con DOI y posología por líneas enlazada a Concomitant Pascal.

@@ -992,6 +992,131 @@ function isSpanNegated(normText, start, end) {
 function parseLocaleFloat(s) {
     return Number(s.replace(",", "."));
 }
+const NARRATIVE_LEXICON_CACHE = new WeakMap();
+const AMBIGUOUS_OMNIBOX_TOKENS = new Set([
+    "temperatura",
+    "spo2",
+    "frio",
+    "cuello",
+    "hombro",
+    "mandibula",
+    "presion",
+    "dolor toracico",
+    "dolor pecho",
+    "infarto",
+    "stroke",
+    "cincinnati",
+    "epoc",
+    "mania",
+    "bipolar",
+    "coma",
+    "shock"
+]);
+function compileNarrativeLexicon(cube, catalog) {
+    const diseases = cube.diseases ?? {};
+    const dCount = Object.keys(diseases).length;
+    const cached = NARRATIVE_LEXICON_CACHE.get(cube);
+    if (cached && cached.diseaseCount === dCount) return cached;
+    const nativeFindingToCid = new Map();
+    const nativeTestToCid = new Map();
+    for (const c of catalog){
+        for (const [did, nid] of Object.entries(c.disease_targets)){
+            if (c.kind === "finding") nativeFindingToCid.set(`${did}:${nid}`, c.concept_id);
+            else nativeTestToCid.set(`${did}:${nid}`, c.concept_id);
+        }
+    }
+    const extraPresentByCid = new Map();
+    const extraAbsentByCid = new Map();
+    const addPhrase = (map, cid, rawPhrase)=>{
+        const p = normalizeNarrativeEs(rawPhrase).trim();
+        if (p.length < 4) return;
+        let s = map.get(cid);
+        if (!s) {
+            s = new Set();
+            map.set(cid, s);
+        }
+        s.add(p);
+    };
+    const ec = cube.explorer_concepts;
+    for (const sc of ec?.shared_concepts ?? []){
+        for (const p of sc.narrative_phrases_es ?? [])addPhrase(extraPresentByCid, sc.concept_id, p);
+        for (const p of sc.narrative_intrinsic_absent_es ?? [])addPhrase(extraAbsentByCid, sc.concept_id, p);
+    }
+    const dynamicNumTests = [];
+    const dynamicQualTests = [];
+    for (const did of Object.keys(diseases).sort()){
+        const d = diseases[did];
+        for (const f of d.signs_and_symptoms ?? []){
+            const cid = nativeFindingToCid.get(`${did}:${f.id}`) ?? f.id;
+            for (const p of f.narrative_phrases_es ?? [])addPhrase(extraPresentByCid, cid, p);
+            for (const p of f.narrative_intrinsic_absent_es ?? [])addPhrase(extraAbsentByCid, cid, p);
+        }
+        for (const t of d.hypothesis_validation_tests ?? []){
+            const cid = nativeTestToCid.get(`${did}:${t.id}`) ?? t.id;
+            for (const nr of t.narrative_numeric_prefixes ?? []){
+                try {
+                    dynamicNumTests.push({
+                        testId: cid,
+                        labelPrefix: nr.label_es,
+                        unit: nr.unit ?? "",
+                        re: new RegExp(`\\b(?:${nr.prefix_re})\\s*(?:de|:|=|en)?\\s*(\\d+(?:[.,]\\d+)?)\\b`, "i"),
+                        min: nr.min,
+                        max: nr.max
+                    });
+                } catch  {}
+            }
+            for (const qr of t.narrative_qualitative_rules ?? []){
+                const cleanPhrases = (qr.phrases ?? []).map((p)=>normalizeNarrativeEs(p).trim()).filter((p)=>p.length >= 4);
+                if (cleanPhrases.length > 0) {
+                    dynamicQualTests.push({
+                        testId: cid,
+                        value: qr.value,
+                        label: qr.label_es,
+                        re: new RegExp(`\\b(?:${cleanPhrases.map(escapeRegex).join("|")})\\b`, "i")
+                    });
+                }
+            }
+        }
+    }
+    const baseCoveredCids = new Set(NARRATIVE_FINDING_RULES.map((r)=>r.conceptId));
+    for (const c of catalog){
+        if (c.kind !== "finding" || baseCoveredCids.has(c.concept_id)) continue;
+        for (const syn of c.synonyms_es ?? []){
+            const p = normalizeNarrativeEs(syn).trim();
+            if (p.length >= 6 && !AMBIGUOUS_OMNIBOX_TOKENS.has(p)) {
+                addPhrase(extraPresentByCid, c.concept_id, p);
+            }
+        }
+    }
+    const mergedRules = [
+        ...NARRATIVE_FINDING_RULES.map((r)=>({
+                ...r,
+                phrases: r.phrases.map((p)=>normalizeNarrativeEs(p).trim()).filter(Boolean)
+            }))
+    ];
+    for (const [cid, pset] of extraPresentByCid.entries()){
+        mergedRules.push({
+            conceptId: cid,
+            phrases: Array.from(pset)
+        });
+    }
+    for (const [cid, aset] of extraAbsentByCid.entries()){
+        mergedRules.push({
+            conceptId: cid,
+            phrases: Array.from(aset),
+            intrinsicPolarity: "absent",
+            allowNegation: false
+        });
+    }
+    const compiled = {
+        diseaseCount: dCount,
+        findingRules: mergedRules,
+        dynamicNumTests,
+        dynamicQualTests
+    };
+    NARRATIVE_LEXICON_CACHE.set(cube, compiled);
+    return compiled;
+}
 export function parseClinicalNarrative(rawText, cube, compiledIndex) {
     const text = String(rawText ?? "");
     const norm = normalizeNarrativeEs(text);
@@ -1000,6 +1125,7 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
             c.concept_id,
             c
         ]));
+    const lexicon = compileNarrativeLexicon(cube, catalog);
     const conceptFindings = {};
     const conceptTests = {};
     const bedsideVitals = {};
@@ -1379,8 +1505,11 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
             max: 1000
         }
     ];
-    for (const nt of numTestExtractors){
-        if (!catById.has(nt.testId)) continue;
+    for (const nt of [
+        ...numTestExtractors,
+        ...lexicon.dynamicNumTests
+    ]){
+        if (!catById.has(nt.testId) || nt.testId in conceptTests) continue;
         const nm = nt.re.exec(norm);
         if (nm) {
             const val = parseLocaleFloat(nm[1]);
@@ -1485,7 +1614,10 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
             re: /\b(?:angio[\s-]?tc\s+(?:pulmonar\s+)?positiva|defecto\s+de\s+relleno\s+en\s+arteria\s+pulmonar)\b/i
         }
     ];
-    for (const qt of qualTestRules){
+    for (const qt of [
+        ...qualTestRules,
+        ...lexicon.dynamicQualTests
+    ]){
         if (!catById.has(qt.testId) || qt.testId in conceptTests) continue;
         const qm = qt.re.exec(norm);
         if (qm) {
@@ -1565,16 +1697,15 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
         }
     }
     const candidates = [];
-    for (const rule of NARRATIVE_FINDING_RULES){
+    for (const rule of lexicon.findingRules){
         if (!catById.has(rule.conceptId)) continue;
-        for (const phrase of rule.phrases){
-            const pNorm = normalizeNarrativeEs(phrase);
+        for (const pNorm of rule.phrases){
             if (!pNorm) continue;
-            const re = new RegExp(escapeRegex(pNorm), "g");
-            let fm;
-            while((fm = re.exec(norm)) !== null){
-                const s = fm.index;
-                const e = s + fm[0].length;
+            let pos = 0;
+            while((pos = norm.indexOf(pNorm, pos)) !== -1){
+                const s = pos;
+                const e = s + pNorm.length;
+                pos = s + 1;
                 if (isWordChar(norm[s - 1]) || isWordChar(norm[e])) continue;
                 if (overlaps(s, e)) continue;
                 let polarity = rule.intrinsicPolarity ?? "present";

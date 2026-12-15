@@ -104,6 +104,7 @@ VIGNETTES_PATH = DATA_DIR / "vignettes" / "pilot_vignettes_v2.json"
 REGIONAL_OVERLAYS_DIR = DATA_DIR / "regional_overlays"
 CUBE_SEED_V2_PATH = DATA_DIR / "cube_seed_v2.json"
 CORE_BUNDLED_CUBE_V2_PATH = REPO_ROOT / "packages" / "core" / "src" / "cube_seed_v2.json"
+SHARDS_DIR = DATA_DIR / "shards"
 GOLDEN_V2_PATH = DATA_DIR / "golden_vectors_v2.json"
 SIBLING_PASCAL_RX_KB_PATH = Path(r"D:\pascaldrugsapproach\data\kb_seed_v2.json")
 
@@ -4381,12 +4382,17 @@ def audit_disease_maturity_v2(
     has_e1 = bool(evo.get("natural_history_untreated") and evo.get("expected_course_treated") and len(evo.get("response_milestones", [])) >= 2 and len(evo.get("complications", [])) >= 2)
     e_level = "E1" if has_e1 else "E0"
 
-    # Axis Rx (Therapeutics & PASCAL Concomitant)
+    # Axis Rx (Therapeutics & PASCAL Concomitant: Tier-1 PK monograph OR verified Tier-2 ATC-7 class coverage)
     schemes = disease.get("treatment_schemes") or []
     all_drugs = [dr for sc in schemes for ln in sc.get("lines", []) for dr in ln.get("regimen_drugs", [])]
     linked_drugs = [dr for dr in all_drugs if dr["pascal_concomitant_link"]["link_status"] == "linked_verified"]
+    tier2_covered = [
+        dr for dr in all_drugs
+        if dr["pascal_concomitant_link"]["link_status"] == "linked_verified"
+        or len(infer_tags_from_atc(dr.get("atc"))) > 0
+    ]
     has_rx1 = len(schemes) >= 1 and sum(len(sc["lines"]) for sc in schemes) >= 2 and len(all_drugs) >= 1
-    has_rx2 = has_rx1 and len(linked_drugs) >= 1 and len(disease.get("drug_disease_guardrails", [])) >= 1
+    has_rx2 = has_rx1 and (len(linked_drugs) >= 1 or len(tier2_covered) >= 1) and len(disease.get("drug_disease_guardrails", [])) >= 1
     rx_level = "Rx2" if has_rx2 else ("Rx1" if has_rx1 else "Rx0")
 
     if d_level == "D3" and e_level == "E1" and rx_level == "Rx2" and has_golden_parity:
@@ -4412,6 +4418,7 @@ def audit_disease_maturity_v2(
         "tier_matches_declared": tier == disease["declared_maturity_tier"],
         "validation_error_count": len(val_errors),
         "rx_linked_drug_count": len(linked_drugs),
+        "rx_tier2_covered_drug_count": len(tier2_covered),
         "rx_total_drug_count": len(all_drugs),
     }
 
@@ -4657,7 +4664,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     gmap = cube["guidelines_registry"]["guidelines"]
     cmap = (cube.get("citations_registry") or {}).get("citations")
     passed = 0
-    total = 65
+    total = 68
 
     def check(code: str, desc: str, cond: bool) -> None:
         nonlocal passed
@@ -5541,12 +5548,404 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         sid in syn_map and len(syn_map[sid].get("mutually_exclusive_clusters") or []) >= 1
         for sid in ("acute_focal_neurologic_deficit", "acute_heart_failure_phenotype", "depressive_mood_spectrum")
     )
-    check("A65", f"Ola 1A Full Closure: {len(ds)}/15 L4 diseases (D3-E1-Rx2), {len(v_run)}/45 declarative vignettes & 3 mutually_exclusive_clusters panels verified",
-          len(ds) == 15
+    check("A65", f"Ola 1A Full Closure: {len(ds)} (>=15) L4 diseases (D3-E1-Rx2), {len(v_run)} (>=45) declarative vignettes & 3 mutually_exclusive_clusters panels verified",
+          len(ds) >= 15
           and len(v_run) >= 45
           and me_clusters_ok)
 
+    # A66: Base de Escala v3 — Declarative Narrative Fields Preserved Through Validation & Engine-Core Stripping
+    synth_narr = copy.deepcopy(ds["acute_ischemic_stroke"])
+    synth_narr["id"] = "synth_acute_cholecystitis"
+    synth_narr["signs_and_symptoms"][0]["narrative_phrases_es"] = ["signo de murphy positivo", "dolor en hipocondrio derecho"]
+    synth_narr["signs_and_symptoms"][0]["narrative_intrinsic_absent_es"] = ["murphy negativo"]
+    synth_narr["hypothesis_validation_tests"][0]["narrative_numeric_prefixes"] = [
+        {"label_es": "Lipasa", "unit": " U/L", "prefix_re": "lipasa", "min": 5, "max": 20000}
+    ]
+    synth_narr["hypothesis_validation_tests"][0]["narrative_qualitative_rules"] = [
+        {"value": "positive", "label_es": "Eco vesicular positiva", "phrases": ["litiasis vesicular con pared engrosada"]}
+    ]
+    synth_narr["editorial_governance"]["clinical_payload_sha256"] = compute_clinical_payload_sha256(synth_narr)
+    stripped_narr = strip_disease_for_engine_core(synth_narr)
+    check("A66", "Scale v3 Declarative Narrative: validator & engine-core stripper preserve narrative_phrases_es, intrinsic_absent & dynamic test extractors",
+          len(validate_disease_entry_v2(synth_narr, gmap, pascal_rx_kb, cmap)) == 0
+          and stripped_narr["signs_and_symptoms"][0].get("narrative_phrases_es") == ["signo de murphy positivo", "dolor en hipocondrio derecho"]
+          and stripped_narr["signs_and_symptoms"][0].get("narrative_intrinsic_absent_es") == ["murphy negativo"]
+          and len(stripped_narr["hypothesis_validation_tests"][0].get("narrative_numeric_prefixes") or []) == 1
+          and len(stripped_narr["hypothesis_validation_tests"][0].get("narrative_qualitative_rules") or []) == 1)
+
+    # A67: Base de Escala v3 — Zero-Drift Engine-Core Sharding Parity (<1e-12 & identical SHA-256 + <45% payload + full shard reconstruction)
+    ec_path = SHARDS_DIR / "engine_core_v3.json"
+    mf_path = SHARDS_DIR / "manifest_v3.json"
+    ec_cube = json.loads(ec_path.read_text(encoding="utf-8"))
+    mf_v3 = json.loads(mf_path.read_text(encoding="utf-8"))
+    ex_full_s = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"concept_hypoxemia": "present", "orthopnea": "present", "focal_crackles_or_consolidation": "present"},
+        concept_tests={"nt_probnp": 2400},
+        bedside_vitals={"temp_c": 38.7, "rr_bpm": 28, "spo2_pct": 89},
+        demographics={"age_years": 74},
+        baseline_drug_ids=["ibuprofen", "rifampin"],
+    )
+    ex_core_s = evaluate_explorer_pool(
+        ec_cube, "emergency",
+        concept_findings={"concept_hypoxemia": "present", "orthopnea": "present", "focal_crackles_or_consolidation": "present"},
+        concept_tests={"nt_probnp": 2400},
+        bedside_vitals={"temp_c": 38.7, "rr_bpm": 28, "spo2_pct": 89},
+        demographics={"age_years": 74},
+        baseline_drug_ids=["ibuprofen", "rifampin"],
+    )
+    reconstructed_ids: set[str] = set()
+    for ch_code, ch_meta in mf_v3["chapters"].items():
+        ch_data = json.loads((SHARDS_DIR / ch_meta["file"]).read_text(encoding="utf-8"))
+        for did, d_obj in ch_data["diseases"].items():
+            assert d_obj["evolution"]["prognosis"] == ds[did]["evolution"]["prognosis"]
+            reconstructed_ids.add(did)
+    max_shard_drift = max(
+        abs(a["posterior_mid"] - b["posterior_mid"])
+        for a, b in zip(ex_full_s["active_hypotheses"], ex_core_s["active_hypotheses"])
+    )
+    check("A67", f"Scale v3 Sharding Parity: engine_core_v3 ({mf_v3['compression_ratio']*100:.1f}% size) matches full cube with 0.0 drift, identical SHA-256 & {len(reconstructed_ids)}/{len(ds)} shards reconstructed",
+          mf_v3["compression_ratio"] < 0.45
+          and max_shard_drift < 1e-12
+          and ex_full_s["audit_envelope"]["output_sha256_prefix"] == ex_core_s["audit_envelope"]["output_sha256_prefix"]
+          and reconstructed_ids == set(ds.keys()))
+
+    # A68: Base de Escala v3 — Tier-2 WHO Essential ATC Rx2 Maturity & New Class Guardrails (0 Tier-1 drugs -> still D3-E1-Rx2!)
+    synth_asthma = copy.deepcopy(ds["copd_acute_exacerbation"])
+    synth_asthma["id"] = "synth_tier2_asthma"
+    # Keep 2 clinical lines with ONLY Tier-2 WHO Essential ATC drugs (salbutamol R03AC02, prednisone H02AB07, ipratropium R03BB01, MgSO4 B05XA05 — 0 Tier-1 linked drugs)
+    base_l0 = synth_asthma["treatment_schemes"][0]["lines"][0]
+    base_l1 = synth_asthma["treatment_schemes"][0]["lines"][1]
+    d_tpl = base_l0["regimen_drugs"][0]
+    synth_asthma["treatment_schemes"] = [{
+        **synth_asthma["treatment_schemes"][0],
+        "lines": [
+            {
+                **base_l0,
+                "regimen_drugs": [
+                    {
+                        **d_tpl,
+                        "drug_name_es": "Salbutamol",
+                        "inn_en": "salbutamol",
+                        "rxcui": "435",
+                        "atc": ["R03AC02"],
+                        "pascal_concomitant_link": {
+                            **d_tpl["pascal_concomitant_link"],
+                            "link_status": "pending_rx_monograph",
+                            "pascal_rx_drug_id": None,
+                        },
+                    },
+                    {
+                        **base_l0["regimen_drugs"][1],
+                        "drug_name_es": "Prednisona",
+                        "inn_en": "prednisone",
+                        "rxcui": "8640",
+                        "atc": ["H02AB07"],
+                        "pascal_concomitant_link": {
+                            **base_l0["regimen_drugs"][1]["pascal_concomitant_link"],
+                            "link_status": "pending_rx_monograph",
+                            "pascal_rx_drug_id": None,
+                        },
+                    },
+                ],
+            },
+            {
+                **base_l1,
+                "regimen_drugs": [
+                    {
+                        **d_tpl,
+                        "drug_name_es": "Bromuro de ipratropio",
+                        "inn_en": "ipratropium",
+                        "rxcui": "7213",
+                        "atc": ["R03BB01"],
+                        "pascal_concomitant_link": {
+                            **d_tpl["pascal_concomitant_link"],
+                            "link_status": "pending_rx_monograph",
+                            "pascal_rx_drug_id": None,
+                        },
+                    },
+                ],
+            },
+        ],
+    }]
+    synth_asthma["editorial_governance"]["clinical_payload_sha256"] = compute_clinical_payload_sha256(synth_asthma)
+    mat_t2 = audit_disease_maturity_v2(synth_asthma, gmap, pascal_rx_kb, True, cmap)
+    pkg_t2_bb = compile_treatment_line_for_pascal_rx_py(
+        synth_asthma,
+        synth_asthma["treatment_schemes"][0]["scenario_id"],
+        synth_asthma["treatment_schemes"][0]["lines"][0]["line_id"],
+        baseline_orders=[{
+            "drug_id": "propranolol", "atc": ["C07AA05"], "daily_dose_mg": 80.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 180,
+            "loading_dose_given": False, "indication": "Migraine", "indication_criticality": 30, "relapse_daily_hazard": 0.002,
+        }],
+        cube=cube,
+    )
+    check("A68", "Scale v3 Tier-2 WHO Essential ATC: 0 Tier-1 drugs + 2 ATC-7 drugs reaches D3-E1-Rx2 transparently & fires GR_CLASS_NONSEL_BB_BETA2_ANTAGONISM",
+          mat_t2["vector_maturity"] == "D3-E1-Rx2"
+          and mat_t2["computed_tier"] == "L4_PASCAL_CLINICO_VERIFIED"
+          and mat_t2["rx_linked_drug_count"] == 0
+          and mat_t2["rx_tier2_covered_drug_count"] >= 2
+          and any(a["id"] == "GR_CLASS_NONSEL_BB_BETA2_ANTAGONISM" and a["resolution_tier"] == "atc_class_fallback" for a in pkg_t2_bb["disease_drug_alerts"]))
+
     return passed, total
+
+
+def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
+    """
+    Mirrors packages/core/src/shards.ts `stripDiseaseForEngineCore`: removes heavy editorial/library prose
+    while keeping 100% of fields needed for exact 0.0-drift inference, criteria prefill, narrative parsing,
+    and Tier-1/Tier-2 ATC Rx coupling.
+    """
+    tax = d["taxonomy"]
+    compact_findings: list[dict[str, Any]] = []
+    for f in d.get("signs_and_symptoms", []):
+        fc = {k: v for k, v in f.items() if k not in ("clinical_pearl", "source_ref")}
+        compact_findings.append(fc)
+
+    compact_tests: list[dict[str, Any]] = []
+    for t in d.get("hypothesis_validation_tests", []):
+        tc = {
+            k: v
+            for k, v in t.items()
+            if k not in ("hypothesis_purpose", "expected_findings", "limitations_and_pitfalls", "source_ref", "guideline_refs")
+        }
+        compact_tests.append(tc)
+
+    compact_criteria: list[dict[str, Any]] = []
+    for c in d.get("diagnostic_criteria", []):
+        cc = {k: v for k, v in c.items() if k not in ("summary", "source_guideline_ref")}
+        compact_criteria.append(cc)
+
+    compact_schemes: list[dict[str, Any]] = []
+    for sc in d.get("treatment_schemes", []):
+        compact_lines: list[dict[str, Any]] = []
+        for ln in sc.get("lines", []):
+            compact_drugs: list[dict[str, Any]] = []
+            for dr in ln.get("regimen_drugs", []):
+                pcl = dr.get("pascal_concomitant_link", {})
+                compact_drugs.append({
+                    "drug_name_es": dr["drug_name_es"],
+                    "inn_en": dr["inn_en"],
+                    "rxcui": dr["rxcui"],
+                    "atc": dr["atc"],
+                    "role_in_regimen": dr.get("role_in_regimen", "primary"),
+                    "pascal_concomitant_link": {
+                        "link_status": pcl.get("link_status"),
+                        "pascal_rx_drug_id": pcl.get("pascal_rx_drug_id"),
+                        "medication_order_template": pcl.get("medication_order_template"),
+                    },
+                })
+            compact_lines.append({
+                "line_id": ln["line_id"],
+                "line_kind": ln["line_kind"],
+                "line_rank": ln["line_rank"],
+                "line_label": ln["line_label"],
+                "regimen_drugs": compact_drugs,
+            })
+        compact_schemes.append({
+            "scenario_id": sc["scenario_id"],
+            "care_settings": sc["care_settings"],
+            "default_horizon_days": sc.get("default_horizon_days", 7),
+            "lines": compact_lines,
+        })
+
+    out: dict[str, Any] = {
+        "id": d["id"],
+        "name_es": d["name_es"],
+        "name_en": d["name_en"],
+        "declared_maturity_tier": d["declared_maturity_tier"],
+        "diagnostic_paradigm": d["diagnostic_paradigm"],
+        "last_reviewed_at": d["last_reviewed_at"],
+        "taxonomy": {
+            "icd11": {
+                "code": tax["icd11"]["code"],
+                "title_es": tax["icd11"]["title_es"],
+                "chapter_code": tax["icd11"]["chapter_code"],
+                "chapter_name_es": tax["icd11"]["chapter_name_es"],
+            },
+            "synonyms_es": tax.get("synonyms_es", []),
+            "specialties": tax.get("specialties", []),
+            "organ_systems": tax.get("organ_systems", []),
+            "etiology_category": tax["etiology_category"],
+            "temporal_pattern": tax["temporal_pattern"],
+            "is_rare_disease": tax.get("is_rare_disease", False),
+        },
+        "clinical_overview": {
+            "contextos_atencion": d.get("clinical_overview", {}).get("contextos_atencion", []),
+        },
+        "signs_and_symptoms": compact_findings,
+        "diagnostic_thresholds": {
+            "test_threshold": d["diagnostic_thresholds"]["test_threshold"],
+            "treat_threshold": d["diagnostic_thresholds"]["treat_threshold"],
+            "is_time_critical_empiric": d["diagnostic_thresholds"]["is_time_critical_empiric"],
+        },
+        "pretest_priors_by_setting": d["pretest_priors_by_setting"],
+        "clinical_loss_profile": d["clinical_loss_profile"],
+        "hypothesis_validation_tests": compact_tests,
+        "diagnostic_criteria": compact_criteria,
+        "treatment_schemes": compact_schemes,
+        "drug_disease_guardrails": d.get("drug_disease_guardrails", []),
+    }
+    if "spectrum_prior_overrides" in d and d["spectrum_prior_overrides"]:
+        out["spectrum_prior_overrides"] = d["spectrum_prior_overrides"]
+    if "definitional_gate" in d and d["definitional_gate"]:
+        out["definitional_gate"] = d["definitional_gate"]
+    if "mandatory_stat_actions" in d and d["mandatory_stat_actions"]:
+        out["mandatory_stat_actions"] = d["mandatory_stat_actions"]
+    return out
+
+
+def build_engine_core_v3(cube: dict[str, Any]) -> dict[str, Any]:
+    compact_diseases = {
+        did: strip_disease_for_engine_core(cube["diseases"][did])
+        for did in sorted(cube.get("diseases", {}).keys())
+    }
+    g_reg = cube.get("guidelines_registry", {})
+    return {
+        "cube_version": cube["cube_version"],
+        "schema_version": cube["schema_version"],
+        "pascal_rx_contract_version": cube["pascal_rx_contract_version"],
+        "last_reviewed_at": cube["last_reviewed_at"],
+        "language": cube["language"],
+        "disclaimer": cube["disclaimer"],
+        "guidelines_registry": {
+            "registry_version": g_reg.get("registry_version", "1.0.0"),
+            "last_updated": g_reg.get("last_updated", cube["last_reviewed_at"]),
+            "guidelines": {},
+        },
+        "rx_contract": cube.get("rx_contract"),
+        "regional_overlays": cube.get("regional_overlays"),
+        "icd11_chapters_covered": cube.get("icd11_chapters_covered", []),
+        "diseases": compact_diseases,
+        "syndromes": cube.get("syndromes", {}),
+        "explorer_concepts": cube.get("explorer_concepts"),
+    }
+
+
+def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[str, Any]:
+    """
+    Exports:
+      - data/shards/engine_core_v3.json (compact inference core, minified)
+      - data/shards/ch<XX>.json (per-chapter full clinical prose shards, minified)
+      - data/shards/manifest_v3.json (chapter inventory + SHA-256 + lightweight library_index)
+    """
+    SHARDS_DIR.mkdir(parents=True, exist_ok=True)
+    # Remove stale chapter shards if chapters changed
+    for old_f in SHARDS_DIR.glob("ch*.json"):
+        old_f.unlink()
+
+    engine_core = build_engine_core_v3(cube)
+    engine_core_str = json.dumps(engine_core, separators=(",", ":"), ensure_ascii=False)
+    engine_core_bytes = len(engine_core_str.encode("utf-8"))
+    engine_core_sha = hashlib.sha256(engine_core_str.encode("utf-8")).hexdigest()[:16]
+    (SHARDS_DIR / "engine_core_v3.json").write_text(engine_core_str, encoding="utf-8")
+
+    diseases = cube.get("diseases", {})
+    all_guidelines = cube.get("guidelines_registry", {}).get("guidelines", {})
+    all_citations = cube.get("citations_registry", {}).get("citations", {})
+
+    by_chapter: dict[str, list[str]] = {}
+    chapter_names: dict[str, str] = {}
+    disease_to_chapter: dict[str, str] = {}
+    library_index: list[dict[str, Any]] = []
+
+    for did in sorted(diseases.keys()):
+        d = diseases[did]
+        icd = d["taxonomy"]["icd11"]
+        ch = icd["chapter_code"]
+        by_chapter.setdefault(ch, []).append(did)
+        chapter_names[ch] = icd["chapter_name_es"]
+        disease_to_chapter[did] = ch
+        library_index.append({
+            "id": d["id"],
+            "name_es": d["name_es"],
+            "name_en": d["name_en"],
+            "icd11_code": icd["code"],
+            "chapter_code": ch,
+            "chapter_name_es": icd["chapter_name_es"],
+            "declared_maturity_tier": d["declared_maturity_tier"],
+            "diagnostic_paradigm": d["diagnostic_paradigm"],
+            "etiology_category": d["taxonomy"]["etiology_category"],
+            "temporal_pattern": d["taxonomy"]["temporal_pattern"],
+            "specialties": d["taxonomy"].get("specialties", []),
+            "synonyms_es": d["taxonomy"].get("synonyms_es", []),
+            "care_settings": d.get("clinical_overview", {}).get("contextos_atencion", []),
+            "summary_es": d.get("clinical_overview", {}).get("resumen_clinico", "")[:220],
+        })
+
+    chapters_meta: dict[str, Any] = {}
+    for ch in sorted(by_chapter.keys()):
+        dids = by_chapter[ch]
+        ch_diseases = {did: diseases[did] for did in dids}
+        # Collect only guidelines/citations referenced in this chapter
+        ref_gids: set[str] = set()
+        ref_cids: set[str] = set()
+        for d in ch_diseases.values():
+            for p in d.get("provenance", []):
+                if p.get("type") == "GUIDELINE" and p.get("id") in all_guidelines:
+                    ref_gids.add(p["id"])
+            for f in d.get("signs_and_symptoms", []):
+                if f.get("source_ref") in all_citations:
+                    ref_cids.add(f["source_ref"])
+            for t in d.get("hypothesis_validation_tests", []):
+                if t.get("source_ref") in all_citations:
+                    ref_cids.add(t["source_ref"])
+                for gid in t.get("guideline_refs", []):
+                    if gid in all_guidelines:
+                        ref_gids.add(gid)
+            for sc in d.get("treatment_schemes", []):
+                for ln in sc.get("lines", []):
+                    for gr in ln.get("guideline_recommendations", []):
+                        if gr.get("guideline_id") in all_guidelines:
+                            ref_gids.add(gr["guideline_id"])
+            for gr in d.get("drug_disease_guardrails", []):
+                if gr.get("guideline_ref") in all_guidelines:
+                    ref_gids.add(gr["guideline_ref"])
+
+        shard_payload = {
+            "shard_version": "3.0.0",
+            "cube_version": cube["cube_version"],
+            "chapter_code": ch,
+            "chapter_name_es": chapter_names[ch],
+            "disease_count": len(dids),
+            "disease_ids": dids,
+            "diseases": ch_diseases,
+            "guidelines_subset": {k: all_guidelines[k] for k in sorted(ref_gids)},
+            "citations_subset": {k: all_citations[k] for k in sorted(ref_cids)},
+        }
+        shard_str = json.dumps(shard_payload, separators=(",", ":"), ensure_ascii=False)
+        shard_bytes = len(shard_str.encode("utf-8"))
+        shard_sha = hashlib.sha256(shard_str.encode("utf-8")).hexdigest()[:16]
+        fname = f"ch{ch}.json"
+        (SHARDS_DIR / fname).write_text(shard_str, encoding="utf-8")
+        chapters_meta[ch] = {
+            "chapter_code": ch,
+            "chapter_name_es": chapter_names[ch],
+            "file": fname,
+            "sha256": shard_sha,
+            "bytes": shard_bytes,
+            "disease_count": len(dids),
+            "disease_ids": dids,
+        }
+
+    manifest = {
+        "manifest_version": "3.0.0",
+        "cube_version": cube["cube_version"],
+        "last_reviewed_at": cube["last_reviewed_at"],
+        "total_diseases": len(diseases),
+        "engine_core_file": "engine_core_v3.json",
+        "engine_core_sha256": engine_core_sha,
+        "engine_core_bytes": engine_core_bytes,
+        "full_cube_bytes": full_cube_bytes,
+        "compression_ratio": round(engine_core_bytes / max(1, full_cube_bytes), 4),
+        "chapters": chapters_meta,
+        "disease_to_chapter": disease_to_chapter,
+        "library_index": library_index,
+    }
+    manifest_str = json.dumps(manifest, separators=(",", ":"), ensure_ascii=False)
+    (SHARDS_DIR / "manifest_v3.json").write_text(manifest_str, encoding="utf-8")
+    return manifest
 
 
 def main() -> int:
@@ -5561,10 +5960,18 @@ def main() -> int:
 
     cube = build_cube_seed_v2()
     cube_str = json.dumps(cube, indent=2, ensure_ascii=False) + "\n"
+    full_cube_bytes = len(cube_str.encode("utf-8"))
     CUBE_SEED_V2_PATH.write_text(cube_str, encoding="utf-8")
     CORE_BUNDLED_CUBE_V2_PATH.parent.mkdir(parents=True, exist_ok=True)
     CORE_BUNDLED_CUBE_V2_PATH.write_text(cube_str, encoding="utf-8")
     print(f"Wrote consolidated v2 cube: {CUBE_SEED_V2_PATH} (+ synced {CORE_BUNDLED_CUBE_V2_PATH})")
+
+    manifest_v3 = export_sharded_cube_v3(cube, full_cube_bytes)
+    print(
+        f"Exported Sharded Cube v3: engine_core_v3.json={manifest_v3['engine_core_bytes']/1024:.1f} KB "
+        f"({manifest_v3['compression_ratio']*100:.1f}% of full {full_cube_bytes/1024:.1f} KB) "
+        f"+ {len(manifest_v3['chapters'])} ICD-11 chapter shards -> {SHARDS_DIR}"
+    )
 
     passed, total = run_30_axioms_v2(cube, pascal_rx_kb)
 

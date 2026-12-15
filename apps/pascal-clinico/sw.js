@@ -27,7 +27,12 @@ const PRECACHE_ASSETS = [
   "./core/concomitant_bridge.js",
   "./core/cube.js",
   "./core/narrative.js",
+  "./core/shards.js",
+  "./core/engine_core_v3.js",
+  "./core/manifest_v3.js",
   "./core/cube_seed_v2.js",
+  "./data/shards/manifest_v3.json",
+  "./data/shards/engine_core_v3.json",
 ];
 
 self.addEventListener("install", (event) => {

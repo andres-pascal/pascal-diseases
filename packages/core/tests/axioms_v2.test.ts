@@ -16,9 +16,11 @@ import {
   DEFAULT_CUBE_V2,
   PASCAL_RX_DRUG_CATALOG,
   auditDiseaseMaturityV2,
+  buildEngineCoreFromCube,
   buildExplorerConceptCatalog,
   compileCubeIndex,
   compileTreatmentLineForPascalRx,
+  createShardedCubeStore,
   deriveCriteriaPrefillForDisease,
   estimateDiseaseRxCoupling,
   evaluateDiagnosticCriteria,
@@ -1618,5 +1620,196 @@ describe("@pascal-dx/core v2.5.0 — Offline Spanish Clinical Narrative Parser (
     assert.ok(activeSet.has("community_acquired_pneumonia"));
     assert.ok(activeSet.has("heart_failure_reduced_ef"));
     assert.ok(activeSet.has("heart_failure_preserved_ef"));
+  });
+});
+
+describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, ICD-11 Shards & Tier-2 Essential ATC)", () => {
+  it("A66: Zero-Code Data-Driven Narrative Scaling parses Disease #16 declarative phrases, NegEx & numeric test without editing narrative.ts", () => {
+    const base = structuredClone(DEFAULT_CUBE_V2) as unknown as Record<string, unknown>;
+    const diseases = base.diseases as Record<string, Record<string, unknown>>;
+    const synth = structuredClone(diseases.acute_ischemic_stroke) as Record<string, unknown>;
+    synth.id = "synth_acute_cholecystitis";
+    synth.name_es = "Colecistitis Aguda (Sintética)";
+    const findings = synth.signs_and_symptoms as Array<Record<string, unknown>>;
+    findings[0] = {
+      ...findings[0],
+      id: "murphy_sign_positive",
+      name: "Signo de Murphy positivo",
+      narrative_phrases_es: ["signo de murphy positivo", "dolor en hipocondrio derecho"],
+      narrative_intrinsic_absent_es: ["murphy negativo"],
+    };
+    const tests = synth.hypothesis_validation_tests as Array<Record<string, unknown>>;
+    tests[0] = {
+      ...tests[0],
+      id: "serum_lipase_u_l",
+      name: "Lipasa sérica",
+      narrative_numeric_prefixes: [{ label_es: "Lipasa", unit: " U/L", prefix_re: "lipasa", min: 5, max: 20000 }],
+      narrative_qualitative_rules: [
+        { value: "positive", label_es: "Eco vesicular positiva", phrases: ["litiasis vesicular con pared engrosada"] },
+      ],
+    };
+    diseases.synth_acute_cholecystitis = synth;
+    const extCube = base as unknown as DiseaseCubeV2;
+
+    const pPos = parseClinicalNarrative(
+      "Mujer de 52 años con dolor en hipocondrio derecho, signo de Murphy positivo y lipasa 1240.",
+      extCube,
+    );
+    assert.equal(pPos.concept_findings.murphy_sign_positive, "present");
+    assert.equal(pPos.concept_tests.serum_lipase_u_l, 1240);
+
+    const pNeg = parseClinicalNarrative("Paciente sin signo de Murphy positivo.", extCube);
+    assert.equal(pNeg.concept_findings.murphy_sign_positive, "absent");
+
+    const pIntr = parseClinicalNarrative("Abdomen blando, Murphy negativo.", extCube);
+    assert.equal(pIntr.concept_findings.murphy_sign_positive, "absent");
+  });
+
+  it("A67: Zero-Drift Engine-Core Sharding Parity (<1e-12 & identical SHA-256) + createShardedCubeStore lazy hydration", async () => {
+    const shardsDir = path.join(ROOT, "data", "shards");
+    const ecRaw = fs.readFileSync(path.join(shardsDir, "engine_core_v3.json"), "utf-8");
+    const mfRaw = fs.readFileSync(path.join(shardsDir, "manifest_v3.json"), "utf-8");
+    const engineCore = JSON.parse(ecRaw) as DiseaseCubeV2;
+    const manifest = JSON.parse(mfRaw);
+
+    assert.ok(manifest.compression_ratio < 0.45, `Expected <45% payload, got ${manifest.compression_ratio}`);
+
+    // Parity between full cube and compact engine_core_v3.json
+    const opts = {
+      conceptFindings: {
+        concept_hypoxemia: "present" as const,
+        orthopnea: "present" as const,
+        focal_crackles_or_consolidation: "present" as const,
+      },
+      conceptTests: { nt_probnp: 2400 },
+      bedsideVitals: { temp_c: 38.7, rr_bpm: 28, spo2_pct: 89 },
+      demographics: { age_years: 74 },
+      baselineDrugIds: ["ibuprofen", "rifampin"],
+    };
+    const exFull = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", opts);
+    const exCore = evaluateExplorerPool(engineCore, "emergency", opts);
+    const exMemCore = evaluateExplorerPool(buildEngineCoreFromCube(DEFAULT_CUBE_V2), "emergency", opts);
+
+    assert.equal(exCore.audit_envelope.output_sha256_prefix, exFull.audit_envelope.output_sha256_prefix);
+    assert.equal(exMemCore.audit_envelope.output_sha256_prefix, exFull.audit_envelope.output_sha256_prefix);
+    for (let i = 0; i < exFull.active_hypotheses.length; i++) {
+      assert.ok(Math.abs(exCore.active_hypotheses[i].posterior_mid - exFull.active_hypotheses[i].posterior_mid) < 1e-12);
+    }
+
+    // Test lazy chapter shard hydration without fallbackFullCube
+    let fetches = 0;
+    const store = createShardedCubeStore({
+      engineCore,
+      manifest,
+      fallbackFullCube: null,
+      shardBaseUrl: "./data/shards",
+      fetcher: async (url) => {
+        fetches += 1;
+        const fname = path.basename(url);
+        return JSON.parse(fs.readFileSync(path.join(shardsDir, fname), "utf-8"));
+      },
+    });
+    assert.equal(store.hasFullDisease("acute_ischemic_stroke"), false);
+    const hydrated = await store.getFullDisease("acute_ischemic_stroke");
+    assert.ok(hydrated?.evolution?.prognosis && hydrated.evolution.prognosis.length > 20);
+    assert.equal(fetches, 1);
+    // Second disease in same chapter 08 (ICH) hits in-memory shard cache with 0 extra fetches!
+    const hydratedIch = await store.getFullDisease("intracerebral_hemorrhage");
+    assert.ok(hydratedIch?.evolution?.prognosis);
+    assert.equal(fetches, 1);
+    assert.ok(store.searchLibraryIndex("neumonia").some((x) => x.id === "community_acquired_pneumonia"));
+  });
+
+  it("A68: Tier-2 WHO Essential ATC grants D3-E1-Rx2 transparently with 0 Tier-1 drugs & fires new class guardrails", () => {
+    const synthAsthma = structuredClone(DEFAULT_CUBE_V2.diseases.copd_acute_exacerbation) as unknown as Record<string, unknown>;
+    synthAsthma.id = "synth_tier2_asthma";
+    const schemes = synthAsthma.treatment_schemes as Array<Record<string, unknown>>;
+    const line0 = (schemes[0].lines as Array<Record<string, unknown>>)[0];
+    const line1 = (schemes[0].lines as Array<Record<string, unknown>>)[1];
+    const drugs = line0.regimen_drugs as Array<Record<string, unknown>>;
+    line0.regimen_drugs = [
+      {
+        ...drugs[0],
+        drug_name_es: "Salbutamol",
+        inn_en: "salbutamol",
+        rxcui: "435",
+        atc: ["R03AC02"],
+        pascal_concomitant_link: {
+          ...(drugs[0].pascal_concomitant_link as Record<string, unknown>),
+          link_status: "pending_rx_monograph",
+          pascal_rx_drug_id: null,
+        },
+      },
+      {
+        ...drugs[1],
+        drug_name_es: "Prednisona",
+        inn_en: "prednisone",
+        rxcui: "8640",
+        atc: ["H02AB07"],
+        pascal_concomitant_link: {
+          ...(drugs[1].pascal_concomitant_link as Record<string, unknown>),
+          link_status: "pending_rx_monograph",
+          pascal_rx_drug_id: null,
+        },
+      },
+    ];
+    line1.regimen_drugs = [
+      {
+        ...drugs[0],
+        drug_name_es: "Bromuro de ipratropio",
+        inn_en: "ipratropium",
+        rxcui: "7213",
+        atc: ["R03BB01"],
+        pascal_concomitant_link: {
+          ...(drugs[0].pascal_concomitant_link as Record<string, unknown>),
+          link_status: "pending_rx_monograph",
+          pascal_rx_drug_id: null,
+        },
+      },
+    ];
+    schemes[0].lines = [line0, line1];
+    delete synthAsthma.editorial_governance;
+
+    const dEntry = synthAsthma as unknown as DiseaseEntry;
+    const mat = auditDiseaseMaturityV2(
+      dEntry,
+      DEFAULT_CUBE_V2.guidelines_registry.guidelines,
+      null,
+      true,
+      DEFAULT_CUBE_V2.citations_registry?.citations,
+    );
+    assert.equal(mat.vector_maturity, "D3-E1-Rx2");
+    assert.equal(mat.computed_tier, "L4_PASCAL_CLINICO_VERIFIED");
+    assert.equal(mat.rx_linked_drug_count, 0);
+    assert.ok((mat.rx_tier2_covered_drug_count ?? 0) >= 2);
+
+    const pkg = compileTreatmentLineForPascalRx(
+      dEntry,
+      String(schemes[0].scenario_id),
+      String(line0.line_id),
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "propranolol",
+            atc: ["C07AA05"],
+            daily_dose_mg: 80,
+            route: "oral",
+            infusion_mode: "bolus",
+            therapy_status: "chronic",
+            days_on_therapy: 180,
+            loading_dose_given: false,
+            indication: "Migraine",
+            indication_criticality: 30,
+            relapse_daily_hazard: 0.002,
+          },
+        ],
+      },
+    );
+    assert.ok(
+      pkg.disease_drug_alerts.some(
+        (a) => a.id === "GR_CLASS_NONSEL_BB_BETA2_ANTAGONISM" && a.resolution_tier === "atc_class_fallback",
+      ),
+    );
   });
 });

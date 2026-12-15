@@ -1,6 +1,6 @@
-import { VALID_EVIDENCE_ORIGINS } from "./constants.js";
+import { ATC_CLASS_SAFETY_MATRIX, VALID_EVIDENCE_ORIGINS, inferTagsFromAtc } from "./constants.js";
 import { validateDiseaseEntryV2 } from "./validator.js";
-export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGoldenParity = true, citationsMap) {
+export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGoldenParity = true, citationsMap, atcMatrix = ATC_CLASS_SAFETY_MATRIX) {
     const valErrors = validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb, citationsMap);
     const paradigm = disease.diagnostic_paradigm ?? "bayesian_probabilistic";
     const hasL0 = Boolean(disease.id && disease.taxonomy?.icd11?.code);
@@ -18,9 +18,10 @@ export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGo
     const schemes = disease.treatment_schemes ?? [];
     const allDrugs = schemes.flatMap((sc)=>sc.lines.flatMap((ln)=>ln.regimen_drugs));
     const linkedDrugs = allDrugs.filter((dr)=>dr.pascal_concomitant_link.link_status === "linked_verified");
+    const tier2CoveredDrugs = allDrugs.filter((dr)=>dr.pascal_concomitant_link.link_status === "linked_verified" || inferTagsFromAtc(dr.atc, atcMatrix).size > 0);
     const totalLines = schemes.reduce((acc, sc)=>acc + sc.lines.length, 0);
     const hasRx1 = schemes.length >= 1 && totalLines >= 2 && allDrugs.length >= 1;
-    const hasRx2 = hasRx1 && linkedDrugs.length >= 1 && (disease.drug_disease_guardrails?.length ?? 0) >= 1;
+    const hasRx2 = hasRx1 && (linkedDrugs.length >= 1 || tier2CoveredDrugs.length >= 1) && (disease.drug_disease_guardrails?.length ?? 0) >= 1;
     const rxLevel = hasRx2 ? "Rx2" : hasRx1 ? "Rx1" : "Rx0";
     let tier;
     if (dLevel === "D3" && eLevel === "E1" && rxLevel === "Rx2" && hasGoldenParity) {
@@ -46,6 +47,7 @@ export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGo
         tier_matches_declared: tier === disease.declared_maturity_tier,
         validation_error_count: valErrors.length,
         rx_linked_drug_count: linkedDrugs.length,
+        rx_tier2_covered_drug_count: tier2CoveredDrugs.length,
         rx_total_drug_count: allDrugs.length
     };
 }
