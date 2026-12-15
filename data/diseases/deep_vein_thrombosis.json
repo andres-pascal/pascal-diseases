@@ -1,0 +1,823 @@
+{
+  "id": "deep_vein_thrombosis",
+  "name_es": "Trombosis Venosa Profunda de Miembro Inferior (TVP)",
+  "name_en": "Deep Vein Thrombosis (DVT)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BD71.4",
+      "title_es": "Trombosis venosa profunda de miembro inferior",
+      "title_en": "Lower limb deep vein thrombosis",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1525092966"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I82.409",
+        "I82.41",
+        "I82.4Y"
+      ],
+      "snomed_ct": [
+        "128053003"
+      ],
+      "mondo": [
+        "MONDO:0005166"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D020246"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Trombosis venosa profunda",
+      "TVP",
+      "Trombosis de miembro inferior",
+      "Flebotrombosis profunda"
+    ],
+    "synonyms_en": [
+      "Deep vein thrombosis",
+      "DVT",
+      "Lower extremity DVT"
+    ],
+    "specialties": [
+      "Medicina Interna",
+      "Hematología",
+      "Emergentología",
+      "Cardiología",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Cardiovascular",
+      "Hematológico / Coagulación"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Formación de un trombo en el sistema venoso profundo (predominantemente venas femoropoplíteas o ilíacas de miembros inferiores), que constituye junto con el tromboembolismo pulmonar (TEP) el espectro de la enfermedad tromboembólica venosa (ETV). El abordaje diagnóstico ASH 2020 integra la probabilidad clínica pre-test (Puntaje de Wells para TVP, incluyendo el ítem negativo −2 si hay diagnóstico alternativo más probable), Dímero-D ajustado por edad en baja probabilidad y ecografía venosa compresiva Doppler. El tratamiento de 1.ª línea en la mayoría de los casos no complicados es ambulatorio con DOACs (apixabán 10 mg c/12 h × 7 d -> 5 mg c/12 h).",
+    "fisiopatologia_esencial": "Tríada de Virchow: estasis venosa (inmovilización, cirugía, viajes prolongados), lesión endotelial e hipercoagulabilidad (cáncer activo, estrógenos, embarazo, trombofilias) con riesgo de embolización pulmonar proximal en hasta 40–50% si no se anticoagula.",
+    "epidemiologia_clave": "Incidencia anual de 1–2 por 1.000 adultos (creciendo exponencialmente >60 años); principal causa prevenible de TEP fatal intrahospitalario.",
+    "factores_de_riesgo": [
+      "Cirugía mayor reciente (<12 sem), trauma, fractura o inmovilización/yeso >3 días",
+      "Cáncer activo o en tratamiento en los últimos 6 meses",
+      "Antecedente previo de TVP/TEP, estrógenos/anticonceptivos, embarazo/puerperio y trombofilias",
+      "Obesidad, edad avanzada, insuficiencia cardíaca y catéteres venosos centrales"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "El puntaje de Wells para TVP contiene el criterio negativo −2 ('diagnóstico alternativo al menos igual de probable', ej. celulitis clara o quiste de Baker roto): aplicar SIEMPRE No-Imputation si no fue evaluado.",
+      "Un Dímero-D negativo ajustado por edad (<500 ng/mL en <=50 años; < edad × 10 ng/mL en >50 años) descarta de forma segura TVP en pacientes con Wells bajo/improbable (<2), evitando ecografías innecesarias.",
+      "Apixabán y rivaroxabán permiten tratamiento 100% oral desde el día 1 SIN puente previo con heparina de bajo peso molecular (ASH 2020), reduciendo sangrado mayor frente a warfarina."
+    ],
+    "trampas_diagnosticas": [
+      "El signo de Homans tiene muy baja sensibilidad y especificidad (~50%): jamás usar Homans negativo para descartar TVP.",
+      "Confiar en un Dímero-D negativo en un paciente con Wells >=2 (TVP probable): en alta probabilidad clínica ir directamente a ecografía venosa compresiva.",
+      "En TVP con flegmasía cerúlea dolens (pierna cianótica, tensa, fría y dolor extremo con compromiso arterial) activar cirugía vascular/trombólisis urgente para salvar la extremidad."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pulmonary_embolism",
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo Pulmonar (TEP — coexistencia frecuente en el mismo espectro ETV)",
+        "distinguishing_clue": "Interrogar siempre disnea súbita, dolor pleurítico, taquicardia o hipoxemia en todo paciente con TVP."
+      },
+      {
+        "disease_id": "cellulitis_necrotizing_ssti",
+        "icd11_code": "1B70",
+        "name_es": "Celulitis aguda de miembro inferior / Quiste de Baker roto / Insuficiencia venosa crónica",
+        "distinguishing_clue": "Fiebre + placa eritematosa caliente bien delimitable (aunque celulitis y TVP pueden coexistir ocasionalmente)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "unilateral_leg_swelling_dvt_signs",
+      "name": "Edema asimétrico de pantorrilla (>=3 cm respecto a pierna contralateral) o hinchazón de todo el miembro inferior",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_unilateral_leg_swelling",
+      "hpo_id": "HP:0010741",
+      "snomed_ct": "102572006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.58
+      },
+      "independence_group": "dvt_asymmetric_swelling",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "clinical_pearl": "Medir la circunferencia de ambas pantorrillas a 10 cm debajo de la tuberosidad tibial: diferencia >=3 cm es el hallazgo físico más reproducible (Wells JAMA RCE 2006)."
+    },
+    {
+      "id": "deep_venous_tenderness_and_collateral_veins",
+      "name": "Dolor localizado a la palpación del trayecto venoso profundo, edema con fóvea unilateral o venas superficiales colaterales",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.7,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "dvt_asymmetric_swelling",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "narrative_phrases_es": [
+        "dolor en pantorrilla",
+        "dolor en trayecto venoso profundo",
+        "venas colaterales superficiales",
+        "edema unilateral con fovea"
+      ],
+      "clinical_pearl": "Forma parte directa de los criterios objetivos del puntaje de Wells para TVP."
+    },
+    {
+      "id": "active_cancer_immobilization_or_prior_vte",
+      "name": "Factor de riesgo mayor de ETV: cáncer activo, inmovilización/cirugía reciente (<12 sem) o TVP previa documentada",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "vte_prothrombotic_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "narrative_phrases_es": [
+        "cirugia reciente",
+        "inmovilizacion prolongada",
+        "reposo prolongado en cama",
+        "cancer activo",
+        "neoplasia activa",
+        "viaje prolongado en avion",
+        "antecedente de tvp",
+        "tvp previa"
+      ],
+      "clinical_pearl": "Cada uno de estos factores suma +1 punto en el puntaje de Wells."
+    },
+    {
+      "id": "phlegmasia_cerulea_limb_ischemia",
+      "name": "Flegmasía cerúlea dolens: pierna tensa, cianótica, fría con dolor extremo o pulsos disminuidos",
+      "kind": "sign",
+      "frequency": "rare",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.9,
+        "high": 0.99
+      },
+      "independence_group": "limb_threatening_dvt",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "narrative_phrases_es": [
+        "flegmasia cerulea",
+        "pierna cianotica y tensa",
+        "isquemia venosa aguda"
+      ],
+      "clinical_pearl": "Emergencia vascular amenazante de extremidad: anticoagulación IV inmediata + interconsulta a cirugía vascular/hemodinamia para trombectomía/trombólisis dirigida por catéter."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "La ecografía venosa compresiva es rápida y no invasiva; iniciar anticoagulación empírica solo si existe alta sospecha y la ecografía se demora >4–6 horas."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "emergency": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.11
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 48.0,
+      "emergency": 58.0,
+      "ward": 56.0
+    },
+    "fn_catastrophic_k": 3.5,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.12,
+      "emergency": 0.35,
+      "ward": 0.3
+    },
+    "acute_instability_delay_rate_per_hour": 4.5,
+    "acute_instability_red_flag_ids": [
+      "phlegmasia_cerulea_limb_ischemia"
+    ],
+    "l_anchor_full_clu": 15.0,
+    "l_anchor_emp_clu": 10.0,
+    "default_tx_harm_full_clu": 6.5,
+    "default_tx_harm_emp_clu": 4.8,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "dvt_stat_phlegmasia_vascular_and_pe_screen",
+      "name": "Flegmasía Cerúlea STAT: Anticoagulación parenteral inmediata + Cirugía Vascular/Trombectomía + descartar TEP concomitante",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "phlegmasia_cerulea_limb_ischemia"
+      ],
+      "reason_es": "Guía ASH 2020: la TVP iliofemoral amenazante de extremidad requiere descompresión trombótica urgente para evitar gangrena venosa y amputación.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ddimer_age_adjusted",
+      "name": "Dímero-D cuantitativo ajustado por edad (ng/mL FEU — corte 500 <=50 años; edad × 10 en >50 años)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descartar de forma segura TVP en pacientes con baja probabilidad clínica (Wells <2) con sensibilidad >95% (ASH 2020).",
+      "expected_findings": "Valor <500 ng/mL (o < edad × 10 en >50 años) excluye TVP en baja probabilidad; valor elevado es inespecífico y obliga a ecografía venosa compresiva.",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.6
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "continuous_cutoffs",
+      "default_positive_stratum": "above_age_adjusted_cutoff",
+      "default_negative_stratum": "below_age_adjusted_cutoff",
+      "canonical_concept_id": "ddimer_age_adjusted",
+      "cutoff_policy": {
+        "kind": "age_linear_floor",
+        "floor": 500.0,
+        "slope_per_year": 10.0,
+        "min_age_for_linear": 50,
+        "high_cutoff": 2000.0,
+        "stratum_ids": {
+          "below_cutoff": "below_age_adjusted_cutoff",
+          "above_cutoff": "above_age_adjusted_cutoff",
+          "very_high": "very_high_ge_2000"
+        }
+      },
+      "strata": [
+        {
+          "stratum_id": "below_age_adjusted_cutoff",
+          "label": "Por debajo del corte ajustado por edad (<500 o <edad×10 ng/mL — descarte seguro en Wells bajo)",
+          "numeric_min": 0.0,
+          "numeric_max": 500.0,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.12
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.56
+        },
+        {
+          "stratum_id": "above_age_adjusted_cutoff",
+          "label": "Elevado sobre corte etario (500–1999 ng/mL — inespecífico; proceder a ecografía venosa)",
+          "numeric_min": 500.0,
+          "numeric_max": 2000.0,
+          "sslr": {
+            "low": 1.4,
+            "high": 2.4
+          },
+          "p_given_disease": 0.54,
+          "p_given_no_disease": 0.34
+        },
+        {
+          "stratum_id": "very_high_ge_2000",
+          "label": "Muy elevado (>=2000 ng/mL — fuerte sospecha trombótica)",
+          "numeric_min": 2000.0,
+          "numeric_max": null,
+          "sslr": {
+            "low": 3.2,
+            "high": 6.5
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.1
+        }
+      ],
+      "loinc_code": "48065-7",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "fibrinolysis_ddimer",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASH_VTE_2020"
+      ]
+    },
+    {
+      "id": "compression_venous_ultrasound_dvt",
+      "name": "Ecografía Doppler venosa compresiva de miembro inferior (estándar de oro proximal)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar ausencia de colapso completo de la vena femoral común, femoral o poplítea bajo compresión directa del transductor (sensibilidad y especificidad >94% en TVP proximal).",
+      "expected_findings": "Vena profunda no compresible con material ecogénico intraluminal y ausencia de flujo Doppler color.",
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.97
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 22.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.09
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "ddimer_age_adjusted"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "venous_compression_us",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASH_VTE_2020"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Eco Doppler venoso: Vena no compresible (TVP confirmada)",
+          "phrases": [
+            "doppler venoso positivo",
+            "eco doppler confirma tvp",
+            "vena femoral no compresible",
+            "vena poplitea no compresible",
+            "trombo en vena femoral"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Eco Doppler venoso negativo (compresible, sin TVP)",
+          "phrases": [
+            "doppler venoso negativo",
+            "eco doppler sin tvp",
+            "venas compresibles sin trombos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dvt_baseline_renal_platelets_coag",
+      "name": "Batería pre-anticoagulación (creatinina/TFG, plaquetas, hemoglobina, hepatograma)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Confirmar elegibilidad segura para DOACs (TFG >=15–30 mL/min, plaquetas >=50.000/µL y ausencia de sangrado/hepatopatía Child C).",
+      "expected_findings": "Evaluación de TFG, plaquetas y hepatograma basales.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wells_JAMA_RCE_DVT_2006",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "baseline_rx_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASH_VTE_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wells_dvt_score",
+      "name": "Puntaje Clínico de Wells para TVP (con ítem negativo −2 y No-Imputation)",
+      "source_guideline_ref": "ASH_VTE_2020",
+      "criteria_type": "additive_score",
+      "summary": "Estratifica probabilidad clínica de TVP: <2 puntos = TVP improbable (habilita descarte por Dímero-D ajustado); >=2 puntos = TVP probable (ir directo a ecografía venosa compresiva).",
+      "items": [
+        {
+          "id": "wells_dvt_asymmetric_swelling",
+          "label": "Edema de toda la pierna o pantorrilla >=3 cm mayor que la contralateral (+1)",
+          "group": "exam",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "unilateral_leg_swelling_dvt_signs",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "unilateral_leg_swelling_dvt_signs",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "wells_dvt_deep_tenderness_pitting",
+          "label": "Dolor localizado en trayecto venoso profundo y/o edema con fóvea unilateral (+2)",
+          "group": "exam",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "deep_venous_tenderness_and_collateral_veins",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "deep_venous_tenderness_and_collateral_veins",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "wells_dvt_cancer_immob_prior",
+          "label": "Cáncer activo, cirugía/inmovilización reciente o TVP previa documentada (+1)",
+          "group": "risk",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "active_cancer_immobilization_or_prior_vte",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "active_cancer_immobilization_or_prior_vte",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "wells_dvt_alternative_dx_more_likely",
+          "label": "Diagnóstico alternativo al menos igual de probable que TVP (ej. celulitis clara, quiste de Baker) (−2)",
+          "group": "exclusion_modifier",
+          "points": -2
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "WELLS_DVT_LIKELY",
+          "label": "Wells TVP >=2 (TVP Probable) — Ecografía Doppler venosa compresiva directa",
+          "min_score": 2,
+          "max_score": 9,
+          "clinical_action": "Realizar ecografía venosa compresiva de inmediato; si es negativa con sospecha alta, solicitar Dímero-D o repetir ecografía en 5–7 días."
+        },
+        {
+          "classification": "WELLS_DVT_UNLIKELY",
+          "label": "Wells TVP <2 (TVP Improbable) — Solicitar Dímero-D ajustado por edad",
+          "min_score": -2,
+          "max_score": 1,
+          "clinical_action": "Si Dímero-D < corte ajustado por edad: descarte seguro sin ecografía; si elevado -> ecografía Doppler venosa."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Propagación proximal del trombo, embolia pulmonar (potencialmente fatal) y síndrome postrombótico crónico incapacitante.",
+    "expected_course_treated": "Con anticoagulación directa (DOAC) el riesgo de recurrencia/TEP cae >85% y el dolor/edema mejoran progresivamente en 1–2 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "7 días",
+        "expected_markers": "Paso de dosis de carga (apixabán 10 mg c/12 h) a dosis de mantenimiento (5 mg c/12 h), tolerancia sin sangrado y mejoría del edema.",
+        "action_if_no_response": "Si progresión del edema/dolor o aparición de disnea -> descartar TEP o extensión iliofemoral."
+      },
+      {
+        "timeframe": "3 meses",
+        "expected_markers": "Completar fase primaria de 3 meses y definir si suspender (TVP provocada por cirugía/trauma transitorio) o continuar indefinidamente a dosis reducida (TVP no provocada / cáncer).",
+        "action_if_no_response": "Evaluación hematológica de trombofilia o neoplasia oculta si recurrencia."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TVP proximal provocada (cirugía/trauma transitorio -> 3 meses de anticoagulación)",
+      "TVP proximal no provocada o asociada a cáncer (anticoagulación extendida)",
+      "Flegmasía cerúlea dolens (emergencia trombolítica/quirúrgica)"
+    ],
+    "complications": [
+      {
+        "name": "Tromboembolismo pulmonar (TEP) agudo",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Disnea súbita, dolor pleurítico, taquicardia o desaturación."
+      },
+      {
+        "name": "Síndrome postrombótico crónico",
+        "timing": "chronic",
+        "severity": "moderate",
+        "clinical_clue": "Edema crónico, hiperpigmentación y úlceras venosas en el miembro afectado."
+      }
+    ],
+    "prognosis": "Muy favorable con tratamiento domiciliario temprano con DOACs (ASH 2020) y prevención de sangrado evitando AINEs e interacciones CYP3A4/P-gp.",
+    "escalation_or_hospitalization_criteria": [
+      "Flegmasía cerúlea dolens, sangrado activo/alto riesgo hemorrágico, dolor intratable, TFG <15 mL/min o imposibilidad de seguimiento ambulatorio -> internación",
+      "Sospecha simultánea de TEP con hipoxemia o inestabilidad -> urgencias/UCI"
+    ],
+    "follow_up_and_monitoring": "Control clínico a los 7 días (cambio de dosis de carga a mantenimiento de apixabán), control renal/Hb y decisión de duración a los 3 meses."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "dvt_ash_2020_doac_first_line",
+      "scenario_label": "TVP Proximal — Anticoagulación 1.ª Línea ASH 2020 (Apixabán VO sin puente / HBPM en embarazo)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con TVP proximal confirmada por ecografía venosa compresiva",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "dvt_1L_apixaban_direct_oral",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea ASH 2020 (ambulatoria sin puente parenteral): Apixabán 10 mg VO c/12 h × 7 días -> 5 mg c/12 h",
+          "selection_criteria": "TVP proximal no complicada en paciente no embarazada con TFG >=15–30 mL/min, sin síndrome antifosfolípido triple positivo ni inductores potentes CYP3A4/P-gp.",
+          "non_pharmacological_measures": [
+            "Manejo domiciliario seguro preferido sobre hospitalización en TVP no complicada con red de apoyo (ASH 2020)",
+            "Deambulación temprana permitida (el reposo estricto en cama NO previene TEP)",
+            "Suspender estrógenos/AINEs y revisar interacciones P-gp/CYP3A4 en Concomitant Pascal"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASH_VTE_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "DOACs (apixabán/rivaroxabán) recomendados sobre antagonistas de vitamina K como 1.ª línea en TVP/TEP por menor sangrado mayor."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Apixabán",
+              "inn_en": "apixaban",
+              "drug_class": "DOAC inhibidor directo del Factor Xa",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg VO cada 12 horas durante los primeros 7 días (sin requerir heparina previa)",
+                "maintenance_dose": "5 mg VO cada 12 horas durante al menos 3 meses (extensión profiláctica 2.5 mg c/12 h tras 6 meses si no provocada)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "20 mg/día en fase de carga (7 d); 10 mg/día mantenimiento",
+                "duration": {
+                  "min_days": 90,
+                  "max_days": null,
+                  "label": "3 meses mínimo (indefinido si no provocada)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste para TVP hasta ClCr >=25–30 mL/min; evitar si ClCr <15 mL/min.",
+                  "hepatic": "Evitar en Child-Pugh C.",
+                  "elderly_frail": "No usar la regla de reducción de FA durante fase aguda de TVP (mantener dosis de ETV salvo sangrado).",
+                  "pregnancy_lactation": "Contraindicado (usar enoxaparina SC)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina/TFG",
+                  "Hemoglobina/signos de sangrado",
+                  "Cambio exacto de dosis en día 8",
+                  "Interacciones CYP3A4/P-gp en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_dvt_loading_phase",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "dvt_1L_alt_enoxaparin_sc_pregnancy_or_inducer",
+          "line_kind": "1L_alternative",
+          "line_rank": 2,
+          "line_label": "1.ª Línea Alternativa (Embarazo, Inductores CYP3A4/P-gp o Cáncer GI): Enoxaparina 1 mg/kg SC c/12 h",
+          "selection_criteria": "Embarazo (DOACs contraindicados), uso imprescindible de rifampicina/fenitoína (anulan DOACs), neoplasia gastrointestinal sangrante o síndrome antifosfolípido triple positivo.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASH_VTE_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "HBPM (enoxaparina) es segura en embarazo y evita fracaso terapéutico de DOACs bajo inductores CYP3A4/P-gp."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Enoxaparina sódica",
+              "inn_en": "enoxaparin",
+              "drug_class": "Heparina de bajo peso molecular (HBPM)",
+              "rxcui": "67108",
+              "atc": [
+                "B01AB05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1 mg/kg SC cada 12 horas (o 1.5 mg/kg SC c/24 h en paciente no oncológico estable)",
+                "route": "sc",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": null,
+                  "label": "Durante todo el embarazo + 6 sem posparto o según causa"
+                },
+                "adjustments": {
+                  "renal": "Si TFG <30 mL/min: 1 mg/kg SC cada 24 h (o preferir heparina no fraccionada).",
+                  "hepatic": "Vigilar coagulopatía basal.",
+                  "elderly_frail": "Vigilar sangrado y función renal.",
+                  "pregnancy_lactation": "Primera línea segura (no atraviesa placenta)."
+                },
+                "tdm_target": "Anti-Xa 0.6–1.0 UI/mL solo en embarazo, obesidad extrema o ERC",
+                "monitoring_parameters": [
+                  "Plaquetas (descartar TIH días 5–10)",
+                  "TFG",
+                  "Sitios de sangrado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 140.0,
+                  "dose_mg_per_kg_day": 2.0,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_dvt_lmwh_alternative",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DVT_DOAC_STRONG_INDUCER_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02",
+        "N03AF01"
+      ],
+      "trigger_rx_tags": [
+        "STRONG_CYP3A4_INDUCER"
+      ],
+      "message": "CONTRAINDICACIÓN ASH 2020: Rifampicina/fenitoína reducen >50% la exposición a apixabán provocando recurrencia de TVP y TEP mortal -> cambiar a enoxaparina SC.",
+      "guideline_ref": "ASH_VTE_2020"
+    },
+    {
+      "id": "DXGR_DVT_NSAID_BLEED_RISK",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs durante anticoagulación por TVP: duplican el riesgo de hemorragia gastrointestinal y mayor (preferir paracetamol para el dolor de pierna).",
+      "guideline_ref": "ASH_VTE_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ASH_VTE_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "33045746",
+      "note": "Ortel et al. ASH 2020 Venous Thromboembolism Management Guidelines"
+    },
+    {
+      "type": "PMID",
+      "id": "16403932",
+      "note": "Wells et al. JAMA RCE 2006 (Puntaje Wells TVP, Dímero-D y ecografía compresiva)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BD71.4"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c2f0fee26ba0310a",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

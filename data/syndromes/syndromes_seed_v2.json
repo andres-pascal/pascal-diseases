@@ -281,6 +281,46 @@
           }
         }
       ]
+    },
+    "venous_thromboembolism_spectrum": {
+      "syndrome_id": "venous_thromboembolism_spectrum",
+      "name_es": "Espectro Tromboembólico Venoso y Pierna Edematosa Unilateral (TVP + TEP + Celulitis)",
+      "description_es": "Evalúa simultáneamente trombosis venosa profunda (TVP), su complicación directa embolígena (TEP) y su principal imitador cutáneo infeccioso (celulitis), compartiendo edema unilateral de pierna y Dímero-D ajustado por edad.",
+      "care_settings": ["outpatient", "emergency", "ward"],
+      "candidate_disease_ids": [
+        "deep_vein_thrombosis",
+        "pulmonary_embolism",
+        "cellulitis_necrotizing_ssti"
+      ],
+      "cant_miss_disease_ids": ["pulmonary_embolism", "deep_vein_thrombosis"],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": ["pulmonary_embolism", "deep_vein_thrombosis"],
+          "clinical_note_es": "Mismo espectro fisiopatológico (ETV): >50% de los TEP tienen TVP proximal detectable; la presencia de disnea/hipoxemia en una TVP obliga a estratificar severidad de TEP."
+        }
+      ],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_unilateral_leg_swelling",
+          "label_es": "Edema asimétrico unilateral de miembro inferior / pantorrilla",
+          "kind": "finding",
+          "disease_targets": {
+            "deep_vein_thrombosis": "unilateral_leg_swelling_dvt_signs",
+            "pulmonary_embolism": "unilateral_leg_swelling_dvt_signs"
+          }
+        },
+        {
+          "concept_id": "ddimer_age_adjusted",
+          "label_es": "Dímero-D cuantitativo ajustado por edad",
+          "kind": "test",
+          "disease_targets": {
+            "deep_vein_thrombosis": "ddimer_age_adjusted",
+            "pulmonary_embolism": "ddimer_age_adjusted"
+          }
+        }
+      ]
     }
   }
 }

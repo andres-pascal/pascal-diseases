@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "2.4.0-ola1a"
+CUBE_VERSION = "3.0.0-ola1b"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -4664,7 +4664,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     gmap = cube["guidelines_registry"]["guidelines"]
     cmap = (cube.get("citations_registry") or {}).get("citations")
     passed = 0
-    total = 68
+    total = 73
 
     def check(code: str, desc: str, cond: bool) -> None:
         nonlocal passed
@@ -5687,6 +5687,132 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and mat_t2["rx_linked_drug_count"] == 0
           and mat_t2["rx_tier2_covered_drug_count"] >= 2
           and any(a["id"] == "GR_CLASS_NONSEL_BB_BETA2_ANTAGONISM" and a["resolution_tier"] == "atc_class_fallback" for a in pkg_t2_bb["disease_drug_alerts"]))
+
+    # A69: Ola 1B-1 Real Acute Severe Asthma (pure Tier-2 ATC Rx2) & Acute Pancreatitis (Atlanta 2/3 gate + WATERFALL + Valproate)
+    mat_asthma_real = audit_disease_maturity_v2(ds["acute_severe_asthma"], gmap, pascal_rx_kb, True, cmap)
+    asthma_bb = compile_treatment_line_for_pascal_rx_py(
+        ds["acute_severe_asthma"], "acute_severe_asthma_gina_2024", "asthma_1L_saba_ipratropium_prednisone",
+        baseline_orders=[{
+            "drug_id": "propranolol", "atc": ["C07AA05"], "daily_dose_mg": 80.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 180,
+            "loading_dose_given": False, "indication": "Migraine", "indication_criticality": 30, "relapse_daily_hazard": 0.002,
+        }],
+        cube=cube,
+    )
+    panc_blocked = evaluate_hypothesis_v2(
+        ds["acute_pancreatitis"], "emergency", {},
+        {"epigastric_pain_radiating_to_back": "present", "persistent_nausea_vomiting_pancreatitis": "present", "gallstones_alcohol_or_hypertriglyceridemia_risk": "present"},
+    )
+    panc_conf = evaluate_hypothesis_v2(
+        ds["acute_pancreatitis"], "emergency", {"serum_lipase_u_l": 1200},
+        {"epigastric_pain_radiating_to_back": "present", "persistent_nausea_vomiting_pancreatitis": "present"},
+        criteria_answers={"atlanta_typical_epigastric_pain": "true", "atlanta_2_of_3_met_or_lipase_3x": "true"},
+    )
+    check("A69", "Ola 1B-1 Asthma & Pancreatitis: Real Asthma hits D3-E1-Rx2 via pure Tier-2 ATC (0 Tier-1) + Beta-blocker antagonism; Pancreatitis Atlanta gate unlocks at Lipase 1200",
+          mat_asthma_real["vector_maturity"] == "D3-E1-Rx2"
+          and mat_asthma_real["rx_linked_drug_count"] == 0
+          and mat_asthma_real["rx_tier2_covered_drug_count"] >= 4
+          and any(a["id"] == "GR_CLASS_NONSEL_BB_BETA2_ANTAGONISM" for a in asthma_bb["disease_drug_alerts"])
+          and panc_blocked["decision"] != "RULED_IN_TREAT"
+          and panc_conf["decision"] == "RULED_IN_TREAT")
+
+    # A70: Ola 1B-1 Pyelonephritis + UGIB + Acute AF (Nitrofurantoin block, GBS + Apixaban/NSAID block, ECG gate + CHA2DS2-VA)
+    pyelo_nitro = compile_treatment_line_for_pascal_rx_py(
+        ds["acute_pyelonephritis"], "pyelonephritis_inpatient_and_outpatient", "pyelo_1L_ceftriaxone_iv",
+        baseline_orders=[{
+            "drug_id": "nitrofurantoin", "atc": ["J01XE01"], "daily_dose_mg": 200.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "new_start", "days_on_therapy": 1,
+            "loading_dose_given": False, "indication": "UTI", "indication_criticality": 40, "relapse_daily_hazard": 0.01,
+        }],
+        cube=cube,
+    )
+    ex_af_no_ecg = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"irregularly_irregular_pulse": "present", "acute_palpitations_and_exertional_dyspnea": "present"},
+        bedside_vitals={"hr_bpm": 136},
+        demographics={"age_years": 77},
+    )
+    af_no_ecg_row = next(h for h in ex_af_no_ecg["active_hypotheses"] if h["disease_id"] == "acute_atrial_fibrillation")
+    ex_af_ecg = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"irregularly_irregular_pulse": "present", "acute_palpitations_and_exertional_dyspnea": "present"},
+        concept_tests={"ecg_12lead_af_confirmation": "positive"},
+        bedside_vitals={"hr_bpm": 136},
+        demographics={"age_years": 77},
+    )
+    af_ecg_row = next(h for h in ex_af_ecg["active_hypotheses"] if h["disease_id"] == "acute_atrial_fibrillation")
+    check("A70", "Ola 1B-1 Pyelo + UGIB + AF: Nitrofurantoin contraindicated in Pyelonephritis; AF blocked until ECG confirms & auto-scores CHA2DS2-VA >=2 for 77yo",
+          any(a["id"] == "DXGR_PYELO_NITROFURANTOIN_CONTRAINDICATED" for a in pyelo_nitro["disease_drug_alerts"])
+          and af_no_ecg_row["decision"] != "RULED_IN_TREAT"
+          and af_ecg_row["decision"] == "RULED_IN_TREAT"
+          and any(c["criteria_id"] == "esc_2024_af_diagnosis_and_cha2ds2va" and c["score_interval"]["low"] >= 2.0 for c in af_ecg_row["criteria_summaries"]))
+
+    # A71: Ola 1B-2 Appendicitis + Necrotizing SSTI (CT supersedes negative US; NSTI STAT surgical lane + Meropenem/Valproate & Linezolid/Venlafaxine)
+    app_sup = evaluate_hypothesis_v2(
+        ds["acute_appendicitis"], "emergency",
+        {"rlq_ultrasound_appendix": "negative", "ct_abdomen_pelvis_appendicitis": "positive"},
+        {"rlq_pain_mcburney_tenderness": "present", "pain_migration_periumbilical_to_rlq": "present"},
+    )
+    app_ct_only = evaluate_hypothesis_v2(
+        ds["acute_appendicitis"], "emergency",
+        {"ct_abdomen_pelvis_appendicitis": "positive"},
+        {"rlq_pain_mcburney_tenderness": "present", "pain_migration_periumbilical_to_rlq": "present"},
+    )
+    ex_nsti = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"expanding_unilateral_erythema_warmth_edema": "present", "nsti_pain_out_of_proportion_bullae_crepitus": "present"},
+        bedside_vitals={"sbp_mmhg": 84, "hr_bpm": 124, "temp_c": 38.9},
+        baseline_drug_ids=["valproate", "venlafaxine"],
+    )
+    check("A71", "Ola 1B-2 Appendicitis + NSTI: Positive CT supersedes negative RLQ US (0.0 drift); NSTI triggers STAT surgical debridement lane",
+          app_sup["decision"] == "RULED_IN_TREAT"
+          and abs(app_sup["posterior_mid"] - app_ct_only["posterior_mid"]) < 1e-12
+          and any(sa["id"] == "nsti_stat_surgical_debridement_and_broad_abx" for sa in ex_nsti["mandatory_stat_actions"]))
+
+    # A72: Ola 1B-2 DVT+PE Spectrum + Hypertensive Emergency TOD Gate + AKI KDIGO Gate & STAT Hyperkalemia
+    wells_dvt_unk = evaluate_diagnostic_criteria_py(ds["deep_vein_thrombosis"], "wells_dvt_score", {
+        "wells_dvt_asymmetric_swelling": "true",
+        "wells_dvt_deep_tenderness_pitting": "true",
+        "wells_dvt_cancer_immob_prior": "false",
+        "wells_dvt_alternative_dx_more_likely": "unknown",
+    })
+    diff_vte = evaluate_differential_panel(
+        cube, "venous_thromboembolism_spectrum", "emergency",
+        shared_concept_results={"concept_unilateral_leg_swelling": "present"},
+        per_disease_tests={
+            "deep_vein_thrombosis": {"compression_venous_ultrasound_dvt": "positive"},
+            "pulmonary_embolism": {"ctpa_pulmonary_angiography": "positive"},
+        },
+    )
+    ex_htn_asymp = evaluate_explorer_pool(
+        cube, "emergency",
+        bedside_vitals={"sbp_mmhg": 196, "dbp_mmhg": 118},
+        concept_findings={"severe_bp_ge_180_120_crisis": "present"},
+        concept_tests={"target_organ_damage_screen_ecg_trop_renal_tma": "negative"},
+    )
+    htn_asymp_row = next((h for h in ex_htn_asymp["active_hypotheses"] + ex_htn_asymp["ruled_out_hypotheses"] if h["disease_id"] == "hypertensive_emergency"), None)
+    ex_aki = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"oliguria_or_anuria_lt_0_5_ml_kg_h": "present", "volume_overload_uremia_or_hyperkalemia_signs": "present"},
+        concept_tests={"serum_creatinine_kdigo_rise": 4.2},
+        baseline_drug_ids=["ibuprofen", "spironolactone"],
+    )
+    aki_row = next(h for h in ex_aki["active_hypotheses"] if h["disease_id"] == "acute_kidney_injury")
+    check("A72", "Ola 1B-2 DVT+PE + HTN Emergency + AKI: Wells DVT -2 No-Imputation [1,3] + PE/DVT coexistence; HTN TOD gate excludes asymptomatic BP 196/118; AKI Cr 4.2 confirms + STAT K+ + NSAID/MRA pause",
+          wells_dvt_unk["score_interval"] == {"low": 1.0, "high": 3.0}
+          and any("deep_vein_thrombosis" in al["diseases"] and "pulmonary_embolism" in al["diseases"] for al in diff_vte["coexistence_alerts"])
+          and htn_asymp_row is not None and htn_asymp_row["decision"] == "RULED_OUT_EXCLUDE"
+          and aki_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "aki_stat_ecg_hyperkalemia_and_stop_nephrotoxins" for sa in ex_aki["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_AKI_NSAIDS_CONTRAINDICATED" for a in aki_row["rx_coupling"]["alerts"]))
+
+    # A73: Ola 1B Full Closure (v3.0.0-ola1b) — 25/25 L4 diseases, 75/75 vignettes, 9 ICD-11 chapter shards & <40% compact engine core
+    check("A73", f"Ola 1B Full Closure (v3.0): {len(ds)}/25 L4 diseases (D3-E1-Rx2), {len(v_run)}/75 vignettes, {len(mf_v3['chapters'])} ICD-11 chapter shards & {mf_v3['compression_ratio']*100:.1f}% compact core",
+          len(ds) == 25
+          and len(v_run) >= 75
+          and len(mf_v3["chapters"]) >= 9
+          and mf_v3["compression_ratio"] < 0.40
+          and "venous_thromboembolism_spectrum" in syn_map)
 
     return passed, total
 

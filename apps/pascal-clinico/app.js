@@ -362,6 +362,16 @@ const NARRATIVE_EXAMPLES = {
     setting: "emergency",
     text: "Varón de 58 años con fiebre 39.3 °C, cefalea intensa con fotofobia, rigidez de nuca, confusión aguda, piel moteada, TA 82/48, FC 122, FR 32 y lactato 4.4. Toma ácido valproico.",
   },
+  pancreatitis: {
+    label: "Ej: Pancreatitis (Lipasa 1240)",
+    setting: "emergency",
+    text: "Mujer de 54 años con litiasis vesicular, dolor en cinturón e intenso dolor epigástrico irradiado a dorso, vómitos biliosos y lipasa 1240. Toma ácido valproico e ibuprofeno.",
+  },
+  ugib: {
+    label: "Ej: Hemorragia Digestiva Alta",
+    setting: "emergency",
+    text: "Hombre de 68 años con consumo crónico de AINEs y apixabán, consulta por hematemesis y melena, TA 86/52, FC 118 y hemoglobina de 6.",
+  },
 };
 
 function createEmptyNarrativeOwned() {

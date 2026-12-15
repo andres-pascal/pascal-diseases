@@ -427,19 +427,6 @@ const NARRATIVE_FINDING_RULES = [
         ]
     },
     {
-        conceptId: "unilateral_leg_swelling_dvt_signs",
-        phrases: [
-            "edema asimetrico de pierna",
-            "pierna izquierda hinchada",
-            "pierna derecha hinchada",
-            "edema unilateral de miembro inferior",
-            "pantorrilla hinchada",
-            "signo de homans",
-            "trombosis venosa profunda",
-            "tvp"
-        ]
-    },
-    {
         conceptId: "sudden_unexplained_dyspnea",
         phrases: [
             "disnea subita",

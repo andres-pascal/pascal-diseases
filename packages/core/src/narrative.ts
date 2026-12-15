@@ -136,7 +136,6 @@ const NARRATIVE_FINDING_RULES: readonly PhraseRule[] = [
   { conceptId: "exertional_angina_or_crescendo", phrases: ["angina en crescendo", "angina progresiva", "angina de esfuerzo", "dolor con esfuerzos"] },
   { conceptId: "nausea_vomiting_ischemic", phrases: ["nauseas con dolor toracico", "vomitos asociados al dolor precordial"] },
   { conceptId: "chest_wall_reproducible_tenderness", phrases: ["dolor reproducible a la palpacion", "dolor a la palpacion toracica", "palpacion costal dolorosa", "osteocondritis"] },
-  { conceptId: "unilateral_leg_swelling_dvt_signs", phrases: ["edema asimetrico de pierna", "pierna izquierda hinchada", "pierna derecha hinchada", "edema unilateral de miembro inferior", "pantorrilla hinchada", "signo de homans", "trombosis venosa profunda", "tvp"] },
   { conceptId: "sudden_unexplained_dyspnea", phrases: ["disnea subita", "disnea brusca", "falta de aire subita", "falta de aire brusca", "ahogo subito"] },
   { conceptId: "syncope_or_rv_shock", phrases: ["sincope", "desmayo brusco", "perdida transitoria de conciencia", "colapso hemodinamico"] },
 

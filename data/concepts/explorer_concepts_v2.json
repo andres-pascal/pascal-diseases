@@ -27,6 +27,7 @@
       "focus_disease_ids": [
         "acute_coronary_syndrome",
         "acute_atrial_fibrillation",
+        "hypertensive_emergency",
         "pulmonary_embolism",
         "community_acquired_pneumonia",
         "invasive_pulmonary_aspergillosis"
@@ -41,6 +42,7 @@
         "sepsis_septic_shock",
         "acute_bacterial_meningitis",
         "acute_pyelonephritis",
+        "cellulitis_necrotizing_ssti",
         "community_acquired_pneumonia",
         "invasive_pulmonary_aspergillosis"
       ],
@@ -52,7 +54,9 @@
       "subtitle_es": "Focaliza congestión sistémica/pulmonar, signos hemodinámicos y péptidos natriuréticos.",
       "focus_disease_ids": [
         "heart_failure_reduced_ef",
-        "heart_failure_preserved_ef"
+        "heart_failure_preserved_ef",
+        "deep_vein_thrombosis",
+        "acute_kidney_injury"
       ],
       "focus_domains": ["cardiovascular", "respiratorio", "laboratorio_y_biomarcadores", "imagenes"]
     },
@@ -78,6 +82,7 @@
       "focus_disease_ids": [
         "acute_ischemic_stroke",
         "intracerebral_hemorrhage",
+        "hypertensive_emergency",
         "acute_bacterial_meningitis",
         "convulsive_status_epilepticus"
       ],
@@ -100,6 +105,7 @@
       "focus_disease_ids": [
         "upper_gi_bleeding",
         "acute_pancreatitis",
+        "acute_appendicitis",
         "diabetic_ketoacidosis",
         "sepsis_septic_shock"
       ],
@@ -111,6 +117,7 @@
       "subtitle_es": "Focaliza pielonefritis aguda, urosepsis obstructiva, lesión renal aguda y nefrolitiasis febril.",
       "focus_disease_ids": [
         "acute_pyelonephritis",
+        "acute_kidney_injury",
         "sepsis_septic_shock"
       ],
       "focus_domains": ["genitourinario", "infeccioso", "laboratorio_y_biomarcadores", "imagenes"]
@@ -619,6 +626,47 @@
       ]
     },
     {
+      "concept_id": "concept_unilateral_leg_swelling",
+      "label_es": "Edema asimétrico unilateral de miembro inferior / pantorrilla (>=3 cm — signo clínico de TVP/ETV)",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "palpation",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0010741",
+      "snomed_ct": "102572006",
+      "matches_native_finding_ids": ["unilateral_leg_swelling_dvt_signs"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {},
+      "narrative_phrases_es": [
+        "edema asimetrico de pierna",
+        "pierna izquierda hinchada",
+        "pierna derecha hinchada",
+        "edema unilateral de miembro inferior",
+        "pantorrilla hinchada",
+        "signo de homans",
+        "trombosis venosa profunda",
+        "tvp"
+      ]
+    },
+    {
+      "concept_id": "ddimer_age_adjusted",
+      "label_es": "Dímero-D cuantitativo ajustado por edad (ng/mL FEU — corte 500 <=50a; edad × 10 >50a)",
+      "kind": "test",
+      "semiology_layer": "diagnostic_test",
+      "exam_system": "diagnostic_test",
+      "exam_technique": "diagnostic_test",
+      "domain": "laboratorio_y_biomarcadores",
+      "is_red_flag": false,
+      "loinc_code": "48065-7",
+      "matches_native_test_ids": ["ddimer_age_adjusted"],
+      "replaces_native_keys": [],
+      "disease_targets": {},
+      "target_propagation": {}
+    },
+    {
       "concept_id": "nt_probnp",
       "label_es": "NT-proBNP sérico (>=125 pg/mL ambulatorio; >=300 agudo / corte etario)",
       "kind": "test",
@@ -655,7 +703,8 @@
     "depressed_mood_2w": "concept_depressed_mood",
     "suicidal_ideation_or_plan": "concept_suicidal_ideation",
     "psychotic_features_or_catatonia": "concept_psychotic_features",
-    "diffuse_expiratory_wheezing_prolonged_exp": "concept_wheezing_bronchospasm"
+    "diffuse_expiratory_wheezing_prolonged_exp": "concept_wheezing_bronchospasm",
+    "unilateral_leg_swelling_dvt_signs": "concept_unilateral_leg_swelling"
   },
   "concept_relations": {
     "implies": [
@@ -710,7 +759,20 @@
     "melena_black_tarry_stools": "perfusion_abdomen_skin",
     "irregularly_irregular_pulse": "cardiovascular",
     "talks_in_words_or_silent_chest": "respiratory",
-    "epigastric_tenderness_guarding_or_jaundice": "perfusion_abdomen_skin"
+    "epigastric_tenderness_guarding_or_jaundice": "perfusion_abdomen_skin",
+    "concept_unilateral_leg_swelling": "perfusion_abdomen_skin",
+    "rlq_pain_mcburney_tenderness": "perfusion_abdomen_skin",
+    "rebound_rigidity_or_rovsing_sign": "perfusion_abdomen_skin",
+    "expanding_unilateral_erythema_warmth_edema": "perfusion_abdomen_skin",
+    "nsti_pain_out_of_proportion_bullae_crepitus": "perfusion_abdomen_skin",
+    "purulent_drainage_or_fluctuant_abscess": "perfusion_abdomen_skin",
+    "deep_venous_tenderness_and_collateral_veins": "perfusion_abdomen_skin",
+    "phlegmasia_cerulea_limb_ischemia": "cardiovascular",
+    "severe_bp_ge_180_120_crisis": "cardiovascular",
+    "acute_neurologic_or_visual_tod": "neurological",
+    "acute_cardiac_aortic_or_pulmonary_tod": "cardiovascular",
+    "oliguria_or_anuria_lt_0_5_ml_kg_h": "perfusion_abdomen_skin",
+    "volume_overload_uremia_or_hyperkalemia_signs": "cardiovascular"
   },
   "exam_technique_overrides": {
     "concept_fever": "vital_measurement",
@@ -757,7 +819,20 @@
     "melena_black_tarry_stools": "inspection",
     "irregularly_irregular_pulse": "palpation",
     "talks_in_words_or_silent_chest": "auscultation",
-    "epigastric_tenderness_guarding_or_jaundice": "palpation"
+    "epigastric_tenderness_guarding_or_jaundice": "palpation",
+    "concept_unilateral_leg_swelling": "palpation",
+    "rlq_pain_mcburney_tenderness": "palpation",
+    "rebound_rigidity_or_rovsing_sign": "bedside_maneuver",
+    "expanding_unilateral_erythema_warmth_edema": "inspection",
+    "nsti_pain_out_of_proportion_bullae_crepitus": "palpation",
+    "purulent_drainage_or_fluctuant_abscess": "inspection",
+    "deep_venous_tenderness_and_collateral_veins": "palpation",
+    "phlegmasia_cerulea_limb_ischemia": "inspection",
+    "severe_bp_ge_180_120_crisis": "vital_measurement",
+    "acute_neurologic_or_visual_tod": "neuro_focal",
+    "acute_cardiac_aortic_or_pulmonary_tod": "auscultation",
+    "oliguria_or_anuria_lt_0_5_ml_kg_h": "vital_measurement",
+    "volume_overload_uremia_or_hyperkalemia_signs": "inspection"
   },
   "colloquial_synonyms_es": {
     "concept_hypoxemia": ["desaturacion", "baja saturacion", "spo2", "falta de oxigeno", "cianosis"],
@@ -847,7 +922,17 @@
     "talks_in_words_or_silent_chest": ["torax silente", "habla entrecortada", "tripode", "asma grave"],
     "peak_expiratory_flow_pef_pct": ["pef", "pico flujo", "flujo espiratorio"],
     "epigastric_pain_radiating_to_back": ["dolor cinturon", "epigastralgia dorso", "pancreatitis"],
-    "serum_lipase_u_l": ["lipasa", "enzimas pancreaticas", "pancreatitis"]
+    "serum_lipase_u_l": ["lipasa", "enzimas pancreaticas", "pancreatitis"],
+    "concept_unilateral_leg_swelling": ["tvp", "pierna hinchada", "pantorrilla hinchada", "trombosis venosa"],
+    "rlq_pain_mcburney_tenderness": ["fosa iliaca derecha", "mcburney", "apendicitis", "fid"],
+    "rebound_rigidity_or_rovsing_sign": ["blumberg", "rovsing", "rebote", "irritacion peritoneal"],
+    "ct_abdomen_pelvis_appendicitis": ["tc abdomen", "apendicitis tc"],
+    "expanding_unilateral_erythema_warmth_edema": ["celulitis", "erisipela", "pierna roja caliente"],
+    "nsti_pain_out_of_proportion_bullae_crepitus": ["fascitis necrotizante", "crepitacion", "bullas hemorragicas", "dolor desproporcionado"],
+    "compression_venous_ultrasound_dvt": ["doppler venoso", "eco venoso", "compresion venosa", "tvp"],
+    "severe_bp_ge_180_120_crisis": ["crisis hipertensiva", "emergencia hipertensiva", "pa 180 120"],
+    "oliguria_or_anuria_lt_0_5_ml_kg_h": ["oliguria", "anuria", "orina poco", "aki", "falla renal"],
+    "serum_creatinine_kdigo_rise": ["creatinina", "kdigo", "aki", "lesion renal aguda"]
   },
   "modality_bundles": [
     {

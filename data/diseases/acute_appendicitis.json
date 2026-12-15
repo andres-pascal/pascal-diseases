@@ -1,0 +1,934 @@
+{
+  "id": "acute_appendicitis",
+  "name_es": "Apendicitis Aguda",
+  "name_en": "Acute Appendicitis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB10.0",
+      "title_es": "Apendicitis aguda",
+      "title_en": "Acute appendicitis",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1442429534"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K35.80",
+        "K35.2",
+        "K35.3"
+      ],
+      "snomed_ct": [
+        "85189001"
+      ],
+      "mondo": [
+        "MONDO:0001053"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001064"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Apendicitis aguda",
+      "Dolor en fosa ilíaca derecha",
+      "Abdomen agudo apendicular",
+      "Plastrón apendicular"
+    ],
+    "synonyms_en": [
+      "Acute appendicitis",
+      "Appendicitis"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Emergentología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Digestivo / Hepatobiliar"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Inflamación aguda del apéndice cecal (emergencia quirúrgica abdominal más frecuente), típicamente iniciada por obstrucción luminal (fecalito o hiperplasia linfoide) que evoluciona desde dolor visceral periumbilical/epigástrico con anorexia hacia dolor somático localizado en fosa ilíaca derecha (punto de McBurney), fiebre baja y defensa/rebote (signo de Blumberg). La Guía WSES Jerusalén 2020 recomienda estratificar con puntajes clínicos (Alvarado/AIR), ecografía abdominal como 1.ª imagen en jóvenes/embarazadas, TC abdominal con contraste en adultos si hay duda diagnóstica, y apendicectomía laparoscópica precoz con antibiótico perioperatorio.",
+    "fisiopatologia_esencial": "La obstrucción luminal produce distensión, congestión venosa, isquemia mucosa e invasión bacteriana polimicrobiana (E. coli, Bacteroides fragilis), progresando en 24–72 h a gangrena, perforación, absceso localizado o peritonitis generalizada.",
+    "epidemiologia_clave": "Riesgo acumulado a lo largo de la vida ~7–9%; pico de incidencia entre los 10 y 30 años, pero con mayor tasa de perforación y mortalidad en adultos mayores (>60 años) y presentaciones atípicas.",
+    "factores_de_riesgo": [
+      "Edad joven (10–35 años; sexo masculino levemente predominante)",
+      "Fecalito obstructivo (predictor de apendicitis complicada y fracaso de manejo no operatorio)",
+      "Presentación tardía (>36–48 h desde el inicio del dolor) o edad avanzada (perforación >30%)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "En TODA mujer en edad fértil con dolor en fosa ilíaca derecha, realizar prueba de embarazo (beta-hCG) obligatoria para descartar embarazo ectópico roto antes de TC o quirófano.",
+      "La migración del dolor desde epigastrio/periumbilical hacia fosa ilíaca derecha + defensa/signo de Rovsing son los hallazgos semiológicos de mayor rendimiento (JAMA RCE 1996).",
+      "La analgesia IV (ej. paracetamol o fentanilo titulado) NO enmascara el diagnóstico quirúrgico de apendicitis ni empeora la precisión del examen físico — aliviar el dolor es buena práctica clínica."
+    ],
+    "trampas_diagnosticas": [
+      "Una ecografía abdominal que 'no visualiza el apéndice' NO descarta apendicitis (alta tasa de estudios no concluyentes en obesidad o apéndice retrocecal): proceder a TC abdominal o RM en embarazo.",
+      "Apéndice pélvico o retrocecal puede causar piuria leve/disuria (simulando ITU) o diarrea leve sin signo de McBurney clásico.",
+      "No olvidar cobertura anaerobia (metronidazol + ceftriaxona, o piperacilina-tazobactam) en apendicitis perforada o perioperatoria."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_pyelonephritis",
+        "icd11_code": "GB51",
+        "name_es": "Pielonefritis aguda / Cólico ureteral derecho / Embarazo ectópico / Torsión ovárica",
+        "distinguishing_clue": "Fiebre alta + puñopercusión + nitritos urinarios, o beta-hCG positiva en mujer en edad fértil."
+      },
+      {
+        "disease_id": "acute_pancreatitis",
+        "icd11_code": "DC31",
+        "name_es": "Pancreatitis aguda / Diverticulitis / Enfermedad de Crohn (ileítis terminal)",
+        "distinguishing_clue": "Dolor epigástrico en barra con lipasa >=3× LSN, o engrosamiento ileal en TC."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "rlq_pain_mcburney_tenderness",
+      "name": "Dolor y sensibilidad focalizada en fosa ilíaca derecha (punto de McBurney)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "301716002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.3
+      },
+      "independence_group": "rlq_peritoneal_exam",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "narrative_phrases_es": [
+        "dolor en fosa iliaca derecha",
+        "dolor en fid",
+        "punto de mcburney positivo",
+        "mcburney positivo",
+        "dolor a la palpacion en fosa iliaca derecha",
+        "dolor en cuadrante inferior derecho"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin dolor en fosa iliaca derecha",
+        "mcburney negativo"
+      ],
+      "clinical_pearl": "Hallazgo más potente en el metaanálisis JAMA RCE (Wagner 1996: LR+ 7.3–8.5, LR− ~0.20)."
+    },
+    {
+      "id": "pain_migration_periumbilical_to_rlq",
+      "name": "Migración típica del dolor desde epigastrio/periumbilical hacia fosa ilíaca derecha",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "162037008",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.62
+      },
+      "independence_group": "visceral_to_somatic_migration",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "narrative_phrases_es": [
+        "dolor que migro a fosa iliaca derecha",
+        "migracion del dolor a fid",
+        "inicio periumbilical y migro a fid",
+        "dolor periumbilical que luego se localizo en fid",
+        "cronologia de murphy"
+      ],
+      "clinical_pearl": "Refleja la transición de dolor visceral (fibras C periumbilicales) a irritación parietal somática en FID."
+    },
+    {
+      "id": "rebound_rigidity_or_rovsing_sign",
+      "name": "Irritación peritoneal: defensa/rigidez en FID, rebote (Blumberg) o signo de Rovsing/psoas positivo",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002585",
+      "snomed_ct": "35611005",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "rlq_peritoneal_exam",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "narrative_phrases_es": [
+        "signo de blumberg positivo",
+        "blumberg positivo",
+        "descompresion dolorosa",
+        "signo de rebote positivo",
+        "signo de rovsing positivo",
+        "rovsing positivo",
+        "signo del psoas positivo",
+        "defensa en fosa iliaca derecha",
+        "abdomen en tabla"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "blumberg negativo",
+        "sin signos de irritacion peritoneal",
+        "sin defensa ni rebote",
+        "rovsing negativo"
+      ],
+      "clinical_pearl": "La rigidez/defensa abdominal y el rebote en FID orientan a irritación peritoneal o perforación -> interconsulta quirúrgica inmediata."
+    },
+    {
+      "id": "anorexia_nausea_appendicitis",
+      "name": "Anorexia marcada y náuseas/vómitos posteriores al inicio del dolor",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002039",
+      "snomed_ct": "79890006",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 1.7
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "independence_group": "gi_reflex_symptoms",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "narrative_phrases_es": [
+        "anorexia",
+        "falta de apetito",
+        "hiporexia",
+        "nauseas posteriores al dolor"
+      ],
+      "clinical_pearl": "Clásicamente las náuseas aparecen DESPUÉS del inicio del dolor abdominal (a diferencia de la gastroenteritis)."
+    },
+    {
+      "id": "fever_gt_38",
+      "name": "Fiebre (>=38.0 °C — fiebre alta >38.5 °C alerta sobre perforación/absceso)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "loinc_code": "8310-5",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.84
+      },
+      "independence_group": "systemic_inflammation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "clinical_pearl": "Fiebre elevada (>38.5–39 °C) con leucocitosis intensa sugiere apendicitis perforada o absceso."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": false,
+    "rationale": "La confirmación por imagen (ecografía o TC abdominal) reduce la tasa de apendicectomías negativas de >15% a <3% sin demorar cirugía en abdomen agudo perforado."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 58.0,
+      "ward": 52.0
+    },
+    "fn_catastrophic_k": 3.5,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 0.55,
+      "ward": 0.45
+    },
+    "acute_instability_delay_rate_per_hour": 3.2,
+    "acute_instability_red_flag_ids": [
+      "rebound_rigidity_or_rovsing_sign"
+    ],
+    "l_anchor_full_clu": 15.0,
+    "l_anchor_emp_clu": 10.0,
+    "default_tx_harm_full_clu": 6.0,
+    "default_tx_harm_emp_clu": 4.0,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "appendicitis_stat_surgery_consult_and_bhcg",
+      "name": "Interconsulta quirúrgica urgente + beta-hCG obligatoria en mujer en edad fértil + nada por boca (NPO) y vía IV",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "rebound_rigidity_or_rovsing_sign"
+      ],
+      "reason_es": "Guía WSES 2020: ante signos de irritación peritoneal en FID activar evaluación quirúrgica temprana, descartar embarazo ectópico y preparar profilaxis antibiótica perioperatoria.",
+      "turnaround_hours": 0.35,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "wbc_neutrophilia_crp_appendicitis",
+      "name": "Hemograma (leucocitosis >10.000/µL con neutrofilia >75%) y PCR sérica",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Aumentar probabilidad diagnóstica e integrar puntaje de Alvarado/AIR; leucocitos + PCR ambos normales tienen muy alto VPN en presentaciones >12 h.",
+      "expected_findings": "Leucocitosis >10.000/µL con neutrofilia >75% y elevación progresiva de PCR (>10–50 mg/L).",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "6690-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "inflammatory_lab_appendicitis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_APPENDICITIS_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "gfr_ml_min"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Lab: Leucocitosis con neutrofilia / PCR elevada",
+          "phrases": [
+            "leucocitosis con neutrofilia",
+            "leucocitosis con desviacion a la izquierda",
+            "gb 15000",
+            "gb 16000",
+            "gb 18000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rlq_ultrasound_appendix",
+      "name": "Ecografía abdominal focalizada en FID (1.ª imagen en jóvenes, delgados y embarazadas)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar estructura tubular aperistáltica no compresible >6 mm sin radiación ionizante (alta especificidad; si no visualiza el apéndice, proceder a TC/RM).",
+      "expected_findings": "Diámetro apendicular >6 mm, pared engrosada no compresible, apendicolito o líquido libre periapendicular.",
+      "sensitivity": {
+        "low": 0.72,
+        "high": 0.86
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "lr_pos": {
+        "low": 9.0,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "appendix_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "WSES_APPENDICITIS_2020"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Ecografía FID: Apéndice >6 mm no compresible",
+          "phrases": [
+            "eco muestra apendicitis",
+            "apendice no compresible",
+            "apendice aumentado de tamano",
+            "apendicolito en eco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct_abdomen_pelvis_appendicitis",
+      "name": "TC abdominopélvica con contraste (estándar de oro en adultos; sensibilidad/especificidad >94%)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmación definitiva de apendicitis, identificación de perforación/absceso/fecalito y diagnóstico de imitadores alternativos en un solo estudio.",
+      "expected_findings": "Apéndice dilatado >6 mm con realce parietal, estriación grasa periapendicular, fecalito, absceso o aire extraluminal.",
+      "sensitivity": {
+        "low": 0.93,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.93,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "rlq_ultrasound_appendix"
+      ],
+      "superior_modality_supersedes": [
+        "rlq_ultrasound_appendix"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wagner_JAMA_RCE_Appendicitis_1996",
+      "turnaround_hours": 1.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.55,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "appendix_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_APPENDICITIS_2020"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC abdomen: Apendicitis aguda confirmada",
+          "phrases": [
+            "tc muestra apendicitis",
+            "apendicitis en tc",
+            "apendice dilatado en tc",
+            "fecalito en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC abdomen: Apéndice normal (descarta apendicitis)",
+          "phrases": [
+            "apendice normal en tc",
+            "tc descarta apendicitis"
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "alvarado_appendicitis_score",
+      "name": "Puntaje Clínico de Alvarado (MANTRELS — WSES 2020)",
+      "source_guideline_ref": "WSES_APPENDICITIS_2020",
+      "criteria_type": "additive_score",
+      "summary": "Estratifica probabilidad pre-imagen en bajo riesgo (<5), riesgo intermedio (5–6 -> imagen obligatoria) y alto riesgo (>=7 -> cirugía/confirmación por imagen).",
+      "items": [
+        {
+          "id": "alv_migration",
+          "label": "Migración del dolor a FID (+1)",
+          "group": "symptoms",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "pain_migration_periumbilical_to_rlq",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "pain_migration_periumbilical_to_rlq",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "alv_anorexia_nausea",
+          "label": "Anorexia y/o náuseas-vómitos (+2)",
+          "group": "symptoms",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "anorexia_nausea_appendicitis",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "anorexia_nausea_appendicitis",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "alv_rlq_tenderness",
+          "label": "Dolor focal en FID / McBurney (+2)",
+          "group": "signs",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "rlq_pain_mcburney_tenderness",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "rlq_pain_mcburney_tenderness",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "alv_rebound",
+          "label": "Rebote / irritación peritoneal en FID (+1)",
+          "group": "signs",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "rebound_rigidity_or_rovsing_sign",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "rebound_rigidity_or_rovsing_sign",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "alv_fever",
+          "label": "Fiebre >=37.3–38 °C (+1)",
+          "group": "signs",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "fever_gt_38",
+                  "state": "present"
+                },
+                {
+                  "op": "vital",
+                  "field": "temp_c",
+                  "compare": ">=",
+                  "value": 37.3
+                }
+              ]
+            },
+            "false_when": {
+              "op": "vital",
+              "field": "temp_c",
+              "compare": "<",
+              "value": 37.3
+            }
+          }
+        },
+        {
+          "id": "alv_leukocytosis_shift",
+          "label": "Leucocitosis >10.000/µL con neutrofilia >75% (+3)",
+          "group": "laboratory",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "wbc_neutrophilia_crp_appendicitis",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "wbc_neutrophilia_crp_appendicitis",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ALVARADO_HIGH_PROBABILITY",
+          "label": "Alvarado >=7: Alta probabilidad — activar evaluación quirúrgica y confirmación por imagen",
+          "min_score": 7,
+          "max_score": 10,
+          "clinical_action": "Interconsulta quirúrgica inmediata, NPO, vía IV, antibiótico perioperatorio y confirmación por ecografía/TC según edad/sexo."
+        },
+        {
+          "classification": "ALVARADO_INTERMEDIATE",
+          "label": "Alvarado 5–6: Probabilidad intermedia — realizar ecografía FID / TC abdominal",
+          "min_score": 5,
+          "max_score": 6,
+          "clinical_action": "Solicitar ecografía abdominal (o TC con contraste en adulto) para confirmar o excluir apendicitis."
+        },
+        {
+          "classification": "ALVARADO_LOW",
+          "label": "Alvarado <5: Baja probabilidad clínica — reevaluar diferenciales y pautas de alarma",
+          "min_score": 0,
+          "max_score": 4,
+          "clinical_action": "Considerar causas alternativas; si persiste dolor reevaluar en 12–24 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Perforación apendicular (tasa creciente después de las 24–36 h), absceso intraabdominal, pileflebitis, peritonitis difusa y sepsis abdominal.",
+    "expected_course_treated": "Apendicectomía laparoscópica precoz en apendicitis no complicada permite egreso en 24–48 h con recuperación completa (>98%).",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Apendicectomía laparoscópica (no retrasar >24 h en no complicada; urgente si perforada) con dosis única perioperatoria en no complicada o 3–5 días de antibióticos en perforada con control de foco.",
+        "action_if_no_response": "Si fiebre/dolor en día 4–7 postoperatorio: TC abdominal para descartar colección/absceso intraabdominal."
+      },
+      {
+        "timeframe": "7–14 días postoperatorio",
+        "expected_markers": "Reincorporación habitual, control de herida quirúrgica sin signos de infección y revisión de anatomía patológica.",
+        "action_if_no_response": "Si hallazgo incidental de neoplasia apendicular o mucocele, derivar a cirugía oncológica y colonoscopía en >40 años."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Apendicitis aguda no complicada (catarral / flemonosa)",
+      "Apendicitis complicada (gangrenosa, perforada, absceso o plastrón periapendicular)"
+    ],
+    "complications": [
+      {
+        "name": "Perforación y peritonitis difusa / shock séptico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Fiebre >38.5 °C, defensa generalizada ('abdomen en tabla'), taquicardia o hipotensión."
+      },
+      {
+        "name": "Absceso intraabdominal residual o infección de herida quirúrgica",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Fiebre recurrente, íleo persistente y leucocitosis entre días 4 y 10 post-cirugía."
+      }
+    ],
+    "prognosis": "Mortalidad <0.1% en apendicitis no complicada y 1–5% en apendicitis perforada del adulto mayor.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda apendicitis confirmada o altamente sospechada requiere internación quirúrgica",
+      "Perforación con sepsis/inestabilidad hemodinámica -> cirugía urgente + UCI"
+    ],
+    "follow_up_and_monitoring": "Revisar anatomía patológica post-apendicectomía (especialmente en >40 años para descartar neoplasia apendicular) y vigilancia de herida."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "acute_appendicitis_wses_2020",
+      "scenario_label": "Apendicitis Aguda — Esquemas Antibióticos Perioperatorios y Complicada (WSES 2020)",
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con apendicitis aguda (coadyuvante a apendicectomía laparoscópica)",
+      "default_horizon_days": 4,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "app_1L_ceftriaxone_plus_metronidazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Perioperatoria / Complicada Comunitaria: Ceftriaxona 2 g IV + Metronidazol 500 mg IV",
+          "selection_criteria": "Cobertura empírica contra Enterobacterales + anaerobios (Bacteroides fragilis): dosis única preincisión si no complicada; continuar 3–5 días post-control de foco si perforada.",
+          "non_pharmacological_measures": [
+            "Apendicectomía laparoscópica como tratamiento definitivo estándar (WSES 2020)",
+            "NPO, hidratación isotónica balanceada y analgesia IV segura (paracetamol/fentanilo)",
+            "Si absceso/plastrón evolucionado estable -> antibióticos IV + drenaje percutáneo guiado"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_APPENDICITIS_2020",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Antibiótico preoperatorio de amplio espectro contra bacilos gramnegativos y anaerobios (dosis única en no complicada; 3–5 días en perforada tras control de foco)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina de 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV 30–60 min antes de la incisión quirúrgica",
+                "maintenance_dose": "2 g IV cada 24 h (solo 3–5 días si apendicitis perforada; suspender post-cirugía si no complicada)",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Dosis única (no complicada) o 3–5 d (perforada)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste agudo.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hallazgos intraoperatorios (perforación/gangrena)",
+                  "Curva térmica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_appendicitis_perioperative",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol antianaerobio",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "500 mg IV en 30 min preoperatorio",
+                "maintenance_dose": "500 mg IV cada 8 h (solo 3–5 días si perforada)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Dosis única o 3–5 d (perforada)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Reducir 50% en cirrosis Child-Pugh C.",
+                  "elderly_frail": "Vigilar interacción con warfarina (CYP2C9) y neurotoxicidad si uso prolongado.",
+                  "pregnancy_lactation": "Compatible cuando está indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Verificar warfarina basal (riesgo sangrado CYP2C9)",
+                  "Evitar alcohol (efecto disulfiram)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_appendicitis_anaerobic_coverage",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "app_2L_betalactam_allergy_cipro_metro",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Alergia Severa a Betalactámicos: Ciprofloxacino IV + Metronidazol IV (o Meropenem si shock/BLEE)",
+          "selection_criteria": "Anafilaxia previa a betalactámicos (alternativa ciprofloxacino + metronidazol) o shock séptico abdominal/riesgo BLEE (meropenem).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_APPENDICITIS_2020",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Fluoroquinolona + metronidazol en alergia grave a betalactámicos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ciprofloxacino IV",
+              "inn_en": "ciprofloxacin",
+              "drug_class": "Fluoroquinolona",
+              "rxcui": "2551",
+              "atc": [
+                "J01MA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "400 mg IV en 60 min",
+                "maintenance_dose": "400 mg IV cada 12 horas",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Dosis única o 3–5 d si perforada"
+                },
+                "adjustments": {
+                  "renal": "Si TFG <30: 400 mg IV c/24 h.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Evitar si hay alternativa segura."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc",
+                  "Interacciones CYP1A2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ciprofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 800.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "appendicitis_betalactam_allergy",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_APP_ANTICOAGULANT_PREOP_BLEED",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST"
+      ],
+      "message": "Alerta preoperatoria en apendicitis: paciente anticoagulado (DOAC/warfarina) requiere suspender dosis, documentar hora de última ingesta y coordinar reversión o ventana quirúrgica segura con cirugía/hematología.",
+      "guideline_ref": "WSES_APPENDICITIS_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_APPENDICITIS_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32295644",
+      "note": "Di Saverio et al. WSES Jerusalem Acute Appendicitis Guidelines 2020"
+    },
+    {
+      "type": "PMID",
+      "id": "8918857",
+      "note": "Wagner et al. JAMA RCE 1996 (Metaanálisis semiológico de apendicitis)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB10.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "f15d3f858f452fc1",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

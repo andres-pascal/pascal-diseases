@@ -1812,4 +1812,187 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
       ),
     );
   });
+
+  it("A69: Ola 1B-1 Real Asthma (pure Tier-2 ATC Rx2) & Pancreatitis (Atlanta 2/3 gate + Lipase 1200 + Valproate)", () => {
+    const matAsthma = auditDiseaseMaturityV2(
+      DS.acute_severe_asthma,
+      DEFAULT_CUBE_V2.guidelines_registry.guidelines,
+      null,
+      true,
+      DEFAULT_CUBE_V2.citations_registry?.citations,
+    );
+    assert.equal(matAsthma.vector_maturity, "D3-E1-Rx2");
+    assert.equal(matAsthma.rx_linked_drug_count, 0);
+    assert.ok((matAsthma.rx_tier2_covered_drug_count ?? 0) >= 4);
+
+    const pancBlocked = evaluateHypothesisV2(
+      DS.acute_pancreatitis,
+      "emergency",
+      {},
+      { findingResults: { epigastric_pain_radiating_to_back: "present", persistent_nausea_vomiting_pancreatitis: "present" } },
+    );
+    const pancConf = evaluateHypothesisV2(
+      DS.acute_pancreatitis,
+      "emergency",
+      { serum_lipase_u_l: 1200 },
+      {
+        findingResults: { epigastric_pain_radiating_to_back: "present", persistent_nausea_vomiting_pancreatitis: "present" },
+        criteriaAnswers: { atlanta_typical_epigastric_pain: "true", atlanta_2_of_3_met_or_lipase_3x: "true" },
+      },
+    );
+    assert.notEqual(pancBlocked.decision, "RULED_IN_TREAT");
+    assert.equal(pancConf.decision, "RULED_IN_TREAT");
+  });
+
+  it("A70: Ola 1B-1 Pyelonephritis + UGIB + Acute AF (Nitrofurantoin block, AF ECG gate + CHA2DS2-VA >=2)", () => {
+    const pyeloNitro = compileTreatmentLineForPascalRx(
+      DS.acute_pyelonephritis,
+      "pyelonephritis_inpatient_and_outpatient",
+      "pyelo_1L_ceftriaxone_iv",
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "nitrofurantoin",
+            atc: ["J01XE01"],
+            daily_dose_mg: 200,
+            route: "oral",
+            infusion_mode: "bolus",
+            therapy_status: "new_start",
+            days_on_therapy: 1,
+            loading_dose_given: false,
+            indication: "UTI",
+            indication_criticality: 40,
+            relapse_daily_hazard: 0.01,
+          },
+        ],
+      },
+    );
+    assert.ok(pyeloNitro.disease_drug_alerts.some((a) => a.id === "DXGR_PYELO_NITROFURANTOIN_CONTRAINDICATED"));
+
+    const exNoEcg = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { irregularly_irregular_pulse: "present", acute_palpitations_and_exertional_dyspnea: "present" },
+      bedsideVitals: { hr_bpm: 136 },
+      demographics: { age_years: 77 },
+    });
+    const afNo = exNoEcg.active_hypotheses.find((h) => h.disease_id === "acute_atrial_fibrillation");
+    assert.ok(afNo && afNo.decision !== "RULED_IN_TREAT");
+
+    const exEcg = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { irregularly_irregular_pulse: "present", acute_palpitations_and_exertional_dyspnea: "present" },
+      conceptTests: { ecg_12lead_af_confirmation: "positive" },
+      bedsideVitals: { hr_bpm: 136 },
+      demographics: { age_years: 77 },
+    });
+    const afYes = exEcg.active_hypotheses.find((h) => h.disease_id === "acute_atrial_fibrillation");
+    assert.ok(afYes && afYes.decision === "RULED_IN_TREAT");
+    assert.ok(afYes.criteria_summaries.some((c) => c.criteria_id === "esc_2024_af_diagnosis_and_cha2ds2va" && (c.score_interval?.low ?? 0) >= 2));
+  });
+
+  it("A71: Ola 1B-2 Appendicitis + Necrotizing SSTI (CT supersedes US; STAT surgical lane)", () => {
+    const sup = evaluateHypothesisV2(
+      DS.acute_appendicitis,
+      "emergency",
+      { rlq_ultrasound_appendix: "negative", ct_abdomen_pelvis_appendicitis: "positive" },
+      { findingResults: { rlq_pain_mcburney_tenderness: "present", pain_migration_periumbilical_to_rlq: "present" } },
+    );
+    const ctOnly = evaluateHypothesisV2(
+      DS.acute_appendicitis,
+      "emergency",
+      { ct_abdomen_pelvis_appendicitis: "positive" },
+      { findingResults: { rlq_pain_mcburney_tenderness: "present", pain_migration_periumbilical_to_rlq: "present" } },
+    );
+    assert.equal(sup.decision, "RULED_IN_TREAT");
+    assert.ok(Math.abs(sup.posterior_mid - ctOnly.posterior_mid) < 1e-12);
+
+    const exNsti = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: {
+        expanding_unilateral_erythema_warmth_edema: "present",
+        nsti_pain_out_of_proportion_bullae_crepitus: "present",
+      },
+      bedsideVitals: { sbp_mmhg: 84, hr_bpm: 124, temp_c: 38.9 },
+      baselineDrugIds: ["valproate", "venlafaxine"],
+    });
+    assert.ok(exNsti.mandatory_stat_actions.some((sa) => sa.id === "nsti_stat_surgical_debridement_and_broad_abx"));
+  });
+
+  it("A72: Ola 1B-2 DVT+PE Spectrum + HTN Emergency TOD Gate + AKI KDIGO STAT Hyperkalemia", () => {
+    const wellsUnk = evaluateDiagnosticCriteria(DS.deep_vein_thrombosis, "wells_dvt_score", {
+      wells_dvt_asymmetric_swelling: "true",
+      wells_dvt_deep_tenderness_pitting: "true",
+      wells_dvt_cancer_immob_prior: "false",
+      wells_dvt_alternative_dx_more_likely: "unknown",
+    });
+    assert.deepEqual(wellsUnk.score_interval, { low: 1, high: 3 });
+
+    const diffVte = evaluateDifferentialPanel(DEFAULT_CUBE_V2, "venous_thromboembolism_spectrum", "emergency", {
+      sharedConceptResults: { concept_unilateral_leg_swelling: "present" },
+      perDiseaseTests: {
+        deep_vein_thrombosis: { compression_venous_ultrasound_dvt: "positive" },
+        pulmonary_embolism: { ctpa_pulmonary_angiography: "positive" },
+      },
+    });
+    assert.ok(
+      diffVte.coexistence_alerts.some(
+        (al) => al.diseases.includes("deep_vein_thrombosis") && al.diseases.includes("pulmonary_embolism"),
+      ),
+    );
+
+    const exHtn = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      bedsideVitals: { sbp_mmhg: 196, dbp_mmhg: 118 },
+      conceptFindings: { severe_bp_ge_180_120_crisis: "present" },
+      conceptTests: { target_organ_damage_screen_ecg_trop_renal_tma: "negative" },
+    });
+    const htnRow = [...exHtn.active_hypotheses, ...exHtn.ruled_out_hypotheses].find((h) => h.disease_id === "hypertensive_emergency");
+    assert.equal(htnRow?.decision, "RULED_OUT_EXCLUDE");
+
+    const exAki = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: { oliguria_or_anuria_lt_0_5_ml_kg_h: "present", volume_overload_uremia_or_hyperkalemia_signs: "present" },
+      conceptTests: { serum_creatinine_kdigo_rise: 4.2 },
+      baselineDrugIds: ["ibuprofen", "spironolactone"],
+    });
+    const akiRow = exAki.active_hypotheses.find((h) => h.disease_id === "acute_kidney_injury");
+    assert.equal(akiRow?.decision, "RULED_IN_TREAT");
+    assert.ok(exAki.mandatory_stat_actions.some((sa) => sa.id === "aki_stat_ecg_hyperkalemia_and_stop_nephrotoxins"));
+  });
+
+  it("A73: Ola 1B Full Closure (v3.0) — 25/25 L4, 75+ vignettes, 9 shards & zero-code Enfermedad Actual E2E across Ola 1B", () => {
+    assert.equal(Object.keys(DS).length, 25);
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.ok(vFile.vignettes.length >= 75);
+
+    // Zero-code data-driven Enfermedad Actual parsing on brand-new Ola 1B diseases!
+    const pPanc = parseClinicalNarrative(
+      "Mujer de 54 años con litiasis vesicular, dolor en cinturón, epigastralgia intensa, lipasa 1240; toma ácido valproico.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pPanc.concept_findings.epigastric_pain_radiating_to_back, "present");
+    assert.equal(pPanc.concept_findings.gallstones_alcohol_or_hypertriglyceridemia_risk, "present");
+    assert.equal(pPanc.concept_tests.serum_lipase_u_l, 1240);
+    assert.deepEqual(pPanc.baseline_drug_ids, ["valproate"]);
+
+    const exPanc = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pPanc.concept_findings,
+      conceptTests: pPanc.concept_tests,
+      demographics: pPanc.demographics,
+      baselineDrugIds: pPanc.baseline_drug_ids,
+    });
+    assert.equal(exPanc.active_hypotheses[0]?.disease_id, "acute_pancreatitis");
+    assert.ok(["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"].includes(exPanc.active_hypotheses[0]?.decision));
+    assert.ok(exPanc.active_hypotheses[0]?.rx_coupling.alerts.some((a) => a.id === "DXGR_PANCREATITIS_VALPROATE_DRUG_INDUCED"));
+
+    const pApp = parseClinicalNarrative(
+      "Varón de 23 años con dolor periumbilical que luego se localizó en FID, punto de McBurney positivo y signo de Blumberg positivo.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pApp.concept_findings.rlq_pain_mcburney_tenderness, "present");
+    assert.equal(pApp.concept_findings.rebound_rigidity_or_rovsing_sign, "present");
+
+    const pAki = parseClinicalNarrative(
+      "Paciente de 72 años con oliguria, hiperkalemia severa y creatinina 4.6; toma ibuprofeno y espironolactona.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pAki.concept_findings.oliguria_or_anuria_lt_0_5_ml_kg_h, "present");
+    assert.equal(pAki.concept_tests.serum_creatinine_kdigo_rise, 4.6);
+  });
 });

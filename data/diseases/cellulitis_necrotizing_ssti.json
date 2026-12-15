@@ -1,0 +1,854 @@
+{
+  "id": "cellulitis_necrotizing_ssti",
+  "name_es": "Celulitis Aguda e Infección Necrotizante de Partes Blandas (IPPB / Fascitis Necrotizante)",
+  "name_en": "Acute Cellulitis & Necrotizing Soft Tissue Infection (SSTI / NSTI)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "1B70",
+      "title_es": "Celulitis bacteriana (espectro IPPB e infección necrotizante de tejidos blandos)",
+      "title_en": "Bacterial cellulitis",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1175139617"
+    },
+    "cross_maps": {
+      "icd10": [
+        "L03.90",
+        "M72.6"
+      ],
+      "snomed_ct": [
+        "128045006",
+        "52486002"
+      ],
+      "mondo": [
+        "MONDO:0001506"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002481",
+        "D019115"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Celulitis bacteriana",
+      "Erisipela",
+      "Infección de piel y partes blandas",
+      "IPPB",
+      "Fascitis necrotizante",
+      "Gangrena de Fournier"
+    ],
+    "synonyms_en": [
+      "Cellulitis",
+      "Necrotizing fasciitis",
+      "NSTI",
+      "SSTI"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Interna",
+      "Emergentología",
+      "Cirugía General",
+      "Dermatología"
+    ],
+    "organ_systems": [
+      "Piel y Tejidos Blandos",
+      "Sistémico / Infeccioso"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Espectro de infecciones bacterianas de dermis, tejido subcutáneo y planos fasciales profundos: desde celulitis no purulenta (predominantemente Streptococcus beta-hemolítico y S. aureus) y celulitis purulenta/absceso (riesgo de SARM) hasta la emergencia quirúrgica letal de Fascitis Necrotizante (IPPB necrotizante). La clave clínica en cabecera (IDSA 2014 + WSES 2018 + Fernando Ann Surg 2019) es delimitar con marcador el borde eritematoso y rastrear activamente banderas rojas necrotizantes (dolor desproporcionado al examen, bullas hemorrágicas, crepitación, equimosis/necrosis o hipotensión) que exigen desbridamiento quirúrgico inmediato y antibióticos IV con efecto antitoxina.",
+    "fisiopatologia_esencial": "Penetración bacteriana a través de disrupción cutánea (tiña pedis, úlcera, trauma, punción); en formas necrotizantes la trombosis microvascular y las exotoxinas estreptocócicas/estafilocócicas destruyen rápidamente planos fasciales profundos antes de manifestarse por completo en la superficie cutánea.",
+    "epidemiologia_clave": "La celulitis motiva >2% de las internaciones médicas; la fascitis necrotizante es menos frecuente (~0.4–1/100.000/año) pero conlleva mortalidad de 20–35% que se duplica por cada 12–24 h de retraso quirúrgico.",
+    "factores_de_riesgo": [
+      "Edema crónico/linfedema, insuficiencia venosa, tiña pedis interdigital y obesidad",
+      "Diabetes mellitus, cirrosis, inmunosupresión, consumo de drogas IV y heridas traumáticas/quirúrgicas",
+      "Uso reciente de AINEs (asociado a enmascaramiento y peor evolución en infecciones necrotizantes estreptocócicas)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "UN PUNTAJE LRINEC <6 NO DESCARTA FASCITIS NECROTIZANTE (Fernando Ann Surg 2019: sensibilidad insuficiente ~40–68%): ante dolor desproporcionado, bullas hemorrágicas, crepitación o shock, activar quirófano SIN esperar TC ni LRINEC.",
+      "La celulitis verdadera casi SIEMPRE es unilateral: el eritema bilateral simétrico de piernas suele ser dermatitis por estasis venosa (evitar antibióticos innecesarios).",
+      "Si se prescribe LINEZOLID para cobertura de SARM + inhibición de toxinas en IPPB grave, verificar OBLIGATORIAMENTE ISRS/IRSN (venlafaxina/paroxetina) en Concomitant Pascal por riesgo de síndrome serotoninérgico grave (IMAO reversible)."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir trombosis venosa profunda (TVP) o dermatitis por estasis bilateral con celulitis: en celulitis hay calor, eritema bien delimitable y respuesta a elevación; si hay edema unilateral sin eritema claro, descartar TVP.",
+      "Demorar el desbridamiento quirúrgico de una fascitis necrotizante esperando resonancia o tomografía cuando el paciente está inestable o tiene crepitación/bullas.",
+      "Tratar celulitis purulenta con drenaje de absceso únicamente con cefalexina sin cubrir SARM (doxiciclina o TMP-SMX) cuando existen factores de riesgo o purulencia."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "deep_vein_thrombosis",
+        "icd11_code": "BD71.4",
+        "name_es": "Trombosis Venosa Profunda (TVP — imitador clásico unilateral de pierna)",
+        "distinguishing_clue": "Edema unilateral blando o a tensión sin placa eritematosa caliente bien delimitada; confirmar con ecografía venosa compresiva."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis / Shock Séptico de foco cutáneo / Dermatitis por estasis venosa",
+        "distinguishing_clue": "La dermatitis por estasis es bilateral, crónica, pruriginosa y afebril."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "expanding_unilateral_erythema_warmth_edema",
+      "name": "Placa eritematosa unilateral caliente, edematosa y dolorosa de bordes expansivos",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0010783",
+      "snomed_ct": "271807003",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "cutaneous_inflammation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "narrative_phrases_es": [
+        "celulitis en pierna",
+        "eritema caliente unilateral",
+        "placa eritematosa caliente",
+        "pierna roja y caliente",
+        "eritema expansivo",
+        "erisipela"
+      ],
+      "clinical_pearl": "Marcar los bordes con lápiz dermográfico al ingreso y reevaluar a las 2–6 h (progresión rápida en horas sugiere fascitis necrotizante)."
+    },
+    {
+      "id": "nsti_pain_out_of_proportion_bullae_crepitus",
+      "name": "Banderas rojas necrotizantes: dolor desproporcionado al examen, bullas hemorrágicas, crepitación o equimosis",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000979",
+      "snomed_ct": "52486002",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "necrotizing_hard_signs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "narrative_phrases_es": [
+        "dolor desproporcionado",
+        "bullas hemorragicas",
+        "flictenas hemorragicas",
+        "crepitacion subcutanea",
+        "enfisema subcutaneo",
+        "necrosis cutanea",
+        "fascitis necrotizante"
+      ],
+      "clinical_pearl": "Fernando et al. (Ann Surg 2019): bullas hemorrágicas (esp. 93%) y crepitación (esp. 94%) obligan a activación quirúrgica STAT."
+    },
+    {
+      "id": "purulent_drainage_or_fluctuant_abscess",
+      "name": "Exudado purulento, colección fluctuante o puerta de entrada traumática (sospecha SARM)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "purulence_mrsa_axis",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "narrative_phrases_es": [
+        "absceso fluctuante",
+        "exudado purulento",
+        "supuracion purulenta",
+        "celulitis purulenta"
+      ],
+      "clinical_pearl": "La purulencia o absceso obliga a drenaje incisional y cobertura activa contra SARM (IDSA 2014)."
+    },
+    {
+      "id": "fever_gt_38",
+      "name": "Fiebre (>=38.0 °C) o escalofríos",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "loinc_code": "8310-5",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "systemic_inflammation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "clinical_pearl": "Signo sistémico que eleva la categoría IDSA a moderada/grave y orienta hacia terapia IV inicial."
+    },
+    {
+      "id": "hypotension_sbp_lt_90",
+      "name": "Hipotensión (PAS <90 mmHg) o toxicidad sistémica (alerta de fascitis necrotizante / shock tóxico)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.78,
+        "high": 0.95
+      },
+      "independence_group": "hemodynamic_nsti",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "clinical_pearl": "Hipotensión en IPPB tiene especificidad >90% para infección necrotizante -> activar cirugía + antibióticos IV amplio espectro <1 h."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "La celulitis es primordialmente clínica; ante cualquier signo de alarma necrotizante iniciar antibióticos IV de amplio espectro + antitoxina y activar desbridamiento quirúrgico inmediato."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "emergency": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 28.0,
+      "emergency": 62.0,
+      "ward": 58.0,
+      "icu": 82.0
+    },
+    "fn_catastrophic_k": 4.5,
+    "fp_catastrophic_k": 1.3,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.08,
+      "emergency": 0.65,
+      "ward": 0.55,
+      "icu": 2.2
+    },
+    "acute_instability_delay_rate_per_hour": 6.0,
+    "acute_instability_red_flag_ids": [
+      "nsti_pain_out_of_proportion_bullae_crepitus",
+      "hypotension_sbp_lt_90"
+    ],
+    "l_anchor_full_clu": 9.5,
+    "l_anchor_emp_clu": 6.5,
+    "default_tx_harm_full_clu": 4.5,
+    "default_tx_harm_emp_clu": 3.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "nsti_stat_surgical_debridement_and_broad_abx",
+      "name": "ALARMA FASCITIS NECROTIZANTE STAT: Interconsulta quirúrgica inmediata para desbridamiento + Meropenem + Linezolid (o Vancomicina+Clindamicina) IV <1 h — NO retrasar cirugía por TC/LRINEC",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "nsti_pain_out_of_proportion_bullae_crepitus",
+        "hypotension_sbp_lt_90"
+      ],
+      "reason_es": "Consenso WSES 2018 y Fernando Ann Surg 2019: el desbridamiento quirúrgico precoz y la inhibición de síntesis proteica/toxinas (linezolid o clindamicina) son los únicos determinantes mayores de sobrevida.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "sodium_meq_l",
+        "crp_mg_l",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "soft_tissue_pocus_abscess_or_gas",
+      "name": "Ecografía bedside de partes blandas (diferencia celulitis empedrada vs absceso drenable vs gas fascial)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificar colecciones ocultas que requieren drenaje, descartar TVP concomitante y detectar líquido/gas a lo largo del plano fascial profundo.",
+      "expected_findings": "Edema subcutáneo en 'empedrado' (celulitis), colección anecoica con refuerzo (absceso) o sombra sucia/líquido fascial >2–4 mm (IPPB necrotizante).",
+      "sensitivity": {
+        "low": 0.78,
+        "high": 0.9
+      },
+      "specificity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.14,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ssti_ultrasound",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_SSTI_2014",
+        "WSES_NSTI_2018"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Eco partes blandas: Empedrado / colección / gas fascial",
+          "phrases": [
+            "patron en empedrado",
+            "coleccion subcutanea en eco",
+            "gas en planos fasciales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct_soft_tissue_fascial_gas_or_necrosis",
+      "name": "TC con contraste de extremidad/zona afectada (solo si paciente estable con duda de compromiso fascial profundo)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detectar enfisema subcutáneo profundo, engrosamiento fascial sin realce o abscesos profundos (NUNCA demorar quirófano en shock o signos duros).",
+      "expected_findings": "Gas a lo largo de planos fasciales profundos (altamente específico de IPPB necrotizante) o colecciones subfasciales.",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.45,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ssti_ct_deep",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_NSTI_2018"
+      ]
+    },
+    {
+      "id": "ssti_lab_lrinec_lactate_renal",
+      "name": "Laboratorio de severidad IPPB (PCR, leucocitos, Na+, creatinina, glucemia, Hb, lactato)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar hiponatremia (<135), hiperazoemia, acidosis láctica o trombocitopenia que alertan compromiso sistémico/necrotizante y ajustan posología antibiótica.",
+      "expected_findings": "Hiponatremia, PCR >150 mg/L y lactato elevado incrementan sospecha de infección necrotizante (pero LRINEC <6 jamás excluye).",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Fernando_AnnSurg_NSTI_2019",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "baseline_rx_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_SSTI_2014",
+        "WSES_NSTI_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "sodium_meq_l",
+        "crp_mg_l",
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_wses_ssti_severity_triage",
+      "name": "Estratificación IDSA 2014 / WSES 2018: Celulitis No Purulenta vs Purulenta vs Sospecha Necrotizante",
+      "source_guideline_ref": "IDSA_SSTI_2014",
+      "criteria_type": "categorical_rules",
+      "summary": "Guía la selección antimicrobiana y decisión quirúrgica inmediata según purulencia y signos de alarma necrotizantes.",
+      "items": [
+        {
+          "id": "ssti_clinical_erythema_core",
+          "label": "Placa eritematosa unilateral caliente y dolorosa compatible con IPPB",
+          "group": "core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "expanding_unilateral_erythema_warmth_edema",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "ssti_necrotizing_red_flags",
+          "label": "Alarma NECROTIZANTE (dolor desproporcionado, bullas hemorrágicas, crepitación o shock/hipotensión)",
+          "group": "necrotizing",
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "nsti_pain_out_of_proportion_bullae_crepitus",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "hypotension_sbp_lt_90",
+                  "state": "present"
+                },
+                {
+                  "op": "vital",
+                  "field": "sbp_mmhg",
+                  "compare": "<",
+                  "value": 90
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ssti_purulent_or_mrsa_risk",
+          "label": "Purulencia / absceso drenable o factores de riesgo de SARM",
+          "group": "mrsa",
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "purulent_drainage_or_fluctuant_abscess",
+              "state": "present"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "NSTI_SURGICAL_EMERGENCY",
+          "label": "EMERGENCIA QUIRÚRGICA (Sospecha de Fascitis Necrotizante) — Quirófano STAT + Meropenem + Linezolid IV",
+          "required_item_ids": [
+            "ssti_clinical_erythema_core",
+            "ssti_necrotizing_red_flags"
+          ],
+          "clinical_action": "Activar desbridamiento quirúrgico inmediato + Meropenem 1 g IV c/8 h + Linezolid 600 mg IV c/12 h (verificar ISRS/IRSN y valproato en Concomitant Pascal)."
+        },
+        {
+          "classification": "SSTI_PURULENT_MRSA",
+          "label": "IPPB Purulenta / Absceso — Incisión y drenaje + cobertura SARM (Doxiciclina o TMP-SMX)",
+          "required_item_ids": [
+            "ssti_clinical_erythema_core",
+            "ssti_purulent_or_mrsa_risk"
+          ],
+          "excluded_item_ids": [
+            "ssti_necrotizing_red_flags"
+          ],
+          "clinical_action": "Drenaje quirúrgico + cobertura oral anti-SARM (doxiciclina 100 mg c/12 h o TMP-SMX) y reevaluación en 48 h."
+        },
+        {
+          "classification": "CELLULITIS_NONPURULENT_MILD",
+          "label": "Celulitis No Purulenta — Cobertura antiestreptocócica (Cefalexina VO o Cefazolina IV) + elevación del miembro",
+          "required_item_ids": [
+            "ssti_clinical_erythema_core"
+          ],
+          "excluded_item_ids": [
+            "ssti_necrotizing_red_flags",
+            "ssti_purulent_or_mrsa_risk"
+          ],
+          "clinical_action": "Delimitar bordes con marcador, elevar extremidad, tratar tiña pedis e iniciar betalactámico antiestreptocócico 5 días."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "En celulitis simple: progresión local, linfangitis y bacteriemia; en fascitis necrotizante: destrucción fascial fulminante, shock tóxico, falla multiorgánica y mortalidad >70–90% sin desbridamiento.",
+    "expected_course_treated": "Celulitis no complicada mejora en 48–72 h (5 días de tratamiento suelen bastar si hay respuesta); la IPPB necrotizante requiere múltiples revisiones quirúrgicas programadas ('second-look' a las 24 h).",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Detención de expansión del borde marcado, descenso de fiebre y dolor (en las primeras 24 h el eritema puede intensificarse transitoriamente por lisis bacteriana).",
+        "action_if_no_response": "Si progresa rápidamente o empeora dolor -> reevaluar inmediatamente para absceso profundo, SARM o fascitis necrotizante."
+      },
+      {
+        "timeframe": "5–7 días",
+        "expected_markers": "Resolución del calor, dolor y eritema activo en celulitis no complicada (en IPPB necrotizante: cierre quirúrgico escalonado tras cultivos negativos y tejidos viables).",
+        "action_if_no_response": "Extender antibióticos solo si persiste inflamación activa y descartar osteomielitis subyacente o TVP."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Celulitis no purulenta leve-moderada (estreptocócica)",
+      "IPPB purulenta / absceso (cobertura SARM)",
+      "Infección necrotizante de partes blandas / Fascitis necrotizante (emergencia quirúrgica)"
+    ],
+    "complications": [
+      {
+        "name": "Fascitis necrotizante / Shock tóxico estreptocócico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Progresión en horas, dolor desproporcionado, bullas violáceas, crepitación e hipotensión."
+      },
+      {
+        "name": "Absceso profundo, bacteriemia u osteomielitis contigua",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Fiebre persistente >72 h, fluctuación local o úlcera profunda en pie diabético (sonda ósea positiva)."
+      }
+    ],
+    "prognosis": "Excelente en celulitis simple (>95% curación); reservada en fascitis necrotizante dependiendo directamente del tiempo puerta-quirófano.",
+    "escalation_or_hospitalization_criteria": [
+      "Cualquier bandera roja necrotizante (quirófano STAT + UCI)",
+      "Fiebre >38 °C con SIRS, inmunosupresión, fracaso ambulatorio a 48 h o afectación facial/periorbitaria"
+    ],
+    "follow_up_and_monitoring": "Marcar bordes cutáneos y fotografiar evolución cada 4–12 h en internación; tratar factores predisponentes (tiña pedis, edema crónico) para evitar recurrencias."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ssti_cellulitis_and_nsti",
+      "scenario_label": "IPPB — Esquemas IDSA 2014 & WSES 2018 (Celulitis Ambulatoria hasta Fascitis Necrotizante)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con celulitis no purulenta, purulenta (SARM) o infección necrotizante de partes blandas",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ssti_1L_purulent_mrsa_doxycycline",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Ambulatoria Purulenta / Cobertura SARM: Doxiciclina 100 mg VO c/12 h × 5–7 d (o Cefalexina 500 mg c/6 h si no purulenta)",
+          "selection_criteria": "IPPB ambulatoria purulenta o con riesgo de SARM (para celulitis no purulenta pura preferir cefalexina 500 mg VO c/6 h o combinar ambos si duda estreptococo+SARM).",
+          "non_pharmacological_measures": [
+            "Elevar la extremidad afectada para acelerar resolución del edema y dolor",
+            "Delimitar bordes con marcador y reevaluar a las 48 h",
+            "Incisión y drenaje obligatorios en todo absceso fluctuante"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_SSTI_2014",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "5 días de terapia antibiótica en celulitis no complicada con buena respuesta clínica; doxiciclina/TMP-SMX para cobertura oral de SARM."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina anti-SARM",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 horas con abundante agua (no acostarse por 30 min)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste habitual.",
+                  "elderly_frail": "Separar >=2–4 h de calcio/hierro/antiácidos.",
+                  "pregnancy_lactation": "Contraindicada en embarazo (preferir betalactámico o clindamicina)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta del borde eritematoso 48 h",
+                  "Separación de cationes divalentes"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ssti_mrsa_outpatient",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ssti_2L_necrotizing_meropenem_plus_linezolid",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Emergencia Fascitis Necrotizante / IPPB Grave (WSES 2018): Meropenem 1 g IV c/8 h + Linezolid 600 mg IV c/12 h (cobertura SARM + efecto antitoxina)",
+          "selection_criteria": "Sospecha de infección necrotizante de partes blandas o sepsis severa cutánea (linezolid cubre SARM e inhibe producción de toxinas sin requerir clindamicina adicional; sustituir linezolid por vancomicina+clindamicina si toma ISRS/IRSN).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_NSTI_2018",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Empírico inmediato de amplio espectro + inhibidor de síntesis proteica/toxinas (linezolid o clindamicina) junto con desbridamiento quirúrgico emergente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico de amplio espectro (gramnegativos + anaerobios)",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV",
+                "maintenance_dose": "1 g IV cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "Hasta control quirúrgico y estabilidad clínica"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar por TFG.",
+                  "pregnancy_lactation": "Compatible en emergencia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Verificar valproato basal en Concomitant Pascal",
+                  "Cultivos intraoperatorios"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "necrotizing_ssti_broad_spectrum",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Linezolid IV",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona (anti-SARM + supresión de exotoxinas ribosomales)",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV cada 12 horas",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Desescalar según cultivos tisulares"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (ventaja clave sobre vancomicina en sepsis con AKI).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar plaquetas si >10–14 días y síndrome serotoninérgico con antidepresivos.",
+                  "pregnancy_lactation": "Solo si beneficio vital supera riesgo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Verificar ISRS/IRSN (venlafaxina/paroxetina) en Concomitant Pascal",
+                  "Plaquetas semanales"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "necrotizing_ssti_mrsa_antitoxin",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SSTI_NSAIDS_MASK_NECROTIZING",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en IPPB moderada-grave o sospecha de fascitis necrotizante: enmascaran la progresión clínica, alteran la quimiotaxis neutrofílica y agravan la lesión renal en sepsis (preferir paracetamol o analgesia titulada).",
+      "guideline_ref": "WSES_NSTI_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_SSTI_2014"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_NSTI_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "24947530",
+      "note": "Stevens et al. IDSA Skin & Soft Tissue Infections Guideline 2014"
+    },
+    {
+      "type": "PMID",
+      "id": "29672405",
+      "note": "Fernando et al. Ann Surg 2019 (Metaanálisis DTA Fascitis Necrotizante & LRINEC)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1B70"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "ff22d5129f3e6843",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

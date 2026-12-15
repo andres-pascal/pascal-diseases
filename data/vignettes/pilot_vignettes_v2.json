@@ -746,6 +746,206 @@
       "line_id": "pancreatitis_1L_moderate_rl_fentanyl_ondansetron",
       "baseline_drug_ids": ["valproate", "ibuprofen"],
       "expected_alert_ids": ["DXGR_PANCREATITIS_VALPROATE_DRUG_INDUCED", "DXGR_PANCREATITIS_NSAID_AKI_HYPOVOLEMIA"]
+    },
+    {
+      "vignette_id": "app_v1_er_rlq_migration_ct_confirmed_treat",
+      "disease_id": "acute_appendicitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rlq_pain_mcburney_tenderness": "present",
+        "pain_migration_periumbilical_to_rlq": "present",
+        "rebound_rigidity_or_rovsing_sign": "present"
+      },
+      "test_results": {
+        "ct_abdomen_pelvis_appendicitis": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "app_v2_er_no_rlq_ct_normal_excluded",
+      "disease_id": "acute_appendicitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rlq_pain_mcburney_tenderness": "absent",
+        "pain_migration_periumbilical_to_rlq": "absent"
+      },
+      "test_results": {
+        "ct_abdomen_pelvis_appendicitis": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "app_v3_rx_preop_apixaban_bleed_alert",
+      "disease_id": "acute_appendicitis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_appendicitis_wses_2020",
+      "line_id": "app_1L_ceftriaxone_plus_metronidazole",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_APP_ANTICOAGULANT_PREOP_BLEED"]
+    },
+    {
+      "vignette_id": "ssti_v1_er_necrotizing_bullae_hypotension_action",
+      "disease_id": "cellulitis_necrotizing_ssti",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "expanding_unilateral_erythema_warmth_edema": "present",
+        "nsti_pain_out_of_proportion_bullae_crepitus": "present",
+        "hypotension_sbp_lt_90": "present"
+      },
+      "test_results": {},
+      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+    },
+    {
+      "vignette_id": "ssti_v2_outpatient_no_erythema_pocus_negative_excluded",
+      "disease_id": "cellulitis_necrotizing_ssti",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "expanding_unilateral_erythema_warmth_edema": "absent"
+      },
+      "test_results": {
+        "soft_tissue_pocus_abscess_or_gas": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ssti_v3_rx_nsti_meropenem_valproate_and_linezolid_venlafaxine",
+      "disease_id": "cellulitis_necrotizing_ssti",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ssti_cellulitis_and_nsti",
+      "line_id": "ssti_2L_necrotizing_meropenem_plus_linezolid",
+      "baseline_drug_ids": ["valproate", "venlafaxine"],
+      "expected_alert_ids": ["GR_CARBAPENEM_VALPROATE", "GR_LINEZOLID_SSRI"]
+    },
+    {
+      "vignette_id": "dvt_v1_er_asymmetric_leg_compression_us_positive_treat",
+      "disease_id": "deep_vein_thrombosis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "unilateral_leg_swelling_dvt_signs": "present",
+        "deep_venous_tenderness_and_collateral_veins": "present",
+        "active_cancer_immobilization_or_prior_vte": "present"
+      },
+      "test_results": {
+        "compression_venous_ultrasound_dvt": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "dvt_v2_outpatient_76yo_ddimer_680_age_adjusted_excluded",
+      "disease_id": "deep_vein_thrombosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "patient_age": 76,
+      "finding_results": {
+        "unilateral_leg_swelling_dvt_signs": "absent"
+      },
+      "test_results": {
+        "ddimer_age_adjusted": 680
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "dvt_v3_rx_apixaban_rifampin_and_ibuprofen_guardrails",
+      "disease_id": "deep_vein_thrombosis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "dvt_ash_2020_doac_first_line",
+      "line_id": "dvt_1L_apixaban_direct_oral",
+      "baseline_drug_ids": ["rifampin", "ibuprofen"],
+      "expected_alert_ids": ["DXGR_DVT_DOAC_STRONG_INDUCER_CONTRAINDICATED", "DXGR_DVT_NSAID_BLEED_RISK"]
+    },
+    {
+      "vignette_id": "htn_v1_er_bp_220_encephalopathy_tod_confirmed_treat",
+      "disease_id": "hypertensive_emergency",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "severe_bp_ge_180_120_crisis": "present",
+        "acute_neurologic_or_visual_tod": "present",
+        "acute_confusion": "present"
+      },
+      "test_results": {
+        "target_organ_damage_screen_ecg_trop_renal_tma": "positive"
+      },
+      "criteria_answers": {
+        "htn_bp_ge_180_120": "true",
+        "htn_acute_target_organ_damage_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "htn_v2_er_asymptomatic_no_tod_excluded_emergency",
+      "disease_id": "hypertensive_emergency",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "severe_bp_ge_180_120_crisis": "present",
+        "acute_neurologic_or_visual_tod": "absent"
+      },
+      "test_results": {
+        "target_organ_damage_screen_ecg_trop_renal_tma": "negative"
+      },
+      "criteria_answers": {
+        "htn_bp_ge_180_120": "true",
+        "htn_acute_target_organ_damage_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "htn_v3_rx_amlodipine_simvastatin_and_nsaid_guardrails",
+      "disease_id": "hypertensive_emergency",
+      "kind": "concomitant_bridge",
+      "scenario_id": "hypertensive_emergency_esc_2024",
+      "line_id": "htn_emerg_1L_alt_nitroglycerin_eap_and_amlodipine_transition",
+      "baseline_drug_ids": ["simvastatin", "ibuprofen"],
+      "expected_alert_ids": ["DXGR_HTN_EMERG_AMLODIPINE_SIMVASTATIN_MYOPATHY", "DXGR_HTN_EMERG_NSAIDS_BLUNT_CONTROL"]
+    },
+    {
+      "vignette_id": "aki_v1_ward_oliguria_cr_4_5_kdigo_confirmed_treat",
+      "disease_id": "acute_kidney_injury",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "oliguria_or_anuria_lt_0_5_ml_kg_h": "present",
+        "nephrotoxin_dehydration_or_obstruction_exposure": "present",
+        "volume_overload_uremia_or_hyperkalemia_signs": "present"
+      },
+      "test_results": {
+        "serum_creatinine_kdigo_rise": 4.5
+      },
+      "criteria_answers": {
+        "kdigo_cr_or_oliguria_met": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aki_v2_outpatient_normal_cr_no_oliguria_excluded",
+      "disease_id": "acute_kidney_injury",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "oliguria_or_anuria_lt_0_5_ml_kg_h": "absent"
+      },
+      "test_results": {
+        "serum_creatinine_kdigo_rise": 0.9
+      },
+      "criteria_answers": {
+        "kdigo_cr_or_oliguria_met": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aki_v3_rx_nsaid_and_spironolactone_contraindicated_pause",
+      "disease_id": "acute_kidney_injury",
+      "kind": "concomitant_bridge",
+      "scenario_id": "aki_kdigo_volume_and_overload_support",
+      "line_id": "aki_1L_balanced_crystalloid_prerenal",
+      "baseline_drug_ids": ["ibuprofen", "spironolactone"],
+      "expected_alert_ids": ["DXGR_AKI_NSAIDS_CONTRAINDICATED", "DXGR_AKI_RAAS_MRA_HYPERKALEMIA_PAUSE"]
     }
   ]
 }
