@@ -6,11 +6,16 @@ services:
     container_name: pascal-clinico
     restart: unless-stopped
     ports:
-      # Bound to localhost so your Hetzner reverse proxy (Nginx / Caddy / Traefik / Cloudflare Tunnel)
-      # fronts clinico.drugsconcomitant.com safely over HTTPS.
       - "127.0.0.1:${PASCAL_DX_PORT:-8088}:80"
+    networks:
+      - default
+      - pascal_default
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz || exit 1"]
       interval: 30s
       timeout: 3s
       retries: 3
+
+networks:
+  pascal_default:
+    external: true
