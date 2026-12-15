@@ -44,8 +44,15 @@ const TIER_ORDER: Readonly<Record<MaturityTier, number>> = {
   L4_PASCAL_CLINICO_VERIFIED: 4,
 };
 
+function normalizeSearchText(s: string): string {
+  return s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 export function queryCube(cube: DiseaseCubeV2, filter: CubeQueryFilter = {}): DiseaseEntry[] {
-  const q = filter.textQuery?.trim().toLowerCase();
+  const q = filter.textQuery?.trim() ? normalizeSearchText(filter.textQuery.trim()) : "";
   const minTierRank = filter.minMaturityTier ? TIER_ORDER[filter.minMaturityTier] : 0;
 
   return Object.values(cube.diseases).filter((d) => {
@@ -53,7 +60,7 @@ export function queryCube(cube: DiseaseCubeV2, filter: CubeQueryFilter = {}): Di
     if (filter.diagnosticParadigm && d.diagnostic_paradigm !== filter.diagnosticParadigm) return false;
     if (
       filter.specialty &&
-      !d.taxonomy.specialties.some((s) => s.toLowerCase() === filter.specialty!.toLowerCase())
+      !d.taxonomy.specialties.some((s) => normalizeSearchText(s) === normalizeSearchText(filter.specialty!))
     ) {
       return false;
     }
@@ -75,17 +82,17 @@ export function queryCube(cube: DiseaseCubeV2, filter: CubeQueryFilter = {}): Di
       if (!hasDrug) return false;
     }
     if (q) {
-      const haystack = [
-        d.id,
-        d.name_es,
-        d.name_en,
-        d.taxonomy.icd11.code,
-        ...(d.taxonomy.synonyms_es ?? []),
-        ...(d.taxonomy.synonyms_en ?? []),
-        ...(d.taxonomy.cross_maps.icd10 ?? []),
-      ]
-        .join(" ")
-        .toLowerCase();
+      const haystack = normalizeSearchText(
+        [
+          d.id,
+          d.name_es,
+          d.name_en,
+          d.taxonomy.icd11.code,
+          ...(d.taxonomy.synonyms_es ?? []),
+          ...(d.taxonomy.synonyms_en ?? []),
+          ...(d.taxonomy.cross_maps.icd10 ?? []),
+        ].join(" "),
+      );
       if (!haystack.includes(q)) return false;
     }
     return true;

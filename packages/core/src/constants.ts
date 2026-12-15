@@ -128,11 +128,67 @@ export const VALID_RX_LAB_FIELDS: ReadonlySet<string> = new Set([
   "platelets_k", "heart_rate_bpm",
 ]);
 
-export const PASCAL_RX_SEED_DRUGS_V21: ReadonlySet<string> = new Set([
-  "tamoxifen", "paroxetine", "venlafaxine", "amlodipine", "rosuvastatin",
-  "atorvastatin", "simvastatin", "voriconazole", "isavuconazole", "amiodarone",
-  "fentanyl", "apixaban", "ciprofloxacin", "levofloxacin", "clarithromycin",
-  "doxycycline", "furosemide", "spironolactone", "quetiapine", "ondansetron",
-  "ibuprofen", "acetaminophen", "calcium_carbonate", "omeprazole",
-  "posaconazole_susp", "phenytoin", "rifampin", "meropenem", "valproate", "linezolid",
-]);
+export interface EmbeddedPascalRxDrugInfo {
+  readonly name_es: string;
+  readonly atc: readonly string[];
+  readonly tags: readonly string[];
+  readonly route: "oral" | "iv" | "sc" | "im" | "enteral_tube" | "transdermal" | "inhaled" | "sublingual";
+  readonly daily_dose_mg: number;
+}
+
+export const PASCAL_RX_DRUG_CATALOG: Readonly<Record<string, EmbeddedPascalRxDrugInfo>> = {
+  acetaminophen: { name_es: "Paracetamol", atc: ["N02BE01"], tags: ["ANALGESIC_NON_NSAID"], route: "oral", daily_dose_mg: 3000 },
+  amiodarone: { name_es: "Amiodarona", atc: ["C01BD01"], tags: ["ANTIARRHYTHMIC_III", "QT_KNOWN", "CYP3A4_MOD_INH", "PGP_INH"], route: "oral", daily_dose_mg: 400 },
+  amlodipine: { name_es: "Amlodipino", atc: ["C08CA01"], tags: ["CCB_DHP", "ANTIHYPERTENSIVE"], route: "oral", daily_dose_mg: 10 },
+  apixaban: { name_es: "Apixabán", atc: ["B01AF02"], tags: ["DOAC", "ANTICOAGULANT", "CYP3A4_PGP_DUAL_SUBSTRATE"], route: "oral", daily_dose_mg: 10 },
+  atorvastatin: { name_es: "Atorvastatina", atc: ["C10AA05"], tags: ["STATIN", "CYP3A4_SUBSTRATE", "OATP1B1_SUBSTRATE"], route: "oral", daily_dose_mg: 40 },
+  calcium_carbonate: { name_es: "Carbonato de calcio", atc: ["A12AA04"], tags: ["POLYVALENT_CATION"], route: "oral", daily_dose_mg: 1500 },
+  ciprofloxacin: { name_es: "Ciprofloxacino", atc: ["J01MA02"], tags: ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "CYP1A2_STRONG_INH", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 1000 },
+  clarithromycin: { name_es: "Claritromicina", atc: ["J01FA09"], tags: ["MACROLIDE", "QT_KNOWN", "CYP3A4_STRONG_INH", "CYP3A4_STRONG_MBI", "PGP_INH", "OATP1B1_INH", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 1000 },
+  doxycycline: { name_es: "Doxiciclina", atc: ["J01AA02"], tags: ["TETRACYCLINE", "CHELATABLE_CATION", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 200 },
+  fentanyl: { name_es: "Fentanilo", atc: ["N01AH01"], tags: ["OPIOID", "SEROTONERGIC", "CYP3A4_SUBSTRATE", "HIGH_EH"], route: "iv", daily_dose_mg: 0.5 },
+  furosemide: { name_es: "Furosemida", atc: ["C03CA01"], tags: ["LOOP_DIURETIC", "K_DEPLETING", "OAT1_3_SUBSTRATE"], route: "oral", daily_dose_mg: 40 },
+  ibuprofen: { name_es: "Ibuprofeno", atc: ["M01AE01"], tags: ["NSAID", "NEPHROTOXIC", "BLEED_GI"], route: "oral", daily_dose_mg: 1800 },
+  isavuconazole: { name_es: "Isavuconazol", atc: ["J02AC05"], tags: ["ANTIFUNGAL_AZOLE", "QT_SHORTENING", "CYP3A4_MOD_INH"], route: "oral", daily_dose_mg: 200 },
+  levofloxacin: { name_es: "Levofloxacino", atc: ["J01MA12"], tags: ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 750 },
+  linezolid: { name_es: "Linezolid", atc: ["J01XX08"], tags: ["OXAZOLIDINONE", "MAOI_REVERSIBLE", "ANTIMICROBIAL", "MYELOSUPPRESSIVE"], route: "iv", daily_dose_mg: 1200 },
+  meropenem: { name_es: "Meropenem", atc: ["J01DH02"], tags: ["CARBAPENEM", "ANTIMICROBIAL", "BETA_LACTAM_HYDROPHILIC"], route: "iv", daily_dose_mg: 3000 },
+  omeprazole: { name_es: "Omeprazol", atc: ["A02BC01"], tags: ["PPI", "CYP2C19_MBI"], route: "oral", daily_dose_mg: 20 },
+  ondansetron: { name_es: "Ondansetrón", atc: ["A04AA01"], tags: ["ANTIEMETIC_5HT3", "QT_KNOWN", "SEROTONERGIC"], route: "iv", daily_dose_mg: 12 },
+  paroxetine: { name_es: "Paroxetina", atc: ["N06AB05"], tags: ["SSRI", "SSRI_OR_SNRI", "SEROTONERGIC", "CYP2D6_STRONG_MBI", "ANTIDEPRESSANT"], route: "oral", daily_dose_mg: 20 },
+  phenytoin: { name_es: "Fenitoína", atc: ["N03AB02"], tags: ["ANTICONVULSANT", "NTI_TDM", "CYP3A4_STRONG_IND", "NONLINEAR_MM"], route: "oral", daily_dose_mg: 300 },
+  posaconazole_susp: { name_es: "Posaconazol suspensión oral", atc: ["J02AC04"], tags: ["ANTIFUNGAL_AZOLE", "PH_DEPENDENT_ABSORPTION", "CYP3A4_STRONG_INH", "QT_CONDITIONAL"], route: "oral", daily_dose_mg: 600 },
+  quetiapine: { name_es: "Quetiapina", atc: ["N05AH04"], tags: ["ANTIPSYCHOTIC_ATYPICAL", "QT_CONDITIONAL", "ANTICHOLINERGIC", "SEDATIVE_FRID", "CYP3A4_SUBSTRATE"], route: "oral", daily_dose_mg: 100 },
+  rifampin: { name_es: "Rifampicina", atc: ["J04AB02"], tags: ["ANTIMICROBIAL", "CYP3A4_STRONG_IND", "OATP1B1_INH"], route: "oral", daily_dose_mg: 600 },
+  rosuvastatin: { name_es: "Rosuvastatina", atc: ["C10AA07"], tags: ["STATIN", "OATP1B1_SUBSTRATE", "BCRP_SUBSTRATE"], route: "oral", daily_dose_mg: 20 },
+  simvastatin: { name_es: "Simvastatina", atc: ["C10AA01"], tags: ["STATIN", "SIMVASTATIN_SENSITIVE_3A4", "CYP3A4_SUBSTRATE", "OATP1B1_SUBSTRATE"], route: "oral", daily_dose_mg: 40 },
+  spironolactone: { name_es: "Espironolactona", atc: ["C03DA01"], tags: ["K_SPARING_DIURETIC", "HYPERKALEMIC"], route: "oral", daily_dose_mg: 25 },
+  tamoxifen: { name_es: "Tamoxifeno", atc: ["L02BA01"], tags: ["PRODRUG_CYP2D6", "ONCOLOGY_ENDOCRINE"], route: "oral", daily_dose_mg: 20 },
+  valproate: { name_es: "Ácido valproico", atc: ["N03AG01"], tags: ["ANTICONVULSANT", "VALPROATE", "NTI_TDM"], route: "oral", daily_dose_mg: 1000 },
+  venlafaxine: { name_es: "Venlafaxina", atc: ["N06AX16"], tags: ["SNRI", "SSRI_OR_SNRI", "SEROTONERGIC", "ANTIDEPRESSANT"], route: "oral", daily_dose_mg: 150 },
+  voriconazole: { name_es: "Voriconazol", atc: ["J02AC03"], tags: ["ANTIFUNGAL_AZOLE", "QT_KNOWN", "CYP3A4_STRONG_INH", "NTI_TDM"], route: "oral", daily_dose_mg: 400 },
+};
+
+export const PASCAL_RX_HARD_GUARDRAILS_EMBEDDED: readonly {
+  readonly id: string;
+  readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR";
+  readonly required_tags: readonly string[];
+  readonly message: string;
+}[] = [
+  { id: "GR_SIMVASTATIN_STRONG_3A4", severity: "CONTRAINDICATED", required_tags: ["SIMVASTATIN_SENSITIVE_3A4", "CYP3A4_STRONG_INH"], message: "Simvastatina + inhibidor potente CYP3A4: riesgo severo de rabdomiólisis (suspender simvastatina o cambiar esquema)." },
+  { id: "GR_CARBAPENEM_VALPROATE", severity: "CONTRAINDICATED", required_tags: ["CARBAPENEM", "VALPROATE"], message: "Carbapenémico + ácido valproico: caída rápida de niveles de valproato >60–90% con pérdida de control convulsivo." },
+  { id: "GR_LINEZOLID_SSRI", severity: "CONTRAINDICATED", required_tags: ["MAOI_REVERSIBLE", "SSRI_OR_SNRI"], message: "Linezolid + ISRS/IRSN: riesgo grave de síndrome serotoninérgico." },
+  { id: "GR_RIFAMPIN_DOAC", severity: "CONTRAINDICATED", required_tags: ["CYP3A4_STRONG_IND", "DOAC"], message: "Inductor potente CYP3A4 + DOAC: pérdida de eficacia anticoagulante." },
+];
+
+export const ALLERGY_ATC_PREFIX_MAP: Readonly<Record<string, { readonly label_es: string; readonly atc_prefixes: readonly string[] }>> = {
+  betalactam: { label_es: "Alergia a betalactámicos", atc_prefixes: ["J01C", "J01D"] },
+  macrolide: { label_es: "Alergia a macrólidos", atc_prefixes: ["J01FA"] },
+  fluoroquinolone: { label_es: "Alergia a fluoroquinolonas", atc_prefixes: ["J01MA"] },
+  azole: { label_es: "Alergia / hepatotoxicidad severa a azoles", atc_prefixes: ["J02AC"] },
+  acei_angioedema: { label_es: "Antecedente de angioedema por IECA/ARNI", atc_prefixes: ["C09A", "C09D"] },
+  nsaid: { label_es: "Alergia / hipersensibilidad a AINEs", atc_prefixes: ["M01A"] },
+  ssri_snri: { label_es: "Intolerancia severa a ISRS/IRSN", atc_prefixes: ["N06AB", "N06AX"] },
+};
+
+export const PASCAL_RX_SEED_DRUGS_V21: ReadonlySet<string> = new Set(Object.keys(PASCAL_RX_DRUG_CATALOG));

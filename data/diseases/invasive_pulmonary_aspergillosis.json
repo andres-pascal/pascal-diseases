@@ -126,7 +126,7 @@
     {
       "id": "progressive_hypoxemia",
       "name": "Hipoxemia progresiva o empeoramiento ventilatorio en UCI",
-      "kind": "sign",
+      "kind": "vital_sign",
       "frequency": "common",
       "phase": "severe_complicated",
       "is_red_flag": true,
@@ -769,6 +769,7 @@
     {
       "id": "DXGR_IPA_PPI_POSA_SUSP",
       "severity": "AVOID",
+      "requires_proposed_drug_ids": ["posaconazole_susp"],
       "trigger_drug_ids": ["omeprazole"],
       "trigger_atc_prefixes": ["A02BC"],
       "trigger_rx_tags": ["PPI"],
@@ -778,6 +779,7 @@
     {
       "id": "DXGR_IPA_STRONG_CYP3A4_INDUCER",
       "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": ["voriconazole", "isavuconazole", "posaconazole_susp"],
       "trigger_drug_ids": ["rifampin", "phenytoin"],
       "trigger_atc_prefixes": ["J04AB02", "N03AB02"],
       "trigger_rx_tags": ["CYP3A4_STRONG_IND"],
@@ -789,6 +791,7 @@
     { "type": "GUIDELINE", "id": "IDSA_ASPERGILLOSIS_2016" },
     { "type": "GUIDELINE", "id": "ECIL6_IA_2017" },
     { "type": "GUIDELINE", "id": "EORTC_MSGERC_2020" },
+    { "type": "GUIDELINE", "id": "CPIC_PGX_GUIDELINES" },
     { "type": "PMID", "id": "26684607", "note": "Maertens et al. SECURE Trial Lancet 2016 (Isavuconazol vs Voriconazol)" },
     { "type": "ICD11", "id": "1F20.0" }
   ]

@@ -15,13 +15,16 @@ const TIER_ORDER = {
     L3_THERAPEUTIC_GUIDELINE: 3,
     L4_PASCAL_CLINICO_VERIFIED: 4
 };
+function normalizeSearchText(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
 export function queryCube(cube, filter = {}) {
-    const q = filter.textQuery?.trim().toLowerCase();
+    const q = filter.textQuery?.trim() ? normalizeSearchText(filter.textQuery.trim()) : "";
     const minTierRank = filter.minMaturityTier ? TIER_ORDER[filter.minMaturityTier] : 0;
     return Object.values(cube.diseases).filter((d)=>{
         if (filter.chapterCode && d.taxonomy.icd11.chapter_code !== filter.chapterCode) return false;
         if (filter.diagnosticParadigm && d.diagnostic_paradigm !== filter.diagnosticParadigm) return false;
-        if (filter.specialty && !d.taxonomy.specialties.some((s)=>s.toLowerCase() === filter.specialty.toLowerCase())) {
+        if (filter.specialty && !d.taxonomy.specialties.some((s)=>normalizeSearchText(s) === normalizeSearchText(filter.specialty))) {
             return false;
         }
         if (filter.careSetting && !(d.clinical_overview?.contextos_atencion ?? []).includes(filter.careSetting)) {
@@ -33,7 +36,7 @@ export function queryCube(cube, filter = {}) {
             if (!hasDrug) return false;
         }
         if (q) {
-            const haystack = [
+            const haystack = normalizeSearchText([
                 d.id,
                 d.name_es,
                 d.name_en,
@@ -41,7 +44,7 @@ export function queryCube(cube, filter = {}) {
                 ...d.taxonomy.synonyms_es ?? [],
                 ...d.taxonomy.synonyms_en ?? [],
                 ...d.taxonomy.cross_maps.icd10 ?? []
-            ].join(" ").toLowerCase();
+            ].join(" "));
             if (!haystack.includes(q)) return false;
         }
         return true;

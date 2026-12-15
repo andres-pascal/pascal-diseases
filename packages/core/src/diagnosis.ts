@@ -43,6 +43,7 @@ import type {
   FindingObservationState,
   HypothesisEvaluationResponseV2,
   HypothesisTestSpec,
+  InformantReliability,
   Interval,
   MandatoryStatActionSpec,
   PascalClinicalBadgeV2,
@@ -135,6 +136,8 @@ function resolveTestObservation(
   test: HypothesisTestSpec,
   rawVal: TestResultInput | null | undefined,
   modifiers: PatientModifiers,
+  setting?: CareSettingDx,
+  ageYears?: number | null,
 ): { lrIv: Interval | null; eSpec: number; stateLabel: string; overrides: string[] } {
   const overrides: string[] = [];
   if (rawVal === "not_done" || rawVal === "unknown" || rawVal === null || rawVal === undefined) {
@@ -150,22 +153,43 @@ function resolveTestObservation(
   if ((mode === "ordinal_strata" || mode === "continuous_cutoffs") && test.strata && test.strata.length > 0) {
     const strata = test.strata;
     if (typeof rawVal === "number") {
-      for (let idx = 0; idx < strata.length; idx++) {
-        const st = strata[idx];
-        const inLo = st.numeric_min === undefined || st.numeric_min === null || rawVal >= st.numeric_min;
-        const inHi =
-          st.numeric_max === undefined ||
-          st.numeric_max === null ||
-          rawVal < st.numeric_max ||
-          (idx === strata.length - 1 && rawVal <= st.numeric_max);
-        if (inLo && inHi) {
-          matchedStratum = st;
-          break;
+      if (test.id === "nt_probnp" && (setting === "outpatient" || (ageYears !== undefined && ageYears !== null))) {
+        const ruleOut = setting === "outpatient" ? 125.0 : 300.0;
+        const ageCut =
+          ageYears !== undefined && ageYears !== null
+            ? ageYears < 50.0
+              ? 450.0
+              : ageYears > 75.0
+                ? 1800.0
+                : 900.0
+            : 900.0;
+        const sidTarget =
+          rawVal < ruleOut
+            ? "lt_300"
+            : rawVal < ageCut
+              ? "300_to_age_cutoff"
+              : rawVal < 5000.0
+                ? "age_cutoff_to_5000"
+                : "gt_5000";
+        matchedStratum = strata.find((s) => s.stratum_id === sidTarget) ?? strata[strata.length - 1];
+      } else {
+        for (let idx = 0; idx < strata.length; idx++) {
+          const st = strata[idx];
+          const inLo = st.numeric_min === undefined || st.numeric_min === null || rawVal >= st.numeric_min;
+          const inHi =
+            st.numeric_max === undefined ||
+            st.numeric_max === null ||
+            rawVal < st.numeric_max ||
+            (idx === strata.length - 1 && rawVal <= st.numeric_max);
+          if (inLo && inHi) {
+            matchedStratum = st;
+            break;
+          }
         }
-      }
-      if (!matchedStratum) {
-        const lastMin = strata[strata.length - 1].numeric_min ?? 0;
-        matchedStratum = rawVal >= lastMin ? strata[strata.length - 1] : strata[0];
+        if (!matchedStratum) {
+          const lastMin = strata[strata.length - 1].numeric_min ?? 0;
+          matchedStratum = rawVal >= lastMin ? strata[strata.length - 1] : strata[0];
+        }
       }
       stateLabel = `${matchedStratum.stratum_id}(${rawVal})`;
     } else if (rawVal === "indeterminate") {
@@ -239,6 +263,24 @@ export interface HcclrResult {
   readonly axis_state: ReadonlyMap<string, readonly [number, number, number]>;
 }
 
+export interface ExtraEvidenceItem {
+  readonly id: string;
+  readonly source_kind?: "finding" | "test";
+  readonly state: string;
+  readonly axis?: string;
+  readonly r_g?: number;
+  readonly lr_used: Interval;
+  readonly beta?: number;
+  readonly eta?: number;
+  readonly e_spec?: number;
+}
+
+export interface RunHcclrExtraOptions {
+  readonly ageYears?: number | null;
+  readonly informantReliability?: InformantReliability;
+  readonly extraEvidenceItems?: readonly ExtraEvidenceItem[];
+}
+
 export function runHcclr(
   disease: DiseaseEntry,
   setting: CareSettingDx,
@@ -246,10 +288,13 @@ export function runHcclr(
   findingResults?: Readonly<Record<string, FindingObservationState>>,
   patientModifiers?: PatientModifiers,
   pretestOverride?: Interval | null,
+  extraOpts?: RunHcclrExtraOptions,
 ): HcclrResult {
   if (!VALID_CARE_SETTINGS.has(setting)) throw new Error(`Invalid setting '${setting}'`);
 
   const modifiers: PatientModifiers = { ...(patientModifiers ?? {}) };
+  const ageYears = extraOpts?.ageYears ?? null;
+  const informantReliability: InformantReliability = extraOpts?.informantReliability ?? "unknown";
   const { pretest, overrides: appliedOverrides } = resolvePrior(disease, setting, modifiers, pretestOverride);
   const l0Mid = 0.5 * (logit(pretest.low) + logit(pretest.high));
   const h0Stat = 0.5 * (logit(pretest.high) - logit(pretest.low));
@@ -264,7 +309,7 @@ export function runHcclr(
   for (const tid of Object.keys(testResults).sort(cmpAscii)) {
     const t = testsById.get(tid);
     if (!t) throw new Error(`Unknown test_id '${tid}' for '${disease.id}'`);
-    const obs = resolveTestObservation(t, testResults[tid], modifiers);
+    const obs = resolveTestObservation(t, testResults[tid], modifiers, setting, ageYears);
     if (!obs.lrIv) {
       ignored.push(`test:${tid}:${obs.stateLabel}`);
       continue;
@@ -337,6 +382,7 @@ export function runHcclr(
         continue;
       }
       let lrIv: Interval = { low: Number(lrRaw.low), high: Number(lrRaw.high) };
+      let eSpec = 0.0;
       for (const ov of f.spectrum_overrides ?? []) {
         if (!modifierMatches(modifiers, ov)) continue;
         if (st === "absent" && ov.override_lr_neg) {
@@ -345,7 +391,23 @@ export function runHcclr(
         } else if (st === "present" && ov.override_lr_pos) {
           lrIv = { low: Number(ov.override_lr_pos.low), high: Number(ov.override_lr_pos.high) };
           appliedOverrides.push(`finding:${fid}:${ov.modifier_key}=${String(ov.modifier_value)}`);
+        } else if (ov.kappa_reliability !== undefined || ov.epistemic_margin !== undefined) {
+          const kappa = ov.kappa_reliability ?? 1.0;
+          const muO = 0.5 * (Math.log(lrIv.low) + Math.log(lrIv.high)) * kappa;
+          const sO = 0.5 * (Math.log(lrIv.high) - Math.log(lrIv.low)) * kappa;
+          lrIv = { low: Math.exp(muO - sO), high: Math.exp(muO + sO) };
+          eSpec += ov.epistemic_margin ?? 0.0;
+          appliedOverrides.push(`finding:${fid}:${ov.modifier_key}=${String(ov.modifier_value)}`);
         }
+      }
+
+      if (informantReliability === "limited_altered_sensorium" && f.kind === "symptom" && st === "absent") {
+        const kappaInf = 0.45;
+        const muI = 0.5 * (Math.log(lrIv.low) + Math.log(lrIv.high)) * kappaInf;
+        const sI = 0.5 * (Math.log(lrIv.high) - Math.log(lrIv.low)) * kappaInf;
+        lrIv = { low: Math.exp(muI - sI), high: Math.exp(muI + sI) };
+        eSpec += 0.20;
+        appliedOverrides.push(`finding:${fid}:informant_reliability=limited_altered_sensorium`);
       }
 
       const mu = 0.5 * (Math.log(lrIv.low) + Math.log(lrIv.high));
@@ -365,7 +427,7 @@ export function runHcclr(
         mu_tilde: beta * mu,
         s_prime: beta * s,
         eta,
-        e_spec: 0.0,
+        e_spec: eSpec,
         lr_used: lrIv,
         beta,
       });
@@ -400,6 +462,27 @@ export function runHcclr(
       eta,
       e_spec: obs.eSpec,
       lr_used: obs.lrIv,
+      beta,
+    });
+  }
+
+  for (const exItem of extraOpts?.extraEvidenceItems ?? []) {
+    const lrIv: Interval = { low: Number(exItem.lr_used.low), high: Number(exItem.lr_used.high) };
+    const mu = 0.5 * (Math.log(lrIv.low) + Math.log(lrIv.high));
+    const s = 0.5 * (Math.log(lrIv.high) - Math.log(lrIv.low));
+    const beta = Number(exItem.beta ?? SKJ_BETA_SEMIOLOGY);
+    const eta = Number(exItem.eta ?? GRADE_EPIST_ETA.B);
+    rawItems.push({
+      source_kind: exItem.source_kind ?? "finding",
+      id: exItem.id,
+      state: exItem.state,
+      axis: exItem.axis ?? "temporal_course",
+      r_g: Number(exItem.r_g ?? 0.0),
+      mu_tilde: beta * mu,
+      s_prime: beta * s,
+      eta,
+      e_spec: Number(exItem.e_spec ?? 0.0),
+      lr_used: lrIv,
       beta,
     });
   }
@@ -601,6 +684,25 @@ function extractTestChannels(
       lrPLo = Number(ov.override_lr_pos.low);
       lrPHi = Number(ov.override_lr_pos.high);
     }
+    if (ov.kappa_reliability !== undefined) {
+      const kp = Number(ov.kappa_reliability);
+      const mp = 0.5 * (Math.log(lrPLo) + Math.log(lrPHi)) * kp;
+      const spL = 0.5 * (Math.log(lrPHi) - Math.log(lrPLo)) * kp;
+      const mn = 0.5 * (Math.log(lrNLo) + Math.log(lrNHi)) * kp;
+      const snL = 0.5 * (Math.log(lrNHi) - Math.log(lrNLo)) * kp;
+      lrPLo = Math.exp(mp - spL);
+      lrPHi = Math.exp(mp + spL);
+      lrNLo = Math.exp(mn - snL);
+      lrNHi = Math.exp(mn + snL);
+    }
+  }
+
+  if (lrPHi < 1.0 && lrNLo > 1.0) {
+    const [oPLo, oPHi] = [lrPLo, lrPHi];
+    lrPLo = lrNLo;
+    lrPHi = lrNHi;
+    lrNLo = oPLo;
+    lrNHi = oPHi;
   }
 
   const rPPess = Math.exp(kishMarginalLogLr(mPosCurr, beta * Math.max(0.0, Math.log(lrPLo)), pG));
@@ -688,6 +790,7 @@ function resolveLossStakes(
   activeRedFlags: readonly string[],
   rxLineHarmFullClu?: number | null,
   rxLineHarmEmpClu?: number | null,
+  abcdeCritical: boolean = false,
 ): StakesResolved {
   const clp = disease.clinical_loss_profile;
   if (!clp) throw new Error(`Disease '${disease.id}' missing clinical_loss_profile`);
@@ -698,7 +801,9 @@ function resolveLossStakes(
   const delayVals = Object.values(clp.delay_rate_per_hour_by_setting);
   let delayRate = Number(clp.delay_rate_per_hour_by_setting[setting] ?? delayVals[0]);
   const acuteSet = new Set(clp.acute_instability_red_flag_ids ?? []);
-  const hasAcute = activeRedFlags.some((f) => acuteSet.has(f));
+  const hasAcute =
+    activeRedFlags.some((f) => acuteSet.has(f)) ||
+    (abcdeCritical && clp.acute_instability_delay_rate_per_hour !== undefined && Number(clp.acute_instability_delay_rate_per_hour) > 0.0);
   if (hasAcute && clp.acute_instability_delay_rate_per_hour !== undefined) {
     delayRate = Math.max(delayRate, Number(clp.acute_instability_delay_rate_per_hour));
   }
@@ -890,6 +995,10 @@ export interface EvaluateHypothesisV2Options {
   readonly rxLineHarmFullClu?: number | null;
   readonly rxLineHarmEmpClu?: number | null;
   readonly cubeVersion?: string;
+  readonly ageYears?: number | null;
+  readonly informantReliability?: InformantReliability;
+  readonly abcdeCritical?: boolean;
+  readonly extraEvidenceItems?: readonly ExtraEvidenceItem[];
 }
 
 export function evaluateHypothesisV2(
@@ -899,7 +1008,12 @@ export function evaluateHypothesisV2(
   options: EvaluateHypothesisV2Options = {},
 ): HypothesisEvaluationResponseV2 {
   const modifiers: PatientModifiers = { ...(options.patientModifiers ?? {}) };
-  const hc = runHcclr(disease, setting, testResults, options.findingResults, modifiers, options.pretestOverride);
+  const hcExtra: RunHcclrExtraOptions = {
+    ageYears: options.ageYears,
+    informantReliability: options.informantReliability,
+    extraEvidenceItems: options.extraEvidenceItems,
+  };
+  const hc = runHcclr(disease, setting, testResults, options.findingResults, modifiers, options.pretestOverride, hcExtra);
   let posterior: Interval = hc.posterior_probability;
   const activeRedFlags = hc.active_red_flags;
   const stakes = resolveLossStakes(
@@ -908,6 +1022,7 @@ export function evaluateHypothesisV2(
     activeRedFlags,
     options.rxLineHarmFullClu,
     options.rxLineHarmEmpClu,
+    Boolean(options.abcdeCritical),
   );
 
   const dgate = disease.definitional_gate;
@@ -1088,8 +1203,8 @@ export function evaluateHypothesisV2(
   if (nextTestsRaw.length >= 2) {
     for (const v1 of nextTestsRaw) {
       const tid = v1.id;
-      const hcPos = runHcclr(disease, setting, { ...testResults, [tid]: "positive" }, options.findingResults, modifiers, options.pretestOverride);
-      const hcNeg = runHcclr(disease, setting, { ...testResults, [tid]: "negative" }, options.findingResults, modifiers, options.pretestOverride);
+      const hcPos = runHcclr(disease, setting, { ...testResults, [tid]: "positive" }, options.findingResults, modifiers, options.pretestOverride, hcExtra);
+      const hcNeg = runHcclr(disease, setting, { ...testResults, [tid]: "negative" }, options.findingResults, modifiers, options.pretestOverride, hcExtra);
       let bestAfterPos = 0.0;
       let bestAfterNeg = 0.0;
       for (const other of availTests) {
@@ -1216,6 +1331,11 @@ export function evaluateHypothesisV2(
     options.cubeVersion ?? CUBE_VERSION,
   );
 
+  const activeRfSet = new Set(activeRedFlags);
+  const statFiltered = (disease.mandatory_stat_actions ?? []).filter(
+    (sa) => !sa.trigger_red_flag_ids || sa.trigger_red_flag_ids.length === 0 || sa.trigger_red_flag_ids.some((rf) => activeRfSet.has(rf)),
+  );
+
   return {
     disease_id: disease.id,
     setting,
@@ -1240,7 +1360,7 @@ export function evaluateHypothesisV2(
     subsumed_evidence: hc.subsumed_evidence,
     ignored_unknown_or_indeterminate: hc.ignored,
     applied_spectrum_overrides: hc.applied_spectrum_overrides,
-    mandatory_stat_actions: disease.mandatory_stat_actions ?? [],
+    mandatory_stat_actions: statFiltered,
     recommended_next_findings: nextFindingsRaw,
     recommended_next_tests: nextTestsRaw,
     audit_envelope: audit,

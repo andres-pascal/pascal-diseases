@@ -4,7 +4,7 @@
  * runs 100% offline on Android Chrome, iOS Safari, and Desktop WebViews.
  */
 
-const CACHE_NAME = "pascal-clinico-v2.1.0-r2";
+const CACHE_NAME = "pascal-clinico-v2.2.0-r3";
 
 const PRECACHE_ASSETS = [
   "./",

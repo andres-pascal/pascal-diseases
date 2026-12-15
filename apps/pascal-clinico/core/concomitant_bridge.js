@@ -1,4 +1,4 @@
-import { CUBE_VERSION, PASCAL_RX_CONTRACT_VERSION } from "./constants.js";
+import { CUBE_VERSION, PASCAL_RX_CONTRACT_VERSION, PASCAL_RX_DRUG_CATALOG } from "./constants.js";
 import { computeAuditEnvelope, fmt6 } from "./sha256.js";
 function cmpAscii(a, b) {
     return a < b ? -1 : a > b ? 1 : 0;
@@ -76,13 +76,26 @@ export function compileTreatmentLineForPascalRx(disease, scenarioId, lineId, opt
     const totalDrugs = line.regimen_drugs.length;
     const rxCoverageRatio = totalDrugs > 0 ? proposedOrders.length / totalDrugs : 1.0;
     const allRxIds = new Set(combinedOrders.map((o)=>o.drug_id));
+    const proposedIds = new Set(proposedOrders.map((o)=>o.drug_id));
+    const baselineAtcs = baseOrders.filter((o)=>PASCAL_RX_DRUG_CATALOG[o.drug_id]).map((o)=>({
+            name: o.drug_id,
+            atc: PASCAL_RX_DRUG_CATALOG[o.drug_id].atc
+        }));
+    const allAtcs = [
+        ...proposedAtcs,
+        ...baselineAtcs
+    ];
     const alerts = [];
     for (const gr of disease.drug_disease_guardrails ?? []){
+        const reqProp = gr.requires_proposed_drug_ids ?? [];
+        if (reqProp.length > 0 && !reqProp.some((r)=>proposedIds.has(r))) {
+            continue;
+        }
         const matched = new Set();
         for (const trigId of gr.trigger_drug_ids){
             if (allRxIds.has(trigId)) matched.add(trigId);
         }
-        for (const p of proposedAtcs){
+        for (const p of allAtcs){
             for (const pref of gr.trigger_atc_prefixes){
                 if (p.atc.some((code)=>code.startsWith(pref))) {
                     matched.add(p.name);
@@ -94,7 +107,8 @@ export function compileTreatmentLineForPascalRx(disease, scenarioId, lineId, opt
                 id: gr.id,
                 severity: gr.severity,
                 matched_drugs: Array.from(matched).sort(cmpAscii),
-                message: gr.message
+                message: gr.message,
+                guideline_ref: gr.guideline_ref ?? null
             });
         }
     }

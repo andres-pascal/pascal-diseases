@@ -185,6 +185,15 @@
   },
   "mandatory_stat_actions": [
     {
+      "id": "suicide_crisis_safety_protocol",
+      "name": "Protocolo STAT de seguridad y contención psiquiátrica (evaluación riesgo suicida / catatonía)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": ["suicidal_ideation_or_plan", "psychotic_features_or_catatonia"],
+      "reason_es": "Ante ideación/plan suicida, psicosis o catatonía: garantizar entorno seguro (sin medios letales), observación continua e interconsulta psiquiátrica urgente antes de definir alta o farmacoterapia.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": []
+    },
+    {
       "id": "medical_ruleout_and_rx_baseline_labs",
       "name": "Laboratorio de exclusión orgánica y seguridad farmacológica (TSH, hemograma, ionograma Na+, función renal/hepática)",
       "category": "mimic_ruleout",
@@ -609,6 +618,7 @@
     {
       "id": "DXGR_MDD_TAMOXIFEN_PAROXETINE",
       "severity": "AVOID",
+      "requires_proposed_drug_ids": ["paroxetine"],
       "trigger_drug_ids": ["tamoxifen"],
       "trigger_atc_prefixes": ["L02BA01"],
       "trigger_rx_tags": ["PRODRUG_CYP2D6"],

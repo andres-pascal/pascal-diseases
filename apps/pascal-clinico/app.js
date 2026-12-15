@@ -1,15 +1,19 @@
 /**
  * Pascal Clínico v2.1.0 — Offline-First Mobile/Web App (Semiology-First Explorer + Clinical Cube)
- * Direct consumer of @pascal-dx/core v2.0.0 pure ES Modules (zero external dependencies).
+ * Direct consumer of @pascal-dx/core v2.1.0 pure ES Modules (zero external dependencies).
  *
  * 2 coupled modes on the same verified statistical engine (H-CCLR + 4-Action CLU + Blackwell ENBS):
- *   1. Modo Explorador Semiológico (Antecedentes + Motivo de Consulta -> Exploración Subjetiva ->
- *      Exploración Objetiva -> Tests desplegados dinámicamente por ENBS en CLU)
- *   2. Modo Biblioteca / Ficha Clínica (Nivel Pascal Clínico + Criterios interactivos + Puente Concomitant Pascal)
+ *   1. Modo Explorador Semiológico (Antecedentes/Demografía/ALICIA/Fármacos/Alergias + Motivo ->
+ *      Subjetiva -> Objetiva [ABCDE + Signos Vitales Continuos + Ex. Físico por Sistemas] ->
+ *      Tests desplegados dinámicamente por ENBS + Criterios y PASCAL-Rx acoplados)
+ *   2. Modo Biblioteca / Ficha Clínica (Nivel Pascal Clínico + Guías y Evidencia con DOIs +
+ *      Criterios sincronizados + Evolución completa + Puente Concomitant Pascal)
  */
 
 import {
+  ALLERGY_ATC_PREFIX_MAP,
   DEFAULT_CUBE_V2,
+  PASCAL_RX_DRUG_CATALOG,
   auditDiseaseMaturityV2,
   buildExplorerConceptCatalog,
   compileTreatmentLineForPascalRx,
@@ -23,11 +27,13 @@ const CUBE = DEFAULT_CUBE_V2;
 const CATALOG = buildExplorerConceptCatalog(CUBE);
 const CATALOG_BY_ID = new Map(CATALOG.map((c) => [c.concept_id, c]));
 const CHIEF_COMPLAINTS = CUBE.explorer_concepts?.chief_complaints ?? [];
+const ONSET_TEMPOS = CUBE.explorer_concepts?.onset_tempo_strata ?? [];
 const MODALITY_BUNDLES = CUBE.explorer_concepts?.modality_bundles ?? [];
 const BUNDLE_BY_ID = new Map(MODALITY_BUNDLES.map((b) => [b.bundle_id, b]));
 const GMAP = CUBE.guidelines_registry.guidelines;
 
 const CONCOMITANT_PASCAL_BASE_URL = "https://drugsconcomitant.com/";
+const CURRENT_REFERENCE_YEAR = 2026;
 
 const SETTING_LABELS = {
   outpatient: "Consultorio / APS",
@@ -48,6 +54,39 @@ const LAYER_LABELS = {
   objective_vitals: "Objetiva (Vitales)",
   objective_physical_exam: "Objetiva (Ex. Físico)",
   diagnostic_test: "Test Diagnóstico",
+};
+
+const EXAM_SYSTEM_LABELS = {
+  abcde_general: "General / ABCDE",
+  respiratory: "Respiratorio",
+  cardiovascular: "Cardiovascular",
+  neurological: "Neurológico",
+  perfusion_abdomen_skin: "Perfusión / Abdomen / Piel",
+  mental_status: "Estado Mental / Psiquiátrico",
+  history: "Anamnesis",
+  diagnostic_test: "Estudios",
+};
+
+const EXAM_SYSTEM_ORDER = [
+  "respiratory",
+  "cardiovascular",
+  "neurological",
+  "perfusion_abdomen_skin",
+  "mental_status",
+  "abcde_general",
+];
+
+const EXAM_TECHNIQUE_LABELS = {
+  vital_measurement: "Signo vital",
+  inspection: "Inspección",
+  palpation: "Palpación",
+  percussion: "Percusión",
+  auscultation: "Auscultación",
+  bedside_maneuver: "Maniobra bedside",
+  neuro_focal: "Focalidad neuro",
+  mental_status_exam: "Examen mental",
+  interview: "Interrogatorio",
+  diagnostic_test: "Test",
 };
 
 const ANTECEDENT_FLAGS = [
@@ -83,177 +122,156 @@ const ANTECEDENT_FLAGS = [
   },
 ];
 
-const SIMULATED_BASELINE_DRUGS = {
-  meropenem: {
-    label: "Meropenem 3g/d IV",
-    order: {
-      drug_id: "meropenem",
-      daily_dose_mg: 3000,
-      route: "iv",
-      infusion_mode: "extended",
-      therapy_status: "days_known",
-      days_on_therapy: 3,
-      loading_dose_given: false,
-      indication: "Sepsis nosocomial",
-      indication_criticality: 9,
-      relapse_daily_hazard: 0.08,
-    },
-  },
-  ibuprofen: {
-    label: "Ibuprofeno 1800mg/d VO",
-    order: {
-      drug_id: "ibuprofen",
-      daily_dose_mg: 1800,
-      route: "oral",
-      infusion_mode: "bolus",
-      therapy_status: "new_start",
-      days_on_therapy: 2,
-      loading_dose_given: false,
-      indication: "Lumbalgia aguda",
-      indication_criticality: 3,
-      relapse_daily_hazard: 0.01,
-    },
-  },
-  amiodarone: {
-    label: "Amiodarona 400mg/d VO",
-    order: {
-      drug_id: "amiodarone",
-      daily_dose_mg: 400,
-      route: "oral",
-      infusion_mode: "bolus",
-      therapy_status: "chronic",
-      days_on_therapy: 90,
-      loading_dose_given: true,
-      indication: "Fibrilación auricular",
-      indication_criticality: 7,
-      relapse_daily_hazard: 0.04,
-    },
-  },
-  simvastatin: {
-    label: "Simvastatina 40mg/d VO",
-    order: {
-      drug_id: "simvastatin",
-      daily_dose_mg: 40,
-      route: "oral",
-      infusion_mode: "bolus",
-      therapy_status: "chronic",
-      days_on_therapy: 180,
-      loading_dose_given: false,
-      indication: "Dislipidemia",
-      indication_criticality: 4,
-      relapse_daily_hazard: 0.01,
-    },
-  },
+const QUICK_BASELINE_DRUG_IDS = [
+  "meropenem",
+  "ibuprofen",
+  "amiodarone",
+  "simvastatin",
+  "rifampin",
+  "phenytoin",
+  "tamoxifen",
+  "linezolid",
+  "omeprazole",
+  "valproate",
+];
+
+const BASELINE_ORDER_META = {
+  meropenem: { infusion_mode: "extended", therapy_status: "days_known", days_on_therapy: 3, indication: "Sepsis nosocomial", indication_criticality: 90, relapse_daily_hazard: 0.08 },
+  ibuprofen: { infusion_mode: "bolus", therapy_status: "new_start", days_on_therapy: 2, indication: "Dolor musculoesquelético", indication_criticality: 30, relapse_daily_hazard: 0.01 },
+  amiodarone: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 90, indication: "Fibrilación auricular", indication_criticality: 75, relapse_daily_hazard: 0.04 },
+  simvastatin: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 180, indication: "Dislipidemia", indication_criticality: 40, relapse_daily_hazard: 0.01 },
+  rifampin: { infusion_mode: "bolus", therapy_status: "days_known", days_on_therapy: 14, indication: "Terapia antimicobacteriana / biopelícula", indication_criticality: 85, relapse_daily_hazard: 0.06 },
+  phenytoin: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 120, indication: "Epilepsia focal", indication_criticality: 85, relapse_daily_hazard: 0.05 },
+  tamoxifen: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 180, indication: "Cáncer de mama RE+", indication_criticality: 85, relapse_daily_hazard: 0.02 },
+  linezolid: { infusion_mode: "bolus", therapy_status: "days_known", days_on_therapy: 4, indication: "Infección SAMR", indication_criticality: 85, relapse_daily_hazard: 0.06 },
+  omeprazole: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 90, indication: "ERGE / gastroprotección", indication_criticality: 35, relapse_daily_hazard: 0.01 },
+  valproate: { infusion_mode: "bolus", therapy_status: "chronic", days_on_therapy: 180, indication: "Epilepsia generalizada", indication_criticality: 85, relapse_daily_hazard: 0.05 },
 };
 
 const EXPLORER_PRESETS = [
   {
     id: "mixed_dyspnea",
-    label: "Disnea mixta (Guardia)",
+    label: "Demo: Disnea mixta",
     setting: "emergency",
     chiefComplaintId: "cc_dyspnea_respiratory",
+    onsetTempo: "acute_on_chronic",
     step: "objective",
+    demographics: { age_years: 72, sex: "male", weight_kg: 82, height_cm: 172 },
+    bedsideVitals: { temp_c: 38.4, hr_bpm: 108, rr_bpm: 26, sbp_mmhg: 118, dbp_mmhg: 72, spo2_pct: 89 },
+    abcdeFlags: {},
     findings: {
-      concept_hypoxemia: "present",
       focal_crackles_or_consolidation: "present",
       orthopnea: "present",
       elevated_jvp_hepatojugular: "present",
     },
     tests: {},
     modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["ibuprofen"],
+    allergies: [],
+    criteria: {},
+  },
+  {
+    id: "ipa_rifampin",
+    label: "Demo: API + Rifampicina",
+    setting: "ward",
+    chiefComplaintId: "cc_fever_infection",
+    onsetTempo: "subacute_weeks",
+    step: "tests",
+    demographics: { age_years: 58, sex: "female", weight_kg: 66, height_cm: 165 },
+    bedsideVitals: { temp_c: 38.9, hr_bpm: 104, rr_bpm: 22, sbp_mmhg: 112, dbp_mmhg: 68, spo2_pct: 93 },
+    abcdeFlags: {},
+    findings: { concept_fever_refractory: "present" },
+    tests: { hrct_chest: "positive" },
+    modifiers: { host_immune_status: "severe_neutropenia_hsct" },
+    baselineDrugIds: ["rifampin"],
+    allergies: [],
+    criteria: {},
+  },
+  {
+    id: "cse_hypoglycemia",
+    label: "Demo: Convulsión + Glucemia 52",
+    setting: "emergency",
+    chiefComplaintId: "cc_seizure_altered_mental",
+    onsetTempo: "hyperacute_min",
+    step: "objective",
+    demographics: { age_years: 64, sex: "male", weight_kg: 76, height_cm: 174 },
+    bedsideVitals: { hr_bpm: 122, rr_bpm: 24, sbp_mmhg: 145, dbp_mmhg: 88, spo2_pct: 92, gcs_total: 8, capillary_glucose_mg_dl: 52 },
+    abcdeFlags: { disability_acute_altered_mental: true },
+    findings: { continuous_gtc_ge_5min: "present" },
+    tests: {},
+    modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["meropenem"],
+    allergies: [],
     criteria: {},
   },
   {
     id: "mdd_phq9",
-    label: "Depresión + PHQ-9 = 14",
+    label: "Demo: Depresión + Riesgo suicida",
     setting: "outpatient",
     chiefComplaintId: "cc_mood_suicidal",
+    onsetTempo: "subacute_weeks",
     step: "tests",
+    demographics: { age_years: 36, sex: "female", weight_kg: 64, height_cm: 164 },
+    bedsideVitals: {},
+    abcdeFlags: {},
     findings: { depressed_mood_2w: "present", suicidal_ideation_or_plan: "present" },
     tests: { phq9_screen: 14 },
     modifiers: { host_immune_status: "immunocompetent" },
+    baselineDrugIds: ["tamoxifen"],
+    allergies: [],
     criteria: {},
-  },
-  {
-    id: "cse_stat",
-    label: "Convulsión ≥5 min (Guardia)",
-    setting: "emergency",
-    chiefComplaintId: "cc_seizure_altered_mental",
-    step: "objective",
-    findings: { continuous_gtc_ge_5min: "present" },
-    tests: {},
-    modifiers: { host_immune_status: "immunocompetent" },
-    criteria: {},
-  },
-  {
-    id: "ipa_ward",
-    label: "Neutropénico + Fiebre + TCAR+",
-    setting: "ward",
-    chiefComplaintId: "cc_fever_infection",
-    step: "tests",
-    findings: { concept_fever_refractory: "present" },
-    tests: { hrct_chest: "positive" },
-    modifiers: { host_immune_status: "neutropenic_prolonged" },
-    criteria: { invasive_pulmonary_aspergillosis: { host_factor_present: "true" } },
   },
 ];
 
-// Global reactive state
+function createEmptyPatientState() {
+  return {
+    setting: "emergency",
+    chiefComplaintId: "cc_open_pool",
+    explorerStep: "antecedents",
+    omniboxSearch: "",
+    conceptSearch: "",
+    onsetTempo: "unknown",
+    informantReliability: "reliable",
+    demographics: {},
+    bedsideVitals: {},
+    abcdeFlags: {},
+    conceptFindings: {},
+    conceptTests: {},
+    numericInputs: {},
+    patientModifiers: { host_immune_status: "unknown" },
+    perDiseaseCriteria: {},
+    baselineDrugIds: new Set(),
+    allergies: new Set(),
+  };
+}
+
+// Global reactive state (clean start — zero fabricated clinical data!)
 const state = {
   tab: "explorer", // "explorer" | "library"
-  // Semiology-First Explorer state
-  setting: "emergency",
-  chiefComplaintId: "cc_dyspnea_respiratory",
-  explorerStep: "antecedents", // "antecedents" | "subjective" | "objective" | "tests"
-  conceptSearch: "",
-  conceptFindings: {
-    concept_hypoxemia: "present",
-    focal_crackles_or_consolidation: "present",
-    orthopnea: "present",
-    elevated_jvp_hepatojugular: "present",
-  },
-  conceptTests: {},
-  numericInputs: {},
-  patientModifiers: {
-    host_immune_status: "immunocompetent",
-    age_ge_75_or_frail: false,
-    obesity_bmi_ge_30: false,
-    ckd_gfr_lt_30: false,
-    prior_antimicrobial_or_antifungal: false,
-    atrial_fibrillation: false,
-    pregnancy: false,
-  },
-  perDiseaseCriteria: {},
+  ...createEmptyPatientState(),
   // Library state
   librarySearch: "",
   libraryChapter: "all",
   selectedDiseaseId: null,
   diseaseSection: "overview",
-  criteriaAnswersByDisease: {},
   selectedScenarioIdx: 0,
   selectedLineIdx: 0,
   patientWeightKg: 70,
-  baselineDrugIds: new Set(["meropenem"]),
+  lastDerivedCriteria: {},
 };
 
-function encodeBase64UrlJson(obj) {
-  const bytes = new TextEncoder().encode(JSON.stringify(obj));
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+function resetPatientSession() {
+  const fresh = createEmptyPatientState();
+  Object.assign(state, fresh);
+  state.patientWeightKg = 70;
+  state.lastDerivedCriteria = {};
 }
 
-function buildConcomitantDeepLink(disease, pkg) {
-  const payload = {
-    contract_version: pkg.pascal_rx_contract_version,
-    source: "pascal-dx",
-    disease_id: disease.id,
-    icd11_code: disease.taxonomy.icd11.code,
-    scenario_id: pkg.scenario_id,
-    line_id: pkg.line_id,
-    orders: pkg.combined_regimen_orders,
-  };
-  return `${CONCOMITANT_PASCAL_BASE_URL}#pascal_dx_orders=${encodeBase64UrlJson(payload)}`;
+function normalizeSearch(s) {
+  return String(s ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }
 
 function esc(val) {
@@ -283,6 +301,68 @@ function fmtClu(v) {
   return `${num >= 0 ? "+" : ""}${num.toFixed(2)} CLU`;
 }
 
+function formatGuidelineHref(urlOrDoi) {
+  const raw = String(urlOrDoi ?? "").trim();
+  if (!raw) return null;
+  if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
+  if (raw.startsWith("10.")) return `https://doi.org/${raw}`;
+  return null;
+}
+
+function buildBaselineOrder(drugId) {
+  const cat = PASCAL_RX_DRUG_CATALOG[drugId];
+  if (!cat) return null;
+  const meta = BASELINE_ORDER_META[drugId] ?? {
+    infusion_mode: "bolus",
+    therapy_status: "chronic",
+    days_on_therapy: 30,
+    indication: "Medicación basal del paciente",
+    indication_criticality: 55,
+    relapse_daily_hazard: 0.02,
+  };
+  return {
+    drug_id: drugId,
+    daily_dose_mg: cat.daily_dose_mg,
+    route: cat.route,
+    infusion_mode: meta.infusion_mode,
+    therapy_status: meta.therapy_status,
+    days_on_therapy: meta.days_on_therapy,
+    loading_dose_given: false,
+    indication: meta.indication,
+    indication_criticality: meta.indication_criticality,
+    relapse_daily_hazard: meta.relapse_daily_hazard,
+  };
+}
+
+function encodeBase64UrlJson(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function buildConcomitantDeepLink(disease, pkg) {
+  const effWeight = state.demographics.weight_kg ?? state.patientWeightKg;
+  const payload = {
+    contract_version: pkg.pascal_rx_contract_version,
+    source: "pascal-dx",
+    disease_id: disease.id,
+    icd11_code: disease.taxonomy.icd11.code,
+    scenario_id: pkg.scenario_id,
+    line_id: pkg.line_id,
+    patient_state: {
+      setting: state.setting,
+      weight_kg: effWeight,
+      age_years: state.demographics.age_years ?? null,
+      sex: state.demographics.sex ?? "unknown",
+      allergies: Array.from(state.allergies),
+      modifiers: state.patientModifiers,
+    },
+    orders: pkg.combined_regimen_orders,
+  };
+  return `${CONCOMITANT_PASCAL_BASE_URL}#pascal_dx_orders=${encodeBase64UrlJson(payload)}`;
+}
+
 function switchTab(nextTab) {
   state.tab = nextTab;
   document.querySelectorAll("[data-tab]").forEach((btn) => {
@@ -295,8 +375,14 @@ function switchTab(nextTab) {
 function openDiseaseSheet(diseaseId, section = "overview") {
   state.selectedDiseaseId = diseaseId;
   state.diseaseSection = section;
-  state.selectedScenarioIdx = 0;
+  const d = CUBE.diseases[diseaseId];
+  const schemes = d?.treatment_schemes ?? [];
+  const matchingIdx = schemes.findIndex((s) => (s.care_settings ?? []).includes(state.setting));
+  state.selectedScenarioIdx = matchingIdx >= 0 ? matchingIdx : 0;
   state.selectedLineIdx = 0;
+  if (state.demographics.weight_kg && state.demographics.weight_kg >= 20) {
+    state.patientWeightKg = state.demographics.weight_kg;
+  }
   switchTab("library");
 }
 
@@ -306,10 +392,100 @@ function isConceptInChiefComplaint(concept, ccObj) {
   return Object.keys(concept.disease_targets).some((did) => focusSet.has(did));
 }
 
-function renderFindingRow(c, isFocus) {
-  const val = state.conceptFindings[c.concept_id] ?? "unknown";
+function matchesConceptQuery(c, normQ) {
+  if (!normQ) return true;
+  const hay = normalizeSearch(`${c.label_es} ${c.concept_id} ${(c.synonyms_es ?? []).join(" ")}`);
+  return hay.includes(normQ);
+}
+
+function resolveMatchedStratumId(c, val) {
+  if (val === undefined || val === null || val === "not_done") return null;
+  if (typeof val === "string") return val;
+  if (typeof val === "number" && c.strata && c.strata.length > 0) {
+    if (c.concept_id === "nt_probnp" && (state.setting === "outpatient" || state.demographics.age_years != null)) {
+      const ruleOut = state.setting === "outpatient" ? 125.0 : 300.0;
+      const age = state.demographics.age_years;
+      const ageCut = age != null ? (age < 50 ? 450.0 : age > 75 ? 1800.0 : 900.0) : 900.0;
+      if (val < ruleOut) return "lt_300";
+      if (val < ageCut) return "300_to_age_cutoff";
+      if (val < 5000.0) return "age_cutoff_to_5000";
+      return "gt_5000";
+    }
+    for (let i = 0; i < c.strata.length; i++) {
+      const st = c.strata[i];
+      const inLo = st.numeric_min === null || st.numeric_min === undefined || val >= st.numeric_min;
+      const inHi =
+        st.numeric_max === null ||
+        st.numeric_max === undefined ||
+        val < st.numeric_max ||
+        (i === c.strata.length - 1 && val <= st.numeric_max);
+      if (inLo && inHi) return st.stratum_id;
+    }
+    const lastMin = c.strata[c.strata.length - 1].numeric_min ?? 0;
+    return val >= lastMin ? c.strata[c.strata.length - 1].stratum_id : c.strata[0].stratum_id;
+  }
+  return null;
+}
+
+function collectDiseaseGuidelines(disease) {
+  const map = new Map();
+  const touch = (gid, phase) => {
+    if (!gid) return;
+    if (!map.has(gid)) {
+      map.set(gid, {
+        guideline_id: gid,
+        entry: GMAP[gid] ?? null,
+        phases: { tests: 0, criteria: 0, treatment: 0, guardrails: 0, provenance: false },
+      });
+    }
+    const row = map.get(gid);
+    if (phase === "provenance") row.phases.provenance = true;
+    else row.phases[phase] += 1;
+  };
+  for (const t of disease.hypothesis_validation_tests ?? []) {
+    for (const g of t.guideline_refs ?? []) touch(g, "tests");
+  }
+  for (const c of disease.diagnostic_criteria ?? []) {
+    if (c.source_guideline_ref) touch(c.source_guideline_ref, "criteria");
+  }
+  for (const sc of disease.treatment_schemes ?? []) {
+    for (const ln of sc.lines ?? []) {
+      for (const gr of ln.guideline_recommendations ?? []) touch(gr.guideline_id, "treatment");
+    }
+  }
+  for (const dg of disease.drug_disease_guardrails ?? []) {
+    if (dg.guideline_ref) touch(dg.guideline_ref, "guardrails");
+  }
+  for (const pr of disease.provenance ?? []) {
+    if (GMAP[pr.id]) touch(pr.id, "provenance");
+  }
+  return Array.from(map.values()).sort((a, b) => {
+    const ya = a.entry?.year ?? 0;
+    const yb = b.entry?.year ?? 0;
+    if (yb !== ya) return yb - ya;
+    return a.guideline_id.localeCompare(b.guideline_id);
+  });
+}
+
+function renderGuidelinePill(gid, extraText = "") {
+  const g = GMAP[gid];
+  const label = g ? `${g.organization} ${g.year}` : gid;
+  const href = g ? formatGuidelineHref(g.url_or_doi) : null;
+  const content = `${esc(label)}${extraText ? ` · ${esc(extraText)}` : ""}`;
+  if (href) {
+    return `<a class="pill pill-blue" style="text-decoration:none;" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(g.title)}">${content} ↗</a>`;
+  }
+  return `<span class="pill pill-blue">${content}</span>`;
+}
+
+function renderFindingRow(c, isFocus, derivedVitalsMap = {}) {
+  const manualVal = state.conceptFindings[c.concept_id];
+  const derivedVal = derivedVitalsMap[c.concept_id];
+  const val = manualVal ?? derivedVal ?? "unknown";
+  const isFromVital = manualVal === undefined && derivedVal !== undefined;
   const isSet = val === "present" || val === "absent";
   const targetsCount = Object.keys(c.disease_targets).length;
+  const techLabel = EXAM_TECHNIQUE_LABELS[c.exam_technique];
   const lrHint =
     c.lr_pos && c.lr_neg
       ? `<div class="small muted mono" style="margin-top:2px;">LR+ ${fmtIntervalLr(c.lr_pos)} · LR− ${fmtIntervalLr(c.lr_neg)}</div>`
@@ -323,6 +499,8 @@ function renderFindingRow(c, isFocus) {
           <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">
             ${c.is_red_flag ? `<span class="pill pill-red">Bandera roja</span>` : ""}
             ${isFocus ? `<span class="pill pill-teal">Motivo actual</span>` : ""}
+            ${techLabel && c.semiology_layer === "objective_physical_exam" ? `<span class="pill pill-slate">${esc(techLabel)}</span>` : ""}
+            ${isFromVital ? `<span class="pill pill-teal">auto desde Vitales</span>` : ""}
             ${targetsCount > 1 ? `<span class="pill pill-blue">${targetsCount} dx</span>` : ""}
           </div>
           ${lrHint}
@@ -354,26 +532,43 @@ function renderTestControlBlock(c) {
   }
 
   const rawNum = state.numericInputs[c.concept_id] ?? (typeof val === "number" ? String(val) : "");
+  const matchedStratum = resolveMatchedStratumId(c, val);
+  const ageNote =
+    c.concept_id === "nt_probnp"
+      ? `<span class="small muted">Corte descarte: ${state.setting === "outpatient" ? "<125" : "<300"} · Corte edad: ${
+          state.demographics.age_years != null
+            ? state.demographics.age_years < 50
+              ? "450 (<50a)"
+              : state.demographics.age_years > 75
+                ? "1800 (>75a)"
+                : "900 (50–75a)"
+            : "900 (sin edad)"
+        }</span>`
+      : "";
+
   return `
     <div style="margin-top:7px;display:flex;flex-direction:column;gap:6px;">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
         <input
           type="number"
+          inputmode="decimal"
           step="any"
           class="num-input"
-          style="max-width:155px;padding:6px 9px;font-size:0.82rem;"
+          style="max-width:138px;padding:7px 9px;font-size:0.84rem;"
           placeholder="Valor numérico..."
           value="${esc(rawNum)}"
           data-num-test="${esc(c.concept_id)}"
         />
-        <span class="pill pill-blue">SSLR multi-estrato</span>
+        <button class="btn btn-sm btn-primary" data-apply-num-test="${esc(c.concept_id)}">Aplicar</button>
+        <span class="pill pill-blue">SSLR</span>
         ${isSet ? `<button class="btn btn-sm" data-test="${esc(c.concept_id)}" data-val="not_done">Limpiar</button>` : ""}
       </div>
+      ${ageNote}
       <div class="stratum-row">
         ${c.strata
           .map(
             (st) =>
-              `<button class="stratum-btn ${val === st.stratum_id ? "active" : ""}" data-test="${esc(c.concept_id)}" data-val="${esc(st.stratum_id)}">${esc(st.label)}</button>`,
+              `<button class="stratum-btn ${matchedStratum === st.stratum_id ? "active" : ""}" data-test="${esc(c.concept_id)}" data-val="${esc(st.stratum_id)}">${esc(st.label)}</button>`,
           )
           .join("")}
       </div>
@@ -425,11 +620,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
   const fLayerById = new Map(
     (dObj?.signs_and_symptoms ?? []).map((f) => [
       f.id,
-      f.kind === "symptom"
-        ? "Subjetiva"
-        : f.kind === "vital_sign"
-          ? "Vitales"
-          : "Ex. Físico",
+      f.kind === "symptom" ? "Subjetiva" : f.kind === "vital_sign" ? "Vitales" : "Ex. Físico",
     ]),
   );
 
@@ -467,6 +658,41 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
     </div>
   `;
 
+  // Live Criteria Summaries (CURB-65, EORTC, Universal HFrEF, DSM-5-TR, ILAE)
+  const critBadgesHtml = (hyp.criteria_summaries ?? [])
+    .map((cs) => {
+      const scoreTxt = cs.score_interval
+        ? ` [${cs.score_interval.low}–${cs.score_interval.high}]`
+        : cs.matched_classifications.length > 0
+          ? `: ${cs.matched_classifications[0]}`
+          : ` (${cs.missing_item_ids.length} pend.)`;
+      const pCls = cs.status === "DETERMINATE" ? "pill-teal" : cs.status === "INDETERMINATE_MISSING_ITEMS" ? "pill-amber" : "pill-slate";
+      return `<span class="pill ${pCls}" title="${esc(cs.criteria_name)}">${esc(cs.criteria_name.split("(")[0].trim())}${esc(scoreTxt)}</span>`;
+    })
+    .join("");
+
+  // Live PASCAL-Rx Coupling Banner (baseline drugs / allergies affecting CLU cuts!)
+  const rxC = hyp.rx_coupling;
+  const rxBannerHtml =
+    rxC && rxC.alerts && rxC.alerts.length > 0
+      ? `<div class="alert-box ${rxC.all_1l_blocked ? "alert-stat" : "alert-coexist"}" style="margin:8px 0;padding:8px 10px;">
+          <div style="font-weight:800;font-size:0.79rem;">
+            💊 Acoplamiento Concomitant Pascal (${rxC.alerts.length} alerta(s)${rxC.harm_delta_full_clu > 0 ? ` · Δdaño +${rxC.harm_delta_full_clu.toFixed(1)} CLU → eleva T_conf` : ""})
+          </div>
+          <ul style="margin:4px 0 0 16px;padding:0;font-size:0.77rem;">
+            ${rxC.alerts
+              .slice(0, 3)
+              .map((a) => `<li><strong>${esc(a.severity)}</strong>: ${esc(a.message)}</li>`)
+              .join("")}
+          </ul>
+          ${
+            rxC.safe_alternative_line_label_es
+              ? `<div class="small" style="margin-top:4px;color:#0f766e;font-weight:700;">✓ Alternativa segura en ficha: ${esc(rxC.safe_alternative_line_label_es)}</div>`
+              : ""
+          }
+        </div>`
+      : "";
+
   const layerChips = `
     <div class="chip-row" style="margin-bottom:6px;">
       ${ebl.antecedents_overrides > 0 ? `<span class="pill pill-teal">Antec/Override: ${ebl.antecedents_overrides}</span>` : ""}
@@ -474,12 +700,18 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
       ${ebl.objective_vitals > 0 ? `<span class="pill pill-amber">Vitales: ${ebl.objective_vitals}</span>` : ""}
       ${ebl.objective_physical_exam > 0 ? `<span class="pill pill-amber">Ex. Físico: ${ebl.objective_physical_exam}</span>` : ""}
       ${ebl.diagnostic_test > 0 ? `<span class="pill pill-teal">Tests: ${ebl.diagnostic_test}</span>` : ""}
+      ${critBadgesHtml}
     </div>
   `;
 
   const evidenceRows = hyp.applied_evidence
     .map((ev) => {
-      const layerTxt = ev.source_kind === "test" ? "Test" : fLayerById.get(ev.id) ?? "Signo";
+      const layerTxt =
+        ev.source_kind === "test"
+          ? "Test"
+          : ev.id.startsWith("hpi_temporal_course:")
+            ? "ALICIA"
+            : fLayerById.get(ev.id) ?? "Signo";
       return `
       <tr>
         <td><span class="pill pill-slate">${esc(layerTxt)}</span></td>
@@ -500,7 +732,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
 
   const overrideNote =
     hyp.applied_spectrum_overrides.length > 0
-      ? `<p class="small" style="margin:6px 0 0;color:#0f766e;"><strong>Overrides por antecedentes:</strong> ${hyp.applied_spectrum_overrides
+      ? `<p class="small" style="margin:6px 0 0;color:#0f766e;"><strong>Overrides por antecedentes / fiabilidad:</strong> ${hyp.applied_spectrum_overrides
           .map((o) => `<code>${esc(o)}</code>`)
           .join(", ")}</p>`
       : "";
@@ -542,6 +774,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
 
       ${layerChips}
       ${trajectoryHtml}
+      ${rxBannerHtml}
       ${defTag ? `<div style="margin-bottom:6px;">${defTag}</div>` : ""}
       ${defGateActions}
       ${renderCredalBar(hyp)}
@@ -550,6 +783,7 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
         <button class="btn btn-sm btn-primary" data-open-disease="${esc(hyp.disease_id)}" data-open-section="overview">Abrir Ficha Clínica</button>
         <button class="btn btn-sm" data-open-disease="${esc(hyp.disease_id)}" data-open-section="treatment">Tratamientos → Concomitant</button>
         <button class="btn btn-sm" data-open-disease="${esc(hyp.disease_id)}" data-open-section="criteria">Criterios</button>
+        <button class="btn btn-sm" data-open-disease="${esc(hyp.disease_id)}" data-open-section="guidelines">Guías</button>
       </div>
 
       ${
@@ -575,45 +809,155 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
   `;
 }
 
+function renderTriGateRow(title, subtitle, diseaseId, itemId, invertMeaning = false) {
+  const raw = state.perDiseaseCriteria[diseaseId]?.[itemId] ?? "unknown";
+  // When invertMeaning is true (e.g. "Antecedente maníaco/bipolar" -> maps to no_prior_mania_or_organic="false")
+  const uiState = invertMeaning
+    ? raw === "false"
+      ? "yes"
+      : raw === "true"
+        ? "no"
+        : "unk"
+    : raw === "true"
+      ? "yes"
+      : raw === "false"
+        ? "no"
+        : "unk";
+  const yesVal = invertMeaning ? "false" : "true";
+  const noVal = invertMeaning ? "true" : "false";
+  return `
+    <div class="concept-item ${uiState !== "unk" ? "has-value" : ""}" style="padding:8px 10px;">
+      <div class="concept-header">
+        <div>
+          <div class="concept-name">${esc(title)}</div>
+          <div class="small muted">${esc(subtitle)}</div>
+        </div>
+        <div class="tri-toggle">
+          <button class="tri-btn ${uiState === "yes" ? "on-pos" : ""}" data-def-disease="${esc(diseaseId)}" data-def-item="${esc(itemId)}" data-def-val="${yesVal}">Sí</button>
+          <button class="tri-btn ${uiState === "no" ? "on-neg" : ""}" data-def-disease="${esc(diseaseId)}" data-def-item="${esc(itemId)}" data-def-val="${noVal}">No</button>
+          <button class="tri-btn ${uiState === "unk" ? "on-unk" : ""}" data-def-disease="${esc(diseaseId)}" data-def-item="${esc(itemId)}" data-def-val="unknown">—</button>
+        </div>
+      </div>
+    </div>`;
+}
+
 function renderExplorerStepPanel(res) {
   const activeCc = CHIEF_COMPLAINTS.find((cc) => cc.complaint_id === state.chiefComplaintId) ?? null;
-  const q = state.conceptSearch.trim().toLowerCase();
+  const normQ = normalizeSearch(state.conceptSearch.trim());
+  const vs = res.vitals_summary;
+  const derivedVitals = vs.derived_concept_findings ?? {};
 
-  // Step 1: Antecedents + Setting + Chief Complaint
+  // Step 1: Antecedents + Demographics + ALICIA Tempo + Baseline Meds/Allergies + Setting + Chief Complaint
   if (state.explorerStep === "antecedents") {
-    const bipolarExcluded = state.perDiseaseCriteria.major_depressive_disorder?.no_prior_mania_or_organic === "false";
-    const eortcHost = state.perDiseaseCriteria.invasive_pulmonary_aspergillosis?.host_factor_present === "true";
-    const priorLvef = state.perDiseaseCriteria.heart_failure_reduced_ef?.lvef_le_40 === "true";
+    const demo = state.demographics;
+    const allDrugEntries = Object.entries(PASCAL_RX_DRUG_CATALOG).sort((a, b) => a[1].name_es.localeCompare(b[1].name_es));
+    const otherDrugEntries = allDrugEntries.filter(([id]) => !QUICK_BASELINE_DRUG_IDS.includes(id));
 
     return `
       <div>
         <p class="section-label">1A · Contexto asistencial (Pre-test y tasa de deterioro λ)</p>
         <div class="chip-row" style="margin-bottom:14px;">
           ${Object.entries(SETTING_LABELS)
-            .map(
-              ([k, lbl]) =>
-                `<button class="chip ${state.setting === k ? "active" : ""}" data-setting="${k}">${esc(lbl)}</button>`,
-            )
+            .map(([k, lbl]) => `<button class="chip ${state.setting === k ? "active" : ""}" data-setting="${k}">${esc(lbl)}</button>`)
             .join("")}
         </div>
 
         <p class="section-label">1B · Motivo de consulta (enfoca semiología sin visión de túnel)</p>
-        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">
           ${CHIEF_COMPLAINTS.map(
             (cc) => `
             <button class="cc-card ${state.chiefComplaintId === cc.complaint_id ? "active" : ""}" data-cc="${esc(cc.complaint_id)}">
-              <div style="font-weight:800;font-size:0.86rem;color:var(--text);">${esc(cc.label_es)}</div>
+              <div style="font-weight:800;font-size:0.85rem;color:var(--text);">${esc(cc.label_es)}</div>
               <div class="small muted" style="margin-top:2px;">${esc(cc.subtitle_es)}</div>
             </button>`,
           ).join("")}
         </div>
 
-        <p class="section-label">1C · Antecedentes y terreno del paciente (Spectrum Overrides)</p>
+        <p class="section-label">1C · Demografía, Curso Temporal (ALICIA) y Fiabilidad</p>
+        <div class="vitals-grid" style="margin-bottom:8px;">
+          <div class="vital-field">
+            <label for="inp-age">Edad (años)</label>
+            <input id="inp-age" type="number" inputmode="decimal" min="0" max="120" placeholder="Ej. 68" value="${demo.age_years ?? ""}" data-demo-field="age_years" />
+          </div>
+          <div class="vital-field">
+            <label for="sel-sex">Sexo</label>
+            <select id="sel-sex" data-demo-field="sex">
+              <option value="unknown" ${(demo.sex ?? "unknown") === "unknown" ? "selected" : ""}>—</option>
+              <option value="female" ${demo.sex === "female" ? "selected" : ""}>Femenino</option>
+              <option value="male" ${demo.sex === "male" ? "selected" : ""}>Masculino</option>
+              <option value="other" ${demo.sex === "other" ? "selected" : ""}>Otro</option>
+            </select>
+          </div>
+          <div class="vital-field">
+            <label for="inp-wt">Peso (kg)</label>
+            <input id="inp-wt" type="number" inputmode="decimal" min="15" max="280" placeholder="Ej. 74" value="${demo.weight_kg ?? ""}" data-demo-field="weight_kg" />
+          </div>
+          <div class="vital-field">
+            <label for="inp-ht">Talla (cm)</label>
+            <input id="inp-ht" type="number" inputmode="decimal" min="80" max="240" placeholder="Ej. 170" value="${demo.height_cm ?? ""}" data-demo-field="height_cm" />
+          </div>
+          <div class="vital-field" style="grid-column:span 2;">
+            <label for="sel-informant">Fiabilidad del informante (MI-9)</label>
+            <select id="sel-informant">
+              <option value="reliable" ${state.informantReliability === "reliable" ? "selected" : ""}>Confiable (anamnesis plena)</option>
+              <option value="limited_altered_sensorium" ${state.informantReliability === "limited_altered_sensorium" ? "selected" : ""}>Limitada / sensorio alterado (atenúa LR− subjetivo)</option>
+            </select>
+          </div>
+        </div>
+        ${
+          vs.bmi !== null
+            ? `<div class="small" style="margin-bottom:8px;color:#0f766e;"><strong>IMC calculado:</strong> ${vs.bmi.toFixed(1)} kg/m² ${vs.bmi >= 30 ? "(≥30 · activa override obesidad en NT-proBNP)" : ""}</div>`
+            : ""
+        }
+
+        <div style="margin-bottom:12px;">
+          <div class="small" style="font-weight:700;margin-bottom:5px;">Curso temporal de los síntomas (ALICIA):</div>
+          <div class="chip-row">
+            <button class="chip ${state.onsetTempo === "unknown" ? "active" : ""}" data-onset-tempo="unknown">— Sin especificar</button>
+            ${ONSET_TEMPOS.map(
+              (t) => `<button class="chip ${state.onsetTempo === t.tempo_id ? "active" : ""}" data-onset-tempo="${esc(t.tempo_id)}" title="${esc(t.hint_es)}">${esc(t.label_es)}</button>`,
+            ).join("")}
+          </div>
+        </div>
+
+        <p class="section-label">1D · Medicación Habitual (PASCAL-Rx) y Alergias (acoplados a cortes CLU)</p>
+        <div class="chip-row" style="margin-bottom:8px;">
+          ${QUICK_BASELINE_DRUG_IDS.map((id) => {
+            const info = PASCAL_RX_DRUG_CATALOG[id];
+            return `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${esc(id)}">${state.baselineDrugIds.has(id) ? "✓ " : ""}${esc(info.name_es)}</button>`;
+          }).join("")}
+        </div>
+        <details style="margin-bottom:10px;">
+          <summary>Más medicamentos habituales del catálogo PASCAL-Rx (${otherDrugEntries.length} más · ${state.baselineDrugIds.size} activos)</summary>
+          <div class="chip-row" style="margin-top:8px;">
+            ${otherDrugEntries
+              .map(
+                ([id, info]) =>
+                  `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${esc(id)}">${state.baselineDrugIds.has(id) ? "✓ " : ""}${esc(info.name_es)}</button>`,
+              )
+              .join("")}
+          </div>
+        </details>
+
+        <div style="margin-bottom:14px;">
+          <div class="small" style="font-weight:700;margin-bottom:5px;">Alergias medicamentosas documentadas:</div>
+          <div class="chip-row">
+            ${Object.entries(ALLERGY_ATC_PREFIX_MAP)
+              .map(
+                ([aid, info]) =>
+                  `<button class="chip ${state.allergies.has(aid) ? "active" : ""}" data-allergy="${esc(aid)}">${state.allergies.has(aid) ? "⚠ " : ""}${esc(info.label_es.replace("Alergia a ", "").replace("Antecedente de ", ""))}</button>`,
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <p class="section-label">1E · Antecedentes y Terreno (Tri-estado No-Imputación)</p>
         <div style="margin-bottom:10px;">
           <label class="small" style="display:block;font-weight:700;margin-bottom:4px;">Estado inmunitario del huésped:</label>
           <select id="sel-immune" class="select-input" style="font-size:0.84rem;padding:8px 10px;">
+            <option value="unknown" ${state.patientModifiers.host_immune_status === "unknown" ? "selected" : ""}>No documentado / Desconocido (sin supuesto)</option>
             <option value="immunocompetent" ${state.patientModifiers.host_immune_status === "immunocompetent" ? "selected" : ""}>Inmunocompetente (pre-test API &lt;0.5%)</option>
-            <option value="neutropenic_prolonged" ${state.patientModifiers.host_immune_status === "neutropenic_prolonged" ? "selected" : ""}>Neutropenia prolongada / hemato-oncológico</option>
+            <option value="severe_neutropenia_hsct" ${state.patientModifiers.host_immune_status === "severe_neutropenia_hsct" ? "selected" : ""}>Neutropenia prolongada / HSCT (habilita factor huésped EORTC)</option>
             <option value="non_neutropenic_ic" ${state.patientModifiers.host_immune_status === "non_neutropenic_ic" ? "selected" : ""}>Inmunocomprometido no neutropénico (ajusta GM sérico)</option>
             <option value="icu_viral_ards" ${state.patientModifiers.host_immune_status === "icu_viral_ards" ? "selected" : ""}>UCI / SDRA viral (IAPA / CAPA)</option>
           </select>
@@ -621,49 +965,31 @@ function renderExplorerStepPanel(res) {
 
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
           ${ANTECEDENT_FLAGS.map((af) => {
-            const on = Boolean(state.patientModifiers[af.key]);
+            const rawV = state.patientModifiers[af.key];
+            const st = rawV === true ? "yes" : rawV === false ? "no" : "unk";
             return `
-            <div class="concept-item ${on ? "has-value" : ""}" style="padding:8px 10px;">
+            <div class="concept-item ${st !== "unk" ? "has-value" : ""}" style="padding:8px 10px;">
               <div class="concept-header">
                 <div>
                   <div class="concept-name">${esc(af.label)}</div>
                   <div class="small muted">${esc(af.statEffect)}</div>
                 </div>
-                <button class="chip ${on ? "active" : ""}" data-mod-bool="${esc(af.key)}">${on ? "✓ Presente" : "No"}</button>
+                <div class="tri-toggle">
+                  <button class="tri-btn ${st === "yes" ? "on-pos" : ""}" data-mod-tri="${esc(af.key)}" data-mod-val="true">Sí</button>
+                  <button class="tri-btn ${st === "no" ? "on-neg" : ""}" data-mod-tri="${esc(af.key)}" data-mod-val="false">No</button>
+                  <button class="tri-btn ${st === "unk" ? "on-unk" : ""}" data-mod-tri="${esc(af.key)}" data-mod-val="unknown">—</button>
+                </div>
               </div>
             </div>`;
           }).join("")}
         </div>
 
-        <p class="section-label">1D · Antecedentes definitorios / excluyentes (Capa 0)</p>
+        <p class="section-label">1F · Antecedentes Definitorios / Excluyentes (Capa 0 · Tri-estado)</p>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
-          <div class="concept-item ${bipolarExcluded ? "has-value" : ""}" style="padding:8px 10px;">
-            <div class="concept-header">
-              <div>
-                <div class="concept-name">Antecedente de episodio maníaco / bipolar</div>
-                <div class="small muted">Excluye determinísticamente TDM unipolar (DSM-5-TR).</div>
-              </div>
-              <button class="chip ${bipolarExcluded ? "active" : ""}" data-ant-gate="bipolar">${bipolarExcluded ? "✓ Sí" : "No / Desc."}</button>
-            </div>
-          </div>
-          <div class="concept-item ${eortcHost ? "has-value" : ""}" style="padding:8px 10px;">
-            <div class="concept-header">
-              <div>
-                <div class="concept-name">Factor de huésped EORTC/MSGERC confirmado</div>
-                <div class="small muted">Habilita confirmación diagnóstica de API.</div>
-              </div>
-              <button class="chip ${eortcHost ? "active" : ""}" data-ant-gate="eortc">${eortcHost ? "✓ Sí" : "No / Desc."}</button>
-            </div>
-          </div>
-          <div class="concept-item ${priorLvef ? "has-value" : ""}" style="padding:8px 10px;">
-            <div class="concept-header">
-              <div>
-                <div class="concept-name">Ecocardiograma documentado con FEVI ≤40%</div>
-                <div class="small muted">Cumple criterio definitorio para confirmar IC-FEr.</div>
-              </div>
-              <button class="chip ${priorLvef ? "active" : ""}" data-ant-gate="lvef">${priorLvef ? "✓ Sí" : "No / Desc."}</button>
-            </div>
-          </div>
+          ${renderTriGateRow("Antecedente de episodio maníaco / bipolar", "Sí excluye determinísticamente TDM unipolar (DSM-5-TR).", "major_depressive_disorder", "no_prior_mania_or_organic", true)}
+          ${renderTriGateRow("Síntomas depresivos ≥2 semanas con deterioro funcional", "Requisito temporal DSM-5-TR para confirmar episodio depresivo mayor.", "major_depressive_disorder", "duration_2w_and_impairment", false)}
+          ${renderTriGateRow("Factor de huésped EORTC/MSGERC confirmado", "Habilita confirmación diagnóstica de API.", "invasive_pulmonary_aspergillosis", "host_factor_present", false)}
+          ${renderTriGateRow("Ecocardiograma documentado con FEVI ≤40%", "Cumple criterio definitorio para confirmar IC-FEr.", "heart_failure_reduced_ef", "lvef_le_40", false)}
         </div>
 
         <button class="btn btn-primary" style="width:100%;" data-explorer-step="subjective">Continuar → 2. Exploración Subjetiva (Anamnesis)</button>
@@ -678,7 +1004,7 @@ function renderExplorerStepPanel(res) {
       (c) =>
         c.semiology_layer === "subjective_anamnesis" &&
         c.care_settings.includes(state.setting) &&
-        (!q || `${c.label_es} ${c.concept_id}`.toLowerCase().includes(q)),
+        matchesConceptQuery(c, normQ),
     ).sort((a, b) => {
       const fa = isConceptInChiefComplaint(a, activeCc) ? 0 : 1;
       const fb = isConceptInChiefComplaint(b, activeCc) ? 0 : 1;
@@ -711,18 +1037,18 @@ function renderExplorerStepPanel(res) {
             : ""
         }
 
-        <input id="explorer-search" class="search-input" style="margin-bottom:10px;" type="search" placeholder="Filtrar síntomas de anamnesis..." value="${esc(state.conceptSearch)}" />
+        <input id="explorer-search" class="search-input" style="margin-bottom:10px;" type="search" placeholder="Filtrar síntomas (ej. ahogo, puntada, tristeza, flema)..." value="${esc(state.conceptSearch)}" />
 
         <div class="concept-list">
-          ${symptoms.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc))).join("") || `<p class="small muted">Sin síntomas para este filtro.</p>`}
+          ${symptoms.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc), derivedVitals)).join("") || `<p class="small muted">Sin síntomas para este filtro.</p>`}
         </div>
 
-        <button class="btn btn-primary" style="width:100%;margin-top:12px;" data-explorer-step="objective">Continuar → 3. Exploración Objetiva (Vitales y Examen Físico)</button>
+        <button class="btn btn-primary" style="width:100%;margin-top:12px;" data-explorer-step="objective">Continuar → 3. Exploración Objetiva (ABCDE, Vitales y Ex. Físico)</button>
       </div>
     `;
   }
 
-  // Step 3: Objective Examination (Vital Signs + Physical Exam Signs)
+  // Step 3: Objective Examination (3A ABCDE + 3B Continuous Vitals & Telemetry + 3C Physical Exam by Systems)
   if (state.explorerStep === "objective") {
     const topObj = res.recommended_pool_objective.slice(0, 2);
     const sortByFocus = (a, b) => {
@@ -732,22 +1058,102 @@ function renderExplorerStepPanel(res) {
       return a.concept_id.localeCompare(b.concept_id);
     };
 
-    const vitals = CATALOG.filter(
+    const vitalsList = CATALOG.filter(
       (c) =>
         c.semiology_layer === "objective_vitals" &&
         c.care_settings.includes(state.setting) &&
-        (!q || `${c.label_es} ${c.concept_id}`.toLowerCase().includes(q)),
+        matchesConceptQuery(c, normQ),
     ).sort(sortByFocus);
 
-    const physical = CATALOG.filter(
+    const physicalList = CATALOG.filter(
       (c) =>
         c.semiology_layer === "objective_physical_exam" &&
         c.care_settings.includes(state.setting) &&
-        (!q || `${c.label_es} ${c.concept_id}`.toLowerCase().includes(q)),
+        matchesConceptQuery(c, normQ),
     ).sort(sortByFocus);
+
+    const physicalBySystem = new Map();
+    for (const c of physicalList) {
+      const sys = c.exam_system || "abcde_general";
+      if (!physicalBySystem.has(sys)) physicalBySystem.set(sys, []);
+      physicalBySystem.get(sys).push(c);
+    }
+
+    const bv = state.bedsideVitals;
+    const ab = state.abcdeFlags;
+
+    const telemetryChips = [];
+    if (vs.abcde_critical) telemetryChips.push(`<span class="pill pill-red">🚨 ABCDE CRÍTICO (${vs.abcde_triggered_axes.join("/")})</span>`);
+    if (vs.map_mmhg !== null) telemetryChips.push(`<span class="pill ${vs.map_mmhg < 65 ? "pill-red" : "pill-teal"} mono">PAM ${vs.map_mmhg.toFixed(0)} mmHg</span>`);
+    if (vs.shock_index !== null) telemetryChips.push(`<span class="pill ${vs.shock_index >= 1.0 ? "pill-red" : vs.shock_index >= 0.9 ? "pill-amber" : "pill-slate"} mono">IS ${vs.shock_index.toFixed(2)}</span>`);
+    if (vs.pulse_pressure_pct !== null) telemetryChips.push(`<span class="pill ${vs.pulse_pressure_pct < 25 ? "pill-amber" : "pill-slate"} mono">PP ${vs.pulse_pressure_pct.toFixed(0)}%</span>`);
+    if (vs.sf_ratio !== null) telemetryChips.push(`<span class="pill ${vs.sf_ratio < 315 ? "pill-red" : vs.sf_ratio < 438 ? "pill-amber" : "pill-teal"} mono">S/F ${vs.sf_ratio.toFixed(0)}</span>`);
+    if (vs.qsofa_interval) telemetryChips.push(`<span class="pill ${vs.qsofa_interval.low >= 2 ? "pill-red" : "pill-blue"} mono">qSOFA [${vs.qsofa_interval.low}–${vs.qsofa_interval.high}]</span>`);
+    if (vs.news2_interval) telemetryChips.push(`<span class="pill ${vs.news2_interval.low >= 7 ? "pill-red" : vs.news2_interval.low >= 5 ? "pill-amber" : "pill-slate"} mono">NEWS2 [${vs.news2_interval.low}–${vs.news2_interval.high}] (${vs.news2_interval.entered_params}/7)</span>`);
 
     return `
       <div>
+        <p class="section-label">3A · Encuesta Primaria ABCDE (eleva tasa aguda de demora)</p>
+        <div class="abcde-grid">
+          <button class="abcde-btn ${ab.airway_compromised ? "active" : ""}" data-abcde="airway_compromised">A · Vía aérea comprometida</button>
+          <button class="abcde-btn ${ab.breathing_distress ? "active" : ""}" data-abcde="breathing_distress">B · Distrés respiratorio</button>
+          <button class="abcde-btn ${ab.circulation_shock_or_hypoperfusion ? "active" : ""}" data-abcde="circulation_shock_or_hypoperfusion">C · Shock / hipoperfusión</button>
+          <button class="abcde-btn ${ab.disability_acute_altered_mental ? "active" : ""}" data-abcde="disability_acute_altered_mental">D · Sensorio agudo alterado</button>
+        </div>
+
+        <p class="section-label">3B · Signos Vitales Continuos (sin zona gris falsa ni conflicto térmico)</p>
+        <div class="vitals-grid">
+          <div class="vital-field">
+            <label for="v-temp">T° (°C)</label>
+            <input id="v-temp" type="number" inputmode="decimal" step="0.1" placeholder="36.8" value="${bv.temp_c ?? ""}" data-vital-num="temp_c" />
+          </div>
+          <div class="vital-field">
+            <label for="v-hr">FC (lpm)</label>
+            <input id="v-hr" type="number" inputmode="decimal" step="1" placeholder="88" value="${bv.hr_bpm ?? ""}" data-vital-num="hr_bpm" />
+          </div>
+          <div class="vital-field">
+            <label for="v-rr">FR (rpm)</label>
+            <input id="v-rr" type="number" inputmode="decimal" step="1" placeholder="18" value="${bv.rr_bpm ?? ""}" data-vital-num="rr_bpm" />
+          </div>
+          <div class="vital-field">
+            <label for="v-sbp">PAS (mmHg)</label>
+            <input id="v-sbp" type="number" inputmode="decimal" step="1" placeholder="120" value="${bv.sbp_mmhg ?? ""}" data-vital-num="sbp_mmhg" />
+          </div>
+          <div class="vital-field">
+            <label for="v-dbp">PAD (mmHg)</label>
+            <input id="v-dbp" type="number" inputmode="decimal" step="1" placeholder="75" value="${bv.dbp_mmhg ?? ""}" data-vital-num="dbp_mmhg" />
+          </div>
+          <div class="vital-field">
+            <label for="v-spo2">SpO2 (%)</label>
+            <input id="v-spo2" type="number" inputmode="decimal" step="1" placeholder="97" value="${bv.spo2_pct ?? ""}" data-vital-num="spo2_pct" />
+          </div>
+          <div class="vital-field">
+            <label for="v-fio2">FiO2 (%)</label>
+            <input id="v-fio2" type="number" inputmode="decimal" step="1" placeholder="21" value="${bv.fio2_pct ?? ""}" data-vital-num="fio2_pct" />
+          </div>
+          <div class="vital-field">
+            <label for="v-gcs">GCS (3–15)</label>
+            <input id="v-gcs" type="number" inputmode="numeric" min="3" max="15" step="1" placeholder="15" value="${bv.gcs_total ?? ""}" data-vital-num="gcs_total" />
+          </div>
+          <div class="vital-field">
+            <label for="v-glu">Glucemia (mg/dL)</label>
+            <input id="v-glu" type="number" inputmode="decimal" step="1" placeholder="105" value="${bv.capillary_glucose_mg_dl ?? ""}" data-vital-num="capillary_glucose_mg_dl" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;">
+          <button class="chip ${bv.on_supplemental_o2 ? "active" : ""}" id="btn-toggle-o2">${bv.on_supplemental_o2 ? "✓ Con O2 suplementario" : "+ O2 suplementario"}</button>
+          <span class="small muted">AVPU:</span>
+          ${["A", "V", "P", "U"]
+            .map((lvl) => `<button class="chip ${bv.avpu === lvl ? "active" : ""}" data-vital-avpu="${lvl}">${lvl}</button>`)
+            .join("")}
+        </div>
+
+        ${
+          telemetryChips.length > 0
+            ? `<div class="telemetry-strip ${vs.abcde_critical ? "critical" : ""}">${telemetryChips.join("")}</div>`
+            : ""
+        }
+
         ${
           topObj.length > 0
             ? `<div class="voi-focus-banner">
@@ -758,7 +1164,7 @@ function renderExplorerStepPanel(res) {
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                     <div style="flex:1;min-width:170px;">
                       <div style="font-size:0.83rem;font-weight:700;">${esc(f.label_es)}</div>
-                      <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${esc(LAYER_LABELS[f.semiology_layer])}</span>
+                      <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${esc(EXAM_SYSTEM_LABELS[f.exam_system] ?? LAYER_LABELS[f.semiology_layer])}</span>
                     </div>
                     <div class="tri-toggle">
                       <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="present">+ Sí</button>
@@ -771,14 +1177,24 @@ function renderExplorerStepPanel(res) {
             : ""
         }
 
-        <input id="explorer-search" class="search-input" style="margin-bottom:10px;" type="search" placeholder="Filtrar signos vitales o del examen físico..." value="${esc(state.conceptSearch)}" />
+        <input id="explorer-search" class="search-input" style="margin-bottom:10px;" type="search" placeholder="Filtrar signos (ej. rales, pvy, r3, tobillos, convulsion)..." value="${esc(state.conceptSearch)}" />
 
         <div class="concept-list">
-          <p class="section-label" style="margin:2px 0 4px;">Signos vitales medidos (${vitals.length})</p>
-          ${vitals.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc))).join("")}
+          ${EXAM_SYSTEM_ORDER.filter((sys) => (physicalBySystem.get(sys)?.length ?? 0) > 0)
+            .map(
+              (sys) => `
+            <p class="section-label" style="margin:6px 0 3px;">${esc(EXAM_SYSTEM_LABELS[sys])} (${physicalBySystem.get(sys).length})</p>
+            ${physicalBySystem.get(sys).map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc), derivedVitals)).join("")}
+          `,
+            )
+            .join("")}
 
-          <p class="section-label" style="margin:10px 0 4px;">Examen físico objetivo (${physical.length})</p>
-          ${physical.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc))).join("")}
+          <details style="margin-top:6px;">
+            <summary>Signos vitales dicotómicos rápidos / override manual (${vitalsList.length})</summary>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:8px;">
+              ${vitalsList.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc), derivedVitals)).join("")}
+            </div>
+          </details>
         </div>
 
         <button class="btn btn-primary" style="width:100%;margin-top:12px;" data-explorer-step="tests">Continuar → 4. Tests Desplegados por Estadística (ENBS)</button>
@@ -786,7 +1202,7 @@ function renderExplorerStepPanel(res) {
     `;
   }
 
-  // Step 4: Statistically Deployed Tests (ENBS-Driven Progressive Disclosure)
+  // Step 4: Statistically Deployed Tests (ENBS-Driven Progressive Disclosure + Bundle Deduplication!)
   const enteredTests = CATALOG.filter(
     (c) =>
       c.kind === "test" &&
@@ -795,10 +1211,22 @@ function renderExplorerStepPanel(res) {
       state.conceptTests[c.concept_id] !== "not_done",
   );
 
+  const bundleCoveredTestIds = new Set();
+  for (const rec of res.recommended_pool_tests) {
+    if (rec.is_bundle) {
+      const b = BUNDLE_BY_ID.get(rec.concept_id);
+      if (b) {
+        for (const tid of Object.values(b.disease_targets)) bundleCoveredTestIds.add(tid);
+      }
+    }
+  }
+
   const recommendedIds = new Set();
+  let visibleRank = 0;
   const deployedCardsHtml = res.recommended_pool_tests
-    .map((rec, rankIdx) => {
+    .map((rec) => {
       if (rec.is_bundle) {
+        visibleRank += 1;
         const bundle = BUNDLE_BY_ID.get(rec.concept_id);
         const subControls = bundle
           ? Object.entries(bundle.disease_targets)
@@ -819,7 +1247,7 @@ function renderExplorerStepPanel(res) {
           <div class="enbs-test-card bundle-card">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;">
               <div>
-                <span class="pill pill-blue">#${rankIdx + 1} · Estudio Conjunto</span>
+                <span class="pill pill-blue">#${visibleRank} · Estudio Conjunto</span>
                 <span class="pill pill-teal">${fmtClu(rec.joint_enbs_clu)}</span>
                 <span class="pill pill-slate">${rec.turnaround_hours} h</span>
               </div>
@@ -831,15 +1259,22 @@ function renderExplorerStepPanel(res) {
         `;
       }
 
+      // UX-10: Skip standalone sub-tests already rendered inside an active modality bundle!
+      if (bundleCoveredTestIds.has(rec.concept_id)) {
+        recommendedIds.add(rec.concept_id);
+        return "";
+      }
+
       const c = CATALOG_BY_ID.get(rec.concept_id);
       if (!c) return "";
+      visibleRank += 1;
       recommendedIds.add(c.concept_id);
-      const isTop = rankIdx === 0 && rec.is_actionable;
+      const isTop = visibleRank === 1 && rec.is_actionable;
       return `
         <div class="enbs-test-card ${isTop ? "top-rec" : ""}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
             <div class="chip-row">
-              <span class="pill ${rec.is_actionable ? "pill-teal" : "pill-slate"}">#${rankIdx + 1} · ${fmtClu(rec.joint_enbs_clu)}</span>
+              <span class="pill ${rec.is_actionable ? "pill-teal" : "pill-slate"}">#${visibleRank} · ${fmtClu(rec.joint_enbs_clu)}</span>
               <span class="pill pill-slate">${rec.turnaround_hours} h · ${esc(rec.invasiveness)}</span>
             </div>
             <span class="small mono muted">${rec.diseases_informed.map((d) => esc(CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
@@ -880,7 +1315,7 @@ function renderExplorerStepPanel(res) {
       }
 
       <p class="section-label">Tests desplegados según tu semiología actual (ordenados por ENBS Bellman 1–2 pasos)</p>
-      <div class="concept-list" style="max-height:560px;">
+      <div class="concept-list">
         ${deployedCardsHtml || `<p class="small muted">No hay estudios pendientes con ganancia informativa para las hipótesis activas.</p>`}
       </div>
 
@@ -914,12 +1349,53 @@ function renderExplorerView() {
     patientModifiers: state.patientModifiers,
     perDiseaseCriteria: state.perDiseaseCriteria,
     chiefComplaintId: state.chiefComplaintId,
+    demographics: state.demographics,
+    bedsideVitals: state.bedsideVitals,
+    abcdeFlags: state.abcdeFlags,
+    onsetTempo: state.onsetTempo,
+    informantReliability: state.informantReliability,
+    baselineDrugIds: Array.from(state.baselineDrugIds),
+    allergies: Array.from(state.allergies),
   });
+  state.lastDerivedCriteria = res.derived_criteria_prefill ?? {};
   const elapsedMs = (performance.now() - t0).toFixed(2);
   const cov = res.semiology_coverage;
   const objTotal = cov.objective_vitals_count + cov.objective_physical_count;
-  const totalEntered = cov.subjective_count + objTotal + cov.tests_count;
+  const totalEntered = cov.active_antecedents_count + cov.subjective_count + objTotal + cov.tests_count;
   const activeCc = CHIEF_COMPLAINTS.find((cc) => cc.complaint_id === res.chief_complaint_id);
+
+  // Global Omnibox quick-entry matches across ALL findings & tests (accent-insensitive + colloquial synonyms!)
+  const normOmni = normalizeSearch(state.omniboxSearch.trim());
+  const omniMatches =
+    normOmni.length >= 2
+      ? CATALOG.filter((c) => c.care_settings.includes(state.setting) && matchesConceptQuery(c, normOmni)).slice(0, 6)
+      : [];
+
+  // Mobile Sticky Clinical Pulse Bar (UX-5: STAT + Top #1 dx always visible on <920px!)
+  const topHyp = res.active_hypotheses[0];
+  const statCount = res.mandatory_stat_actions.length;
+  const pulseBarHtml = `
+    <div class="sticky-pulse-bar" role="status" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+        <span class="pulse-dot" style="background:${statCount > 0 ? "#dc2626" : topHyp ? topHyp.pascal_badge.color_hex : "#94a3b8"};"></span>
+        <div style="min-width:0;">
+          <div style="font-size:0.78rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${
+              statCount > 0
+                ? `⚡ ${statCount} alerta(s) STAT · ${topHyp ? esc(topHyp.name_es) : "Ver protocolo"}`
+                : topHyp
+                  ? `#1 ${esc(topHyp.name_es)} (${fmtIntervalPct(topHyp.posterior_probability)})`
+                  : `0 hallazgos · ${res.evaluated_pool_size} dx en pool`
+            }
+          </div>
+          <div class="small muted" style="font-size:0.7rem;">
+            ${res.active_hypotheses.length} activa(s) · EVPI ${res.total_active_evpi_clu.toFixed(1)} CLU
+          </div>
+        </div>
+      </div>
+      <a href="#explorer-results" class="btn btn-sm btn-primary" style="text-decoration:none;white-space:nowrap;">Ver dx ↓</a>
+    </div>
+  `;
 
   // STAT lane banner
   const statBanner =
@@ -1007,18 +1483,49 @@ function renderExplorerView() {
   `;
 
   return `
+    ${pulseBarHtml}
+
     <section class="card" style="margin-bottom:14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <p class="section-label" style="margin-bottom:3px;">Modo Explorador Semiológico · Pool Completo PASCAL-Dx v2.0</p>
+          <p class="section-label" style="margin-bottom:3px;">Modo Explorador Semiológico · Pool Completo PASCAL-Dx v2.1</p>
           <div class="small muted">
             <strong>${esc(SETTING_LABELS[state.setting])}</strong> · Motivo: <strong>${esc(activeCc?.label_es ?? "Exploración abierta")}</strong>
+            ${state.onsetTempo !== "unknown" ? ` · Curso: <strong>${esc(ONSET_TEMPOS.find((t) => t.tempo_id === state.onsetTempo)?.label_es ?? state.onsetTempo)}</strong>` : ""}
           </div>
         </div>
         <div class="chip-row">
           ${EXPLORER_PRESETS.map((p) => `<button class="chip chip-preset" data-preset="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
-          <button class="chip" id="btn-clear-explorer">Reiniciar (${totalEntered})</button>
+          <button class="chip" id="btn-clear-explorer">Nuevo paciente (${totalEntered})</button>
         </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <input
+          id="explorer-omnibox"
+          class="search-input"
+          type="search"
+          placeholder="⚡ Entrada rápida sin tildes: rales, pvy, puntada, bnp, phq9, desaturacion, convulsion..."
+          value="${esc(state.omniboxSearch)}"
+        />
+        ${
+          omniMatches.length > 0
+            ? `<div class="omnibox-results">
+                ${omniMatches
+                  .map((c) =>
+                    c.kind === "finding"
+                      ? renderFindingRow(c, isConceptInChiefComplaint(c, activeCc), res.vitals_summary.derived_concept_findings)
+                      : `<div class="concept-item">
+                           <div class="concept-name">${esc(c.label_es)} <span class="pill pill-blue">Test</span></div>
+                           ${renderTestControlBlock(c)}
+                         </div>`,
+                  )
+                  .join("")}
+              </div>`
+            : normOmni.length >= 2
+              ? `<p class="small muted" style="margin:6px 0 0;">Sin hallazgos o tests que coincidan con "${esc(state.omniboxSearch)}" en ${esc(SETTING_LABELS[state.setting])}.</p>`
+              : ""
+        }
       </div>
     </section>
 
@@ -1028,15 +1535,15 @@ function renderExplorerView() {
         <div class="semio-steps" role="tablist" aria-label="Pasos de la Historia Clínica Semiológica">
           <button class="semio-step-btn ${state.explorerStep === "antecedents" ? "active" : ""}" data-explorer-step="antecedents">
             <span>1. Antec. y Motivo</span>
-            <span class="step-cnt">${cov.active_antecedents_count} terreno</span>
+            <span class="step-cnt">${cov.active_antecedents_count} terreno/Rx</span>
           </button>
           <button class="semio-step-btn ${state.explorerStep === "subjective" ? "active" : ""}" data-explorer-step="subjective">
             <span>2. Subjetiva</span>
-            <span class="step-cnt">${cov.subjective_count} síntoma(s)</span>
+            <span class="step-cnt">${cov.subjective_count} dato(s)</span>
           </button>
           <button class="semio-step-btn ${state.explorerStep === "objective" ? "active" : ""}" data-explorer-step="objective">
             <span>3. Objetiva</span>
-            <span class="step-cnt">${objTotal} signo(s)</span>
+            <span class="step-cnt">${objTotal} vital/signo</span>
           </button>
           <button class="semio-step-btn ${state.explorerStep === "tests" ? "active" : ""}" data-explorer-step="tests">
             <span>4. Tests (ENBS)</span>
@@ -1048,7 +1555,7 @@ function renderExplorerView() {
       </section>
 
       <!-- Right Column: Live Statistical Reasoning Output -->
-      <div>
+      <div id="explorer-results">
         ${statBanner}
         ${coexistBanner}
         ${nextActionStrip}
@@ -1063,8 +1570,8 @@ function renderExplorerView() {
         ${
           res.active_hypotheses.length === 0
             ? `<div class="alert-box alert-info">
-                <strong>Zero-Evidence Guardrail activo (0 signos/tests ingresados):</strong>
-                Definí antecedentes y motivo de consulta, y luego cargá hallazgos en <strong>2. Subjetiva</strong> o <strong>3. Objetiva</strong> para ver la trayectoria <em>Pre-test → Semiología → +Tests</em> sobre todo el pool.
+                <strong>Inicio limpio · Zero-Evidence Guardrail activo (0 hallazgos ingresados):</strong><br/>
+                Elegí contexto y motivo de consulta en <strong>1. Antec. y Motivo</strong>, cargá signos vitales/examen en <strong>3. Objetiva</strong>, o probá un caso <strong>Demo</strong> arriba.
               </div>`
             : res.active_hypotheses.map((h, i) => renderHypothesisCard(h, i, false)).join("")
         }
@@ -1112,6 +1619,7 @@ function renderDiseaseDetail(disease) {
   const ov = disease.clinical_overview;
   const evo = disease.evolution;
   const sec = state.diseaseSection;
+  const diseaseGuidelines = collectDiseaseGuidelines(disease);
 
   let bodyHtml = "";
 
@@ -1136,7 +1644,7 @@ function renderDiseaseDetail(disease) {
         <div class="kv-grid">
           <div class="kv-box">
             <p class="section-label">Factores de riesgo</p>
-            <ul style="margin:0;padding-left:18px;">${ov.factores_de_riesgo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <ul style="margin:0;padding-left:18px;">${(ov.factores_de_riesgo ?? []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
           <div class="kv-box">
             <p class="section-label">Perlas clínicas</p>
@@ -1215,6 +1723,7 @@ function renderDiseaseDetail(disease) {
             <span class="pill pill-slate">${t.turnaround_hours} h</span>
             <span class="pill pill-slate">${esc(t.invasiveness)}</span>
             <span class="pill pill-blue">GRADE ${esc(t.evidence_grade)} · ${esc(t.evidence_origin)}</span>
+            ${(t.guideline_refs ?? []).map((gid) => renderGuidelinePill(gid)).join("")}
           </div>
           <p class="small" style="margin:10px 0 8px;"><strong>Hallazgo esperado:</strong> ${esc(t.expected_findings)}</p>
           <div class="kv-grid">
@@ -1257,10 +1766,18 @@ function renderDiseaseDetail(disease) {
     `;
   } else if (sec === "criteria") {
     const crits = disease.diagnostic_criteria ?? [];
+    // Unified Criteria State (UX-1): merge auto-derived answers from Explorer with manual overrides!
+    const derivedForDisease = state.lastDerivedCriteria[disease.id] ?? {};
+    const manualForDisease = state.perDiseaseCriteria[disease.id] ?? {};
+
     bodyHtml = crits
       .map((c) => {
-        const key = `${disease.id}:${c.id}`;
-        const ansMap = state.criteriaAnswersByDisease[key] ?? {};
+        const validIds = new Set(c.items.map((it) => it.id));
+        const ansMap = {};
+        for (const it of c.items) {
+          if (manualForDisease[it.id] !== undefined) ansMap[it.id] = manualForDisease[it.id];
+          else if (derivedForDisease[it.id] !== undefined && validIds.has(it.id)) ansMap[it.id] = derivedForDisease[it.id];
+        }
         const ev = evaluateDiagnosticCriteria(disease, c.id, ansMap);
         const statusClass =
           ev.status === "DETERMINATE"
@@ -1272,24 +1789,29 @@ function renderDiseaseDetail(disease) {
           <div class="card">
             <div class="card-title">
               <span>${esc(c.name)}</span>
-              <span class="pill ${statusClass}">${esc(ev.status)}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                ${c.source_guideline_ref ? renderGuidelinePill(c.source_guideline_ref) : ""}
+                <span class="pill ${statusClass}">${esc(ev.status)}</span>
+              </div>
             </div>
             <p class="small muted" style="margin:0 0 10px;">${esc(c.summary)}</p>
             <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
               ${c.items
                 .map((it) => {
                   const v = ansMap[it.id] ?? "unknown";
+                  const isAutoFromExplorer = manualForDisease[it.id] === undefined && derivedForDisease[it.id] !== undefined;
                   return `
                   <div class="concept-item ${v !== "unknown" ? "has-value" : ""}">
                     <div class="concept-header">
                       <div class="concept-name">
                         ${esc(it.label)}
                         ${it.points !== undefined ? `<span class="pill pill-slate" style="margin-left:5px;">+${it.points} pt</span>` : ""}
+                        ${isAutoFromExplorer ? `<span class="pill pill-teal" style="margin-left:5px;">desde Explorador</span>` : ""}
                       </div>
                       <div class="tri-toggle">
-                        <button class="tri-btn ${v === "true" ? "on-pos" : ""}" data-crit-key="${esc(key)}" data-crit-item="${esc(it.id)}" data-crit-val="true">Sí</button>
-                        <button class="tri-btn ${v === "false" ? "on-neg" : ""}" data-crit-key="${esc(key)}" data-crit-item="${esc(it.id)}" data-crit-val="false">No</button>
-                        <button class="tri-btn ${v === "unknown" ? "on-unk" : ""}" data-crit-key="${esc(key)}" data-crit-item="${esc(it.id)}" data-crit-val="unknown">Desc.</button>
+                        <button class="tri-btn ${v === "true" ? "on-pos" : ""}" data-def-disease="${esc(disease.id)}" data-def-item="${esc(it.id)}" data-def-val="true">Sí</button>
+                        <button class="tri-btn ${v === "false" ? "on-neg" : ""}" data-def-disease="${esc(disease.id)}" data-def-item="${esc(it.id)}" data-def-val="false">No</button>
+                        <button class="tri-btn ${v === "unknown" ? "on-unk" : ""}" data-def-disease="${esc(disease.id)}" data-def-item="${esc(it.id)}" data-def-val="unknown">Desc.</button>
                       </div>
                     </div>
                   </div>`;
@@ -1325,6 +1847,39 @@ function renderDiseaseDetail(disease) {
           ${esc(evo.prognosis)}
         </div>
       </div>
+
+      ${
+        (evo.stages_or_phenotypes?.length ?? 0) > 0 || (evo.escalation_or_hospitalization_criteria?.length ?? 0) > 0
+          ? `<div class="card">
+              <div class="kv-grid">
+                ${
+                  (evo.stages_or_phenotypes?.length ?? 0) > 0
+                    ? `<div class="kv-box">
+                        <p class="section-label">Estadios / Fenotipos clínicos</p>
+                        <ul style="margin:0;padding-left:18px;">${evo.stages_or_phenotypes.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+                      </div>`
+                    : ""
+                }
+                ${
+                  (evo.escalation_or_hospitalization_criteria?.length ?? 0) > 0
+                    ? `<div class="kv-box" style="background:#fffbeb;border-color:#fde68a;">
+                        <p class="section-label" style="color:#b45309;">Criterios de escalamiento / internación / UCI</p>
+                        <ul style="margin:0;padding-left:18px;">${evo.escalation_or_hospitalization_criteria.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+                      </div>`
+                    : ""
+                }
+              </div>
+              ${
+                evo.follow_up_and_monitoring
+                  ? `<div class="kv-box" style="margin-top:10px;">
+                      <p class="section-label">Seguimiento y monitoreo clínico</p>
+                      ${esc(evo.follow_up_and_monitoring)}
+                    </div>`
+                  : ""
+              }
+            </div>`
+          : ""
+      }
 
       <div class="card">
         <p class="section-label">Hitos temporales de respuesta</p>
@@ -1367,16 +1922,19 @@ function renderDiseaseDetail(disease) {
     const line = lines[lnIdx];
 
     const baselineOrders = Array.from(state.baselineDrugIds)
-      .map((id) => SIMULATED_BASELINE_DRUGS[id]?.order)
+      .map((id) => buildBaselineOrder(id))
       .filter(Boolean);
 
+    const effWeight = state.demographics.weight_kg ?? state.patientWeightKg;
     const pkg =
       scenario && line
         ? compileTreatmentLineForPascalRx(disease, scenario.scenario_id, line.line_id, {
             baselineOrders,
-            patientWeightKg: state.patientWeightKg,
+            patientWeightKg: effWeight,
           })
         : null;
+
+    const allDrugEntries = Object.entries(PASCAL_RX_DRUG_CATALOG).sort((a, b) => a[1].name_es.localeCompare(b[1].name_es));
 
     bodyHtml = `
       <div class="card">
@@ -1399,11 +1957,21 @@ function renderDiseaseDetail(disease) {
             ? `
           <div class="kv-box" style="margin-bottom:12px;">
             <div><strong>Criterio de selección:</strong> ${esc(line.selection_criteria)}</div>
-            <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
+            ${
+              (line.non_pharmacological_measures?.length ?? 0) > 0
+                ? `<div style="margin-top:6px;"><strong>Medidas no farmacológicas:</strong>
+                    <ul style="margin:3px 0 0 18px;padding:0;">${line.non_pharmacological_measures.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>
+                  </div>`
+                : ""
+            }
+            <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
               ${line.guideline_recommendations
                 .map((gr) => {
-                  const g = GMAP[gr.guideline_id];
-                  return `<span class="pill pill-blue">${esc(g ? `${g.organization} ${g.year}` : gr.guideline_id)} · ${esc(gr.strength)} (${esc(gr.evidence_quality)})</span>`;
+                  const classLvl = [gr.recommendation_class, gr.evidence_level ? `Evidencia ${gr.evidence_level}` : ""].filter(Boolean).join(" · ");
+                  return `<div style="display:flex;flex-direction:column;gap:2px;">
+                    ${renderGuidelinePill(gr.guideline_id, classLvl)}
+                    ${gr.section_or_note ? `<span class="small muted" style="padding-left:4px;">${esc(gr.section_or_note)}</span>` : ""}
+                  </div>`;
                 })
                 .join("")}
             </div>
@@ -1428,8 +1996,12 @@ function renderDiseaseDetail(disease) {
                   ${pos.loading_dose ? `<div><strong>Carga:</strong> ${esc(pos.loading_dose)}</div>` : ""}
                   <div><strong>Mantenimiento:</strong> ${esc(pos.maintenance_dose)} (${esc(pos.route.toUpperCase())} · ${esc(pos.frequency_label)})</div>
                   <div><strong>Duración:</strong> ${esc(pos.duration.label)}</div>
-                  <div class="small muted" style="margin-top:4px;">
-                    <strong>Renal:</strong> ${esc(pos.adjustments.renal)} · <strong>Hepático:</strong> ${esc(pos.adjustments.hepatic)}
+                  ${pos.titration_schedule ? `<div><strong>Titulación:</strong> ${esc(pos.titration_schedule)}</div>` : ""}
+                  ${pos.tdm_target ? `<div style="color:#1d4ed8;"><strong>TDM objetivo:</strong> ${esc(pos.tdm_target)}</div>` : ""}
+                  <div class="small muted" style="margin-top:5px;">
+                    <strong>Renal:</strong> ${esc(pos.adjustments.renal)} · <strong>Hepático:</strong> ${esc(pos.adjustments.hepatic)}<br/>
+                    <strong>Adulto mayor/frágil:</strong> ${esc(pos.adjustments.elderly_frail)} · <strong>Embarazo/lactancia:</strong> ${esc(pos.adjustments.pregnancy_lactation)}
+                    ${pos.adjustments.weight_or_pgx ? `<br/><strong>Peso / Farmacogenética (PGx):</strong> ${esc(pos.adjustments.weight_or_pgx)}` : ""}
                   </div>
                 </div>
               </div>`;
@@ -1450,15 +2022,30 @@ function renderDiseaseDetail(disease) {
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
             <label class="small"><strong>Peso (kg):</strong>
-              <input id="inp-weight-kg" type="number" min="20" max="250" value="${state.patientWeightKg}" class="num-input" style="width:84px;display:inline-block;padding:5px 8px;margin-left:6px;" />
+              <input id="inp-weight-kg" type="number" inputmode="decimal" min="20" max="250" value="${effWeight}" class="num-input" style="width:84px;display:inline-block;padding:5px 8px;margin-left:6px;" />
             </label>
             <div class="chip-row">
-              <span class="small muted" style="align-self:center;">Fármacos basales:</span>
-              ${Object.entries(SIMULATED_BASELINE_DRUGS)
-                .map(([id, info]) => `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${id}">${esc(info.label)}</button>`)
-                .join("")}
+              <span class="small muted" style="align-self:center;">Fármacos basales (${state.baselineDrugIds.size}):</span>
+              ${QUICK_BASELINE_DRUG_IDS.map((id) => {
+                const info = PASCAL_RX_DRUG_CATALOG[id];
+                return `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${esc(id)}">${esc(info.name_es)}</button>`;
+              }).join("")}
             </div>
           </div>
+          <details style="margin-bottom:10px;">
+            <summary>Catálogo completo de 30 fármacos basales PASCAL-Rx v2.1</summary>
+            <div class="chip-row" style="margin-top:8px;">
+              ${allDrugEntries
+                .map(([id, info]) => `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${esc(id)}">${state.baselineDrugIds.has(id) ? "✓ " : ""}${esc(info.name_es)}</button>`)
+                .join("")}
+            </div>
+          </details>
+
+          ${
+            pkg.suggested_rx_labs_from_dx.length > 0
+              ? `<div class="small muted" style="margin-bottom:10px;"><strong>Laboratorios sugeridos para PASCAL-Rx:</strong> ${pkg.suggested_rx_labs_from_dx.map((l) => `<code>${esc(l)}</code>`).join(", ")}</div>`
+              : ""
+          }
 
           ${
             pkg.disease_drug_alerts.length > 0
@@ -1466,12 +2053,16 @@ function renderDiseaseDetail(disease) {
                   .map(
                     (al) => `
                   <div class="alert-box ${al.severity === "CONTRAINDICATED" ? "alert-stat" : "alert-coexist"}">
-                    <strong>${esc(al.severity)} · ${esc(al.id)}</strong> (${esc(al.matched_drugs.join(", "))}):<br/>
-                    ${esc(al.message)}
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                      <strong>${esc(al.severity)} · ${esc(al.id)}</strong>
+                      ${al.guideline_ref ? renderGuidelinePill(al.guideline_ref) : ""}
+                    </div>
+                    <div class="small"><strong>Fármacos implicados:</strong> ${esc(al.matched_drugs.join(", "))}</div>
+                    <div>${esc(al.message)}</div>
                   </div>`,
                   )
                   .join("")
-              : `<div class="alert-box alert-info">Sin alertas enfermedad-fármaco para los basales seleccionados.</div>`
+              : `<div class="alert-box alert-info">Sin alertas enfermedad-fármaco para los ${state.baselineDrugIds.size} fármacos basales seleccionados.</div>`
           }
 
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">
@@ -1488,13 +2079,104 @@ function renderDiseaseDetail(disease) {
               data-orders-json="${esc(JSON.stringify(pkg.combined_regimen_orders, null, 2))}"
             >Copiar MedicationOrder[] JSON</button>
           </div>
-          <p class="small muted" style="margin:0 0 8px;">El enlace transfiere el esquema por fragmento <code>#</code> en cliente (cero datos clínicos enviados a servidores).</p>
+          <p class="small muted" style="margin:0 0 8px;">El enlace transfiere el esquema y estado del paciente por fragmento <code>#</code> en cliente (cero PHI enviado a servidores).</p>
 
           <details>
             <summary>Ver payload compilado MedicationOrder[] (${pkg.combined_regimen_orders.length} orden(es) · SHA-256 ${esc(pkg.audit_envelope.output_sha256_prefix)})</summary>
             <pre class="code-block" style="margin-top:8px;">${esc(JSON.stringify(pkg.combined_regimen_orders, null, 2))}</pre>
           </details>
         </div>`
+          : ""
+      }
+    `;
+  } else if (sec === "guidelines") {
+    const hasLatam = diseaseGuidelines.some((g) => g.entry && ["latam", "argentina", "spain", "who"].includes(g.entry.region_scope));
+    bodyHtml = `
+      <div class="card">
+        <div class="card-title">
+          <span>Guías de Práctica Clínica que atienden esta enfermedad</span>
+          <span class="pill pill-blue">${diseaseGuidelines.length} guía(s) trazadas</span>
+        </div>
+        <p class="small muted" style="margin:0 0 12px;">
+          Registro trazable de las guías vinculadas a los tests diagnósticos, criterios computables, esquemas terapéuticos por línea y guardrails farmacológicos de <strong>${esc(disease.name_es)}</strong>.
+        </p>
+
+        ${
+          !hasLatam
+            ? `<div class="alert-box alert-coexist" style="margin-bottom:12px;">
+                <strong>Transparencia de cobertura regional:</strong> Esta ficha está respaldada por guías internacionales de referencia; aún no incluye una guía local/LATAM específica registrada (verificar disponibilidad y resistencia antimicrobiana institucional).
+              </div>`
+            : ""
+        }
+
+        ${diseaseGuidelines
+          .map((item) => {
+            const g = item.entry;
+            if (!g) {
+              return `<div class="guideline-card"><strong>${esc(item.guideline_id)}</strong></div>`;
+            }
+            const ageYears = CURRENT_REFERENCE_YEAR - Number(g.year);
+            const isAging = ageYears > 5;
+            const href = formatGuidelineHref(g.url_or_doi);
+            const p = item.phases;
+            return `
+            <div class="guideline-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:220px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;">
+                    <span class="pill pill-blue">${esc(g.organization)} · ${esc(g.year)}</span>
+                    <span class="pill pill-slate">${esc(g.evidence_system)}</span>
+                    <span class="pill pill-slate">${esc(g.region_scope)}</span>
+                    <span class="pill ${isAging ? "pill-amber" : "pill-teal"}">
+                      ${isAging ? `Revisar vigencia (${ageYears} años)` : `Vigente (${g.status})`}
+                    </span>
+                  </div>
+                  <div style="font-weight:800;font-size:0.93rem;line-height:1.35;">${esc(g.title)}</div>
+                </div>
+                ${
+                  href
+                    ? `<a class="btn btn-sm btn-primary" style="text-decoration:none;white-space:nowrap;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Ver DOI / Guía ↗</a>`
+                    : ""
+                }
+              </div>
+
+              <div class="chip-row" style="margin-top:8px;">
+                <span class="small muted" style="align-self:center;font-weight:700;">Cobertura en ficha:</span>
+                ${p.tests > 0 ? `<span class="pill pill-teal">✓ Tests (${p.tests})</span>` : `<span class="pill pill-slate">Tests (0)</span>`}
+                ${p.criteria > 0 ? `<span class="pill pill-teal">✓ Criterios (${p.criteria})</span>` : `<span class="pill pill-slate">Criterios (0)</span>`}
+                ${p.treatment > 0 ? `<span class="pill pill-teal">✓ Tratamiento (${p.treatment})</span>` : `<span class="pill pill-slate">Tratamiento (0)</span>`}
+                ${p.guardrails > 0 ? `<span class="pill pill-teal">✓ Guardrails (${p.guardrails})</span>` : `<span class="pill pill-slate">Guardrails (0)</span>`}
+              </div>
+
+              ${g.notes ? `<p class="small muted" style="margin:7px 0 0;">${esc(g.notes)}</p>` : ""}
+              <div class="small muted mono" style="margin-top:5px;">
+                ID: ${esc(g.guideline_id)} · DOI/URL: ${esc(g.url_or_doi)} · Verificado: ${esc(g.last_verified_date)}
+              </div>
+            </div>`;
+          })
+          .join("")}
+      </div>
+
+      ${
+        (disease.provenance?.length ?? 0) > 0
+          ? `<div class="card">
+              <p class="section-label">Procedencia editorial completa de la ficha (${disease.provenance.length} fuente(s))</p>
+              <table class="data-table">
+                <thead><tr><th>Tipo</th><th>Referencia</th><th>Nota</th></tr></thead>
+                <tbody>
+                  ${disease.provenance
+                    .map(
+                      (pr) => `
+                    <tr>
+                      <td><span class="pill pill-slate">${esc(pr.type)}</span></td>
+                      <td class="mono">${esc(pr.id)}</td>
+                      <td>${esc(pr.note ?? "—")}</td>
+                    </tr>`,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
           : ""
       }
     `;
@@ -1512,9 +2194,10 @@ function renderDiseaseDetail(disease) {
         <span class="pill pill-slate">Cap. ${esc(disease.taxonomy.icd11.chapter_code)}</span>
         <span class="pill pill-blue">${esc(PARADIGM_LABELS[disease.diagnostic_paradigm] ?? disease.diagnostic_paradigm)}</span>
         <span class="pill pill-teal">${esc(mat.vector_maturity)} · L4 Verificado</span>
+        <span class="pill pill-blue">${diseaseGuidelines.length} guía(s)</span>
       </div>
       <h2 style="margin:0 0 4px;font-size:1.25rem;">${esc(disease.name_es)}</h2>
-      <div class="small muted">${esc(disease.name_en)} · CIE-10: ${esc((disease.taxonomy.cross_maps.icd10 ?? []).join(", "))} · SNOMED: ${esc(disease.taxonomy.cross_maps.snomed_ct || "—")}</div>
+      <div class="small muted">${esc(disease.name_en)} · CIE-10: ${esc((disease.taxonomy.cross_maps.icd10 ?? []).join(", "))} · SNOMED: ${esc((disease.taxonomy.cross_maps.snomed_ct ?? []).join(", ") || "—")}</div>
 
       <div class="subtabs">
         ${[
@@ -1524,6 +2207,7 @@ function renderDiseaseDetail(disease) {
           ["criteria", "Criterios Interactivos"],
           ["evolution", "Evolución"],
           ["treatment", "Tratamientos & Concomitant"],
+          ["guidelines", `Guías y Evidencia (${diseaseGuidelines.length})`],
         ]
           .map(([id, lbl]) => `<button class="subtab ${sec === id ? "active" : ""}" data-disease-sec="${id}">${esc(lbl)}</button>`)
           .join("")}
@@ -1551,9 +2235,9 @@ function renderLibraryView() {
         <span class="pill pill-teal">${Object.keys(CUBE.diseases).length} pilotos L4 · 26 cap. CIE-11</span>
       </div>
       <p class="small muted" style="margin:0 0 10px;">
-        Elegí cualquier enfermedad para consultar síntesis Nivel Pascal Clínico: descripción breve, epidemiología, semiología con LR, tests SSLR, criterios computables, evolución y posología por líneas enlazada a Concomitant Pascal.
+        Elegí cualquier enfermedad para consultar síntesis Nivel Pascal Clínico: descripción breve, epidemiología, semiología con LR, tests SSLR, criterios computables, evolución, guías trazables con DOI y posología por líneas enlazada a Concomitant Pascal.
       </p>
-      <input id="library-search" class="search-input" type="search" placeholder="Buscar enfermedad por nombre, sinónimo, CIE-11 o CIE-10..." value="${esc(state.librarySearch)}" />
+      <input id="library-search" class="search-input" type="search" placeholder="Buscar sin tildes por nombre, sinónimo, CIE-11 o CIE-10 (ej. neumonia, depresion)..." value="${esc(state.librarySearch)}" />
       <div class="chip-row" style="margin-top:10px;">
         <button class="chip ${state.libraryChapter === "all" ? "active" : ""}" data-lib-ch="all">Todos los capítulos</button>
         ${CUBE.icd11_chapters_covered
@@ -1566,6 +2250,7 @@ function renderLibraryView() {
       ${results
         .map((d) => {
           const mat = auditDiseaseMaturityV2(d, GMAP, null, true);
+          const gList = collectDiseaseGuidelines(d);
           return `
           <article class="disease-card" data-open-disease="${esc(d.id)}" data-open-section="overview">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -1577,6 +2262,7 @@ function renderLibraryView() {
             <div class="chip-row" style="margin-top:auto;padding-top:6px;">
               <span class="pill pill-blue">${esc(PARADIGM_LABELS[d.diagnostic_paradigm] ?? d.diagnostic_paradigm)}</span>
               <span class="pill pill-slate">${(d.signs_and_symptoms ?? []).length} signos · ${(d.hypothesis_validation_tests ?? []).length} tests</span>
+              ${gList.slice(0, 2).map((g) => `<span class="pill pill-teal">${esc(g.entry ? `${g.entry.organization} ${g.entry.year}` : g.guideline_id)}</span>`).join("")}
             </div>
           </article>`;
         })
@@ -1585,35 +2271,47 @@ function renderLibraryView() {
   `;
 }
 
+function applyNumericTestInput(cid, rawStr) {
+  const raw = String(rawStr ?? "").trim().replace(",", ".");
+  if (!raw) {
+    delete state.conceptTests[cid];
+    delete state.numericInputs[cid];
+  } else {
+    const num = Number(raw);
+    if (Number.isFinite(num)) {
+      state.numericInputs[cid] = raw;
+      state.conceptTests[cid] = num;
+    }
+  }
+  render();
+}
+
 function bindEvents() {
   const root = document.getElementById("app-root");
 
-  // Presets & clear
+  // Presets & complete patient session reset (UX-4)
   root.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const p = EXPLORER_PRESETS.find((x) => x.id === btn.dataset.preset);
       if (!p) return;
+      resetPatientSession();
       state.setting = p.setting;
       state.chiefComplaintId = p.chiefComplaintId;
+      state.onsetTempo = p.onsetTempo ?? "unknown";
       state.explorerStep = p.step;
-      state.conceptSearch = "";
-      state.conceptFindings = { ...p.findings };
-      state.conceptTests = { ...p.tests };
-      state.numericInputs = {};
-      for (const [k, v] of Object.entries(p.tests)) {
+      state.demographics = { ...(p.demographics ?? {}) };
+      state.bedsideVitals = { ...(p.bedsideVitals ?? {}) };
+      state.abcdeFlags = { ...(p.abcdeFlags ?? {}) };
+      state.conceptFindings = { ...(p.findings ?? {}) };
+      state.conceptTests = { ...(p.tests ?? {}) };
+      for (const [k, v] of Object.entries(p.tests ?? {})) {
         if (typeof v === "number") state.numericInputs[k] = String(v);
       }
-      state.patientModifiers = {
-        age_ge_75_or_frail: false,
-        obesity_bmi_ge_30: false,
-        ckd_gfr_lt_30: false,
-        prior_antimicrobial_or_antifungal: false,
-        atrial_fibrillation: false,
-        pregnancy: false,
-        host_immune_status: "immunocompetent",
-        ...p.modifiers,
-      };
+      state.patientModifiers = { host_immune_status: "unknown", ...(p.modifiers ?? {}) };
       state.perDiseaseCriteria = structuredClone(p.criteria ?? {});
+      state.baselineDrugIds = new Set(p.baselineDrugIds ?? []);
+      state.allergies = new Set(p.allergies ?? []);
+      if (state.demographics.weight_kg) state.patientWeightKg = state.demographics.weight_kg;
       render();
     });
   });
@@ -1621,13 +2319,23 @@ function bindEvents() {
   const btnClear = document.getElementById("btn-clear-explorer");
   if (btnClear) {
     btnClear.addEventListener("click", () => {
-      state.conceptFindings = {};
-      state.conceptTests = {};
-      state.numericInputs = {};
-      state.perDiseaseCriteria = {};
-      state.chiefComplaintId = "cc_open_pool";
-      state.explorerStep = "antecedents";
+      resetPatientSession();
       render();
+    });
+  }
+
+  // Global Omnibox search
+  const omniInput = document.getElementById("explorer-omnibox");
+  if (omniInput) {
+    omniInput.addEventListener("input", (e) => {
+      state.omniboxSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const next = document.getElementById("explorer-omnibox");
+      if (next) {
+        next.focus();
+        next.setSelectionRange(pos, pos);
+      }
     });
   }
 
@@ -1640,7 +2348,7 @@ function bindEvents() {
     });
   });
 
-  // Setting, chief complaint & antecedents
+  // Setting, chief complaint, onset tempo & informant reliability
   root.querySelectorAll("[data-setting]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.setting = btn.dataset.setting;
@@ -1655,10 +2363,59 @@ function bindEvents() {
     });
   });
 
-  root.querySelectorAll("[data-mod-bool]").forEach((btn) => {
+  root.querySelectorAll("[data-onset-tempo]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const k = btn.dataset.modBool;
-      state.patientModifiers[k] = !state.patientModifiers[k];
+      state.onsetTempo = btn.dataset.onsetTempo;
+      render();
+    });
+  });
+
+  const selInformant = document.getElementById("sel-informant");
+  if (selInformant) {
+    selInformant.addEventListener("change", () => {
+      state.informantReliability = selInformant.value;
+      render();
+    });
+  }
+
+  // Demographics inputs
+  root.querySelectorAll("[data-demo-field]").forEach((el) => {
+    el.addEventListener("change", (e) => {
+      const field = el.dataset.demoField;
+      if (field === "sex") {
+        state.demographics.sex = e.target.value;
+      } else {
+        const raw = e.target.value.trim().replace(",", ".");
+        if (!raw) delete state.demographics[field];
+        else {
+          const num = Number(raw);
+          if (Number.isFinite(num) && num >= 0) {
+            state.demographics[field] = num;
+            if (field === "weight_kg" && num >= 20 && num <= 250) state.patientWeightKg = num;
+          }
+        }
+      }
+      render();
+    });
+  });
+
+  // Allergies
+  root.querySelectorAll("[data-allergy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const a = btn.dataset.allergy;
+      if (state.allergies.has(a)) state.allergies.delete(a);
+      else state.allergies.add(a);
+      render();
+    });
+  });
+
+  // Tri-state antecedent modifiers (MI-1)
+  root.querySelectorAll("[data-mod-tri]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.modTri;
+      const val = btn.dataset.modVal;
+      if (val === "unknown") delete state.patientModifiers[k];
+      else state.patientModifiers[k] = val === "true";
       render();
     });
   });
@@ -1671,23 +2428,43 @@ function bindEvents() {
     });
   }
 
-  // Antecedent definitional/exclusion gates (Capa 0)
-  root.querySelectorAll("[data-ant-gate]").forEach((btn) => {
+  // ABCDE primary survey toggles
+  root.querySelectorAll("[data-abcde]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const g = btn.dataset.antGate;
-      if (g === "bipolar") {
-        const cur = state.perDiseaseCriteria.major_depressive_disorder?.no_prior_mania_or_organic === "false";
-        if (cur) delete state.perDiseaseCriteria.major_depressive_disorder;
-        else state.perDiseaseCriteria.major_depressive_disorder = { no_prior_mania_or_organic: "false" };
-      } else if (g === "eortc") {
-        const cur = state.perDiseaseCriteria.invasive_pulmonary_aspergillosis?.host_factor_present === "true";
-        if (cur) delete state.perDiseaseCriteria.invasive_pulmonary_aspergillosis;
-        else state.perDiseaseCriteria.invasive_pulmonary_aspergillosis = { host_factor_present: "true" };
-      } else if (g === "lvef") {
-        const cur = state.perDiseaseCriteria.heart_failure_reduced_ef?.lvef_le_40 === "true";
-        if (cur) delete state.perDiseaseCriteria.heart_failure_reduced_ef;
-        else state.perDiseaseCriteria.heart_failure_reduced_ef = { lvef_le_40: "true" };
+      const k = btn.dataset.abcde;
+      state.abcdeFlags[k] = !state.abcdeFlags[k];
+      if (!state.abcdeFlags[k]) delete state.abcdeFlags[k];
+      render();
+    });
+  });
+
+  // Continuous bedside vitals inputs
+  root.querySelectorAll("[data-vital-num]").forEach((inp) => {
+    inp.addEventListener("change", (e) => {
+      const field = inp.dataset.vitalNum;
+      const raw = e.target.value.trim().replace(",", ".");
+      if (!raw) delete state.bedsideVitals[field];
+      else {
+        const num = Number(raw);
+        if (Number.isFinite(num)) state.bedsideVitals[field] = num;
       }
+      render();
+    });
+  });
+
+  const btnO2 = document.getElementById("btn-toggle-o2");
+  if (btnO2) {
+    btnO2.addEventListener("click", () => {
+      state.bedsideVitals.on_supplemental_o2 = !state.bedsideVitals.on_supplemental_o2;
+      render();
+    });
+  }
+
+  root.querySelectorAll("[data-vital-avpu]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lvl = btn.dataset.vitalAvpu;
+      if (state.bedsideVitals.avpu === lvl) delete state.bedsideVitals.avpu;
+      else state.bedsideVitals.avpu = lvl;
       render();
     });
   });
@@ -1733,32 +2510,36 @@ function bindEvents() {
     });
   });
 
-  // Numeric SSLR test input
+  // Numeric SSLR test input (change + Enter + explicit Aplicar button for mobile!)
   root.querySelectorAll("[data-num-test]").forEach((inp) => {
-    inp.addEventListener("change", (e) => {
-      const cid = inp.dataset.numTest;
-      const raw = e.target.value.trim();
-      if (!raw) {
-        delete state.conceptTests[cid];
-        delete state.numericInputs[cid];
-      } else {
-        const num = Number(raw);
-        if (!Number.isNaN(num)) {
-          state.numericInputs[cid] = raw;
-          state.conceptTests[cid] = num;
-        }
+    inp.addEventListener("change", (e) => applyNumericTestInput(inp.dataset.numTest, e.target.value));
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyNumericTestInput(inp.dataset.numTest, inp.value);
       }
-      render();
     });
   });
 
-  // Definitional gate quick buttons on cards
+  root.querySelectorAll("[data-apply-num-test]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cid = btn.dataset.applyNumTest;
+      const inp = root.querySelector(`[data-num-test="${cid}"]`);
+      if (inp) applyNumericTestInput(cid, inp.value);
+    });
+  });
+
+  // Unified Definitional & Diagnostic Criteria buttons (synced Explorer <-> Library!)
   root.querySelectorAll("[data-def-disease]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const did = btn.dataset.defDisease;
       const item = btn.dataset.defItem;
       const val = btn.dataset.defVal;
-      state.perDiseaseCriteria[did] = { ...(state.perDiseaseCriteria[did] ?? {}), [item]: val };
+      const nextMap = { ...(state.perDiseaseCriteria[did] ?? {}) };
+      if (val === "unknown") delete nextMap[item];
+      else nextMap[item] = val;
+      if (Object.keys(nextMap).length === 0) delete state.perDiseaseCriteria[did];
+      else state.perDiseaseCriteria[did] = nextMap;
       render();
     });
   });
@@ -1812,20 +2593,6 @@ function bindEvents() {
     });
   });
 
-  // Interactive diagnostic criteria buttons
-  root.querySelectorAll("[data-crit-key]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.critKey;
-      const item = btn.dataset.critItem;
-      const val = btn.dataset.critVal;
-      const nextMap = { ...(state.criteriaAnswersByDisease[key] ?? {}) };
-      if (val === "unknown") delete nextMap[item];
-      else nextMap[item] = val;
-      state.criteriaAnswersByDisease[key] = nextMap;
-      render();
-    });
-  });
-
   // Treatment scenario, line, weight, baseline drugs
   root.querySelectorAll("[data-scen-idx]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1845,9 +2612,10 @@ function bindEvents() {
   const inpWeight = document.getElementById("inp-weight-kg");
   if (inpWeight) {
     inpWeight.addEventListener("change", (e) => {
-      const w = Number(e.target.value);
-      if (w >= 20 && w <= 250) {
+      const w = Number(e.target.value.replace(",", "."));
+      if (Number.isFinite(w) && w >= 20 && w <= 250) {
         state.patientWeightKg = w;
+        state.demographics.weight_kg = w;
         render();
       }
     });
@@ -1879,11 +2647,22 @@ function bindEvents() {
   }
 }
 
+let lastStepRendered = state.explorerStep;
+
 function render() {
   const root = document.getElementById("app-root");
   if (!root) return;
+  const prevList = root.querySelector(".concept-list");
+  const savedScrollTop = prevList && lastStepRendered === state.explorerStep ? prevList.scrollTop : 0;
+  lastStepRendered = state.explorerStep;
+
   root.innerHTML = state.tab === "explorer" ? renderExplorerView() : renderLibraryView();
   bindEvents();
+
+  const nextList = root.querySelector(".concept-list");
+  if (nextList && savedScrollTop > 0) {
+    nextList.scrollTop = savedScrollTop;
+  }
 }
 
 // Register offline PWA Service Worker

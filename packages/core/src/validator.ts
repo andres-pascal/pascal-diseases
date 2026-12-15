@@ -93,8 +93,12 @@ export function validateDiseaseEntryV2(
     findingIds.add(f.id);
     if (f.lr_pos) checkIv(f.lr_pos, `${did}.finding.${f.id}.lr_pos`, errors, { strictPos: true });
     if (f.lr_neg) checkIv(f.lr_neg, `${did}.finding.${f.id}.lr_neg`, errors, { strictPos: true });
-    if (f.lr_pos && f.lr_neg && f.lr_pos.low <= f.lr_neg.high && !(f.lr_pos.high === 1 && f.lr_neg.low === 1)) {
-      errors.push(`${did}.finding.${f.id}: lr_pos.low <= lr_neg.high`);
+    if (f.lr_pos && f.lr_neg) {
+      const isNeutral = f.lr_pos.high === 1 && f.lr_neg.low === 1;
+      const isInverseExcluding = f.lr_pos.high < 1.0 && f.lr_neg.low > 1.0;
+      if (!isNeutral && !isInverseExcluding && f.lr_pos.low <= f.lr_neg.high) {
+        errors.push(`${did}.finding.${f.id}: lr_pos.low <= lr_neg.high`);
+      }
     }
     if (f.evidence_origin && !VALID_EVIDENCE_ORIGINS.has(f.evidence_origin)) {
       errors.push(`${did}.finding.${f.id}: invalid evidence_origin`);
@@ -183,6 +187,17 @@ export function validateDiseaseEntryV2(
           errors.push(`${did}.${dr.drug_name_es}: pending_rx_monograph must have null id`);
         }
       }
+    }
+  }
+
+  for (const crit of disease.diagnostic_criteria ?? []) {
+    if (crit.source_guideline_ref && !guidelinesMap[crit.source_guideline_ref]) {
+      errors.push(`${did}.criteria.${crit.id}: unknown source_guideline_ref '${crit.source_guideline_ref}'`);
+    }
+  }
+  for (const gr of disease.drug_disease_guardrails ?? []) {
+    if (gr.guideline_ref && !guidelinesMap[gr.guideline_ref]) {
+      errors.push(`${did}.guardrail.${gr.id}: unknown guideline_ref '${gr.guideline_ref}'`);
     }
   }
 

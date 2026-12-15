@@ -161,6 +161,7 @@ export interface PatientModifiers {
   readonly host_immune_status?:
     | "immunocompetent"
     | "non_neutropenic_ic"
+    | "severe_neutropenia_hsct"
     | "neutropenic_prolonged"
     | "icu_viral_ards"
     | "unknown";
@@ -217,7 +218,8 @@ export interface DefinitionalGateSpec {
 export interface MandatoryStatActionSpec {
   readonly id: string;
   readonly name: string;
-  readonly category: "mimic_ruleout" | "stabilization" | "rx_safety_baseline";
+  readonly category: "mimic_ruleout" | "stabilization" | "rx_safety_baseline" | "life_saving_stat";
+  readonly trigger_red_flag_ids?: readonly string[];
   readonly reason_es: string;
   readonly turnaround_hours: number;
   readonly feeds_pascal_rx_labs?: readonly PascalRxLabField[];
@@ -490,6 +492,7 @@ export interface DrugDiseaseGuardrail {
   readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR";
   readonly trigger_drug_ids: readonly string[];
   readonly trigger_atc_prefixes: readonly string[];
+  readonly requires_proposed_drug_ids?: readonly string[];
   readonly trigger_rx_tags?: readonly string[];
   readonly message: string;
   readonly guideline_ref?: string;
@@ -546,6 +549,108 @@ export type SemiologyLayer =
   | "objective_physical_exam"
   | "diagnostic_test";
 
+export type ExamSystem =
+  | "abcde_general"
+  | "respiratory"
+  | "cardiovascular"
+  | "neurological"
+  | "perfusion_abdomen_skin"
+  | "mental_status"
+  | "history"
+  | "diagnostic_test";
+
+export type ExamTechnique =
+  | "vital_measurement"
+  | "inspection"
+  | "palpation"
+  | "percussion"
+  | "auscultation"
+  | "bedside_maneuver"
+  | "neuro_focal"
+  | "mental_status_exam"
+  | "interview"
+  | "diagnostic_test";
+
+export type OnsetTempoId =
+  | "unknown"
+  | "hyperacute_min"
+  | "acute_hours_days"
+  | "subacute_weeks"
+  | "chronic_months"
+  | "acute_on_chronic";
+
+export type InformantReliability = "reliable" | "limited_altered_sensorium" | "unknown";
+
+export type AllergyId =
+  | "betalactam"
+  | "macrolide"
+  | "fluoroquinolone"
+  | "azole"
+  | "acei_angioedema"
+  | "nsaid"
+  | "ssri_snri";
+
+export interface PatientDemographics {
+  readonly age_years?: number | null;
+  readonly sex?: "female" | "male" | "other" | "unknown";
+  readonly weight_kg?: number | null;
+  readonly height_cm?: number | null;
+}
+
+export interface BedsideVitalsInput {
+  readonly temp_c?: number | null;
+  readonly hr_bpm?: number | null;
+  readonly rr_bpm?: number | null;
+  readonly sbp_mmhg?: number | null;
+  readonly dbp_mmhg?: number | null;
+  readonly spo2_pct?: number | null;
+  readonly fio2_pct?: number | null;
+  readonly on_supplemental_o2?: boolean | null;
+  readonly gcs_total?: number | null;
+  readonly avpu?: "A" | "V" | "P" | "U" | null;
+  readonly capillary_glucose_mg_dl?: number | null;
+}
+
+export interface AbcdePrimaryFlags {
+  readonly airway_compromised?: boolean;
+  readonly breathing_distress?: boolean;
+  readonly circulation_shock_or_hypoperfusion?: boolean;
+  readonly disability_acute_altered_mental?: boolean;
+}
+
+export interface CompiledVitalsSummary {
+  readonly vitals_entered_count: number;
+  readonly bmi: number | null;
+  readonly map_mmhg: number | null;
+  readonly pulse_pressure_pct: number | null;
+  readonly shock_index: number | null;
+  readonly sf_ratio: number | null;
+  readonly qsofa_interval: Interval | null;
+  readonly news2_interval: { readonly low: number; readonly high: number; readonly entered_params: number } | null;
+  readonly abcde_critical: boolean;
+  readonly abcde_triggered_axes: readonly string[];
+  readonly derived_concept_findings: Readonly<Record<string, FindingObservationState>>;
+  readonly derived_modifiers: PatientModifiers;
+  readonly stat_vital_alerts: readonly MandatoryStatActionSpec[];
+}
+
+export interface DiseaseRxCouplingSummary {
+  readonly effective_rx_line_harm_full_clu: number;
+  readonly effective_rx_line_harm_emp_clu: number;
+  readonly harm_delta_full_clu: number;
+  readonly harm_delta_emp_clu: number;
+  readonly alerts: readonly DiseaseDrugAlert[];
+  readonly safe_alternative_line_label_es: string | null;
+  readonly all_1l_blocked: boolean;
+}
+
+export interface OnsetTempoSpec {
+  readonly tempo_id: Exclude<OnsetTempoId, "unknown">;
+  readonly label_es: string;
+  readonly hint_es: string;
+  readonly disease_sslr: Readonly<Record<string, Interval>>;
+}
+
 export interface ChiefComplaintSpec {
   readonly complaint_id: string;
   readonly label_es: string;
@@ -559,10 +664,13 @@ export interface SharedExplorerConceptSpec {
   readonly label_es: string;
   readonly kind: "finding" | "test";
   readonly semiology_layer?: SemiologyLayer;
+  readonly exam_system?: ExamSystem;
+  readonly exam_technique?: ExamTechnique;
   readonly domain: string;
   readonly is_red_flag?: boolean;
   readonly replaces_native_keys?: readonly string[];
   readonly disease_targets: Readonly<Record<string, string>>;
+  readonly target_propagation?: Readonly<Record<string, "bidirectional" | "present_only">>;
 }
 
 export interface ModalityBundleSpec {
@@ -579,7 +687,11 @@ export interface ExplorerConceptsConfig {
   readonly last_updated: string;
   readonly description_es?: string;
   readonly chief_complaints?: readonly ChiefComplaintSpec[];
+  readonly onset_tempo_strata?: readonly OnsetTempoSpec[];
   readonly shared_concepts: readonly SharedExplorerConceptSpec[];
+  readonly exam_system_overrides?: Readonly<Record<string, ExamSystem>>;
+  readonly exam_technique_overrides?: Readonly<Record<string, ExamTechnique>>;
+  readonly colloquial_synonyms_es?: Readonly<Record<string, readonly string[]>>;
   readonly modality_bundles: readonly ModalityBundleSpec[];
 }
 
@@ -595,6 +707,8 @@ export interface ExplorerConceptCatalogEntry {
   readonly label_es: string;
   readonly kind: "finding" | "test";
   readonly semiology_layer: SemiologyLayer;
+  readonly exam_system: ExamSystem;
+  readonly exam_technique: ExamTechnique;
   readonly domain: string;
   readonly is_red_flag: boolean;
   readonly lr_pos: Interval | null;
@@ -605,6 +719,8 @@ export interface ExplorerConceptCatalogEntry {
   readonly invasiveness: "non_invasive" | "minimally_invasive" | "invasive";
   readonly care_settings: readonly CareSettingDx[];
   readonly disease_targets: Readonly<Record<string, string>>;
+  readonly target_propagation: Readonly<Record<string, "bidirectional" | "present_only">>;
+  readonly synonyms_es: readonly string[];
 }
 
 export type ExplorerPoolStatus = "ACTIVE_MATCH" | "RULED_OUT_BY_EVIDENCE" | "UNEXPLORED_BACKGROUND";
@@ -645,9 +761,18 @@ export interface ExplorerHypothesisEntry {
   readonly reason_code: DiagnosticReasonCodeV2;
   readonly pascal_badge: PascalClinicalBadgeV2;
   readonly clu_cuts: CluCutsSummary;
-  readonly applied_evidence: readonly AppliedEvidenceEntryV2[];
-  readonly subsumed_evidence: readonly SubsumedEvidenceEntry[];
+  readonly stakes_clu: {
+    readonly l_fn_clu: number;
+    readonly l_fp_full_clu: number;
+    readonly l_fp_emp_clu: number;
+    readonly p_star: number;
+    readonly delay_rate_per_hour: number;
+  };
+  readonly applied_evidence: readonly AppliedEvidenceV2[];
+  readonly subsumed_evidence: readonly { readonly id: string; readonly source_kind: string; readonly subsumed_by: string }[];
   readonly applied_spectrum_overrides: readonly string[];
+  readonly criteria_summaries: readonly CriteriaEvaluationResponse[];
+  readonly rx_coupling: DiseaseRxCouplingSummary;
 }
 
 export interface ExplorerPoolActionRec {
@@ -655,6 +780,8 @@ export interface ExplorerPoolActionRec {
   readonly label_es: string;
   readonly kind: "finding" | "test";
   readonly semiology_layer: SemiologyLayer;
+  readonly exam_system: ExamSystem;
+  readonly exam_technique: ExamTechnique;
   readonly domain: string;
   readonly is_bundle: boolean;
   readonly diseases_informed: readonly string[];
@@ -669,7 +796,11 @@ export interface ExplorerPoolActionRec {
 export interface ExplorerPoolResponseV2 {
   readonly setting: CareSettingDx;
   readonly chief_complaint_id: string;
+  readonly onset_tempo: OnsetTempoId;
+  readonly informant_reliability: InformantReliability;
   readonly evaluated_pool_size: number;
+  readonly vitals_summary: CompiledVitalsSummary;
+  readonly derived_criteria_prefill: Readonly<Record<string, Readonly<Record<string, CriteriaItemAnswer>>>>;
   readonly semiology_coverage: SemiologyCoverageSummary;
   readonly active_hypotheses: readonly ExplorerHypothesisEntry[];
   readonly ruled_out_hypotheses: readonly ExplorerHypothesisEntry[];
@@ -868,6 +999,7 @@ export interface DiseaseDrugAlert {
   readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR" | "COVERAGE_GAP";
   readonly matched_drugs: readonly string[];
   readonly message: string;
+  readonly guideline_ref?: string | null;
 }
 
 export interface ConcomitantEvaluationPackage {

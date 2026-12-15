@@ -272,4 +272,46 @@ describe("@pascal-dx/core v2.0.0 — Exact Python <-> TypeScript Golden & SHA-25
     };
     assertDeepParity(tsGv8, GOLDEN.gv8_global_explorer_pool, "gv8");
   });
+
+  it("gv9_sprint12_propedeutics_and_rx_coupling: exact vitals, ABCDE, tempo, informant, criteria & Rx-coupling SHA-256 parity", () => {
+    const tsGv9 = {
+      er_vitals_grayzone_hypoglycemia_stat: evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+        bedsideVitals: {
+          temp_c: 38.6,
+          hr_bpm: 112,
+          rr_bpm: 26,
+          sbp_mmhg: 108,
+          dbp_mmhg: 66,
+          spo2_pct: 90,
+          capillary_glucose_mg_dl: 52,
+        },
+        demographics: { age_years: 78, weight_kg: 92, height_cm: 170 },
+        chiefComplaintId: "cc_dyspnea_respiratory",
+      }),
+      ward_ipa_rifampin_rx_coupling: evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+        conceptFindings: { concept_fever_refractory: "present" },
+        conceptTests: { hrct_chest: "positive" },
+        patientModifiers: { host_immune_status: "severe_neutropenia_hsct" },
+        onsetTempo: "subacute_weeks",
+        baselineDrugIds: ["rifampin"],
+        chiefComplaintId: "cc_fever_infection",
+      }),
+      outpatient_hfref_echo_unlocks_blue: evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+        conceptFindings: { orthopnea: "present", elevated_jvp_hepatojugular: "present" },
+        conceptTests: { nt_probnp: 2400, transthoracic_echocardiogram: "positive" },
+        demographics: { age_years: 68 },
+        onsetTempo: "chronic_months",
+        chiefComplaintId: "cc_edema_congestion",
+      }),
+      er_hfref_abcde_shock_and_limited_informant: evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+        conceptFindings: { orthopnea: "absent", pulmonary_crackles: "present" },
+        conceptTests: { nt_probnp: 1100 },
+        demographics: { age_years: 82 },
+        abcdeFlags: { circulation_shock_or_hypoperfusion: true },
+        informantReliability: "limited_altered_sensorium",
+        chiefComplaintId: "cc_dyspnea_respiratory",
+      }),
+    };
+    assertDeepParity(tsGv9, GOLDEN.gv9_sprint12_propedeutics_and_rx_coupling, "gv9");
+  });
 });

@@ -17,6 +17,7 @@ import {
   auditDiseaseMaturityV2,
   buildExplorerConceptCatalog,
   compileTreatmentLineForPascalRx,
+  estimateDiseaseRxCoupling,
   evaluateDiagnosticCriteria,
   evaluateDifferentialPanel,
   evaluateExplorerPool,
@@ -52,7 +53,7 @@ const PASCAL_RX_KB = loadSiblingPascalRxKb();
 const DS = DEFAULT_CUBE_V2.diseases;
 const GMAP = DEFAULT_CUBE_V2.guidelines_registry.guidelines;
 
-describe("@pascal-dx/core v2.0.0 — 38 Formal Clinical & Mathematical Axioms (A01–A38)", () => {
+describe("@pascal-dx/core v2.1.0 — 44 Formal Clinical & Mathematical Axioms (A01–A44)", () => {
   // ---------------------------------------------------------------------------
   // A01–A04: Cube & Provenance Integrity
   // ---------------------------------------------------------------------------
@@ -573,6 +574,112 @@ describe("@pascal-dx/core v2.0.0 — 38 Formal Clinical & Mathematical Axioms (A
     assert.equal(exTunnel.active_hypotheses[0]?.disease_id, "convulsive_status_epilepticus");
     assert.equal(exTunnel.active_hypotheses[0]?.decision, "RULED_IN_TREAT");
   });
+
+  // ---------------------------------------------------------------------------
+  // A39–A44: Sprint 1+2 Propedeutics, Vitals, ABCDE, Rx-Coupling & Guidelines
+  // ---------------------------------------------------------------------------
+  it("A39: Continuous vitals avoid thermal eConfG & RR=26 false LR-, compute S/F & BMI, and fire minute-0 hypoglycemia STAT alert", () => {
+    const exVit = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      bedsideVitals: { temp_c: 38.6, hr_bpm: 112, rr_bpm: 26, sbp_mmhg: 108, dbp_mmhg: 66, spo2_pct: 90, capillary_glucose_mg_dl: 52 },
+      demographics: { age_years: 78, weight_kg: 92, height_cm: 170 },
+      chiefComplaintId: "cc_dyspnea_respiratory",
+    });
+    const capVit = exVit.active_hypotheses.find((h) => h.disease_id === "community_acquired_pneumonia")!;
+    const capEvIds = new Set(capVit.applied_evidence.map((ae) => ae.id));
+    assert.ok(capEvIds.has("fever_gt_38"));
+    assert.ok(!capEvIds.has("hypothermia_lt_36"));
+    assert.ok(!capEvIds.has("tachypnea_ge_30"));
+    assert.ok(exVit.vitals_summary.sf_ratio !== null && exVit.vitals_summary.sf_ratio < 438.0);
+    assert.ok(exVit.vitals_summary.bmi !== null && exVit.vitals_summary.bmi >= 30.0);
+    assert.ok(exVit.mandatory_stat_actions.some((s) => s.id === "stat_hypoglycemia_dextrose_rescue"));
+  });
+
+  it("A40: Age/setting NT-proBNP cutoffs (outpatient >=125; ER age-stratified) + present_only propagation of concept_fever_refractory", () => {
+    const rOut200 = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "outpatient", { nt_probnp: 200 });
+    const rEr42 = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", { nt_probnp: 1100 }, { ageYears: 42 });
+    const rEr82 = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", { nt_probnp: 1100 }, { ageYears: 82 });
+    const exRefAbs = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: { concept_fever_refractory: "absent" },
+    });
+    const allRef = [...exRefAbs.active_hypotheses, ...exRefAbs.ruled_out_hypotheses, ...exRefAbs.background_hypotheses];
+    const capRef = allRef.find((h) => h.disease_id === "community_acquired_pneumonia")!;
+    assert.notEqual(rOut200.decision, "RULED_OUT_EXCLUDE");
+    assert.ok(rEr42.posterior_mid > rEr82.posterior_mid);
+    assert.equal(capRef.evidence_match_count, 0);
+  });
+
+  it("A41: ALICIA onset tempo shifts priors, limited informant damps negative subjective LR-, and ABCDE shock elevates acute delay rate", () => {
+    const exHyper = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "hyperacute_min" });
+    const exChron = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "chronic_months" });
+    const cseHyper = [...exHyper.active_hypotheses, ...exHyper.ruled_out_hypotheses].find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
+    const cseChron = [...exChron.active_hypotheses, ...exChron.ruled_out_hypotheses].find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
+    const rRel = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {}, { findingResults: { orthopnea: "absent" }, informantReliability: "reliable" });
+    const rLim = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {}, { findingResults: { orthopnea: "absent" }, informantReliability: "limited_altered_sensorium" });
+    const exShock = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { pulmonary_crackles: "present" },
+      abcdeFlags: { circulation_shock_or_hypoperfusion: true },
+    });
+    const hfShock = exShock.active_hypotheses.find((h) => h.disease_id === "heart_failure_reduced_ef")!;
+    const hfNoShock = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {}, { findingResults: { pulmonary_crackles: "present" } });
+    assert.ok(cseHyper > cseChron * 4.0);
+    assert.ok(rLim.posterior_mid > rRel.posterior_mid);
+    assert.ok(hfShock.stakes_clu.delay_rate_per_hour > hfNoShock.stakes_clu.delay_rate_per_hour);
+    assert.ok(exShock.mandatory_stat_actions.some((s) => s.id === "stat_abcde_hemodynamic_stabilization"));
+  });
+
+  it("A42: PASCAL-Rx Explorer coupling raises IPA T_conf on Rifampin (all 1L azoles blocked) and offers clean CSE alternative on Meropenem", () => {
+    const exClean = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: { concept_fever_refractory: "present" },
+      conceptTests: { hrct_chest: "positive" },
+      patientModifiers: { host_immune_status: "severe_neutropenia_hsct" },
+    });
+    const exRif = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: { concept_fever_refractory: "present" },
+      conceptTests: { hrct_chest: "positive" },
+      patientModifiers: { host_immune_status: "severe_neutropenia_hsct" },
+      baselineDrugIds: ["rifampin"],
+    });
+    const ipaC = exClean.active_hypotheses.find((h) => h.disease_id === "invasive_pulmonary_aspergillosis")!;
+    const ipaR = exRif.active_hypotheses.find((h) => h.disease_id === "invasive_pulmonary_aspergillosis")!;
+    const cseMero = estimateDiseaseRxCoupling(DS.convulsive_status_epilepticus, "emergency", ["meropenem"], []);
+    assert.ok(ipaR.clu_cuts.t_conf > ipaC.clu_cuts.t_conf);
+    assert.equal(ipaR.rx_coupling.all_1l_blocked, true);
+    assert.ok(ipaR.rx_coupling.alerts.some((a) => a.id === "DXGR_IPA_STRONG_CYP3A4_INDUCER"));
+    assert.equal(cseMero.all_1l_blocked, false);
+  });
+
+  it("A43: Positive Echo auto-unlocks HFrEF Blue Confirmado, CURB-65 interval tracks No-Imputation, and VoI prevents premature closure", () => {
+    const exEcho = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: { orthopnea: "present", elevated_jvp_hepatojugular: "present" },
+      conceptTests: { nt_probnp: 2400, transthoracic_echocardiogram: "positive" },
+      chiefComplaintId: "cc_edema_congestion",
+    });
+    const hfEcho = exEcho.active_hypotheses.find((h) => h.disease_id === "heart_failure_reduced_ef")!;
+    const exAntiPrem = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { focal_crackles_or_consolidation: "present" },
+      chiefComplaintId: "cc_dyspnea_respiratory",
+    });
+    const capCurb = exAntiPrem.active_hypotheses.find((h) => h.disease_id === "community_acquired_pneumonia")!.criteria_summaries[0];
+    assert.equal(hfEcho.decision, "RULED_IN_TREAT");
+    assert.equal(capCurb.criteria_id, "curb65_cap_severity");
+    assert.deepEqual(capCurb.score_interval, { low: 0, high: 5 });
+    assert.ok(exAntiPrem.recommended_pool_tests.some((t) => t.concept_id === "bundle_bedside_lung_ultrasound"));
+  });
+
+  it("A44: Conditional suicide STAT protocol fires only with red flags + full catalog exam_system/exam_technique/category domains verified", () => {
+    const rNoSuic = evaluateHypothesisV2(DS.major_depressive_disorder, "outpatient", {}, { findingResults: { depressed_mood_2w: "present" } });
+    const rSuic = evaluateHypothesisV2(DS.major_depressive_disorder, "outpatient", {}, {
+      findingResults: { depressed_mood_2w: "present", suicidal_ideation_or_plan: "present" },
+    });
+    const cat = buildExplorerConceptCatalog(DEFAULT_CUBE_V2);
+    const validSys = new Set(["abcde_general", "respiratory", "cardiovascular", "neurological", "perfusion_abdomen_skin", "mental_status", "history", "diagnostic_test"]);
+    const validTech = new Set(["vital_measurement", "inspection", "palpation", "percussion", "auscultation", "bedside_maneuver", "neuro_focal", "mental_status_exam", "interview", "diagnostic_test"]);
+    assert.ok(!rNoSuic.mandatory_stat_actions.some((s) => s.id === "suicide_crisis_safety_protocol"));
+    assert.ok(rSuic.mandatory_stat_actions.some((s) => s.id === "suicide_crisis_safety_protocol"));
+    assert.ok(cat.every((c) => validSys.has(c.exam_system) && validTech.has(c.exam_technique)));
+    assert.ok(cat.some((c) => c.concept_id === "chest_xray_pa_lat" && c.domain === "imagenes"));
+    assert.ok(cat.some((c) => c.concept_id === "phq9_screen" && c.domain === "escalas_y_neurofisiologia"));
+  });
 });
 
 describe("@pascal-dx/core v2.0.0 — Criteria Engine & PASCAL-Rx Concomitant Bridge Integration", () => {
@@ -641,5 +748,33 @@ describe("@pascal-dx/core v2.0.0 — Criteria Engine & PASCAL-Rx Concomitant Bri
     assert.ok(pkg.unlinked_drugs.length >= 1);
     assert.ok(pkg.disease_drug_alerts.some((a) => a.id === "COVERAGE_GAP_UNLINKED_DRUGS"));
     assert.ok(pkg.disease_drug_alerts.some((a) => a.id === "DXGR_HFREF_NSAIDS_HARM"));
+  });
+
+  it("CSE Line 2 Levetiracetam + baseline Meropenem fires ZERO false-positive valproate contraindications (UX-3)", () => {
+    const meropenemOrder: PascalRxMedicationOrder = {
+      drug_id: "meropenem",
+      daily_dose_mg: 3000,
+      route: "iv",
+      infusion_mode: "extended",
+      therapy_status: "days_known",
+      days_on_therapy: 3,
+      loading_dose_given: false,
+      indication: "Sepsis nosocomial",
+      indication_criticality: 90,
+      relapse_daily_hazard: 0.08,
+    };
+    const pkg = compileTreatmentLineForPascalRx(
+      DS.convulsive_status_epilepticus,
+      "cse_adult_stepped_emergency_icu",
+      "cse_2L_levetiracetam",
+      { baselineOrders: [meropenemOrder] },
+    );
+    assert.ok(!pkg.disease_drug_alerts.some((a) => a.id === "DXGR_CSE_CARBAPENEM_VALPROATE"));
+  });
+
+  it("queryCube accent-insensitive NFD search finds neumonia and depresion without diacritics (UX-8)", () => {
+    assert.ok(queryCube(DEFAULT_CUBE_V2, { textQuery: "neumonia" }).some((d) => d.id === "community_acquired_pneumonia"));
+    assert.ok(queryCube(DEFAULT_CUBE_V2, { textQuery: "depresion" }).some((d) => d.id === "major_depressive_disorder"));
+    assert.ok(queryCube(DEFAULT_CUBE_V2, { textQuery: "estatus epileptico" }).some((d) => d.id === "convulsive_status_epilepticus"));
   });
 });

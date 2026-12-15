@@ -90,14 +90,57 @@ VALID_RX_LAB_FIELDS: set[str] = {
     "platelets_k", "heart_rate_bpm",
 }
 
-PASCAL_RX_SEED_DRUGS_FALLBACK: set[str] = {
-    "tamoxifen", "paroxetine", "venlafaxine", "amlodipine", "rosuvastatin",
-    "atorvastatin", "simvastatin", "voriconazole", "isavuconazole", "amiodarone",
-    "fentanyl", "apixaban", "ciprofloxacin", "levofloxacin", "clarithromycin",
-    "doxycycline", "furosemide", "spironolactone", "quetiapine", "ondansetron",
-    "ibuprofen", "acetaminophen", "calcium_carbonate", "omeprazole",
-    "posaconazole_susp", "phenytoin", "rifampin", "meropenem", "valproate", "linezolid",
+PASCAL_RX_DRUG_CATALOG: dict[str, dict[str, Any]] = {
+    "acetaminophen": {"name_es": "Paracetamol", "atc": ["N02BE01"], "tags": ["ANALGESIC_NON_NSAID"], "route": "oral", "daily_dose_mg": 3000},
+    "amiodarone": {"name_es": "Amiodarona", "atc": ["C01BD01"], "tags": ["ANTIARRHYTHMIC_III", "QT_KNOWN", "CYP3A4_MOD_INH", "PGP_INH"], "route": "oral", "daily_dose_mg": 400},
+    "amlodipine": {"name_es": "Amlodipino", "atc": ["C08CA01"], "tags": ["CCB_DHP", "ANTIHYPERTENSIVE"], "route": "oral", "daily_dose_mg": 10},
+    "apixaban": {"name_es": "Apixabán", "atc": ["B01AF02"], "tags": ["DOAC", "ANTICOAGULANT", "CYP3A4_PGP_DUAL_SUBSTRATE"], "route": "oral", "daily_dose_mg": 10},
+    "atorvastatin": {"name_es": "Atorvastatina", "atc": ["C10AA05"], "tags": ["STATIN", "CYP3A4_SUBSTRATE", "OATP1B1_SUBSTRATE"], "route": "oral", "daily_dose_mg": 40},
+    "calcium_carbonate": {"name_es": "Carbonato de calcio", "atc": ["A12AA04"], "tags": ["POLYVALENT_CATION"], "route": "oral", "daily_dose_mg": 1500},
+    "ciprofloxacin": {"name_es": "Ciprofloxacino", "atc": ["J01MA02"], "tags": ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "CYP1A2_STRONG_INH", "ANTIMICROBIAL"], "route": "oral", "daily_dose_mg": 1000},
+    "clarithromycin": {"name_es": "Claritromicina", "atc": ["J01FA09"], "tags": ["MACROLIDE", "QT_KNOWN", "CYP3A4_STRONG_INH", "CYP3A4_STRONG_MBI", "PGP_INH", "OATP1B1_INH", "ANTIMICROBIAL"], "route": "oral", "daily_dose_mg": 1000},
+    "doxycycline": {"name_es": "Doxiciclina", "atc": ["J01AA02"], "tags": ["TETRACYCLINE", "CHELATABLE_CATION", "ANTIMICROBIAL"], "route": "oral", "daily_dose_mg": 200},
+    "fentanyl": {"name_es": "Fentanilo", "atc": ["N01AH01"], "tags": ["OPIOID", "SEROTONERGIC", "CYP3A4_SUBSTRATE", "HIGH_EH"], "route": "iv", "daily_dose_mg": 0.5},
+    "furosemide": {"name_es": "Furosemida", "atc": ["C03CA01"], "tags": ["LOOP_DIURETIC", "K_DEPLETING", "OAT1_3_SUBSTRATE"], "route": "oral", "daily_dose_mg": 40},
+    "ibuprofen": {"name_es": "Ibuprofeno", "atc": ["M01AE01"], "tags": ["NSAID", "NEPHROTOXIC", "BLEED_GI"], "route": "oral", "daily_dose_mg": 1800},
+    "isavuconazole": {"name_es": "Isavuconazol", "atc": ["J02AC05"], "tags": ["ANTIFUNGAL_AZOLE", "QT_SHORTENING", "CYP3A4_MOD_INH"], "route": "oral", "daily_dose_mg": 200},
+    "levofloxacin": {"name_es": "Levofloxacino", "atc": ["J01MA12"], "tags": ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "ANTIMICROBIAL"], "route": "oral", "daily_dose_mg": 750},
+    "linezolid": {"name_es": "Linezolid", "atc": ["J01XX08"], "tags": ["OXAZOLIDINONE", "MAOI_REVERSIBLE", "ANTIMICROBIAL", "MYELOSUPPRESSIVE"], "route": "iv", "daily_dose_mg": 1200},
+    "meropenem": {"name_es": "Meropenem", "atc": ["J01DH02"], "tags": ["CARBAPENEM", "ANTIMICROBIAL", "BETA_LACTAM_HYDROPHILIC"], "route": "iv", "daily_dose_mg": 3000},
+    "omeprazole": {"name_es": "Omeprazol", "atc": ["A02BC01"], "tags": ["PPI", "CYP2C19_MBI"], "route": "oral", "daily_dose_mg": 20},
+    "ondansetron": {"name_es": "Ondansetrón", "atc": ["A04AA01"], "tags": ["ANTIEMETIC_5HT3", "QT_KNOWN", "SEROTONERGIC"], "route": "iv", "daily_dose_mg": 12},
+    "paroxetine": {"name_es": "Paroxetina", "atc": ["N06AB05"], "tags": ["SSRI", "SSRI_OR_SNRI", "SEROTONERGIC", "CYP2D6_STRONG_MBI", "ANTIDEPRESSANT"], "route": "oral", "daily_dose_mg": 20},
+    "phenytoin": {"name_es": "Fenitoína", "atc": ["N03AB02"], "tags": ["ANTICONVULSANT", "NTI_TDM", "CYP3A4_STRONG_IND", "NONLINEAR_MM"], "route": "oral", "daily_dose_mg": 300},
+    "posaconazole_susp": {"name_es": "Posaconazol suspensión oral", "atc": ["J02AC04"], "tags": ["ANTIFUNGAL_AZOLE", "PH_DEPENDENT_ABSORPTION", "CYP3A4_STRONG_INH", "QT_CONDITIONAL"], "route": "oral", "daily_dose_mg": 600},
+    "quetiapine": {"name_es": "Quetiapina", "atc": ["N05AH04"], "tags": ["ANTIPSYCHOTIC_ATYPICAL", "QT_CONDITIONAL", "ANTICHOLINERGIC", "SEDATIVE_FRID", "CYP3A4_SUBSTRATE"], "route": "oral", "daily_dose_mg": 100},
+    "rifampin": {"name_es": "Rifampicina", "atc": ["J04AB02"], "tags": ["ANTIMICROBIAL", "CYP3A4_STRONG_IND", "OATP1B1_INH"], "route": "oral", "daily_dose_mg": 600},
+    "rosuvastatin": {"name_es": "Rosuvastatina", "atc": ["C10AA07"], "tags": ["STATIN", "OATP1B1_SUBSTRATE", "BCRP_SUBSTRATE"], "route": "oral", "daily_dose_mg": 20},
+    "simvastatin": {"name_es": "Simvastatina", "atc": ["C10AA01"], "tags": ["STATIN", "SIMVASTATIN_SENSITIVE_3A4", "CYP3A4_SUBSTRATE", "OATP1B1_SUBSTRATE"], "route": "oral", "daily_dose_mg": 40},
+    "spironolactone": {"name_es": "Espironolactona", "atc": ["C03DA01"], "tags": ["K_SPARING_DIURETIC", "HYPERKALEMIC"], "route": "oral", "daily_dose_mg": 25},
+    "tamoxifen": {"name_es": "Tamoxifeno", "atc": ["L02BA01"], "tags": ["PRODRUG_CYP2D6", "ONCOLOGY_ENDOCRINE"], "route": "oral", "daily_dose_mg": 20},
+    "valproate": {"name_es": "Ácido valproico", "atc": ["N03AG01"], "tags": ["ANTICONVULSANT", "VALPROATE", "NTI_TDM"], "route": "oral", "daily_dose_mg": 1000},
+    "venlafaxine": {"name_es": "Venlafaxina", "atc": ["N06AX16"], "tags": ["SNRI", "SSRI_OR_SNRI", "SEROTONERGIC", "ANTIDEPRESSANT"], "route": "oral", "daily_dose_mg": 150},
+    "voriconazole": {"name_es": "Voriconazol", "atc": ["J02AC03"], "tags": ["ANTIFUNGAL_AZOLE", "QT_KNOWN", "CYP3A4_STRONG_INH", "NTI_TDM"], "route": "oral", "daily_dose_mg": 400},
 }
+
+PASCAL_RX_HARD_GUARDRAILS_EMBEDDED: list[dict[str, Any]] = [
+    {"id": "GR_SIMVASTATIN_STRONG_3A4", "severity": "CONTRAINDICATED", "required_tags": ["SIMVASTATIN_SENSITIVE_3A4", "CYP3A4_STRONG_INH"], "message": "Simvastatina + inhibidor potente CYP3A4: riesgo severo de rabdomiólisis (suspender simvastatina o cambiar esquema)."},
+    {"id": "GR_CARBAPENEM_VALPROATE", "severity": "CONTRAINDICATED", "required_tags": ["CARBAPENEM", "VALPROATE"], "message": "Carbapenémico + ácido valproico: caída rápida de niveles de valproato >60–90% con pérdida de control convulsivo."},
+    {"id": "GR_LINEZOLID_SSRI", "severity": "CONTRAINDICATED", "required_tags": ["MAOI_REVERSIBLE", "SSRI_OR_SNRI"], "message": "Linezolid + ISRS/IRSN: riesgo grave de síndrome serotoninérgico."},
+    {"id": "GR_RIFAMPIN_DOAC", "severity": "CONTRAINDICATED", "required_tags": ["CYP3A4_STRONG_IND", "DOAC"], "message": "Inductor potente CYP3A4 + DOAC: pérdida de eficacia anticoagulante."},
+]
+
+ALLERGY_ATC_PREFIX_MAP: dict[str, tuple[str, list[str]]] = {
+    "betalactam": ("Alergia a betalactámicos", ["J01C", "J01D"]),
+    "macrolide": ("Alergia a macrólidos", ["J01FA"]),
+    "fluoroquinolone": ("Alergia a fluoroquinolonas", ["J01MA"]),
+    "azole": ("Alergia / hepatotoxicidad severa a azoles", ["J02AC"]),
+    "acei_angioedema": ("Antecedente de angioedema por IECA/ARNI", ["C09A", "C09D"]),
+    "nsaid": ("Alergia / hipersensibilidad a AINEs", ["M01A"]),
+    "ssri_snri": ("Intolerancia severa a ISRS/IRSN", ["N06AB", "N06AX"]),
+}
+
+PASCAL_RX_SEED_DRUGS_FALLBACK: set[str] = set(PASCAL_RX_DRUG_CATALOG.keys())
 
 PASCAL_BADGE_MAP: dict[str, dict[str, str]] = {
     "RULED_OUT_EXCLUDE": {
@@ -302,8 +345,11 @@ def validate_disease_entry_v2(
         if f.get("lr_neg") is not None:
             _check_iv(f["lr_neg"], f"{did}.finding.{fid}.lr_neg", errors, strict_pos=True)
         if f.get("lr_pos") and f.get("lr_neg"):
-            if f["lr_pos"]["low"] <= f["lr_neg"]["high"] and not (f["lr_pos"]["high"] == 1.0 and f["lr_neg"]["low"] == 1.0):
-                errors.append(f"{did}.finding.{fid}: lr_pos.low <= lr_neg.high")
+            is_standard = f["lr_pos"]["low"] > f["lr_neg"]["high"]
+            is_inverse = f["lr_pos"]["high"] < 1.0 and f["lr_neg"]["low"] > 1.0 and f["lr_pos"]["high"] < f["lr_neg"]["low"]
+            is_neutral = f["lr_pos"]["high"] == 1.0 and f["lr_neg"]["low"] == 1.0
+            if not (is_standard or is_inverse or is_neutral):
+                errors.append(f"{did}.finding.{fid}: overlapping or invalid lr_pos/lr_neg")
         if "evidence_origin" in f and f["evidence_origin"] not in VALID_EVIDENCE_ORIGINS:
             errors.append(f"{did}.finding.{fid}: invalid evidence_origin")
         if "evidence_grade" in f and f["evidence_grade"] not in VALID_EVIDENCE_GRADES:
@@ -346,6 +392,16 @@ def validate_disease_entry_v2(
         for sid in t.get("subsumes_ids", []):
             if sid == tid or sid not in all_node_ids:
                 errors.append(f"{did}.test.{tid}: invalid subsumes_ids target '{sid}'")
+
+    # Criteria & Drug-Disease Guardrail Guideline Referential Integrity (GL-3)
+    for c in disease.get("diagnostic_criteria", []):
+        sg = c.get("source_guideline_ref")
+        if sg and sg not in guidelines_map:
+            errors.append(f"{did}.criteria.{c.get('id')}: unknown source_guideline_ref '{sg}'")
+    for gr in disease.get("drug_disease_guardrails", []):
+        gref = gr.get("guideline_ref")
+        if gref and gref not in guidelines_map:
+            errors.append(f"{did}.guardrail.{gr.get('id')}: unknown guideline_ref '{gref}'")
 
     # Definitional Gate check
     dgate = disease.get("definitional_gate")
@@ -471,9 +527,12 @@ def _resolve_test_observation(
     test: dict[str, Any],
     raw_val: Any,
     modifiers: dict[str, Any],
+    setting: str | None = None,
+    age_years: float | None = None,
 ) -> tuple[dict[str, float] | None, float, str, list[str]]:
     """
     Returns (lr_interval_or_None, e_spec, normalized_state_label, overrides_fired).
+    Supports age- and setting-adjusted numeric cutoffs for NT-proBNP (ICON/PRIDE & ESC HF).
     """
     overrides_fired: list[str] = []
     if raw_val in ("not_done", "unknown", None):
@@ -489,16 +548,32 @@ def _resolve_test_observation(
         strata = test["strata"]
         if isinstance(raw_val, (int, float)) and not isinstance(raw_val, bool):
             val_num = float(raw_val)
-            for idx, st in enumerate(strata):
-                lo = st.get("numeric_min")
-                hi = st.get("numeric_max")
-                in_lo = lo is None or val_num >= float(lo)
-                in_hi = hi is None or val_num < float(hi) or (idx == len(strata) - 1 and val_num <= float(hi))
-                if in_lo and in_hi:
-                    matched_stratum = st
-                    break
-            if matched_stratum is None:
-                matched_stratum = strata[-1] if val_num >= float(strata[-1].get("numeric_min") or 0) else strata[0]
+            if test.get("id") == "nt_probnp" and (setting == "outpatient" or age_years is not None):
+                rule_out = 125.0 if setting == "outpatient" else 300.0
+                if age_years is not None:
+                    age_cut = 450.0 if age_years < 50.0 else (1800.0 if age_years > 75.0 else 900.0)
+                else:
+                    age_cut = 900.0
+                if val_num < rule_out:
+                    sid_target = "lt_300"
+                elif val_num < age_cut:
+                    sid_target = "300_to_age_cutoff"
+                elif val_num < 5000.0:
+                    sid_target = "age_cutoff_to_5000"
+                else:
+                    sid_target = "gt_5000"
+                matched_stratum = next((s for s in strata if s["stratum_id"] == sid_target), strata[-1])
+            else:
+                for idx, st in enumerate(strata):
+                    lo = st.get("numeric_min")
+                    hi = st.get("numeric_max")
+                    in_lo = lo is None or val_num >= float(lo)
+                    in_hi = hi is None or val_num < float(hi) or (idx == len(strata) - 1 and val_num <= float(hi))
+                    if in_lo and in_hi:
+                        matched_stratum = st
+                        break
+                if matched_stratum is None:
+                    matched_stratum = strata[-1] if val_num >= float(strata[-1].get("numeric_min") or 0) else strata[0]
             state_label = f"{matched_stratum['stratum_id']}({raw_val})"
         elif raw_val == "indeterminate":
             return None, 0.0, "indeterminate", overrides_fired
@@ -582,6 +657,9 @@ def run_hcclr(
     finding_results: dict[str, str] | None = None,
     patient_modifiers: dict[str, Any] | None = None,
     pretest_override: dict[str, float] | None = None,
+    age_years: float | None = None,
+    informant_reliability: str = "unknown",
+    extra_evidence_items: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     if setting not in VALID_CARE_SETTINGS:
         raise ValueError(f"Invalid setting '{setting}'")
@@ -602,7 +680,7 @@ def run_hcclr(
         if tid not in tests_by_id:
             raise ValueError(f"Unknown test_id '{tid}' for '{disease['id']}'")
         t = tests_by_id[tid]
-        lr_iv, e_spec, st_label, ovs = _resolve_test_observation(t, test_results[tid], modifiers)
+        lr_iv, e_spec, st_label, ovs = _resolve_test_observation(t, test_results[tid], modifiers, setting=setting, age_years=age_years)
         if lr_iv is None:
             ignored.append(f"test:{tid}:{st_label}")
             continue
@@ -664,6 +742,22 @@ def run_hcclr(
                 elif st == "present" and ov.get("override_lr_pos"):
                     lr_iv = {"low": float(ov["override_lr_pos"]["low"]), "high": float(ov["override_lr_pos"]["high"])}
                     applied_overrides.append(f"finding:{fid}:{ov['modifier_key']}={_fmt_mod_val(ov['modifier_value'])}")
+                elif ov.get("kappa_reliability") is not None or ov.get("epistemic_margin") is not None:
+                    kappa = float(ov.get("kappa_reliability", 1.0))
+                    mu_o = 0.5 * (math.log(lr_iv["low"]) + math.log(lr_iv["high"])) * kappa
+                    s_o = 0.5 * (math.log(lr_iv["high"]) - math.log(lr_iv["low"])) * kappa
+                    lr_iv = {"low": math.exp(mu_o - s_o), "high": math.exp(mu_o + s_o)}
+                    e_spec += float(ov.get("epistemic_margin", 0.0))
+                    applied_overrides.append(f"finding:{fid}:{ov['modifier_key']}={_fmt_mod_val(ov['modifier_value'])}")
+
+            # MI-9: Altered sensorium / limited informant damps negative subjective LR-
+            if informant_reliability == "limited_altered_sensorium" and f.get("kind") == "symptom" and st == "absent":
+                kappa_inf = 0.45
+                mu_i = 0.5 * (math.log(lr_iv["low"]) + math.log(lr_iv["high"])) * kappa_inf
+                s_i = 0.5 * (math.log(lr_iv["high"]) - math.log(lr_iv["low"])) * kappa_inf
+                lr_iv = {"low": math.exp(mu_i - s_i), "high": math.exp(mu_i + s_i)}
+                e_spec += 0.20
+                applied_overrides.append(f"finding:{fid}:informant_reliability=limited_altered_sensorium")
 
             mu = 0.5 * (math.log(lr_iv["low"]) + math.log(lr_iv["high"]))
             s = 0.5 * (math.log(lr_iv["high"]) - math.log(lr_iv["low"]))
@@ -714,6 +808,27 @@ def run_hcclr(
             "s_prime": beta * s,
             "eta": eta,
             "e_spec": e_spec,
+            "lr_used": lr_iv,
+            "beta": beta,
+        })
+
+    # Optional cross-cutting evidence items (e.g. HPI onset tempo in independent temporal_course axis)
+    for ex_item in extra_evidence_items or []:
+        lr_iv = {"low": float(ex_item["lr_used"]["low"]), "high": float(ex_item["lr_used"]["high"])}
+        mu = 0.5 * (math.log(lr_iv["low"]) + math.log(lr_iv["high"]))
+        s = 0.5 * (math.log(lr_iv["high"]) - math.log(lr_iv["low"]))
+        beta = float(ex_item.get("beta", SKJ_BETA_SEMIOLOGY))
+        eta = float(ex_item.get("eta", GRADE_EPIST_ETA["B"]))
+        raw_items.append({
+            "source_kind": ex_item.get("source_kind", "finding"),
+            "id": ex_item["id"],
+            "state": ex_item["state"],
+            "axis": ex_item.get("axis", "temporal_course"),
+            "r_g": float(ex_item.get("r_g", 0.0)),
+            "mu_tilde": beta * mu,
+            "s_prime": beta * s,
+            "eta": eta,
+            "e_spec": float(ex_item.get("e_spec", 0.0)),
             "lr_used": lr_iv,
             "beta": beta,
         })
@@ -900,6 +1015,16 @@ def _extract_test_channels(
         if ov.get("override_lr_pos"):
             lr_p_lo = float(ov["override_lr_pos"]["low"])
             lr_p_hi = float(ov["override_lr_pos"]["high"])
+        if ov.get("kappa_reliability") is not None:
+            kp = float(ov["kappa_reliability"])
+            mp, sp_l = 0.5 * (math.log(lr_p_lo) + math.log(lr_p_hi)) * kp, 0.5 * (math.log(lr_p_hi) - math.log(lr_p_lo)) * kp
+            mn, sn_l = 0.5 * (math.log(lr_n_lo) + math.log(lr_n_hi)) * kp, 0.5 * (math.log(lr_n_hi) - math.log(lr_n_lo)) * kp
+            lr_p_lo, lr_p_hi = math.exp(mp - sp_l), math.exp(mp + sp_l)
+            lr_n_lo, lr_n_hi = math.exp(mn - sn_l), math.exp(mn + sn_l)
+
+    # MI-5: Support inverse / excluding findings (LR+ < 1, LR- > 1) by symmetric Blackwell channel inversion
+    if lr_p_hi < 1.0 and lr_n_lo > 1.0:
+        lr_p_lo, lr_p_hi, lr_n_lo, lr_n_hi = lr_n_lo, lr_n_hi, lr_p_lo, lr_p_hi
 
     r_p_pess = math.exp(_kish_marginal_log_lr(m_pos_curr, beta * max(0.0, math.log(lr_p_lo)), p_g))
     r_p_opt = math.exp(_kish_marginal_log_lr(m_pos_curr, beta * max(0.0, math.log(lr_p_hi)), p_g))
@@ -968,6 +1093,7 @@ def resolve_loss_stakes(
     active_red_flags: list[str],
     rx_line_harm_full_clu: float | None = None,
     rx_line_harm_emp_clu: float | None = None,
+    abcde_critical: bool = False,
 ) -> dict[str, float]:
     clp = disease["clinical_loss_profile"]
     l_fn_map = clp["l_fn_clu_by_setting"]
@@ -976,9 +1102,12 @@ def resolve_loss_stakes(
     delay_map = clp["delay_rate_per_hour_by_setting"]
     delay_rate = float(delay_map.get(setting, next(iter(delay_map.values()))))
     acute_flags = set(clp.get("acute_instability_red_flag_ids", []))
-    has_acute_instability = any(f in acute_flags for f in active_red_flags)
-    if has_acute_instability and clp.get("acute_instability_delay_rate_per_hour") is not None:
-        delay_rate = max(delay_rate, float(clp["acute_instability_delay_rate_per_hour"]))
+    acute_rate = clp.get("acute_instability_delay_rate_per_hour")
+    has_acute_instability = any(f in acute_flags for f in active_red_flags) or (
+        abcde_critical and acute_rate is not None and float(acute_rate) > 0.0
+    )
+    if has_acute_instability and acute_rate is not None:
+        delay_rate = max(delay_rate, float(acute_rate))
 
     tx_full = float(rx_line_harm_full_clu) if rx_line_harm_full_clu is not None else float(clp["default_tx_harm_full_clu"])
     tx_emp = float(rx_line_harm_emp_clu) if rx_line_harm_emp_clu is not None else float(clp["default_tx_harm_emp_clu"])
@@ -1176,12 +1305,33 @@ def evaluate_hypothesis_v2(
     rx_line_harm_full_clu: float | None = None,
     rx_line_harm_emp_clu: float | None = None,
     cube_version: str = CUBE_VERSION,
+    age_years: float | None = None,
+    informant_reliability: str = "unknown",
+    abcde_critical: bool = False,
+    extra_evidence_items: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     modifiers = dict(patient_modifiers or {})
-    hc = run_hcclr(disease, setting, test_results, finding_results, modifiers, pretest_override)
+    hc = run_hcclr(
+        disease,
+        setting,
+        test_results,
+        finding_results,
+        modifiers,
+        pretest_override,
+        age_years=age_years,
+        informant_reliability=informant_reliability,
+        extra_evidence_items=extra_evidence_items,
+    )
     posterior = hc["posterior_probability"]
     active_red_flags = hc["active_red_flags"]
-    stakes = resolve_loss_stakes(disease, setting, active_red_flags, rx_line_harm_full_clu, rx_line_harm_emp_clu)
+    stakes = resolve_loss_stakes(
+        disease,
+        setting,
+        active_red_flags,
+        rx_line_harm_full_clu,
+        rx_line_harm_emp_clu,
+        abcde_critical=abcde_critical,
+    )
 
     # Check definitional gate & gold standard confirmation from criteria_answers
     dgate = disease.get("definitional_gate")
@@ -1332,8 +1482,14 @@ def evaluate_hypothesis_v2(
     if len(next_tests_raw) >= 2:
         for v1 in next_tests_raw:
             tid = v1["id"]
-            hc_pos = run_hcclr(disease, setting, {**test_results, tid: "positive"}, finding_results, modifiers, pretest_override)
-            hc_neg = run_hcclr(disease, setting, {**test_results, tid: "negative"}, finding_results, modifiers, pretest_override)
+            hc_pos = run_hcclr(
+                disease, setting, {**test_results, tid: "positive"}, finding_results, modifiers, pretest_override,
+                age_years=age_years, informant_reliability=informant_reliability, extra_evidence_items=extra_evidence_items,
+            )
+            hc_neg = run_hcclr(
+                disease, setting, {**test_results, tid: "negative"}, finding_results, modifiers, pretest_override,
+                age_years=age_years, informant_reliability=informant_reliability, extra_evidence_items=extra_evidence_items,
+            )
             best_after_pos = 0.0
             best_after_neg = 0.0
             for other in avail_tests:
@@ -1448,6 +1604,12 @@ def evaluate_hypothesis_v2(
         cube_version=cube_version,
     )
 
+    active_rf_set = set(active_red_flags)
+    stat_filtered = [
+        sa for sa in disease.get("mandatory_stat_actions", [])
+        if not sa.get("trigger_red_flag_ids") or any(rf in active_rf_set for rf in sa["trigger_red_flag_ids"])
+    ]
+
     return {
         "disease_id": disease["id"],
         "setting": setting,
@@ -1472,7 +1634,7 @@ def evaluate_hypothesis_v2(
         "subsumed_evidence": hc["subsumed_evidence"],
         "ignored_unknown_or_indeterminate": hc["ignored"],
         "applied_spectrum_overrides": hc["applied_spectrum_overrides"],
-        "mandatory_stat_actions": disease.get("mandatory_stat_actions", []),
+        "mandatory_stat_actions": stat_filtered,
         "recommended_next_findings": next_findings_clean,
         "recommended_next_tests": next_tests_clean,
         "audit_envelope": audit,
@@ -1667,13 +1829,39 @@ CHAPTER_DOMAIN_MAP: dict[str, str] = {
 
 
 def _infer_test_domain(test: dict[str, Any]) -> str:
-    ttype = str(test.get("test_type", "")).lower()
+    cat = str(test.get("category", test.get("test_type", ""))).lower()
     tid = str(test.get("id", "")).lower()
-    if ttype == "imaging" or any(k in tid for k in ("xray", "hrct", "ct_", "_ct", "ultrasound", "echocardiogram")):
+    if cat == "imaging" or any(k in tid for k in ("xray", "hrct", "ct_", "_ct", "ultrasound", "echocardiogram")):
         return "imagenes"
-    if ttype in ("clinical_scale", "structured_interview", "neurophysiology") or any(k in tid for k in ("phq9", "interview", "eeg")):
+    if cat in ("clinical_scale", "structured_interview", "neurophysiology", "functional_score") or any(k in tid for k in ("phq9", "interview", "eeg")):
         return "escalas_y_neurofisiologia"
     return "laboratorio_y_biomarcadores"
+
+
+def _default_exam_system(domain: str, layer: str) -> str:
+    if layer == "diagnostic_test":
+        return "diagnostic_test"
+    if layer == "subjective_anamnesis":
+        return "history"
+    if layer == "objective_vitals":
+        return "abcde_general"
+    mapping = {
+        "respiratorio": "respiratory",
+        "cardiovascular": "cardiovascular",
+        "neurologico": "neurological",
+        "psiquiatrico": "mental_status",
+    }
+    return mapping.get(domain, "abcde_general")
+
+
+def _default_exam_technique(layer: str) -> str:
+    if layer == "diagnostic_test":
+        return "diagnostic_test"
+    if layer == "subjective_anamnesis":
+        return "interview"
+    if layer == "objective_vitals":
+        return "vital_measurement"
+    return "inspection"
 
 
 def _finding_semiology_layer(finding: dict[str, Any]) -> str:
@@ -1688,15 +1876,15 @@ def _finding_semiology_layer(finding: dict[str, Any]) -> str:
 def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]:
     """
     Auto-compiles a deterministic, unified clinical concept catalog across ALL diseases in the cube.
-    Classifies every item into its propedeutic semiology_layer:
-      - subjective_anamnesis (symptoms)
-      - objective_vitals (vital signs)
-      - objective_physical_exam (physical exam signs)
-      - diagnostic_test (tests & scores)
+    Classifies every item into its propedeutic semiology_layer, exam_system, exam_technique,
+    target_propagation, and colloquial_synonyms_es.
     """
     diseases = cube.get("diseases", {})
     ec = cube.get("explorer_concepts") or {}
     shared_concepts = ec.get("shared_concepts", [])
+    sys_overrides = ec.get("exam_system_overrides") or {}
+    tech_overrides = ec.get("exam_technique_overrides") or {}
+    syn_map = ec.get("colloquial_synonyms_es") or {}
 
     replaced_keys: set[str] = set()
     for sc in shared_concepts:
@@ -1725,11 +1913,15 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             if did in diseases:
                 settings_union.update(diseases[did].get("pretest_priors_by_setting", {}).keys())
         default_layer = "objective_physical_exam" if sc["kind"] == "finding" else "diagnostic_test"
+        layer = sc.get("semiology_layer", default_layer)
+        cid = sc["concept_id"]
         catalog.append({
-            "concept_id": sc["concept_id"],
+            "concept_id": cid,
             "label_es": sc["label_es"],
             "kind": sc["kind"],
-            "semiology_layer": sc.get("semiology_layer", default_layer),
+            "semiology_layer": layer,
+            "exam_system": sc.get("exam_system", sys_overrides.get(cid, _default_exam_system(sc["domain"], layer))),
+            "exam_technique": sc.get("exam_technique", tech_overrides.get(cid, _default_exam_technique(layer))),
             "domain": sc["domain"],
             "is_red_flag": bool(sc.get("is_red_flag", False)),
             "lr_pos": None,
@@ -1740,6 +1932,8 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             "invasiveness": "non_invasive",
             "care_settings": sorted(settings_union),
             "disease_targets": dict(sorted(sc["disease_targets"].items())),
+            "target_propagation": dict(sorted((sc.get("target_propagation") or {}).items())),
+            "synonyms_es": list(syn_map.get(cid, [])),
         })
 
     for did in sorted(diseases.keys()):
@@ -1754,11 +1948,14 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             if f.get("lr_pos") is None and f.get("lr_neg") is None:
                 continue
             cid = f["id"] if finding_id_counts.get(f["id"], 0) == 1 else f"{did}:{f['id']}"
+            layer = _finding_semiology_layer(f)
             catalog.append({
                 "concept_id": cid,
                 "label_es": f["name"],
                 "kind": "finding",
-                "semiology_layer": _finding_semiology_layer(f),
+                "semiology_layer": layer,
+                "exam_system": sys_overrides.get(cid, sys_overrides.get(f["id"], _default_exam_system(f_domain, layer))),
+                "exam_technique": tech_overrides.get(cid, tech_overrides.get(f["id"], _default_exam_technique(layer))),
                 "domain": f_domain,
                 "is_red_flag": bool(f.get("is_red_flag", False)),
                 "lr_pos": f.get("lr_pos"),
@@ -1769,6 +1966,8 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 "invasiveness": "non_invasive",
                 "care_settings": d_settings,
                 "disease_targets": {did: f["id"]},
+                "target_propagation": {},
+                "synonyms_es": list(syn_map.get(cid, syn_map.get(f["id"], []))),
             })
 
         for t in d.get("hypothesis_validation_tests", []):
@@ -1790,6 +1989,8 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 "label_es": t["name"],
                 "kind": "test",
                 "semiology_layer": "diagnostic_test",
+                "exam_system": "diagnostic_test",
+                "exam_technique": "diagnostic_test",
                 "domain": _infer_test_domain(t),
                 "is_red_flag": False,
                 "lr_pos": t.get("lr_pos"),
@@ -1800,10 +2001,714 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 "invasiveness": t.get("invasiveness", "non_invasive"),
                 "care_settings": sorted(t.get("care_settings", d_settings)),
                 "disease_targets": {did: t["id"]},
+                "target_propagation": {},
+                "synonyms_es": list(syn_map.get(cid, syn_map.get(t["id"], []))),
             })
 
     catalog.sort(key=lambda c: (0 if c["kind"] == "finding" else 1, c["domain"], c["concept_id"]))
     return catalog
+
+
+def _rule_satisfied_py(rule: dict[str, Any], items: list[dict[str, Any]], bool_map: dict[str, bool]) -> bool:
+    for req_id in rule.get("required_item_ids") or []:
+        if not bool_map.get(req_id, False):
+            return False
+    for greq in rule.get("group_requirements") or []:
+        cnt = sum(1 for it in items if it.get("group") == greq["group"] and bool_map.get(it["id"], False))
+        if cnt < greq["min_count"]:
+            return False
+    if rule.get("min_score") is not None or rule.get("max_score") is not None:
+        score = sum(float(it.get("points") or 0.0) for it in items if bool_map.get(it["id"], False))
+        if rule.get("min_score") is not None and score < float(rule["min_score"]):
+            return False
+        if rule.get("max_score") is not None and score > float(rule["max_score"]):
+            return False
+    return True
+
+
+def evaluate_diagnostic_criteria_py(
+    disease: dict[str, Any],
+    criteria_id: str,
+    answers: dict[str, str],
+    cube_version: str = CUBE_VERSION,
+) -> dict[str, Any]:
+    crit = next((c for c in disease.get("diagnostic_criteria", []) if c["id"] == criteria_id), None)
+    if crit is None:
+        raise ValueError(f"Unknown criteria_id '{criteria_id}' for disease '{disease['id']}'")
+
+    items = crit["items"]
+    valid_ids = {it["id"] for it in items}
+    for k, v in answers.items():
+        if k not in valid_ids:
+            raise ValueError(f"Unknown criteria item '{k}' in '{criteria_id}'")
+        if v not in ("true", "false", "unknown"):
+            raise ValueError(f"Invalid answer '{v}' for criteria item '{k}'")
+
+    missing: list[str] = []
+    pess_map: dict[str, bool] = {}
+    opt_map: dict[str, bool] = {}
+    has_points = any(it.get("points") is not None for it in items)
+    min_score = 0.0
+    max_score = 0.0
+
+    for it in items:
+        ans = answers.get(it["id"], "unknown")
+        pts = float(it.get("points") or 0.0)
+        if ans == "true":
+            pess_map[it["id"]] = True
+            opt_map[it["id"]] = True
+            min_score += pts
+            max_score += pts
+        elif ans == "false":
+            pess_map[it["id"]] = False
+            opt_map[it["id"]] = False
+        else:
+            pess_map[it["id"]] = False
+            opt_map[it["id"]] = True
+            max_score += pts
+            missing.append(it["id"])
+
+    score_interval = {"low": min_score, "high": max_score} if has_points else None
+    matched: list[str] = []
+    possible: list[str] = []
+    actions: list[str] = []
+
+    if crit["criteria_type"] == "point_score":
+        for rule in crit["evaluation_rules"]:
+            r_lo = float(rule["min_score"]) if rule.get("min_score") is not None else -1e9
+            r_hi = float(rule["max_score"]) if rule.get("max_score") is not None else 1e9
+            if min_score >= r_lo and max_score <= r_hi:
+                matched.append(rule["classification"])
+                possible.append(rule["classification"])
+                actions.append(rule["clinical_action"])
+            elif max_score >= r_lo and min_score <= r_hi:
+                possible.append(rule["classification"])
+        if len(matched) >= 1 and matched == possible:
+            status = "DETERMINATE"
+        elif len(possible) >= 1:
+            status = "INDETERMINATE_MISSING_ITEMS"
+        else:
+            status = "NOT_MET"
+    else:
+        for rule in crit["evaluation_rules"]:
+            in_pess = _rule_satisfied_py(rule, items, pess_map)
+            in_opt = _rule_satisfied_py(rule, items, opt_map)
+            if in_pess and in_opt:
+                matched.append(rule["classification"])
+                possible.append(rule["classification"])
+                actions.append(rule["clinical_action"])
+            elif in_opt:
+                possible.append(rule["classification"])
+        if len(matched) >= 1 and len(matched) == len(possible):
+            status = "DETERMINATE"
+        elif len(possible) > len(matched):
+            status = "INDETERMINATE_MISSING_ITEMS"
+        elif len(matched) >= 1:
+            status = "DETERMINATE"
+        else:
+            status = "NOT_MET"
+
+    missing_sorted = sorted(missing)
+    audit = compute_audit_envelope(
+        {
+            "kind": "criteria",
+            "disease_id": disease["id"],
+            "criteria_id": criteria_id,
+            "status": status,
+            "matched": matched,
+            "possible": possible,
+            "missing": missing_sorted,
+        },
+        cube_version=cube_version,
+    )
+    return {
+        "disease_id": disease["id"],
+        "criteria_id": criteria_id,
+        "criteria_name": crit["name"],
+        "criteria_type": crit["criteria_type"],
+        "status": status,
+        "score_interval": score_interval,
+        "matched_classifications": matched,
+        "possible_classifications": possible,
+        "missing_item_ids": missing_sorted,
+        "recommended_actions": actions,
+        "audit_envelope": audit,
+    }
+
+
+def _clean_num(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return float(val) if math.isfinite(float(val)) else None
+    return None
+
+
+def compile_bedside_vitals(
+    bedside_vitals: dict[str, Any] | None = None,
+    abcde_flags: dict[str, Any] | None = None,
+    demographics: dict[str, Any] | None = None,
+    existing_modifiers: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Pure, No-Imputation bedside vital signs & ABCDE compiler (SM-1, SM-2, SM-3, MI-2).
+    - Prevents false thermal eConfG conflicts (fever >=38 does NOT emit hypothermia=absent)
+    - Respects gray zones (RR 20-29, SBP 90-99, SpO2 92-94 RA) so no spurious LR- penalty occurs
+    - Computes BMI, MAP, Pulse Pressure %, Shock Index, S/F ratio, qSOFA [low,high], NEWS2 [low,high]
+    - Emits minute-0 STAT alerts for hypoglycemia (<70 mg/dL), hemodynamic shock, or airway compromise
+    """
+    v = dict(bedside_vitals or {})
+    ab = dict(abcde_flags or {})
+    demo = dict(demographics or {})
+    mods = dict(existing_modifiers or {})
+
+    temp_c = _clean_num(v.get("temp_c"))
+    hr_bpm = _clean_num(v.get("hr_bpm"))
+    rr_bpm = _clean_num(v.get("rr_bpm"))
+    sbp_mmhg = _clean_num(v.get("sbp_mmhg"))
+    dbp_mmhg = _clean_num(v.get("dbp_mmhg"))
+    spo2_pct = _clean_num(v.get("spo2_pct"))
+    fio2_pct = _clean_num(v.get("fio2_pct"))
+    on_supp_o2 = bool(v.get("on_supplemental_o2")) if v.get("on_supplemental_o2") is not None else False
+    gcs_total = _clean_num(v.get("gcs_total"))
+    avpu = str(v.get("avpu")).upper() if v.get("avpu") in ("A", "V", "P", "U", "a", "v", "p", "u") else None
+    glucose = _clean_num(v.get("capillary_glucose_mg_dl"))
+
+    age_years = _clean_num(demo.get("age_years"))
+    weight_kg = _clean_num(demo.get("weight_kg"))
+    height_cm = _clean_num(demo.get("height_cm"))
+
+    bmi: float | None = None
+    if weight_kg is not None and weight_kg > 0 and height_cm is not None and height_cm > 0:
+        bmi = weight_kg / ((height_cm / 100.0) ** 2)
+
+    map_mmhg: float | None = None
+    pulse_pressure_pct: float | None = None
+    if sbp_mmhg is not None and dbp_mmhg is not None:
+        map_mmhg = (sbp_mmhg + 2.0 * dbp_mmhg) / 3.0
+        if sbp_mmhg > 0:
+            pulse_pressure_pct = ((sbp_mmhg - dbp_mmhg) / sbp_mmhg) * 100.0
+
+    shock_index: float | None = None
+    if hr_bpm is not None and sbp_mmhg is not None and sbp_mmhg > 0:
+        shock_index = hr_bpm / sbp_mmhg
+
+    sf_ratio: float | None = None
+    if spo2_pct is not None:
+        eff_fio2 = fio2_pct if (fio2_pct is not None and fio2_pct >= 21.0) else (None if on_supp_o2 else 21.0)
+        if eff_fio2 is not None:
+            sf_ratio = spo2_pct / (eff_fio2 / 100.0)
+
+    # Altered mental status determination
+    ams_state: bool | None = None
+    if gcs_total is not None:
+        ams_state = gcs_total < 15
+    elif avpu is not None:
+        ams_state = avpu in ("V", "P", "U")
+    elif bool(ab.get("disability_acute_altered_mental")):
+        ams_state = True
+
+    # qSOFA [low, high] (No-Imputation)
+    q_known = 0
+    q_lo = 0
+    q_hi = 0
+    if rr_bpm is not None:
+        q_known += 1
+        if rr_bpm >= 22:
+            q_lo += 1
+            q_hi += 1
+    else:
+        q_hi += 1
+    if sbp_mmhg is not None:
+        q_known += 1
+        if sbp_mmhg <= 100:
+            q_lo += 1
+            q_hi += 1
+    else:
+        q_hi += 1
+    if ams_state is not None:
+        q_known += 1
+        if ams_state:
+            q_lo += 1
+            q_hi += 1
+    else:
+        q_hi += 1
+    qsofa_interval = {"low": q_lo, "high": q_hi} if q_known >= 1 else None
+
+    # NEWS2 partial interval [low, high] (7 parameters; max 20)
+    n_entered = 0
+    n_lo = 0
+    n_hi = 0
+    if rr_bpm is not None:
+        n_entered += 1
+        pts = 3 if (rr_bpm <= 8 or rr_bpm >= 25) else (2 if rr_bpm >= 21 else (1 if rr_bpm <= 11 else 0))
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 3
+    if spo2_pct is not None:
+        n_entered += 1
+        pts = 3 if spo2_pct <= 91 else (2 if spo2_pct <= 93 else (1 if spo2_pct <= 95 else 0))
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 3
+    if v.get("on_supplemental_o2") is not None or fio2_pct is not None:
+        n_entered += 1
+        o2_on = on_supp_o2 or (fio2_pct is not None and fio2_pct > 21.5)
+        pts = 2 if o2_on else 0
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 2
+    if sbp_mmhg is not None:
+        n_entered += 1
+        pts = 3 if (sbp_mmhg <= 90 or sbp_mmhg >= 220) else (2 if sbp_mmhg <= 100 else (1 if sbp_mmhg <= 110 else 0))
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 3
+    if hr_bpm is not None:
+        n_entered += 1
+        pts = 3 if (hr_bpm <= 40 or hr_bpm >= 131) else (2 if hr_bpm >= 111 else (1 if (hr_bpm <= 50 or hr_bpm >= 91) else 0))
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 3
+    if ams_state is not None:
+        n_entered += 1
+        pts = 3 if ams_state else 0
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 3
+    if temp_c is not None:
+        n_entered += 1
+        pts = 3 if temp_c <= 35.0 else (2 if temp_c >= 39.1 else (1 if (temp_c <= 36.0 or temp_c >= 38.1) else 0))
+        n_lo += pts
+        n_hi += pts
+    else:
+        n_hi += 3
+    news2_interval = {"low": n_lo, "high": n_hi, "entered_params": n_entered} if n_entered >= 1 else None
+
+    # Derived concept findings (anti-conflict & gray-zone safe)
+    derived_findings: dict[str, str] = {}
+    if temp_c is not None:
+        if temp_c >= 38.0:
+            derived_findings["fever_gt_38"] = "present"
+        elif temp_c < 36.0:
+            derived_findings["hypothermia_lt_36"] = "present"
+        else:
+            derived_findings["fever_gt_38"] = "absent"
+
+    if rr_bpm is not None:
+        if rr_bpm >= 30.0:
+            derived_findings["tachypnea_ge_30"] = "present"
+        elif rr_bpm < 20.0:
+            derived_findings["tachypnea_ge_30"] = "absent"
+
+    if sbp_mmhg is not None or dbp_mmhg is not None:
+        is_hypotensive = (
+            (sbp_mmhg is not None and sbp_mmhg < 90.0)
+            or (dbp_mmhg is not None and dbp_mmhg <= 60.0)
+            or (map_mmhg is not None and map_mmhg < 65.0)
+        )
+        if is_hypotensive:
+            derived_findings["hypotension_sbp_lt_90"] = "present"
+        elif sbp_mmhg is not None and sbp_mmhg >= 100.0 and (dbp_mmhg is None or dbp_mmhg > 60.0):
+            derived_findings["hypotension_sbp_lt_90"] = "absent"
+
+    if spo2_pct is not None or on_supp_o2:
+        is_hypoxemic = (
+            (spo2_pct is not None and spo2_pct < 92.0)
+            or (sf_ratio is not None and sf_ratio < 438.0)
+            or (on_supp_o2 and (spo2_pct is None or spo2_pct <= 94.0))
+        )
+        if is_hypoxemic:
+            derived_findings["concept_hypoxemia"] = "present"
+        elif spo2_pct is not None and spo2_pct >= 95.0 and not on_supp_o2 and (fio2_pct is None or fio2_pct <= 22.0):
+            derived_findings["concept_hypoxemia"] = "absent"
+
+    if ams_state is True:
+        derived_findings["acute_confusion"] = "present"
+    elif ams_state is False:
+        derived_findings["acute_confusion"] = "absent"
+
+    # Derived patient modifiers from demographics (manual False takes precedence)
+    derived_modifiers: dict[str, Any] = {}
+    if age_years is not None and age_years >= 75.0 and mods.get("age_ge_75_or_frail") is None:
+        derived_modifiers["age_ge_75_or_frail"] = True
+    if bmi is not None and bmi >= 30.0 and mods.get("obesity_bmi_ge_30") is None:
+        derived_modifiers["obesity_bmi_ge_30"] = True
+
+    # ABCDE instability & immediate STAT alerts
+    airway_crit = bool(ab.get("airway_compromised")) or (gcs_total is not None and gcs_total <= 8) or (avpu == "U")
+    breathing_crit = (
+        bool(ab.get("breathing_distress"))
+        or (spo2_pct is not None and spo2_pct < 90.0)
+        or (sf_ratio is not None and sf_ratio < 315.0)
+        or (rr_bpm is not None and (rr_bpm >= 30.0 or rr_bpm <= 8.0))
+    )
+    circulation_crit = (
+        bool(ab.get("circulation_shock_or_hypoperfusion"))
+        or (sbp_mmhg is not None and sbp_mmhg < 90.0)
+        or (map_mmhg is not None and map_mmhg < 65.0)
+        or (shock_index is not None and shock_index >= 1.0)
+    )
+    disability_crit = (
+        bool(ab.get("disability_acute_altered_mental"))
+        or (gcs_total is not None and gcs_total <= 12)
+        or (avpu in ("P", "U"))
+    )
+    hypoglycemia_crit = glucose is not None and glucose < 70.0
+    abcde_critical = airway_crit or breathing_crit or circulation_crit or disability_crit or hypoglycemia_crit
+
+    stat_vital_alerts: list[dict[str, Any]] = []
+    if hypoglycemia_crit:
+        stat_vital_alerts.append({
+            "id": "stat_hypoglycemia_dextrose_rescue",
+            "name": "Hipoglucemia aguda (<70 mg/dL): administrar dextrosa IV / glucagón INMEDIATO",
+            "category": "life_saving_stat",
+            "reason_es": "Glucemia capilar <70 mg/dL registrada en signos vitales: corregir hipoglucemia de inmediato antes de escalar antiepilépticos o atribuir alteración del sensorio a otra etiología.",
+            "turnaround_hours": 0.02,
+            "feeds_pascal_rx_labs": [],
+        })
+    if airway_crit:
+        stat_vital_alerts.append({
+            "id": "stat_abcde_airway_protection",
+            "name": "Vía aérea comprometida / GCS ≤8: permeabilizar vía aérea, O2 alto flujo y preparar vía aérea avanzada",
+            "category": "life_saving_stat",
+            "reason_es": "Depresión severa del sensorio o compromiso de vía aérea: estabilización ABCDE paralela al estudio diagnóstico.",
+            "turnaround_hours": 0.02,
+            "feeds_pascal_rx_labs": [],
+        })
+    if circulation_crit:
+        stat_vital_alerts.append({
+            "id": "stat_abcde_hemodynamic_stabilization",
+            "name": "Inestabilidad hemodinámica / shock: acceso vascular, monitorización continua y soporte ABCDE",
+            "category": "life_saving_stat",
+            "reason_es": "PAS <90 mmHg, PAM <65 mmHg, índice de shock ≥1.0 o signos clínicos de hipoperfusión: el retraso diagnóstico-terapéutico incrementa severamente la mortalidad (motor eleva tasa de demora aguda).",
+            "turnaround_hours": 0.05,
+            "feeds_pascal_rx_labs": ["heart_rate_bpm"],
+        })
+
+    vitals_entered_count = sum(
+        1 for x in (temp_c, hr_bpm, rr_bpm, sbp_mmhg, spo2_pct, gcs_total if gcs_total is not None else avpu, glucose)
+        if x is not None
+    )
+
+    return {
+        "vitals_entered_count": vitals_entered_count,
+        "bmi": bmi,
+        "map_mmhg": map_mmhg,
+        "pulse_pressure_pct": pulse_pressure_pct,
+        "shock_index": shock_index,
+        "sf_ratio": sf_ratio,
+        "qsofa_interval": qsofa_interval,
+        "news2_interval": news2_interval,
+        "abcde_critical": abcde_critical,
+        "abcde_triggered_axes": [
+            ax for ax, active in (
+                ("A", airway_crit),
+                ("B", breathing_crit),
+                ("C", circulation_crit),
+                ("D", disability_crit),
+                ("G", hypoglycemia_crit),
+            ) if active
+        ],
+        "derived_concept_findings": derived_findings,
+        "derived_modifiers": derived_modifiers,
+        "stat_vital_alerts": stat_vital_alerts,
+    }
+
+
+def derive_criteria_prefill(
+    cube: dict[str, Any],
+    setting: str,
+    pdf: dict[str, dict[str, str]],
+    pdt: dict[str, dict[str, Any]],
+    modifiers: dict[str, Any],
+    demographics: dict[str, Any] | None = None,
+    bedside_vitals: dict[str, Any] | None = None,
+    manual_per_disease_criteria: dict[str, dict[str, str]] | None = None,
+) -> dict[str, dict[str, str]]:
+    """
+    No-Imputation deterministic mapping from Explorer findings, vitals, tests & demographics
+    into each disease's diagnostic_criteria answers. Manual overrides always take precedence.
+    """
+    demo = dict(demographics or {})
+    vit = dict(bedside_vitals or {})
+    manual = manual_per_disease_criteria or {}
+    age_years = _clean_num(demo.get("age_years"))
+    rr_bpm = _clean_num(vit.get("rr_bpm"))
+    sbp_mmhg = _clean_num(vit.get("sbp_mmhg"))
+    dbp_mmhg = _clean_num(vit.get("dbp_mmhg"))
+
+    out: dict[str, dict[str, str]] = {}
+    for did in sorted(cube.get("diseases", {}).keys()):
+        auto: dict[str, str] = {}
+        fmap = pdf.get(did, {})
+        tmap = pdt.get(did, {})
+
+        if did == "community_acquired_pneumonia":
+            if fmap.get("acute_confusion") == "present":
+                auto["confusion_new"] = "true"
+            elif fmap.get("acute_confusion") == "absent":
+                auto["confusion_new"] = "false"
+            if fmap.get("tachypnea_ge_30") == "present" or (rr_bpm is not None and rr_bpm >= 30.0):
+                auto["respiratory_rate_ge_30"] = "true"
+            elif fmap.get("tachypnea_ge_30") == "absent" or (rr_bpm is not None and rr_bpm < 30.0):
+                auto["respiratory_rate_ge_30"] = "false"
+            if fmap.get("hypotension_sbp_lt_90") == "present" or (sbp_mmhg is not None and sbp_mmhg < 90.0) or (dbp_mmhg is not None and dbp_mmhg <= 60.0):
+                auto["blood_pressure_low"] = "true"
+            elif fmap.get("hypotension_sbp_lt_90") == "absent" or (sbp_mmhg is not None and sbp_mmhg >= 90.0 and (dbp_mmhg is None or dbp_mmhg > 60.0)):
+                auto["blood_pressure_low"] = "false"
+            if (age_years is not None and age_years >= 65.0) or modifiers.get("age_ge_75_or_frail") is True:
+                auto["age_ge_65"] = "true"
+            elif age_years is not None and age_years < 65.0:
+                auto["age_ge_65"] = "false"
+
+        elif did == "convulsive_status_epilepticus":
+            if fmap.get("continuous_gtc_ge_5min") == "present":
+                auto["seizure_duration_ge_5min"] = "true"
+            elif fmap.get("continuous_gtc_ge_5min") == "absent":
+                auto["seizure_duration_ge_5min"] = "false"
+
+        elif did == "heart_failure_reduced_ef":
+            hf_sym = (
+                "orthopnea", "paroxysmal_nocturnal_dyspnea", "elevated_jvp_hepatojugular",
+                "s3_gallop", "pulmonary_crackles", "peripheral_edema_weight_gain", "acute_hypoxemia_spo2_lt_90",
+            )
+            if any(fmap.get(k) == "present" for k in hf_sym):
+                auto["symptoms_or_signs_hf"] = "true"
+            if tmap.get("transthoracic_echocardiogram") == "positive":
+                auto["lvef_le_40"] = "true"
+            elif tmap.get("transthoracic_echocardiogram") == "negative":
+                auto["lvef_le_40"] = "false"
+            bnp = tmap.get("nt_probnp")
+            if isinstance(bnp, (int, float)) and not isinstance(bnp, bool):
+                bnp_cut = 125.0 if setting == "outpatient" else 300.0
+                auto["elevated_natriuretic_peptides"] = "true" if float(bnp) >= bnp_cut else "false"
+            elif bnp in ("300_to_age_cutoff", "age_cutoff_to_5000", "300_to_899", "900_to_1799", "1800_to_5000", "gt_5000"):
+                auto["elevated_natriuretic_peptides"] = "true"
+            elif bnp == "lt_300":
+                auto["elevated_natriuretic_peptides"] = "false"
+            if tmap.get("lung_ultrasound_b_lines") == "positive" or tmap.get("chest_xray_congestion") == "positive":
+                auto["objective_congestion_imaging_hemo"] = "true"
+
+        elif did == "invasive_pulmonary_aspergillosis":
+            if modifiers.get("host_immune_status") in ("severe_neutropenia_hsct", "non_neutropenic_ic"):
+                auto["host_factor_present"] = "true"
+            if tmap.get("hrct_chest") == "positive":
+                auto["ct_compatible_lesion"] = "true"
+            elif tmap.get("hrct_chest") == "negative":
+                auto["ct_compatible_lesion"] = "false"
+            if (
+                tmap.get("bal_galactomannan") in ("1_0_to_2_99", "ge_3_0")
+                or tmap.get("serum_galactomannan") == "positive"
+                or tmap.get("bal_aspergillus_pcr_or_culture") == "positive"
+            ):
+                auto["mycological_gm_or_pcr_or_culture"] = "true"
+
+        elif did == "major_depressive_disorder":
+            if fmap.get("depressed_mood_2w") == "present":
+                auto["core_depressed_mood"] = "true"
+            elif fmap.get("depressed_mood_2w") == "absent":
+                auto["core_depressed_mood"] = "false"
+            if fmap.get("anhedonia_2w") == "present":
+                auto["core_anhedonia"] = "true"
+            elif fmap.get("anhedonia_2w") == "absent":
+                auto["core_anhedonia"] = "false"
+            if fmap.get("suicidal_ideation_or_plan") == "present":
+                auto["suicidality"] = "true"
+            elif fmap.get("suicidal_ideation_or_plan") == "absent":
+                auto["suicidality"] = "false"
+
+        # Merge manual overrides on top (manual always wins, including explicit "unknown")
+        merged = dict(auto)
+        for k, v in (manual.get(did) or {}).items():
+            merged[k] = v
+        if merged:
+            out[did] = merged
+    return out
+
+
+def estimate_disease_rx_coupling(
+    disease: dict[str, Any],
+    setting: str,
+    baseline_drug_ids: list[str] | None = None,
+    allergies: list[str] | None = None,
+) -> dict[str, Any]:
+    """
+    Couples baseline concomitant medications (PASCAL-Rx v2.1 catalog) and patient allergies
+    into the disease's CLU decision thresholds (rx_line_harm_full_clu / rx_line_harm_emp_clu)
+    and surfaces disease-wide & 1st-line pharmacological alerts directly inside Explorer (MI-3, UX-3).
+    """
+    lp = disease["clinical_loss_profile"]
+    base_full = float(lp["default_tx_harm_full_clu"])
+    base_emp = float(lp["default_tx_harm_emp_clu"])
+    b_ids = sorted({d for d in (baseline_drug_ids or []) if d in PASCAL_RX_DRUG_CATALOG})
+    a_ids = sorted({a for a in (allergies or []) if a in ALLERGY_ATC_PREFIX_MAP})
+
+    if not b_ids and not a_ids:
+        return {
+            "effective_rx_line_harm_full_clu": base_full,
+            "effective_rx_line_harm_emp_clu": base_emp,
+            "harm_delta_full_clu": 0.0,
+            "harm_delta_emp_clu": 0.0,
+            "alerts": [],
+            "safe_alternative_line_label_es": None,
+            "all_1l_blocked": False,
+        }
+
+    b_set = set(b_ids)
+    b_tags: set[str] = set()
+    b_atcs: list[tuple[str, list[str]]] = []
+    for bid in b_ids:
+        info = PASCAL_RX_DRUG_CATALOG[bid]
+        b_tags.update(info["tags"])
+        b_atcs.append((bid, list(info["atc"])))
+
+    schemes = disease.get("treatment_schemes") or []
+    scenario = next((s for s in schemes if setting in (s.get("care_settings") or [])), schemes[0] if schemes else None)
+    lines = scenario.get("lines", []) if scenario else []
+
+    seen_alert_ids: set[str] = set()
+    all_alerts: list[dict[str, Any]] = []
+
+    def _add_alert(aid: str, sev: str, msg: str, drugs: list[str], gref: str | None = None) -> None:
+        if aid in seen_alert_ids:
+            return
+        seen_alert_ids.add(aid)
+        all_alerts.append({
+            "id": aid,
+            "severity": sev,
+            "matched_drugs": sorted(set(drugs)),
+            "message": msg,
+            "guideline_ref": gref,
+        })
+
+    # 1. Disease-wide guardrails (no requires_proposed_drug_ids)
+    for gr in disease.get("drug_disease_guardrails", []):
+        if gr.get("requires_proposed_drug_ids"):
+            continue
+        matched: list[str] = []
+        for tid in gr.get("trigger_drug_ids", []):
+            if tid in b_set:
+                matched.append(tid)
+        for bid, atcs in b_atcs:
+            for pref in gr.get("trigger_atc_prefixes", []):
+                if any(code.startswith(pref) for code in atcs):
+                    matched.append(bid)
+        if matched:
+            _add_alert(gr["id"], gr["severity"], gr["message"], matched, gr.get("guideline_ref"))
+
+    # 2. Evaluate each line in the setting's scenario
+    line_severities: list[tuple[dict[str, Any], str]] = []
+    for ln in lines:
+        prop_ids = {
+            dr["pascal_concomitant_link"]["pascal_rx_drug_id"]
+            for dr in ln.get("regimen_drugs", [])
+            if dr["pascal_concomitant_link"].get("pascal_rx_drug_id")
+        }
+        prop_atcs = [(dr["drug_name_es"], list(dr.get("atc", []))) for dr in ln.get("regimen_drugs", [])]
+        prop_tags: set[str] = set()
+        for pid in prop_ids:
+            if pid in PASCAL_RX_DRUG_CATALOG:
+                prop_tags.update(PASCAL_RX_DRUG_CATALOG[pid]["tags"])
+
+        ln_sev = "CLEAN"
+        # Disease-specific guardrails requiring a proposed drug in this line
+        for gr in disease.get("drug_disease_guardrails", []):
+            req = gr.get("requires_proposed_drug_ids") or []
+            if not req or not any(r in prop_ids for r in req):
+                continue
+            matched = []
+            for tid in gr.get("trigger_drug_ids", []):
+                if tid in b_set:
+                    matched.append(tid)
+            for bid, atcs in b_atcs:
+                for pref in gr.get("trigger_atc_prefixes", []):
+                    if any(code.startswith(pref) for code in atcs):
+                        matched.append(bid)
+            if matched:
+                _add_alert(gr["id"], gr["severity"], gr["message"], matched + sorted(prop_ids & set(req)), gr.get("guideline_ref"))
+                if gr["severity"] in ("CONTRAINDICATED", "AVOID"):
+                    ln_sev = "BLOCKED"
+                elif ln_sev == "CLEAN":
+                    ln_sev = "CAUTION"
+
+        # PASCAL-Rx embedded hard guardrails across baseline U proposed (must cross baseline <-> proposed)
+        combined_tags = b_tags | prop_tags
+        for hgr in PASCAL_RX_HARD_GUARDRAILS_EMBEDDED:
+            if all(t in combined_tags for t in hgr["required_tags"]) and any(t in prop_tags for t in hgr["required_tags"]) and any(t in b_tags for t in hgr["required_tags"]):
+                _add_alert(hgr["id"], hgr["severity"], hgr["message"], sorted(prop_ids) + b_ids, None)
+                ln_sev = "BLOCKED"
+
+        # QT stacking caution (proposed QT_KNOWN + baseline QT_KNOWN)
+        if "QT_KNOWN" in prop_tags and "QT_KNOWN" in b_tags:
+            qt_base = [bid for bid in b_ids if "QT_KNOWN" in PASCAL_RX_DRUG_CATALOG[bid]["tags"]]
+            qt_prop = [pid for pid in sorted(prop_ids) if pid in PASCAL_RX_DRUG_CATALOG and "QT_KNOWN" in PASCAL_RX_DRUG_CATALOG[pid]["tags"]]
+            _add_alert(
+                f"RX_QT_STACKING_{ln['line_id']}",
+                "CAUTION_MONITOR",
+                f"Suma de prolongación QTc en {ln['line_label']} ({', '.join(qt_prop)} + {', '.join(qt_base)}): monitorizar ECG/K+/Mg2+ o preferir alternativa sin efecto QTc.",
+                qt_prop + qt_base,
+                None,
+            )
+            if ln_sev == "CLEAN":
+                ln_sev = "CAUTION"
+
+        # Patient allergies vs proposed drug ATC prefixes
+        for al in a_ids:
+            al_label, prefs = ALLERGY_ATC_PREFIX_MAP[al]
+            al_matched = [name for name, atcs in prop_atcs if any(c.startswith(p) for c in atcs for p in prefs)]
+            if al_matched:
+                _add_alert(
+                    f"ALLERGY_{al.upper()}_{ln['line_id']}",
+                    "CONTRAINDICATED",
+                    f"{al_label}: bloquea {', '.join(al_matched)} en {ln['line_label']}.",
+                    al_matched,
+                    None,
+                )
+                ln_sev = "BLOCKED"
+
+        line_severities.append((ln, ln_sev))
+
+    # 3. Compute deterministic CLU harm shift
+    first_lines = [
+        (ln, sev) for ln, sev in line_severities
+        if str(ln.get("line_kind", "")).startswith("1L") or "1L" in ln["line_id"]
+    ]
+    if not first_lines and line_severities:
+        first_lines = [line_severities[0]]
+
+    all_1l_blocked = bool(first_lines) and all(sev == "BLOCKED" for _, sev in first_lines)
+    any_1l_blocked = any(sev == "BLOCKED" for _, sev in first_lines)
+    any_1l_caution = any(sev == "CAUTION" for _, sev in first_lines)
+    clean_alt = next((ln["line_label"] for ln, sev in line_severities if sev == "CLEAN"), None)
+
+    delta_full = 0.0
+    delta_emp = 0.0
+    if all_1l_blocked:
+        delta_full = 8.0
+        delta_emp = 2.0
+    elif any_1l_blocked:
+        delta_full = 2.5
+        delta_emp = 0.5
+    elif any_1l_caution:
+        delta_full = 1.5
+        delta_emp = 0.3
+
+    return {
+        "effective_rx_line_harm_full_clu": base_full + delta_full,
+        "effective_rx_line_harm_emp_clu": base_emp + delta_emp,
+        "harm_delta_full_clu": delta_full,
+        "harm_delta_emp_clu": delta_emp,
+        "alerts": all_alerts,
+        "safe_alternative_line_label_es": clean_alt if (any_1l_blocked or any_1l_caution) else None,
+        "all_1l_blocked": all_1l_blocked,
+    }
 
 
 def evaluate_explorer_pool(
@@ -1815,12 +2720,20 @@ def evaluate_explorer_pool(
     per_disease_criteria: dict[str, dict[str, str]] | None = None,
     disease_filter_ids: list[str] | None = None,
     chief_complaint_id: str | None = None,
+    *,
+    demographics: dict[str, Any] | None = None,
+    bedside_vitals: dict[str, Any] | None = None,
+    abcde_flags: dict[str, Any] | None = None,
+    onset_tempo: str | None = None,
+    informant_reliability: str = "reliable",
+    baseline_drug_ids: list[str] | None = None,
+    allergies: list[str] | None = None,
 ) -> dict[str, Any]:
     """
-    Modo Explorador Global Semiológico (Open-Pool Differential Engine):
-    Integrates Antecedents/Terrain -> Chief Complaint -> Subjective Anamnesis ->
-    Objective Vitals & Physical Exam -> Statistically Deployed Tests (EVSI/ENBS)
-    using exact PASCAL-Dx v2.0 equations without tunnel-vision bias.
+    Modo Explorador Global Semiológico v2.1 (Open-Pool Differential Engine):
+    Integrates Antecedents/Demographics/Meds/Allergies + Chief Complaint + Onset Tempo (ALICIA) ->
+    Subjective Anamnesis -> Objective ABCDE + Continuous Vitals + Physical Exam ->
+    Statistically Deployed Tests (EVSI/ENBS) + Live Criteria Summaries + PASCAL-Rx CLU Coupling.
     """
     if setting not in VALID_CARE_SETTINGS:
         raise ValueError(f"Invalid setting '{setting}'")
@@ -1834,22 +2747,48 @@ def evaluate_explorer_pool(
         active_cc = cc_map[chief_complaint_id]
     normalized_cc_id = active_cc["complaint_id"] if active_cc else "cc_open_pool"
 
+    tempo_map = {t["tempo_id"]: t for t in ec.get("onset_tempo_strata", [])}
+    active_tempo: dict[str, Any] | None = None
+    if onset_tempo and onset_tempo != "unknown":
+        if onset_tempo not in tempo_map:
+            raise ValueError(f"Unknown onset_tempo '{onset_tempo}'")
+        active_tempo = tempo_map[onset_tempo]
+    normalized_tempo = active_tempo["tempo_id"] if active_tempo else "unknown"
+
     catalog = build_explorer_concept_catalog(cube)
     cat_by_id = {c["concept_id"]: c for c in catalog}
 
-    c_findings = dict(concept_findings or {})
+    # 0. Compile continuous bedside vitals, ABCDE primary survey & demographics
+    vitals_summary = compile_bedside_vitals(bedside_vitals, abcde_flags, demographics, patient_modifiers)
+    eff_modifiers = dict(patient_modifiers or {})
+    for mk, mv in vitals_summary["derived_modifiers"].items():
+        if eff_modifiers.get(mk) is None:
+            eff_modifiers[mk] = mv
+
+    # Merge derived vital findings (explicit concept_findings override derived vitals if both provided)
+    c_findings = dict(vitals_summary["derived_concept_findings"])
+    for k, v in (concept_findings or {}).items():
+        if v not in ("unknown", None):
+            c_findings[k] = v
+        elif k in c_findings and k in (concept_findings or {}):
+            # explicit unknown does not erase derived vital unless not present
+            pass
     c_tests = dict(concept_tests or {})
     pdf: dict[str, dict[str, str]] = {}
     pdt: dict[str, dict[str, Any]] = {}
 
-    # 1. Fan-out findings: shared concepts first, then specific concepts
+    # 1. Fan-out findings: shared concepts first, then specific concepts (respecting target_propagation!)
     for cid in sorted(c_findings.keys(), key=lambda k: (0 if len(cat_by_id.get(k, {}).get("disease_targets", {})) > 1 else 1, k)):
         val = c_findings[cid]
         if val in ("unknown", None):
             continue
         if cid not in cat_by_id or cat_by_id[cid]["kind"] != "finding":
             raise ValueError(f"Unknown explorer finding concept '{cid}'")
+        prop_rules = cat_by_id[cid].get("target_propagation") or {}
         for did, native_id in cat_by_id[cid]["disease_targets"].items():
+            prop = prop_rules.get(did, "bidirectional")
+            if prop == "present_only" and val != "present":
+                continue
             pdf.setdefault(did, {})[native_id] = val
 
     # 2. Fan-out tests
@@ -1862,27 +2801,83 @@ def evaluate_explorer_pool(
         for did, native_id in cat_by_id[cid]["disease_targets"].items():
             pdt.setdefault(did, {})[native_id] = val
 
-    # 3. Evaluate all compatible diseases in the pool (+ semiology-only H-CCLR checkpoint)
+    # 2B. Derive unified No-Imputation diagnostic criteria answers from Explorer inputs + manual overrides
+    merged_criteria = derive_criteria_prefill(
+        cube, setting, pdf, pdt, eff_modifiers, demographics, bedside_vitals, per_disease_criteria
+    )
+    age_years = _clean_num((demographics or {}).get("age_years"))
+    abcde_critical = bool(vitals_summary["abcde_critical"])
+
+    # 3. Evaluate all compatible diseases in the pool (+ semiology-only H-CCLR checkpoint + Rx coupling)
     diseases = cube["diseases"]
     allowed_set = set(disease_filter_ids) if disease_filter_ids is not None else None
     evals: dict[str, dict[str, Any]] = {}
     sem_only_evals: dict[str, dict[str, Any]] = {}
+    rx_couplings: dict[str, dict[str, Any]] = {}
+    criteria_summaries_by_did: dict[str, list[dict[str, Any]]] = {}
+
     for did in sorted(diseases.keys()):
         if allowed_set is not None and did not in allowed_set:
             continue
         d = diseases[did]
         if setting not in d.get("pretest_priors_by_setting", {}):
             continue
+
+        # Onset tempo extra evidence item (independent temporal_course axis)
+        extra_items: list[dict[str, Any]] | None = None
+        if active_tempo and did in active_tempo.get("disease_sslr", {}):
+            sslr = active_tempo["disease_sslr"][did]
+            extra_items = [{
+                "id": f"hpi_temporal_course:{active_tempo['tempo_id']}",
+                "source_kind": "finding",
+                "state": active_tempo["tempo_id"],
+                "axis": "temporal_course",
+                "r_g": 0.0,
+                "lr_used": {"low": float(sslr["low"]), "high": float(sslr["high"])},
+                "beta": SKJ_BETA_SEMIOLOGY,
+                "eta": GRADE_EPIST_ETA["C"],
+                "e_spec": 0.0,
+            }]
+
+        rx_c = estimate_disease_rx_coupling(d, setting, baseline_drug_ids, allergies)
+        rx_couplings[did] = rx_c
+        rx_full = rx_c["effective_rx_line_harm_full_clu"] if (baseline_drug_ids or allergies) else None
+        rx_emp = rx_c["effective_rx_line_harm_emp_clu"] if (baseline_drug_ids or allergies) else None
+
         evals[did] = evaluate_hypothesis_v2(
             d,
             setting,
             pdt.get(did, {}),
             pdf.get(did, {}),
-            patient_modifiers,
-            (per_disease_criteria or {}).get(did),
+            eff_modifiers,
+            merged_criteria.get(did),
+            rx_line_harm_full_clu=rx_full,
+            rx_line_harm_emp_clu=rx_emp,
             cube_version=cube["cube_version"],
+            age_years=age_years,
+            informant_reliability=informant_reliability,
+            abcde_critical=abcde_critical,
+            extra_evidence_items=extra_items,
         )
-        sem_only_evals[did] = run_hcclr(d, setting, {}, pdf.get(did, {}), patient_modifiers)
+        sem_only_evals[did] = run_hcclr(
+            d,
+            setting,
+            {},
+            pdf.get(did, {}),
+            eff_modifiers,
+            age_years=age_years,
+            informant_reliability=informant_reliability,
+            extra_evidence_items=extra_items,
+        )
+
+        # Live criteria summaries (CURB-65, EORTC, Universal HFrEF, DSM-5-TR, ILAE)
+        csums: list[dict[str, Any]] = []
+        d_crit_ans = merged_criteria.get(did, {})
+        for crit in d.get("diagnostic_criteria", []):
+            valid_c_ids = {it["id"] for it in crit["items"]}
+            scoped_ans = {k: v for k, v in d_crit_ans.items() if k in valid_c_ids}
+            csums.append(evaluate_diagnostic_criteria_py(d, crit["id"], scoped_ans, cube_version=cube["cube_version"]))
+        criteria_summaries_by_did[did] = csums
 
     # 4. Partition into active, ruled-out-by-evidence, and background (zero evidence)
     active_hypotheses: list[dict[str, Any]] = []
@@ -1904,6 +2899,8 @@ def evaluate_explorer_pool(
         for ae in ev["applied_evidence"]:
             if ae["source_kind"] == "test":
                 ev_by_layer["diagnostic_test"] += 1
+            elif str(ae["id"]).startswith("hpi_temporal_course:"):
+                ev_by_layer["subjective_anamnesis"] += 1
             else:
                 lay = f_layer_by_id.get(ae["id"], "objective_physical_exam")
                 ev_by_layer[lay] += 1
@@ -1944,9 +2941,12 @@ def evaluate_explorer_pool(
             "reason_code": ev["reason_code"],
             "pascal_badge": ev["pascal_badge"],
             "clu_cuts": ev["clu_cuts"],
+            "stakes_clu": ev["stakes_clu"],
             "applied_evidence": ev["applied_evidence"],
             "subsumed_evidence": ev["subsumed_evidence"],
             "applied_spectrum_overrides": ev["applied_spectrum_overrides"],
+            "criteria_summaries": criteria_summaries_by_did[did],
+            "rx_coupling": rx_couplings[did],
         }
         if status == "ACTIVE_MATCH":
             active_hypotheses.append(row)
@@ -1981,11 +2981,15 @@ def evaluate_explorer_pool(
                     })
 
     # 6. Pool-Wide Joint ENBS for Next Discriminating Subjective, Objective & Test Actions
-    if active_hypotheses:
-        target_ids = [h["disease_id"] for h in active_hypotheses]
-    elif active_cc and active_cc.get("focus_disease_ids"):
-        cc_targets = [did for did in active_cc["focus_disease_ids"] if did in evals]
-        target_ids = cc_targets if cc_targets else sorted(evals.keys())
+    # Anti-premature-closure union (MI-4, UX-6): preserve un-excluded focus_disease_ids alongside active_ids!
+    active_ids = [h["disease_id"] for h in active_hypotheses]
+    ruled_out_ids = {h["disease_id"] for h in ruled_out_hypotheses}
+    if active_cc and active_cc.get("focus_disease_ids"):
+        cc_open = [did for did in active_cc["focus_disease_ids"] if did in evals and did not in ruled_out_ids]
+        combined_targets = sorted(set(active_ids) | set(cc_open))
+        target_ids = combined_targets if combined_targets else sorted(evals.keys())
+    elif active_ids:
+        target_ids = sorted(set(active_ids))
     else:
         target_ids = sorted(evals.keys())
     target_set = set(target_ids)
@@ -2015,6 +3019,8 @@ def evaluate_explorer_pool(
                 "label_es": c["label_es"],
                 "kind": "finding",
                 "semiology_layer": c["semiology_layer"],
+                "exam_system": c["exam_system"],
+                "exam_technique": c["exam_technique"],
                 "domain": c["domain"],
                 "is_bundle": False,
                 "diseases_informed": covered,
@@ -2053,6 +3059,8 @@ def evaluate_explorer_pool(
                 "label_es": b["label_es"],
                 "kind": "test",
                 "semiology_layer": "diagnostic_test",
+                "exam_system": "diagnostic_test",
+                "exam_technique": "diagnostic_test",
                 "domain": b["domain"],
                 "is_bundle": True,
                 "diseases_informed": covered,
@@ -2077,6 +3085,8 @@ def evaluate_explorer_pool(
                     "label_es": c["label_es"],
                     "kind": "test",
                     "semiology_layer": "diagnostic_test",
+                    "exam_system": "diagnostic_test",
+                    "exam_technique": "diagnostic_test",
                     "domain": c["domain"],
                     "is_bundle": False,
                     "diseases_informed": [did],
@@ -2090,16 +3100,18 @@ def evaluate_explorer_pool(
     recommended_pool_tests.sort(key=lambda x: (-x["joint_enbs_clu"], x["concept_id"]))
 
     # Semiology coverage counters across entered data
-    mods = dict(patient_modifiers or {})
     active_antecedents = sum(
-        1 for k, v in mods.items()
+        1 for k, v in eff_modifiers.items()
         if (isinstance(v, bool) and v) or (isinstance(v, str) and v not in ("", "unknown", "immunocompetent"))
     )
+    active_antecedents += len([d for d in (baseline_drug_ids or []) if d in PASCAL_RX_DRUG_CATALOG])
+    active_antecedents += len([a for a in (allergies or []) if a in ALLERGY_ATC_PREFIX_MAP])
     subjective_entered = sum(
         1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "subjective_anamnesis"
-    )
-    vitals_entered = sum(
-        1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "objective_vitals"
+    ) + (1 if active_tempo else 0)
+    vitals_entered = max(
+        vitals_summary["vitals_entered_count"],
+        sum(1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "objective_vitals"),
     )
     physical_entered = sum(
         1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "objective_physical_exam"
@@ -2112,9 +3124,13 @@ def evaluate_explorer_pool(
         "tests_count": len(done_test_cids),
     }
 
-    # 7. Unique mandatory STAT actions across active hypotheses
+    # 7. Unique mandatory STAT actions across active hypotheses + ABCDE / vital sign STAT alerts
     seen_stat: set[str] = set()
     stat_actions: list[dict[str, Any]] = []
+    for va in vitals_summary["stat_vital_alerts"]:
+        if va["id"] not in seen_stat:
+            seen_stat.add(va["id"])
+            stat_actions.append(va)
     for h in active_hypotheses:
         for sa in evals[h["disease_id"]]["mandatory_stat_actions"]:
             if sa["id"] not in seen_stat:
@@ -2130,6 +3146,8 @@ def evaluate_explorer_pool(
             "kind": "explorer_pool_v2",
             "setting": setting,
             "chief_complaint": normalized_cc_id,
+            "onset_tempo": normalized_tempo,
+            "abcde_critical": abcde_critical,
             "active": [(h["disease_id"], h["decision"], fmt6(h["posterior_mid"])) for h in active_hypotheses],
             "ruled_out": [(h["disease_id"], fmt6(h["posterior_mid"])) for h in ruled_out_hypotheses],
             "top_finding": recommended_pool_findings[0]["concept_id"] if recommended_pool_findings else "none",
@@ -2142,7 +3160,11 @@ def evaluate_explorer_pool(
     return {
         "setting": setting,
         "chief_complaint_id": normalized_cc_id,
+        "onset_tempo": normalized_tempo,
+        "informant_reliability": informant_reliability,
         "evaluated_pool_size": len(evals),
+        "vitals_summary": vitals_summary,
+        "derived_criteria_prefill": merged_criteria,
         "semiology_coverage": semiology_coverage,
         "active_hypotheses": active_hypotheses,
         "ruled_out_hypotheses": ruled_out_hypotheses,
@@ -2354,6 +3376,44 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                 chief_complaint_id="cc_dyspnea_respiratory",
             ),
         },
+        "gv9_sprint12_propedeutics_and_rx_coupling": {
+            "er_vitals_grayzone_hypoglycemia_stat": evaluate_explorer_pool(
+                cube,
+                "emergency",
+                bedside_vitals={"temp_c": 38.6, "hr_bpm": 112, "rr_bpm": 26, "sbp_mmhg": 108, "dbp_mmhg": 66, "spo2_pct": 90, "capillary_glucose_mg_dl": 52},
+                demographics={"age_years": 78, "weight_kg": 92, "height_cm": 170},
+                chief_complaint_id="cc_dyspnea_respiratory",
+            ),
+            "ward_ipa_rifampin_rx_coupling": evaluate_explorer_pool(
+                cube,
+                "ward",
+                concept_findings={"concept_fever_refractory": "present"},
+                concept_tests={"hrct_chest": "positive"},
+                patient_modifiers={"host_immune_status": "severe_neutropenia_hsct"},
+                onset_tempo="subacute_weeks",
+                baseline_drug_ids=["rifampin"],
+                chief_complaint_id="cc_fever_infection",
+            ),
+            "outpatient_hfref_echo_unlocks_blue": evaluate_explorer_pool(
+                cube,
+                "outpatient",
+                concept_findings={"orthopnea": "present", "elevated_jvp_hepatojugular": "present"},
+                concept_tests={"nt_probnp": 2400, "transthoracic_echocardiogram": "positive"},
+                demographics={"age_years": 68},
+                onset_tempo="chronic_months",
+                chief_complaint_id="cc_edema_congestion",
+            ),
+            "er_hfref_abcde_shock_and_limited_informant": evaluate_explorer_pool(
+                cube,
+                "emergency",
+                concept_findings={"orthopnea": "absent", "pulmonary_crackles": "present"},
+                concept_tests={"nt_probnp": 1100},
+                demographics={"age_years": 82},
+                abcde_flags={"circulation_shock_or_hypoperfusion": True},
+                informant_reliability="limited_altered_sensorium",
+                chief_complaint_id="cc_dyspnea_respiratory",
+            ),
+        },
     }
 
 
@@ -2361,7 +3421,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     ds = cube["diseases"]
     gmap = cube["guidelines_registry"]["guidelines"]
     passed = 0
-    total = 38
+    total = 44
 
     def check(code: str, desc: str, cond: bool) -> None:
         nonlocal passed
@@ -2639,6 +3699,94 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           all(r["diseases_informed"] == ["major_depressive_disorder"] for r in ex_cc_empty["recommended_pool_subjective"])
           and ex_cc_tunnel["active_hypotheses"][0]["disease_id"] == "convulsive_status_epilepticus"
           and ex_cc_tunnel["active_hypotheses"][0]["decision"] == "RULED_IN_TREAT")
+
+    # A39-A44: Sprint 1+2 Propedeutics, Continuous Vitals, ABCDE, Rx-Coupling & Guideline Integrity
+    ex_vit = evaluate_explorer_pool(
+        cube, "emergency",
+        bedside_vitals={"temp_c": 38.6, "hr_bpm": 112, "rr_bpm": 26, "sbp_mmhg": 108, "dbp_mmhg": 66, "spo2_pct": 90, "capillary_glucose_mg_dl": 52},
+        demographics={"age_years": 78, "weight_kg": 92, "height_cm": 170},
+        chief_complaint_id="cc_dyspnea_respiratory",
+    )
+    cap_vit = next(h for h in ex_vit["active_hypotheses"] if h["disease_id"] == "community_acquired_pneumonia")
+    cap_vit_ev_ids = {ae["id"] for ae in cap_vit["applied_evidence"]}
+    check("A39", "Continuous vitals avoid thermal eConfG & RR=26 false LR-, compute S/F & BMI, and fire minute-0 hypoglycemia STAT alert",
+          "fever_gt_38" in cap_vit_ev_ids
+          and "hypothermia_lt_36" not in cap_vit_ev_ids
+          and "tachypnea_ge_30" not in cap_vit_ev_ids
+          and ex_vit["vitals_summary"]["sf_ratio"] is not None and ex_vit["vitals_summary"]["sf_ratio"] < 438.0
+          and ex_vit["vitals_summary"]["bmi"] is not None and ex_vit["vitals_summary"]["bmi"] >= 30.0
+          and any(s["id"] == "stat_hypoglycemia_dextrose_rescue" for s in ex_vit["mandatory_stat_actions"]))
+
+    r_bnp_out200 = evaluate_hypothesis_v2(ds["heart_failure_reduced_ef"], "outpatient", {"nt_probnp": 200})
+    r_bnp_er42 = evaluate_hypothesis_v2(ds["heart_failure_reduced_ef"], "emergency", {"nt_probnp": 1100}, age_years=42)
+    r_bnp_er82 = evaluate_hypothesis_v2(ds["heart_failure_reduced_ef"], "emergency", {"nt_probnp": 1100}, age_years=82)
+    ex_ref_abs = evaluate_explorer_pool(cube, "ward", concept_findings={"concept_fever_refractory": "absent"})
+    cap_ref_abs = next(h for h in ex_ref_abs["active_hypotheses"] + ex_ref_abs["ruled_out_hypotheses"] + ex_ref_abs["background_hypotheses"] if h["disease_id"] == "community_acquired_pneumonia")
+    check("A40", "Age/setting NT-proBNP cutoffs (outpatient >=125; ER age-stratified) + present_only propagation of concept_fever_refractory",
+          r_bnp_out200["decision"] != "RULED_OUT_EXCLUDE"
+          and r_bnp_er42["posterior_mid"] > r_bnp_er82["posterior_mid"]
+          and cap_ref_abs["evidence_match_count"] == 0)
+
+    ex_hyper = evaluate_explorer_pool(cube, "emergency", onset_tempo="hyperacute_min")
+    ex_chron = evaluate_explorer_pool(cube, "emergency", onset_tempo="chronic_months")
+    cse_hyper = next(h["posterior_mid"] for h in ex_hyper["active_hypotheses"] + ex_hyper["ruled_out_hypotheses"] if h["disease_id"] == "convulsive_status_epilepticus")
+    cse_chron = next(h["posterior_mid"] for h in ex_chron["active_hypotheses"] + ex_chron["ruled_out_hypotheses"] if h["disease_id"] == "convulsive_status_epilepticus")
+    r_inf_rel = evaluate_hypothesis_v2(ds["heart_failure_reduced_ef"], "emergency", {}, {"orthopnea": "absent"}, informant_reliability="reliable")
+    r_inf_lim = evaluate_hypothesis_v2(ds["heart_failure_reduced_ef"], "emergency", {}, {"orthopnea": "absent"}, informant_reliability="limited_altered_sensorium")
+    ex_shock = evaluate_explorer_pool(cube, "emergency", concept_findings={"pulmonary_crackles": "present"}, abcde_flags={"circulation_shock_or_hypoperfusion": True})
+    hf_shock = next(h for h in ex_shock["active_hypotheses"] if h["disease_id"] == "heart_failure_reduced_ef")
+    hf_noshock = evaluate_hypothesis_v2(ds["heart_failure_reduced_ef"], "emergency", {}, {"pulmonary_crackles": "present"})
+    check("A41", "ALICIA onset tempo shifts priors, limited informant damps negative subjective LR-, and ABCDE shock elevates acute delay rate",
+          cse_hyper > cse_chron * 4.0
+          and r_inf_lim["posterior_mid"] > r_inf_rel["posterior_mid"]
+          and hf_shock["stakes_clu"]["delay_rate_per_hour"] > hf_noshock["stakes_clu"]["delay_rate_per_hour"]
+          and any(s["id"] == "stat_abcde_hemodynamic_stabilization" for s in ex_shock["mandatory_stat_actions"]))
+
+    ex_ipa_clean = evaluate_explorer_pool(
+        cube, "ward", concept_findings={"concept_fever_refractory": "present"}, concept_tests={"hrct_chest": "positive"},
+        patient_modifiers={"host_immune_status": "severe_neutropenia_hsct"},
+    )
+    ex_ipa_rif = evaluate_explorer_pool(
+        cube, "ward", concept_findings={"concept_fever_refractory": "present"}, concept_tests={"hrct_chest": "positive"},
+        patient_modifiers={"host_immune_status": "severe_neutropenia_hsct"}, baseline_drug_ids=["rifampin"],
+    )
+    ipa_c = next(h for h in ex_ipa_clean["active_hypotheses"] if h["disease_id"] == "invasive_pulmonary_aspergillosis")
+    ipa_r = next(h for h in ex_ipa_rif["active_hypotheses"] if h["disease_id"] == "invasive_pulmonary_aspergillosis")
+    cse_mero = estimate_disease_rx_coupling(ds["convulsive_status_epilepticus"], "emergency", ["meropenem"], [])
+    check("A42", "PASCAL-Rx Explorer coupling raises IPA T_conf on Rifampin (all 1L azoles blocked) and offers clean CSE alternative on Meropenem",
+          ipa_r["clu_cuts"]["t_conf"] > ipa_c["clu_cuts"]["t_conf"]
+          and ipa_r["rx_coupling"]["all_1l_blocked"] is True
+          and any(a["id"] == "DXGR_IPA_STRONG_CYP3A4_INDUCER" for a in ipa_r["rx_coupling"]["alerts"])
+          and cse_mero["all_1l_blocked"] is False)
+
+    ex_hf_echo = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"orthopnea": "present", "elevated_jvp_hepatojugular": "present"},
+        concept_tests={"nt_probnp": 2400, "transthoracic_echocardiogram": "positive"},
+        chief_complaint_id="cc_edema_congestion",
+    )
+    hf_echo_row = next(h for h in ex_hf_echo["active_hypotheses"] if h["disease_id"] == "heart_failure_reduced_ef")
+    ex_anti_prem = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"focal_crackles_or_consolidation": "present"},
+        chief_complaint_id="cc_dyspnea_respiratory",
+    )
+    cap_curb = next(h for h in ex_anti_prem["active_hypotheses"] if h["disease_id"] == "community_acquired_pneumonia")["criteria_summaries"][0]
+    check("A43", "Positive Echo auto-unlocks HFrEF Blue Confirmado, CURB-65 interval tracks No-Imputation, and VoI prevents premature closure",
+          hf_echo_row["decision"] == "RULED_IN_TREAT"
+          and cap_curb["criteria_id"] == "curb65_cap_severity" and cap_curb["score_interval"] == {"low": 0.0, "high": 5.0}
+          and any(t["concept_id"] == "bundle_bedside_lung_ultrasound" for t in ex_anti_prem["recommended_pool_tests"]))
+
+    r_mdd_nosuic = evaluate_hypothesis_v2(ds["major_depressive_disorder"], "outpatient", {}, {"depressed_mood_2w": "present"})
+    r_mdd_suic = evaluate_hypothesis_v2(ds["major_depressive_disorder"], "outpatient", {}, {"depressed_mood_2w": "present", "suicidal_ideation_or_plan": "present"})
+    valid_systems = {"abcde_general", "respiratory", "cardiovascular", "neurological", "perfusion_abdomen_skin", "mental_status", "history", "diagnostic_test"}
+    valid_techs = {"vital_measurement", "inspection", "palpation", "percussion", "auscultation", "bedside_maneuver", "neuro_focal", "mental_status_exam", "interview", "diagnostic_test"}
+    check("A44", "Conditional suicide STAT protocol fires only with red flags + full catalog exam_system/exam_technique/category domains verified",
+          not any(s["id"] == "suicide_crisis_safety_protocol" for s in r_mdd_nosuic["mandatory_stat_actions"])
+          and any(s["id"] == "suicide_crisis_safety_protocol" for s in r_mdd_suic["mandatory_stat_actions"])
+          and all(c["exam_system"] in valid_systems and c["exam_technique"] in valid_techs for c in cat)
+          and any(c["concept_id"] == "chest_xray_pa_lat" and c["domain"] == "imagenes" for c in cat)
+          and any(c["concept_id"] == "phq9_screen" and c["domain"] == "escalas_y_neurofisiologia" for c in cat))
 
     return passed, total
 

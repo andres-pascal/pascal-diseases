@@ -1325,6 +1325,9 @@
         {
           "id": "DXGR_CAP_SIMVASTATIN_CLARITHROMYCIN",
           "severity": "CONTRAINDICATED",
+          "requires_proposed_drug_ids": [
+            "clarithromycin"
+          ],
           "trigger_drug_ids": [
             "simvastatin"
           ],
@@ -1340,6 +1343,9 @@
         {
           "id": "DXGR_CAP_VALPROATE_MEROPENEM",
           "severity": "CONTRAINDICATED",
+          "requires_proposed_drug_ids": [
+            "meropenem"
+          ],
           "trigger_drug_ids": [
             "valproate"
           ],
@@ -1355,6 +1361,9 @@
         {
           "id": "DXGR_CAP_SSRI_LINEZOLID",
           "severity": "CONTRAINDICATED",
+          "requires_proposed_drug_ids": [
+            "linezolid"
+          ],
           "trigger_drug_ids": [
             "paroxetine",
             "venlafaxine"
@@ -2265,6 +2274,9 @@
         {
           "id": "DXGR_CSE_CARBAPENEM_VALPROATE",
           "severity": "CONTRAINDICATED",
+          "requires_proposed_drug_ids": [
+            "valproate"
+          ],
           "trigger_drug_ids": [
             "meropenem"
           ],
@@ -2549,8 +2561,8 @@
             "low": 0.75,
             "high": 0.9
           },
-          "independence_group": "pulmonary_congestion",
-          "axis_correlation_tier": "same_pathophysiology",
+          "independence_group": "gas_exchange_hypoxemia",
+          "axis_correlation_tier": "same_organ_system",
           "evidence_grade": "B",
           "evidence_origin": "cohort_study_dta",
           "source_ref": "ESC_HF_2021_2023",
@@ -3578,7 +3590,7 @@
         {
           "id": "progressive_hypoxemia",
           "name": "Hipoxemia progresiva o empeoramiento ventilatorio en UCI",
-          "kind": "sign",
+          "kind": "vital_sign",
           "frequency": "common",
           "phase": "severe_complicated",
           "is_red_flag": true,
@@ -4467,6 +4479,9 @@
         {
           "id": "DXGR_IPA_PPI_POSA_SUSP",
           "severity": "AVOID",
+          "requires_proposed_drug_ids": [
+            "posaconazole_susp"
+          ],
           "trigger_drug_ids": [
             "omeprazole"
           ],
@@ -4482,6 +4497,11 @@
         {
           "id": "DXGR_IPA_STRONG_CYP3A4_INDUCER",
           "severity": "CONTRAINDICATED",
+          "requires_proposed_drug_ids": [
+            "voriconazole",
+            "isavuconazole",
+            "posaconazole_susp"
+          ],
           "trigger_drug_ids": [
             "rifampin",
             "phenytoin"
@@ -4509,6 +4529,10 @@
         {
           "type": "GUIDELINE",
           "id": "EORTC_MSGERC_2020"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "CPIC_PGX_GUIDELINES"
         },
         {
           "type": "PMID",
@@ -4787,6 +4811,18 @@
         "blocking_message_es": "Requiere confirmar duración >=2 semanas con deterioro funcional y excluir antecedentes de manía/hipomanía (trastorno bipolar) antes de iniciar antidepresivo en monoterapia."
       },
       "mandatory_stat_actions": [
+        {
+          "id": "suicide_crisis_safety_protocol",
+          "name": "Protocolo STAT de seguridad y contención psiquiátrica (evaluación riesgo suicida / catatonía)",
+          "category": "life_saving_stat",
+          "trigger_red_flag_ids": [
+            "suicidal_ideation_or_plan",
+            "psychotic_features_or_catatonia"
+          ],
+          "reason_es": "Ante ideación/plan suicida, psicosis o catatonía: garantizar entorno seguro (sin medios letales), observación continua e interconsulta psiquiátrica urgente antes de definir alta o farmacoterapia.",
+          "turnaround_hours": 0.05,
+          "feeds_pascal_rx_labs": []
+        },
         {
           "id": "medical_ruleout_and_rx_baseline_labs",
           "name": "Laboratorio de exclusión orgánica y seguridad farmacológica (TSH, hemograma, ionograma Na+, función renal/hepática)",
@@ -5441,6 +5477,9 @@
         {
           "id": "DXGR_MDD_TAMOXIFEN_PAROXETINE",
           "severity": "AVOID",
+          "requires_proposed_drug_ids": [
+            "paroxetine"
+          ],
           "trigger_drug_ids": [
             "tamoxifen"
           ],
@@ -5611,8 +5650,8 @@
   },
   "explorer_concepts": {
     "concepts_version": "2.1.0-seed",
-    "last_updated": "2026-12-14",
-    "description_es": "Vocabulario clínico semiológico para el Modo Explorador Global de PASCAL-Dx v2.0: motivos de consulta, conceptos transversales (subjetivos/objetivos) y paquetes de modalidad. Los signos, síntomas y tests específicos de cada enfermedad se indexan automáticamente con su capa semiológica desde data/diseases/*.json.",
+    "last_updated": "2026-12-15",
+    "description_es": "Vocabulario clínico semiológico v2.1 para el Modo Explorador Global de PASCAL-Dx: motivos de consulta, curso temporal (ALICIA), conceptos transversales con propagación direccional, sistemas/técnicas de examen físico, sinónimos coloquiales y paquetes de modalidad.",
     "chief_complaints": [
       {
         "complaint_id": "cc_dyspnea_respiratory",
@@ -5695,12 +5734,151 @@
         "focus_domains": []
       }
     ],
+    "onset_tempo_strata": [
+      {
+        "tempo_id": "hyperacute_min",
+        "label_es": "Hiperagudo (minutos)",
+        "hint_es": "Instalación súbita en segundos o minutos (convulsión, edema agudo súbito, evento vascular).",
+        "disease_sslr": {
+          "convulsive_status_epilepticus": {
+            "low": 2.4,
+            "high": 4.2
+          },
+          "community_acquired_pneumonia": {
+            "low": 0.45,
+            "high": 0.8
+          },
+          "heart_failure_reduced_ef": {
+            "low": 0.85,
+            "high": 1.35
+          },
+          "invasive_pulmonary_aspergillosis": {
+            "low": 0.15,
+            "high": 0.4
+          },
+          "major_depressive_disorder": {
+            "low": 0.05,
+            "high": 0.2
+          }
+        }
+      },
+      {
+        "tempo_id": "acute_hours_days",
+        "label_es": "Agudo (horas a <7 días)",
+        "hint_es": "Evolución en horas a pocos días (infección respiratoria aguda, descompensación aguda).",
+        "disease_sslr": {
+          "convulsive_status_epilepticus": {
+            "low": 0.45,
+            "high": 0.85
+          },
+          "community_acquired_pneumonia": {
+            "low": 1.4,
+            "high": 2.1
+          },
+          "heart_failure_reduced_ef": {
+            "low": 0.9,
+            "high": 1.3
+          },
+          "invasive_pulmonary_aspergillosis": {
+            "low": 0.9,
+            "high": 1.4
+          },
+          "major_depressive_disorder": {
+            "low": 0.15,
+            "high": 0.4
+          }
+        }
+      },
+      {
+        "tempo_id": "subacute_weeks",
+        "label_es": "Subagudo (1–8 semanas)",
+        "hint_es": "Progresión en semanas (micosis invasiva, episodio depresivo >=2 sem, congestión progresiva).",
+        "disease_sslr": {
+          "convulsive_status_epilepticus": {
+            "low": 0.1,
+            "high": 0.3
+          },
+          "community_acquired_pneumonia": {
+            "low": 0.45,
+            "high": 0.8
+          },
+          "heart_failure_reduced_ef": {
+            "low": 1.15,
+            "high": 1.75
+          },
+          "invasive_pulmonary_aspergillosis": {
+            "low": 1.6,
+            "high": 2.6
+          },
+          "major_depressive_disorder": {
+            "low": 1.5,
+            "high": 2.4
+          }
+        }
+      },
+      {
+        "tempo_id": "chronic_months",
+        "label_es": "Crónico (>2–3 meses)",
+        "hint_es": "Síntomas persistentes de meses (insuficiencia cardíaca crónica, trastorno depresivo persistente).",
+        "disease_sslr": {
+          "convulsive_status_epilepticus": {
+            "low": 0.08,
+            "high": 0.25
+          },
+          "community_acquired_pneumonia": {
+            "low": 0.15,
+            "high": 0.35
+          },
+          "heart_failure_reduced_ef": {
+            "low": 1.45,
+            "high": 2.3
+          },
+          "invasive_pulmonary_aspergillosis": {
+            "low": 0.55,
+            "high": 1.05
+          },
+          "major_depressive_disorder": {
+            "low": 1.7,
+            "high": 3.0
+          }
+        }
+      },
+      {
+        "tempo_id": "acute_on_chronic",
+        "label_es": "Crónico reagudizado",
+        "hint_es": "Empeoramiento agudo sobre enfermedad basal crónica (IC descompensada, epilepsia con crisis).",
+        "disease_sslr": {
+          "convulsive_status_epilepticus": {
+            "low": 0.85,
+            "high": 1.3
+          },
+          "community_acquired_pneumonia": {
+            "low": 0.9,
+            "high": 1.35
+          },
+          "heart_failure_reduced_ef": {
+            "low": 1.75,
+            "high": 2.9
+          },
+          "invasive_pulmonary_aspergillosis": {
+            "low": 0.9,
+            "high": 1.4
+          },
+          "major_depressive_disorder": {
+            "low": 1.15,
+            "high": 1.9
+          }
+        }
+      }
+    ],
     "shared_concepts": [
       {
         "concept_id": "concept_hypoxemia",
-        "label_es": "Hipoxemia aguda o progresiva (SpO2 <90–92%)",
+        "label_es": "Hipoxemia aguda o progresiva (SpO2 <90–92% o S/F <438)",
         "kind": "finding",
         "semiology_layer": "objective_vitals",
+        "exam_system": "respiratory",
+        "exam_technique": "vital_measurement",
         "domain": "respiratorio",
         "is_red_flag": true,
         "replaces_native_keys": [
@@ -5712,6 +5890,11 @@
           "community_acquired_pneumonia": "hypoxemia_spo2_lt_92",
           "heart_failure_reduced_ef": "acute_hypoxemia_spo2_lt_90",
           "invasive_pulmonary_aspergillosis": "progressive_hypoxemia"
+        },
+        "target_propagation": {
+          "community_acquired_pneumonia": "bidirectional",
+          "heart_failure_reduced_ef": "bidirectional",
+          "invasive_pulmonary_aspergillosis": "bidirectional"
         }
       },
       {
@@ -5719,6 +5902,8 @@
         "label_es": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
         "kind": "finding",
         "semiology_layer": "objective_vitals",
+        "exam_system": "abcde_general",
+        "exam_technique": "vital_measurement",
         "domain": "infeccioso",
         "is_red_flag": true,
         "replaces_native_keys": [
@@ -5727,9 +5912,258 @@
         "disease_targets": {
           "invasive_pulmonary_aspergillosis": "fever_refractory_antibiotics",
           "community_acquired_pneumonia": "fever_gt_38"
+        },
+        "target_propagation": {
+          "invasive_pulmonary_aspergillosis": "bidirectional",
+          "community_acquired_pneumonia": "present_only"
         }
       }
     ],
+    "exam_system_overrides": {
+      "fever_gt_38": "abcde_general",
+      "hypothermia_lt_36": "abcde_general",
+      "hypotension_sbp_lt_90": "cardiovascular",
+      "tachypnea_ge_30": "respiratory",
+      "focal_crackles_or_consolidation": "respiratory",
+      "pulmonary_crackles": "respiratory",
+      "elevated_jvp_hepatojugular": "cardiovascular",
+      "s3_gallop": "cardiovascular",
+      "peripheral_edema_weight_gain": "perfusion_abdomen_skin",
+      "acute_confusion": "neurological",
+      "continuous_gtc_ge_5min": "neurological",
+      "unresponsive_coma_post_motor": "neurological",
+      "lateral_tongue_biting_cyanosis": "neurological",
+      "airway_hypoxia_autonomic_instability": "abcde_general",
+      "psychotic_features_or_catatonia": "mental_status"
+    },
+    "exam_technique_overrides": {
+      "fever_gt_38": "vital_measurement",
+      "hypothermia_lt_36": "vital_measurement",
+      "hypotension_sbp_lt_90": "vital_measurement",
+      "tachypnea_ge_30": "vital_measurement",
+      "airway_hypoxia_autonomic_instability": "vital_measurement",
+      "focal_crackles_or_consolidation": "auscultation",
+      "pulmonary_crackles": "auscultation",
+      "s3_gallop": "auscultation",
+      "elevated_jvp_hepatojugular": "bedside_maneuver",
+      "peripheral_edema_weight_gain": "palpation",
+      "acute_confusion": "neuro_focal",
+      "continuous_gtc_ge_5min": "inspection",
+      "unresponsive_coma_post_motor": "neuro_focal",
+      "lateral_tongue_biting_cyanosis": "inspection",
+      "psychotic_features_or_catatonia": "mental_status_exam"
+    },
+    "colloquial_synonyms_es": {
+      "concept_hypoxemia": [
+        "desaturacion",
+        "baja saturacion",
+        "spo2",
+        "falta de oxigeno",
+        "cianosis"
+      ],
+      "concept_fever_refractory": [
+        "fiebre persistente",
+        "fiebre neutropenica",
+        "no responde a antibioticos"
+      ],
+      "fever_gt_38": [
+        "temperatura",
+        "febril",
+        "hipertermia",
+        "chuchos"
+      ],
+      "hypothermia_lt_36": [
+        "frio",
+        "temperatura baja",
+        "sepsis fria"
+      ],
+      "tachypnea_ge_30": [
+        "respiracion rapida",
+        "fr",
+        "polipnea",
+        "agitacion respiratoria"
+      ],
+      "hypotension_sbp_lt_90": [
+        "presion baja",
+        "shock",
+        "ta baja",
+        "hipotenso"
+      ],
+      "focal_crackles_or_consolidation": [
+        "rales",
+        "crepitantes",
+        "soplo tubario",
+        "matidez",
+        "egofonia",
+        "condensacion"
+      ],
+      "pulmonary_crackles": [
+        "rales bilaterales",
+        "crepitantes bibasales",
+        "encharcado",
+        "edema pulmonar"
+      ],
+      "productive_cough_dyspnea": [
+        "flema",
+        "esputo",
+        "catarro purulento",
+        "tos con moco"
+      ],
+      "nonproductive_cough": [
+        "tos seca",
+        "tos irritativa"
+      ],
+      "orthopnea": [
+        "ahogo al acostarse",
+        "duerme con almohadas",
+        "disnea decubito"
+      ],
+      "paroxysmal_nocturnal_dyspnea": [
+        "ahogo nocturno",
+        "dpn",
+        "se despierta ahogado"
+      ],
+      "elevated_jvp_hepatojugular": [
+        "pvy",
+        "yugular",
+        "reflujo hepatoyugular",
+        "ingurgitacion"
+      ],
+      "s3_gallop": [
+        "galope",
+        "tercer ruido",
+        "r3"
+      ],
+      "peripheral_edema_weight_gain": [
+        "tobillos hinchados",
+        "piernas hinchadas",
+        "fovea",
+        "retencion de liquido",
+        "subio de peso"
+      ],
+      "acute_confusion": [
+        "delirium",
+        "desorientado",
+        "obnubilado",
+        "sensorio alterado",
+        "encefalopatia"
+      ],
+      "continuous_gtc_ge_5min": [
+        "convulsion",
+        "ataque epileptico",
+        "sacudidas",
+        "estatus",
+        "crisis tonico clonica"
+      ],
+      "unresponsive_coma_post_motor": [
+        "coma",
+        "no despierta",
+        "postictal",
+        "estatus no convulsivo"
+      ],
+      "lateral_tongue_biting_cyanosis": [
+        "mordedura lengua",
+        "se mordio la lengua"
+      ],
+      "pleuritic_chest_pain": [
+        "puntada de costado",
+        "dolor al respirar",
+        "dolor toracico"
+      ],
+      "hemoptysis": [
+        "tos con sangre",
+        "esputo hemoptoico",
+        "sangrado pulmonar"
+      ],
+      "depressed_mood_2w": [
+        "tristeza",
+        "bajon",
+        "llanto",
+        "animo bajo",
+        "deprimido"
+      ],
+      "anhedonia_2w": [
+        "sin ganas",
+        "apatia",
+        "no disfruta",
+        "perdida de placer"
+      ],
+      "suicidal_ideation_or_plan": [
+        "suicidio",
+        "matarse",
+        "autolesion",
+        "ideas de muerte"
+      ],
+      "sleep_appetite_energy_disturbance": [
+        "insomnio",
+        "fatiga",
+        "cansancio",
+        "sin apetito",
+        "bajo de peso"
+      ],
+      "psychotic_features_or_catatonia": [
+        "delirios",
+        "alucinaciones",
+        "catatonia",
+        "mutismo"
+      ],
+      "nt_probnp": [
+        "bnp",
+        "peptido natriuretico",
+        "probnp"
+      ],
+      "crp_or_procalcitonin": [
+        "pcr",
+        "proteina c reactiva",
+        "procalcitonina"
+      ],
+      "lung_ultrasound_consolidation": [
+        "eco pulmonar",
+        "ecografia torax",
+        "pocus"
+      ],
+      "lung_ultrasound_b_lines": [
+        "lineas b",
+        "eco pulmonar",
+        "pocus"
+      ],
+      "chest_xray_pa_lat": [
+        "rx torax",
+        "placa de torax",
+        "radiografia"
+      ],
+      "transthoracic_echocardiogram": [
+        "ecocardiograma",
+        "fevi",
+        "ecott",
+        "fraccion de eyeccion"
+      ],
+      "hrct_chest": [
+        "tac torax",
+        "tomografia",
+        "signo del halo"
+      ],
+      "bal_galactomannan": [
+        "lba",
+        "lavado broncoalveolar",
+        "galactomanano",
+        "aspergillus"
+      ],
+      "serum_galactomannan": [
+        "galactomanano sangre",
+        "gm serico"
+      ],
+      "phq9_screen": [
+        "phq9",
+        "phq-9",
+        "cuestionario depresion"
+      ],
+      "structured_clinical_interview_dsm_icd": [
+        "entrevista dsm",
+        "tamizaje bipolar",
+        "mdq"
+      ]
+    },
     "modality_bundles": [
       {
         "bundle_id": "bundle_bedside_lung_ultrasound",

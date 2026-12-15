@@ -267,9 +267,14 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 540px;
-  overflow-y: auto;
-  padding-right: 2px;
+}
+
+@media (min-width: 920px) {
+  .concept-list {
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
 }
 
 .concept-item {
@@ -780,5 +785,163 @@ summary {
 .enbs-test-card.bundle-card {
   border-color: #1d4ed8;
   background: #f8fbff;
+}
+
+/* Sprint 1+2 Propedeutics, Vitals Telemetry, ABCDE, Omnibox & Mobile Pulse Bar */
+.sticky-pulse-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: sticky;
+  top: 62px;
+  z-index: 35;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 8px 11px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 920px) {
+  .sticky-pulse-bar {
+    display: none;
+  }
+}
+
+.pulse-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 520px) {
+  .vitals-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.vital-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+}
+
+.vital-field label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.vital-field input, .vital-field select {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 7px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: var(--text);
+  width: 100%;
+}
+
+.telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  margin-bottom: 10px;
+}
+
+.telemetry-strip.critical {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.abcde-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.abcde-btn {
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 8px 9px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  transition: all 0.14s ease;
+}
+
+.abcde-btn.active {
+  background: #dc2626;
+  border-color: #b91c1c;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+.omnibox-results {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.guideline-card {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: #ffffff;
+  margin-bottom: 10px;
+}
+
+.guideline-link {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dashed #93c5fd;
+}
+
+.guideline-link:hover {
+  color: #1e40af;
+  border-bottom-style: solid;
+}
+
+@media (max-width: 919px) {
+  .tri-btn {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  .chip, .btn-sm, .subtab, .stratum-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
 }
 
