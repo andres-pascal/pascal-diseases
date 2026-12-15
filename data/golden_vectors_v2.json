@@ -4923,7 +4923,15 @@
   "gv8_global_explorer_pool": {
     "er_mixed_dyspnea_immunocompetent": {
       "setting": "emergency",
+      "chief_complaint_id": "cc_open_pool",
       "evaluated_pool_size": 4,
+      "semiology_coverage": {
+        "active_antecedents_count": 0,
+        "subjective_count": 1,
+        "objective_vitals_count": 1,
+        "objective_physical_count": 2,
+        "tests_count": 0
+      },
       "active_hypotheses": [
         {
           "disease_id": "heart_failure_reduced_ef",
@@ -4933,11 +4941,23 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "ACTIVE_MATCH",
           "evidence_match_count": 3,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 1,
+            "objective_vitals": 1,
+            "objective_physical_exam": 1,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 2.0241185091481535,
+          "semiology_log_bayes_factor": 2.0241185091481535,
           "evpi_clu": 2.4227697589917474,
           "pretest_probability": {
             "low": 0.25,
             "high": 0.45
+          },
+          "after_semiology_probability": {
+            "low": 0.6951725548237648,
+            "high": 0.8726438258727504
           },
           "posterior_probability": {
             "low": 0.6951725548237648,
@@ -5038,11 +5058,23 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "ACTIVE_MATCH",
           "evidence_match_count": 2,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 1,
+            "objective_physical_exam": 1,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 1.7642038296624727,
+          "semiology_log_bayes_factor": 1.7642038296624727,
           "evpi_clu": 1.3968626813804415,
           "pretest_probability": {
             "low": 0.18,
             "high": 0.35
+          },
+          "after_semiology_probability": {
+            "low": 0.5408989327997744,
+            "high": 0.7736538158233068
           },
           "posterior_probability": {
             "low": 0.5408989327997744,
@@ -5130,9 +5162,21 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 13.94744111674235,
           "pretest_probability": {
+            "low": 0.25,
+            "high": 0.5
+          },
+          "after_semiology_probability": {
             "low": 0.25,
             "high": 0.5
           },
@@ -5190,9 +5234,21 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 3.8824586744575322,
           "pretest_probability": {
+            "low": 0.15,
+            "high": 0.3
+          },
+          "after_semiology_probability": {
             "low": 0.15,
             "high": 0.3
           },
@@ -5260,6 +5316,7 @@
           "concept_id": "acute_confusion",
           "label_es": "Confusión aguda de nueva aparición (ítem C de CURB-65)",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -5276,6 +5333,7 @@
           "concept_id": "concept_fever_refractory",
           "label_es": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "infeccioso",
           "is_bundle": false,
           "diseases_informed": [
@@ -5292,6 +5350,7 @@
           "concept_id": "fever_gt_38",
           "label_es": "Fiebre (>38.0 °C)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -5308,6 +5367,7 @@
           "concept_id": "hypotension_sbp_lt_90",
           "label_es": "Hipotensión arterial (PAS <90 o PAD <=60 mmHg — ítem B de CURB-65)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -5324,6 +5384,7 @@
           "concept_id": "hypothermia_lt_36",
           "label_es": "Hipotermia (<36.0 °C)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -5340,6 +5401,7 @@
           "concept_id": "paroxysmal_nocturnal_dyspnea",
           "label_es": "Disnea paroxística nocturna",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "cardiovascular",
           "is_bundle": false,
           "diseases_informed": [
@@ -5356,6 +5418,7 @@
           "concept_id": "peripheral_edema_weight_gain",
           "label_es": "Edema bimaleolar simétrico con fóvea y aumento rápido de peso (>2 kg en 3 días)",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "cardiovascular",
           "is_bundle": false,
           "diseases_informed": [
@@ -5372,6 +5435,7 @@
           "concept_id": "productive_cough_dyspnea",
           "label_es": "Tos aguda productiva (esputo purulento/herrumbroso)",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -5388,6 +5452,7 @@
           "concept_id": "pulmonary_crackles",
           "label_es": "Estertores crepitantes bilaterales bibasales",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "cardiovascular",
           "is_bundle": false,
           "diseases_informed": [
@@ -5404,6 +5469,7 @@
           "concept_id": "s3_gallop",
           "label_es": "Tercer ruido cardíaco (galope S3)",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "cardiovascular",
           "is_bundle": false,
           "diseases_informed": [
@@ -5420,6 +5486,198 @@
           "concept_id": "tachypnea_ge_30",
           "label_es": "Taquipnea severa (FR >=30 rpm — ítem R de CURB-65)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_subjective": [
+        {
+          "concept_id": "paroxysmal_nocturnal_dyspnea",
+          "label_es": "Disnea paroxística nocturna",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "cardiovascular",
+          "is_bundle": false,
+          "diseases_informed": [
+            "heart_failure_reduced_ef"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "productive_cough_dyspnea",
+          "label_es": "Tos aguda productiva (esputo purulento/herrumbroso)",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_objective": [
+        {
+          "concept_id": "acute_confusion",
+          "label_es": "Confusión aguda de nueva aparición (ítem C de CURB-65)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "concept_fever_refractory",
+          "label_es": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "infeccioso",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "fever_gt_38",
+          "label_es": "Fiebre (>38.0 °C)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "hypotension_sbp_lt_90",
+          "label_es": "Hipotensión arterial (PAS <90 o PAD <=60 mmHg — ítem B de CURB-65)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "hypothermia_lt_36",
+          "label_es": "Hipotermia (<36.0 °C)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "peripheral_edema_weight_gain",
+          "label_es": "Edema bimaleolar simétrico con fóvea y aumento rápido de peso (>2 kg en 3 días)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "cardiovascular",
+          "is_bundle": false,
+          "diseases_informed": [
+            "heart_failure_reduced_ef"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "pulmonary_crackles",
+          "label_es": "Estertores crepitantes bilaterales bibasales",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "cardiovascular",
+          "is_bundle": false,
+          "diseases_informed": [
+            "heart_failure_reduced_ef"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "s3_gallop",
+          "label_es": "Tercer ruido cardíaco (galope S3)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "cardiovascular",
+          "is_bundle": false,
+          "diseases_informed": [
+            "heart_failure_reduced_ef"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "tachypnea_ge_30",
+          "label_es": "Taquipnea severa (FR >=30 rpm — ítem R de CURB-65)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -5438,6 +5696,7 @@
           "concept_id": "nt_probnp",
           "label_es": "NT-proBNP sérico (>=125 pg/mL ambulatorio; >=300 pg/mL agudo)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "laboratorio_y_biomarcadores",
           "is_bundle": false,
           "diseases_informed": [
@@ -5454,6 +5713,7 @@
           "concept_id": "transthoracic_echocardiogram",
           "label_es": "Ecocardiograma transtorácico (FEVI <=40% por método biplano de Simpson)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": false,
           "diseases_informed": [
@@ -5470,6 +5730,7 @@
           "concept_id": "lung_ultrasound_b_lines",
           "label_es": "Ecografía pulmonar bedside (>=3 líneas B en >=2 zonas bilaterales)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": false,
           "diseases_informed": [
@@ -5486,6 +5747,7 @@
           "concept_id": "bundle_bedside_lung_ultrasound",
           "label_es": "Ecografía pulmonar bedside (consolidación y/o líneas B bilaterales)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": true,
           "diseases_informed": [
@@ -5503,6 +5765,7 @@
           "concept_id": "crp_or_procalcitonin",
           "label_es": "PCR cuantitativa sérica (estratos <20 / 20–50 / 50–100 / >100 mg/L)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "laboratorio_y_biomarcadores",
           "is_bundle": false,
           "diseases_informed": [
@@ -5519,6 +5782,7 @@
           "concept_id": "lung_ultrasound_consolidation",
           "label_es": "Ecografía pulmonar bedside (consolidación subpleural con broncograma aéreo dinámico)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": false,
           "diseases_informed": [
@@ -5535,6 +5799,7 @@
           "concept_id": "chest_xray_pa_lat",
           "label_es": "Radiografía de tórax PA y perfil (infiltrado parenquimatoso nuevo)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": false,
           "diseases_informed": [
@@ -5588,12 +5853,20 @@
         "cube_version": "2.0.0-seed",
         "schema_version": "2.0.0",
         "pascal_rx_contract_version": "2.1.0",
-        "output_sha256_prefix": "883007eb0a5a97f1"
+        "output_sha256_prefix": "7115396297f57290"
       }
     },
     "outpatient_depression_phq9_14": {
       "setting": "outpatient",
+      "chief_complaint_id": "cc_open_pool",
       "evaluated_pool_size": 3,
+      "semiology_coverage": {
+        "active_antecedents_count": 0,
+        "subjective_count": 2,
+        "objective_vitals_count": 0,
+        "objective_physical_count": 0,
+        "tests_count": 1
+      },
       "active_hypotheses": [
         {
           "disease_id": "major_depressive_disorder",
@@ -5603,11 +5876,23 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "ACTIVE_MATCH",
           "evidence_match_count": 3,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 1
+          },
           "log_bayes_factor": 0.9243073208012739,
+          "semiology_log_bayes_factor": 2.062925270384766,
           "evpi_clu": 4.140986266697859,
           "pretest_probability": {
             "low": 0.1,
             "high": 0.2
+          },
+          "after_semiology_probability": {
+            "low": 0.41060789737974424,
+            "high": 0.7117266044804583
           },
           "posterior_probability": {
             "low": 0.20549738960262456,
@@ -5696,9 +5981,21 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 4.393352095027892,
           "pretest_probability": {
+            "low": 0.12,
+            "high": 0.25
+          },
+          "after_semiology_probability": {
             "low": 0.12,
             "high": 0.25
           },
@@ -5758,11 +6055,23 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 0.7675925483606625,
           "pretest_probability": {
             "low": 0.06,
             "high": 0.15
+          },
+          "after_semiology_probability": {
+            "low": 0.06000000000000001,
+            "high": 0.14999999999999997
           },
           "posterior_probability": {
             "low": 0.06000000000000001,
@@ -5817,6 +6126,7 @@
           "concept_id": "anhedonia_2w",
           "label_es": "Anhedonia (pérdida marcada de interés o placer en casi todas las actividades)",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "psiquiatrico",
           "is_bundle": false,
           "diseases_informed": [
@@ -5833,6 +6143,7 @@
           "concept_id": "psychotic_features_or_catatonia",
           "label_es": "Síntomas psicóticos (delirios de culpa/ruina) o catatonía",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "psiquiatrico",
           "is_bundle": false,
           "diseases_informed": [
@@ -5849,6 +6160,7 @@
           "concept_id": "sleep_appetite_energy_disturbance",
           "label_es": "Síntomas neurovegetativos (insomnio/hipersomnia, cambio ponderal >5%, fatiga)",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "psiquiatrico",
           "is_bundle": false,
           "diseases_informed": [
@@ -5862,11 +6174,67 @@
           "is_actionable": true
         }
       ],
+      "recommended_pool_subjective": [
+        {
+          "concept_id": "anhedonia_2w",
+          "label_es": "Anhedonia (pérdida marcada de interés o placer en casi todas las actividades)",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "psiquiatrico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "major_depressive_disorder"
+          ],
+          "joint_evsi_clu": 0.3848033053664546,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": 0.37480330536645456,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        },
+        {
+          "concept_id": "sleep_appetite_energy_disturbance",
+          "label_es": "Síntomas neurovegetativos (insomnio/hipersomnia, cambio ponderal >5%, fatiga)",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "psiquiatrico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "major_depressive_disorder"
+          ],
+          "joint_evsi_clu": 0.07929011721701179,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": 0.0692901172170118,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        }
+      ],
+      "recommended_pool_objective": [
+        {
+          "concept_id": "psychotic_features_or_catatonia",
+          "label_es": "Síntomas psicóticos (delirios de culpa/ruina) o catatonía",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "psiquiatrico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "major_depressive_disorder"
+          ],
+          "joint_evsi_clu": 0.17786033311230076,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": 0.16786033311230075,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        }
+      ],
       "recommended_pool_tests": [
         {
           "concept_id": "structured_clinical_interview_dsm_icd",
           "label_es": "Entrevista clínica semiestructurada (criterios DSM-5-TR / CIE-11 + tamizaje bipolar MDQ/HCL)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "escalas_y_neurofisiologia",
           "is_bundle": false,
           "diseases_informed": [
@@ -5901,12 +6269,20 @@
         "cube_version": "2.0.0-seed",
         "schema_version": "2.0.0",
         "pascal_rx_contract_version": "2.1.0",
-        "output_sha256_prefix": "cf0873f743931396"
+        "output_sha256_prefix": "6b62cf1e02ca658c"
       }
     },
     "er_active_seizure_stat_lane": {
       "setting": "emergency",
+      "chief_complaint_id": "cc_open_pool",
       "evaluated_pool_size": 4,
+      "semiology_coverage": {
+        "active_antecedents_count": 0,
+        "subjective_count": 0,
+        "objective_vitals_count": 0,
+        "objective_physical_count": 1,
+        "tests_count": 0
+      },
       "active_hypotheses": [
         {
           "disease_id": "convulsive_status_epilepticus",
@@ -5916,11 +6292,23 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "ACTIVE_MATCH",
           "evidence_match_count": 1,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 1,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 2.0601364110075546,
+          "semiology_log_bayes_factor": 2.0601364110075546,
           "evpi_clu": 3.977947165931874,
           "pretest_probability": {
             "low": 0.25,
             "high": 0.5
+          },
+          "after_semiology_probability": {
+            "low": 0.705734948396249,
+            "high": 0.89537889646829
           },
           "posterior_probability": {
             "low": 0.705734948396249,
@@ -5995,11 +6383,23 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 7.883156030192957,
           "pretest_probability": {
             "low": 0.25,
             "high": 0.45
+          },
+          "after_semiology_probability": {
+            "low": 0.25,
+            "high": 0.44999999999999996
           },
           "posterior_probability": {
             "low": 0.25,
@@ -6057,10 +6457,22 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 3.1254636299459517,
           "pretest_probability": {
             "low": 0.18,
+            "high": 0.35
+          },
+          "after_semiology_probability": {
+            "low": 0.17999999999999997,
             "high": 0.35
           },
           "posterior_probability": {
@@ -6117,9 +6529,21 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 3.8824586744575322,
           "pretest_probability": {
+            "low": 0.15,
+            "high": 0.3
+          },
+          "after_semiology_probability": {
             "low": 0.15,
             "high": 0.3
           },
@@ -6187,6 +6611,7 @@
           "concept_id": "airway_hypoxia_autonomic_instability",
           "label_es": "Compromiso de vía aérea, hipoxemia, hipertensión/taquicardia inicial o hipertermia",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "neurologico",
           "is_bundle": false,
           "diseases_informed": [
@@ -6203,6 +6628,7 @@
           "concept_id": "lateral_tongue_biting_cyanosis",
           "label_es": "Mordedura lateral de lengua y cianosis ictal",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "neurologico",
           "is_bundle": false,
           "diseases_informed": [
@@ -6219,6 +6645,61 @@
           "concept_id": "unresponsive_coma_post_motor",
           "label_es": "Coma persistente >20–30 min tras cese de sacudidas motoras (sospecha de estatus no convulsivo)",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_subjective": [],
+      "recommended_pool_objective": [
+        {
+          "concept_id": "airway_hypoxia_autonomic_instability",
+          "label_es": "Compromiso de vía aérea, hipoxemia, hipertensión/taquicardia inicial o hipertermia",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "lateral_tongue_biting_cyanosis",
+          "label_es": "Mordedura lateral de lengua y cianosis ictal",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "unresponsive_coma_post_motor",
+          "label_es": "Coma persistente >20–30 min tras cese de sacudidas motoras (sospecha de estatus no convulsivo)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "neurologico",
           "is_bundle": false,
           "diseases_informed": [
@@ -6237,6 +6718,7 @@
           "concept_id": "continuous_or_stat_eeg",
           "label_es": "Electroencefalograma (EEG) urgente o continuo",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "escalas_y_neurofisiologia",
           "is_bundle": false,
           "diseases_informed": [
@@ -6290,12 +6772,20 @@
         "cube_version": "2.0.0-seed",
         "schema_version": "2.0.0",
         "pascal_rx_contract_version": "2.1.0",
-        "output_sha256_prefix": "33adb332950ecf6d"
+        "output_sha256_prefix": "0449ae1f610cb4a9"
       }
     },
     "ward_febrile_ic_hrct_pos": {
       "setting": "ward",
+      "chief_complaint_id": "cc_fever_infection",
       "evaluated_pool_size": 5,
+      "semiology_coverage": {
+        "active_antecedents_count": 0,
+        "subjective_count": 0,
+        "objective_vitals_count": 1,
+        "objective_physical_count": 0,
+        "tests_count": 1
+      },
       "active_hypotheses": [
         {
           "disease_id": "invasive_pulmonary_aspergillosis",
@@ -6305,11 +6795,23 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "ACTIVE_MATCH",
           "evidence_match_count": 2,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 1,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 1
+          },
           "log_bayes_factor": 1.770896742402531,
+          "semiology_log_bayes_factor": 0.5248680662494128,
           "evpi_clu": 13.246193955517091,
           "pretest_probability": {
             "low": 0.08,
             "high": 0.18
+          },
+          "after_semiology_probability": {
+            "low": 0.11928764515285772,
+            "high": 0.28704791141617453
           },
           "posterior_probability": {
             "low": 0.2980943590868623,
@@ -6396,11 +6898,23 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "ACTIVE_MATCH",
           "evidence_match_count": 1,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 1,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.5401543384753443,
+          "semiology_log_bayes_factor": 0.5401543384753443,
           "evpi_clu": 2.214846807613354,
           "pretest_probability": {
             "low": 0.25,
             "high": 0.45
+          },
+          "after_semiology_probability": {
+            "low": 0.3597288686296684,
+            "high": 0.5884513017769755
           },
           "posterior_probability": {
             "low": 0.3597288686296684,
@@ -6473,9 +6987,21 @@
           "diagnostic_paradigm": "bayesian_probabilistic",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 8.117142559585798,
           "pretest_probability": {
+            "low": 0.2,
+            "high": 0.4
+          },
+          "after_semiology_probability": {
             "low": 0.2,
             "high": 0.4
           },
@@ -6535,9 +7061,21 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 10.603099197225987,
           "pretest_probability": {
+            "low": 0.15,
+            "high": 0.35
+          },
+          "after_semiology_probability": {
             "low": 0.15,
             "high": 0.35
           },
@@ -6595,9 +7133,21 @@
           "diagnostic_paradigm": "criteria_driven",
           "pool_status": "UNEXPLORED_BACKGROUND",
           "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
           "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
           "evpi_clu": 2.811745340817851,
           "pretest_probability": {
+            "low": 0.12,
+            "high": 0.25
+          },
+          "after_semiology_probability": {
             "low": 0.12,
             "high": 0.25
           },
@@ -6665,6 +7215,7 @@
           "concept_id": "concept_hypoxemia",
           "label_es": "Hipoxemia aguda o progresiva (SpO2 <90–92%)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6682,6 +7233,7 @@
           "concept_id": "pleuritic_chest_pain",
           "label_es": "Dolor torácico pleurítico focal",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "infeccioso",
           "is_bundle": false,
           "diseases_informed": [
@@ -6698,6 +7250,7 @@
           "concept_id": "hemoptysis",
           "label_es": "Hemoptisis (desde estrías hasta masiva)",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "infeccioso",
           "is_bundle": false,
           "diseases_informed": [
@@ -6714,6 +7267,7 @@
           "concept_id": "nonproductive_cough",
           "label_es": "Tos seca o escasamente productiva",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "infeccioso",
           "is_bundle": false,
           "diseases_informed": [
@@ -6730,6 +7284,7 @@
           "concept_id": "acute_confusion",
           "label_es": "Confusión aguda de nueva aparición (ítem C de CURB-65)",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6746,6 +7301,7 @@
           "concept_id": "focal_crackles_or_consolidation",
           "label_es": "Crepitantes focales, egofonía o matidez a la percusión",
           "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6762,6 +7318,7 @@
           "concept_id": "hypotension_sbp_lt_90",
           "label_es": "Hipotensión arterial (PAS <90 o PAD <=60 mmHg — ítem B de CURB-65)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6778,6 +7335,7 @@
           "concept_id": "hypothermia_lt_36",
           "label_es": "Hipotermia (<36.0 °C)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6794,6 +7352,7 @@
           "concept_id": "productive_cough_dyspnea",
           "label_es": "Tos aguda productiva (esputo purulento/herrumbroso)",
           "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6810,6 +7369,182 @@
           "concept_id": "tachypnea_ge_30",
           "label_es": "Taquipnea severa (FR >=30 rpm — ítem R de CURB-65)",
           "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": -0.01625611210336915,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_subjective": [
+        {
+          "concept_id": "pleuritic_chest_pain",
+          "label_es": "Dolor torácico pleurítico focal",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "infeccioso",
+          "is_bundle": false,
+          "diseases_informed": [
+            "invasive_pulmonary_aspergillosis"
+          ],
+          "joint_evsi_clu": 0.3659406805270875,
+          "shared_burden_clu": 0.010043564366729416,
+          "joint_enbs_clu": 0.3558971161603581,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        },
+        {
+          "concept_id": "hemoptysis",
+          "label_es": "Hemoptisis (desde estrías hasta masiva)",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "infeccioso",
+          "is_bundle": false,
+          "diseases_informed": [
+            "invasive_pulmonary_aspergillosis"
+          ],
+          "joint_evsi_clu": 0.22466822767786326,
+          "shared_burden_clu": 0.010026746217580698,
+          "joint_enbs_clu": 0.21464148146028256,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        },
+        {
+          "concept_id": "nonproductive_cough",
+          "label_es": "Tos seca o escasamente productiva",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "infeccioso",
+          "is_bundle": false,
+          "diseases_informed": [
+            "invasive_pulmonary_aspergillosis"
+          ],
+          "joint_evsi_clu": 0.15722890420144015,
+          "shared_burden_clu": 0.010018717726690649,
+          "joint_enbs_clu": 0.14721018647474948,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        },
+        {
+          "concept_id": "productive_cough_dyspnea",
+          "label_es": "Tos aguda productiva (esputo purulento/herrumbroso)",
+          "kind": "finding",
+          "semiology_layer": "subjective_anamnesis",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": -0.01625611210336915,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_objective": [
+        {
+          "concept_id": "concept_hypoxemia",
+          "label_es": "Hipoxemia aguda o progresiva (SpO2 <90–92%)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia",
+            "invasive_pulmonary_aspergillosis"
+          ],
+          "joint_evsi_clu": 0.4284163156762909,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": 0.41216020357292177,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        },
+        {
+          "concept_id": "acute_confusion",
+          "label_es": "Confusión aguda de nueva aparición (ítem C de CURB-65)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": -0.01625611210336915,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "focal_crackles_or_consolidation",
+          "label_es": "Crepitantes focales, egofonía o matidez a la percusión",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": -0.01625611210336915,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "hypotension_sbp_lt_90",
+          "label_es": "Hipotensión arterial (PAS <90 o PAD <=60 mmHg — ítem B de CURB-65)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": -0.01625611210336915,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "hypothermia_lt_36",
+          "label_es": "Hipotermia (<36.0 °C)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "respiratorio",
+          "is_bundle": false,
+          "diseases_informed": [
+            "community_acquired_pneumonia"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01625611210336915,
+          "joint_enbs_clu": -0.01625611210336915,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "tachypnea_ge_30",
+          "label_es": "Taquipnea severa (FR >=30 rpm — ítem R de CURB-65)",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
           "domain": "respiratorio",
           "is_bundle": false,
           "diseases_informed": [
@@ -6828,6 +7563,7 @@
           "concept_id": "serum_galactomannan",
           "label_es": "Galactomanano sérico (índice >=1.0 o >=0.7 en dos muestras)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "laboratorio_y_biomarcadores",
           "is_bundle": false,
           "diseases_informed": [
@@ -6844,6 +7580,7 @@
           "concept_id": "bal_aspergillus_pcr",
           "label_es": "PCR cuantitativa de Aspergillus spp. en LBA",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "laboratorio_y_biomarcadores",
           "is_bundle": false,
           "diseases_informed": [
@@ -6860,6 +7597,7 @@
           "concept_id": "bal_galactomannan",
           "label_es": "Galactomanano en lavado broncoalveolar (LBA, índice >=1.0)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "laboratorio_y_biomarcadores",
           "is_bundle": false,
           "diseases_informed": [
@@ -6876,6 +7614,7 @@
           "concept_id": "lung_ultrasound_consolidation",
           "label_es": "Ecografía pulmonar bedside (consolidación subpleural con broncograma aéreo dinámico)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": false,
           "diseases_informed": [
@@ -6892,6 +7631,7 @@
           "concept_id": "chest_xray_pa_lat",
           "label_es": "Radiografía de tórax PA y perfil (infiltrado parenquimatoso nuevo)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "imagenes",
           "is_bundle": false,
           "diseases_informed": [
@@ -6908,6 +7648,7 @@
           "concept_id": "crp_or_procalcitonin",
           "label_es": "PCR cuantitativa sérica (estratos <20 / 20–50 / 50–100 / >100 mg/L)",
           "kind": "test",
+          "semiology_layer": "diagnostic_test",
           "domain": "laboratorio_y_biomarcadores",
           "is_bundle": false,
           "diseases_informed": [
@@ -6960,7 +7701,510 @@
         "cube_version": "2.0.0-seed",
         "schema_version": "2.0.0",
         "pascal_rx_contract_version": "2.1.0",
-        "output_sha256_prefix": "9a6852f0e8b25bd7"
+        "output_sha256_prefix": "2de6fcc413e679fc"
+      }
+    },
+    "er_dyspnea_cc_with_seizure_no_tunnel_vision": {
+      "setting": "emergency",
+      "chief_complaint_id": "cc_dyspnea_respiratory",
+      "evaluated_pool_size": 4,
+      "semiology_coverage": {
+        "active_antecedents_count": 0,
+        "subjective_count": 0,
+        "objective_vitals_count": 0,
+        "objective_physical_count": 1,
+        "tests_count": 0
+      },
+      "active_hypotheses": [
+        {
+          "disease_id": "convulsive_status_epilepticus",
+          "name_es": "Estatus Epiléptico Convulsivo en Adultos",
+          "icd11_code": "8A62",
+          "chapter_code": "08",
+          "diagnostic_paradigm": "criteria_driven",
+          "pool_status": "ACTIVE_MATCH",
+          "evidence_match_count": 1,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 1,
+            "diagnostic_test": 0
+          },
+          "log_bayes_factor": 2.0601364110075546,
+          "semiology_log_bayes_factor": 2.0601364110075546,
+          "evpi_clu": 3.977947165931874,
+          "pretest_probability": {
+            "low": 0.25,
+            "high": 0.5
+          },
+          "after_semiology_probability": {
+            "low": 0.705734948396249,
+            "high": 0.89537889646829
+          },
+          "posterior_probability": {
+            "low": 0.705734948396249,
+            "high": 0.89537889646829
+          },
+          "posterior_mid": 0.8191842197303694,
+          "decision": "RULED_IN_TREAT",
+          "reason_code": "CLU_MIN_PASCALIAN_LOSS",
+          "pascal_badge": {
+            "level_id": "PASCAL_CONFIRMADO",
+            "title_es": "Pascal · Confirmado",
+            "subtitle_es": "Hipótesis sustentada — pasar a esquema terapéutico",
+            "action_summary_es": "Diagnóstico sustentado [URGENTE] [70.6%-89.5%] (> 80.1%): pasar a líneas terapéuticas y Concomitant Pascal.",
+            "bandana_color": "clinical_blue",
+            "color_hex": "#1D4ED8",
+            "bg_tint_hex": "#EFF6FF",
+            "posture_id": "pointer_firm",
+            "asset_key": "pascal_clinical_blue",
+            "probability_interval_pct": {
+              "low": 70.6,
+              "high": 89.5
+            },
+            "threshold_markers_pct": {
+              "test": 8.3,
+              "emp": 8.3,
+              "conf": 80.1
+            },
+            "certainty_width_pct": 18.9,
+            "active_red_flags": [
+              "continuous_gtc_ge_5min"
+            ],
+            "has_red_flag_alert": true,
+            "is_urgent_confirmed": true,
+            "is_zero_evidence": false,
+            "missing_definitional_items": []
+          },
+          "clu_cuts": {
+            "regime": "HYPERACUTE_DIRECT_EMPIRIC",
+            "p_star": 0.3283582089552239,
+            "t_test": 0.08259141494435611,
+            "t_emp": 0.08259141494435611,
+            "t_conf": 0.8009875764340484,
+            "l_delay_clu": 38.90991225435243,
+            "anchor_test_id": "continuous_or_stat_eeg"
+          },
+          "applied_evidence": [
+            {
+              "source_kind": "finding",
+              "id": "continuous_gtc_ge_5min",
+              "state": "present",
+              "independence_group": "ictal_semiology",
+              "r_g": 0.55,
+              "beta_skj": 0.7,
+              "weight_euler": 1.0,
+              "lr_used": {
+                "low": 12.0,
+                "high": 30.0
+              }
+            }
+          ],
+          "subsumed_evidence": [],
+          "applied_spectrum_overrides": []
+        }
+      ],
+      "ruled_out_hypotheses": [],
+      "background_hypotheses": [
+        {
+          "disease_id": "heart_failure_reduced_ef",
+          "name_es": "Insuficiencia Cardíaca con Fracción de Eyección Reducida (IC-FEr)",
+          "icd11_code": "BD10",
+          "chapter_code": "11",
+          "diagnostic_paradigm": "bayesian_probabilistic",
+          "pool_status": "UNEXPLORED_BACKGROUND",
+          "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
+          "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
+          "evpi_clu": 7.883156030192957,
+          "pretest_probability": {
+            "low": 0.25,
+            "high": 0.45
+          },
+          "after_semiology_probability": {
+            "low": 0.25,
+            "high": 0.44999999999999996
+          },
+          "posterior_probability": {
+            "low": 0.25,
+            "high": 0.44999999999999996
+          },
+          "posterior_mid": 0.3430703308172536,
+          "decision": "TEST_TO_VALIDATE",
+          "reason_code": "ZERO_EVIDENCE_INITIAL_WORKUP",
+          "pascal_badge": {
+            "level_id": "PASCAL_RASTREADOR",
+            "title_es": "Pascal · Rastreador",
+            "subtitle_es": "Hipótesis abierta — validar con próximo estudio",
+            "action_summary_es": "Ingresá signos o estudios iniciales (próximo paso sugerido: Ecografía pulmonar bedside (>=3 líneas B en >=2 zonas bilaterales)).",
+            "bandana_color": "amber",
+            "color_hex": "#D97706",
+            "bg_tint_hex": "#FFFBEB",
+            "posture_id": "tracking_alert",
+            "asset_key": "pascal_clinical_amber",
+            "probability_interval_pct": {
+              "low": 25.0,
+              "high": 45.0
+            },
+            "threshold_markers_pct": {
+              "test": 3.9,
+              "emp": 22.2,
+              "conf": 80.4
+            },
+            "certainty_width_pct": 20.0,
+            "active_red_flags": [],
+            "has_red_flag_alert": false,
+            "is_urgent_confirmed": false,
+            "is_zero_evidence": true,
+            "missing_definitional_items": [
+              "lvef_le_40"
+            ]
+          },
+          "clu_cuts": {
+            "regime": "FULL_4_ZONES",
+            "p_star": 0.2857142857142857,
+            "t_test": 0.03862487748581096,
+            "t_emp": 0.2220142118812145,
+            "t_conf": 0.8039889186721604,
+            "l_delay_clu": 6.401164168003396,
+            "anchor_test_id": "transthoracic_echocardiogram"
+          },
+          "applied_evidence": [],
+          "subsumed_evidence": [],
+          "applied_spectrum_overrides": []
+        },
+        {
+          "disease_id": "community_acquired_pneumonia",
+          "name_es": "Neumonía Adquirida en la Comunidad (NAC) en Adultos",
+          "icd11_code": "CA40.0",
+          "chapter_code": "12",
+          "diagnostic_paradigm": "bayesian_probabilistic",
+          "pool_status": "UNEXPLORED_BACKGROUND",
+          "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
+          "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
+          "evpi_clu": 3.1254636299459517,
+          "pretest_probability": {
+            "low": 0.18,
+            "high": 0.35
+          },
+          "after_semiology_probability": {
+            "low": 0.17999999999999997,
+            "high": 0.35
+          },
+          "posterior_probability": {
+            "low": 0.17999999999999997,
+            "high": 0.35
+          },
+          "posterior_mid": 0.2558419928700115,
+          "decision": "TEST_TO_VALIDATE",
+          "reason_code": "ZERO_EVIDENCE_INITIAL_WORKUP",
+          "pascal_badge": {
+            "level_id": "PASCAL_RASTREADOR",
+            "title_es": "Pascal · Rastreador",
+            "subtitle_es": "Hipótesis abierta — validar con próximo estudio",
+            "action_summary_es": "Ingresá signos o estudios iniciales (próximo paso sugerido: Ecografía pulmonar bedside (consolidación subpleural con broncograma aéreo dinámico)).",
+            "bandana_color": "amber",
+            "color_hex": "#D97706",
+            "bg_tint_hex": "#FFFBEB",
+            "posture_id": "tracking_alert",
+            "asset_key": "pascal_clinical_amber",
+            "probability_interval_pct": {
+              "low": 18.0,
+              "high": 35.0
+            },
+            "threshold_markers_pct": {
+              "test": 2.8,
+              "emp": null,
+              "conf": 64.0
+            },
+            "certainty_width_pct": 17.0,
+            "active_red_flags": [],
+            "has_red_flag_alert": false,
+            "is_urgent_confirmed": false,
+            "is_zero_evidence": true,
+            "missing_definitional_items": []
+          },
+          "clu_cuts": {
+            "regime": "NON_TIME_CRITICAL_3_ZONES",
+            "p_star": 0.17355371900826447,
+            "t_test": 0.028056131572052532,
+            "t_emp": null,
+            "t_conf": 0.6401639522915309,
+            "l_delay_clu": 0.07485955061657945,
+            "anchor_test_id": "lung_ultrasound_consolidation"
+          },
+          "applied_evidence": [],
+          "subsumed_evidence": [],
+          "applied_spectrum_overrides": []
+        },
+        {
+          "disease_id": "major_depressive_disorder",
+          "name_es": "Trastorno Depresivo Mayor",
+          "icd11_code": "6A70",
+          "chapter_code": "06",
+          "diagnostic_paradigm": "criteria_driven",
+          "pool_status": "UNEXPLORED_BACKGROUND",
+          "evidence_match_count": 0,
+          "evidence_by_layer": {
+            "antecedents_overrides": 0,
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0
+          },
+          "log_bayes_factor": 0.0,
+          "semiology_log_bayes_factor": 0.0,
+          "evpi_clu": 3.8824586744575322,
+          "pretest_probability": {
+            "low": 0.15,
+            "high": 0.3
+          },
+          "after_semiology_probability": {
+            "low": 0.15,
+            "high": 0.3
+          },
+          "posterior_probability": {
+            "low": 0.15,
+            "high": 0.3
+          },
+          "posterior_mid": 0.21569214858097402,
+          "decision": "TEST_TO_VALIDATE",
+          "reason_code": "ZERO_EVIDENCE_INITIAL_WORKUP",
+          "pascal_badge": {
+            "level_id": "PASCAL_RASTREADOR",
+            "title_es": "Pascal · Rastreador",
+            "subtitle_es": "Hipótesis abierta — validar con próximo estudio",
+            "action_summary_es": "Ingresá signos o estudios iniciales (próximo paso sugerido: Cuestionario PHQ-9 (punto de corte >=10)).",
+            "bandana_color": "amber",
+            "color_hex": "#D97706",
+            "bg_tint_hex": "#FFFBEB",
+            "posture_id": "tracking_alert",
+            "asset_key": "pascal_clinical_amber",
+            "probability_interval_pct": {
+              "low": 15.0,
+              "high": 30.0
+            },
+            "threshold_markers_pct": {
+              "test": 4.3,
+              "emp": null,
+              "conf": 81.3
+            },
+            "certainty_width_pct": 15.0,
+            "active_red_flags": [],
+            "has_red_flag_alert": false,
+            "is_urgent_confirmed": false,
+            "is_zero_evidence": true,
+            "missing_definitional_items": [
+              "duration_2w_and_impairment",
+              "no_prior_mania_or_organic"
+            ]
+          },
+          "clu_cuts": {
+            "regime": "NON_TIME_CRITICAL_3_ZONES",
+            "p_star": 0.3076923076923077,
+            "t_test": 0.04263179937688343,
+            "t_emp": null,
+            "t_conf": 0.8128552460975978,
+            "l_delay_clu": 0.0,
+            "anchor_test_id": "structured_clinical_interview_dsm_icd"
+          },
+          "applied_evidence": [],
+          "subsumed_evidence": [],
+          "applied_spectrum_overrides": []
+        }
+      ],
+      "coexistence_alerts": [
+        {
+          "diseases": [
+            "community_acquired_pneumonia",
+            "heart_failure_reduced_ef"
+          ],
+          "clinical_note_es": "Coexistencia frecuente en adultos mayores: una NAC puede descompensar una IC-FEr subyacente; evaluar ambos diagnósticos en paralelo sin forzar exclusión mutua."
+        }
+      ],
+      "recommended_pool_findings": [
+        {
+          "concept_id": "airway_hypoxia_autonomic_instability",
+          "label_es": "Compromiso de vía aérea, hipoxemia, hipertensión/taquicardia inicial o hipertermia",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "lateral_tongue_biting_cyanosis",
+          "label_es": "Mordedura lateral de lengua y cianosis ictal",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "unresponsive_coma_post_motor",
+          "label_es": "Coma persistente >20–30 min tras cese de sacudidas motoras (sospecha de estatus no convulsivo)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_subjective": [],
+      "recommended_pool_objective": [
+        {
+          "concept_id": "airway_hypoxia_autonomic_instability",
+          "label_es": "Compromiso de vía aérea, hipoxemia, hipertensión/taquicardia inicial o hipertermia",
+          "kind": "finding",
+          "semiology_layer": "objective_vitals",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "lateral_tongue_biting_cyanosis",
+          "label_es": "Mordedura lateral de lengua y cianosis ictal",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        },
+        {
+          "concept_id": "unresponsive_coma_post_motor",
+          "label_es": "Coma persistente >20–30 min tras cese de sacudidas motoras (sospecha de estatus no convulsivo)",
+          "kind": "finding",
+          "semiology_layer": "objective_physical_exam",
+          "domain": "neurologico",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 0.0,
+          "shared_burden_clu": 0.01,
+          "joint_enbs_clu": -0.01,
+          "turnaround_hours": 0.02,
+          "invasiveness": "non_invasive",
+          "is_actionable": false
+        }
+      ],
+      "recommended_pool_tests": [
+        {
+          "concept_id": "continuous_or_stat_eeg",
+          "label_es": "Electroencefalograma (EEG) urgente o continuo",
+          "kind": "test",
+          "semiology_layer": "diagnostic_test",
+          "domain": "escalas_y_neurofisiologia",
+          "is_bundle": false,
+          "diseases_informed": [
+            "convulsive_status_epilepticus"
+          ],
+          "joint_evsi_clu": 1.0962930225029013,
+          "shared_burden_clu": 0.16522629197920696,
+          "joint_enbs_clu": 0.9310667305236943,
+          "turnaround_hours": 1.0,
+          "invasiveness": "non_invasive",
+          "is_actionable": true
+        }
+      ],
+      "mandatory_stat_actions": [
+        {
+          "id": "bedside_capillary_glucose",
+          "name": "Glucemia capilar inmediata (minuto 0–2)",
+          "category": "mimic_ruleout",
+          "reason_es": "OBLIGATORIO minuto 0: si <70 mg/dL administrar Tiamina 100 mg IV + Dextrosa 50% IV (hipoglucemia es refractaria a anticonvulsivantes).",
+          "turnaround_hours": 0.03,
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "head_ct_stat",
+          "name": "TC de encéfalo sin contraste urgente (tras estabilización)",
+          "category": "mimic_ruleout",
+          "reason_es": "Descarta hemorragia intracraneal o lesión ocupante de espacio tras control inicial ABC/1L.",
+          "turnaround_hours": 0.5,
+          "feeds_pascal_rx_labs": []
+        },
+        {
+          "id": "stat_electrolytes_aed_levels_labs",
+          "name": "Panel urgente: Na+, Ca2+, Mg2+, albúmina, función renal/hepática, plaquetas y TDM anticonvulsivantes",
+          "category": "rx_safety_baseline",
+          "reason_es": "Detecta hiponatremia/infradosificación y corrige fenitoína/valproato libre en hipoalbuminemia.",
+          "turnaround_hours": 0.75,
+          "feeds_pascal_rx_labs": [
+            "sodium_meq_l",
+            "magnesium_mg_dl",
+            "potassium_meq_l",
+            "albumin_g_dl",
+            "platelets_k",
+            "gfr_ml_min"
+          ]
+        }
+      ],
+      "total_active_evpi_clu": 3.977947165931874,
+      "total_pool_evpi_clu": 18.869025500528316,
+      "audit_envelope": {
+        "engine_version": "2.0.0",
+        "cube_version": "2.0.0-seed",
+        "schema_version": "2.0.0",
+        "pascal_rx_contract_version": "2.1.0",
+        "output_sha256_prefix": "640d54c45b1228b7"
       }
     }
   }

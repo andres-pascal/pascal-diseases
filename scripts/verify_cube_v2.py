@@ -418,6 +418,10 @@ def validate_cube_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None =
             valid_tids = {t["id"] for t in diseases[did].get("hypothesis_validation_tests", [])}
             if target_id not in valid_tids:
                 errors.append(f"explorer_concepts.bundle.{b['bundle_id']}: unknown test '{did}:{target_id}'")
+    for cc in ec.get("chief_complaints", []):
+        for did in cc.get("focus_disease_ids", []):
+            if did not in diseases:
+                errors.append(f"explorer_concepts.chief_complaint.{cc['complaint_id']}: unknown disease '{did}'")
     return errors
 
 
@@ -1672,11 +1676,23 @@ def _infer_test_domain(test: dict[str, Any]) -> str:
     return "laboratorio_y_biomarcadores"
 
 
+def _finding_semiology_layer(finding: dict[str, Any]) -> str:
+    k = finding.get("kind", "sign")
+    if k == "symptom":
+        return "subjective_anamnesis"
+    if k == "vital_sign":
+        return "objective_vitals"
+    return "objective_physical_exam"
+
+
 def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]:
     """
     Auto-compiles a deterministic, unified clinical concept catalog across ALL diseases in the cube.
-    Merges curated shared concepts with every disease's discriminative findings and tests.
-    Scales automatically as new ICD-11 disease files are added to data/diseases/.
+    Classifies every item into its propedeutic semiology_layer:
+      - subjective_anamnesis (symptoms)
+      - objective_vitals (vital signs)
+      - objective_physical_exam (physical exam signs)
+      - diagnostic_test (tests & scores)
     """
     diseases = cube.get("diseases", {})
     ec = cube.get("explorer_concepts") or {}
@@ -1708,12 +1724,16 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
         for did in sc["disease_targets"].keys():
             if did in diseases:
                 settings_union.update(diseases[did].get("pretest_priors_by_setting", {}).keys())
+        default_layer = "objective_physical_exam" if sc["kind"] == "finding" else "diagnostic_test"
         catalog.append({
             "concept_id": sc["concept_id"],
             "label_es": sc["label_es"],
             "kind": sc["kind"],
+            "semiology_layer": sc.get("semiology_layer", default_layer),
             "domain": sc["domain"],
             "is_red_flag": bool(sc.get("is_red_flag", False)),
+            "lr_pos": None,
+            "lr_neg": None,
             "result_mode": "binary",
             "strata": [],
             "turnaround_hours": 0.02 if sc["kind"] == "finding" else 1.0,
@@ -1738,8 +1758,11 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 "concept_id": cid,
                 "label_es": f["name"],
                 "kind": "finding",
+                "semiology_layer": _finding_semiology_layer(f),
                 "domain": f_domain,
                 "is_red_flag": bool(f.get("is_red_flag", False)),
+                "lr_pos": f.get("lr_pos"),
+                "lr_neg": f.get("lr_neg"),
                 "result_mode": "binary",
                 "strata": [],
                 "turnaround_hours": 0.02,
@@ -1766,8 +1789,11 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 "concept_id": cid,
                 "label_es": t["name"],
                 "kind": "test",
+                "semiology_layer": "diagnostic_test",
                 "domain": _infer_test_domain(t),
                 "is_red_flag": False,
+                "lr_pos": t.get("lr_pos"),
+                "lr_neg": t.get("lr_neg"),
                 "result_mode": mode,
                 "strata": strata_summary,
                 "turnaround_hours": float(t.get("turnaround_hours", 1.0)),
@@ -1788,15 +1814,25 @@ def evaluate_explorer_pool(
     patient_modifiers: dict[str, Any] | None = None,
     per_disease_criteria: dict[str, dict[str, str]] | None = None,
     disease_filter_ids: list[str] | None = None,
+    chief_complaint_id: str | None = None,
 ) -> dict[str, Any]:
     """
-    Modo Explorador Global (Open-Pool Differential Engine):
-    Evaluates ALL compatible diseases in the cube from unified clinical signs, symptoms, and tests
-    using the exact PASCAL-Dx v2.0 equations (H-CCLR + 4-Action CLU + Blackwell Credal ENBS).
-    Separates active hypotheses, actively ruled-out hypotheses, and unexplored background pool.
+    Modo Explorador Global Semiológico (Open-Pool Differential Engine):
+    Integrates Antecedents/Terrain -> Chief Complaint -> Subjective Anamnesis ->
+    Objective Vitals & Physical Exam -> Statistically Deployed Tests (EVSI/ENBS)
+    using exact PASCAL-Dx v2.0 equations without tunnel-vision bias.
     """
     if setting not in VALID_CARE_SETTINGS:
         raise ValueError(f"Invalid setting '{setting}'")
+
+    ec = cube.get("explorer_concepts") or {}
+    cc_map = {cc["complaint_id"]: cc for cc in ec.get("chief_complaints", [])}
+    active_cc: dict[str, Any] | None = None
+    if chief_complaint_id and chief_complaint_id != "cc_open_pool":
+        if chief_complaint_id not in cc_map:
+            raise ValueError(f"Unknown chief_complaint_id '{chief_complaint_id}'")
+        active_cc = cc_map[chief_complaint_id]
+    normalized_cc_id = active_cc["complaint_id"] if active_cc else "cc_open_pool"
 
     catalog = build_explorer_concept_catalog(cube)
     cat_by_id = {c["concept_id"]: c for c in catalog}
@@ -1806,7 +1842,7 @@ def evaluate_explorer_pool(
     pdf: dict[str, dict[str, str]] = {}
     pdt: dict[str, dict[str, Any]] = {}
 
-    # 1. Fan-out findings: shared concepts first, then specific concepts (so specific overrides shared if both passed)
+    # 1. Fan-out findings: shared concepts first, then specific concepts
     for cid in sorted(c_findings.keys(), key=lambda k: (0 if len(cat_by_id.get(k, {}).get("disease_targets", {})) > 1 else 1, k)):
         val = c_findings[cid]
         if val in ("unknown", None):
@@ -1826,10 +1862,11 @@ def evaluate_explorer_pool(
         for did, native_id in cat_by_id[cid]["disease_targets"].items():
             pdt.setdefault(did, {})[native_id] = val
 
-    # 3. Evaluate all compatible diseases in the pool
+    # 3. Evaluate all compatible diseases in the pool (+ semiology-only H-CCLR checkpoint)
     diseases = cube["diseases"]
     allowed_set = set(disease_filter_ids) if disease_filter_ids is not None else None
     evals: dict[str, dict[str, Any]] = {}
+    sem_only_evals: dict[str, dict[str, Any]] = {}
     for did in sorted(diseases.keys()):
         if allowed_set is not None and did not in allowed_set:
             continue
@@ -1845,6 +1882,7 @@ def evaluate_explorer_pool(
             (per_disease_criteria or {}).get(did),
             cube_version=cube["cube_version"],
         )
+        sem_only_evals[did] = run_hcclr(d, setting, {}, pdf.get(did, {}), patient_modifiers)
 
     # 4. Partition into active, ruled-out-by-evidence, and background (zero evidence)
     active_hypotheses: list[dict[str, Any]] = []
@@ -1853,6 +1891,23 @@ def evaluate_explorer_pool(
 
     for did, ev in evals.items():
         d = diseases[did]
+        sem_hc = sem_only_evals[did]
+        f_layer_by_id = {f["id"]: _finding_semiology_layer(f) for f in d.get("signs_and_symptoms", [])}
+
+        ev_by_layer = {
+            "antecedents_overrides": len(ev["applied_spectrum_overrides"]),
+            "subjective_anamnesis": 0,
+            "objective_vitals": 0,
+            "objective_physical_exam": 0,
+            "diagnostic_test": 0,
+        }
+        for ae in ev["applied_evidence"]:
+            if ae["source_kind"] == "test":
+                ev_by_layer["diagnostic_test"] += 1
+            else:
+                lay = f_layer_by_id.get(ae["id"], "objective_physical_exam")
+                ev_by_layer[lay] += 1
+
         ev_count = len(ev["applied_evidence"]) + len(ev["subsumed_evidence"])
         has_evidence = (
             ev_count > 0
@@ -1863,6 +1918,7 @@ def evaluate_explorer_pool(
         st = ev["stakes_clu"]
         evpi_clu = min(p_m * st["l_fn_clu"], (1.0 - p_m) * st["l_fp_full_clu"])
         log_bf = math.log(max(1e-12, ev["effective_bayes_factor"]))
+        sem_log_bf = math.log(max(1e-12, sem_hc["effective_bayes_factor"]))
         status = (
             "UNEXPLORED_BACKGROUND"
             if not has_evidence
@@ -1876,9 +1932,12 @@ def evaluate_explorer_pool(
             "diagnostic_paradigm": d["diagnostic_paradigm"],
             "pool_status": status,
             "evidence_match_count": ev_count,
+            "evidence_by_layer": ev_by_layer,
             "log_bayes_factor": log_bf,
+            "semiology_log_bayes_factor": sem_log_bf,
             "evpi_clu": evpi_clu,
             "pretest_probability": ev["pretest_probability"],
+            "after_semiology_probability": sem_hc["posterior_probability"],
             "posterior_probability": ev["posterior_probability"],
             "posterior_mid": p_m,
             "decision": ev["decision"],
@@ -1921,8 +1980,14 @@ def evaluate_explorer_pool(
                         "clinical_note_es": pair["clinical_note_es"],
                     })
 
-    # 6. Pool-Wide Joint ENBS for Next Discriminating Findings & Tests
-    target_ids = [h["disease_id"] for h in active_hypotheses] if active_hypotheses else sorted(evals.keys())
+    # 6. Pool-Wide Joint ENBS for Next Discriminating Subjective, Objective & Test Actions
+    if active_hypotheses:
+        target_ids = [h["disease_id"] for h in active_hypotheses]
+    elif active_cc and active_cc.get("focus_disease_ids"):
+        cc_targets = [did for did in active_cc["focus_disease_ids"] if did in evals]
+        target_ids = cc_targets if cc_targets else sorted(evals.keys())
+    else:
+        target_ids = sorted(evals.keys())
     target_set = set(target_ids)
 
     done_finding_cids = {k for k, v in c_findings.items() if v in ("present", "absent")}
@@ -1949,6 +2014,7 @@ def evaluate_explorer_pool(
                 "concept_id": c["concept_id"],
                 "label_es": c["label_es"],
                 "kind": "finding",
+                "semiology_layer": c["semiology_layer"],
                 "domain": c["domain"],
                 "is_bundle": False,
                 "diseases_informed": covered,
@@ -1961,8 +2027,13 @@ def evaluate_explorer_pool(
             })
     recommended_pool_findings.sort(key=lambda x: (-x["joint_enbs_clu"], x["concept_id"]))
 
+    recommended_pool_subjective = [r for r in recommended_pool_findings if r["semiology_layer"] == "subjective_anamnesis"]
+    recommended_pool_objective = [
+        r for r in recommended_pool_findings
+        if r["semiology_layer"] in ("objective_vitals", "objective_physical_exam")
+    ]
+
     recommended_pool_tests: list[dict[str, Any]] = []
-    ec = cube.get("explorer_concepts") or {}
     for b in ec.get("modality_bundles", []):
         sum_evsi = 0.0
         max_burden = 0.0
@@ -1981,6 +2052,7 @@ def evaluate_explorer_pool(
                 "concept_id": b["bundle_id"],
                 "label_es": b["label_es"],
                 "kind": "test",
+                "semiology_layer": "diagnostic_test",
                 "domain": b["domain"],
                 "is_bundle": True,
                 "diseases_informed": covered,
@@ -2004,6 +2076,7 @@ def evaluate_explorer_pool(
                     "concept_id": c["concept_id"],
                     "label_es": c["label_es"],
                     "kind": "test",
+                    "semiology_layer": "diagnostic_test",
                     "domain": c["domain"],
                     "is_bundle": False,
                     "diseases_informed": [did],
@@ -2015,6 +2088,29 @@ def evaluate_explorer_pool(
                     "is_actionable": match["enbs_2step_clu"] > 0.0,
                 })
     recommended_pool_tests.sort(key=lambda x: (-x["joint_enbs_clu"], x["concept_id"]))
+
+    # Semiology coverage counters across entered data
+    mods = dict(patient_modifiers or {})
+    active_antecedents = sum(
+        1 for k, v in mods.items()
+        if (isinstance(v, bool) and v) or (isinstance(v, str) and v not in ("", "unknown", "immunocompetent"))
+    )
+    subjective_entered = sum(
+        1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "subjective_anamnesis"
+    )
+    vitals_entered = sum(
+        1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "objective_vitals"
+    )
+    physical_entered = sum(
+        1 for cid in done_finding_cids if cat_by_id.get(cid, {}).get("semiology_layer") == "objective_physical_exam"
+    )
+    semiology_coverage = {
+        "active_antecedents_count": active_antecedents,
+        "subjective_count": subjective_entered,
+        "objective_vitals_count": vitals_entered,
+        "objective_physical_count": physical_entered,
+        "tests_count": len(done_test_cids),
+    }
 
     # 7. Unique mandatory STAT actions across active hypotheses
     seen_stat: set[str] = set()
@@ -2033,6 +2129,7 @@ def evaluate_explorer_pool(
         {
             "kind": "explorer_pool_v2",
             "setting": setting,
+            "chief_complaint": normalized_cc_id,
             "active": [(h["disease_id"], h["decision"], fmt6(h["posterior_mid"])) for h in active_hypotheses],
             "ruled_out": [(h["disease_id"], fmt6(h["posterior_mid"])) for h in ruled_out_hypotheses],
             "top_finding": recommended_pool_findings[0]["concept_id"] if recommended_pool_findings else "none",
@@ -2044,12 +2141,16 @@ def evaluate_explorer_pool(
 
     return {
         "setting": setting,
+        "chief_complaint_id": normalized_cc_id,
         "evaluated_pool_size": len(evals),
+        "semiology_coverage": semiology_coverage,
         "active_hypotheses": active_hypotheses,
         "ruled_out_hypotheses": ruled_out_hypotheses,
         "background_hypotheses": background_hypotheses,
         "coexistence_alerts": coexistence_alerts,
         "recommended_pool_findings": recommended_pool_findings,
+        "recommended_pool_subjective": recommended_pool_subjective,
+        "recommended_pool_objective": recommended_pool_objective,
         "recommended_pool_tests": recommended_pool_tests,
         "mandatory_stat_actions": stat_actions,
         "total_active_evpi_clu": total_active_evpi,
@@ -2244,6 +2345,13 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                 "ward",
                 concept_findings={"concept_fever_refractory": "present"},
                 concept_tests={"hrct_chest": "positive"},
+                chief_complaint_id="cc_fever_infection",
+            ),
+            "er_dyspnea_cc_with_seizure_no_tunnel_vision": evaluate_explorer_pool(
+                cube,
+                "emergency",
+                concept_findings={"continuous_gtc_ge_5min": "present"},
+                chief_complaint_id="cc_dyspnea_respiratory",
             ),
         },
     }
@@ -2253,7 +2361,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     ds = cube["diseases"]
     gmap = cube["guidelines_registry"]["guidelines"]
     passed = 0
-    total = 35
+    total = 38
 
     def check(code: str, desc: str, cond: bool) -> None:
         nonlocal passed
@@ -2504,6 +2612,33 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     hf_p = next(h["posterior_mid"] for h in ex_sep["active_hypotheses"] + ex_sep["ruled_out_hypotheses"] if h["disease_id"] == "heart_failure_reduced_ef")
     check("A35", "Global Explorer bedside Lung US (consolidation+ / B-lines-) cleanly separates CAP from HFrEF without false cross-positive",
           cap_p > 0.80 and hf_p < 0.25)
+
+    # A36-A38: Semiology-First Propedeutic Layers, Trajectory & Anti-Tunnel-Vision Axioms
+    valid_layers = {"subjective_anamnesis", "objective_vitals", "objective_physical_exam", "diagnostic_test"}
+    check("A36", "Every explorer concept carries exact propedeutic semiology_layer and VoI partitions subjective vs objective",
+          all(c["semiology_layer"] in valid_layers for c in cat)
+          and all(r["semiology_layer"] == "subjective_anamnesis" for r in ex_dysp["recommended_pool_subjective"])
+          and all(r["semiology_layer"] in ("objective_vitals", "objective_physical_exam") for r in ex_dysp["recommended_pool_objective"])
+          and len(ex_dysp["recommended_pool_subjective"]) + len(ex_dysp["recommended_pool_objective"]) == len(ex_dysp["recommended_pool_findings"]))
+
+    # A37: Semiology-only checkpoint equals posterior when 0 tests, and stays strictly separate once tests are added
+    cap_no_test = next(h for h in ex_dysp["active_hypotheses"] if h["disease_id"] == "community_acquired_pneumonia")
+    cap_with_test = next(h for h in ex_sep["active_hypotheses"] if h["disease_id"] == "community_acquired_pneumonia")
+    check("A37", "Semiology checkpoint matches posterior with 0 tests and isolates pre-test -> semiology -> +tests jump once Lung US is added",
+          cap_no_test["after_semiology_probability"] == cap_no_test["posterior_probability"]
+          and cap_with_test["posterior_probability"]["low"] > cap_with_test["after_semiology_probability"]["low"] + 0.15)
+
+    # A38: Chief complaint focuses initial empty-state questioning without causing tunnel-vision bias on out-of-complaint red flags
+    ex_cc_empty = evaluate_explorer_pool(cube, "emergency", chief_complaint_id="cc_mood_suicidal")
+    ex_cc_tunnel = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"continuous_gtc_ge_5min": "present"},
+        chief_complaint_id="cc_dyspnea_respiratory",
+    )
+    check("A38", "Chief complaint focuses initial semiology without tunnel vision (out-of-complaint seizure still triggers CSE #1)",
+          all(r["diseases_informed"] == ["major_depressive_disorder"] for r in ex_cc_empty["recommended_pool_subjective"])
+          and ex_cc_tunnel["active_hypotheses"][0]["disease_id"] == "convulsive_status_epilepticus"
+          and ex_cc_tunnel["active_hypotheses"][0]["decision"] == "RULED_IN_TREAT")
 
     return passed, total
 

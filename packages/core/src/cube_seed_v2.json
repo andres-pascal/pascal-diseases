@@ -5610,14 +5610,97 @@
     }
   },
   "explorer_concepts": {
-    "concepts_version": "2.0.0-seed",
+    "concepts_version": "2.1.0-seed",
     "last_updated": "2026-12-14",
-    "description_es": "Vocabulario transversal de conceptos clínicos compartidos y paquetes de modalidad para el Modo Explorador Global de PASCAL-Dx v2.0. Los signos y tests específicos de cada enfermedad se indexan automáticamente desde data/diseases/*.json.",
+    "description_es": "Vocabulario clínico semiológico para el Modo Explorador Global de PASCAL-Dx v2.0: motivos de consulta, conceptos transversales (subjetivos/objetivos) y paquetes de modalidad. Los signos, síntomas y tests específicos de cada enfermedad se indexan automáticamente con su capa semiológica desde data/diseases/*.json.",
+    "chief_complaints": [
+      {
+        "complaint_id": "cc_dyspnea_respiratory",
+        "label_es": "Disnea / falta de aire / hipoxemia",
+        "subtitle_es": "Evalúa causas respiratorias y cardiológicas agudas, detectando coexistencia.",
+        "focus_disease_ids": [
+          "community_acquired_pneumonia",
+          "heart_failure_reduced_ef",
+          "invasive_pulmonary_aspergillosis"
+        ],
+        "focus_domains": [
+          "respiratorio",
+          "cardiovascular",
+          "infeccioso",
+          "imagenes",
+          "laboratorio_y_biomarcadores"
+        ]
+      },
+      {
+        "complaint_id": "cc_fever_infection",
+        "label_es": "Fiebre / tos / sospecha infecciosa",
+        "subtitle_es": "Prioriza interrogatorio respiratorio, estado inmunitario y riesgo de neumonía o micosis invasiva.",
+        "focus_disease_ids": [
+          "community_acquired_pneumonia",
+          "invasive_pulmonary_aspergillosis"
+        ],
+        "focus_domains": [
+          "infeccioso",
+          "respiratorio",
+          "imagenes",
+          "laboratorio_y_biomarcadores"
+        ]
+      },
+      {
+        "complaint_id": "cc_edema_congestion",
+        "label_es": "Edema / aumento de peso / ortopnea",
+        "subtitle_es": "Focaliza congestión sistémica/pulmonar, signos hemodinámicos y péptidos natriuréticos.",
+        "focus_disease_ids": [
+          "heart_failure_reduced_ef"
+        ],
+        "focus_domains": [
+          "cardiovascular",
+          "respiratorio",
+          "laboratorio_y_biomarcadores",
+          "imagenes"
+        ]
+      },
+      {
+        "complaint_id": "cc_seizure_altered_mental",
+        "label_es": "Convulsión / alteración aguda del sensorio",
+        "subtitle_es": "Prioriza carril STAT neurológico (glucemia minuto 0) y causas metabólicas/infecciosas de confusión.",
+        "focus_disease_ids": [
+          "convulsive_status_epilepticus",
+          "community_acquired_pneumonia"
+        ],
+        "focus_domains": [
+          "neurologico",
+          "respiratorio",
+          "escalas_y_neurofisiologia",
+          "imagenes"
+        ]
+      },
+      {
+        "complaint_id": "cc_mood_suicidal",
+        "label_es": "Ánimo deprimido / anhedonia / riesgo suicida",
+        "subtitle_es": "Prioriza anamnesis afectiva, tamizaje de riesgo suicida y exclusión de antecedente bipolar.",
+        "focus_disease_ids": [
+          "major_depressive_disorder"
+        ],
+        "focus_domains": [
+          "psiquiatrico",
+          "escalas_y_neurofisiologia"
+        ]
+      },
+      {
+        "complaint_id": "cc_open_pool",
+        "label_es": "Exploración abierta (todo el pool)",
+        "subtitle_es": "Sin filtro de motivo de consulta: recorre toda la semiología del entorno asistencial.",
+        "focus_disease_ids": [],
+        "focus_domains": []
+      }
+    ],
     "shared_concepts": [
       {
         "concept_id": "concept_hypoxemia",
         "label_es": "Hipoxemia aguda o progresiva (SpO2 <90–92%)",
         "kind": "finding",
+        "semiology_layer": "objective_vitals",
         "domain": "respiratorio",
         "is_red_flag": true,
         "replaces_native_keys": [
@@ -5635,6 +5718,7 @@
         "concept_id": "concept_fever_refractory",
         "label_es": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
         "kind": "finding",
+        "semiology_layer": "objective_vitals",
         "domain": "infeccioso",
         "is_red_flag": true,
         "replaces_native_keys": [

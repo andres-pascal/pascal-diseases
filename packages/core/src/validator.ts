@@ -235,6 +235,13 @@ export function validateCubeV2(cube: DiseaseCubeV2, pascalRxKb?: PascalRxKbSubse
         }
       }
     }
+    for (const cc of ec.chief_complaints ?? []) {
+      for (const did of cc.focus_disease_ids ?? []) {
+        if (!diseases[did]) {
+          errors.push(`explorer_concepts.chief_complaint.${cc.complaint_id}: unknown disease '${did}'`);
+        }
+      }
+    }
   }
   return errors;
 }

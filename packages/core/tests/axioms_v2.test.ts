@@ -52,7 +52,7 @@ const PASCAL_RX_KB = loadSiblingPascalRxKb();
 const DS = DEFAULT_CUBE_V2.diseases;
 const GMAP = DEFAULT_CUBE_V2.guidelines_registry.guidelines;
 
-describe("@pascal-dx/core v2.0.0 — 35 Formal Clinical & Mathematical Axioms (A01–A35)", () => {
+describe("@pascal-dx/core v2.0.0 — 38 Formal Clinical & Mathematical Axioms (A01–A38)", () => {
   // ---------------------------------------------------------------------------
   // A01–A04: Cube & Provenance Integrity
   // ---------------------------------------------------------------------------
@@ -512,6 +512,66 @@ describe("@pascal-dx/core v2.0.0 — 35 Formal Clinical & Mathematical Axioms (A
     const hfP = allEval.find((h) => h.disease_id === "heart_failure_reduced_ef")!.posterior_mid;
     assert.ok(capP > 0.80);
     assert.ok(hfP < 0.25);
+  });
+
+  // ---------------------------------------------------------------------------
+  // A36–A38: Semiology-First Propedeutic Layers, Trajectory & Anti-Tunnel-Vision
+  // ---------------------------------------------------------------------------
+  it("A36: Every explorer concept carries exact propedeutic semiology_layer and VoI partitions subjective vs objective", () => {
+    const cat = buildExplorerConceptCatalog(DEFAULT_CUBE_V2);
+    const validLayers = new Set(["subjective_anamnesis", "objective_vitals", "objective_physical_exam", "diagnostic_test"]);
+    assert.ok(cat.every((c) => validLayers.has(c.semiology_layer)));
+    const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: {
+        concept_hypoxemia: "present",
+        focal_crackles_or_consolidation: "present",
+        orthopnea: "present",
+      },
+      patientModifiers: { host_immune_status: "immunocompetent" },
+    });
+    assert.ok(ex.recommended_pool_subjective.every((r) => r.semiology_layer === "subjective_anamnesis"));
+    assert.ok(
+      ex.recommended_pool_objective.every(
+        (r) => r.semiology_layer === "objective_vitals" || r.semiology_layer === "objective_physical_exam",
+      ),
+    );
+    assert.equal(
+      ex.recommended_pool_subjective.length + ex.recommended_pool_objective.length,
+      ex.recommended_pool_findings.length,
+    );
+  });
+
+  it("A37: Semiology checkpoint matches posterior with 0 tests and isolates pre-test -> semiology -> +tests jump", () => {
+    const exNoTest = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_hypoxemia: "present", focal_crackles_or_consolidation: "present" },
+      patientModifiers: { host_immune_status: "immunocompetent" },
+    });
+    const exWithTest = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_hypoxemia: "present", focal_crackles_or_consolidation: "present" },
+      conceptTests: { lung_ultrasound_consolidation: "positive" },
+      patientModifiers: { host_immune_status: "immunocompetent" },
+    });
+    const cap0 = exNoTest.active_hypotheses.find((h) => h.disease_id === "community_acquired_pneumonia")!;
+    const cap1 = exWithTest.active_hypotheses.find((h) => h.disease_id === "community_acquired_pneumonia")!;
+    assert.deepEqual(cap0.after_semiology_probability, cap0.posterior_probability);
+    assert.ok(cap1.posterior_probability.low > cap1.after_semiology_probability.low + 0.15);
+  });
+
+  it("A38: Chief complaint focuses initial semiology without tunnel vision (out-of-complaint seizure triggers CSE #1)", () => {
+    const exEmpty = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      chiefComplaintId: "cc_mood_suicidal",
+    });
+    assert.ok(
+      exEmpty.recommended_pool_subjective.every(
+        (r) => r.diseases_informed.length === 1 && r.diseases_informed[0] === "major_depressive_disorder",
+      ),
+    );
+    const exTunnel = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { continuous_gtc_ge_5min: "present" },
+      chiefComplaintId: "cc_dyspnea_respiratory",
+    });
+    assert.equal(exTunnel.active_hypotheses[0]?.disease_id, "convulsive_status_epilepticus");
+    assert.equal(exTunnel.active_hypotheses[0]?.decision, "RULED_IN_TREAT");
   });
 });
 

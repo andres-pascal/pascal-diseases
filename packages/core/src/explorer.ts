@@ -1,21 +1,27 @@
 /**
- * PASCAL-Dx v2.0.0 — Global Open-Pool Explorer Engine (Modo Explorador)
+ * PASCAL-Dx v2.0.0 — Global Semiology-First Open-Pool Explorer Engine (Modo Explorador)
  *
- * Evaluates ALL compatible diseases in the cube from unified clinical concepts
- * (signs, symptoms, and tests) using the exact PASCAL-Dx v2.0 equations
- * (H-CCLR + 4-Action CLU + Blackwell Credal EVSI/ENBS).
+ * Mirrors the clinical propedeutic method 1:1 with PASCAL-Dx v2.0 statistics:
+ *   1. Antecedents / Patient Terrain -> Prior & Spectrum Overrides
+ *   2. Chief Complaint -> Focused Initial Questioning (Zero Tunnel-Vision Guardrail)
+ *   3. Subjective Anamnesis (Symptoms) & 4. Objective Exam (Vitals + Physical Signs)
+ *      -> H-CCLR v2.0 checkpoint (`after_semiology_probability`) + Bedside VoI (`ENBS`)
+ *   5. Statistically Deployed Tests -> Blackwell Credal EVSI/ENBS (1- & 2-step Bellman + Bundles)
  *
  * Zero runtime dependencies; exact numerical (< 1e-9) and SHA-256 parity with verify_cube_v2.py.
  */
 
 import { VALID_CARE_SETTINGS } from "./constants.ts";
-import { evaluateHypothesisV2 } from "./diagnosis.ts";
+import { evaluateHypothesisV2, runHcclr } from "./diagnosis.ts";
 import { computeAuditEnvelope, fmt6 } from "./sha256.ts";
 import type {
   CareSettingDx,
+  ChiefComplaintSpec,
+  ClinicalFinding,
   CriteriaItemAnswer,
   DiagnosticDecisionEnum,
   DiseaseCubeV2,
+  EvidenceByLayerCounts,
   ExplorerConceptCatalogEntry,
   ExplorerConceptStratumSummary,
   ExplorerHypothesisEntry,
@@ -27,6 +33,7 @@ import type {
   HypothesisTestSpec,
   MandatoryStatActionSpec,
   PatientModifiers,
+  SemiologyLayer,
   TestResultInput,
 } from "./types.ts";
 
@@ -67,6 +74,13 @@ function inferTestDomain(test: HypothesisTestSpec): string {
     return "escalas_y_neurofisiologia";
   }
   return "laboratorio_y_biomarcadores";
+}
+
+function findingSemiologyLayer(finding: ClinicalFinding): SemiologyLayer {
+  const k = finding.kind ?? "sign";
+  if (k === "symptom") return "subjective_anamnesis";
+  if (k === "vital_sign") return "objective_vitals";
+  return "objective_physical_exam";
 }
 
 export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConceptCatalogEntry[] {
@@ -111,12 +125,16 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
         }
       }
     }
+    const defaultLayer: SemiologyLayer = sc.kind === "finding" ? "objective_physical_exam" : "diagnostic_test";
     catalog.push({
       concept_id: sc.concept_id,
       label_es: sc.label_es,
       kind: sc.kind,
+      semiology_layer: sc.semiology_layer ?? defaultLayer,
       domain: sc.domain,
       is_red_flag: Boolean(sc.is_red_flag),
+      lr_pos: null,
+      lr_neg: null,
       result_mode: "binary",
       strata: [],
       turnaround_hours: sc.kind === "finding" ? 0.02 : 1.0,
@@ -140,8 +158,11 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
         concept_id: cid,
         label_es: f.name,
         kind: "finding",
+        semiology_layer: findingSemiologyLayer(f),
         domain: fDomain,
         is_red_flag: Boolean(f.is_red_flag),
+        lr_pos: f.lr_pos ?? null,
+        lr_neg: f.lr_neg ?? null,
         result_mode: "binary",
         strata: [],
         turnaround_hours: 0.02,
@@ -170,8 +191,11 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
         concept_id: cid,
         label_es: t.name,
         kind: "test",
+        semiology_layer: "diagnostic_test",
         domain: inferTestDomain(t),
         is_red_flag: false,
+        lr_pos: t.lr_pos ?? null,
+        lr_neg: t.lr_neg ?? null,
         result_mode: mode,
         strata: strataSummary,
         turnaround_hours: Number(t.turnaround_hours ?? 1.0),
@@ -199,6 +223,7 @@ export interface EvaluateExplorerPoolOptions {
   readonly patientModifiers?: PatientModifiers;
   readonly perDiseaseCriteria?: Readonly<Record<string, Readonly<Record<string, CriteriaItemAnswer>>>>;
   readonly diseaseFilterIds?: readonly string[] | null;
+  readonly chiefComplaintId?: string | null;
 }
 
 const DEC_PRIO: Readonly<Record<DiagnosticDecisionEnum, number>> = {
@@ -216,6 +241,20 @@ export function evaluateExplorerPool(
   if (!VALID_CARE_SETTINGS.has(setting)) {
     throw new Error(`Invalid setting '${setting}'`);
   }
+
+  const ec = cube.explorer_concepts;
+  const ccMap = new Map<string, ChiefComplaintSpec>(
+    (ec?.chief_complaints ?? []).map((cc) => [cc.complaint_id, cc]),
+  );
+  let activeCc: ChiefComplaintSpec | null = null;
+  if (options.chiefComplaintId && options.chiefComplaintId !== "cc_open_pool") {
+    const found = ccMap.get(options.chiefComplaintId);
+    if (!found) {
+      throw new Error(`Unknown chief_complaint_id '${options.chiefComplaintId}'`);
+    }
+    activeCc = found;
+  }
+  const normalizedCcId = activeCc ? activeCc.complaint_id : "cc_open_pool";
 
   const catalog = buildExplorerConceptCatalog(cube);
   const catById = new Map<string, ExplorerConceptCatalogEntry>(catalog.map((c) => [c.concept_id, c]));
@@ -259,10 +298,11 @@ export function evaluateExplorerPool(
     }
   }
 
-  // 3. Evaluate all compatible diseases in pool
+  // 3. Evaluate all compatible diseases in pool (+ semiology-only H-CCLR checkpoint)
   const diseases = cube.diseases;
   const allowedSet = options.diseaseFilterIds ? new Set(options.diseaseFilterIds) : null;
   const evals = new Map<string, HypothesisEvaluationResponseV2>();
+  const semOnlyEvals = new Map<string, ReturnType<typeof runHcclr>>();
 
   for (const did of Object.keys(diseases).sort(cmpAscii)) {
     if (allowedSet && !allowedSet.has(did)) continue;
@@ -277,6 +317,7 @@ export function evaluateExplorerPool(
         cubeVersion: cube.cube_version,
       }),
     );
+    semOnlyEvals.set(did, runHcclr(d, setting, {}, pdf[did], options.patientModifiers));
   }
 
   // 4. Partition into active, ruled-out-by-evidence, and background
@@ -286,6 +327,33 @@ export function evaluateExplorerPool(
 
   for (const [did, ev] of evals.entries()) {
     const d = diseases[did];
+    const semHc = semOnlyEvals.get(did)!;
+    const fLayerById = new Map<string, SemiologyLayer>(
+      (d.signs_and_symptoms ?? []).map((f) => [f.id, findingSemiologyLayer(f)]),
+    );
+
+    let subjCnt = 0;
+    let vitCnt = 0;
+    let physCnt = 0;
+    let testCnt = 0;
+    for (const ae of ev.applied_evidence) {
+      if (ae.source_kind === "test") {
+        testCnt += 1;
+      } else {
+        const lay = fLayerById.get(ae.id) ?? "objective_physical_exam";
+        if (lay === "subjective_anamnesis") subjCnt += 1;
+        else if (lay === "objective_vitals") vitCnt += 1;
+        else physCnt += 1;
+      }
+    }
+    const evByLayer: EvidenceByLayerCounts = {
+      antecedents_overrides: ev.applied_spectrum_overrides.length,
+      subjective_anamnesis: subjCnt,
+      objective_vitals: vitCnt,
+      objective_physical_exam: physCnt,
+      diagnostic_test: testCnt,
+    };
+
     const evCount = ev.applied_evidence.length + ev.subsumed_evidence.length;
     const hasEvidence =
       evCount > 0 ||
@@ -296,6 +364,7 @@ export function evaluateExplorerPool(
     const st = ev.stakes_clu;
     const evpiClu = Math.min(pM * st.l_fn_clu, (1.0 - pM) * st.l_fp_full_clu);
     const logBf = Math.log(Math.max(1e-12, ev.effective_bayes_factor));
+    const semLogBf = Math.log(Math.max(1e-12, semHc.effective_bayes_factor));
     const status: ExplorerPoolStatus = !hasEvidence
       ? "UNEXPLORED_BACKGROUND"
       : ev.decision === "RULED_OUT_EXCLUDE"
@@ -310,9 +379,12 @@ export function evaluateExplorerPool(
       diagnostic_paradigm: d.diagnostic_paradigm,
       pool_status: status,
       evidence_match_count: evCount,
+      evidence_by_layer: evByLayer,
       log_bayes_factor: logBf,
+      semiology_log_bayes_factor: semLogBf,
       evpi_clu: evpiClu,
       pretest_probability: ev.pretest_probability,
+      after_semiology_probability: semHc.posterior_probability,
       posterior_probability: ev.posterior_probability,
       posterior_mid: pM,
       decision: ev.decision,
@@ -371,10 +443,17 @@ export function evaluateExplorerPool(
     }
   }
 
-  // 6. Pool-Wide Joint ENBS for Next Discriminating Findings & Tests
-  const targetSet = new Set<string>(
-    activeHypotheses.length > 0 ? activeHypotheses.map((h) => h.disease_id) : Array.from(evals.keys()),
-  );
+  // 6. Pool-Wide Joint ENBS for Next Discriminating Subjective, Objective & Test Actions
+  let targetIds: string[];
+  if (activeHypotheses.length > 0) {
+    targetIds = activeHypotheses.map((h) => h.disease_id);
+  } else if (activeCc && activeCc.focus_disease_ids.length > 0) {
+    const ccTargets = activeCc.focus_disease_ids.filter((did) => evals.has(did));
+    targetIds = ccTargets.length > 0 ? ccTargets : Array.from(evals.keys());
+  } else {
+    targetIds = Array.from(evals.keys());
+  }
+  const targetSet = new Set<string>(targetIds);
 
   const doneFindingCids = new Set(
     Object.entries(cFindings)
@@ -409,6 +488,7 @@ export function evaluateExplorerPool(
         concept_id: c.concept_id,
         label_es: c.label_es,
         kind: "finding",
+        semiology_layer: c.semiology_layer,
         domain: c.domain,
         is_bundle: false,
         diseases_informed: covered,
@@ -426,8 +506,15 @@ export function evaluateExplorerPool(
     return cmpAscii(a.concept_id, b.concept_id);
   });
 
+  const recommendedPoolSubjective = recommendedPoolFindings.filter(
+    (r) => r.semiology_layer === "subjective_anamnesis",
+  );
+  const recommendedPoolObjective = recommendedPoolFindings.filter(
+    (r) => r.semiology_layer === "objective_vitals" || r.semiology_layer === "objective_physical_exam",
+  );
+
   const recommendedPoolTests: ExplorerPoolActionRec[] = [];
-  for (const b of cube.explorer_concepts?.modality_bundles ?? []) {
+  for (const b of ec?.modality_bundles ?? []) {
     let sumEvsi = 0.0;
     let maxBurden = 0.0;
     const covered: string[] = [];
@@ -447,6 +534,7 @@ export function evaluateExplorerPool(
         concept_id: b.bundle_id,
         label_es: b.label_es,
         kind: "test",
+        semiology_layer: "diagnostic_test",
         domain: b.domain,
         is_bundle: true,
         diseases_informed: covered,
@@ -471,6 +559,7 @@ export function evaluateExplorerPool(
           concept_id: c.concept_id,
           label_es: c.label_es,
           kind: "test",
+          semiology_layer: "diagnostic_test",
           domain: c.domain,
           is_bundle: false,
           diseases_informed: [did],
@@ -488,6 +577,24 @@ export function evaluateExplorerPool(
     if (b.joint_enbs_clu !== a.joint_enbs_clu) return b.joint_enbs_clu - a.joint_enbs_clu;
     return cmpAscii(a.concept_id, b.concept_id);
   });
+
+  // Semiology coverage summary
+  const mods = options.patientModifiers ?? {};
+  let activeAntecedents = 0;
+  for (const val of Object.values(mods)) {
+    if ((typeof val === "boolean" && val) || (typeof val === "string" && val !== "" && val !== "unknown" && val !== "immunocompetent")) {
+      activeAntecedents += 1;
+    }
+  }
+  let subjEntered = 0;
+  let vitEntered = 0;
+  let physEntered = 0;
+  for (const cid of doneFindingCids) {
+    const lay = catById.get(cid)?.semiology_layer;
+    if (lay === "subjective_anamnesis") subjEntered += 1;
+    else if (lay === "objective_vitals") vitEntered += 1;
+    else if (lay === "objective_physical_exam") physEntered += 1;
+  }
 
   // 7. Unique mandatory STAT actions across active hypotheses
   const seenStat = new Set<string>();
@@ -512,6 +619,7 @@ export function evaluateExplorerPool(
     {
       kind: "explorer_pool_v2",
       setting,
+      chief_complaint: normalizedCcId,
       active: activeHypotheses.map((h) => [h.disease_id, h.decision, fmt6(h.posterior_mid)]),
       ruled_out: ruledOutHypotheses.map((h) => [h.disease_id, fmt6(h.posterior_mid)]),
       top_finding: recommendedPoolFindings[0]?.concept_id ?? "none",
@@ -523,12 +631,22 @@ export function evaluateExplorerPool(
 
   return {
     setting,
+    chief_complaint_id: normalizedCcId,
     evaluated_pool_size: evals.size,
+    semiology_coverage: {
+      active_antecedents_count: activeAntecedents,
+      subjective_count: subjEntered,
+      objective_vitals_count: vitEntered,
+      objective_physical_count: physEntered,
+      tests_count: doneTestCids.size,
+    },
     active_hypotheses: activeHypotheses,
     ruled_out_hypotheses: ruledOutHypotheses,
     background_hypotheses: backgroundHypotheses,
     coexistence_alerts: coexistenceAlerts,
     recommended_pool_findings: recommendedPoolFindings,
+    recommended_pool_subjective: recommendedPoolSubjective,
+    recommended_pool_objective: recommendedPoolObjective,
     recommended_pool_tests: recommendedPoolTests,
     mandatory_stat_actions: statActions,
     total_active_evpi_clu: totalActiveEvpi,

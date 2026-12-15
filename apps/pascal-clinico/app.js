@@ -1,11 +1,11 @@
 /**
- * Pascal Clínico v2.0.0 — Offline-First Mobile/Web App
+ * Pascal Clínico v2.1.0 — Offline-First Mobile/Web App (Semiology-First Explorer + Clinical Cube)
  * Direct consumer of @pascal-dx/core v2.0.0 pure ES Modules (zero external dependencies).
  *
- * Implements the 2 core clinical workflows:
- *   1. Modo Explorador (Open-Pool Differential Engine driven by H-CCLR + 4-Action CLU + Joint ENBS)
- *   2. Modo Biblioteca / Ficha Clínica (Nivel Pascal Clínico: descripción, epidemiología, semiología,
- *      tests, criterios interactivos No-Imputación, evolución, tratamientos por línea + Concomitant Pascal)
+ * 2 coupled modes on the same verified statistical engine (H-CCLR + 4-Action CLU + Blackwell ENBS):
+ *   1. Modo Explorador Semiológico (Antecedentes + Motivo de Consulta -> Exploración Subjetiva ->
+ *      Exploración Objetiva -> Tests desplegados dinámicamente por ENBS en CLU)
+ *   2. Modo Biblioteca / Ficha Clínica (Nivel Pascal Clínico + Criterios interactivos + Puente Concomitant Pascal)
  */
 
 import {
@@ -21,7 +21,13 @@ import { renderPascalMascotSvg } from "./pascal_mascot.js";
 
 const CUBE = DEFAULT_CUBE_V2;
 const CATALOG = buildExplorerConceptCatalog(CUBE);
+const CATALOG_BY_ID = new Map(CATALOG.map((c) => [c.concept_id, c]));
+const CHIEF_COMPLAINTS = CUBE.explorer_concepts?.chief_complaints ?? [];
+const MODALITY_BUNDLES = CUBE.explorer_concepts?.modality_bundles ?? [];
+const BUNDLE_BY_ID = new Map(MODALITY_BUNDLES.map((b) => [b.bundle_id, b]));
 const GMAP = CUBE.guidelines_registry.guidelines;
+
+const CONCOMITANT_PASCAL_BASE_URL = "https://drugsconcomitant.com/";
 
 const SETTING_LABELS = {
   outpatient: "Consultorio / APS",
@@ -30,24 +36,52 @@ const SETTING_LABELS = {
   icu: "Terapia Intensiva (UCI)",
 };
 
-const DOMAIN_LABELS = {
-  all: "Todos",
-  respiratorio: "Respiratorio",
-  cardiovascular: "Cardiovascular",
-  infeccioso: "Infeccioso",
-  neurologico: "Neurológico",
-  psiquiatrico: "Psiquiátrico",
-  imagenes: "Imágenes",
-  laboratorio_y_biomarcadores: "Laboratorio",
-  escalas_y_neurofisiologia: "Escalas / EEG",
-};
-
 const PARADIGM_LABELS = {
   bayesian_probabilistic: "Bayesiano-Probabilístico",
   criteria_driven: "Basado en Criterios",
   definitional_gold_standard: "Estándar Definitorio",
   clinical_pattern_recognition: "Patrón Clínico",
 };
+
+const LAYER_LABELS = {
+  subjective_anamnesis: "Subjetiva (Anamnesis)",
+  objective_vitals: "Objetiva (Vitales)",
+  objective_physical_exam: "Objetiva (Ex. Físico)",
+  diagnostic_test: "Test Diagnóstico",
+};
+
+const ANTECEDENT_FLAGS = [
+  {
+    key: "age_ge_75_or_frail",
+    label: "Edad ≥75 años / fragilidad",
+    statEffect: "Neutraliza LR− de ausencia de fiebre en NAC (anciano afebril).",
+  },
+  {
+    key: "obesity_bmi_ge_30",
+    label: "Obesidad (IMC ≥30)",
+    statEffect: "Recalibra SSLR de NT-proBNP <300 en IC-FEr (evita falso descarte).",
+  },
+  {
+    key: "ckd_gfr_lt_30",
+    label: "ERC avanzada (TFG <30)",
+    statEffect: "Modula interpretación de NT-proBNP y seguridad terapéutica.",
+  },
+  {
+    key: "prior_antimicrobial_or_antifungal",
+    label: "Antimicrobiano / antifúngico previo",
+    statEffect: "Atenúa sensibilidad de pruebas microbiológicas / galactomanano.",
+  },
+  {
+    key: "atrial_fibrillation",
+    label: "Fibrilación auricular crónica",
+    statEffect: "Contexto hemodinámico de péptidos natriuréticos y riesgo tromboembólico.",
+  },
+  {
+    key: "pregnancy",
+    label: "Embarazo",
+    statEffect: "Restringe fármacos teratogénicos y ajusta decisiones diagnósticas.",
+  },
+];
 
 const SIMULATED_BASELINE_DRUGS = {
   meropenem: {
@@ -117,6 +151,8 @@ const EXPLORER_PRESETS = [
     id: "mixed_dyspnea",
     label: "Disnea mixta (Guardia)",
     setting: "emergency",
+    chiefComplaintId: "cc_dyspnea_respiratory",
+    step: "objective",
     findings: {
       concept_hypoxemia: "present",
       focal_crackles_or_consolidation: "present",
@@ -125,41 +161,51 @@ const EXPLORER_PRESETS = [
     },
     tests: {},
     modifiers: { host_immune_status: "immunocompetent" },
+    criteria: {},
   },
   {
     id: "mdd_phq9",
     label: "Depresión + PHQ-9 = 14",
     setting: "outpatient",
+    chiefComplaintId: "cc_mood_suicidal",
+    step: "tests",
     findings: { depressed_mood_2w: "present", suicidal_ideation_or_plan: "present" },
     tests: { phq9_screen: 14 },
-    modifiers: {},
+    modifiers: { host_immune_status: "immunocompetent" },
+    criteria: {},
   },
   {
     id: "cse_stat",
     label: "Convulsión ≥5 min (Guardia)",
     setting: "emergency",
+    chiefComplaintId: "cc_seizure_altered_mental",
+    step: "objective",
     findings: { continuous_gtc_ge_5min: "present" },
     tests: {},
-    modifiers: {},
+    modifiers: { host_immune_status: "immunocompetent" },
+    criteria: {},
   },
   {
     id: "ipa_ward",
-    label: "Fiebre refractaria + TCAR+ (Sala)",
+    label: "Neutropénico + Fiebre + TCAR+",
     setting: "ward",
+    chiefComplaintId: "cc_fever_infection",
+    step: "tests",
     findings: { concept_fever_refractory: "present" },
     tests: { hrct_chest: "positive" },
     modifiers: { host_immune_status: "neutropenic_prolonged" },
+    criteria: { invasive_pulmonary_aspergillosis: { host_factor_present: "true" } },
   },
 ];
 
 // Global reactive state
 const state = {
   tab: "explorer", // "explorer" | "library"
-  // Explorer state
+  // Semiology-First Explorer state
   setting: "emergency",
-  inputSubtab: "finding", // "finding" | "test"
+  chiefComplaintId: "cc_dyspnea_respiratory",
+  explorerStep: "antecedents", // "antecedents" | "subjective" | "objective" | "tests"
   conceptSearch: "",
-  conceptDomain: "all",
   conceptFindings: {
     concept_hypoxemia: "present",
     focal_crackles_or_consolidation: "present",
@@ -167,27 +213,28 @@ const state = {
     elevated_jvp_hepatojugular: "present",
   },
   conceptTests: {},
-  numericInputs: {}, // tracks raw text in numeric boxes
+  numericInputs: {},
   patientModifiers: {
     host_immune_status: "immunocompetent",
     age_ge_75_or_frail: false,
     obesity_bmi_ge_30: false,
     ckd_gfr_lt_30: false,
+    prior_antimicrobial_or_antifungal: false,
+    atrial_fibrillation: false,
+    pregnancy: false,
   },
   perDiseaseCriteria: {},
   // Library state
   librarySearch: "",
   libraryChapter: "all",
   selectedDiseaseId: null,
-  diseaseSection: "overview", // overview | findings | tests | criteria | evolution | treatment
+  diseaseSection: "overview",
   criteriaAnswersByDisease: {},
   selectedScenarioIdx: 0,
   selectedLineIdx: 0,
   patientWeightKg: 70,
   baselineDrugIds: new Set(["meropenem"]),
 };
-
-const CONCOMITANT_PASCAL_BASE_URL = "https://drugsconcomitant.com/";
 
 function encodeBase64UrlJson(obj) {
   const bytes = new TextEncoder().encode(JSON.stringify(obj));
@@ -206,7 +253,6 @@ function buildConcomitantDeepLink(disease, pkg) {
     line_id: pkg.line_id,
     orders: pkg.combined_regimen_orders,
   };
-  // Hash fragment (#) ensures clinical regimen payloads NEVER reach HTTP server logs
   return `${CONCOMITANT_PASCAL_BASE_URL}#pascal_dx_orders=${encodeBase64UrlJson(payload)}`;
 }
 
@@ -223,9 +269,13 @@ function fmtPct(p) {
   return `${(Number(p) * 100).toFixed(1)}%`;
 }
 
+function fmtIntervalPct(iv) {
+  return `${fmtPct(iv.low)}–${fmtPct(iv.high)}`;
+}
+
 function fmtIntervalLr(iv) {
   if (!iv) return "—";
-  return `${Number(iv.low).toFixed(2)} – ${Number(iv.high).toFixed(2)}`;
+  return `${Number(iv.low).toFixed(2)}–${Number(iv.high).toFixed(2)}`;
 }
 
 function fmtClu(v) {
@@ -250,6 +300,87 @@ function openDiseaseSheet(diseaseId, section = "overview") {
   switchTab("library");
 }
 
+function isConceptInChiefComplaint(concept, ccObj) {
+  if (!ccObj || !ccObj.focus_disease_ids || ccObj.focus_disease_ids.length === 0) return false;
+  const focusSet = new Set(ccObj.focus_disease_ids);
+  return Object.keys(concept.disease_targets).some((did) => focusSet.has(did));
+}
+
+function renderFindingRow(c, isFocus) {
+  const val = state.conceptFindings[c.concept_id] ?? "unknown";
+  const isSet = val === "present" || val === "absent";
+  const targetsCount = Object.keys(c.disease_targets).length;
+  const lrHint =
+    c.lr_pos && c.lr_neg
+      ? `<div class="small muted mono" style="margin-top:2px;">LR+ ${fmtIntervalLr(c.lr_pos)} · LR− ${fmtIntervalLr(c.lr_neg)}</div>`
+      : `<div class="small muted" style="margin-top:2px;">Concepto transversal (${targetsCount} diagnósticos)</div>`;
+
+  return `
+    <div class="concept-item ${isSet ? "has-value" : ""}">
+      <div class="concept-header">
+        <div class="concept-name">
+          ${esc(c.label_es)}
+          <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;">
+            ${c.is_red_flag ? `<span class="pill pill-red">Bandera roja</span>` : ""}
+            ${isFocus ? `<span class="pill pill-teal">Motivo actual</span>` : ""}
+            ${targetsCount > 1 ? `<span class="pill pill-blue">${targetsCount} dx</span>` : ""}
+          </div>
+          ${lrHint}
+        </div>
+        <div class="tri-toggle">
+          <button class="tri-btn ${val === "present" ? "on-pos" : ""}" data-finding="${esc(c.concept_id)}" data-val="present">Sí</button>
+          <button class="tri-btn ${val === "absent" ? "on-neg" : ""}" data-finding="${esc(c.concept_id)}" data-val="absent">No</button>
+          <button class="tri-btn ${val === "unknown" ? "on-unk" : ""}" data-finding="${esc(c.concept_id)}" data-val="unknown">—</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTestControlBlock(c) {
+  const val = state.conceptTests[c.concept_id];
+  const isSet = val !== undefined && val !== null && val !== "not_done";
+  if (c.result_mode === "binary") {
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;">
+        <span class="small muted mono">${c.lr_pos ? `LR+ ${fmtIntervalLr(c.lr_pos)} · LR− ${fmtIntervalLr(c.lr_neg)}` : ""}</span>
+        <div class="tri-toggle">
+          <button class="tri-btn ${val === "positive" ? "on-pos" : ""}" data-test="${esc(c.concept_id)}" data-val="positive">Positivo</button>
+          <button class="tri-btn ${val === "negative" ? "on-neg" : ""}" data-test="${esc(c.concept_id)}" data-val="negative">Negativo</button>
+          <button class="tri-btn ${!isSet ? "on-unk" : ""}" data-test="${esc(c.concept_id)}" data-val="not_done">—</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const rawNum = state.numericInputs[c.concept_id] ?? (typeof val === "number" ? String(val) : "");
+  return `
+    <div style="margin-top:7px;display:flex;flex-direction:column;gap:6px;">
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <input
+          type="number"
+          step="any"
+          class="num-input"
+          style="max-width:155px;padding:6px 9px;font-size:0.82rem;"
+          placeholder="Valor numérico..."
+          value="${esc(rawNum)}"
+          data-num-test="${esc(c.concept_id)}"
+        />
+        <span class="pill pill-blue">SSLR multi-estrato</span>
+        ${isSet ? `<button class="btn btn-sm" data-test="${esc(c.concept_id)}" data-val="not_done">Limpiar</button>` : ""}
+      </div>
+      <div class="stratum-row">
+        ${c.strata
+          .map(
+            (st) =>
+              `<button class="stratum-btn ${val === st.stratum_id ? "active" : ""}" data-test="${esc(c.concept_id)}" data-val="${esc(st.stratum_id)}">${esc(st.label)}</button>`,
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
 function renderCredalBar(hyp) {
   const b = hyp.pascal_badge;
   const lo = Math.max(0, Math.min(100, b.probability_interval_pct.low));
@@ -271,8 +402,8 @@ function renderCredalBar(hyp) {
   return `
     <div class="credal-wrap">
       <div class="credal-labels">
-        <span>Probabilidad credal: <strong>${lo.toFixed(1)}% – ${hi.toFixed(1)}%</strong></span>
-        <span>Pre-test: ${fmtPct(hyp.pretest_probability.low)}–${fmtPct(hyp.pretest_probability.high)}</span>
+        <span>Posterior credal: <strong>${lo.toFixed(1)}% – ${hi.toFixed(1)}%</strong></span>
+        <span>EVPI: ${hyp.evpi_clu.toFixed(2)} CLU</span>
       </div>
       <div class="credal-track">
         <div class="credal-interval" style="left:${lo}%;width:${width}%;background:${b.color_hex};"></div>
@@ -282,8 +413,6 @@ function renderCredalBar(hyp) {
         <span><strong style="color:#0F766E;">|</strong> T<sub>test</sub>: ${tTest.toFixed(1)}%</span>
         ${tEmp !== null ? `<span><strong style="color:#DC2626;">|</strong> T<sub>emp</sub>: ${tEmp.toFixed(1)}%</span>` : `<span class="muted">T<sub>emp</sub>: inactivo</span>`}
         <span><strong style="color:#1D4ED8;">|</strong> T<sub>conf</sub>: ${tConf.toFixed(1)}%</span>
-        <span class="muted">ΔlogBF: ${hyp.log_bayes_factor >= 0 ? "+" : ""}${hyp.log_bayes_factor.toFixed(2)}</span>
-        <span class="muted">EVPI: ${hyp.evpi_clu.toFixed(2)} CLU</span>
       </div>
     </div>
   `;
@@ -291,29 +420,75 @@ function renderCredalBar(hyp) {
 
 function renderHypothesisCard(hyp, idx, isCompact = false) {
   const b = hyp.pascal_badge;
-  const urgentTag = b.is_urgent_confirmed
-    ? `<span class="pill pill-red">URGENTE · ACTUAR YA</span>`
-    : "";
+  const ebl = hyp.evidence_by_layer;
+  const dObj = CUBE.diseases[hyp.disease_id];
+  const fLayerById = new Map(
+    (dObj?.signs_and_symptoms ?? []).map((f) => [
+      f.id,
+      f.kind === "symptom"
+        ? "Subjetiva"
+        : f.kind === "vital_sign"
+          ? "Vitales"
+          : "Ex. Físico",
+    ]),
+  );
+
+  const urgentTag = b.is_urgent_confirmed ? `<span class="pill pill-red">URGENTE · ACTUAR YA</span>` : "";
   const rfTag =
-    b.active_red_flags.length > 0
-      ? `<span class="pill pill-red">Bandera roja (${b.active_red_flags.length})</span>`
-      : "";
+    b.active_red_flags.length > 0 ? `<span class="pill pill-red">Bandera roja (${b.active_red_flags.length})</span>` : "";
   const defTag =
     b.missing_definitional_items.length > 0
       ? `<span class="pill pill-amber">Falta criterio definitorio: ${esc(b.missing_definitional_items.join(", "))}</span>`
       : "";
 
+  const hasTests = ebl.diagnostic_test > 0;
+  const trajectoryHtml = `
+    <div class="trajectory-bar">
+      <div class="traj-node">
+        <span class="muted" style="font-size:0.67rem;font-weight:700;">1. PRE-TEST (Terreno)</span>
+        <strong class="mono">${fmtIntervalPct(hyp.pretest_probability)}</strong>
+      </div>
+      <span class="traj-arrow">→</span>
+      <div class="traj-node ${!hasTests ? "highlight" : ""}">
+        <span class="muted" style="font-size:0.67rem;font-weight:700;">2. SOLO SEMIOLOGÍA</span>
+        <strong class="mono">${fmtIntervalPct(hyp.after_semiology_probability)}</strong>
+        <span class="muted" style="font-size:0.66rem;">ΔlogBF ${hyp.semiology_log_bayes_factor >= 0 ? "+" : ""}${hyp.semiology_log_bayes_factor.toFixed(2)}</span>
+      </div>
+      ${
+        hasTests
+          ? `<span class="traj-arrow">→</span>
+             <div class="traj-node highlight">
+               <span style="font-size:0.67rem;font-weight:700;color:#0f766e;">3. + TESTS (${ebl.diagnostic_test})</span>
+               <strong class="mono">${fmtIntervalPct(hyp.posterior_probability)}</strong>
+               <span class="muted" style="font-size:0.66rem;">ΔlogBF total ${hyp.log_bayes_factor >= 0 ? "+" : ""}${hyp.log_bayes_factor.toFixed(2)}</span>
+             </div>`
+          : ""
+      }
+    </div>
+  `;
+
+  const layerChips = `
+    <div class="chip-row" style="margin-bottom:6px;">
+      ${ebl.antecedents_overrides > 0 ? `<span class="pill pill-teal">Antec/Override: ${ebl.antecedents_overrides}</span>` : ""}
+      ${ebl.subjective_anamnesis > 0 ? `<span class="pill pill-blue">Subjetiva: ${ebl.subjective_anamnesis}</span>` : ""}
+      ${ebl.objective_vitals > 0 ? `<span class="pill pill-amber">Vitales: ${ebl.objective_vitals}</span>` : ""}
+      ${ebl.objective_physical_exam > 0 ? `<span class="pill pill-amber">Ex. Físico: ${ebl.objective_physical_exam}</span>` : ""}
+      ${ebl.diagnostic_test > 0 ? `<span class="pill pill-teal">Tests: ${ebl.diagnostic_test}</span>` : ""}
+    </div>
+  `;
+
   const evidenceRows = hyp.applied_evidence
-    .map(
-      (ev) => `
+    .map((ev) => {
+      const layerTxt = ev.source_kind === "test" ? "Test" : fLayerById.get(ev.id) ?? "Signo";
+      return `
       <tr>
-        <td><code>${esc(ev.id)}</code></td>
-        <td>${esc(ev.state)}</td>
+        <td><span class="pill pill-slate">${esc(layerTxt)}</span></td>
+        <td><code>${esc(ev.id)}</code> (${esc(ev.state)})</td>
         <td>${esc(ev.independence_group)}</td>
-        <td>${fmtIntervalLr(ev.lr_used)}</td>
-        <td>${ev.weight_euler.toFixed(2)}</td>
-      </tr>`,
-    )
+        <td class="mono">${fmtIntervalLr(ev.lr_used)}</td>
+        <td class="mono">${ev.weight_euler.toFixed(2)}</td>
+      </tr>`;
+    })
     .join("");
 
   const subsumedNote =
@@ -325,12 +500,11 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
 
   const overrideNote =
     hyp.applied_spectrum_overrides.length > 0
-      ? `<p class="small" style="margin:6px 0 0;color:#0f766e;"><strong>Spectrum overrides activos:</strong> ${hyp.applied_spectrum_overrides
+      ? `<p class="small" style="margin:6px 0 0;color:#0f766e;"><strong>Overrides por antecedentes:</strong> ${hyp.applied_spectrum_overrides
           .map((o) => `<code>${esc(o)}</code>`)
           .join(", ")}</p>`
       : "";
 
-  // Definitional gate interactive toggle if missing definitional criterion
   const defGateActions =
     b.missing_definitional_items.length > 0
       ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
@@ -366,6 +540,8 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
         ${esc(b.action_summary_es)}
       </div>
 
+      ${layerChips}
+      ${trajectoryHtml}
       ${defTag ? `<div style="margin-bottom:6px;">${defTag}</div>` : ""}
       ${defGateActions}
       ${renderCredalBar(hyp)}
@@ -379,12 +555,12 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
       ${
         hyp.applied_evidence.length > 0 || hyp.applied_spectrum_overrides.length > 0
           ? `<details>
-              <summary>Trazabilidad matemática H-CCLR (${hyp.applied_evidence.length} evidencia(s) · ${esc(hyp.reason_code)})</summary>
+              <summary>Trazabilidad matemática H-CCLR por capa (${hyp.applied_evidence.length} evidencia(s) · ${esc(hyp.reason_code)})</summary>
               ${
                 hyp.applied_evidence.length > 0
                   ? `<div style="overflow-x:auto;margin-top:8px;">
                       <table class="data-table">
-                        <thead><tr><th>Dato</th><th>Estado</th><th>Eje</th><th>LR usado</th><th>Peso Euler</th></tr></thead>
+                        <thead><tr><th>Capa</th><th>Dato</th><th>Eje</th><th>LR</th><th>Euler</th></tr></thead>
                         <tbody>${evidenceRows}</tbody>
                       </table>
                     </div>`
@@ -399,6 +575,337 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
   `;
 }
 
+function renderExplorerStepPanel(res) {
+  const activeCc = CHIEF_COMPLAINTS.find((cc) => cc.complaint_id === state.chiefComplaintId) ?? null;
+  const q = state.conceptSearch.trim().toLowerCase();
+
+  // Step 1: Antecedents + Setting + Chief Complaint
+  if (state.explorerStep === "antecedents") {
+    const bipolarExcluded = state.perDiseaseCriteria.major_depressive_disorder?.no_prior_mania_or_organic === "false";
+    const eortcHost = state.perDiseaseCriteria.invasive_pulmonary_aspergillosis?.host_factor_present === "true";
+    const priorLvef = state.perDiseaseCriteria.heart_failure_reduced_ef?.lvef_le_40 === "true";
+
+    return `
+      <div>
+        <p class="section-label">1A · Contexto asistencial (Pre-test y tasa de deterioro λ)</p>
+        <div class="chip-row" style="margin-bottom:14px;">
+          ${Object.entries(SETTING_LABELS)
+            .map(
+              ([k, lbl]) =>
+                `<button class="chip ${state.setting === k ? "active" : ""}" data-setting="${k}">${esc(lbl)}</button>`,
+            )
+            .join("")}
+        </div>
+
+        <p class="section-label">1B · Motivo de consulta (enfoca semiología sin visión de túnel)</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+          ${CHIEF_COMPLAINTS.map(
+            (cc) => `
+            <button class="cc-card ${state.chiefComplaintId === cc.complaint_id ? "active" : ""}" data-cc="${esc(cc.complaint_id)}">
+              <div style="font-weight:800;font-size:0.86rem;color:var(--text);">${esc(cc.label_es)}</div>
+              <div class="small muted" style="margin-top:2px;">${esc(cc.subtitle_es)}</div>
+            </button>`,
+          ).join("")}
+        </div>
+
+        <p class="section-label">1C · Antecedentes y terreno del paciente (Spectrum Overrides)</p>
+        <div style="margin-bottom:10px;">
+          <label class="small" style="display:block;font-weight:700;margin-bottom:4px;">Estado inmunitario del huésped:</label>
+          <select id="sel-immune" class="select-input" style="font-size:0.84rem;padding:8px 10px;">
+            <option value="immunocompetent" ${state.patientModifiers.host_immune_status === "immunocompetent" ? "selected" : ""}>Inmunocompetente (pre-test API &lt;0.5%)</option>
+            <option value="neutropenic_prolonged" ${state.patientModifiers.host_immune_status === "neutropenic_prolonged" ? "selected" : ""}>Neutropenia prolongada / hemato-oncológico</option>
+            <option value="non_neutropenic_ic" ${state.patientModifiers.host_immune_status === "non_neutropenic_ic" ? "selected" : ""}>Inmunocomprometido no neutropénico (ajusta GM sérico)</option>
+            <option value="icu_viral_ards" ${state.patientModifiers.host_immune_status === "icu_viral_ards" ? "selected" : ""}>UCI / SDRA viral (IAPA / CAPA)</option>
+          </select>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
+          ${ANTECEDENT_FLAGS.map((af) => {
+            const on = Boolean(state.patientModifiers[af.key]);
+            return `
+            <div class="concept-item ${on ? "has-value" : ""}" style="padding:8px 10px;">
+              <div class="concept-header">
+                <div>
+                  <div class="concept-name">${esc(af.label)}</div>
+                  <div class="small muted">${esc(af.statEffect)}</div>
+                </div>
+                <button class="chip ${on ? "active" : ""}" data-mod-bool="${esc(af.key)}">${on ? "✓ Presente" : "No"}</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+
+        <p class="section-label">1D · Antecedentes definitorios / excluyentes (Capa 0)</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px;">
+          <div class="concept-item ${bipolarExcluded ? "has-value" : ""}" style="padding:8px 10px;">
+            <div class="concept-header">
+              <div>
+                <div class="concept-name">Antecedente de episodio maníaco / bipolar</div>
+                <div class="small muted">Excluye determinísticamente TDM unipolar (DSM-5-TR).</div>
+              </div>
+              <button class="chip ${bipolarExcluded ? "active" : ""}" data-ant-gate="bipolar">${bipolarExcluded ? "✓ Sí" : "No / Desc."}</button>
+            </div>
+          </div>
+          <div class="concept-item ${eortcHost ? "has-value" : ""}" style="padding:8px 10px;">
+            <div class="concept-header">
+              <div>
+                <div class="concept-name">Factor de huésped EORTC/MSGERC confirmado</div>
+                <div class="small muted">Habilita confirmación diagnóstica de API.</div>
+              </div>
+              <button class="chip ${eortcHost ? "active" : ""}" data-ant-gate="eortc">${eortcHost ? "✓ Sí" : "No / Desc."}</button>
+            </div>
+          </div>
+          <div class="concept-item ${priorLvef ? "has-value" : ""}" style="padding:8px 10px;">
+            <div class="concept-header">
+              <div>
+                <div class="concept-name">Ecocardiograma documentado con FEVI ≤40%</div>
+                <div class="small muted">Cumple criterio definitorio para confirmar IC-FEr.</div>
+              </div>
+              <button class="chip ${priorLvef ? "active" : ""}" data-ant-gate="lvef">${priorLvef ? "✓ Sí" : "No / Desc."}</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" data-explorer-step="subjective">Continuar → 2. Exploración Subjetiva (Anamnesis)</button>
+      </div>
+    `;
+  }
+
+  // Step 2: Subjective Anamnesis (Symptoms)
+  if (state.explorerStep === "subjective") {
+    const topSubj = res.recommended_pool_subjective.slice(0, 2);
+    const symptoms = CATALOG.filter(
+      (c) =>
+        c.semiology_layer === "subjective_anamnesis" &&
+        c.care_settings.includes(state.setting) &&
+        (!q || `${c.label_es} ${c.concept_id}`.toLowerCase().includes(q)),
+    ).sort((a, b) => {
+      const fa = isConceptInChiefComplaint(a, activeCc) ? 0 : 1;
+      const fb = isConceptInChiefComplaint(b, activeCc) ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return a.concept_id.localeCompare(b.concept_id);
+    });
+
+    return `
+      <div>
+        ${
+          topSubj.length > 0
+            ? `<div class="voi-focus-banner">
+                <p class="section-label" style="color:#0f766e;margin-bottom:6px;">Próxima pregunta de anamnesis con mayor ENBS (CLU)</p>
+                ${topSubj
+                  .map(
+                    (f) => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:170px;">
+                      <div style="font-size:0.83rem;font-weight:700;">${esc(f.label_es)}</div>
+                      <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${f.diseases_informed.map((d) => esc(CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
+                    </div>
+                    <div class="tri-toggle">
+                      <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="present">+ Sí</button>
+                      <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="absent">− No</button>
+                    </div>
+                  </div>`,
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+
+        <input id="explorer-search" class="search-input" style="margin-bottom:10px;" type="search" placeholder="Filtrar síntomas de anamnesis..." value="${esc(state.conceptSearch)}" />
+
+        <div class="concept-list">
+          ${symptoms.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc))).join("") || `<p class="small muted">Sin síntomas para este filtro.</p>`}
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:12px;" data-explorer-step="objective">Continuar → 3. Exploración Objetiva (Vitales y Examen Físico)</button>
+      </div>
+    `;
+  }
+
+  // Step 3: Objective Examination (Vital Signs + Physical Exam Signs)
+  if (state.explorerStep === "objective") {
+    const topObj = res.recommended_pool_objective.slice(0, 2);
+    const sortByFocus = (a, b) => {
+      const fa = isConceptInChiefComplaint(a, activeCc) ? 0 : 1;
+      const fb = isConceptInChiefComplaint(b, activeCc) ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return a.concept_id.localeCompare(b.concept_id);
+    };
+
+    const vitals = CATALOG.filter(
+      (c) =>
+        c.semiology_layer === "objective_vitals" &&
+        c.care_settings.includes(state.setting) &&
+        (!q || `${c.label_es} ${c.concept_id}`.toLowerCase().includes(q)),
+    ).sort(sortByFocus);
+
+    const physical = CATALOG.filter(
+      (c) =>
+        c.semiology_layer === "objective_physical_exam" &&
+        c.care_settings.includes(state.setting) &&
+        (!q || `${c.label_es} ${c.concept_id}`.toLowerCase().includes(q)),
+    ).sort(sortByFocus);
+
+    return `
+      <div>
+        ${
+          topObj.length > 0
+            ? `<div class="voi-focus-banner">
+                <p class="section-label" style="color:#0f766e;margin-bottom:6px;">Próximo signo objetivo a buscar (Máximo ENBS en CLU)</p>
+                ${topObj
+                  .map(
+                    (f) => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                    <div style="flex:1;min-width:170px;">
+                      <div style="font-size:0.83rem;font-weight:700;">${esc(f.label_es)}</div>
+                      <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${esc(LAYER_LABELS[f.semiology_layer])}</span>
+                    </div>
+                    <div class="tri-toggle">
+                      <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="present">+ Sí</button>
+                      <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="absent">− No</button>
+                    </div>
+                  </div>`,
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+
+        <input id="explorer-search" class="search-input" style="margin-bottom:10px;" type="search" placeholder="Filtrar signos vitales o del examen físico..." value="${esc(state.conceptSearch)}" />
+
+        <div class="concept-list">
+          <p class="section-label" style="margin:2px 0 4px;">Signos vitales medidos (${vitals.length})</p>
+          ${vitals.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc))).join("")}
+
+          <p class="section-label" style="margin:10px 0 4px;">Examen físico objetivo (${physical.length})</p>
+          ${physical.map((c) => renderFindingRow(c, isConceptInChiefComplaint(c, activeCc))).join("")}
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:12px;" data-explorer-step="tests">Continuar → 4. Tests Desplegados por Estadística (ENBS)</button>
+      </div>
+    `;
+  }
+
+  // Step 4: Statistically Deployed Tests (ENBS-Driven Progressive Disclosure)
+  const enteredTests = CATALOG.filter(
+    (c) =>
+      c.kind === "test" &&
+      c.care_settings.includes(state.setting) &&
+      state.conceptTests[c.concept_id] !== undefined &&
+      state.conceptTests[c.concept_id] !== "not_done",
+  );
+
+  const recommendedIds = new Set();
+  const deployedCardsHtml = res.recommended_pool_tests
+    .map((rec, rankIdx) => {
+      if (rec.is_bundle) {
+        const bundle = BUNDLE_BY_ID.get(rec.concept_id);
+        const subControls = bundle
+          ? Object.entries(bundle.disease_targets)
+              .map(([did, tid]) => {
+                const subC = CATALOG_BY_ID.get(tid);
+                if (!subC) return "";
+                recommendedIds.add(tid);
+                return `
+                  <div style="border-top:1px solid var(--border);padding-top:7px;margin-top:7px;">
+                    <div class="small" style="font-weight:700;">${esc(subC.label_es)} <span class="pill pill-slate mono">${esc(CUBE.diseases[did]?.taxonomy.icd11.code ?? did)}</span></div>
+                    ${renderTestControlBlock(subC)}
+                  </div>`;
+              })
+              .join("")
+          : "";
+
+        return `
+          <div class="enbs-test-card bundle-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;">
+              <div>
+                <span class="pill pill-blue">#${rankIdx + 1} · Estudio Conjunto</span>
+                <span class="pill pill-teal">${fmtClu(rec.joint_enbs_clu)}</span>
+                <span class="pill pill-slate">${rec.turnaround_hours} h</span>
+              </div>
+            </div>
+            <div style="font-weight:800;font-size:0.9rem;margin-top:6px;">${esc(rec.label_es)}</div>
+            <div class="small muted">Informa simultáneamente: ${rec.diseases_informed.map((d) => esc(CUBE.diseases[d]?.name_es ?? d)).join(" + ")} (una sola carga procedural).</div>
+            ${subControls}
+          </div>
+        `;
+      }
+
+      const c = CATALOG_BY_ID.get(rec.concept_id);
+      if (!c) return "";
+      recommendedIds.add(c.concept_id);
+      const isTop = rankIdx === 0 && rec.is_actionable;
+      return `
+        <div class="enbs-test-card ${isTop ? "top-rec" : ""}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div class="chip-row">
+              <span class="pill ${rec.is_actionable ? "pill-teal" : "pill-slate"}">#${rankIdx + 1} · ${fmtClu(rec.joint_enbs_clu)}</span>
+              <span class="pill pill-slate">${rec.turnaround_hours} h · ${esc(rec.invasiveness)}</span>
+            </div>
+            <span class="small mono muted">${rec.diseases_informed.map((d) => esc(CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
+          </div>
+          <div style="font-weight:800;font-size:0.87rem;margin-top:6px;">${esc(c.label_es)}</div>
+          <div class="small muted">EVSI: ${rec.joint_evsi_clu.toFixed(2)} CLU · Carga/demora: ${rec.shared_burden_clu.toFixed(2)} CLU ${rec.is_actionable ? "· Accionable" : "· Baja ganancia actual"}</div>
+          ${renderTestControlBlock(c)}
+        </div>
+      `;
+    })
+    .join("");
+
+  const otherTests = CATALOG.filter(
+    (c) =>
+      c.kind === "test" &&
+      c.care_settings.includes(state.setting) &&
+      !recommendedIds.has(c.concept_id) &&
+      state.conceptTests[c.concept_id] === undefined,
+  );
+
+  return `
+    <div>
+      ${
+        enteredTests.length > 0
+          ? `<div style="margin-bottom:12px;">
+              <p class="section-label" style="color:#0f766e;">Tests cargados en este paciente (${enteredTests.length})</p>
+              ${enteredTests
+                .map(
+                  (c) => `
+                <div class="concept-item has-value" style="margin-bottom:7px;">
+                  <div class="concept-name">${esc(c.label_es)}</div>
+                  ${renderTestControlBlock(c)}
+                </div>`,
+                )
+                .join("")}
+            </div>`
+          : ""
+      }
+
+      <p class="section-label">Tests desplegados según tu semiología actual (ordenados por ENBS Bellman 1–2 pasos)</p>
+      <div class="concept-list" style="max-height:560px;">
+        ${deployedCardsHtml || `<p class="small muted">No hay estudios pendientes con ganancia informativa para las hipótesis activas.</p>`}
+      </div>
+
+      ${
+        otherTests.length > 0
+          ? `<details style="margin-top:10px;">
+              <summary>Otros estudios disponibles en ${esc(SETTING_LABELS[state.setting])} (${otherTests.length})</summary>
+              <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+                ${otherTests
+                  .map(
+                    (c) => `
+                  <div class="concept-item">
+                    <div class="concept-name">${esc(c.label_es)}</div>
+                    ${renderTestControlBlock(c)}
+                  </div>`,
+                  )
+                  .join("")}
+              </div>
+            </details>`
+          : ""
+      }
+    </div>
+  `;
+}
+
 function renderExplorerView() {
   const t0 = performance.now();
   const res = evaluateExplorerPool(CUBE, state.setting, {
@@ -406,109 +913,13 @@ function renderExplorerView() {
     conceptTests: state.conceptTests,
     patientModifiers: state.patientModifiers,
     perDiseaseCriteria: state.perDiseaseCriteria,
+    chiefComplaintId: state.chiefComplaintId,
   });
   const elapsedMs = (performance.now() - t0).toFixed(2);
-
-  // Filter concepts for input column
-  const q = state.conceptSearch.trim().toLowerCase();
-  const filteredConcepts = CATALOG.filter((c) => {
-    if (c.kind !== state.inputSubtab) return false;
-    if (!c.care_settings.includes(state.setting)) return false;
-    if (state.conceptDomain !== "all" && c.domain !== state.conceptDomain) return false;
-    if (q && !`${c.label_es} ${c.concept_id} ${c.domain}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  const domainsAvailable = Array.from(
-    new Set(
-      CATALOG.filter((c) => c.kind === state.inputSubtab && c.care_settings.includes(state.setting)).map(
-        (c) => c.domain,
-      ),
-    ),
-  ).sort();
-
-  const activeCount =
-    Object.values(state.conceptFindings).filter((v) => v === "present" || v === "absent").length +
-    Object.values(state.conceptTests).filter((v) => v !== undefined && v !== null && v !== "not_done").length;
-
-  const conceptItemsHtml = filteredConcepts
-    .map((c) => {
-      if (c.kind === "finding") {
-        const val = state.conceptFindings[c.concept_id] ?? "unknown";
-        const isSet = val === "present" || val === "absent";
-        const targetsCount = Object.keys(c.disease_targets).length;
-        return `
-          <div class="concept-item ${isSet ? "has-value" : ""}">
-            <div class="concept-header">
-              <div class="concept-name">
-                ${esc(c.label_es)}
-                ${c.is_red_flag ? `<span class="pill pill-red" style="margin-left:4px;">Alarma</span>` : ""}
-                ${targetsCount > 1 ? `<span class="pill pill-teal" style="margin-left:4px;">${targetsCount} dx</span>` : ""}
-              </div>
-              <div class="tri-toggle">
-                <button class="tri-btn ${val === "present" ? "on-pos" : ""}" data-finding="${esc(c.concept_id)}" data-val="present">Sí</button>
-                <button class="tri-btn ${val === "absent" ? "on-neg" : ""}" data-finding="${esc(c.concept_id)}" data-val="absent">No</button>
-                <button class="tri-btn ${val === "unknown" ? "on-unk" : ""}" data-finding="${esc(c.concept_id)}" data-val="unknown">—</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      // Test concept (binary OR multi-stratum / numeric)
-      const val = state.conceptTests[c.concept_id];
-      const isSet = val !== undefined && val !== null && val !== "not_done";
-      if (c.result_mode === "binary") {
-        return `
-          <div class="concept-item ${isSet ? "has-value" : ""}">
-            <div class="concept-header">
-              <div class="concept-name">
-                ${esc(c.label_es)}
-                <div class="small muted">${c.turnaround_hours} h · ${esc(c.invasiveness)}</div>
-              </div>
-              <div class="tri-toggle">
-                <button class="tri-btn ${val === "positive" ? "on-pos" : ""}" data-test="${esc(c.concept_id)}" data-val="positive">Pos</button>
-                <button class="tri-btn ${val === "negative" ? "on-neg" : ""}" data-test="${esc(c.concept_id)}" data-val="negative">Neg</button>
-                <button class="tri-btn ${!isSet ? "on-unk" : ""}" data-test="${esc(c.concept_id)}" data-val="not_done">—</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      // Ordinal / continuous SSLR test
-      const rawNum = state.numericInputs[c.concept_id] ?? (typeof val === "number" ? String(val) : "");
-      return `
-        <div class="concept-item ${isSet ? "has-value" : ""}">
-          <div class="concept-name">
-            ${esc(c.label_es)}
-            <span class="pill pill-blue" style="margin-left:4px;">SSLR</span>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <input
-              type="number"
-              step="any"
-              class="num-input"
-              style="max-width:140px;padding:6px 9px;font-size:0.82rem;"
-              placeholder="Valor numérico..."
-              value="${esc(rawNum)}"
-              data-num-test="${esc(c.concept_id)}"
-            />
-            ${isSet ? `<button class="btn btn-sm" data-test="${esc(c.concept_id)}" data-val="not_done">Limpiar</button>` : ""}
-          </div>
-          <div class="stratum-row">
-            ${c.strata
-              .map(
-                (st) => `
-              <button class="stratum-btn ${val === st.stratum_id ? "active" : ""}" data-test="${esc(c.concept_id)}" data-val="${esc(st.stratum_id)}">${esc(st.label)}</button>
-            `,
-              )
-              .join("")}
-          </div>
-        </div>
-      `;
-    })
-    .join("");
+  const cov = res.semiology_coverage;
+  const objTotal = cov.objective_vitals_count + cov.objective_physical_count;
+  const totalEntered = cov.subjective_count + objTotal + cov.tests_count;
+  const activeCc = CHIEF_COMPLAINTS.find((cc) => cc.complaint_id === res.chief_complaint_id);
 
   // STAT lane banner
   const statBanner =
@@ -537,59 +948,58 @@ function renderExplorerView() {
           .join("")
       : "";
 
-  // Next Discriminating Findings & Tests (Pool Joint ENBS)
-  const topFindings = res.recommended_pool_findings.slice(0, 3);
-  const topTests = res.recommended_pool_tests.slice(0, 3);
+  // Next-step synthesis banner in right column
+  const topSubj = res.recommended_pool_subjective[0];
+  const topObj = res.recommended_pool_objective[0];
+  const topTest = res.recommended_pool_tests[0];
 
-  const voiBox = `
+  const nextActionStrip = `
     <section class="card" style="margin-bottom:14px;border-color:#99f6e4;background:#fcfffe;">
       <div class="card-title">
-        <span>¿Qué preguntar o pedir ahora? (Máximo ENBS del Pool)</span>
-        <span class="pill pill-teal">Incertidumbre activa: ${res.total_active_evpi_clu.toFixed(2)} CLU</span>
+        <span>Guía estadística en tiempo real (Máximo ENBS en CLU)</span>
+        <span class="pill pill-teal">Incertidumbre EVPI: ${res.total_active_evpi_clu.toFixed(2)} CLU</span>
       </div>
-      <div class="voi-grid">
-        <div>
-          <p class="section-label">Próximos signos semiológicos (bedside)</p>
+      <div class="kv-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+        <div class="kv-box">
+          <div class="small muted" style="font-weight:800;">PREGUNTAR (SUBJETIVA)</div>
           ${
-            topFindings.length === 0
-              ? `<p class="small muted">Todos los signos relevantes fueron evaluados.</p>`
-              : topFindings
-                  .map(
-                    (f) => `
-                <div class="voi-item" style="margin-bottom:8px;">
-                  <div style="font-size:0.82rem;font-weight:700;">${esc(f.label_es)}</div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${f.diseases_informed.length} dx</span>
-                    <div class="tri-toggle">
-                      <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="present">+ Sí</button>
-                      <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="absent">− No</button>
-                    </div>
-                  </div>
-                </div>`,
-                  )
-                  .join("")
+            topSubj
+              ? `<div style="font-weight:700;font-size:0.82rem;margin:3px 0;">${esc(topSubj.label_es)}</div>
+                 <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                   <span class="voi-enbs">${fmtClu(topSubj.joint_enbs_clu)}</span>
+                   <div class="tri-toggle">
+                     <button class="tri-btn" data-finding="${esc(topSubj.concept_id)}" data-val="present">+Sí</button>
+                     <button class="tri-btn" data-finding="${esc(topSubj.concept_id)}" data-val="absent">−No</button>
+                   </div>
+                 </div>`
+              : `<div class="small muted">Anamnesis cubierta</div>`
           }
         </div>
-        <div>
-          <p class="section-label">Próximos estudios diagnósticos (1 y 2 pasos Bellman)</p>
+        <div class="kv-box">
+          <div class="small muted" style="font-weight:800;">EXAMINAR (OBJETIVA)</div>
           ${
-            topTests.length === 0
-              ? `<p class="small muted">No hay estudios pendientes con ganancia positiva.</p>`
-              : topTests
-                  .map(
-                    (t) => `
-                <div class="voi-item" style="margin-bottom:8px;">
-                  <div style="font-size:0.82rem;font-weight:700;">
-                    ${esc(t.label_es)}
-                    ${t.is_bundle ? `<span class="pill pill-teal" style="margin-left:4px;">Estudio conjunto</span>` : ""}
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span class="voi-enbs">${fmtClu(t.joint_enbs_clu)} · ${t.turnaround_hours} h</span>
-                    <span class="small muted">${t.diseases_informed.map((d) => esc(CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(" + ")}</span>
-                  </div>
-                </div>`,
-                  )
-                  .join("")
+            topObj
+              ? `<div style="font-weight:700;font-size:0.82rem;margin:3px 0;">${esc(topObj.label_es)}</div>
+                 <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                   <span class="voi-enbs">${fmtClu(topObj.joint_enbs_clu)}</span>
+                   <div class="tri-toggle">
+                     <button class="tri-btn" data-finding="${esc(topObj.concept_id)}" data-val="present">+Sí</button>
+                     <button class="tri-btn" data-finding="${esc(topObj.concept_id)}" data-val="absent">−No</button>
+                   </div>
+                 </div>`
+              : `<div class="small muted">Examen físico cubierto</div>`
+          }
+        </div>
+        <div class="kv-box">
+          <div class="small muted" style="font-weight:800;">ESTUDIO ÓPTIMO (TESTS)</div>
+          ${
+            topTest
+              ? `<div style="font-weight:700;font-size:0.82rem;margin:3px 0;">${esc(topTest.label_es)}</div>
+                 <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                   <span class="voi-enbs">${fmtClu(topTest.joint_enbs_clu)} · ${topTest.turnaround_hours}h</span>
+                   <button class="btn btn-sm" data-explorer-step="tests">Cargar →</button>
+                 </div>`
+              : `<div class="small muted">Sin estudios pendientes</div>`
           }
         </div>
       </div>
@@ -598,81 +1008,54 @@ function renderExplorerView() {
 
   return `
     <section class="card" style="margin-bottom:14px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <p class="section-label" style="margin-bottom:3px;">Modo Explorador · Evaluación del Pool Completo (PASCAL-Dx v2.0)</p>
-          <div class="small muted">Ingresá signos, síntomas y tests del paciente: Pascal actualiza simultáneamente todas las enfermedades del pool con H-CCLR + cortes CLU.</div>
+          <p class="section-label" style="margin-bottom:3px;">Modo Explorador Semiológico · Pool Completo PASCAL-Dx v2.0</p>
+          <div class="small muted">
+            <strong>${esc(SETTING_LABELS[state.setting])}</strong> · Motivo: <strong>${esc(activeCc?.label_es ?? "Exploración abierta")}</strong>
+          </div>
         </div>
         <div class="chip-row">
           ${EXPLORER_PRESETS.map((p) => `<button class="chip chip-preset" data-preset="${esc(p.id)}">${esc(p.label)}</button>`).join("")}
-          <button class="chip" id="btn-clear-explorer">Limpiar (${activeCount})</button>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
-        <div>
-          <p class="section-label">Contexto asistencial (Pre-test y deterioro λ)</p>
-          <div class="chip-row">
-            ${Object.entries(SETTING_LABELS)
-              .map(
-                ([k, lbl]) =>
-                  `<button class="chip ${state.setting === k ? "active" : ""}" data-setting="${k}">${esc(lbl)}</button>`,
-              )
-              .join("")}
-          </div>
-        </div>
-        <div>
-          <p class="section-label">Perfil del paciente (Spectrum Overrides)</p>
-          <div class="chip-row">
-            <button class="chip ${state.patientModifiers.age_ge_75_or_frail ? "active" : ""}" data-mod-bool="age_ge_75_or_frail">Edad ≥75 / frágil</button>
-            <button class="chip ${state.patientModifiers.obesity_bmi_ge_30 ? "active" : ""}" data-mod-bool="obesity_bmi_ge_30">Obesidad IMC ≥30</button>
-            <button class="chip ${state.patientModifiers.ckd_gfr_lt_30 ? "active" : ""}" data-mod-bool="ckd_gfr_lt_30">ERC TFG &lt;30</button>
-            <select id="sel-immune" class="select-input" style="width:auto;padding:5px 10px;font-size:0.78rem;border-radius:999px;">
-              <option value="immunocompetent" ${state.patientModifiers.host_immune_status === "immunocompetent" ? "selected" : ""}>Huésped: Inmunocompetente</option>
-              <option value="neutropenic_prolonged" ${state.patientModifiers.host_immune_status === "neutropenic_prolonged" ? "selected" : ""}>Huésped: Neutropenia prolongada</option>
-              <option value="non_neutropenic_ic" ${state.patientModifiers.host_immune_status === "non_neutropenic_ic" ? "selected" : ""}>Huésped: Inmunocomp. no neutropénico</option>
-              <option value="icu_viral_ards" ${state.patientModifiers.host_immune_status === "icu_viral_ards" ? "selected" : ""}>Huésped: UCI / SDRA viral</option>
-            </select>
-          </div>
+          <button class="chip" id="btn-clear-explorer">Reiniciar (${totalEntered})</button>
         </div>
       </div>
     </section>
 
     <div class="explorer-grid">
-      <!-- Left Column: Evidence Input -->
+      <!-- Left Column: Semiology-First Propedeutic Flow -->
       <section class="card">
-        <div class="card-title">
-          <span>Evidencia clínica del paciente</span>
-          <span class="pill pill-teal">${activeCount} dato(s)</span>
+        <div class="semio-steps" role="tablist" aria-label="Pasos de la Historia Clínica Semiológica">
+          <button class="semio-step-btn ${state.explorerStep === "antecedents" ? "active" : ""}" data-explorer-step="antecedents">
+            <span>1. Antec. y Motivo</span>
+            <span class="step-cnt">${cov.active_antecedents_count} terreno</span>
+          </button>
+          <button class="semio-step-btn ${state.explorerStep === "subjective" ? "active" : ""}" data-explorer-step="subjective">
+            <span>2. Subjetiva</span>
+            <span class="step-cnt">${cov.subjective_count} síntoma(s)</span>
+          </button>
+          <button class="semio-step-btn ${state.explorerStep === "objective" ? "active" : ""}" data-explorer-step="objective">
+            <span>3. Objetiva</span>
+            <span class="step-cnt">${objTotal} signo(s)</span>
+          </button>
+          <button class="semio-step-btn ${state.explorerStep === "tests" ? "active" : ""}" data-explorer-step="tests">
+            <span>4. Tests (ENBS)</span>
+            <span class="step-cnt">${cov.tests_count} cargado(s)</span>
+          </button>
         </div>
-        <div class="subtabs" style="margin-top:4px;">
-          <button class="subtab ${state.inputSubtab === "finding" ? "active" : ""}" data-input-subtab="finding">Signos y Síntomas</button>
-          <button class="subtab ${state.inputSubtab === "test" ? "active" : ""}" data-input-subtab="test">Tests y Estudios</button>
-        </div>
-        <input id="explorer-search" class="search-input" type="search" placeholder="Buscar signo, síntoma o estudio (ej. hipoxemia, NT-proBNP, PHQ-9)..." value="${esc(state.conceptSearch)}" />
-        <div class="chip-row" style="margin:9px 0 10px;">
-          <button class="chip ${state.conceptDomain === "all" ? "active" : ""}" data-domain="all">Todos</button>
-          ${domainsAvailable
-            .map(
-              (dom) =>
-                `<button class="chip ${state.conceptDomain === dom ? "active" : ""}" data-domain="${esc(dom)}">${esc(DOMAIN_LABELS[dom] ?? dom)}</button>`,
-            )
-            .join("")}
-        </div>
-        <div class="concept-list">
-          ${conceptItemsHtml || `<p class="small muted">No hay conceptos que coincidan con este filtro en ${esc(SETTING_LABELS[state.setting])}.</p>`}
-        </div>
+
+        ${renderExplorerStepPanel(res)}
       </section>
 
-      <!-- Right Column: Live Ranked Pool Differential -->
+      <!-- Right Column: Live Statistical Reasoning Output -->
       <div>
         ${statBanner}
         ${coexistBanner}
-        ${voiBox}
+        ${nextActionStrip}
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
           <p class="section-label" style="margin:0;">
-            Diagnósticos activos del pool (${res.active_hypotheses.length} de ${res.evaluated_pool_size} evaluados en ${elapsedMs} ms)
+            Diagnósticos posibles del pool (${res.active_hypotheses.length} activos de ${res.evaluated_pool_size} · ${elapsedMs} ms)
           </p>
           <span class="small mono muted">SHA-256: ${esc(res.audit_envelope.output_sha256_prefix)}</span>
         </div>
@@ -680,8 +1063,8 @@ function renderExplorerView() {
         ${
           res.active_hypotheses.length === 0
             ? `<div class="alert-box alert-info">
-                <strong>Sin evidencia ingresada todavía (Zero-Evidence Guardrail activo):</strong>
-                Ingresá al menos un signo, síntoma o resultado de test a la izquierda — o elegí un caso rápido arriba — para que Pascal calcule el ranking diferencial del pool.
+                <strong>Zero-Evidence Guardrail activo (0 signos/tests ingresados):</strong>
+                Definí antecedentes y motivo de consulta, y luego cargá hallazgos en <strong>2. Subjetiva</strong> o <strong>3. Objetiva</strong> para ver la trayectoria <em>Pre-test → Semiología → +Tests</em> sobre todo el pool.
               </div>`
             : res.active_hypotheses.map((h, i) => renderHypothesisCard(h, i, false)).join("")
         }
@@ -700,7 +1083,7 @@ function renderExplorerView() {
         ${
           res.background_hypotheses.length > 0
             ? `<details>
-                <summary>Otras patologías del pool en ${esc(SETTING_LABELS[state.setting])} sin datos ingresados (${res.background_hypotheses.length})</summary>
+                <summary>Resto del pool en ${esc(SETTING_LABELS[state.setting])} sin evidencia ingresada (${res.background_hypotheses.length})</summary>
                 <div style="margin-top:10px;">
                   ${res.background_hypotheses
                     .map(
@@ -709,7 +1092,7 @@ function renderExplorerView() {
                       <div>
                         <span class="pill pill-slate mono">${esc(h.icd11_code)}</span>
                         <strong style="margin-left:6px;font-size:0.86rem;">${esc(h.name_es)}</strong>
-                        <span class="small muted" style="margin-left:6px;">Pre-test ${fmtPct(h.pretest_probability.low)}–${fmtPct(h.pretest_probability.high)}</span>
+                        <span class="small muted" style="margin-left:6px;">Pre-test ${fmtIntervalPct(h.pretest_probability)}</span>
                       </div>
                       <button class="btn btn-sm" data-open-disease="${esc(h.disease_id)}" data-open-section="overview">Ver Ficha</button>
                     </div>`,
@@ -792,14 +1175,17 @@ function renderDiseaseDetail(disease) {
         <p class="section-label">Semiología cuantitativa (${disease.signs_and_symptoms.length} signos y síntomas)</p>
         <table class="data-table">
           <thead>
-            <tr><th>Signo / Síntoma</th><th>Fase / Frecuencia</th><th>LR+ (credal)</th><th>LR− (credal)</th><th>Grado / Perla</th></tr>
+            <tr><th>Tipo / Signo o Síntoma</th><th>Fase / Frecuencia</th><th>LR+ (credal)</th><th>LR− (credal)</th><th>Grado / Perla</th></tr>
           </thead>
           <tbody>
             ${disease.signs_and_symptoms
-              .map(
-                (f) => `
+              .map((f) => {
+                const kindLabel =
+                  f.kind === "symptom" ? "Subjetiva" : f.kind === "vital_sign" ? "Vitales" : "Ex. Físico";
+                return `
               <tr>
                 <td>
+                  <span class="pill pill-blue" style="margin-bottom:4px;">${kindLabel}</span><br/>
                   <strong>${esc(f.name)}</strong>
                   ${f.is_red_flag ? `<div><span class="pill pill-red" style="margin-top:4px;">Bandera roja</span></div>` : ""}
                 </td>
@@ -810,8 +1196,8 @@ function renderDiseaseDetail(disease) {
                   <span class="pill pill-slate">GRADE ${esc(f.evidence_grade)}</span>
                   <div class="small muted" style="margin-top:4px;">${esc(f.clinical_pearl || "")}</div>
                 </td>
-              </tr>`,
-              )
+              </tr>`;
+              })
               .join("")}
           </tbody>
         </table>
@@ -823,16 +1209,12 @@ function renderDiseaseDetail(disease) {
         .map(
           (t) => `
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
-            <div>
-              <h3 style="margin:0 0 4px;font-size:0.96rem;">${esc(t.name)}</h3>
-              <div class="chip-row">
-                <span class="pill pill-teal">${esc(t.role)}</span>
-                <span class="pill pill-slate">${t.turnaround_hours} h</span>
-                <span class="pill pill-slate">${esc(t.invasiveness)}</span>
-                <span class="pill pill-blue">GRADE ${esc(t.evidence_grade)} · ${esc(t.evidence_origin)}</span>
-              </div>
-            </div>
+          <h3 style="margin:0 0 6px;font-size:0.96rem;">${esc(t.name)}</h3>
+          <div class="chip-row">
+            <span class="pill pill-teal">${esc(t.role)}</span>
+            <span class="pill pill-slate">${t.turnaround_hours} h</span>
+            <span class="pill pill-slate">${esc(t.invasiveness)}</span>
+            <span class="pill pill-blue">GRADE ${esc(t.evidence_grade)} · ${esc(t.evidence_origin)}</span>
           </div>
           <p class="small" style="margin:10px 0 8px;"><strong>Hallazgo esperado:</strong> ${esc(t.expected_findings)}</p>
           <div class="kv-grid">
@@ -915,11 +1297,7 @@ function renderDiseaseDetail(disease) {
                 .join("")}
             </div>
             <div class="kv-box" style="background:#f0fdfa;border-color:#99f6e4;">
-              ${
-                ev.score_interval
-                  ? `<div><strong>Puntaje (No-Imputación):</strong> <span class="mono">[${ev.score_interval.low}, ${ev.score_interval.high}]</span></div>`
-                  : ""
-              }
+              ${ev.score_interval ? `<div><strong>Puntaje (No-Imputación):</strong> <span class="mono">[${ev.score_interval.low}, ${ev.score_interval.high}]</span></div>` : ""}
               <div><strong>Clasificaciones confirmadas:</strong> ${ev.matched_classifications.length ? esc(ev.matched_classifications.join(" · ")) : "Ninguna todavía"}</div>
               <div><strong>Clasificaciones posibles:</strong> ${ev.possible_classifications.length ? esc(ev.possible_classifications.join(" · ")) : "No cumple"}</div>
               ${ev.missing_item_ids.length ? `<div class="small muted" style="margin-top:4px;">Ítems desconocidos: ${ev.missing_item_ids.map((x) => `<code>${esc(x)}</code>`).join(", ")}</div>` : ""}
@@ -1005,20 +1383,14 @@ function renderDiseaseDetail(disease) {
         <p class="section-label">Escenario clínico</p>
         <div class="chip-row" style="margin-bottom:12px;">
           ${schemes
-            .map(
-              (s, i) =>
-                `<button class="chip ${i === scIdx ? "active" : ""}" data-scen-idx="${i}">${esc(s.scenario_label)}</button>`,
-            )
+            .map((s, i) => `<button class="chip ${i === scIdx ? "active" : ""}" data-scen-idx="${i}">${esc(s.scenario_label)}</button>`)
             .join("")}
         </div>
 
         <p class="section-label">Líneas terapéuticas</p>
         <div class="chip-row" style="margin-bottom:12px;">
           ${lines
-            .map(
-              (l, i) =>
-                `<button class="chip ${i === lnIdx ? "active" : ""}" data-line-idx="${i}">${esc(l.line_label)}</button>`,
-            )
+            .map((l, i) => `<button class="chip ${i === lnIdx ? "active" : ""}" data-line-idx="${i}">${esc(l.line_label)}</button>`)
             .join("")}
         </div>
 
@@ -1081,12 +1453,9 @@ function renderDiseaseDetail(disease) {
               <input id="inp-weight-kg" type="number" min="20" max="250" value="${state.patientWeightKg}" class="num-input" style="width:84px;display:inline-block;padding:5px 8px;margin-left:6px;" />
             </label>
             <div class="chip-row">
-              <span class="small muted" style="align-self:center;">Fármacos basales del paciente:</span>
+              <span class="small muted" style="align-self:center;">Fármacos basales:</span>
               ${Object.entries(SIMULATED_BASELINE_DRUGS)
-                .map(
-                  ([id, info]) =>
-                    `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${id}">${esc(info.label)}</button>`,
-                )
+                .map(([id, info]) => `<button class="chip ${state.baselineDrugIds.has(id) ? "active" : ""}" data-base-drug="${id}">${esc(info.label)}</button>`)
                 .join("")}
             </div>
           </div>
@@ -1156,10 +1525,7 @@ function renderDiseaseDetail(disease) {
           ["evolution", "Evolución"],
           ["treatment", "Tratamientos & Concomitant"],
         ]
-          .map(
-            ([id, lbl]) =>
-              `<button class="subtab ${sec === id ? "active" : ""}" data-disease-sec="${id}">${esc(lbl)}</button>`,
-          )
+          .map(([id, lbl]) => `<button class="subtab ${sec === id ? "active" : ""}" data-disease-sec="${id}">${esc(lbl)}</button>`)
           .join("")}
       </div>
     </section>
@@ -1187,14 +1553,11 @@ function renderLibraryView() {
       <p class="small muted" style="margin:0 0 10px;">
         Elegí cualquier enfermedad para consultar síntesis Nivel Pascal Clínico: descripción breve, epidemiología, semiología con LR, tests SSLR, criterios computables, evolución y posología por líneas enlazada a Concomitant Pascal.
       </p>
-      <input id="library-search" class="search-input" type="search" placeholder="Buscar enfermedad por nombre, sinónimo, CIE-11 o CIE-10 (ej. neumonía, BD10, depresión, epilepsia)..." value="${esc(state.librarySearch)}" />
+      <input id="library-search" class="search-input" type="search" placeholder="Buscar enfermedad por nombre, sinónimo, CIE-11 o CIE-10..." value="${esc(state.librarySearch)}" />
       <div class="chip-row" style="margin-top:10px;">
         <button class="chip ${state.libraryChapter === "all" ? "active" : ""}" data-lib-ch="all">Todos los capítulos</button>
         ${CUBE.icd11_chapters_covered
-          .map(
-            (ch) =>
-              `<button class="chip ${state.libraryChapter === ch ? "active" : ""}" data-lib-ch="${esc(ch)}">Cap. ${esc(ch)}</button>`,
-          )
+          .map((ch) => `<button class="chip ${state.libraryChapter === ch ? "active" : ""}" data-lib-ch="${esc(ch)}">Cap. ${esc(ch)}</button>`)
           .join("")}
       </div>
     </section>
@@ -1231,6 +1594,9 @@ function bindEvents() {
       const p = EXPLORER_PRESETS.find((x) => x.id === btn.dataset.preset);
       if (!p) return;
       state.setting = p.setting;
+      state.chiefComplaintId = p.chiefComplaintId;
+      state.explorerStep = p.step;
+      state.conceptSearch = "";
       state.conceptFindings = { ...p.findings };
       state.conceptTests = { ...p.tests };
       state.numericInputs = {};
@@ -1241,10 +1607,13 @@ function bindEvents() {
         age_ge_75_or_frail: false,
         obesity_bmi_ge_30: false,
         ckd_gfr_lt_30: false,
+        prior_antimicrobial_or_antifungal: false,
+        atrial_fibrillation: false,
+        pregnancy: false,
         host_immune_status: "immunocompetent",
         ...p.modifiers,
       };
-      state.perDiseaseCriteria = {};
+      state.perDiseaseCriteria = structuredClone(p.criteria ?? {});
       render();
     });
   });
@@ -1256,14 +1625,32 @@ function bindEvents() {
       state.conceptTests = {};
       state.numericInputs = {};
       state.perDiseaseCriteria = {};
+      state.chiefComplaintId = "cc_open_pool";
+      state.explorerStep = "antecedents";
       render();
     });
   }
 
-  // Setting & modifiers
+  // Semiology step switcher
+  root.querySelectorAll("[data-explorer-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.explorerStep = btn.dataset.explorerStep;
+      state.conceptSearch = "";
+      render();
+    });
+  });
+
+  // Setting, chief complaint & antecedents
   root.querySelectorAll("[data-setting]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.setting = btn.dataset.setting;
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-cc]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.chiefComplaintId = btn.dataset.cc;
       render();
     });
   });
@@ -1284,18 +1671,23 @@ function bindEvents() {
     });
   }
 
-  // Input subtabs & domain filter
-  root.querySelectorAll("[data-input-subtab]").forEach((btn) => {
+  // Antecedent definitional/exclusion gates (Capa 0)
+  root.querySelectorAll("[data-ant-gate]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.inputSubtab = btn.dataset.inputSubtab;
-      state.conceptDomain = "all";
-      render();
-    });
-  });
-
-  root.querySelectorAll("[data-domain]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.conceptDomain = btn.dataset.domain;
+      const g = btn.dataset.antGate;
+      if (g === "bipolar") {
+        const cur = state.perDiseaseCriteria.major_depressive_disorder?.no_prior_mania_or_organic === "false";
+        if (cur) delete state.perDiseaseCriteria.major_depressive_disorder;
+        else state.perDiseaseCriteria.major_depressive_disorder = { no_prior_mania_or_organic: "false" };
+      } else if (g === "eortc") {
+        const cur = state.perDiseaseCriteria.invasive_pulmonary_aspergillosis?.host_factor_present === "true";
+        if (cur) delete state.perDiseaseCriteria.invasive_pulmonary_aspergillosis;
+        else state.perDiseaseCriteria.invasive_pulmonary_aspergillosis = { host_factor_present: "true" };
+      } else if (g === "lvef") {
+        const cur = state.perDiseaseCriteria.heart_failure_reduced_ef?.lvef_le_40 === "true";
+        if (cur) delete state.perDiseaseCriteria.heart_failure_reduced_ef;
+        else state.perDiseaseCriteria.heart_failure_reduced_ef = { lvef_le_40: "true" };
+      }
       render();
     });
   });
@@ -1360,7 +1752,7 @@ function bindEvents() {
     });
   });
 
-  // Definitional gate quick buttons
+  // Definitional gate quick buttons on cards
   root.querySelectorAll("[data-def-disease]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const did = btn.dataset.defDisease;
@@ -1494,8 +1886,11 @@ function render() {
   bindEvents();
 }
 
-// Register offline PWA Service Worker (works on HTTPS & localhost)
-if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+// Register offline PWA Service Worker
+if (
+  "serviceWorker" in navigator &&
+  (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")
+) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });

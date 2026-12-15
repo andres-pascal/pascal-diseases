@@ -263,6 +263,11 @@ describe("@pascal-dx/core v2.0.0 — Exact Python <-> TypeScript Golden & SHA-25
       ward_febrile_ic_hrct_pos: evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
         conceptFindings: { concept_fever_refractory: "present" },
         conceptTests: { hrct_chest: "positive" },
+        chiefComplaintId: "cc_fever_infection",
+      }),
+      er_dyspnea_cc_with_seizure_no_tunnel_vision: evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+        conceptFindings: { continuous_gtc_ge_5min: "present" },
+        chiefComplaintId: "cc_dyspnea_respiratory",
       }),
     };
     assertDeepParity(tsGv8, GOLDEN.gv8_global_explorer_pool, "gv8");

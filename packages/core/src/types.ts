@@ -540,10 +540,25 @@ export interface SyndromePanelSpec {
   }[];
 }
 
+export type SemiologyLayer =
+  | "subjective_anamnesis"
+  | "objective_vitals"
+  | "objective_physical_exam"
+  | "diagnostic_test";
+
+export interface ChiefComplaintSpec {
+  readonly complaint_id: string;
+  readonly label_es: string;
+  readonly subtitle_es: string;
+  readonly focus_disease_ids: readonly string[];
+  readonly focus_domains: readonly string[];
+}
+
 export interface SharedExplorerConceptSpec {
   readonly concept_id: string;
   readonly label_es: string;
   readonly kind: "finding" | "test";
+  readonly semiology_layer?: SemiologyLayer;
   readonly domain: string;
   readonly is_red_flag?: boolean;
   readonly replaces_native_keys?: readonly string[];
@@ -563,6 +578,7 @@ export interface ExplorerConceptsConfig {
   readonly concepts_version: string;
   readonly last_updated: string;
   readonly description_es?: string;
+  readonly chief_complaints?: readonly ChiefComplaintSpec[];
   readonly shared_concepts: readonly SharedExplorerConceptSpec[];
   readonly modality_bundles: readonly ModalityBundleSpec[];
 }
@@ -578,8 +594,11 @@ export interface ExplorerConceptCatalogEntry {
   readonly concept_id: string;
   readonly label_es: string;
   readonly kind: "finding" | "test";
+  readonly semiology_layer: SemiologyLayer;
   readonly domain: string;
   readonly is_red_flag: boolean;
+  readonly lr_pos: Interval | null;
+  readonly lr_neg: Interval | null;
   readonly result_mode: TestResultMode;
   readonly strata: readonly ExplorerConceptStratumSummary[];
   readonly turnaround_hours: number;
@@ -590,6 +609,22 @@ export interface ExplorerConceptCatalogEntry {
 
 export type ExplorerPoolStatus = "ACTIVE_MATCH" | "RULED_OUT_BY_EVIDENCE" | "UNEXPLORED_BACKGROUND";
 
+export interface EvidenceByLayerCounts {
+  readonly antecedents_overrides: number;
+  readonly subjective_anamnesis: number;
+  readonly objective_vitals: number;
+  readonly objective_physical_exam: number;
+  readonly diagnostic_test: number;
+}
+
+export interface SemiologyCoverageSummary {
+  readonly active_antecedents_count: number;
+  readonly subjective_count: number;
+  readonly objective_vitals_count: number;
+  readonly objective_physical_count: number;
+  readonly tests_count: number;
+}
+
 export interface ExplorerHypothesisEntry {
   readonly disease_id: string;
   readonly name_es: string;
@@ -598,9 +633,12 @@ export interface ExplorerHypothesisEntry {
   readonly diagnostic_paradigm: DiagnosticParadigm;
   readonly pool_status: ExplorerPoolStatus;
   readonly evidence_match_count: number;
+  readonly evidence_by_layer: EvidenceByLayerCounts;
   readonly log_bayes_factor: number;
+  readonly semiology_log_bayes_factor: number;
   readonly evpi_clu: number;
   readonly pretest_probability: Interval;
+  readonly after_semiology_probability: Interval;
   readonly posterior_probability: Interval;
   readonly posterior_mid: number;
   readonly decision: DiagnosticDecisionEnum;
@@ -616,6 +654,7 @@ export interface ExplorerPoolActionRec {
   readonly concept_id: string;
   readonly label_es: string;
   readonly kind: "finding" | "test";
+  readonly semiology_layer: SemiologyLayer;
   readonly domain: string;
   readonly is_bundle: boolean;
   readonly diseases_informed: readonly string[];
@@ -629,12 +668,16 @@ export interface ExplorerPoolActionRec {
 
 export interface ExplorerPoolResponseV2 {
   readonly setting: CareSettingDx;
+  readonly chief_complaint_id: string;
   readonly evaluated_pool_size: number;
+  readonly semiology_coverage: SemiologyCoverageSummary;
   readonly active_hypotheses: readonly ExplorerHypothesisEntry[];
   readonly ruled_out_hypotheses: readonly ExplorerHypothesisEntry[];
   readonly background_hypotheses: readonly ExplorerHypothesisEntry[];
   readonly coexistence_alerts: readonly { readonly diseases: readonly [string, string]; readonly clinical_note_es: string }[];
   readonly recommended_pool_findings: readonly ExplorerPoolActionRec[];
+  readonly recommended_pool_subjective: readonly ExplorerPoolActionRec[];
+  readonly recommended_pool_objective: readonly ExplorerPoolActionRec[];
   readonly recommended_pool_tests: readonly ExplorerPoolActionRec[];
   readonly mandatory_stat_actions: readonly MandatoryStatActionSpec[];
   readonly total_active_evpi_clu: number;
