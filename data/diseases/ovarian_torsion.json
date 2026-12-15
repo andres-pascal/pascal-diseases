@@ -1,0 +1,819 @@
+{
+  "id": "ovarian_torsion",
+  "name_es": "Torsión Ovárica / Anexial Aguda",
+  "name_en": "Acute Ovarian / Adnexal Torsion",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "GA34",
+      "title_es": "Torsión de ovario, pedículo ovárico o trompa de Falopio",
+      "title_en": "Torsion of ovary, ovarian pedicle or fallopian tube",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1480402901"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N83.51",
+        "N83.53"
+      ],
+      "snomed_ct": [
+        "128320003"
+      ],
+      "mondo": [
+        "MONDO:0001057"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D058446"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Torsión ovárica",
+      "Torsión anexial aguda",
+      "Torsión de quiste ovárico",
+      "Abdomen agudo ginecológico isquémico"
+    ],
+    "synonyms_en": [
+      "Ovarian torsion",
+      "Adnexal torsion"
+    ],
+    "specialties": [
+      "Obstetricia y Ginecología",
+      "Emergentología",
+      "Cirugía General"
+    ],
+    "organ_systems": [
+      "Genitourinario / Reproductivo"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia quirúrgica ginecológica tiempo-dependiente causada por la rotación del ovario y/o trompa sobre su pedículo vascular (ligamento infundibulopélvico), comprometiendo primero el drenaje venoso/linfático (edema masivo) y luego la irrigación arterial con riesgo de necrosis ovárica e infertilidad. Presentación clásica: dolor pélvico unilateral de inicio súbito e intenso (frecuentemente derecho) acompañado de náuseas y vómitos profusos. La Guía ACOG CO 783 y el metaanálisis UOG 2022 subrayan dos reglas críticas: 1) un flujo Doppler arterial NORMAL JAMÁS descarta torsión (doble irrigación ovárica); 2) ante sospecha clínica alta, la laparoscopía urgente con detorsión y PRESERVACIÓN OVÁRICA es el tratamiento definitivo (aun cuando el ovario luzca violáceo o negruzco).",
+    "fisiopatologia_esencial": "Una masa ovárica benigna (>=5 cm: quiste funcional, teratoma/dermoide o hiperestimulación) actúa como fulcro de rotación; la obstrucción venosa precoz genera edema estromal masivo y folículos desplazados a la periferia ('collar de perlas'), progresando a infarto hemorrágico.",
+    "epidemiologia_clave": "5.ª emergencia quirúrgica ginecológica más frecuente; predomina en mujeres en edad reproductiva (80%) y es ligeramente más común en el lado derecho (60%) porque el colon sigmoide limita la movilidad del anexo izquierdo.",
+    "factores_de_riesgo": [
+      "Quiste o masa ovárica benigna >=5 cm (especialmente teratoma maduro / dermoide o quiste folicular)",
+      "Inducción de ovulación / síndrome de hiperestimulación ovárica y primer trimestre de embarazo (cuerpo lúteo)",
+      "Antecedente previo de torsión ovárica o ligamentos útero-ováricos elongados en adolescentes"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ACOG CO 783 (Regla de oro): la presencia de flujo arterial en el eco-Doppler NO descarta torsión ovárica (sensibilidad del Doppler aislado solo ~50–65% por doble irrigación ovárica y torsión intermitente).",
+      "Signo del remolino (whirlpool sign — pedículo vascular torsionado en EcoTV) tiene especificidad >95% (UOG 2022: LR+ >15).",
+      "Preservación ovárica obligatoria (ACOG CO 783): realizar detorsión laparoscópica conservadora salvo necrosis franca desintegrada o malignidad — >90% de los ovarios de aspecto 'isquémico negro-azulado' recuperan función folicular!"
+    ],
+    "trampas_diagnosticas": [
+      "El dolor puede ser intermitente (torsión-detorsión espontánea), generando falsa sensación de alivio antes del infarto definitivo.",
+      "Siempre pedir prueba de embarazo beta-hCG inmediata (puede coexistir con embarazo del 1.º trimestre o simular embarazo ectópico).",
+      "No retrasar la laparoscopía para obtener una TC o RM si la clínica + ovario aumentado de volumen con edema estromal ya sugieren torsión."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "ectopic_pregnancy",
+        "icd11_code": "JA01",
+        "name_es": "Embarazo ectópico roto (excluir SIEMPRE con beta-hCG)",
+        "distinguishing_clue": "beta-hCG positiva y hemoperitoneo/saco extrauterino."
+      },
+      {
+        "disease_id": "acute_appendicitis",
+        "icd11_code": "DB10.0",
+        "name_es": "Apendicitis aguda (gran imitador de torsión derecha)",
+        "distinguishing_clue": "Dolor progresivo con migración periumbilical a FID, fiebre/leucocitosis y apéndice >6 mm."
+      },
+      {
+        "disease_id": "pelvic_inflammatory_disease",
+        "icd11_code": "GA05",
+        "name_es": "Enfermedad inflamatoria pélvica / Absceso tuboovárico",
+        "distinguishing_clue": "Inicio más gradual, dolor bilateral, flujo mucopurulento y fiebre."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sudden_severe_unilateral_adnexal_pain",
+      "name": "Dolor pélvico/fosa ilíaca unilateral de inicio súbito e intenso (frecuentemente derecho o intermitente en crisis)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0034267",
+      "snomed_ct": "30473006",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "torsion_pain_onset",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "narrative_phrases_es": [
+        "torsion ovarica",
+        "torsion anexial",
+        "dolor pelvico unilateral subito intenso",
+        "dolor agudo en fosa iliaca con quiste ovarico"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "sin dolor pelvico unilateral"
+      ],
+      "clinical_pearl": "El inicio hiperagudo severo (a menudo tras ejercicio o brusco) diferencia la torsión de la apendicitis y la EIP."
+    },
+    {
+      "id": "torsion_prominent_nausea_vomiting",
+      "name": "Náuseas y vómitos profusos precoces (reflejo vagal por isquemia anexial — presente en ~70–85%)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422400008",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.52
+      },
+      "independence_group": "torsion_vagal_emesis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "narrative_phrases_es": [
+        "vomitos incoercibles con dolor pelvico",
+        "nauseas y vomitos intensos con dolor anexial"
+      ],
+      "clinical_pearl": "Mucho más prominente y precoz que en quiste simple no torsionado o EIP."
+    },
+    {
+      "id": "known_ovarian_cyst_ge_5cm_or_palpable_mass",
+      "name": "Masa anexial palpable dolorosa o antecedente conocido de quiste ovárico >=5 cm / estimulación ovárica",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000138",
+      "snomed_ct": "79883001",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "torsion_adnexal_mass",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "narrative_phrases_es": [
+        "quiste ovarico mayor a 5 cm",
+        "teratoma ovarico",
+        "hiperestimulacion ovarica",
+        "masa anexial dolorosa en mujer joven"
+      ],
+      "clinical_pearl": "Presente en >80% de las torsiones ováricas adultas (quiste dermoide/funcional)."
+    },
+    {
+      "id": "adnexal_tenderness_rebound_ischemia",
+      "name": "Dolor intenso a la palpación anexial unilateral con defensa o irritación peritoneal (signo de isquemia progresiva)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002585",
+      "snomed_ct": "35611005",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "torsion_adnexal_mass",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "narrative_phrases_es": [
+        "defensa en fosa iliaca con quiste",
+        "sensibilidad anexial severa",
+        "irritacion peritoneal anexial"
+      ],
+      "clinical_pearl": "Fiebre baja y defensa localizada aparecen con infarto hemorrágico progresivo; activar cirugía de inmediato."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Ventana crítica de salvataje ovárico: ante clínica típica + ovario aumentado/edematoso, activar laparoscopía diagnóstica-terapéutica urgente sin esperar pérdida de flujo Doppler."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 78.0,
+      "ward": 72.0
+    },
+    "fn_catastrophic_k": 4.2,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.8,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 6.5,
+    "acute_instability_red_flag_ids": [
+      "sudden_severe_unilateral_adnexal_pain"
+    ],
+    "l_anchor_full_clu": 14.0,
+    "l_anchor_emp_clu": 7.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ovarian_torsion_stat_laparoscopy_detorsion",
+      "name": "INTERCONSULTA GINECO-QUIRÚRGICA STAT PARA LAPAROSCOPÍA Y DETORSIÓN OVÁRICA (ACOG CO 783): NPO + vía IV + beta-hCG + analgesia/antiemético — NO descartar por Doppler normal",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "sudden_severe_unilateral_adnexal_pain"
+      ],
+      "reason_es": "ACOG CO 783: la torsión ovárica es un diagnóstico quirúrgico y la detorsión temprana preserva la fertilidad y la función hormonal ovárica.",
+      "turnaround_hours": 0.35,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pelvic_tvus_whirlpool_enlarged_ovary",
+      "name": "Ecografía pélvica / transvaginal en escala de grises (ovario aumentado asimétrico >4–5 cm, edema estromal, folículos periféricos y signo del remolino)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estudio inicial de elección (UOG 2022): el signo del remolino (whirlpool) y el ovario edematoso asimétrico con folículos periféricos son mucho más sensibles y fiables que el Doppler aislado.",
+      "expected_findings": "Ovario aumentado unilateralmente con estroma hiperecogénico edematoso, folículos desplazados a la periferia, signo del remolino (whirlpool sign) y líquido libre pélvico.",
+      "sensitivity": {
+        "low": 0.78,
+        "high": 0.9
+      },
+      "specificity": {
+        "low": 0.85,
+        "high": 0.96
+      },
+      "lr_pos": {
+        "low": 9.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.14,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "turnaround_hours": 0.6,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "torsion_ultrasound",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "ACOG_CO783_ADNEXAL_TORSION_2019"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "EcoTV: Signo del remolino / ovario aumentado con edema estromal",
+          "phrases": [
+            "signo del remolino",
+            "whirlpool sign",
+            "ovario aumentado con edema estromal",
+            "eco muestra torsion ovarica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ovarian_color_doppler_flow",
+      "name": "Eco-Doppler color anexial (ausencia de flujo confirma altamente, PERO flujo normal JAMÁS descarta torsión — LR− 0.55–0.80)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Complemento de la escala de grises: la ausencia de flujo venoso/arterial apoya fuertemente torsión, pero un Doppler normal NO excluye el diagnóstico (ACOG CO 783).",
+      "expected_findings": "Ausencia o disminución de flujo venoso/arterial intraovárico (recordar que hasta 40–60% conservan flujo arterial por doble irrigación).",
+      "sensitivity": {
+        "low": 0.45,
+        "high": 0.65
+      },
+      "specificity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "lr_pos": {
+        "low": 5.5,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "turnaround_hours": 0.6,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "torsion_ultrasound",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "ACOG_CO783_ADNEXAL_TORSION_2019"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Doppler anexial: Ausencia de flujo ovárico",
+          "phrases": [
+            "ausencia de flujo doppler ovarico",
+            "sin flujo al doppler en ovario"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Doppler anexial: Flujo presente (NO descarta torsión!)",
+          "phrases": [
+            "doppler ovarico normal",
+            "flujo doppler conservado en ovario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagnostic_laparoscopy_adnexal_torsion",
+      "name": "Laparoscopía diagnóstica y terapéutica (Estándar de Oro definitivo ACOG CO 783 — detorsión conservadora)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Único estándar de oro para confirmar o excluir torsión anexial con certeza y ejecutar detorsión inmediata preservando el ovario.",
+      "expected_findings": "Visualización directa del pedículo anexial rotado con congestión/edema ovárico -> detorsión y cistectomía si quiste benigno.",
+      "sensitivity": {
+        "low": 0.98,
+        "high": 0.995
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 0.995
+      },
+      "lr_pos": {
+        "low": 45.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.03
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "pelvic_tvus_whirlpool_enlarged_ovary",
+        "ovarian_color_doppler_flow"
+      ],
+      "superior_modality_supersedes": [
+        "ovarian_color_doppler_flow"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "OvarianTorsion_UOG_2022",
+      "turnaround_hours": 1.5,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 1.2,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "torsion_gold_surgery",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_CO783_ADNEXAL_TORSION_2019"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acog_co783_torsion_surgical_triage",
+      "name": "Criterios de Activación Quirúrgica en Torsión Anexial (ACOG CO 783 / UOG 2022)",
+      "source_guideline_ref": "ACOG_CO783_ADNEXAL_TORSION_2019",
+      "criteria_type": "additive_score",
+      "summary": "Prioriza laparoscopía conservadora ante dolor unilateral súbito + náuseas/vómitos + masa/ovario aumentado >=5 cm independientemente de un Doppler normal.",
+      "items": [
+        {
+          "id": "torsion_acute_unilateral_pain",
+          "label": "Dolor pélvico unilateral de inicio agudo severo (+2)",
+          "group": "torsion_triage",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "sudden_severe_unilateral_adnexal_pain",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "sudden_severe_unilateral_adnexal_pain",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "torsion_emesis_present",
+          "label": "Náuseas y vómitos profusos asociados (+1)",
+          "group": "torsion_triage",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "torsion_prominent_nausea_vomiting",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "torsion_prominent_nausea_vomiting",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "torsion_mass_or_whirlpool_us",
+          "label": "Quiste/ovario aumentado >=5 cm, edema estromal o signo del remolino en EcoTV (+2)",
+          "group": "torsion_triage",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "known_ovarian_cyst_ge_5cm_or_palpable_mass",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "pelvic_tvus_whirlpool_enlarged_ovary",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TORSION_URGENT_LAPAROSCOPY",
+          "label": "Alta Sospecha (>=4 pts): Laparoscopía urgente + detorsión con preservación ovárica (sin esperar Doppler ausente)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "NPO, analgesia/antiemético IV, beta-hCG y quirófano laparoscópico urgente."
+        },
+        {
+          "classification": "TORSION_INTERMEDIATE",
+          "label": "Sospecha Intermedia (2–3 pts): EcoTV inmediata + reevaluación ginecológica seriada",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Si persiste dolor intenso pese a analgesia IV -> proceder a laparoscopía."
+        },
+        {
+          "classification": "TORSION_LOW",
+          "label": "Baja probabilidad (0–1 pt): explorar EIP, apendicitis, litiasis renal o quiste roto",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Completar estudio diferencial."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Infarto hemorrágico irreversible del ovario/trompa, pérdida de reserva ovárica, sobreinfección, peritonitis química/bacteriana y adherencias pélvicas.",
+    "expected_course_treated": "La detorsión laparoscópica temprana recupera viabilidad folicular en >90% de los casos incluso con ovario violáceo, con alta hospitalaria en 24 h.",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Detorsión laparoscópica conservadora completada, control del dolor/vómitos y egreso precoz sin complicaciones.",
+        "action_if_no_response": "Si fiebre o dolor creciente post-detorsión -> ecografía para descartar necrosis infectada o hematoma."
+      },
+      {
+        "timeframe": "6–12 semanas post-detorsión",
+        "expected_markers": "Ecografía pélvica de control confirmando involución del edema, recuperación folicular y ausencia de masa neoplásica residual.",
+        "action_if_no_response": "Si persiste quiste benigno >=5 cm no resecado en agudo -> programar cistectomía electiva o valorar prevención hormonal de quistes funcionales."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Torsión parcial / intermitente (dolor en crisis con Doppler frecuentemente normal)",
+      "Torsión completa aguda con edema masivo (detorsión conservadora urgente)"
+    ],
+    "complications": [
+      {
+        "name": "Necrosis anexial irreversible y pérdida de reserva ovárica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Demora quirúrgica >24–48 h desde el inicio del dolor agudo."
+      },
+      {
+        "name": "Recurrencia de torsión anexial (~10–15% en adolescentes o ovarios normales)",
+        "timing": "late",
+        "severity": "moderate",
+        "clinical_clue": "Nuevo episodio de dolor pélvico unilateral agudo; valorar ooforopexia en casos recurrentes."
+      }
+    ],
+    "prognosis": "Excelente preservación reproductiva y endocrina con laparoscopía temprana conservadora.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda sospecha moderada-alta de torsión ovárica requiere internación y evaluación quirúrgica ginecológica urgente",
+      "Dolor refractario a analgesia IV -> laparoscopía diagnóstica sin demora"
+    ],
+    "follow_up_and_monitoring": "Ecografía pélvica de seguimiento a las 6–12 semanas; considerar anticoncepción hormonal combinada para suprimir quistes funcionales recurrentes si no busca embarazo."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ovarian_torsion_perioperative_acog",
+      "scenario_label": "Torsión Ovárica Aguda — Soporte Prequirúrgico Analgésico/Antiemético (Puente a Laparoscopía STAT — ACOG CO 783)",
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Mujeres y adolescentes con torsión anexial aguda en espera inmediata de laparoscopía conservadora",
+      "default_horizon_days": 2,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "torsion_1L_fentanyl_ondansetron_acetaminophen",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Puente a Laparoscopía STAT: Fentanilo IV + Ondansetrón IV + Paracetamol IV (NPO + Ringer Lactato)",
+          "selection_criteria": "Control inmediato del dolor isquémico severo y los vómitos incoercibles sin interferir con el examen ni la hemostasia quirúrgica.",
+          "non_pharmacological_measures": [
+            "Laparoscopía URGENTE con detorsión y preservación ovárica (único tratamiento definitivo — ACOG CO 783)",
+            "Nada por boca (NPO), vía venosa periférica con cristaloides balanceados y beta-hCG obligatoria",
+            "Evitar ooforectomía innecesaria aunque el ovario luzca violáceo/isquémico"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_CO783_ADNEXAL_TORSION_2019",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Laparoscopía mínimamente invasiva con detorsión y conservación ovárica + soporte analgésico/antiemético IV."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fentanilo IV",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide IV de acción rápida",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "50 µg IV lento",
+                "maintenance_dose": "25–50 µg IV cada 15–30 min según dolor prequirúrgico",
+                "route": "iv",
+                "frequency_label": "Titulado IV",
+                "dosing_interval_days": 0.08,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Prequirúrgico inmediato"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Titular.",
+                  "elderly_frail": "Reducir 50%.",
+                  "pregnancy_lactation": "Seguro en agudo prequirúrgico."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "EVA de dolor, FR y SpO2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.2,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ovarian_torsion_preop_analgesia",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón IV",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "4 mg IV lento",
+                "maintenance_dose": "4 mg IV cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Perioperatorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 8 mg/d.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Usar si beneficio supera riesgo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control de vómitos y QTc si polimedicación"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ovarian_torsion_antiemetic",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "torsion_2L_postop_acetaminophen_ibuprofen",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Postoperatorio (No Embarazada): Paracetamol 1 g VO/IV c/6–8 h + Ibuprofeno 400–600 mg VO c/8 h",
+          "selection_criteria": "Analgesia multimodal post-laparoscopía tras confirmar beta-hCG negativa y hemostasia adecuada.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_CO783_ADNEXAL_TORSION_2019",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Analgesia multimodal ahorradora de opioides post-laparoscopía."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol IV/VO",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no opioide",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV/VO",
+                "maintenance_dose": "1000 mg cada 6–8 h (máx 3–4 g/d)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "Postoperatorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 2 g/d en hepatopatía.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control de dolor postoperatorio"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ovarian_torsion_postop_analgesia",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TORSION_ANTICOAGULANT_PREOP_BLEED",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST",
+        "HEPARIN_LMWH"
+      ],
+      "message": "Alerta preoperatoria en torsión ovárica: documentar última dosis de anticoagulante (apixabán/warfarina/heparina) y coordinar reversión si procede para no retrasar laparoscopía de salvataje ovárico.",
+      "guideline_ref": "ACOG_CO783_ADNEXAL_TORSION_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACOG_CO783_ADNEXAL_TORSION_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "31348225",
+      "note": "ACOG Committee Opinion No. 783 Adnexal Torsion (2019)"
+    },
+    {
+      "type": "PMID",
+      "id": "35751902",
+      "note": "Garde et al. Ultrasound Obstet Gynecol 2022 Meta-analysis of ultrasound signs for adnexal torsion"
+    },
+    {
+      "type": "ICD11",
+      "id": "GA34"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "24cfc73095f09b6d",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "concepts_version": "2.5.0-ola2a",
+  "concepts_version": "2.6.0-ola2b",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -114,6 +114,9 @@
         "acute_bowel_obstruction",
         "acute_pancreatitis",
         "acute_appendicitis",
+        "ectopic_pregnancy",
+        "pelvic_inflammatory_disease",
+        "ovarian_torsion",
         "diabetic_ketoacidosis",
         "sepsis_septic_shock"
       ],
@@ -129,6 +132,20 @@
         "sepsis_septic_shock"
       ],
       "focus_domains": ["genitourinario", "infeccioso", "laboratorio_y_biomarcadores", "imagenes"]
+    },
+    {
+      "complaint_id": "cc_obstetric_gynecologic",
+      "label_es": "Obstetricia y Ginecología (Embarazo / Sangrado / Dolor Pélvico)",
+      "subtitle_es": "Prioriza beta-hCG obligatoria, embarazo ectópico roto, preeclampsia/eclampsia/HELLP, hemorragia posparto (E-MOTIVE), torsión ovárica y EIP.",
+      "focus_disease_ids": [
+        "preeclampsia_eclampsia_hellp",
+        "ectopic_pregnancy",
+        "postpartum_hemorrhage",
+        "pelvic_inflammatory_disease",
+        "ovarian_torsion",
+        "acute_appendicitis"
+      ],
+      "focus_domains": ["genitourinario", "digestivo", "cardiovascular", "imagenes", "laboratorio_y_biomarcadores"]
     },
     {
       "complaint_id": "cc_open_pool",
@@ -796,7 +813,20 @@
     "tamponade_jvd_and_hypotension": "cardiovascular",
     "abdominal_distension_sbo": "perfusion_abdomen_skin",
     "prior_abdominal_surgery_or_hernia": "perfusion_abdomen_skin",
-    "sbo_strangulation_peritonitis_red_flag": "perfusion_abdomen_skin"
+    "sbo_strangulation_peritonitis_red_flag": "perfusion_abdomen_skin",
+    "gestation_ge_20w_or_postpartum_htn": "cardiovascular",
+    "eclampsia_seizure_or_severe_neuro_visual": "neurological",
+    "preeclampsia_pulmonary_edema_dyspnea": "respiratory",
+    "cervical_motion_or_adnexal_mass_tenderness": "perfusion_abdomen_skin",
+    "ruptured_ectopic_hemoperitoneum_shock_kehr": "abcde_general",
+    "pph_excessive_bleeding_ge_500_1000ml": "abcde_general",
+    "uterine_atony_boggy_uterus": "perfusion_abdomen_skin",
+    "pph_shock_index_ge_0_9_hypovolemia": "cardiovascular",
+    "pph_retained_placenta_or_canal_laceration": "perfusion_abdomen_skin",
+    "pid_cervical_motion_uterine_adnexal_tenderness": "perfusion_abdomen_skin",
+    "mucopurulent_cervical_discharge_friability": "perfusion_abdomen_skin",
+    "pid_toa_rupture_peritonitis_sepsis": "perfusion_abdomen_skin",
+    "known_ovarian_cyst_ge_5cm_or_palpable_mass": "perfusion_abdomen_skin"
   },
   "exam_technique_overrides": {
     "concept_fever": "vital_measurement",
@@ -872,7 +902,20 @@
     "tamponade_jvd_and_hypotension": "bedside_maneuver",
     "abdominal_distension_sbo": "inspection",
     "prior_abdominal_surgery_or_hernia": "palpation",
-    "sbo_strangulation_peritonitis_red_flag": "palpation"
+    "sbo_strangulation_peritonitis_red_flag": "palpation",
+    "gestation_ge_20w_or_postpartum_htn": "vital_measurement",
+    "eclampsia_seizure_or_severe_neuro_visual": "neuro_focal",
+    "preeclampsia_pulmonary_edema_dyspnea": "auscultation",
+    "cervical_motion_or_adnexal_mass_tenderness": "bedside_maneuver",
+    "ruptured_ectopic_hemoperitoneum_shock_kehr": "vital_measurement",
+    "pph_excessive_bleeding_ge_500_1000ml": "inspection",
+    "uterine_atony_boggy_uterus": "palpation",
+    "pph_shock_index_ge_0_9_hypovolemia": "vital_measurement",
+    "pph_retained_placenta_or_canal_laceration": "inspection",
+    "pid_cervical_motion_uterine_adnexal_tenderness": "bedside_maneuver",
+    "mucopurulent_cervical_discharge_friability": "inspection",
+    "pid_toa_rupture_peritonitis_sepsis": "palpation",
+    "known_ovarian_cyst_ge_5cm_or_palpable_mass": "palpation"
   },
   "colloquial_synonyms_es": {
     "concept_hypoxemia": ["desaturacion", "baja saturacion", "spo2", "falta de oxigeno", "cianosis"],
@@ -986,7 +1029,13 @@
     "pulsus_paradoxus_gt10_or_beck_triad": ["pulso paradojico", "triada de beck", "taponamiento cardiaco"],
     "abdominal_distension_sbo": ["distension abdominal", "obstruccion intestinal", "ruidos metalicos", "bridas"],
     "bilious_or_feculent_vomiting_obstipation": ["vomitos fecaloideos", "vomitos biliosos", "obstipacion", "no elimina gases"],
-    "ct_abdomen_contrast_sbo": ["punto de transicion", "asa cerrada", "tc obstruccion"]
+    "ct_abdomen_contrast_sbo": ["punto de transicion", "asa cerrada", "tc obstruccion"],
+    "gestation_ge_20w_or_postpartum_htn": ["preeclampsia", "hipertension embarazo", "eclampsia", "hellp"],
+    "eclampsia_seizure_or_severe_neuro_visual": ["eclampsia", "escotomas", "fotopsias", "clonus"],
+    "first_trimester_pelvic_pain_vaginal_bleeding": ["ectopico", "amenorrea sangrado", "primer trimestre"],
+    "pph_excessive_bleeding_ge_500_1000ml": ["hemorragia posparto", "hpp", "atonia uterina", "sangrado parto"],
+    "pid_cervical_motion_uterine_adnexal_tenderness": ["eip", "chandelier", "salpingitis", "absceso tuboovarico"],
+    "sudden_severe_unilateral_adnexal_pain": ["torsion ovarica", "torsion anexial", "whirlpool", "remolino"]
   },
   "modality_bundles": [
     {

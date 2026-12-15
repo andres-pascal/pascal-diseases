@@ -18,7 +18,7 @@ import type {
 
 export const ENGINE_VERSION = "2.2.0";
 export const SCHEMA_VERSION = "2.0.0" as const;
-export const CUBE_VERSION = "3.1.0-ola2a";
+export const CUBE_VERSION = "3.2.0-ola2b";
 export const PASCAL_RX_CONTRACT_VERSION = "2.1.0" as const;
 
 export const LOG_ODDS_CLAMP = 20.0;

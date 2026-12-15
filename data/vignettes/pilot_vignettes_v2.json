@@ -1144,6 +1144,206 @@
       "line_id": "sbo_1L_crystalloid_ondansetron_fentanyl",
       "baseline_drug_ids": ["apixaban"],
       "expected_alert_ids": ["DXGR_SBO_ORAL_ABSORPTION_AND_ANTICOAG_PREOP"]
+    },
+    {
+      "vignette_id": "pe_ob_v1_er_severe_preeclampsia_hellp_confirmed_treat",
+      "disease_id": "preeclampsia_eclampsia_hellp",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "gestation_ge_20w_or_postpartum_htn": "present",
+        "eclampsia_seizure_or_severe_neuro_visual": "present",
+        "hellp_ruq_epigastric_pain_nausea": "present"
+      },
+      "test_results": {
+        "hellp_organ_damage_lab_panel": "positive"
+      },
+      "criteria_answers": {
+        "acog_pe_htn_ge_20w": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pe_ob_v2_outpatient_not_pregnant_htn_excluded",
+      "disease_id": "preeclampsia_eclampsia_hellp",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gestation_ge_20w_or_postpartum_htn": "absent"
+      },
+      "test_results": {
+        "urine_protein_creatinine_ratio_preeclampsia": "negative"
+      },
+      "criteria_answers": {
+        "acog_pe_htn_ge_20w": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pe_ob_v3_rx_ibuprofen_ductus_htn_contraindicated",
+      "disease_id": "preeclampsia_eclampsia_hellp",
+      "kind": "concomitant_bridge",
+      "scenario_id": "preeclampsia_eclampsia_acog_2020",
+      "line_id": "pe_1L_mgso4_plus_labetalol_iv",
+      "baseline_drug_ids": ["ibuprofen"],
+      "expected_alert_ids": ["DXGR_PREECLAMPSIA_NSAID_DUCTUS_HTN_CONTRAINDICATED"]
+    },
+    {
+      "vignette_id": "ectopic_v1_er_bhcg_pos_tvus_extrauterine_treat",
+      "disease_id": "ectopic_pregnancy",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "first_trimester_pelvic_pain_vaginal_bleeding": "present",
+        "cervical_motion_or_adnexal_mass_tenderness": "present"
+      },
+      "test_results": {
+        "serum_or_urine_beta_hcg_ectopic": "positive",
+        "transvaginal_us_and_fast_ectopic": "positive"
+      },
+      "criteria_answers": {
+        "ectopic_bhcg_positive": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ectopic_v2_er_bhcg_negative_excluded",
+      "disease_id": "ectopic_pregnancy",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "first_trimester_pelvic_pain_vaginal_bleeding": "absent"
+      },
+      "test_results": {
+        "serum_or_urine_beta_hcg_ectopic": "negative"
+      },
+      "criteria_answers": {
+        "ectopic_bhcg_positive": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ectopic_v3_rx_mtx_plus_ibuprofen_tier2_toxicity",
+      "disease_id": "ectopic_pregnancy",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ectopic_pregnancy_acog_2018",
+      "line_id": "ectopic_1L_methotrexate_im_unruptured",
+      "baseline_drug_ids": ["ibuprofen"],
+      "expected_alert_ids": ["GR_CLASS_MTX_NSAID_TOXICITY", "DXGR_ECTOPIC_NSAID_WITH_MTX_CONTRAINDICATED"]
+    },
+    {
+      "vignette_id": "pph_v1_ward_atony_qbl_positive_shock_treat",
+      "disease_id": "postpartum_hemorrhage",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "pph_excessive_bleeding_ge_500_1000ml": "present",
+        "uterine_atony_boggy_uterus": "present",
+        "pph_shock_index_ge_0_9_hypovolemia": "present"
+      },
+      "test_results": {
+        "quantitative_blood_loss_calibrated_drape": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pph_v2_ward_normal_lochia_qbl_negative_excluded",
+      "disease_id": "postpartum_hemorrhage",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "pph_excessive_bleeding_ge_500_1000ml": "absent",
+        "uterine_atony_boggy_uterus": "absent"
+      },
+      "test_results": {
+        "quantitative_blood_loss_calibrated_drape": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pph_v3_rx_apixaban_contraindicated_active_pph",
+      "disease_id": "postpartum_hemorrhage",
+      "kind": "concomitant_bridge",
+      "scenario_id": "pph_emotive_woman_bundle",
+      "line_id": "pph_1L_oxytocin_txa_ringer",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_PPH_ANTICOAGULANT_BLEED_CONTRAINDICATED"]
+    },
+    {
+      "vignette_id": "pid_v1_outpatient_chandelier_discharge_tvus_treat",
+      "disease_id": "pelvic_inflammatory_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pid_cervical_motion_uterine_adnexal_tenderness": "present",
+        "mucopurulent_cervical_discharge_friability": "present"
+      },
+      "test_results": {
+        "transvaginal_us_pid_salpingitis_toa": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pid_v2_outpatient_no_tenderness_tvus_naat_negative_excluded",
+      "disease_id": "pelvic_inflammatory_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pid_cervical_motion_uterine_adnexal_tenderness": "absent",
+        "mucopurulent_cervical_discharge_friability": "absent"
+      },
+      "test_results": {
+        "pid_naat_gonorrhea_chlamydia_and_crp": "negative",
+        "transvaginal_us_pid_salpingitis_toa": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pid_v3_rx_doxycycline_calcium_chelation_guardrail",
+      "disease_id": "pelvic_inflammatory_disease",
+      "kind": "concomitant_bridge",
+      "scenario_id": "pid_cdc_2021_regimens",
+      "line_id": "pid_1L_ceftriaxone_doxy_metronidazole_cdc2021",
+      "baseline_drug_ids": ["calcium_carbonate"],
+      "expected_alert_ids": ["DXGR_PID_DOXY_CATION_CHELATION"]
+    },
+    {
+      "vignette_id": "torsion_v1_er_sudden_pain_cyst_whirlpool_laparoscopy_treat",
+      "disease_id": "ovarian_torsion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sudden_severe_unilateral_adnexal_pain": "present",
+        "torsion_prominent_nausea_vomiting": "present",
+        "known_ovarian_cyst_ge_5cm_or_palpable_mass": "present"
+      },
+      "test_results": {
+        "pelvic_tvus_whirlpool_enlarged_ovary": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "torsion_v2_er_no_pain_laparoscopy_negative_excluded",
+      "disease_id": "ovarian_torsion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sudden_severe_unilateral_adnexal_pain": "absent",
+        "known_ovarian_cyst_ge_5cm_or_palpable_mass": "absent"
+      },
+      "test_results": {
+        "diagnostic_laparoscopy_adnexal_torsion": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "torsion_v3_rx_apixaban_preop_laparoscopy_guardrail",
+      "disease_id": "ovarian_torsion",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ovarian_torsion_perioperative_acog",
+      "line_id": "torsion_1L_fentanyl_ondansetron_acetaminophen",
+      "baseline_drug_ids": ["apixaban"],
+      "expected_alert_ids": ["DXGR_TORSION_ANTICOAGULANT_PREOP_BLEED"]
     }
   ]
 }

@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.1.0-ola2a"
+CUBE_VERSION = "3.2.0-ola2b"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -5921,15 +5921,53 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     noso = json.loads(noso_path.read_text(encoding="utf-8"))
     noso_live_ids = {e["id"] for e in noso["entities"] if e["status"] == "L4_VERIFIED"}
     noso_cov = mf_v3.get("nosology_coverage") or {}
-    check("A78", f"Ola 2A & Master Nosology Closure (v3.1): {len(ds)}/30 L4 (D3-E1-Rx2), {len(v_run)}/90 vignettes, Master Index {len(noso['entities'])} entities / {noso['summary']['icd11_chapters_mapped']}/26 ICD-11 chapters ({len(noso_live_ids)} L4) & {mf_v3['compression_ratio']*100:.1f}% core",
-          len(ds) == 30
+    check("A78", f"Ola 2A & Master Nosology Closure (v3.1): {len(ds)} (>=30) L4 (D3-E1-Rx2), {len(v_run)} (>=90) vignettes, Master Index {len(noso['entities'])} entities / {noso['summary']['icd11_chapters_mapped']}/26 ICD-11 chapters ({len(noso_live_ids)} L4) & {mf_v3['compression_ratio']*100:.1f}% core",
+          len(ds) >= 30
           and len(v_run) >= 90
           and len(noso["entities"]) >= 1200
           and noso["summary"]["icd11_chapters_mapped"] == 26
           and noso_live_ids == set(ds.keys())
-          and noso_cov.get("l4_verified_count") == 30
+          and noso_cov.get("l4_verified_count") == len(ds)
           and noso_cov.get("total_target_entities") == len(noso["entities"])
           and mf_v3["compression_ratio"] < 0.40)
+
+    # A79: Ola 2B OB/GYN Closure (v3.2.0-ola2b) — Cap. 18 live, Preeclampsia MgSO4 STAT + ACEI/NSAID blocks, Ectopic MTX+NSAID Tier-2, PPH E-MOTIVE STAT, Ovarian Torsion normal Doppler never rules out!
+    pe_acei = compile_treatment_line_for_pascal_rx_py(
+        ds["preeclampsia_eclampsia_hellp"], "preeclampsia_eclampsia_acog_2020", "pe_1L_mgso4_plus_labetalol_iv",
+        baseline_orders=[{
+            "drug_id": "enalapril", "atc": ["C09AA02"], "daily_dose_mg": 20.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 90,
+            "loading_dose_given": False, "indication": "HTN", "indication_criticality": 50, "relapse_daily_hazard": 0.01,
+        }],
+        cube=cube,
+    )
+    ect_mtx = compile_treatment_line_for_pascal_rx_py(
+        ds["ectopic_pregnancy"], "ectopic_pregnancy_acog_2018", "ectopic_1L_methotrexate_im_unruptured",
+        baseline_orders=[{
+            "drug_id": "ibuprofen", "daily_dose_mg": 1200.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "new_start", "days_on_therapy": 1,
+            "loading_dose_given": False, "indication": "Pelvic pain", "indication_criticality": 30, "relapse_daily_hazard": 0.005,
+        }],
+        cube=cube,
+    )
+    ex_pph = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"pph_excessive_bleeding_ge_500_1000ml": "present", "uterine_atony_boggy_uterus": "present"},
+        concept_tests={"quantitative_blood_loss_calibrated_drape": "positive"},
+    )
+    tor_norm_doppler = evaluate_hypothesis_v2(
+        ds["ovarian_torsion"], "emergency",
+        {"ovarian_color_doppler_flow": "negative", "pelvic_tvus_whirlpool_enlarged_ovary": "positive"},
+        {"sudden_severe_unilateral_adnexal_pain": "present", "known_ovarian_cyst_ge_5cm_or_palpable_mass": "present"},
+    )
+    check("A79", f"Ola 2B OB/GYN Closure (v3.2): {len(ds)} (>=35) L4, {len(v_run)} (>=105) vignettes, Cap. 18 active, Preeclampsia ACEI block, Ectopic MTX+NSAID Tier-2, PPH E-MOTIVE STAT & Ovarian Torsion NOT falsely excluded by normal Doppler",
+          len(ds) >= 35
+          and len(v_run) >= 105
+          and "18" in mf_v3["chapters"]
+          and any(a["id"] == "DXGR_PREECLAMPSIA_RAAS_TERATOGEN_CONTRAINDICATED" for a in pe_acei["disease_drug_alerts"])
+          and any(a["id"] == "GR_CLASS_MTX_NSAID_TOXICITY" and a["resolution_tier"] == "atc_class_fallback" for a in ect_mtx["disease_drug_alerts"])
+          and any(sa["id"] == "pph_stat_emotive_bundle_oxytocin_txa" for sa in ex_pph["mandatory_stat_actions"])
+          and tor_norm_doppler["decision"] != "RULED_OUT_EXCLUDE")
 
     return passed, total
 

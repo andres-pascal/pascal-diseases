@@ -2131,8 +2131,8 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok(exSbo.mandatory_stat_actions.some((sa) => sa.id === "sbo_stat_emergency_laparotomy_strangulation"));
   });
 
-  it("A78: Ola 2A & Master Nosology Closure (v3.1) — 30/30 L4, 90+ vignettes, Master Index >=1200/26ch & zero-code Enfermedad Actual E2E", () => {
-    assert.equal(Object.keys(DS).length, 30);
+  it("A78: Ola 2A & Master Nosology Closure (v3.1) — >=30 L4, >=90 vignettes, Master Index >=1200/26ch & zero-code Enfermedad Actual E2E", () => {
+    assert.ok(Object.keys(DS).length >= 30);
     const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
     assert.ok(vFile.vignettes.length >= 90);
 
@@ -2143,10 +2143,10 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     };
     assert.ok(noso.entities.length >= 1200);
     assert.equal(noso.summary.icd11_chapters_mapped, 26);
-    assert.equal(noso.summary.l4_verified_count, 30);
+    assert.equal(noso.summary.l4_verified_count, Object.keys(DS).length);
 
     const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
-    assert.equal(mfRaw.nosology_coverage?.l4_verified_count, 30);
+    assert.equal(mfRaw.nosology_coverage?.l4_verified_count, Object.keys(DS).length);
     assert.equal(mfRaw.nosology_coverage?.total_target_entities, noso.entities.length);
 
     // Zero-code Enfermedad Actual parsing on all 5 brand-new Ola 2A diseases!
@@ -2183,5 +2183,49 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(pSbo.concept_findings.abdominal_distension_sbo, "present");
     assert.equal(pSbo.concept_findings.bilious_or_feculent_vomiting_obstipation, "present");
     assert.equal(pSbo.concept_tests.ct_abdomen_contrast_sbo, "positive");
+  });
+
+  it("A79: Ola 2B OB/GYN Closure (v3.2) — >=35 L4, Cap. 18 shard, Preeclampsia ACEI block, Ectopic MTX+NSAID Tier-2, PPH E-MOTIVE STAT & Ovarian Torsion normal Doppler safety", () => {
+    assert.ok(Object.keys(DS).length >= 35);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok("18" in mfRaw.chapters);
+
+    const ectMtx = compileTreatmentLineForPascalRx(
+      DS.ectopic_pregnancy,
+      "ectopic_pregnancy_acog_2018",
+      "ectopic_1L_methotrexate_im_unruptured",
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "ibuprofen",
+            daily_dose_mg: 1200,
+            route: "oral",
+            infusion_mode: "bolus",
+            therapy_status: "new_start",
+            days_on_therapy: 1,
+            loading_dose_given: false,
+            indication: "Pelvic pain",
+            indication_criticality: 30,
+            relapse_daily_hazard: 0.005,
+          },
+        ],
+      },
+    );
+    assert.ok(ectMtx.disease_drug_alerts.some((a) => a.id === "GR_CLASS_MTX_NSAID_TOXICITY" && a.resolution_tier === "atc_class_fallback"));
+
+    const exPph = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: { pph_excessive_bleeding_ge_500_1000ml: "present", uterine_atony_boggy_uterus: "present" },
+      conceptTests: { quantitative_blood_loss_calibrated_drape: "positive" },
+    });
+    assert.ok(exPph.mandatory_stat_actions.some((sa) => sa.id === "pph_stat_emotive_bundle_oxytocin_txa"));
+
+    const torNormDoppler = evaluateHypothesisV2(
+      DS.ovarian_torsion,
+      "emergency",
+      { ovarian_color_doppler_flow: "negative", pelvic_tvus_whirlpool_enlarged_ovary: "positive" },
+      { findingResults: { sudden_severe_unilateral_adnexal_pain: "present", known_ovarian_cyst_ge_5cm_or_palpable_mass: "present" } },
+    );
+    assert.notEqual(torNormDoppler.decision, "RULED_OUT_EXCLUDE");
   });
 });

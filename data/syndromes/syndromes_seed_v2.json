@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "2.5.0-ola2a",
+  "syndromes_version": "2.6.0-ola2b",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -421,6 +421,33 @@
           "disease_targets": {
             "acute_cholecystitis_cholangitis": "reynolds_pentad_shock_confusion",
             "acute_bowel_obstruction": "sbo_strangulation_peritonitis_red_flag"
+          }
+        }
+      ]
+    },
+    "acute_pelvic_pain_reproductive_age": {
+      "syndrome_id": "acute_pelvic_pain_reproductive_age",
+      "name_es": "Dolor Pélvico Agudo en Edad Fértil (Ectópico + Torsión Ovárica + EIP + Apendicitis)",
+      "description_es": "Panel sindrómico gineco-quirúrgico: exige beta-hCG obligatoria para separar embarazo ectópico roto de torsión ovárica (sin descartar por Doppler normal), EIP y apendicitis aguda.",
+      "care_settings": ["emergency", "ward", "outpatient"],
+      "candidate_disease_ids": [
+        "ectopic_pregnancy",
+        "ovarian_torsion",
+        "pelvic_inflammatory_disease",
+        "acute_appendicitis"
+      ],
+      "cant_miss_disease_ids": ["ectopic_pregnancy", "ovarian_torsion", "acute_appendicitis"],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": [
+        {
+          "concept_id": "concept_fever",
+          "label_es": "Fiebre (>38 °C)",
+          "kind": "finding",
+          "disease_targets": {
+            "pelvic_inflammatory_disease": "pid_fever_gt_38_3",
+            "acute_appendicitis": "fever_gt_38"
           }
         }
       ]
