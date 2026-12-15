@@ -1374,8 +1374,8 @@ describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & 
     assert.ok(bipPkg.disease_drug_alerts.some((a) => a.id === "GR_CLASS_LITHIUM_NSAID_TOXICITY" && a.resolution_tier === "atc_class_fallback"));
   });
 
-  it("A65: Ola 1A Full Closure — 15/15 L4 diseases (D3-E1-Rx2), 45+ vignettes & 3 mutually_exclusive_clusters panels verified", () => {
-    assert.equal(Object.keys(DS).length, 15);
+  it("A65: Ola 1A Full Closure — >=15 L4 diseases (D3-E1-Rx2), 45+ vignettes & 3 mutually_exclusive_clusters panels verified", () => {
+    assert.ok(Object.keys(DS).length >= 15);
     const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
     assert.ok(vFile.vignettes.length >= 45);
     for (const sid of ["acute_focal_neurologic_deficit", "acute_heart_failure_phenotype", "depressive_mood_spectrum"]) {
@@ -1520,7 +1520,7 @@ describe("@pascal-dx/core v2.5.0 — Offline Spanish Clinical Narrative Parser (
     assert.equal(p.concept_findings.concept_hemoptysis, "absent");
     assert.equal(p.concept_findings.concept_orthopnea, "absent");
     assert.equal(p.concept_findings.substernal_pressure_chest_pain, "absent");
-    assert.equal(p.concept_findings.diffuse_expiratory_wheezing_prolonged_exp, "present");
+    assert.equal(p.concept_findings.concept_wheezing_bronchospasm, "present");
   });
 
   it("Zero false-positive phrase collisions on normal vitals and multi-word signs (sudoración fría, cuello duro, SpO2 98%, FR 16)", () => {
@@ -1641,9 +1641,9 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     const tests = synth.hypothesis_validation_tests as Array<Record<string, unknown>>;
     tests[0] = {
       ...tests[0],
-      id: "serum_lipase_u_l",
-      name: "Lipasa sérica",
-      narrative_numeric_prefixes: [{ label_es: "Lipasa", unit: " U/L", prefix_re: "lipasa", min: 5, max: 20000 }],
+      id: "synth_alk_phos_u_l",
+      name: "Fosfatasa alcalina sérica",
+      narrative_numeric_prefixes: [{ label_es: "Fosfatasa alcalina", unit: " U/L", prefix_re: "fosfatasa\\s+alcalina", min: 10, max: 5000 }],
       narrative_qualitative_rules: [
         { value: "positive", label_es: "Eco vesicular positiva", phrases: ["litiasis vesicular con pared engrosada"] },
       ],
@@ -1652,11 +1652,11 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     const extCube = base as unknown as DiseaseCubeV2;
 
     const pPos = parseClinicalNarrative(
-      "Mujer de 52 años con dolor en hipocondrio derecho, signo de Murphy positivo y lipasa 1240.",
+      "Mujer de 52 años con dolor en hipocondrio derecho, signo de Murphy positivo y fosfatasa alcalina 420.",
       extCube,
     );
     assert.equal(pPos.concept_findings.murphy_sign_positive, "present");
-    assert.equal(pPos.concept_tests.serum_lipase_u_l, 1240);
+    assert.equal(pPos.concept_tests.synth_alk_phos_u_l, 420);
 
     const pNeg = parseClinicalNarrative("Paciente sin signo de Murphy positivo.", extCube);
     assert.equal(pNeg.concept_findings.murphy_sign_positive, "absent");

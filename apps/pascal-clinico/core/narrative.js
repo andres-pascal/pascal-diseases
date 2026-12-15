@@ -273,18 +273,6 @@ const NARRATIVE_FINDING_RULES = [
         ]
     },
     {
-        conceptId: "diffuse_expiratory_wheezing_prolonged_exp",
-        phrases: [
-            "sibilancias espiratorias",
-            "sibilancias difusas",
-            "sibilancias bilaterales",
-            "sibilancias",
-            "espiracion prolongada",
-            "silbido en el pecho",
-            "broncoespasmo"
-        ]
-    },
-    {
         conceptId: "accessory_muscle_use_or_hypercapnic_drowsiness",
         phrases: [
             "uso de musculatura accesoria",

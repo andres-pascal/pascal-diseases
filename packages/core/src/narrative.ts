@@ -120,7 +120,6 @@ const NARRATIVE_FINDING_RULES: readonly PhraseRule[] = [
   { conceptId: "nonproductive_cough", phrases: ["tos seca", "tos no productiva", "tos irritativa"] },
   { conceptId: "known_copd_or_smoking_biomass_history", phrases: ["antecedente de epoc", "epoc conocido", "epoc conocida", "epoc", "enfisema", "bronquitis cronica", "tabaquista pesado", "extabaquista", "fumador cronico", "fumadora cronica", "exposicion a humo de lena", "exposicion a biomasa", "humo de lena"] },
   { conceptId: "worsening_dyspnea_and_sputum_purulence", phrases: ["esputo purulento", "flema verde", "flema purulenta", "aumento de esputo", "aumento de la disnea basal", "epoc exacerbado", "epoc reagudizado", "exacerbacion de epoc"] },
-  { conceptId: "diffuse_expiratory_wheezing_prolonged_exp", phrases: ["sibilancias espiratorias", "sibilancias difusas", "sibilancias bilaterales", "sibilancias", "espiracion prolongada", "silbido en el pecho", "broncoespasmo"] },
   { conceptId: "accessory_muscle_use_or_hypercapnic_drowsiness", phrases: ["uso de musculatura accesoria", "musculos accesorios", "tiraje intercostal", "tiraje supraclavicular", "flapping", "asterixis", "somnolencia hipercapnica", "fatiga respiratoria"] },
 
   // Cardiovascular: Heart Failure (HFrEF + HFpEF), ACS, PE

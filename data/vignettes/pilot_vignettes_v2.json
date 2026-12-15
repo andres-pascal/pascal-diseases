@@ -543,6 +543,209 @@
       "line_id": "bipolar_1L_quetiapine_and_lithium",
       "baseline_drug_ids": ["ibuprofen", "venlafaxine"],
       "expected_alert_ids": ["DXGR_BIPOLAR_ANTIDEPRESSANT_MONOTHERAPY_SWITCH", "DXGR_BIPOLAR_LITHIUM_NSAID_TOXICITY", "GR_CLASS_LITHIUM_NSAID_TOXICITY"]
+    },
+    {
+      "vignette_id": "pyelo_v1_er_fever_cva_nitrite_positive_confirmed",
+      "disease_id": "acute_pyelonephritis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "flank_pain_or_cva_tenderness": "present",
+        "dysuria_frequency_urgency": "present",
+        "fever_gt_38": "present"
+      },
+      "test_results": {
+        "urinalysis_nitrite_leukocyte_esterase": "both_nitrite_and_leukocyte_positive"
+      },
+      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+    },
+    {
+      "vignette_id": "pyelo_v2_outpatient_afebrile_clean_sediment_excluded",
+      "disease_id": "acute_pyelonephritis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "flank_pain_or_cva_tenderness": "absent",
+        "fever_gt_38": "absent"
+      },
+      "test_results": {
+        "urinalysis_nitrite_leukocyte_esterase": "both_negative_clean_sediment"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pyelo_v3_rx_ciprofloxacin_calcium_and_nsaid_aki",
+      "disease_id": "acute_pyelonephritis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "pyelonephritis_inpatient_and_outpatient",
+      "line_id": "pyelo_1L_oral_ciprofloxacin",
+      "baseline_drug_ids": ["calcium_carbonate", "ibuprofen"],
+      "expected_alert_ids": ["DXGR_PYELO_FQ_CATION_CHELATION", "DXGR_PYELO_NSAIDS_AKI_RISK"]
+    },
+    {
+      "vignette_id": "ugib_v1_er_melena_hematemesis_hypotension_action",
+      "disease_id": "upper_gi_bleeding",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "melena_black_tarry_stools": "present",
+        "hematemesis_or_coffee_ground": "present",
+        "hypotension_sbp_lt_90": "present"
+      },
+      "test_results": {
+        "hemoglobin_and_bun_creatinine_ratio": "severe_anemia_or_bun_cr_gt_30"
+      },
+      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+    },
+    {
+      "vignette_id": "ugib_v2_er_no_melena_no_hematemesis_egd_negative_excluded",
+      "disease_id": "upper_gi_bleeding",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "melena_black_tarry_stools": "absent",
+        "hematemesis_or_coffee_ground": "absent"
+      },
+      "test_results": {
+        "upper_gi_endoscopy_egd": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ugib_v3_rx_nsaid_and_apixaban_contraindicated_active_bleed",
+      "disease_id": "upper_gi_bleeding",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ugib_nonvariceal_and_variceal",
+      "line_id": "ugib_1L_pantoprazole_iv",
+      "baseline_drug_ids": ["ibuprofen", "apixaban"],
+      "expected_alert_ids": ["DXGR_UGIB_NSAIDS_CONTRAINDICATED", "DXGR_UGIB_ANTICOAGULANT_ACTIVE_BLEED"]
+    },
+    {
+      "vignette_id": "af_v1_er_irregular_pulse_ecg_confirmed_treat",
+      "disease_id": "acute_atrial_fibrillation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "irregularly_irregular_pulse": "present",
+        "acute_palpitations_and_exertional_dyspnea": "present",
+        "tachycardia_gt_100": "present"
+      },
+      "test_results": {
+        "ecg_12lead_af_confirmation": "positive"
+      },
+      "criteria_answers": {
+        "ecg_confirmed_af_no_p_irregular_rr": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "af_v2_er_regular_pulse_sinus_ecg_excluded",
+      "disease_id": "acute_atrial_fibrillation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "irregularly_irregular_pulse": "absent"
+      },
+      "test_results": {
+        "ecg_12lead_af_confirmation": "negative"
+      },
+      "criteria_answers": {
+        "ecg_confirmed_af_no_p_irregular_rr": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "af_v3_rx_apixaban_rifampin_and_ibuprofen_guardrails",
+      "disease_id": "acute_atrial_fibrillation",
+      "kind": "concomitant_bridge",
+      "scenario_id": "af_acute_rate_rhythm_and_oac",
+      "line_id": "af_1L_metoprolol_and_apixaban",
+      "baseline_drug_ids": ["rifampin", "ibuprofen"],
+      "expected_alert_ids": ["DXGR_AF_DOAC_STRONG_INDUCER_FAILURE", "DXGR_AF_NSAID_BLEED_AND_FLUID"]
+    },
+    {
+      "vignette_id": "asthma_v1_er_known_asthma_wheeze_pef_40_confirmed",
+      "disease_id": "acute_severe_asthma",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "known_asthma_or_atopy_trigger": "present",
+        "diffuse_expiratory_wheezing_prolonged_exp": "present",
+        "talks_in_words_or_silent_chest": "present",
+        "hypoxemia_spo2_lt_92": "present"
+      },
+      "test_results": {
+        "peak_expiratory_flow_pef_pct": 40
+      },
+      "expected_decision_in": ["RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"]
+    },
+    {
+      "vignette_id": "asthma_v2_outpatient_no_asthma_normal_pef_excluded",
+      "disease_id": "acute_severe_asthma",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "known_asthma_or_atopy_trigger": "absent",
+        "diffuse_expiratory_wheezing_prolonged_exp": "absent"
+      },
+      "test_results": {
+        "peak_expiratory_flow_pef_pct": 95
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "asthma_v3_rx_fentanyl_and_nsaid_contraindicated",
+      "disease_id": "acute_severe_asthma",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_severe_asthma_gina_2024",
+      "line_id": "asthma_1L_saba_ipratropium_prednisone",
+      "baseline_drug_ids": ["fentanyl", "ibuprofen"],
+      "expected_alert_ids": ["DXGR_ASTHMA_SEDATIVE_OPIOID_RESP_DEPRESSION", "DXGR_ASTHMA_NSAID_AERD_BRONCHOSPASM"]
+    },
+    {
+      "vignette_id": "panc_v1_er_epigastric_back_pain_lipase_1200_atlanta_confirmed",
+      "disease_id": "acute_pancreatitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "epigastric_pain_radiating_to_back": "present",
+        "persistent_nausea_vomiting_pancreatitis": "present",
+        "gallstones_alcohol_or_hypertriglyceridemia_risk": "present"
+      },
+      "test_results": {
+        "serum_lipase_u_l": 1200
+      },
+      "criteria_answers": {
+        "atlanta_typical_epigastric_pain": "true",
+        "atlanta_2_of_3_met_or_lipase_3x": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "panc_v2_er_no_epigastric_pain_normal_lipase_excluded",
+      "disease_id": "acute_pancreatitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "epigastric_pain_radiating_to_back": "absent"
+      },
+      "test_results": {
+        "serum_lipase_u_l": 28,
+        "abdominal_ct_contrast_or_ultrasound_pancreas": "negative"
+      },
+      "criteria_answers": {
+        "atlanta_2_of_3_met_or_lipase_3x": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "panc_v3_rx_valproate_etiologic_and_nsaid_aki_guardrails",
+      "disease_id": "acute_pancreatitis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "acute_pancreatitis_acg_2024_waterfall",
+      "line_id": "pancreatitis_1L_moderate_rl_fentanyl_ondansetron",
+      "baseline_drug_ids": ["valproate", "ibuprofen"],
+      "expected_alert_ids": ["DXGR_PANCREATITIS_VALPROATE_DRUG_INDUCED", "DXGR_PANCREATITIS_NSAID_AKI_HYPOVOLEMIA"]
     }
   ]
 }

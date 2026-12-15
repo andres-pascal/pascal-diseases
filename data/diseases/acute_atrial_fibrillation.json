@@ -1,0 +1,870 @@
+{
+  "id": "acute_atrial_fibrillation",
+  "name_es": "Fibrilación Auricular Aguda / de Respuesta Ventricular Rápida (FA)",
+  "name_en": "Acute Atrial Fibrillation (AF with Rapid Ventricular Response)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BC81.3",
+      "title_es": "Fibrilación auricular",
+      "title_en": "Atrial fibrillation",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1443188687"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I48.0",
+        "I48.1",
+        "I48.91"
+      ],
+      "snomed_ct": [
+        "49436004"
+      ],
+      "mondo": [
+        "MONDO:0004981"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001281"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Fibrilación auricular",
+      "FA de alta respuesta ventricular",
+      "FAAV",
+      "FA paroxística aguda",
+      "Arritmia completa por FA"
+    ],
+    "synonyms_en": [
+      "Atrial fibrillation",
+      "AF with RVR",
+      "Acute AF"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Emergentología",
+      "Medicina Interna",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "relapsing_remitting",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Taquiarritmia supraventricular más frecuente, caracterizada definitoriamente en el ECG de 12 derivaciones por intervalos R-R irregularmente irregulares y ausencia de ondas P sinusales bien definidas. En la presentación aguda la prioridad es evaluar estabilidad hemodinámica (cardioversión eléctrica sincronizada inmediata si shock, isquemia aguda o EAP), descartar desencadenantes secundarios (sepsis, TEP, hipertiroidismo, hipokalemia), controlar frecuencia/ritmo y estratificar riesgo embólico con CHA2DS2-VA (ESC 2024) para anticoagulación oral con DOACs.",
+    "fisiopatologia_esencial": "Activación eléctrica auricular caótica (>300–400 lpm) originada frecuentemente en venas pulmonares con conducción irregular a través del nodo AV, pérdida de la patada auricular (reduciendo hasta 20% el gasto cardíaco) y estasis en la orejuela izquierda que predispone a tromboembolismo cerebral.",
+    "epidemiologia_clave": "Prevalencia de 2–4% en adultos generales y >10% en mayores de 80 años; multiplica por 5 el riesgo de ACV isquémico cardioembólico y se asocia estrechamente con IC-FEp e IC-FEr.",
+    "factores_de_riesgo": [
+      "Hipertensión arterial crónica, edad avanzada e insuficiencia cardíaca (IC-FEr / IC-FEp)",
+      "Cardiopatía isquémica, valvulopatías (especialmente estenosis mitral), obesidad y apnea del sueño",
+      "Desencadenantes agudos: sepsis/infección, hipertiroidismo, intoxicación alcohólica ('holiday heart'), TEP y alteraciones electrolíticas (K+/Mg2+)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "La Guía ESC 2024 reemplaza CHA2DS2-VASc por CHA2DS2-VA (eliminando el sexo femenino como punto independiente): >=2 indica anticoagulación oral Clase I; 1 punto considerar anticoagulación Clase IIa.",
+      "NUNCA cardiovertir (eléctrica o farmacológicamente) una FA estable de duración >=24–48 h o desconocida sin >=3 semanas de anticoagulación efectiva o ecocardiograma transesofágico (ETE) negativo para trombo auricular.",
+      "En FA con síndrome de preexcitación (WPW, QRS ancho irregular), están CONTRAINDICADOS los bloqueantes del nodo AV (betabloqueantes, diltiazem, digoxina, adenosina) por riesgo de fibrilación ventricular."
+    ],
+    "trampas_diagnosticas": [
+      "Frenar agresivamente una FA rápida secundaria a sepsis, hipovolemia o hemorragia digestiva: la taquicardia puede ser compensatoria y los bloqueantes AV precipitan colapso hemodinámico.",
+      "Usar diltiazem o verapamilo IV en un paciente con IC-FEr (FEVI <=40%): son inotrópicos negativos contraindicados (preferir amiodarona o digoxina/betabloqueante cauteloso).",
+      "Olvidar ajustar apixabán/digoxina cuando se combina con amiodarona (inhibidor P-gp que duplica concentraciones de digoxina) o rifampicina (inductor CYP3A4/P-gp que anula DOACs)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "heart_failure_preserved_ef",
+        "icd11_code": "BD10",
+        "name_es": "Insuficiencia Cardíaca descompensada (IC-FEp / IC-FEr) desencadenada por FA",
+        "distinguishing_clue": "Ortopnea, edema pulmonar y NT-proBNP elevado: suelen coexistir y condicionan la elección del fármaco frenador."
+      },
+      {
+        "disease_id": "pulmonary_embolism",
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo Pulmonar (TEP) / Sepsis como desencadenante de FA aguda",
+        "distinguishing_clue": "Hipoxemia desproporcionada, fiebre o dolor pleurítico: tratar siempre la causa subyacente."
+      },
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Aleteo auricular / Taquicardia auricular multifocal / SCA",
+        "distinguishing_clue": "Ondas F en dientes de sierra (aleteo) o >=3 morfologías de onda P (TAM en EPOC) en el ECG 12d."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "irregularly_irregular_pulse",
+      "name": "Pulso arterial irregularmente irregular (o déficit de pulso central-periférico)",
+      "kind": "sign",
+      "frequency": "pathognomonic",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0005110",
+      "snomed_ct": "271636001",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 7.8
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "bedside_rhythm_irregularity",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Taggar_EJPC_AF_Pulse_2016",
+      "narrative_phrases_es": [
+        "pulso irregularmente irregular",
+        "pulso irregular",
+        "deficit de pulso",
+        "ritmo cardiaco irregular",
+        "ruidos cardiacos irregulares"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "pulso regular",
+        "ritmo regular"
+      ],
+      "clinical_pearl": "Metaanálisis de Taggar et al. (EJPC 2016): sensibilidad ~92% y especificidad ~82% en cabecera; obliga a realizar ECG de 12 derivaciones."
+    },
+    {
+      "id": "acute_palpitations_and_exertional_dyspnea",
+      "name": "Palpitaciones rápidas irregulares, disnea o mareo presincopal",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001962",
+      "snomed_ct": "80313002",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.4
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.68
+      },
+      "independence_group": "arrhythmia_symptoms",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Taggar_EJPC_AF_Pulse_2016",
+      "narrative_phrases_es": [
+        "palpitaciones irregulares",
+        "palpitaciones",
+        "corazon acelerado",
+        "latidos irregulares",
+        "aleteo en el pecho"
+      ],
+      "clinical_pearl": "Hasta un 20–30% de las FA pueden ser asintomáticas y debutar directamente con ACV isquémico o insuficiencia cardíaca."
+    },
+    {
+      "id": "tachycardia_gt_100",
+      "name": "Taquicardia ventricular rápida (FC >100–110 lpm)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "loinc_code": "8867-4",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.72
+      },
+      "independence_group": "ventricular_rate_response",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Taggar_EJPC_AF_Pulse_2016",
+      "clinical_pearl": "En FA con RVR (>110–150 lpm), la meta inicial segura es control de frecuencia laxo (<110 lpm en reposo) tras evaluar desencadenantes."
+    },
+    {
+      "id": "hypotension_sbp_lt_90",
+      "name": "Inestabilidad hemodinámica (PAS <90 mmHg, shock, angina aguda o edema pulmonar)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 1.9
+      },
+      "lr_neg": {
+        "low": 0.88,
+        "high": 0.99
+      },
+      "independence_group": "hemodynamic_instability_af",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Taggar_EJPC_AF_Pulse_2016",
+      "clinical_pearl": "Indicación Clase I ESC 2024 de cardioversión eléctrica sincronizada inmediata (previa sedación breve si el paciente está consciente)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": false,
+    "rationale": "La confirmación definitoria por ECG de 12 derivaciones (<5–10 min) es obligatoria antes de iniciar antiarrítmicos o anticoagulación crónica (salvo cardioversión de emergencia en shock)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.05
+    },
+    "emergency": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 35.0,
+      "emergency": 52.0,
+      "ward": 48.0,
+      "icu": 62.0
+    },
+    "fn_catastrophic_k": 3.0,
+    "fp_catastrophic_k": 2.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.05,
+      "emergency": 0.35,
+      "ward": 0.25,
+      "icu": 0.85
+    },
+    "acute_instability_delay_rate_per_hour": 5.5,
+    "acute_instability_red_flag_ids": [
+      "hypotension_sbp_lt_90"
+    ],
+    "l_anchor_full_clu": 15.0,
+    "l_anchor_emp_clu": 11.0,
+    "default_tx_harm_full_clu": 6.5,
+    "default_tx_harm_emp_clu": 5.0,
+    "gamma_stop": 0.15
+  },
+  "definitional_gate": {
+    "criteria_id": "esc_2024_af_diagnosis_and_cha2ds2va",
+    "required_item_ids": [
+      "ecg_confirmed_af_no_p_irregular_rr"
+    ],
+    "gold_standard_item_ids": [
+      "ecg_confirmed_af_no_p_irregular_rr"
+    ],
+    "blocking_message_es": "Compuerta definitoria ESC 2024: obligatorio documentar fibrilación auricular en ECG de 12 derivaciones (R-R irregularmente irregular sin ondas P sinusales) antes de confirmar FA e iniciar anticoagulación."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "af_stat_synchronized_cardioversion",
+      "name": "FA Inestable STAT: Cardioversión eléctrica sincronizada inmediata + vía aérea/monitor + anticoagulación peri-procedimiento",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "hypotension_sbp_lt_90"
+      ],
+      "reason_es": "Guía ESC 2024 Clase I: en FA aguda con inestabilidad hemodinámica (shock, hipotensión refractaria, angina isquémica o EAP), realizar cardioversión eléctrica sincronizada sin demora.",
+      "turnaround_hours": 0.1,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "qtc_ms",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ecg_12lead_af_confirmation",
+      "name": "Electrocardiograma de 12 derivaciones (ausencia de ondas P + intervalos R-R irregularmente irregulares)",
+      "category": "cardiology_ecg",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro definitorio obligatorio (ESC 2024) que confirma FA, mide frecuencia ventricular, QTc y descarta preexcitación (WPW) o isquemia.",
+      "expected_findings": "Intervalos R-R completamente irregulares, ausencia de ondas P sinusales diferenciables y actividad auricular fibrilatoria (ondas f).",
+      "sensitivity": {
+        "low": 0.96,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 0.995
+      },
+      "lr_pos": {
+        "low": 35.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "irregularly_irregular_pulse"
+      ],
+      "loinc_code": "11524-6",
+      "evidence_grade": "A",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "Taggar_EJPC_AF_Pulse_2016",
+      "turnaround_hours": 0.12,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ecg_12lead_rhythm",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_AF_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ECG 12d: Fibrilación auricular confirmada",
+          "phrases": [
+            "ecg con fibrilacion auricular",
+            "ecg muestra fibrilacion auricular",
+            "ecg muestra fa",
+            "ecg con fa de alta respuesta",
+            "ausencia de ondas p y rr irregular",
+            "fa de alta respuesta ventricular"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "ECG 12d: Ritmo sinusal (sin FA)",
+          "phrases": [
+            "ecg en ritmo sinusal",
+            "ritmo sinusal en ecg"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "af_workup_tsh_electrolytes_renal",
+      "name": "Batería basal de FA (TSH, K+, Mg2+, creatinina/TFG, hemograma, troponina)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descartar hipertiroidismo/hipokalemia/hipomagnesemia como precipitantes y calcular TFG para posología segura de apixabán/DOACs.",
+      "expected_findings": "Evaluación de TSH, K+, Mg2+ y TFG para selección y ajuste de antiarrítmicos y anticoagulación.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Taggar_EJPC_AF_Pulse_2016",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "baseline_rx_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_AF_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esc_2024_af_diagnosis_and_cha2ds2va",
+      "name": "Confirmación ECG y Puntaje Embólico CHA2DS2-VA (Guía ESC 2024)",
+      "source_guideline_ref": "ESC_AF_2024",
+      "criteria_type": "additive_score",
+      "summary": "Combina la compuerta definitoria ECG con el puntaje CHA2DS2-VA 2024 (sin criterio de sexo): >=2 puntos indica anticoagulación oral Clase I con DOACs.",
+      "items": [
+        {
+          "id": "ecg_confirmed_af_no_p_irregular_rr",
+          "label": "ECG de 12 derivaciones confirma FA (R-R irregularmente irregular sin ondas P) [Definitorio]",
+          "group": "definitional_ecg",
+          "points": 0,
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "ecg_12lead_af_confirmation",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ecg_12lead_af_confirmation",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "cha2ds2va_hf_or_htn_or_dm",
+          "label": "Insuficiencia cardíaca (C), Hipertensión (H) o Diabetes (D) (+1)",
+          "group": "cha2ds2va",
+          "points": 1
+        },
+        {
+          "id": "cha2ds2va_age_65_to_74",
+          "label": "Edad 65–74 años (+1)",
+          "group": "cha2ds2va",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "all_of",
+              "rules": [
+                {
+                  "op": "demographic",
+                  "field": "age_years",
+                  "compare": ">=",
+                  "value": 65
+                },
+                {
+                  "op": "demographic",
+                  "field": "age_years",
+                  "compare": "<",
+                  "value": 75
+                }
+              ]
+            },
+            "false_when": {
+              "op": "demographic",
+              "field": "age_years",
+              "compare": "<",
+              "value": 65
+            }
+          }
+        },
+        {
+          "id": "cha2ds2va_age_ge_75",
+          "label": "Edad >=75 años (+2)",
+          "group": "cha2ds2va",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "demographic",
+              "field": "age_years",
+              "compare": ">=",
+              "value": 75
+            },
+            "false_when": {
+              "op": "demographic",
+              "field": "age_years",
+              "compare": "<",
+              "value": 75
+            }
+          }
+        },
+        {
+          "id": "cha2ds2va_prior_stroke_tia",
+          "label": "ACV / AIT o tromboembolismo previo (+2)",
+          "group": "cha2ds2va",
+          "points": 2
+        },
+        {
+          "id": "cha2ds2va_vascular_disease",
+          "label": "Enfermedad vascular (IAM previo, EAP o placa aórtica) (+1)",
+          "group": "cha2ds2va",
+          "points": 1
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AF_CONFIRMED_OAC_CLASS_I",
+          "label": "FA confirmada con CHA2DS2-VA >=2 — Anticoagulación oral indicada Clase I (DOAC 1L: Apixabán)",
+          "min_score": 2,
+          "max_score": 8,
+          "required_item_ids": [
+            "ecg_confirmed_af_no_p_irregular_rr"
+          ],
+          "clinical_action": "Iniciar anticoagulación oral con DOAC (apixabán) tras verificar función renal e interacciones en Concomitant Pascal, más control de frecuencia/ritmo."
+        },
+        {
+          "classification": "AF_CONFIRMED_CONSIDER_OAC",
+          "label": "FA confirmada con CHA2DS2-VA = 1 — Considerar anticoagulación oral (Clase IIa)",
+          "min_score": 1,
+          "max_score": 1,
+          "required_item_ids": [
+            "ecg_confirmed_af_no_p_irregular_rr"
+          ],
+          "clinical_action": "Individualizar anticoagulación oral según riesgo hemorrágico modificable y preferencia del paciente."
+        },
+        {
+          "classification": "AF_CONFIRMED_LOW_EMBOLIC_RISK",
+          "label": "FA confirmada con CHA2DS2-VA = 0 — Bajo riesgo embólico (sin indicación de anticoagulación crónica)",
+          "min_score": 0,
+          "max_score": 0,
+          "required_item_ids": [
+            "ecg_confirmed_af_no_p_irregular_rr"
+          ],
+          "clinical_action": "Control de frecuencia/ritmo y manejo de comorbilidades (vía AF-CARE); reevaluar CHA2DS2-VA periódicamente."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Alto riesgo de ACV isquémico cardioembólico (especialmente invalidante), taquicardiomiopatía por FC persistente >110 lpm e insuficiencia cardíaca descompensada.",
+    "expected_course_treated": "La anticoagulación con DOACs reduce el riesgo de ACV isquémico ~65% y el control estructurado de frecuencia/ritmo + comorbilidades (AF-CARE) mejora síntomas y hospitalizaciones.",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Control de frecuencia ventricular <110 lpm en reposo (o restauración a ritmo sinusal si estable <48 h / cardioversión), corrección de K+/Mg2+ y definición de anticoagulación.",
+        "action_if_no_response": "Si refractaria a control de frecuencia con betabloqueante o inestabilidad progresiva: amiodarona IV o cardioversión eléctrica sincronizada."
+      },
+      {
+        "timeframe": "1–4 semanas",
+        "expected_markers": "Ecocardiograma transtorácico (evaluar FEVI, tamaño auricular izquierdo y valvulopatía), control de adherencia a DOAC y seguimiento cardiológico.",
+        "action_if_no_response": "Evaluar estrategia de control de ritmo a largo plazo (ablación por catéter de venas pulmonares en FA sintomática o con IC-FEr)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "FA de primer diagnóstico / paroxística (autolimitada <7 días)",
+      "FA persistente (>7 días) o permanente",
+      "FA hemodinámicamente inestable (emergencia de cardioversión)"
+    ],
+    "complications": [
+      {
+        "name": "ACV isquémico cardioembólico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Déficit neurológico focal súbito (FAST+); prevenible mediante anticoagulación guiada por CHA2DS2-VA."
+      },
+      {
+        "name": "Insuficiencia cardíaca aguda / taquicardiomiopatía",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Disnea progresiva, ortopnea y caída de FEVI tras semanas de FC no controlada."
+      }
+    ],
+    "prognosis": "Favorable con anticoagulación adecuada y manejo integral AF-CARE (control de HTA, peso, apnea del sueño, alcohol y diabetes).",
+    "escalation_or_hospitalization_criteria": [
+      "Inestabilidad hemodinámica, angina o edema agudo de pulmón (cardioversión inmediata + UCI/UCO)",
+      "FC persistentemente >120–130 lpm refractaria a medicación inicial o desencadenante grave (sepsis, TEP, SCA)"
+    ],
+    "follow_up_and_monitoring": "ECG de control, ecocardiograma transtorácico, función renal anual/semestral bajo DOAC y revisión de interacciones P-gp/CYP3A4 en Concomitant Pascal."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "af_acute_rate_rhythm_and_oac",
+      "scenario_label": "Fibrilación Auricular Aguda — Control de Frecuencia/Ritmo y Anticoagulación DOAC (ESC 2024)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con FA confirmada por ECG 12 derivaciones",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "af_1L_metoprolol_and_apixaban",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Control de Frecuencia + Prevención Embólica (CHA2DS2-VA >=2): Metoprolol + Apixabán VO",
+          "selection_criteria": "FA hemodinámicamente estable sin edema pulmonar agudo ni broncoespasmo severo ni preexcitación WPW; anticoagulación oral con DOAC si CHA2DS2-VA >=2.",
+          "non_pharmacological_measures": [
+            "Descartar y tratar desencadenantes agudos (sepsis, hipovolemia, hipokalemia, hipertiroidismo, TEP)",
+            "Cardioversión eléctrica sincronizada inmediata si inestabilidad hemodinámica",
+            "Reevaluar riesgo hemorrágico modificable (HTA no controlada, AINEs, alcohol)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_AF_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level A",
+              "section_or_note": "Betabloqueantes cardioselectivos como 1.ª línea para control de frecuencia y DOACs (apixabán) preferidos sobre antagonistas de vitamina K en FA no valvular."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metoprolol (tartrato IV / succinato VO)",
+              "inn_en": "metoprolol",
+              "drug_class": "Betabloqueante beta-1 cardioselectivo",
+              "rxcui": "6918",
+              "atc": [
+                "C07AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2.5–5 mg IV lento en 2 min (repetir c/5 min hasta 15 mg si RVR estable sin IC descompensada)",
+                "maintenance_dose": "25–100 mg VO cada 12–24 h titulado a FC reposo <110 lpm",
+                "route": "oral",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 0.5,
+                "max_daily_dose_text": "200 mg/día VO",
+                "duration": {
+                  "min_days": 30,
+                  "max_days": null,
+                  "label": "Crónico según control de frecuencia"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Iniciar dosis baja en insuficiencia hepática.",
+                  "elderly_frail": "Vigilar bradicardia e hipotensión ortostática.",
+                  "pregnancy_lactation": "Compatible con monitoreo fetal."
+                },
+                "tdm_target": "FC reposo <110 lpm",
+                "monitoring_parameters": [
+                  "Frecuencia cardíaca",
+                  "Presión arterial",
+                  "Bloqueo AV en ECG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 50.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "af_rate_control_1L",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Apixabán",
+              "inn_en": "apixaban",
+              "drug_class": "DOAC inhibidor directo del Factor Xa",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg VO cada 12 horas (2.5 mg c/12 h si >=2 criterios: edad >=80 años, peso <=60 kg, creatinina >=1.5 mg/dL)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": null,
+                  "label": "Indefinido si CHA2DS2-VA >=2"
+                },
+                "adjustments": {
+                  "renal": "Criterios ABC de reducción; evitar si ClCr <15 mL/min.",
+                  "hepatic": "Evitar en Child-Pugh C.",
+                  "elderly_frail": "Aplicar estrictamente la regla >=2 criterios (no subdosificar innecesariamente).",
+                  "pregnancy_lactation": "Contraindicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina/TFG",
+                  "Hemoglobina",
+                  "Interacciones CYP3A4/P-gp en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "af_stroke_prevention_cha2ds2va",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "af_2L_amiodarone_iv_hf_or_rhythm",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / IC-FEr Descompensada o Control de Ritmo: Amiodarona IV + Apixabán",
+          "selection_criteria": "FA rápida en pacientes con IC-FEr aguda, hipotensión limítrofe donde betabloqueantes/diltiazem son mal tolerados, o cardioversión farmacológica (solo si <48 h o anticoagulado).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_AF_2024",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "Level A",
+              "section_or_note": "Amiodarona IV es opción segura de control de frecuencia/ritmo en cardiopatía estructural e IC-FEr (vigilar QTc, tiroides e interacciones P-gp/CYP)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amiodarona",
+              "inn_en": "amiodarone",
+              "drug_class": "Antiarrítmico Clase III",
+              "rxcui": "703",
+              "atc": [
+                "C01BD01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "150–300 mg IV en 30–60 min",
+                "maintenance_dose": "900 mg IV en 24 h (luego 200 mg VO c/24 h si mantenimiento)",
+                "route": "iv",
+                "frequency_label": "Infusión IV en 24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 30,
+                  "label": "Agudo -> reevaluar mantenimiento"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Controlar transaminasas.",
+                  "elderly_frail": "Vigilar bradicardia, QTc e interacciones con digoxina/warfarina/estatinas.",
+                  "pregnancy_lactation": "Evitar salvo amenaza vital (toxicidad tiroidea fetal)."
+                },
+                "tdm_target": "QTc <500 ms",
+                "monitoring_parameters": [
+                  "QTc en ECG",
+                  "TSH y hepatograma",
+                  "Interacciones P-gp/CYP en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amiodarone",
+                "medication_order_template": {
+                  "daily_dose_mg": 900.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "af_acute_amiodarone_hf_rate_rhythm",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AF_DOAC_STRONG_INDUCER_FAILURE",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02",
+        "N03AF01"
+      ],
+      "trigger_rx_tags": [
+        "STRONG_CYP3A4_INDUCER"
+      ],
+      "message": "CONTRAINDICACIÓN ESC 2024: Inductores potentes CYP3A4/P-gp (rifampicina, fenitoína, carbamazepina) reducen >50% los niveles de apixabán/DOACs exponiendo a ACV cardioembólico.",
+      "guideline_ref": "ESC_AF_2024"
+    },
+    {
+      "id": "DXGR_AF_NSAID_BLEED_AND_FLUID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en fibrilación auricular anticoagulada: duplican el riesgo de hemorragia digestiva mayor y descompensan HTA/IC.",
+      "guideline_ref": "ESC_AF_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_AF_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39210723",
+      "note": "Van Gelder et al. 2024 ESC Guidelines for Atrial Fibrillation"
+    },
+    {
+      "type": "PMID",
+      "id": "26464292",
+      "note": "Taggar et al. EJPC 2016 (Metaanálisis DTA pulso irregular y ECG en FA)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BC81.3"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a27f096c3cd5b8cf",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}
