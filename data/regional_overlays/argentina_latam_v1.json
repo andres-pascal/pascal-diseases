@@ -1,0 +1,32 @@
+{
+  "overlay_version": "1.0.0",
+  "region_id": "argentina_latam",
+  "region_label_es": "Argentina / LATAM (SADI · AAMR · SAC · ALAT)",
+  "inherits_from": ["international"],
+  "last_updated": "2026-12-15",
+  "overrides": [
+    {
+      "override_id": "AR_CAP_OUT_MACROLIDE_AMR",
+      "disease_id": "community_acquired_pneumonia",
+      "scope": "treatment_scenario",
+      "target_id": "cap_outpatient_adult",
+      "amr_alert": {
+        "pathogen": "Streptococcus pneumoniae",
+        "antimicrobial_atc_prefix": "J01FA",
+        "resistance_threshold_pct": 25,
+        "local_reported_pct": 32,
+        "source": "WHONET-Argentina / Consenso SADI-AAMR-ALAT"
+      },
+      "guideline_ref": "ALAT_SADI_NAC_LATAM",
+      "rationale_es": "Resistencia neumocócica a macrólidos >25% en Argentina/LATAM: evitar monoterapia con claritromicina/azitromicina; priorizar amoxicilina o amoxicilina/clavulánico (o doxiciclina si alergia a betalactámicos)."
+    },
+    {
+      "override_id": "AR_HFREF_CHAGAS_SCREENING",
+      "disease_id": "heart_failure_reduced_ef",
+      "scope": "etiologic_workup",
+      "target_id": "hf_renal_electrolytes_ecg_baseline",
+      "guideline_ref": "ESC_HF_2021_2023",
+      "rationale_es": "En residentes o nacidos en zona endémica LATAM, solicitar serología de Chagas (2 técnicas) en toda miocardiopatía dilatada o IC-FEr no isquémica."
+    }
+  ]
+}

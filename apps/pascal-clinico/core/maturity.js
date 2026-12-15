@@ -1,7 +1,7 @@
 import { VALID_EVIDENCE_ORIGINS } from "./constants.js";
 import { validateDiseaseEntryV2 } from "./validator.js";
-export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGoldenParity = true) {
-    const valErrors = validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb);
+export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGoldenParity = true, citationsMap) {
+    const valErrors = validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb, citationsMap);
     const paradigm = disease.diagnostic_paradigm ?? "bayesian_probabilistic";
     const hasL0 = Boolean(disease.id && disease.taxonomy?.icd11?.code);
     const ov = disease.clinical_overview;

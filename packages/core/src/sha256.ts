@@ -5,7 +5,7 @@
  */
 
 import { CUBE_VERSION, ENGINE_VERSION, PASCAL_RX_CONTRACT_VERSION, SCHEMA_VERSION } from "./constants.ts";
-import type { AuditEnvelopeDx } from "./types.ts";
+import type { AuditEnvelopeDx, DiseaseEntry } from "./types.ts";
 
 const K = new Uint32Array([
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -156,4 +156,28 @@ export function computeAuditEnvelope(
     pascal_rx_contract_version: PASCAL_RX_CONTRACT_VERSION,
     output_sha256_prefix: digest,
   };
+}
+
+function normalizeForCanonicalHash(val: unknown): unknown {
+  if (val === null || typeof val === "boolean" || typeof val === "string") return val;
+  if (typeof val === "number") return fmt6(val);
+  if (Array.isArray(val)) return val.map(normalizeForCanonicalHash);
+  if (typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      if (v !== undefined) out[k] = normalizeForCanonicalHash(v);
+    }
+    return out;
+  }
+  return String(val);
+}
+
+/** Exact 1:1 mirror of Python `compute_clinical_payload_sha256` for V10 editorial governance seal verification. */
+export function computeClinicalPayloadSha256(disease: DiseaseEntry): string {
+  const payload: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(disease as unknown as Record<string, unknown>)) {
+    if (k !== "editorial_governance" && v !== undefined) payload[k] = v;
+  }
+  const canonical = canonicalJson(normalizeForCanonicalHash(payload));
+  return sha256Hex(canonical).slice(0, 16);
 }

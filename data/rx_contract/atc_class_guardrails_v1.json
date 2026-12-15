@@ -1,0 +1,196 @@
+{
+  "matrix_version": "1.0.0",
+  "last_updated": "2026-12-15",
+  "description_es": "Matriz Tier-2 de seguridad farmacológica por clase ATC/RxClass para fármacos con monografía PK pendiente o medicación basal fuera del catálogo PASCAL-Rx v2.1. Jamás fabrica parámetros PK cuantitativos (AUCR/fm_h).",
+  "atc_tag_rules": [
+    {
+      "rule_id": "ATC_CARBAPENEMS",
+      "atc_prefix": "J01DH",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["CARBAPENEM", "ANTIMICROBIAL", "BETA_LACTAM_HYDROPHILIC"],
+      "safety_scope": "pk_class_sentinel",
+      "provenance_ref": "FDA_CLASS_CARBAPENEM_VALPROATE"
+    },
+    {
+      "rule_id": "ATC_SSRI",
+      "atc_prefix": "N06AB",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["SSRI", "SSRI_OR_SNRI", "SEROTONERGIC", "ANTIDEPRESSANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_BOXED_WARNING_SEROTONIN"
+    },
+    {
+      "rule_id": "ATC_SNRI_VENLA_DESVENLA_DULOX",
+      "atc_prefix": "N06AX16",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["SNRI", "SSRI_OR_SNRI", "SEROTONERGIC", "ANTIDEPRESSANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_BOXED_WARNING_SEROTONIN"
+    },
+    {
+      "rule_id": "ATC_SNRI_DULOXETINE",
+      "atc_prefix": "N06AX21",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["SNRI", "SSRI_OR_SNRI", "SEROTONERGIC", "ANTIDEPRESSANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_BOXED_WARNING_SEROTONIN"
+    },
+    {
+      "rule_id": "ATC_MACROLIDES_QT",
+      "atc_prefix": "J01FA",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["MACROLIDE", "QT_KNOWN", "ANTIMICROBIAL"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "CREDIBLEMEDS_QT_KNOWN"
+    },
+    {
+      "rule_id": "ATC_MACROLIDES_CYP3A4_EXCL_AZITHRO",
+      "atc_prefix": "J01FA",
+      "exclude_atc_codes": ["J01FA10", "J01FA02"],
+      "inferred_tags": ["CYP3A4_STRONG_INH"],
+      "safety_scope": "pk_class_sentinel",
+      "provenance_ref": "FDA_DDI_MACROLIDE_CYP3A4"
+    },
+    {
+      "rule_id": "ATC_FLUOROQUINOLONES",
+      "atc_prefix": "J01MA",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "ANTIMICROBIAL"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_CLASS_FLUOROQUINOLONE"
+    },
+    {
+      "rule_id": "ATC_BENZODIAZEPINES_ANXIOLYTIC",
+      "atc_prefix": "N05BA",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["BENZODIAZEPINE", "CNS_RESP_DEPRESSANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_BOXED_WARNING_BZD_OPIOID"
+    },
+    {
+      "rule_id": "ATC_BENZODIAZEPINES_HYPNOTIC",
+      "atc_prefix": "N05CD",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["BENZODIAZEPINE", "CNS_RESP_DEPRESSANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_BOXED_WARNING_BZD_OPIOID"
+    },
+    {
+      "rule_id": "ATC_OPIOIDS",
+      "atc_prefix": "N02A",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["OPIOID", "CNS_RESP_DEPRESSANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_BOXED_WARNING_BZD_OPIOID"
+    },
+    {
+      "rule_id": "ATC_ACEI",
+      "atc_prefix": "C09AA",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["ACE_INHIBITOR", "RAAS_BLOCKER", "HYPERKALEMIC", "ANGIOEDEMA_BRADYKININ"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "rule_id": "ATC_ARNI",
+      "atc_prefix": "C09DX04",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["ARNI", "RAAS_BLOCKER", "HYPERKALEMIC", "ANGIOEDEMA_BRADYKININ"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "rule_id": "ATC_BETA_BLOCKERS",
+      "atc_prefix": "C07A",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["BETA_BLOCKER", "BRADYCARDIC_AV_BLOCK"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "rule_id": "ATC_NON_DHP_CCB_VERAPAMIL",
+      "atc_prefix": "C08DA",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["NON_DHP_CCB", "BRADYCARDIC_AV_BLOCK", "NEGATIVE_INOTROPE"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "AHA_ACC_HFSA_HF_2022"
+    },
+    {
+      "rule_id": "ATC_NON_DHP_CCB_DILTIAZEM",
+      "atc_prefix": "C08DB",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["NON_DHP_CCB", "BRADYCARDIC_AV_BLOCK", "NEGATIVE_INOTROPE"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "AHA_ACC_HFSA_HF_2022"
+    },
+    {
+      "rule_id": "ATC_NSAIDS",
+      "atc_prefix": "M01A",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["NSAID", "NEPHROTOXIC", "BLEED_GI"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "AHA_ACC_HFSA_HF_2022"
+    },
+    {
+      "rule_id": "ATC_AMPHOTERICIN_B",
+      "atc_prefix": "J02AA01",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["POLYENE_NEPHROTOXIC", "NEPHROTOXIC", "K_DEPLETING"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "IDSA_ASPERGILLOSIS_2016"
+    },
+    {
+      "rule_id": "ATC_DOAC_XA",
+      "atc_prefix": "B01AF",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["DOAC", "ANTICOAGULANT"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "FDA_CLASS_DOAC_CYP3A4"
+    },
+    {
+      "rule_id": "ATC_TRIAZOLES",
+      "atc_prefix": "J02AC",
+      "exclude_atc_codes": [],
+      "inferred_tags": ["ANTIFUNGAL_AZOLE"],
+      "safety_scope": "pd_class_verified",
+      "provenance_ref": "IDSA_ASPERGILLOSIS_2016"
+    }
+  ],
+  "class_guardrails": [
+    {
+      "id": "GR_CLASS_ACEI_ARNI_WASHOUT_36H",
+      "severity": "CONTRAINDICATED",
+      "required_tags": ["ACE_INHIBITOR", "ARNI"],
+      "message": "IECA + ARNI (Sacubitril/Valsartán) concomitantes: riesgo grave de angioedema por bradicinina; obligatorio período de lavado ≥36 horas entre ambos.",
+      "guideline_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "id": "GR_CLASS_BZD_OPIOID_RESP_DEP",
+      "severity": "CAUTION_MONITOR",
+      "required_tags": ["BENZODIAZEPINE", "OPIOID"],
+      "message": "Benzodiacepina + opioide (Tier-2 clase ATC): riesgo aditivo de depresión respiratoria y sedación profunda; monitorizar oximetría/capnografía y vía aérea.",
+      "guideline_ref": "AES_SE_2016"
+    },
+    {
+      "id": "GR_CLASS_TRIPLE_WHAMMY_AKI",
+      "severity": "AVOID",
+      "required_tags": ["RAAS_BLOCKER", "LOOP_DIURETIC", "NSAID"],
+      "message": "Triple Whammy (Bloqueante SRAA + diurético de asa + AINE): alto riesgo de lesión renal aguda hemodinámica y descompensación de IC.",
+      "guideline_ref": "AHA_ACC_HFSA_HF_2022"
+    },
+    {
+      "id": "GR_CLASS_NON_DHP_CCB_BB_AV_BLOCK",
+      "severity": "AVOID",
+      "required_tags": ["NON_DHP_CCB", "BETA_BLOCKER"],
+      "message": "Calcioantagonista no-DHP (verapamilo/diltiazem) + betabloqueante: riesgo de bradicardia severa, bloqueo AV y depresión miocárdica.",
+      "guideline_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "id": "GR_CLASS_POLYENE_NEPHRO_STACK",
+      "severity": "CAUTION_MONITOR",
+      "required_tags": ["POLYENE_NEPHROTOXIC", "NEPHROTOXIC"],
+      "message": "Anfotericina B + otro nefrotóxico: vigilar creatinina, K+ y Mg2+ diarios y asegurar prehidratación salina.",
+      "guideline_ref": "IDSA_ASPERGILLOSIS_2016"
+    }
+  ]
+}

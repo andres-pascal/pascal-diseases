@@ -187,6 +187,27 @@ export function computeAuditEnvelope(payload, cubeVersion = CUBE_VERSION) {
         output_sha256_prefix: digest
     };
 }
+function normalizeForCanonicalHash(val) {
+    if (val === null || typeof val === "boolean" || typeof val === "string") return val;
+    if (typeof val === "number") return fmt6(val);
+    if (Array.isArray(val)) return val.map(normalizeForCanonicalHash);
+    if (typeof val === "object") {
+        const out = {};
+        for (const [k, v] of Object.entries(val)){
+            if (v !== undefined) out[k] = normalizeForCanonicalHash(v);
+        }
+        return out;
+    }
+    return String(val);
+}
+export function computeClinicalPayloadSha256(disease) {
+    const payload = {};
+    for (const [k, v] of Object.entries(disease)){
+        if (k !== "editorial_governance" && v !== undefined) payload[k] = v;
+    }
+    const canonical = canonicalJson(normalizeForCanonicalHash(payload));
+    return sha256Hex(canonical).slice(0, 16);
+}
 
 
 //# sourceURL=sha256.ts

@@ -7,6 +7,7 @@
 import { VALID_EVIDENCE_ORIGINS } from "./constants.ts";
 import { validateDiseaseEntryV2 } from "./validator.ts";
 import type {
+  CitationEntry,
   DiseaseEntry,
   GuidelineEntry,
   MaturityTier,
@@ -19,8 +20,9 @@ export function auditDiseaseMaturityV2(
   guidelinesMap: Readonly<Record<string, GuidelineEntry>>,
   pascalRxKb?: PascalRxKbSubset | null,
   hasGoldenParity: boolean = true,
+  citationsMap?: Readonly<Record<string, CitationEntry>> | null,
 ): VectorialMaturityReport {
-  const valErrors = validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb);
+  const valErrors = validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb, citationsMap);
   const paradigm = disease.diagnostic_paradigm ?? "bayesian_probabilistic";
 
   const hasL0 = Boolean(disease.id && disease.taxonomy?.icd11?.code);

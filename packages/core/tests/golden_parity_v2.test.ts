@@ -15,17 +15,20 @@ import { fileURLToPath } from "node:url";
 
 import {
   DEFAULT_CUBE_V2,
+  PASCAL_RX_DRUG_CATALOG,
   auditDiseaseMaturityV2,
+  compileTreatmentLineForPascalRx,
   evaluateDifferentialPanel,
   evaluateExplorerPool,
   evaluateHypothesisV2,
 } from "../src/index.ts";
-import type { PascalRxKbSubset } from "../src/types.ts";
+import type { CareSettingDx, CriteriaItemAnswer, FindingObservationState, PascalRxKbSubset, PascalRxMedicationOrder, PatientModifiers, TestResultInput } from "../src/types.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../..");
 const CUBE_V2_PATH = path.join(ROOT, "data", "cube_seed_v2.json");
 const GOLDEN_V2_PATH = path.join(ROOT, "data", "golden_vectors_v2.json");
+const VIGNETTES_PATH = path.join(ROOT, "data", "vignettes", "pilot_vignettes_v2.json");
 const SIBLING_PASCAL_RX_KB_PATH = "D:/pascaldrugsapproach/data/kb_seed_v2.json";
 
 const TOL = 1e-9;
@@ -79,13 +82,14 @@ const GOLDEN = JSON.parse(fs.readFileSync(GOLDEN_V2_PATH, "utf-8")) as Record<st
 const PASCAL_RX_KB = loadSiblingPascalRxKb();
 const DS = DEFAULT_CUBE_V2.diseases;
 const GMAP = DEFAULT_CUBE_V2.guidelines_registry.guidelines;
+const CMAP = DEFAULT_CUBE_V2.citations_registry?.citations ?? null;
 
-describe("@pascal-dx/core v2.0.0 — Exact Python <-> TypeScript Golden & SHA-256 Parity", () => {
+describe("@pascal-dx/core v2.2.0 — Exact Python <-> TypeScript Golden & SHA-256 Parity (gv1–gv10)", () => {
   it("Bundled DEFAULT_CUBE_V2 matches data/cube_seed_v2.json byte-for-byte", () => {
     const diskCube = JSON.parse(fs.readFileSync(CUBE_V2_PATH, "utf-8")) as unknown;
     assert.deepEqual(DEFAULT_CUBE_V2, diskCube);
     assert.equal(GOLDEN.schema_version, "2.0.0");
-    assert.equal(GOLDEN.engine_version, "2.0.0");
+    assert.equal(GOLDEN.engine_version, "2.2.0");
     assert.equal(GOLDEN.cube_version, DEFAULT_CUBE_V2.cube_version);
   });
 
@@ -237,7 +241,7 @@ describe("@pascal-dx/core v2.0.0 — Exact Python <-> TypeScript Golden & SHA-25
   it("gv7_vectorial_maturity: exact D x E x Rx maturity parity for all 5 pilot diseases", () => {
     const tsGv7: Record<string, unknown> = {};
     for (const did of Object.keys(DS).sort()) {
-      tsGv7[did] = auditDiseaseMaturityV2(DS[did], GMAP, PASCAL_RX_KB, true);
+      tsGv7[did] = auditDiseaseMaturityV2(DS[did], GMAP, PASCAL_RX_KB, true, CMAP);
     }
     assertDeepParity(tsGv7, GOLDEN.gv7_vectorial_maturity, "gv7");
   });
@@ -313,5 +317,68 @@ describe("@pascal-dx/core v2.0.0 — Exact Python <-> TypeScript Golden & SHA-25
       }),
     };
     assertDeepParity(tsGv9, GOLDEN.gv9_sprint12_propedeutics_and_rx_coupling, "gv9");
+  });
+
+  it("gv10_declarative_vignettes: exact <1e-9 & SHA-256 parity across all 15 declarative clinical vignettes (3 per L4 disease)", () => {
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as {
+      vignettes: Array<{
+        vignette_id: string;
+        disease_id: string;
+        kind: "hypothesis" | "concomitant_bridge";
+        setting?: CareSettingDx;
+        finding_results?: Record<string, FindingObservationState>;
+        test_results?: Record<string, TestResultInput>;
+        patient_modifiers?: PatientModifiers;
+        criteria_answers?: Record<string, CriteriaItemAnswer>;
+        scenario_id?: string;
+        line_id?: string;
+        baseline_drug_ids?: string[];
+      }>;
+    };
+    const tsGv10: Record<string, unknown> = {};
+    for (const v of vFile.vignettes) {
+      const d = DS[v.disease_id];
+      if (v.kind === "hypothesis") {
+        const res = evaluateHypothesisV2(d, v.setting!, v.test_results ?? {}, {
+          findingResults: v.finding_results ?? {},
+          patientModifiers: v.patient_modifiers,
+          criteriaAnswers: v.criteria_answers,
+          cubeVersion: DEFAULT_CUBE_V2.cube_version,
+        });
+        tsGv10[v.vignette_id] = {
+          decision: res.decision,
+          reason_code: res.reason_code,
+          posterior_mid: res.posterior_mid,
+          output_sha256_prefix: res.audit_envelope.output_sha256_prefix,
+        };
+      } else {
+        const baseOrders: PascalRxMedicationOrder[] = (v.baseline_drug_ids ?? []).map((bid) => {
+          const info = PASCAL_RX_DRUG_CATALOG[bid];
+          return {
+            drug_id: bid,
+            daily_dose_mg: Number(info.daily_dose_mg),
+            route: info.route,
+            infusion_mode: "bolus",
+            therapy_status: "chronic",
+            days_on_therapy: 30,
+            loading_dose_given: false,
+            indication: "baseline_concomitant",
+            indication_criticality: 70,
+            relapse_daily_hazard: 0.01,
+          };
+        });
+        const pkg = compileTreatmentLineForPascalRx(d, v.scenario_id!, v.line_id!, {
+          baselineOrders: baseOrders,
+          cubeVersion: DEFAULT_CUBE_V2.cube_version,
+          cube: DEFAULT_CUBE_V2,
+        });
+        tsGv10[v.vignette_id] = {
+          rx_coverage_ratio: pkg.rx_coverage_ratio,
+          alert_ids: pkg.disease_drug_alerts.map((a) => a.id),
+          output_sha256_prefix: pkg.audit_envelope.output_sha256_prefix,
+        };
+      }
+    }
+    assertDeepParity(tsGv10, GOLDEN.gv10_declarative_vignettes, "gv10");
   });
 });

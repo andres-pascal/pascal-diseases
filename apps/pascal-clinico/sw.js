@@ -1,10 +1,11 @@
 /**
- * Pascal Clínico v2.0.0 — Offline-First PWA Service Worker
- * Pre-caches the entire @pascal-dx/core v2.0.0 ESM engine and clinical cube so the app
+ * Pascal Clínico v2.2.0 — Offline-First PWA Service Worker
+ * Pre-caches the entire @pascal-dx/core v2.2.0 ESM engine and clinical cube so the app
  * runs 100% offline on Android Chrome, iOS Safari, and Desktop WebViews.
+ * Returns structured JSON 503 (never HTML!) when a /data/* or .json request fails offline.
  */
 
-const CACHE_NAME = "pascal-clinico-v2.2.0-r3";
+const CACHE_NAME = "pascal-clinico-v2.3.0-r4";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -13,6 +14,7 @@ const PRECACHE_ASSETS = [
   "./app.js",
   "./pascal_mascot.js",
   "./manifest.json",
+  "./icons/pascal-icon.svg",
   "./core/index.js",
   "./core/constants.js",
   "./core/types.js",
@@ -47,6 +49,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isDataRequest = url.pathname.includes("/data/") || url.pathname.endsWith(".json");
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
@@ -58,7 +62,15 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match("./index.html"));
+        .catch(() => {
+          if (isDataRequest) {
+            return new Response(
+              JSON.stringify({ offline: true, error: "resource_unavailable_offline", path: url.pathname }),
+              { status: 503, headers: { "Content-Type": "application/json; charset=utf-8" } },
+            );
+          }
+          return caches.match("./index.html");
+        });
     }),
   );
 });

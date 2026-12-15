@@ -3,18 +3,22 @@
  * Strictly aligned 1:1 with scripts/verify_cube_v2.py and @pascal-rx/core v2.1.0.
  */
 
+import cubeSeedRaw from "./cube_seed_v2.json" with { type: "json" };
 import type {
+  AtcClassSafetyMatrixV1,
   AxisCorrelationTier,
   DiagnosticDecisionEnum,
   EvidenceGrade,
   PascalBandanaColor,
   PascalClinicalLevelId,
   PascalPostureId,
+  RxContractSnapshotDrug,
+  RxContractSnapshotV21,
 } from "./types.ts";
 
-export const ENGINE_VERSION = "2.0.0";
+export const ENGINE_VERSION = "2.2.0";
 export const SCHEMA_VERSION = "2.0.0" as const;
-export const CUBE_VERSION = "2.0.0-seed";
+export const CUBE_VERSION = "2.2.0-seed";
 export const PASCAL_RX_CONTRACT_VERSION = "2.1.0" as const;
 
 export const LOG_ODDS_CLAMP = 20.0;
@@ -115,6 +119,8 @@ export const VALID_CARE_SETTINGS: ReadonlySet<string> = new Set(["outpatient", "
 export const VALID_ROUTES_RX: ReadonlySet<string> = new Set([
   "oral", "enteral_tube", "iv", "sc", "im", "transdermal", "inhaled", "sublingual",
 ]);
+export const VALID_INFUSION_MODES_RX: ReadonlySet<string> = new Set(["bolus", "extended", "continuous"]);
+export const VALID_THERAPY_STATUS_RX: ReadonlySet<string> = new Set(["chronic", "new_start", "days_known"]);
 export const VALID_EVIDENCE_GRADES: ReadonlySet<string> = new Set(["A", "B", "C", "D"]);
 export const VALID_EVIDENCE_ORIGINS: ReadonlySet<string> = new Set([
   "meta_analysis_dta", "cohort_study_dta", "guideline_derived", "expert_calibrated",
@@ -128,58 +134,22 @@ export const VALID_RX_LAB_FIELDS: ReadonlySet<string> = new Set([
   "platelets_k", "heart_rate_bpm",
 ]);
 
-export interface EmbeddedPascalRxDrugInfo {
-  readonly name_es: string;
-  readonly atc: readonly string[];
-  readonly tags: readonly string[];
-  readonly route: "oral" | "iv" | "sc" | "im" | "enteral_tube" | "transdermal" | "inhaled" | "sublingual";
-  readonly daily_dose_mg: number;
+export type EmbeddedPascalRxDrugInfo = RxContractSnapshotDrug;
+
+interface BundledRxContractCarrier {
+  readonly rx_contract: {
+    readonly snapshot: RxContractSnapshotV21;
+    readonly atc_class_matrix: AtcClassSafetyMatrixV1;
+  };
 }
 
-export const PASCAL_RX_DRUG_CATALOG: Readonly<Record<string, EmbeddedPascalRxDrugInfo>> = {
-  acetaminophen: { name_es: "Paracetamol", atc: ["N02BE01"], tags: ["ANALGESIC_NON_NSAID"], route: "oral", daily_dose_mg: 3000 },
-  amiodarone: { name_es: "Amiodarona", atc: ["C01BD01"], tags: ["ANTIARRHYTHMIC_III", "QT_KNOWN", "CYP3A4_MOD_INH", "PGP_INH"], route: "oral", daily_dose_mg: 400 },
-  amlodipine: { name_es: "Amlodipino", atc: ["C08CA01"], tags: ["CCB_DHP", "ANTIHYPERTENSIVE"], route: "oral", daily_dose_mg: 10 },
-  apixaban: { name_es: "Apixabán", atc: ["B01AF02"], tags: ["DOAC", "ANTICOAGULANT", "CYP3A4_PGP_DUAL_SUBSTRATE"], route: "oral", daily_dose_mg: 10 },
-  atorvastatin: { name_es: "Atorvastatina", atc: ["C10AA05"], tags: ["STATIN", "CYP3A4_SUBSTRATE", "OATP1B1_SUBSTRATE"], route: "oral", daily_dose_mg: 40 },
-  calcium_carbonate: { name_es: "Carbonato de calcio", atc: ["A12AA04"], tags: ["POLYVALENT_CATION"], route: "oral", daily_dose_mg: 1500 },
-  ciprofloxacin: { name_es: "Ciprofloxacino", atc: ["J01MA02"], tags: ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "CYP1A2_STRONG_INH", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 1000 },
-  clarithromycin: { name_es: "Claritromicina", atc: ["J01FA09"], tags: ["MACROLIDE", "QT_KNOWN", "CYP3A4_STRONG_INH", "CYP3A4_STRONG_MBI", "PGP_INH", "OATP1B1_INH", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 1000 },
-  doxycycline: { name_es: "Doxiciclina", atc: ["J01AA02"], tags: ["TETRACYCLINE", "CHELATABLE_CATION", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 200 },
-  fentanyl: { name_es: "Fentanilo", atc: ["N01AH01"], tags: ["OPIOID", "SEROTONERGIC", "CYP3A4_SUBSTRATE", "HIGH_EH"], route: "iv", daily_dose_mg: 0.5 },
-  furosemide: { name_es: "Furosemida", atc: ["C03CA01"], tags: ["LOOP_DIURETIC", "K_DEPLETING", "OAT1_3_SUBSTRATE"], route: "oral", daily_dose_mg: 40 },
-  ibuprofen: { name_es: "Ibuprofeno", atc: ["M01AE01"], tags: ["NSAID", "NEPHROTOXIC", "BLEED_GI"], route: "oral", daily_dose_mg: 1800 },
-  isavuconazole: { name_es: "Isavuconazol", atc: ["J02AC05"], tags: ["ANTIFUNGAL_AZOLE", "QT_SHORTENING", "CYP3A4_MOD_INH"], route: "oral", daily_dose_mg: 200 },
-  levofloxacin: { name_es: "Levofloxacino", atc: ["J01MA12"], tags: ["FLUOROQUINOLONE", "QT_KNOWN", "CHELATABLE_CATION", "ANTIMICROBIAL"], route: "oral", daily_dose_mg: 750 },
-  linezolid: { name_es: "Linezolid", atc: ["J01XX08"], tags: ["OXAZOLIDINONE", "MAOI_REVERSIBLE", "ANTIMICROBIAL", "MYELOSUPPRESSIVE"], route: "iv", daily_dose_mg: 1200 },
-  meropenem: { name_es: "Meropenem", atc: ["J01DH02"], tags: ["CARBAPENEM", "ANTIMICROBIAL", "BETA_LACTAM_HYDROPHILIC"], route: "iv", daily_dose_mg: 3000 },
-  omeprazole: { name_es: "Omeprazol", atc: ["A02BC01"], tags: ["PPI", "CYP2C19_MBI"], route: "oral", daily_dose_mg: 20 },
-  ondansetron: { name_es: "Ondansetrón", atc: ["A04AA01"], tags: ["ANTIEMETIC_5HT3", "QT_KNOWN", "SEROTONERGIC"], route: "iv", daily_dose_mg: 12 },
-  paroxetine: { name_es: "Paroxetina", atc: ["N06AB05"], tags: ["SSRI", "SSRI_OR_SNRI", "SEROTONERGIC", "CYP2D6_STRONG_MBI", "ANTIDEPRESSANT"], route: "oral", daily_dose_mg: 20 },
-  phenytoin: { name_es: "Fenitoína", atc: ["N03AB02"], tags: ["ANTICONVULSANT", "NTI_TDM", "CYP3A4_STRONG_IND", "NONLINEAR_MM"], route: "oral", daily_dose_mg: 300 },
-  posaconazole_susp: { name_es: "Posaconazol suspensión oral", atc: ["J02AC04"], tags: ["ANTIFUNGAL_AZOLE", "PH_DEPENDENT_ABSORPTION", "CYP3A4_STRONG_INH", "QT_CONDITIONAL"], route: "oral", daily_dose_mg: 600 },
-  quetiapine: { name_es: "Quetiapina", atc: ["N05AH04"], tags: ["ANTIPSYCHOTIC_ATYPICAL", "QT_CONDITIONAL", "ANTICHOLINERGIC", "SEDATIVE_FRID", "CYP3A4_SUBSTRATE"], route: "oral", daily_dose_mg: 100 },
-  rifampin: { name_es: "Rifampicina", atc: ["J04AB02"], tags: ["ANTIMICROBIAL", "CYP3A4_STRONG_IND", "OATP1B1_INH"], route: "oral", daily_dose_mg: 600 },
-  rosuvastatin: { name_es: "Rosuvastatina", atc: ["C10AA07"], tags: ["STATIN", "OATP1B1_SUBSTRATE", "BCRP_SUBSTRATE"], route: "oral", daily_dose_mg: 20 },
-  simvastatin: { name_es: "Simvastatina", atc: ["C10AA01"], tags: ["STATIN", "SIMVASTATIN_SENSITIVE_3A4", "CYP3A4_SUBSTRATE", "OATP1B1_SUBSTRATE"], route: "oral", daily_dose_mg: 40 },
-  spironolactone: { name_es: "Espironolactona", atc: ["C03DA01"], tags: ["K_SPARING_DIURETIC", "HYPERKALEMIC"], route: "oral", daily_dose_mg: 25 },
-  tamoxifen: { name_es: "Tamoxifeno", atc: ["L02BA01"], tags: ["PRODRUG_CYP2D6", "ONCOLOGY_ENDOCRINE"], route: "oral", daily_dose_mg: 20 },
-  valproate: { name_es: "Ácido valproico", atc: ["N03AG01"], tags: ["ANTICONVULSANT", "VALPROATE", "NTI_TDM"], route: "oral", daily_dose_mg: 1000 },
-  venlafaxine: { name_es: "Venlafaxina", atc: ["N06AX16"], tags: ["SNRI", "SSRI_OR_SNRI", "SEROTONERGIC", "ANTIDEPRESSANT"], route: "oral", daily_dose_mg: 150 },
-  voriconazole: { name_es: "Voriconazol", atc: ["J02AC03"], tags: ["ANTIFUNGAL_AZOLE", "QT_KNOWN", "CYP3A4_STRONG_INH", "NTI_TDM"], route: "oral", daily_dose_mg: 400 },
-};
+const BUNDLED_RX_CONTRACT = (cubeSeedRaw as unknown as BundledRxContractCarrier).rx_contract;
 
-export const PASCAL_RX_HARD_GUARDRAILS_EMBEDDED: readonly {
-  readonly id: string;
-  readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR";
-  readonly required_tags: readonly string[];
-  readonly message: string;
-}[] = [
-  { id: "GR_SIMVASTATIN_STRONG_3A4", severity: "CONTRAINDICATED", required_tags: ["SIMVASTATIN_SENSITIVE_3A4", "CYP3A4_STRONG_INH"], message: "Simvastatina + inhibidor potente CYP3A4: riesgo severo de rabdomiólisis (suspender simvastatina o cambiar esquema)." },
-  { id: "GR_CARBAPENEM_VALPROATE", severity: "CONTRAINDICATED", required_tags: ["CARBAPENEM", "VALPROATE"], message: "Carbapenémico + ácido valproico: caída rápida de niveles de valproato >60–90% con pérdida de control convulsivo." },
-  { id: "GR_LINEZOLID_SSRI", severity: "CONTRAINDICATED", required_tags: ["MAOI_REVERSIBLE", "SSRI_OR_SNRI"], message: "Linezolid + ISRS/IRSN: riesgo grave de síndrome serotoninérgico." },
-  { id: "GR_RIFAMPIN_DOAC", severity: "CONTRAINDICATED", required_tags: ["CYP3A4_STRONG_IND", "DOAC"], message: "Inductor potente CYP3A4 + DOAC: pérdida de eficacia anticoagulante." },
-];
+/** Single-source PASCAL-Rx v2.1 contract snapshot synced directly from data/rx_contract/pascal_rx_snapshot_v21.json (zero drift). */
+export const RX_CONTRACT_SNAPSHOT: RxContractSnapshotV21 = BUNDLED_RX_CONTRACT.snapshot;
+export const ATC_CLASS_SAFETY_MATRIX: AtcClassSafetyMatrixV1 = BUNDLED_RX_CONTRACT.atc_class_matrix;
+export const PASCAL_RX_DRUG_CATALOG: Readonly<Record<string, EmbeddedPascalRxDrugInfo>> = RX_CONTRACT_SNAPSHOT.drugs;
+export const PASCAL_RX_HARD_GUARDRAILS_EMBEDDED = RX_CONTRACT_SNAPSHOT.hard_guardrails;
 
 export const ALLERGY_ATC_PREFIX_MAP: Readonly<Record<string, { readonly label_es: string; readonly atc_prefixes: readonly string[] }>> = {
   betalactam: { label_es: "Alergia a betalactámicos", atc_prefixes: ["J01C", "J01D"] },
@@ -192,3 +162,20 @@ export const ALLERGY_ATC_PREFIX_MAP: Readonly<Record<string, { readonly label_es
 };
 
 export const PASCAL_RX_SEED_DRUGS_V21: ReadonlySet<string> = new Set(Object.keys(PASCAL_RX_DRUG_CATALOG));
+
+/** Tier-2 ATC/RxClass tag inference honoring explicit ATC-7 exclusions (e.g., J01FA10 Azithromycin). */
+export function inferTagsFromAtc(
+  atcs: readonly string[] | null | undefined,
+  atcMatrix: AtcClassSafetyMatrixV1 = ATC_CLASS_SAFETY_MATRIX,
+): Set<string> {
+  const tags = new Set<string>();
+  if (!atcs || atcs.length === 0) return tags;
+  for (const rule of atcMatrix.atc_tag_rules ?? []) {
+    const pref = rule.atc_prefix;
+    const excl = new Set(rule.exclude_atc_codes ?? []);
+    if (atcs.some((code) => code.startsWith(pref) && !excl.has(code))) {
+      for (const t of rule.inferred_tags ?? []) tags.add(t);
+    }
+  }
+  return tags;
+}

@@ -109,7 +109,21 @@ export type TestRole =
 
 export type TestInvasiveness = "non_invasive" | "minimally_invasive" | "invasive";
 export type TestResultMode = "binary" | "ordinal_strata" | "continuous_cutoffs" | "dynamic_delta";
-export type TestResultInput = "positive" | "negative" | "indeterminate" | "not_done" | string | number;
+
+export interface DynamicDeltaObservation {
+  readonly t0: number;
+  readonly t1?: number | null;
+  readonly delta_hours?: number | null;
+}
+
+export type TestResultInput =
+  | "positive"
+  | "negative"
+  | "indeterminate"
+  | "not_done"
+  | string
+  | number
+  | DynamicDeltaObservation;
 
 export type DiagnosticDecisionEnum =
   | "RULED_IN_TREAT"
@@ -231,8 +245,14 @@ export interface GuidelineEntry {
   readonly organization: string;
   readonly year: number;
   readonly region_scope: "international" | "europe" | "north_america" | "latam" | "argentina" | "spain" | "who";
+  readonly document_type?: string;
+  readonly clinical_domains?: readonly string[];
   readonly evidence_system: string;
-  readonly status: "active" | "partially_updated" | "superseded";
+  readonly status: "active" | "partially_updated" | "superseded" | "withdrawn";
+  readonly review_cycle_months?: number;
+  readonly next_review_due?: string;
+  readonly superseded_by?: string | null;
+  readonly doi?: string | null;
   readonly url_or_doi: string;
   readonly last_verified_date: string;
   readonly notes?: string;
@@ -242,6 +262,101 @@ export interface GuidelinesRegistryV1 {
   readonly registry_version: string;
   readonly last_updated: string;
   readonly guidelines: Readonly<Record<string, GuidelineEntry>>;
+}
+
+export interface CitationEntry {
+  readonly citation_id: string;
+  readonly authors: string;
+  readonly title: string;
+  readonly journal: string;
+  readonly year: number;
+  readonly study_design: string;
+  readonly doi?: string | null;
+  readonly pmid?: string | null;
+  readonly verified_via?: string;
+  readonly extracted_metrics_note?: string;
+}
+
+export interface CitationsRegistryV1 {
+  readonly registry_version: string;
+  readonly last_updated: string;
+  readonly description_es?: string;
+  readonly citations: Readonly<Record<string, CitationEntry>>;
+}
+
+export interface AtcTagRuleSpec {
+  readonly rule_id: string;
+  readonly atc_prefix: string;
+  readonly exclude_atc_codes?: readonly string[];
+  readonly inferred_tags: readonly string[];
+  readonly safety_scope?: string;
+  readonly provenance_ref?: string;
+}
+
+export interface AtcClassGuardrailSpec {
+  readonly id: string;
+  readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR";
+  readonly required_tags: readonly string[];
+  readonly message: string;
+  readonly guideline_ref?: string | null;
+}
+
+export interface AtcClassSafetyMatrixV1 {
+  readonly matrix_version: string;
+  readonly last_updated: string;
+  readonly description_es?: string;
+  readonly atc_tag_rules: readonly AtcTagRuleSpec[];
+  readonly class_guardrails: readonly AtcClassGuardrailSpec[];
+}
+
+export interface RxContractSnapshotDrug {
+  readonly name_es: string;
+  readonly rxcui?: string;
+  readonly atc: readonly string[];
+  readonly tags: readonly string[];
+  readonly available_routes?: readonly RouteId[];
+  readonly route: RouteId;
+  readonly daily_dose_mg: number;
+}
+
+export interface RxContractSnapshotV21 {
+  readonly contract_version: string;
+  readonly source_kb_version: string;
+  readonly source_last_reviewed_at: string;
+  readonly drug_count: number;
+  readonly snapshot_sha256: string;
+  readonly drugs: Readonly<Record<string, RxContractSnapshotDrug>>;
+  readonly hard_guardrails: readonly {
+    readonly id: string;
+    readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR";
+    readonly required_tags: readonly string[];
+    readonly message: string;
+  }[];
+}
+
+export interface RegionalOverlayOverride {
+  readonly override_id: string;
+  readonly disease_id: string;
+  readonly scope: string;
+  readonly target_id: string;
+  readonly amr_alert?: {
+    readonly pathogen: string;
+    readonly antimicrobial_atc_prefix: string;
+    readonly resistance_threshold_pct: number;
+    readonly local_reported_pct: number;
+    readonly source: string;
+  };
+  readonly guideline_ref?: string;
+  readonly rationale_es: string;
+}
+
+export interface RegionalOverlaySpec {
+  readonly overlay_version: string;
+  readonly region_id: string;
+  readonly region_label_es: string;
+  readonly inherits_from?: readonly string[];
+  readonly last_updated: string;
+  readonly overrides: readonly RegionalOverlayOverride[];
 }
 
 export interface TaxonomyBlock {
@@ -293,6 +408,10 @@ export interface ClinicalFinding {
   readonly frequency: FindingFrequency;
   readonly phase: ClinicalPhase;
   readonly is_red_flag: boolean;
+  readonly canonical_concept_id?: string | null;
+  readonly hpo_id?: string | null;
+  readonly snomed_ct?: string | null;
+  readonly loinc_code?: string | null;
   readonly lr_pos?: Interval | null;
   readonly lr_neg?: Interval | null;
   readonly independence_group?: string;
@@ -302,6 +421,48 @@ export interface ClinicalFinding {
   readonly source_ref?: string;
   readonly spectrum_overrides?: readonly SpectrumOverrideSpec[];
   readonly clinical_pearl?: string;
+}
+
+export interface SettingAgeCutoffPolicy {
+  readonly kind: "setting_age_strata";
+  readonly rule_out_by_setting?: Readonly<Partial<Record<CareSettingDx, number>>>;
+  readonly age_bands?: readonly { readonly max_age_exclusive: number | null; readonly cutoff: number }[];
+  readonly default_age_cutoff?: number;
+  readonly high_cutoff?: number;
+  readonly stratum_ids: {
+    readonly below_rule_out: string;
+    readonly gray_zone: string;
+    readonly above_age_cutoff: string;
+    readonly very_high: string;
+  };
+}
+
+export interface AgeLinearFloorCutoffPolicy {
+  readonly kind: "age_linear_floor";
+  readonly floor: number;
+  readonly slope_per_year: number;
+  readonly min_age_for_linear?: number;
+  readonly high_cutoff?: number | null;
+  readonly stratum_ids: {
+    readonly below_cutoff: string;
+    readonly above_cutoff: string;
+    readonly very_high?: string;
+  };
+}
+
+export type CutoffPolicySpec = SettingAgeCutoffPolicy | AgeLinearFloorCutoffPolicy;
+
+export interface DeltaRuleSpec {
+  readonly stratum_id: string;
+  readonly require_t1?: boolean;
+  readonly lt_t0?: number;
+  readonly max_t0?: number;
+  readonly min_t0?: number;
+  readonly gt_t0?: number;
+  readonly lt_abs_delta?: number;
+  readonly max_abs_delta?: number;
+  readonly min_abs_delta?: number;
+  readonly gt_abs_delta?: number;
 }
 
 export interface DiagnosticThresholds {
@@ -326,6 +487,12 @@ export interface HypothesisTestSpec {
   readonly default_positive_stratum?: string;
   readonly default_negative_stratum?: string;
   readonly strata?: readonly TestStratumSpec[];
+  readonly cutoff_policy?: CutoffPolicySpec;
+  readonly delta_rules?: readonly DeltaRuleSpec[];
+  readonly canonical_concept_id?: string | null;
+  readonly hpo_id?: string | null;
+  readonly snomed_ct?: string | null;
+  readonly loinc_code?: string | null;
   readonly is_gold_standard?: boolean;
   readonly subsumes_ids?: readonly string[];
   readonly superior_modality_supersedes?: readonly string[];
@@ -344,12 +511,44 @@ export interface HypothesisTestSpec {
   readonly feeds_pascal_rx_labs?: readonly PascalRxLabField[];
 }
 
+export type NumCompareOp = "<" | "<=" | ">" | ">=" | "==";
+
+export interface PrefillExpr {
+  readonly op:
+    | "any_of"
+    | "all_of"
+    | "finding"
+    | "test_state"
+    | "test_numeric_setting_cutoff"
+    | "vital"
+    | "vital_absent_or"
+    | "demographic"
+    | "modifier_bool"
+    | "modifier_in";
+  readonly rules?: readonly PrefillExpr[];
+  readonly id?: string;
+  readonly state?: FindingObservationState;
+  readonly values?: readonly (string | number | boolean)[];
+  readonly compare?: NumCompareOp;
+  readonly default_cutoff?: number;
+  readonly by_setting?: Readonly<Partial<Record<CareSettingDx, number>>>;
+  readonly field?: string;
+  readonly value?: number | boolean;
+  readonly key?: string;
+}
+
+export interface PrefillRuleSpec {
+  readonly true_when?: PrefillExpr;
+  readonly false_when?: PrefillExpr;
+}
+
 export interface DiagnosticCriteriaItem {
   readonly id: string;
   readonly label: string;
   readonly group: string;
   readonly points?: number;
   readonly required?: boolean;
+  readonly prefill_rule?: PrefillRuleSpec;
 }
 
 export interface CriteriaRule {
@@ -358,6 +557,7 @@ export interface CriteriaRule {
   readonly min_score?: number;
   readonly max_score?: number;
   readonly required_item_ids?: readonly string[];
+  readonly excluded_item_ids?: readonly string[];
   readonly group_requirements?: readonly { readonly group: string; readonly min_count: number }[];
   readonly clinical_action: string;
 }
@@ -424,6 +624,7 @@ export interface PascalRxMedicationOrder {
   readonly indication: string;
   readonly indication_criticality: number;
   readonly relapse_daily_hazard: number;
+  readonly atc?: readonly string[];
 }
 
 export interface RegimenDrug {
@@ -498,6 +699,15 @@ export interface DrugDiseaseGuardrail {
   readonly guideline_ref?: string;
 }
 
+export interface EditorialGovernanceSpec {
+  readonly status: string;
+  readonly ai_assisted_draft?: boolean;
+  readonly clinical_payload_sha256: string;
+  readonly last_verified_at: string;
+  readonly next_review_due?: string;
+  readonly reviewers?: readonly { readonly role: string; readonly status: string; readonly date: string }[];
+}
+
 export interface DiseaseEntry {
   readonly id: string;
   readonly name_es: string;
@@ -511,6 +721,7 @@ export interface DiseaseEntry {
   readonly diagnostic_thresholds?: DiagnosticThresholds;
   readonly pretest_priors_by_setting?: Readonly<Partial<Record<CareSettingDx, Interval>>>;
   readonly prior_spectrum_overrides?: readonly SpectrumOverrideSpec[];
+  readonly onset_tempo_overrides?: Readonly<Partial<Record<Exclude<OnsetTempoId, "unknown">, Interval>>>;
   readonly clinical_loss_profile?: ClinicalLossProfile;
   readonly definitional_gate?: DefinitionalGateSpec;
   readonly mandatory_stat_actions?: readonly MandatoryStatActionSpec[];
@@ -520,6 +731,7 @@ export interface DiseaseEntry {
   readonly treatment_schemes?: readonly TreatmentScenario[];
   readonly drug_disease_guardrails?: readonly DrugDiseaseGuardrail[];
   readonly provenance?: readonly { readonly type: string; readonly id: string; readonly note?: string }[];
+  readonly editorial_governance?: EditorialGovernanceSpec;
 }
 
 export interface SyndromePanelSpec {
@@ -644,11 +856,19 @@ export interface DiseaseRxCouplingSummary {
   readonly all_1l_blocked: boolean;
 }
 
+export interface ExternalBaselineDrugSpec {
+  readonly drug_id: string;
+  readonly name_es?: string;
+  readonly atc?: readonly string[];
+  readonly tags?: readonly string[];
+}
+
 export interface OnsetTempoSpec {
   readonly tempo_id: Exclude<OnsetTempoId, "unknown">;
   readonly label_es: string;
   readonly hint_es: string;
-  readonly disease_sslr: Readonly<Record<string, Interval>>;
+  readonly temporal_pattern_sslr?: Readonly<Partial<Record<TemporalPattern, Interval>>>;
+  readonly disease_sslr?: Readonly<Record<string, Interval>>;
 }
 
 export interface ChiefComplaintSpec {
@@ -668,9 +888,19 @@ export interface SharedExplorerConceptSpec {
   readonly exam_technique?: ExamTechnique;
   readonly domain: string;
   readonly is_red_flag?: boolean;
+  readonly hpo_id?: string | null;
+  readonly snomed_ct?: string | null;
+  readonly loinc_code?: string | null;
+  readonly matches_native_finding_ids?: readonly string[];
+  readonly matches_native_test_ids?: readonly string[];
   readonly replaces_native_keys?: readonly string[];
   readonly disease_targets: Readonly<Record<string, string>>;
   readonly target_propagation?: Readonly<Record<string, "bidirectional" | "present_only">>;
+}
+
+export interface ConceptRelationsSpec {
+  readonly implies?: readonly { readonly from: string; readonly to: string; readonly rationale?: string }[];
+  readonly mutually_exclusive?: readonly (readonly string[])[];
 }
 
 export interface ModalityBundleSpec {
@@ -689,6 +919,8 @@ export interface ExplorerConceptsConfig {
   readonly chief_complaints?: readonly ChiefComplaintSpec[];
   readonly onset_tempo_strata?: readonly OnsetTempoSpec[];
   readonly shared_concepts: readonly SharedExplorerConceptSpec[];
+  readonly concept_aliases?: Readonly<Record<string, string>>;
+  readonly concept_relations?: ConceptRelationsSpec;
   readonly exam_system_overrides?: Readonly<Record<string, ExamSystem>>;
   readonly exam_technique_overrides?: Readonly<Record<string, ExamTechnique>>;
   readonly colloquial_synonyms_es?: Readonly<Record<string, readonly string[]>>;
@@ -711,6 +943,9 @@ export interface ExplorerConceptCatalogEntry {
   readonly exam_technique: ExamTechnique;
   readonly domain: string;
   readonly is_red_flag: boolean;
+  readonly hpo_id: string | null;
+  readonly snomed_ct: string | null;
+  readonly loinc_code: string | null;
   readonly lr_pos: Interval | null;
   readonly lr_neg: Interval | null;
   readonly result_mode: TestResultMode;
@@ -824,6 +1059,12 @@ export interface DiseaseCubeV2 {
   readonly language: "es";
   readonly disclaimer: string;
   readonly guidelines_registry: GuidelinesRegistryV1;
+  readonly citations_registry?: CitationsRegistryV1;
+  readonly rx_contract?: {
+    readonly snapshot: RxContractSnapshotV21;
+    readonly atc_class_matrix: AtcClassSafetyMatrixV1;
+  };
+  readonly regional_overlays?: Readonly<Record<string, RegionalOverlaySpec>>;
   readonly icd11_chapters_covered: readonly string[];
   readonly diseases: Readonly<Record<string, DiseaseEntry>>;
   readonly syndromes: Readonly<Record<string, SyndromePanelSpec>>;
@@ -994,12 +1235,19 @@ export interface UnlinkedDrugSummary {
   readonly reason: string;
 }
 
+export type AlertResolutionTier =
+  | "tier1_monograph"
+  | "atc_class_fallback"
+  | "disease_guardrail"
+  | "allergy_guardrail";
+
 export interface DiseaseDrugAlert {
   readonly id: string;
   readonly severity: "CONTRAINDICATED" | "AVOID" | "CAUTION_MONITOR" | "COVERAGE_GAP";
   readonly matched_drugs: readonly string[];
   readonly message: string;
   readonly guideline_ref?: string | null;
+  readonly resolution_tier?: AlertResolutionTier;
 }
 
 export interface ConcomitantEvaluationPackage {
@@ -1041,6 +1289,7 @@ export interface PascalRxKbSubset {
       {
         readonly available_routes: readonly RouteId[];
         readonly tags?: readonly string[];
+        readonly reference_daily_dose_mg?: number;
       }
     >
   >;

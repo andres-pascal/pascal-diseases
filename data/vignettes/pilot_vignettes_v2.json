@@ -1,0 +1,148 @@
+{
+  "vignettes_version": "2.2.0",
+  "last_updated": "2026-12-15",
+  "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
+  "vignettes": [
+    {
+      "vignette_id": "cap_v1_er_lus_confirmed",
+      "disease_id": "community_acquired_pneumonia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": { "fever_gt_38": "present", "focal_crackles_or_consolidation": "present" },
+      "test_results": { "lung_ultrasound_consolidation": "positive" },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cap_v2_elderly_afebrile_pitfall",
+      "disease_id": "community_acquired_pneumonia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": { "fever_gt_38": "absent", "acute_confusion": "present", "tachypnea_ge_30": "present" },
+      "test_results": {},
+      "patient_modifiers": { "age_ge_75_or_frail": true },
+      "expected_decision_not": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "cap_v3_rx_simvastatin_clarithromycin",
+      "disease_id": "community_acquired_pneumonia",
+      "kind": "concomitant_bridge",
+      "scenario_id": "cap_outpatient_adult",
+      "line_id": "cap_out_1L_clarithromycin",
+      "baseline_drug_ids": ["simvastatin"],
+      "expected_alert_ids": ["DXGR_CAP_SIMVASTATIN_CLARITHROMYCIN"]
+    },
+    {
+      "vignette_id": "hfref_v1_outpatient_echo_confirmed",
+      "disease_id": "heart_failure_reduced_ef",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": { "orthopnea": "present", "elevated_jvp_hepatojugular": "present" },
+      "test_results": { "nt_probnp": 2400, "transthoracic_echocardiogram": "positive" },
+      "criteria_answers": { "lvef_le_40": "true" },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hfref_v2_obese_bnp_pitfall",
+      "disease_id": "heart_failure_reduced_ef",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {},
+      "test_results": { "nt_probnp": "lt_300" },
+      "patient_modifiers": { "obesity_bmi_ge_30": true },
+      "expected_decision_not": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hfref_v3_rx_nsaid_and_tier2_class",
+      "disease_id": "heart_failure_reduced_ef",
+      "kind": "concomitant_bridge",
+      "scenario_id": "hfref_chronic_and_decongestion",
+      "line_id": "hfref_1L_gdmt_four_pillars",
+      "baseline_drug_ids": ["ibuprofen"],
+      "expected_alert_ids": ["DXGR_HFREF_NSAIDS_HARM"]
+    },
+    {
+      "vignette_id": "ipa_v1_ward_hrct_empiric",
+      "disease_id": "invasive_pulmonary_aspergillosis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": { "fever_refractory_antibiotics": "present" },
+      "test_results": { "hrct_chest": "positive" },
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "ipa_v2_immunocompetent_icu_pitfall",
+      "disease_id": "invasive_pulmonary_aspergillosis",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": { "nonproductive_cough": "present", "progressive_hypoxemia": "present" },
+      "test_results": {},
+      "patient_modifiers": { "host_immune_status": "immunocompetent" },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ipa_v3_rx_rifampin_voriconazole",
+      "disease_id": "invasive_pulmonary_aspergillosis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ipa_primary_adult_ward_icu",
+      "line_id": "ipa_1L_voriconazole",
+      "baseline_drug_ids": ["rifampin"],
+      "expected_alert_ids": ["DXGR_IPA_STRONG_CYP3A4_INDUCER"]
+    },
+    {
+      "vignette_id": "cse_v1_er_active_urgent",
+      "disease_id": "convulsive_status_epilepticus",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": { "continuous_gtc_ge_5min": "present" },
+      "test_results": {},
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cse_v2_zero_evidence_safe",
+      "disease_id": "convulsive_status_epilepticus",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {},
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "cse_v3_rx_meropenem_valproate_vs_levetiracetam",
+      "disease_id": "convulsive_status_epilepticus",
+      "kind": "concomitant_bridge",
+      "scenario_id": "cse_adult_stepped_emergency_icu",
+      "line_id": "cse_2L_valproate",
+      "baseline_drug_ids": ["meropenem"],
+      "expected_alert_ids": ["DXGR_CSE_CARBAPENEM_VALPROATE"]
+    },
+    {
+      "vignette_id": "mdd_v1_interview_confirmed",
+      "disease_id": "major_depressive_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": { "depressed_mood_2w": "present" },
+      "test_results": { "structured_clinical_interview_dsm_icd": "positive" },
+      "criteria_answers": { "duration_2w_and_impairment": "true", "no_prior_mania_or_organic": "true" },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "mdd_v2_bipolar_exclusion",
+      "disease_id": "major_depressive_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {},
+      "test_results": { "structured_clinical_interview_dsm_icd": "positive" },
+      "criteria_answers": { "duration_2w_and_impairment": "true", "no_prior_mania_or_organic": "false" },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "mdd_v3_rx_linezolid_sertraline_tier2",
+      "disease_id": "major_depressive_disorder",
+      "kind": "concomitant_bridge",
+      "scenario_id": "mdd_moderate_severe_adult",
+      "line_id": "mdd_1L_sertraline",
+      "baseline_drug_ids": ["linezolid"],
+      "expected_alert_ids": ["DXGR_MDD_LINEZOLID_SEROTONIN", "GR_LINEZOLID_SSRI"]
+    }
+  ]
+}

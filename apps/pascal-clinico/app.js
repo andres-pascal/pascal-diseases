@@ -16,6 +16,7 @@ import {
   PASCAL_RX_DRUG_CATALOG,
   auditDiseaseMaturityV2,
   buildExplorerConceptCatalog,
+  compileCubeIndex,
   compileTreatmentLineForPascalRx,
   evaluateDiagnosticCriteria,
   evaluateExplorerPool,
@@ -24,13 +25,16 @@ import {
 import { renderPascalMascotSvg } from "./pascal_mascot.js";
 
 const CUBE = DEFAULT_CUBE_V2;
-const CATALOG = buildExplorerConceptCatalog(CUBE);
-const CATALOG_BY_ID = new Map(CATALOG.map((c) => [c.concept_id, c]));
+const COMPILED_INDEX = compileCubeIndex(CUBE);
+const CATALOG = COMPILED_INDEX.catalog;
+const CATALOG_BY_ID = COMPILED_INDEX.catById;
 const CHIEF_COMPLAINTS = CUBE.explorer_concepts?.chief_complaints ?? [];
 const ONSET_TEMPOS = CUBE.explorer_concepts?.onset_tempo_strata ?? [];
 const MODALITY_BUNDLES = CUBE.explorer_concepts?.modality_bundles ?? [];
 const BUNDLE_BY_ID = new Map(MODALITY_BUNDLES.map((b) => [b.bundle_id, b]));
 const GMAP = CUBE.guidelines_registry.guidelines;
+const CMAP = CUBE.citations_registry?.citations ?? {};
+const REGIONAL_OVERLAYS = CUBE.regional_overlays ?? {};
 
 const CONCOMITANT_PASCAL_BASE_URL = "https://drugsconcomitant.com/";
 const CURRENT_REFERENCE_YEAR = 2026;
@@ -682,7 +686,14 @@ function renderHypothesisCard(hyp, idx, isCompact = false) {
           <ul style="margin:4px 0 0 16px;padding:0;font-size:0.77rem;">
             ${rxC.alerts
               .slice(0, 3)
-              .map((a) => `<li><strong>${esc(a.severity)}</strong>: ${esc(a.message)}</li>`)
+              .map(
+                (a) =>
+                  `<li><strong>${esc(a.severity)}</strong>${
+                    a.resolution_tier === "atc_class_fallback"
+                      ? ` <span class="pill pill-amber" style="font-size:0.68rem;">Tier-2 Clase ATC</span>`
+                      : ""
+                  }: ${esc(a.message)}</li>`,
+              )
               .join("")}
           </ul>
           ${
@@ -1356,6 +1367,8 @@ function renderExplorerView() {
     informantReliability: state.informantReliability,
     baselineDrugIds: Array.from(state.baselineDrugIds),
     allergies: Array.from(state.allergies),
+    compiledIndex: COMPILED_INDEX,
+    useFastIndex: true,
   });
   state.lastDerivedCriteria = res.derived_criteria_prefill ?? {};
   const elapsedMs = (performance.now() - t0).toFixed(2);
@@ -1615,7 +1628,7 @@ function renderExplorerView() {
 }
 
 function renderDiseaseDetail(disease) {
-  const mat = auditDiseaseMaturityV2(disease, GMAP, null, true);
+  const mat = auditDiseaseMaturityV2(disease, GMAP, null, true, CMAP);
   const ov = disease.clinical_overview;
   const evo = disease.evolution;
   const sec = state.diseaseSection;
@@ -1931,6 +1944,7 @@ function renderDiseaseDetail(disease) {
         ? compileTreatmentLineForPascalRx(disease, scenario.scenario_id, line.line_id, {
             baselineOrders,
             patientWeightKg: effWeight,
+            cube: CUBE,
           })
         : null;
 
@@ -2055,7 +2069,16 @@ function renderDiseaseDetail(disease) {
                   <div class="alert-box ${al.severity === "CONTRAINDICATED" ? "alert-stat" : "alert-coexist"}">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
                       <strong>${esc(al.severity)} · ${esc(al.id)}</strong>
-                      ${al.guideline_ref ? renderGuidelinePill(al.guideline_ref) : ""}
+                      <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                        ${
+                          al.resolution_tier === "atc_class_fallback"
+                            ? `<span class="pill pill-amber">Tier-2 Clase ATC</span>`
+                            : al.resolution_tier === "tier1_monograph"
+                              ? `<span class="pill pill-teal">Tier-1 Monografía PK</span>`
+                              : ""
+                        }
+                        ${al.guideline_ref ? renderGuidelinePill(al.guideline_ref) : ""}
+                      </div>
                     </div>
                     <div class="small"><strong>Fármacos implicados:</strong> ${esc(al.matched_drugs.join(", "))}</div>
                     <div>${esc(al.message)}</div>
@@ -2091,6 +2114,19 @@ function renderDiseaseDetail(disease) {
     `;
   } else if (sec === "guidelines") {
     const hasLatam = diseaseGuidelines.some((g) => g.entry && ["latam", "argentina", "spain", "who"].includes(g.entry.region_scope));
+    const regionalAlerts = Object.values(REGIONAL_OVERLAYS).flatMap((ov) =>
+      (ov.overrides ?? [])
+        .filter((item) => item.disease_id === disease.id)
+        .map((item) => ({ region: ov.region_label_es, ...item })),
+    );
+    const citedStudyIds = Array.from(
+      new Set(
+        [...(disease.signs_and_symptoms ?? []), ...(disease.hypothesis_validation_tests ?? [])]
+          .map((x) => x.source_ref)
+          .filter((sr) => sr && CMAP[sr]),
+      ),
+    ).sort();
+    const eg = disease.editorial_governance;
     bodyHtml = `
       <div class="card">
         <div class="card-title">
@@ -2102,11 +2138,27 @@ function renderDiseaseDetail(disease) {
         </p>
 
         ${
-          !hasLatam
-            ? `<div class="alert-box alert-coexist" style="margin-bottom:12px;">
-                <strong>Transparencia de cobertura regional:</strong> Esta ficha está respaldada por guías internacionales de referencia; aún no incluye una guía local/LATAM específica registrada (verificar disponibilidad y resistencia antimicrobiana institucional).
-              </div>`
-            : ""
+          regionalAlerts.length > 0
+            ? regionalAlerts
+                .map(
+                  (ra) => `
+              <div class="alert-box alert-coexist" style="margin-bottom:12px;">
+                <div style="font-weight:800;font-size:0.84rem;margin-bottom:3px;">
+                  🌎 Overlay Regional · ${esc(ra.region)}${
+                    ra.amr_alert
+                      ? ` · RAM ${esc(ra.amr_alert.pathogen)} ${esc(ra.amr_alert.local_reported_pct)}% (umbral ${esc(ra.amr_alert.resistance_threshold_pct)}%)`
+                      : ""
+                  }
+                </div>
+                <div class="small">${esc(ra.rationale_es)}</div>
+              </div>`,
+                )
+                .join("")
+            : !hasLatam
+              ? `<div class="alert-box alert-coexist" style="margin-bottom:12px;">
+                  <strong>Transparencia de cobertura regional:</strong> Esta ficha está respaldada por guías internacionales de referencia; aún no incluye una guía local/LATAM específica registrada (verificar disponibilidad y resistencia antimicrobiana institucional).
+                </div>`
+              : ""
         }
 
         ${diseaseGuidelines
@@ -2156,6 +2208,50 @@ function renderDiseaseDetail(disease) {
           })
           .join("")}
       </div>
+
+      ${
+        citedStudyIds.length > 0
+          ? `<div class="card">
+              <p class="section-label">Estudios DTA / ECAs primarios verificados (${citedStudyIds.length})</p>
+              ${citedStudyIds
+                .map((cid) => {
+                  const st = CMAP[cid];
+                  const href = st.doi ? `https://doi.org/${st.doi}` : null;
+                  return `
+                  <div class="guideline-card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                      <div style="flex:1;min-width:200px;">
+                        <span class="pill pill-teal">${esc(st.journal)} · ${esc(st.year)}</span>
+                        <span class="pill pill-slate">${esc(st.study_design)}</span>
+                        ${st.pmid ? `<span class="pill pill-slate mono">PMID ${esc(st.pmid)}</span>` : ""}
+                        <div style="font-weight:700;margin-top:4px;font-size:0.88rem;">${esc(st.title)}</div>
+                        <div class="small muted">${esc(st.authors)}</div>
+                        ${st.extracted_metrics_note ? `<div class="small" style="margin-top:3px;">${esc(st.extracted_metrics_note)}</div>` : ""}
+                      </div>
+                      ${href ? `<a class="btn btn-sm" style="text-decoration:none;" href="${esc(href)}" target="_blank" rel="noopener noreferrer">DOI ↗</a>` : ""}
+                    </div>
+                  </div>`;
+                })
+                .join("")}
+            </div>`
+          : ""
+      }
+
+      ${
+        eg
+          ? `<div class="card">
+              <div class="card-title">
+                <span>Gobernanza Editorial y Sello Criptográfico (V10)</span>
+                <span class="pill pill-teal mono">SHA-256 ${esc(eg.clinical_payload_sha256)}</span>
+              </div>
+              <div class="small muted">
+                Estado: <strong>${esc(eg.status)}</strong> · Última verificación: <strong>${esc(eg.last_verified_at)}</strong>${
+                  eg.next_review_due ? ` · Próxima revisión: <strong>${esc(eg.next_review_due)}</strong>` : ""
+                }
+              </div>
+            </div>`
+          : ""
+      }
 
       ${
         (disease.provenance?.length ?? 0) > 0
@@ -2249,7 +2345,7 @@ function renderLibraryView() {
     <div class="disease-grid">
       ${results
         .map((d) => {
-          const mat = auditDiseaseMaturityV2(d, GMAP, null, true);
+          const mat = auditDiseaseMaturityV2(d, GMAP, null, true, CMAP);
           const gList = collectDiseaseGuidelines(d);
           return `
           <article class="disease-card" data-open-disease="${esc(d.id)}" data-open-section="overview">

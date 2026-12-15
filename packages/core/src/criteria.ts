@@ -17,30 +17,52 @@ function cmpAscii(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-function ruleSatisfied(
+function evalCategoricalRuleBounds(
   rule: CriteriaRule,
   items: readonly DiagnosticCriteriaItem[],
-  boolMap: ReadonlyMap<string, boolean>,
-): boolean {
-  for (const reqId of rule.required_item_ids ?? []) {
-    if (!boolMap.get(reqId)) return false;
+  pessMap: ReadonlyMap<string, boolean>,
+  optMap: ReadonlyMap<string, boolean>,
+  minScore: number,
+  maxScore: number,
+): { guaranteed: boolean; possible: boolean } {
+  const reqIds = new Set(rule.required_item_ids ?? []);
+  const exclIds = new Set(rule.excluded_item_ids ?? []);
+  for (const rid of reqIds) {
+    if (exclIds.has(rid)) return { guaranteed: false, possible: false };
+  }
+
+  let guaranteed = true;
+  let possible = true;
+
+  for (const reqId of reqIds) {
+    if (!pessMap.get(reqId)) guaranteed = false;
+    if (!optMap.get(reqId)) possible = false;
+  }
+  for (const exId of exclIds) {
+    if (optMap.get(exId)) guaranteed = false;
+    if (pessMap.get(exId)) possible = false;
   }
   for (const greq of rule.group_requirements ?? []) {
-    let cnt = 0;
+    let cntPess = 0;
+    let cntOpt = 0;
     for (const it of items) {
-      if (it.group === greq.group && boolMap.get(it.id)) cnt += 1;
+      if (it.group === greq.group) {
+        if (pessMap.get(it.id)) cntPess += 1;
+        if (optMap.get(it.id)) cntOpt += 1;
+      }
     }
-    if (cnt < greq.min_count) return false;
+    if (cntPess < greq.min_count) guaranteed = false;
+    if (cntOpt < greq.min_count) possible = false;
   }
-  if (rule.min_score !== undefined || rule.max_score !== undefined) {
-    let score = 0.0;
-    for (const it of items) {
-      if (boolMap.get(it.id)) score += Number(it.points ?? 0.0);
-    }
-    if (rule.min_score !== undefined && score < rule.min_score) return false;
-    if (rule.max_score !== undefined && score > rule.max_score) return false;
+  if (rule.min_score !== undefined) {
+    if (minScore < rule.min_score) guaranteed = false;
+    if (maxScore < rule.min_score) possible = false;
   }
-  return true;
+  if (rule.max_score !== undefined) {
+    if (maxScore > rule.max_score) guaranteed = false;
+    if (minScore > rule.max_score) possible = false;
+  }
+  return { guaranteed, possible };
 }
 
 export function evaluateDiagnosticCriteria(
@@ -86,7 +108,8 @@ export function evaluateDiagnosticCriteria(
     } else {
       pessMap.set(it.id, false);
       optMap.set(it.id, true);
-      maxScore += pts;
+      if (pts >= 0.0) maxScore += pts;
+      else minScore += pts;
       missing.push(it.id);
     }
   }
@@ -117,13 +140,12 @@ export function evaluateDiagnosticCriteria(
     else status = "NOT_MET";
   } else {
     for (const rule of crit.evaluation_rules) {
-      const inPess = ruleSatisfied(rule, items, pessMap);
-      const inOpt = ruleSatisfied(rule, items, optMap);
-      if (inPess && inOpt) {
+      const { guaranteed, possible: poss } = evalCategoricalRuleBounds(rule, items, pessMap, optMap, minScore, maxScore);
+      if (guaranteed && poss) {
         matched.push(rule.classification);
         possible.push(rule.classification);
         actions.push(rule.clinical_action);
-      } else if (inOpt) {
+      } else if (poss) {
         possible.push(rule.classification);
       }
     }

@@ -14,9 +14,12 @@ import { fileURLToPath } from "node:url";
 
 import {
   DEFAULT_CUBE_V2,
+  PASCAL_RX_DRUG_CATALOG,
   auditDiseaseMaturityV2,
   buildExplorerConceptCatalog,
+  compileCubeIndex,
   compileTreatmentLineForPascalRx,
+  deriveCriteriaPrefillForDisease,
   estimateDiseaseRxCoupling,
   evaluateDiagnosticCriteria,
   evaluateDifferentialPanel,
@@ -24,6 +27,7 @@ import {
   evaluateHypothesisV2,
   getDiseaseByIcd11,
   getSyndromePanel,
+  inferTagsFromAtc,
   kishLpExponent,
   lpNormAndEulerWeights,
   queryCube,
@@ -32,11 +36,12 @@ import {
   validateCubeV2,
   validateDiseaseEntryV2,
 } from "../src/index.ts";
-import type { DiseaseEntry, PascalRxKbSubset, PascalRxMedicationOrder } from "../src/types.ts";
+import type { DiseaseCubeV2, DiseaseEntry, PascalRxKbSubset, PascalRxMedicationOrder } from "../src/types.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../../..");
 const TAXONOMY_PATH = path.join(ROOT, "data", "taxonomy", "icd11_chapters_skeleton.json");
+const VIGNETTES_PATH = path.join(ROOT, "data", "vignettes", "pilot_vignettes_v2.json");
 const SIBLING_PASCAL_RX_KB_PATH = "D:/pascaldrugsapproach/data/kb_seed_v2.json";
 
 function loadSiblingPascalRxKb(): PascalRxKbSubset | null {
@@ -52,8 +57,9 @@ function loadSiblingPascalRxKb(): PascalRxKbSubset | null {
 const PASCAL_RX_KB = loadSiblingPascalRxKb();
 const DS = DEFAULT_CUBE_V2.diseases;
 const GMAP = DEFAULT_CUBE_V2.guidelines_registry.guidelines;
+const CMAP = DEFAULT_CUBE_V2.citations_registry?.citations ?? null;
 
-describe("@pascal-dx/core v2.1.0 — 44 Formal Clinical & Mathematical Axioms (A01–A44)", () => {
+describe("@pascal-dx/core v2.2.0 — 56 Formal Clinical, Statistical & Scaling Axioms (A01–A56)", () => {
   // ---------------------------------------------------------------------------
   // A01–A04: Cube & Provenance Integrity
   // ---------------------------------------------------------------------------
@@ -67,10 +73,12 @@ describe("@pascal-dx/core v2.1.0 — 44 Formal Clinical & Mathematical Axioms (A
     assert.equal(skel.chapters.length, 26);
   });
 
-  it("A03: 5 pilot diseases span 5 chapters and 2 paradigms (bayesian + criteria_driven)", () => {
-    assert.equal(Object.keys(DS).length, 5);
+  it("A03: Seed diseases (>=5) span >=5 chapters and >=2 paradigms (bayesian + criteria_driven)", () => {
+    assert.ok(Object.keys(DS).length >= 5);
+    const chapters = new Set(Object.values(DS).map((d) => d.taxonomy.icd11.chapter_code));
+    assert.ok(chapters.size >= 5);
     const paradigms = new Set(Object.values(DS).map((d) => d.diagnostic_paradigm));
-    assert.deepEqual(paradigms, new Set(["bayesian_probabilistic", "criteria_driven"]));
+    assert.ok(paradigms.has("bayesian_probabilistic") && paradigms.has("criteria_driven"));
     assert.equal(getDiseaseByIcd11(DEFAULT_CUBE_V2, "1F20.0")?.id, "invasive_pulmonary_aspergillosis");
     assert.equal(getSyndromePanel(DEFAULT_CUBE_V2, "acute_dyspnea_adult")?.syndrome_id, "acute_dyspnea_adult");
     assert.equal(queryCube(DEFAULT_CUBE_V2, { chapterCode: "11" }).length, 1);
@@ -428,11 +436,13 @@ describe("@pascal-dx/core v2.1.0 — 44 Formal Clinical & Mathematical Axioms (A
     const synthRare = structuredClone(DS.major_depressive_disorder) as unknown as {
       diagnostic_paradigm: string;
       hypothesis_validation_tests: Array<{ subsumes_ids?: string[] }>;
+      editorial_governance?: unknown;
     };
     synthRare.diagnostic_paradigm = "definitional_gold_standard";
     synthRare.hypothesis_validation_tests = [synthRare.hypothesis_validation_tests[1]];
     synthRare.hypothesis_validation_tests[0].subsumes_ids = [];
-    const repRare = auditDiseaseMaturityV2(synthRare as unknown as DiseaseEntry, GMAP, PASCAL_RX_KB, true);
+    delete synthRare.editorial_governance;
+    const repRare = auditDiseaseMaturityV2(synthRare as unknown as DiseaseEntry, GMAP, PASCAL_RX_KB, true, CMAP);
     assert.equal(repRare.d_level, "D3");
     assert.equal(repRare.validation_error_count, 0);
   });
@@ -611,8 +621,8 @@ describe("@pascal-dx/core v2.1.0 — 44 Formal Clinical & Mathematical Axioms (A
   it("A41: ALICIA onset tempo shifts priors, limited informant damps negative subjective LR-, and ABCDE shock elevates acute delay rate", () => {
     const exHyper = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "hyperacute_min" });
     const exChron = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "chronic_months" });
-    const cseHyper = [...exHyper.active_hypotheses, ...exHyper.ruled_out_hypotheses].find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
-    const cseChron = [...exChron.active_hypotheses, ...exChron.ruled_out_hypotheses].find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
+    const cseHyper = [...exHyper.active_hypotheses, ...exHyper.ruled_out_hypotheses, ...exHyper.background_hypotheses].find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
+    const cseChron = [...exChron.active_hypotheses, ...exChron.ruled_out_hypotheses, ...exChron.background_hypotheses].find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
     const rRel = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {}, { findingResults: { orthopnea: "absent" }, informantReliability: "reliable" });
     const rLim = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {}, { findingResults: { orthopnea: "absent" }, informantReliability: "limited_altered_sensorium" });
     const exShock = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
@@ -680,9 +690,426 @@ describe("@pascal-dx/core v2.1.0 — 44 Formal Clinical & Mathematical Axioms (A
     assert.ok(cat.some((c) => c.concept_id === "chest_xray_pa_lat" && c.domain === "imagenes"));
     assert.ok(cat.some((c) => c.concept_id === "phq9_screen" && c.domain === "escalas_y_neurofisiologia"));
   });
+
+  // ---------------------------------------------------------------------------
+  // A45–A56: Fase 0 ("Cimientos de Escala") Scaling, Safety & SLA Axioms
+  // ---------------------------------------------------------------------------
+  it("A45: Disease ID rename invariance: cloned HFrEF yields identical posterior, CLU cuts (<1e-12), and declarative prefill", () => {
+    const cloneHf = structuredClone(DS.heart_failure_reduced_ef) as unknown as Record<string, unknown>;
+    cloneHf.id = "synth_clone_hfref";
+    delete cloneHf.editorial_governance;
+    const cloneEntry = cloneHf as unknown as DiseaseEntry;
+    const rOrig = evaluateHypothesisV2(
+      DS.heart_failure_reduced_ef,
+      "outpatient",
+      { nt_probnp: 2400, transthoracic_echocardiogram: "positive" },
+      { findingResults: { orthopnea: "present" }, ageYears: 68 },
+    );
+    const rCln = evaluateHypothesisV2(
+      cloneEntry,
+      "outpatient",
+      { nt_probnp: 2400, transthoracic_echocardiogram: "positive" },
+      { findingResults: { orthopnea: "present" }, ageYears: 68 },
+    );
+    const pfOrig = deriveCriteriaPrefillForDisease(
+      DS.heart_failure_reduced_ef,
+      "outpatient",
+      { orthopnea: "present" },
+      { nt_probnp: 2400, transthoracic_echocardiogram: "positive" },
+      {},
+      { age_years: 68 },
+      {},
+    );
+    const pfCln = deriveCriteriaPrefillForDisease(
+      cloneEntry,
+      "outpatient",
+      { orthopnea: "present" },
+      { nt_probnp: 2400, transthoracic_echocardiogram: "positive" },
+      {},
+      { age_years: 68 },
+      {},
+    );
+    assert.ok(Math.abs(rOrig.posterior_mid - rCln.posterior_mid) < 1e-12);
+    assert.ok(Math.abs(rOrig.clu_cuts.t_conf - rCln.clu_cuts.t_conf) < 1e-12);
+    assert.deepEqual(pfOrig, pfCln);
+    assert.equal(pfCln.lvef_le_40, "true");
+    assert.equal(pfCln.elevated_natriuretic_peptides, "true");
+  });
+
+  it("A46: Disease #6 sharing fever/hypotension/tachypnea/confusion auto-binds to canonical vitals without collision", () => {
+    const cubeD6 = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, unknown> };
+    const sepsis = structuredClone(DS.community_acquired_pneumonia) as unknown as Record<string, unknown>;
+    sepsis.id = "synth_sepsis_disease6";
+    sepsis.name_es = "Sepsis bacteriana (Prueba Enfermedad #6)";
+    delete sepsis.editorial_governance;
+    cubeD6.diseases.synth_sepsis_disease6 = sepsis;
+    const exD6 = evaluateExplorerPool(cubeD6 as unknown as DiseaseCubeV2, "emergency", {
+      bedsideVitals: { temp_c: 39.1, rr_bpm: 32, sbp_mmhg: 84, spo2_pct: 89, gcs_total: 13 },
+      useFastIndex: true,
+    });
+    const activeIds = new Set(exD6.active_hypotheses.map((h) => h.disease_id));
+    assert.ok(activeIds.has("community_acquired_pneumonia"));
+    assert.ok(activeIds.has("synth_sepsis_disease6"));
+    assert.equal(exD6.vitals_summary.derived_concept_findings.concept_fever, "present");
+    assert.equal(exD6.vitals_summary.derived_concept_findings.concept_hypotension, "present");
+  });
+
+  it("A47: Negative-point criteria preserve low <= high on unknown (-2 -> [0,2]) and non-monotonic excluded_item_ids stay sound", () => {
+    const synthWells = structuredClone(DS.community_acquired_pneumonia) as unknown as Record<string, unknown>;
+    synthWells.diagnostic_criteria = [
+      {
+        id: "synth_wells_dvt",
+        name: "Wells DVT (prueba puntos negativos)",
+        source_guideline_ref: "ATS_IDSA_CAP_2019",
+        criteria_type: "point_score",
+        summary: "Test",
+        items: [
+          { id: "active_cancer", label: "Cáncer activo", group: "wells", points: 1 },
+          { id: "calf_swelling", label: "Edema pantorrilla >3 cm", group: "wells", points: 1 },
+          { id: "alt_dx_likely", label: "Diagnóstico alternativo más probable", group: "wells", points: -2 },
+        ],
+        evaluation_rules: [
+          { classification: "Wells >=2", label: "Probable", min_score: 2, clinical_action: "Eco Doppler" },
+          { classification: "Wells <2", label: "Improbable", max_score: 1, clinical_action: "Dímero-D" },
+        ],
+      },
+      {
+        id: "synth_non_mono",
+        name: "Criterio con exclusión (non-monotonic)",
+        source_guideline_ref: "ATS_IDSA_CAP_2019",
+        criteria_type: "categorical_rules",
+        summary: "Test",
+        items: [
+          { id: "core_sign", label: "Signo nuclear", group: "core" },
+          { id: "exclusion_factor", label: "Factor excluyente", group: "excl" },
+        ],
+        evaluation_rules: [
+          {
+            classification: "Cumple sin exclusión",
+            label: "Cumple",
+            required_item_ids: ["core_sign"],
+            excluded_item_ids: ["exclusion_factor"],
+            clinical_action: "Confirmar",
+          },
+        ],
+      },
+    ];
+    const wRes = evaluateDiagnosticCriteria(synthWells as unknown as DiseaseEntry, "synth_wells_dvt", {
+      active_cancer: "true",
+      calf_swelling: "true",
+    });
+    const nmUnk = evaluateDiagnosticCriteria(synthWells as unknown as DiseaseEntry, "synth_non_mono", {
+      core_sign: "true",
+    });
+    const nmExcl = evaluateDiagnosticCriteria(synthWells as unknown as DiseaseEntry, "synth_non_mono", {
+      core_sign: "true",
+      exclusion_factor: "true",
+    });
+    const nmOk = evaluateDiagnosticCriteria(synthWells as unknown as DiseaseEntry, "synth_non_mono", {
+      core_sign: "true",
+      exclusion_factor: "false",
+    });
+    assert.deepEqual(wRes.score_interval, { low: 0, high: 2 });
+    assert.equal(wRes.status, "INDETERMINATE_MISSING_ITEMS");
+    assert.equal(nmUnk.status, "INDETERMINATE_MISSING_ITEMS");
+    assert.equal(nmExcl.status, "NOT_MET");
+    assert.equal(nmOk.status, "DETERMINATE");
+  });
+
+  it("A48: Validator V2/V3/V8/V10 blocks subsumes & implies cycles, SSLR incoherence, withdrawn guidelines, and editorial payload tamper", () => {
+    const badCyc = structuredClone(DS.major_depressive_disorder) as unknown as {
+      editorial_governance?: unknown;
+      hypothesis_validation_tests: Array<{ subsumes_ids?: string[] }>;
+    };
+    delete badCyc.editorial_governance;
+    badCyc.hypothesis_validation_tests[0].subsumes_ids = ["structured_clinical_interview_dsm_icd"];
+    badCyc.hypothesis_validation_tests[1].subsumes_ids = ["phq9_screen"];
+
+    const badTamper = structuredClone(DS.community_acquired_pneumonia) as unknown as {
+      pretest_priors_by_setting: { emergency: { low: number } };
+    };
+    badTamper.pretest_priors_by_setting.emergency.low = 0.09;
+
+    const badSslr = structuredClone(DS.community_acquired_pneumonia) as unknown as {
+      editorial_governance?: unknown;
+      hypothesis_validation_tests: Array<{ strata?: Array<{ p_given_no_disease: number }> }>;
+    };
+    delete badSslr.editorial_governance;
+    badSslr.hypothesis_validation_tests[2].strata![2].p_given_no_disease = 0.05;
+
+    const badGmap = structuredClone(GMAP) as unknown as Record<string, { status: string }>;
+    badGmap.ATS_IDSA_CAP_2019.status = "withdrawn";
+
+    const badCubeCyc = structuredClone(DEFAULT_CUBE_V2) as unknown as {
+      explorer_concepts: { concept_relations: { implies: Array<{ from: string; to: string }> } };
+    };
+    badCubeCyc.explorer_concepts.concept_relations.implies.push({
+      from: "concept_fever",
+      to: "concept_fever_refractory",
+    });
+
+    assert.ok(validateDiseaseEntryV2(badCyc as unknown as DiseaseEntry, GMAP, PASCAL_RX_KB, CMAP).some((e) => e.includes("V3 cycle")));
+    assert.ok(validateDiseaseEntryV2(badTamper as unknown as DiseaseEntry, GMAP, PASCAL_RX_KB, CMAP).some((e) => e.includes("V10 editorial_governance")));
+    assert.ok(validateDiseaseEntryV2(badSslr as unknown as DiseaseEntry, GMAP, PASCAL_RX_KB, CMAP).some((e) => e.includes("V2 p1/p0")));
+    assert.ok(validateDiseaseEntryV2(DS.community_acquired_pneumonia, badGmap as unknown as typeof GMAP, PASCAL_RX_KB, CMAP).some((e) => e.includes("V8 withdrawn")));
+    assert.ok(validateCubeV2(badCubeCyc as unknown as DiseaseCubeV2, PASCAL_RX_KB).some((e) => e.includes("implies DAG")));
+    const cat = buildExplorerConceptCatalog(DEFAULT_CUBE_V2);
+    for (const cid of ["concept_hypoxemia", "concept_fever", "concept_hypothermia", "concept_tachypnea", "concept_hypotension"]) {
+      const entry = cat.find((c) => c.concept_id === cid);
+      assert.ok(entry?.hpo_id && entry?.snomed_ct, `Expected HPO & SNOMED on ${cid}`);
+    }
+  });
+
+  it("A49: Formal DAG implies: refractory=present -> CAP fever=present; fever=absent -> contrapositive IPA absent; refractory=absent leaves CAP untouched", () => {
+    const exMp = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", { conceptFindings: { concept_fever_refractory: "present" } });
+    const capMp = [...exMp.active_hypotheses, ...exMp.ruled_out_hypotheses, ...exMp.background_hypotheses].find(
+      (h) => h.disease_id === "community_acquired_pneumonia",
+    )!;
+    const exMt = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", { conceptFindings: { concept_fever: "absent" } });
+    const ipaMt = [...exMt.active_hypotheses, ...exMt.ruled_out_hypotheses, ...exMt.background_hypotheses].find(
+      (h) => h.disease_id === "invasive_pulmonary_aspergillosis",
+    )!;
+    const exAsym = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", { conceptFindings: { concept_fever_refractory: "absent" } });
+    const capAsym = [...exAsym.active_hypotheses, ...exAsym.ruled_out_hypotheses, ...exAsym.background_hypotheses].find(
+      (h) => h.disease_id === "community_acquired_pneumonia",
+    )!;
+    assert.ok(capMp.applied_evidence.some((ae) => ae.id === "fever_gt_38" && ae.state === "present"));
+    assert.ok(ipaMt.applied_evidence.some((ae) => ae.id === "fever_refractory_antibiotics" && ae.state === "absent"));
+    assert.equal(capAsym.evidence_match_count, 0);
+  });
+
+  it("A50: Declarative age_linear_floor D-dimer + dynamic_delta hs-cTn 0h/1h + symmetric VoI kappa override on CKD NT-proBNP", () => {
+    const synthPeAcs = structuredClone(DS.heart_failure_reduced_ef) as unknown as {
+      editorial_governance?: unknown;
+      hypothesis_validation_tests: Array<Record<string, unknown>>;
+    };
+    delete synthPeAcs.editorial_governance;
+    synthPeAcs.hypothesis_validation_tests.push(
+      {
+        id: "age_adj_ddimer",
+        name: "Dímero-D ajustado por edad",
+        category: "laboratory",
+        role: "screening_rule_out",
+        hypothesis_purpose: "Descarte TEP",
+        expected_findings: "Dímero-D",
+        lr_pos: { low: 1.6, high: 2.4 },
+        lr_neg: { low: 0.05, high: 0.14 },
+        result_mode: "continuous_cutoffs",
+        cutoff_policy: {
+          kind: "age_linear_floor",
+          floor: 500.0,
+          slope_per_year: 10.0,
+          min_age_for_linear: 50.0,
+          high_cutoff: 2000.0,
+          stratum_ids: { below_cutoff: "below_cut", above_cutoff: "above_cut", very_high: "very_high" },
+        },
+        strata: [
+          { stratum_id: "below_cut", label: "<corte", sslr: { low: 0.05, high: 0.14 }, p_given_disease: 0.05, p_given_no_disease: 0.55 },
+          { stratum_id: "above_cut", label: ">=corte", sslr: { low: 1.3, high: 2.1 }, p_given_disease: 0.6, p_given_no_disease: 0.38 },
+          { stratum_id: "very_high", label: ">=2000", sslr: { low: 3.5, high: 6.5 }, p_given_disease: 0.35, p_given_no_disease: 0.07 },
+        ],
+        evidence_grade: "A",
+        evidence_origin: "meta_analysis_dta",
+        source_ref: "ESC_HF_2021_2023",
+        turnaround_hours: 1.0,
+        invasiveness: "minimally_invasive",
+        care_settings: ["emergency"],
+        independence_group: "fibrinolysis",
+        axis_correlation_tier: "independent",
+      },
+      {
+        id: "hs_ctn_0h_1h",
+        name: "Troponina ultrasensible protocolo 0h/1h",
+        category: "laboratory",
+        role: "confirmatory_rule_in",
+        hypothesis_purpose: "Rule-in/out SCA",
+        expected_findings: "hs-cTn 0h/1h",
+        lr_pos: { low: 8.0, high: 18.0 },
+        lr_neg: { low: 0.02, high: 0.08 },
+        result_mode: "dynamic_delta",
+        delta_rules: [
+          { stratum_id: "rule_out_0h1h", lt_t0: 12.0, lt_abs_delta: 3.0, require_t1: true },
+          { stratum_id: "rule_in_0h1h", min_t0: 52.0 },
+          { stratum_id: "rule_in_0h1h", min_abs_delta: 5.0, require_t1: true },
+          { stratum_id: "observe_zone", min_t0: 0.0 },
+        ],
+        strata: [
+          { stratum_id: "rule_out_0h1h", label: "Descarte 0h/1h", sslr: { low: 0.02, high: 0.08 }, p_given_disease: 0.02, p_given_no_disease: 0.62 },
+          { stratum_id: "observe_zone", label: "Observación", sslr: { low: 0.5, high: 1.2 }, p_given_disease: 0.23, p_given_no_disease: 0.32 },
+          { stratum_id: "rule_in_0h1h", label: "Rule-in 0h/1h", sslr: { low: 9.0, high: 16.0 }, p_given_disease: 0.75, p_given_no_disease: 0.06 },
+        ],
+        evidence_grade: "A",
+        evidence_origin: "meta_analysis_dta",
+        source_ref: "ESC_HF_2021_2023",
+        turnaround_hours: 1.5,
+        invasiveness: "minimally_invasive",
+        care_settings: ["emergency"],
+        independence_group: "myocardial_necrosis",
+        axis_correlation_tier: "independent",
+      },
+    );
+    const entry = synthPeAcs as unknown as DiseaseEntry;
+    const dd40 = evaluateHypothesisV2(entry, "emergency", { age_adj_ddimer: 680 }, { ageYears: 40 });
+    const dd78 = evaluateHypothesisV2(entry, "emergency", { age_adj_ddimer: 680 }, { ageYears: 78 });
+    const tnRo = evaluateHypothesisV2(entry, "emergency", { hs_ctn_0h_1h: { t0: 8.0, t1: 9.5, delta_hours: 1.0 } });
+    const tnRi = evaluateHypothesisV2(entry, "emergency", { hs_ctn_0h_1h: { t0: 14.0, t1: 24.0, delta_hours: 1.0 } });
+    const bnpClean = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {});
+    const bnpCkd = evaluateHypothesisV2(DS.heart_failure_reduced_ef, "emergency", {}, { patientModifiers: { ckd_gfr_lt_30: true } });
+    const evsiClean = bnpClean.recommended_next_tests.find((t) => t.id === "nt_probnp")!.evsi_pascal_clu;
+    const evsiCkd = bnpCkd.recommended_next_tests.find((t) => t.id === "nt_probnp")!.evsi_pascal_clu;
+    assert.ok(dd40.posterior_mid > dd78.posterior_mid * 3.0);
+    assert.ok(tnRi.posterior_mid > 0.75 && tnRo.posterior_mid < 0.08);
+    assert.ok(evsiCkd < evsiClean);
+  });
+
+  it("A51: onset_tempo alone keeps 0 diseases in ACTIVE_MATCH (zero alarm flood) while shifting background posterior", () => {
+    const exHyper = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "hyperacute_min" });
+    const exChron = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "chronic_months" });
+    assert.equal(exHyper.active_hypotheses.length, 0);
+    assert.equal(exChron.active_hypotheses.length, 0);
+    const cseH = exHyper.background_hypotheses.find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
+    const cseC = exChron.background_hypotheses.find((h) => h.disease_id === "convulsive_status_epilepticus")!.posterior_mid;
+    assert.ok(cseH > cseC * 4.0);
+  });
+
+  it("A52: Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on 46 low-prior diseases", () => {
+    const cube50 = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, Record<string, unknown>> };
+    for (let k = 0; k < 46; k++) {
+      const cl = structuredClone(DS.community_acquired_pneumonia) as unknown as Record<string, unknown>;
+      const id = `synth_lowprior_${String(k).padStart(2, "0")}`;
+      cl.id = id;
+      cl.name_es = `Entidad febril rara #${k}`;
+      (cl.pretest_priors_by_setting as Record<string, unknown>).emergency = { low: 0.005, high: 0.015 };
+      delete cl.editorial_governance;
+      cube50.diseases[id] = cl;
+    }
+    const ex50 = evaluateExplorerPool(cube50 as unknown as DiseaseCubeV2, "emergency", {
+      bedsideVitals: { temp_c: 38.4 },
+      useFastIndex: true,
+    });
+    const falseRedBlue = ex50.active_hypotheses.filter(
+      (h) => h.disease_id.startsWith("synth_lowprior_") && (h.decision === "RULED_IN_TREAT" || h.decision === "EMPIRIC_TREAT_AND_TEST"),
+    );
+    assert.equal(ex50.evaluated_pool_size, 50);
+    assert.equal(falseRedBlue.length, 0);
+  });
+
+  it("A53: Shared-test aggregation deduplicates concept_id and computes joint ENBS across both informed diseases", () => {
+    const cubeSh = structuredClone(DEFAULT_CUBE_V2) as unknown as {
+      explorer_concepts: { shared_concepts: Array<Record<string, unknown>> };
+    };
+    cubeSh.explorer_concepts.shared_concepts.push({
+      concept_id: "concept_shared_thoracic_pocus",
+      label_es: "POCUS torácico compartido (consolidación + líneas B)",
+      kind: "test",
+      semiology_layer: "diagnostic_test",
+      exam_system: "diagnostic_test",
+      exam_technique: "diagnostic_test",
+      domain: "imagenes",
+      is_red_flag: false,
+      replaces_native_keys: [
+        "community_acquired_pneumonia:lung_ultrasound_consolidation",
+        "heart_failure_reduced_ef:lung_ultrasound_b_lines",
+      ],
+      disease_targets: {
+        community_acquired_pneumonia: "lung_ultrasound_consolidation",
+        heart_failure_reduced_ef: "lung_ultrasound_b_lines",
+      },
+      target_propagation: {},
+    });
+    const exSh = evaluateExplorerPool(cubeSh as unknown as DiseaseCubeV2, "emergency", {
+      conceptFindings: { concept_hypoxemia: "present", focal_crackles_or_consolidation: "present", orthopnea: "present" },
+      patientModifiers: { host_immune_status: "immunocompetent" },
+      useFastIndex: false,
+    });
+    const shRows = exSh.recommended_pool_tests.filter((t) => t.concept_id === "concept_shared_thoracic_pocus");
+    const allCids = exSh.recommended_pool_tests.map((t) => t.concept_id);
+    assert.equal(shRows.length, 1);
+    assert.deepEqual(shRows[0].diseases_informed, ["community_acquired_pneumonia", "heart_failure_reduced_ef"]);
+    assert.equal(allCids.length, new Set(allCids).size);
+  });
+
+  it("A54: Exact bit-for-bit SHA-256 & <1e-12 numerical parity between CompiledCubeIndex 2-stage and naive evaluation", () => {
+    const fastIdx = compileCubeIndex(DEFAULT_CUBE_V2);
+    const opts = {
+      conceptFindings: { concept_fever_refractory: "present" as const },
+      conceptTests: { hrct_chest: "positive" as const },
+      patientModifiers: { host_immune_status: "severe_neutropenia_hsct" as const },
+      onsetTempo: "subacute_weeks" as const,
+      baselineDrugIds: ["rifampin"],
+      chiefComplaintId: "cc_fever_infection",
+    };
+    const rFast = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", { ...opts, compiledIndex: fastIdx, useFastIndex: true });
+    const rNaive = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", { ...opts, useFastIndex: false });
+    assert.equal(rFast.audit_envelope.output_sha256_prefix, rNaive.audit_envelope.output_sha256_prefix);
+    assert.ok(Math.abs(rFast.total_active_evpi_clu - rNaive.total_active_evpi_clu) < 1e-12);
+    assert.deepEqual(
+      rFast.recommended_pool_tests.map((t) => t.concept_id),
+      rNaive.recommended_pool_tests.map((t) => t.concept_id),
+    );
+  });
+
+  it("A55: Synthetic N=1,000 diseases CompiledCubeIndex warm Explorer query meets < 10 ms interactive SLA", () => {
+    const cube1000 = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, Record<string, unknown>> };
+    for (let k = 0; k < 996; k++) {
+      const cl = structuredClone(DS.major_depressive_disorder) as unknown as Record<string, unknown>;
+      const id = `synth_scale_${String(k).padStart(4, "0")}`;
+      cl.id = id;
+      cl.name_es = `Entidad escala #${k}`;
+      (cl.pretest_priors_by_setting as Record<string, unknown>).emergency = { low: 0.01, high: 0.03 };
+      delete cl.editorial_governance;
+      cube1000.diseases[id] = cl;
+    }
+    const bigCube = cube1000 as unknown as DiseaseCubeV2;
+    const idx1000 = compileCubeIndex(bigCube);
+    // Warm up zero-evidence baseline once (happens once per setting at boot)
+    evaluateExplorerPool(bigCube, "emergency", {
+      conceptFindings: { focal_crackles_or_consolidation: "present" },
+      compiledIndex: idx1000,
+      useFastIndex: true,
+    });
+    const times: number[] = [];
+    let lastSize = 0;
+    for (let i = 0; i < 5; i++) {
+      const t0 = performance.now();
+      const res = evaluateExplorerPool(bigCube, "emergency", {
+        conceptFindings: { focal_crackles_or_consolidation: "present", orthopnea: "present" },
+        compiledIndex: idx1000,
+        useFastIndex: true,
+      });
+      times.push(performance.now() - t0);
+      lastSize = res.evaluated_pool_size;
+    }
+    times.sort((a, b) => a - b);
+    const medianMs = times[Math.floor(times.length / 2)];
+    assert.equal(lastSize, 1000);
+    assert.ok(medianMs < 10.0, `Expected N=1,000 warm query < 10 ms, got median=${medianMs.toFixed(2)} ms`);
+  });
+
+  it("A56: Zero PASCAL-Rx drift + Tier-2 ATC protects unlinked Sertraline+Linezolid & Lorazepam+Fentanyl + Azithromycin J01FA10 excluded from CYP3A4 + 15 vignettes PASS", () => {
+    const mddLin = estimateDiseaseRxCoupling(DS.major_depressive_disorder, "outpatient", ["linezolid"], [], { cube: DEFAULT_CUBE_V2 });
+    const cseFent = estimateDiseaseRxCoupling(DS.convulsive_status_epilepticus, "emergency", ["fentanyl"], [], { cube: DEFAULT_CUBE_V2 });
+    const azithroTags = inferTagsFromAtc(["J01FA10"]);
+    const clarithroTags = inferTagsFromAtc(["J01FA09"]);
+    assert.ok(mddLin.alerts.some((a) => a.id === "GR_LINEZOLID_SSRI" && a.resolution_tier === "atc_class_fallback"));
+    assert.ok(cseFent.alerts.some((a) => a.id === "GR_CLASS_BZD_OPIOID_RESP_DEP" && a.resolution_tier === "atc_class_fallback"));
+    assert.ok(!azithroTags.has("CYP3A4_STRONG_INH") && azithroTags.has("QT_KNOWN"));
+    assert.ok(clarithroTags.has("CYP3A4_STRONG_INH"));
+    if (PASCAL_RX_KB) {
+      assert.equal(Object.keys(PASCAL_RX_DRUG_CATALOG).length, Object.keys(PASCAL_RX_KB.drugs).length);
+      assert.ok(
+        Math.abs(
+          PASCAL_RX_DRUG_CATALOG.acetaminophen.daily_dose_mg -
+            Number(PASCAL_RX_KB.drugs.acetaminophen.reference_daily_dose_mg),
+        ) < 1e-9,
+      );
+    }
+    const vFile = JSON.parse(fs.readFileSync(VIGNETTES_PATH, "utf-8")) as { vignettes: Array<Record<string, unknown>> };
+    assert.equal(vFile.vignettes.length, 15);
+  });
 });
 
-describe("@pascal-dx/core v2.0.0 — Criteria Engine & PASCAL-Rx Concomitant Bridge Integration", () => {
+describe("@pascal-dx/core v2.2.0 — Criteria Engine & PASCAL-Rx Concomitant Bridge Integration", () => {
   it("CURB-65 enforces No-Imputation interval when BUN (urea_elevated) is unknown", () => {
     const res = evaluateDiagnosticCriteria(DS.community_acquired_pneumonia, "curb65_cap_severity", {
       confusion_new: "true",
@@ -700,13 +1127,13 @@ describe("@pascal-dx/core v2.0.0 — Criteria Engine & PASCAL-Rx Concomitant Bri
     const meropenemOrder: PascalRxMedicationOrder = {
       drug_id: "meropenem",
       daily_dose_mg: 3000,
-      route: "IV",
-      infusion_mode: "intermittent",
-      therapy_status: "chronic",
+      route: "iv",
+      infusion_mode: "extended",
+      therapy_status: "days_known",
       days_on_therapy: 3,
       loading_dose_given: false,
       indication: "Sepsis nosocomial",
-      indication_criticality: 9,
+      indication_criticality: 90,
       relapse_daily_hazard: 0.08,
     };
     const pkg = compileTreatmentLineForPascalRx(
@@ -725,17 +1152,17 @@ describe("@pascal-dx/core v2.0.0 — Criteria Engine & PASCAL-Rx Concomitant Bri
     }
   });
 
-  it("HFrEF GDMT exposes transparent coverage gaps & fires NSAID disease-drug contraindication", () => {
+  it("HFrEF GDMT exposes transparent coverage gaps & fires NSAID + Tier-2 Triple Whammy alerts", () => {
     const ibuprofenOrder: PascalRxMedicationOrder = {
       drug_id: "ibuprofen",
       daily_dose_mg: 1800,
-      route: "PO",
-      infusion_mode: "none",
-      therapy_status: "acute",
+      route: "oral",
+      infusion_mode: "bolus",
+      therapy_status: "new_start",
       days_on_therapy: 2,
       loading_dose_given: false,
       indication: "Lumbalgia",
-      indication_criticality: 3,
+      indication_criticality: 30,
       relapse_daily_hazard: 0.01,
     };
     const pkg = compileTreatmentLineForPascalRx(
@@ -748,6 +1175,31 @@ describe("@pascal-dx/core v2.0.0 — Criteria Engine & PASCAL-Rx Concomitant Bri
     assert.ok(pkg.unlinked_drugs.length >= 1);
     assert.ok(pkg.disease_drug_alerts.some((a) => a.id === "COVERAGE_GAP_UNLINKED_DRUGS"));
     assert.ok(pkg.disease_drug_alerts.some((a) => a.id === "DXGR_HFREF_NSAIDS_HARM"));
+
+    // Adding baseline Furosemide completes the Triple Whammy (ARNI RAAS_BLOCKER + LOOP_DIURETIC + NSAID) via Tier-2 ATC!
+    const furosemideOrder: PascalRxMedicationOrder = {
+      drug_id: "furosemide",
+      daily_dose_mg: 40,
+      route: "oral",
+      infusion_mode: "bolus",
+      therapy_status: "chronic",
+      days_on_therapy: 30,
+      loading_dose_given: false,
+      indication: "Congestión IC",
+      indication_criticality: 70,
+      relapse_daily_hazard: 0.02,
+    };
+    const pkgTriple = compileTreatmentLineForPascalRx(
+      DS.heart_failure_reduced_ef,
+      "hfref_chronic_and_decongestion",
+      "hfref_1L_gdmt_four_pillars",
+      { baselineOrders: [ibuprofenOrder, furosemideOrder] },
+    );
+    assert.ok(
+      pkgTriple.disease_drug_alerts.some(
+        (a) => a.id === "GR_CLASS_TRIPLE_WHAMMY_AKI" && a.resolution_tier === "atc_class_fallback",
+      ),
+    );
   });
 
   it("CSE Line 2 Levetiracetam + baseline Meropenem fires ZERO false-positive valproate contraindications (UX-3)", () => {

@@ -1,7 +1,7 @@
 {
-  "concepts_version": "2.1.0-seed",
+  "concepts_version": "2.2.0-canonical",
   "last_updated": "2026-12-15",
-  "description_es": "Vocabulario clínico semiológico v2.1 para el Modo Explorador Global de PASCAL-Dx: motivos de consulta, curso temporal (ALICIA), conceptos transversales con propagación direccional, sistemas/técnicas de examen físico, sinónimos coloquiales y paquetes de modalidad.",
+  "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
     {
       "complaint_id": "cc_dyspnea_respiratory",
@@ -65,60 +65,65 @@
       "tempo_id": "hyperacute_min",
       "label_es": "Hiperagudo (minutos)",
       "hint_es": "Instalación súbita en segundos o minutos (convulsión, edema agudo súbito, evento vascular).",
-      "disease_sslr": {
-        "convulsive_status_epilepticus": { "low": 2.4, "high": 4.2 },
-        "community_acquired_pneumonia": { "low": 0.45, "high": 0.80 },
-        "heart_failure_reduced_ef": { "low": 0.85, "high": 1.35 },
-        "invasive_pulmonary_aspergillosis": { "low": 0.15, "high": 0.40 },
-        "major_depressive_disorder": { "low": 0.05, "high": 0.20 }
+      "temporal_pattern_sslr": {
+        "hyperacute": { "low": 2.40, "high": 4.20 },
+        "acute": { "low": 0.45, "high": 0.80 },
+        "subacute": { "low": 0.15, "high": 0.40 },
+        "chronic": { "low": 0.10, "high": 0.30 },
+        "relapsing_remitting": { "low": 0.05, "high": 0.20 },
+        "acute_on_chronic": { "low": 0.85, "high": 1.35 }
       }
     },
     {
       "tempo_id": "acute_hours_days",
       "label_es": "Agudo (horas a <7 días)",
       "hint_es": "Evolución en horas a pocos días (infección respiratoria aguda, descompensación aguda).",
-      "disease_sslr": {
-        "convulsive_status_epilepticus": { "low": 0.45, "high": 0.85 },
-        "community_acquired_pneumonia": { "low": 1.40, "high": 2.10 },
-        "heart_failure_reduced_ef": { "low": 0.90, "high": 1.30 },
-        "invasive_pulmonary_aspergillosis": { "low": 0.90, "high": 1.40 },
-        "major_depressive_disorder": { "low": 0.15, "high": 0.40 }
+      "temporal_pattern_sslr": {
+        "hyperacute": { "low": 0.45, "high": 0.85 },
+        "acute": { "low": 1.40, "high": 2.10 },
+        "subacute": { "low": 0.90, "high": 1.40 },
+        "chronic": { "low": 0.35, "high": 0.70 },
+        "relapsing_remitting": { "low": 0.15, "high": 0.40 },
+        "acute_on_chronic": { "low": 0.90, "high": 1.30 }
       }
     },
     {
       "tempo_id": "subacute_weeks",
       "label_es": "Subagudo (1–8 semanas)",
       "hint_es": "Progresión en semanas (micosis invasiva, episodio depresivo >=2 sem, congestión progresiva).",
-      "disease_sslr": {
-        "convulsive_status_epilepticus": { "low": 0.10, "high": 0.30 },
-        "community_acquired_pneumonia": { "low": 0.45, "high": 0.80 },
-        "heart_failure_reduced_ef": { "low": 1.15, "high": 1.75 },
-        "invasive_pulmonary_aspergillosis": { "low": 1.60, "high": 2.60 },
-        "major_depressive_disorder": { "low": 1.50, "high": 2.40 }
+      "temporal_pattern_sslr": {
+        "hyperacute": { "low": 0.10, "high": 0.30 },
+        "acute": { "low": 0.45, "high": 0.80 },
+        "subacute": { "low": 1.60, "high": 2.60 },
+        "chronic": { "low": 1.15, "high": 1.80 },
+        "relapsing_remitting": { "low": 1.50, "high": 2.40 },
+        "acute_on_chronic": { "low": 1.15, "high": 1.75 }
       }
     },
     {
       "tempo_id": "chronic_months",
       "label_es": "Crónico (>2–3 meses)",
       "hint_es": "Síntomas persistentes de meses (insuficiencia cardíaca crónica, trastorno depresivo persistente).",
-      "disease_sslr": {
-        "convulsive_status_epilepticus": { "low": 0.08, "high": 0.25 },
-        "community_acquired_pneumonia": { "low": 0.15, "high": 0.35 },
-        "heart_failure_reduced_ef": { "low": 1.45, "high": 2.30 },
-        "invasive_pulmonary_aspergillosis": { "low": 0.55, "high": 1.05 },
-        "major_depressive_disorder": { "low": 1.70, "high": 3.00 }
+      "temporal_pattern_sslr": {
+        "hyperacute": { "low": 0.08, "high": 0.25 },
+        "acute": { "low": 0.15, "high": 0.35 },
+        "subacute": { "low": 0.55, "high": 1.05 },
+        "chronic": { "low": 1.60, "high": 2.60 },
+        "relapsing_remitting": { "low": 1.70, "high": 3.00 },
+        "acute_on_chronic": { "low": 1.45, "high": 2.30 }
       }
     },
     {
       "tempo_id": "acute_on_chronic",
       "label_es": "Crónico reagudizado",
       "hint_es": "Empeoramiento agudo sobre enfermedad basal crónica (IC descompensada, epilepsia con crisis).",
-      "disease_sslr": {
-        "convulsive_status_epilepticus": { "low": 0.85, "high": 1.30 },
-        "community_acquired_pneumonia": { "low": 0.90, "high": 1.35 },
-        "heart_failure_reduced_ef": { "low": 1.75, "high": 2.90 },
-        "invasive_pulmonary_aspergillosis": { "low": 0.90, "high": 1.40 },
-        "major_depressive_disorder": { "low": 1.15, "high": 1.90 }
+      "temporal_pattern_sslr": {
+        "hyperacute": { "low": 0.85, "high": 1.30 },
+        "acute": { "low": 0.90, "high": 1.35 },
+        "subacute": { "low": 0.90, "high": 1.40 },
+        "chronic": { "low": 1.30, "high": 2.10 },
+        "relapsing_remitting": { "low": 1.15, "high": 1.90 },
+        "acute_on_chronic": { "low": 1.75, "high": 2.90 }
       }
     }
   ],
@@ -132,6 +137,10 @@
       "exam_technique": "vital_measurement",
       "domain": "respiratorio",
       "is_red_flag": true,
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "loinc_code": "59408-5",
+      "matches_native_finding_ids": ["hypoxemia_spo2_lt_92", "acute_hypoxemia_spo2_lt_90", "progressive_hypoxemia"],
       "replaces_native_keys": [
         "community_acquired_pneumonia:hypoxemia_spo2_lt_92",
         "heart_failure_reduced_ef:acute_hypoxemia_spo2_lt_90",
@@ -149,6 +158,111 @@
       }
     },
     {
+      "concept_id": "concept_fever",
+      "label_es": "Fiebre (>=38.0 °C)",
+      "kind": "finding",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "abcde_general",
+      "exam_technique": "vital_measurement",
+      "domain": "infeccioso",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "loinc_code": "8310-5",
+      "matches_native_finding_ids": ["fever_gt_38", "fever"],
+      "replaces_native_keys": [
+        "community_acquired_pneumonia:fever_gt_38"
+      ],
+      "disease_targets": {
+        "community_acquired_pneumonia": "fever_gt_38"
+      },
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_hypothermia",
+      "label_es": "Hipotermia (<36.0 °C)",
+      "kind": "finding",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "abcde_general",
+      "exam_technique": "vital_measurement",
+      "domain": "infeccioso",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002045",
+      "snomed_ct": "386689009",
+      "loinc_code": "8310-5",
+      "matches_native_finding_ids": ["hypothermia_lt_36", "hypothermia"],
+      "replaces_native_keys": [
+        "community_acquired_pneumonia:hypothermia_lt_36"
+      ],
+      "disease_targets": {
+        "community_acquired_pneumonia": "hypothermia_lt_36"
+      },
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_tachypnea",
+      "label_es": "Taquipnea severa (FR >=30 rpm)",
+      "kind": "finding",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "respiratory",
+      "exam_technique": "vital_measurement",
+      "domain": "respiratorio",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "271823003",
+      "loinc_code": "9279-1",
+      "matches_native_finding_ids": ["tachypnea_ge_30", "tachypnea"],
+      "replaces_native_keys": [
+        "community_acquired_pneumonia:tachypnea_ge_30"
+      ],
+      "disease_targets": {
+        "community_acquired_pneumonia": "tachypnea_ge_30"
+      },
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_hypotension",
+      "label_es": "Hipotensión arterial (PAS <90 mmHg, PAD <=60 o PAM <65)",
+      "kind": "finding",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "cardiovascular",
+      "exam_technique": "vital_measurement",
+      "domain": "cardiovascular",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "matches_native_finding_ids": ["hypotension_sbp_lt_90", "hypotension"],
+      "replaces_native_keys": [
+        "community_acquired_pneumonia:hypotension_sbp_lt_90"
+      ],
+      "disease_targets": {
+        "community_acquired_pneumonia": "hypotension_sbp_lt_90"
+      },
+      "target_propagation": {}
+    },
+    {
+      "concept_id": "concept_acute_confusion",
+      "label_es": "Confusión aguda / alteración nueva del sensorio (GCS <15)",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "neurological",
+      "exam_technique": "neuro_focal",
+      "domain": "neurologico",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "loinc_code": "9269-2",
+      "matches_native_finding_ids": ["acute_confusion"],
+      "replaces_native_keys": [
+        "community_acquired_pneumonia:acute_confusion"
+      ],
+      "disease_targets": {
+        "community_acquired_pneumonia": "acute_confusion"
+      },
+      "target_propagation": {}
+    },
+    {
       "concept_id": "concept_fever_refractory",
       "label_es": "Fiebre persistente >72–96 h refractaria a antibióticos de amplio espectro",
       "kind": "finding",
@@ -157,20 +271,41 @@
       "exam_technique": "vital_measurement",
       "domain": "infeccioso",
       "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "matches_native_finding_ids": ["fever_refractory_antibiotics"],
       "replaces_native_keys": [
         "invasive_pulmonary_aspergillosis:fever_refractory_antibiotics"
       ],
       "disease_targets": {
-        "invasive_pulmonary_aspergillosis": "fever_refractory_antibiotics",
-        "community_acquired_pneumonia": "fever_gt_38"
+        "invasive_pulmonary_aspergillosis": "fever_refractory_antibiotics"
       },
       "target_propagation": {
-        "invasive_pulmonary_aspergillosis": "bidirectional",
-        "community_acquired_pneumonia": "present_only"
+        "invasive_pulmonary_aspergillosis": "bidirectional"
       }
     }
   ],
+  "concept_aliases": {
+    "fever_gt_38": "concept_fever",
+    "hypothermia_lt_36": "concept_hypothermia",
+    "tachypnea_ge_30": "concept_tachypnea",
+    "hypotension_sbp_lt_90": "concept_hypotension",
+    "acute_confusion": "concept_acute_confusion"
+  },
+  "concept_relations": {
+    "implies": [
+      { "from": "concept_fever_refractory", "to": "concept_fever", "rationale": "Fiebre refractaria implica fiebre presente; ausencia de fiebre (contrapositiva) implica ausencia de fiebre refractaria; ausencia de fiebre refractaria NO implica ausencia de fiebre." }
+    ],
+    "mutually_exclusive": [
+      ["concept_fever", "concept_hypothermia"]
+    ]
+  },
   "exam_system_overrides": {
+    "concept_fever": "abcde_general",
+    "concept_hypothermia": "abcde_general",
+    "concept_hypotension": "cardiovascular",
+    "concept_tachypnea": "respiratory",
+    "concept_acute_confusion": "neurological",
     "fever_gt_38": "abcde_general",
     "hypothermia_lt_36": "abcde_general",
     "hypotension_sbp_lt_90": "cardiovascular",
@@ -188,6 +323,11 @@
     "psychotic_features_or_catatonia": "mental_status"
   },
   "exam_technique_overrides": {
+    "concept_fever": "vital_measurement",
+    "concept_hypothermia": "vital_measurement",
+    "concept_hypotension": "vital_measurement",
+    "concept_tachypnea": "vital_measurement",
+    "concept_acute_confusion": "neuro_focal",
     "fever_gt_38": "vital_measurement",
     "hypothermia_lt_36": "vital_measurement",
     "hypotension_sbp_lt_90": "vital_measurement",
@@ -207,10 +347,11 @@
   "colloquial_synonyms_es": {
     "concept_hypoxemia": ["desaturacion", "baja saturacion", "spo2", "falta de oxigeno", "cianosis"],
     "concept_fever_refractory": ["fiebre persistente", "fiebre neutropenica", "no responde a antibioticos"],
-    "fever_gt_38": ["temperatura", "febril", "hipertermia", "chuchos"],
-    "hypothermia_lt_36": ["frio", "temperatura baja", "sepsis fria"],
-    "tachypnea_ge_30": ["respiracion rapida", "fr", "polipnea", "agitacion respiratoria"],
-    "hypotension_sbp_lt_90": ["presion baja", "shock", "ta baja", "hipotenso"],
+    "concept_fever": ["fiebre", "temperatura", "febril", "hipertermia", "chuchos"],
+    "concept_hypothermia": ["hipotermia", "frio", "temperatura baja", "sepsis fria"],
+    "concept_tachypnea": ["taquipnea", "respiracion rapida", "fr", "polipnea", "agitacion respiratoria"],
+    "concept_hypotension": ["hipotension", "presion baja", "shock", "ta baja", "hipotenso"],
+    "concept_acute_confusion": ["confusion", "delirium", "desorientado", "obnubilado", "sensorio alterado", "encefalopatia"],
     "focal_crackles_or_consolidation": ["rales", "crepitantes", "soplo tubario", "matidez", "egofonia", "condensacion"],
     "pulmonary_crackles": ["rales bilaterales", "crepitantes bibasales", "encharcado", "edema pulmonar"],
     "productive_cough_dyspnea": ["flema", "esputo", "catarro purulento", "tos con moco"],
@@ -220,7 +361,6 @@
     "elevated_jvp_hepatojugular": ["pvy", "yugular", "reflujo hepatoyugular", "ingurgitacion"],
     "s3_gallop": ["galope", "tercer ruido", "r3"],
     "peripheral_edema_weight_gain": ["tobillos hinchados", "piernas hinchadas", "fovea", "retencion de liquido", "subio de peso"],
-    "acute_confusion": ["delirium", "desorientado", "obnubilado", "sensorio alterado", "encefalopatia"],
     "continuous_gtc_ge_5min": ["convulsion", "ataque epileptico", "sacudidas", "estatus", "crisis tonico clonica"],
     "unresponsive_coma_post_motor": ["coma", "no despierta", "postictal", "estatus no convulsivo"],
     "lateral_tongue_biting_cyanosis": ["mordedura lengua", "se mordio la lengua"],

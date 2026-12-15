@@ -10,9 +10,13 @@ import {
   VALID_EVIDENCE_GRADES,
   VALID_EVIDENCE_ORIGINS,
   VALID_ICD11_CHAPTERS,
+  VALID_INFUSION_MODES_RX,
   VALID_ROUTES_RX,
+  VALID_THERAPY_STATUS_RX,
 } from "./constants.ts";
+import { computeClinicalPayloadSha256 } from "./sha256.ts";
 import type {
+  CitationEntry,
   DiseaseCubeV2,
   DiseaseEntry,
   GuidelineEntry,
@@ -21,6 +25,51 @@ import type {
 } from "./types.ts";
 
 const SNAKE_ID_RE = /^[a-z][a-z0-9_]{2,63}$/;
+
+function hasDirectedCycle(adj: ReadonlyMap<string, readonly string[]>): boolean {
+  const state = new Map<string, number>();
+  const dfs = (node: string): boolean => {
+    const st = state.get(node) ?? 0;
+    if (st === 1) return true;
+    if (st === 2) return false;
+    state.set(node, 1);
+    for (const nxt of adj.get(node) ?? []) {
+      if (dfs(nxt)) return true;
+    }
+    state.set(node, 2);
+    return false;
+  };
+  for (const n of Array.from(adj.keys()).sort()) {
+    if ((state.get(n) ?? 0) === 0 && dfs(n)) return true;
+  }
+  return false;
+}
+
+function checkSeSpLrClosure(
+  item: {
+    readonly sensitivity?: Interval | null;
+    readonly specificity?: Interval | null;
+    readonly lr_pos?: Interval | null;
+    readonly lr_neg?: Interval | null;
+  },
+  label: string,
+  errors: string[],
+): void {
+  const { sensitivity: se, specificity: sp, lr_pos: lp, lr_neg: ln } = item;
+  if (!se || !sp || !lp || !ln) return;
+  if (Math.abs(lp.low - 1.0) < 1e-9 && Math.abs(lp.high - 1.0) < 1e-9) return;
+  const seMid = 0.5 * (se.low + se.high);
+  const spMid = 0.5 * (sp.low + sp.high);
+  if (!(seMid > 0 && seMid < 1 && spMid > 0 && spMid < 1)) return;
+  const calcPos = seMid / (1.0 - spMid);
+  const calcNeg = (1.0 - seMid) / spMid;
+  if (!(lp.low * 0.7 <= calcPos && calcPos <= lp.high * 1.45)) {
+    errors.push(`${label}: V1 Se/Sp->LR+ (${calcPos.toFixed(2)}) inconsistent with lr_pos [${lp.low}, ${lp.high}]`);
+  }
+  if (!(ln.low * 0.7 <= calcNeg && calcNeg <= ln.high * 1.45)) {
+    errors.push(`${label}: V1 Se/Sp->LR- (${calcNeg.toFixed(2)}) inconsistent with lr_neg [${ln.low}, ${ln.high}]`);
+  }
+}
 
 function checkIv(
   iv: Interval | null | undefined,
@@ -46,6 +95,7 @@ export function validateDiseaseEntryV2(
   disease: DiseaseEntry,
   guidelinesMap: Readonly<Record<string, GuidelineEntry>>,
   pascalRxKb?: PascalRxKbSubset | null,
+  citationsMap?: Readonly<Record<string, CitationEntry>> | null,
 ): string[] {
   const errors: string[] = [];
   const did = disease?.id ?? "<missing>";
@@ -87,6 +137,12 @@ export function validateDiseaseEntryV2(
     }
   }
 
+  const checkGuidelineRef = (gref: string, loc: string) => {
+    const g = guidelinesMap[gref];
+    if (!g) errors.push(`${loc}: unknown guideline_ref '${gref}'`);
+    else if (g.status === "withdrawn") errors.push(`${loc}: V8 withdrawn guideline_ref '${gref}'`);
+  };
+
   const findingIds = new Set<string>();
   for (const f of disease.signs_and_symptoms ?? []) {
     if (findingIds.has(f.id)) errors.push(`${did}: duplicate finding '${f.id}'`);
@@ -95,19 +151,27 @@ export function validateDiseaseEntryV2(
     if (f.lr_neg) checkIv(f.lr_neg, `${did}.finding.${f.id}.lr_neg`, errors, { strictPos: true });
     if (f.lr_pos && f.lr_neg) {
       const isNeutral = f.lr_pos.high === 1 && f.lr_neg.low === 1;
-      const isInverseExcluding = f.lr_pos.high < 1.0 && f.lr_neg.low > 1.0;
+      const isInverseExcluding = f.lr_pos.high < 1.0 && f.lr_neg.low > 1.0 && f.lr_pos.high < f.lr_neg.low;
       if (!isNeutral && !isInverseExcluding && f.lr_pos.low <= f.lr_neg.high) {
         errors.push(`${did}.finding.${f.id}: lr_pos.low <= lr_neg.high`);
       }
     }
+    checkSeSpLrClosure(f, `${did}.finding.${f.id}`, errors);
     if (f.evidence_origin && !VALID_EVIDENCE_ORIGINS.has(f.evidence_origin)) {
       errors.push(`${did}.finding.${f.id}: invalid evidence_origin`);
     }
     if (f.evidence_grade && !VALID_EVIDENCE_GRADES.has(f.evidence_grade)) {
       errors.push(`${did}.finding.${f.id}: invalid evidence_grade`);
     }
-    if ((f.evidence_grade === "A" || f.evidence_grade === "B") && !f.source_ref) {
-      errors.push(`${did}.finding.${f.id}: Grade A/B finding missing source_ref`);
+    if (f.evidence_origin === "expert_calibrated" && (f.evidence_grade === "A" || f.evidence_grade === "B")) {
+      errors.push(`${did}.finding.${f.id}: V4 expert_calibrated cannot claim Grade A/B`);
+    }
+    if (f.evidence_grade === "A" || f.evidence_grade === "B") {
+      if (!f.source_ref) {
+        errors.push(`${did}.finding.${f.id}: Grade A/B finding missing source_ref`);
+      } else if (citationsMap && !guidelinesMap[f.source_ref] && !citationsMap[f.source_ref]) {
+        errors.push(`${did}.finding.${f.id}: V4 unresolved Grade A/B source_ref '${f.source_ref}'`);
+      }
     }
   }
 
@@ -117,37 +181,71 @@ export function validateDiseaseEntryV2(
     testIds.add(t.id);
     checkIv(t.lr_pos, `${did}.test.${t.id}.lr_pos`, errors, { strictPos: true });
     checkIv(t.lr_neg, `${did}.test.${t.id}.lr_neg`, errors, { strictPos: true });
+    checkSeSpLrClosure(t, `${did}.test.${t.id}`, errors);
     if (!t.evidence_origin || !VALID_EVIDENCE_ORIGINS.has(t.evidence_origin)) {
       errors.push(`${did}.test.${t.id}: invalid or missing evidence_origin`);
     }
-    if ((t.evidence_grade === "A" || t.evidence_grade === "B") && !t.source_ref) {
-      errors.push(`${did}.test.${t.id}: Grade A/B test missing source_ref`);
+    if (t.evidence_origin === "expert_calibrated" && (t.evidence_grade === "A" || t.evidence_grade === "B")) {
+      errors.push(`${did}.test.${t.id}: V4 expert_calibrated cannot claim Grade A/B`);
     }
-    if (t.result_mode === "ordinal_strata" || t.result_mode === "continuous_cutoffs") {
+    if (t.evidence_grade === "A" || t.evidence_grade === "B") {
+      if (!t.source_ref) {
+        errors.push(`${did}.test.${t.id}: Grade A/B test missing source_ref`);
+      } else if (citationsMap && !guidelinesMap[t.source_ref] && !citationsMap[t.source_ref]) {
+        errors.push(`${did}.test.${t.id}: V4 unresolved Grade A/B source_ref '${t.source_ref}'`);
+      }
+    }
+    if (t.result_mode === "ordinal_strata" || t.result_mode === "continuous_cutoffs" || t.result_mode === "dynamic_delta") {
       const strata = t.strata ?? [];
       if (strata.length < 3) {
-        errors.push(`${did}.test.${t.id}: ordinal/continuous test needs >=3 strata`);
+        errors.push(`${did}.test.${t.id}: ordinal/continuous/dynamic_delta test needs >=3 strata`);
       } else {
         const s1 = strata.reduce((a, b) => a + b.p_given_disease, 0);
         const s0 = strata.reduce((a, b) => a + b.p_given_no_disease, 0);
         if (Math.abs(s1 - 1) > 1e-4 || Math.abs(s0 - 1) > 1e-4) {
           errors.push(`${did}.test.${t.id}: SSLR strata marginals do not sum to 1.0`);
         }
-        for (const st of strata) checkIv(st.sslr, `${did}.test.${t.id}.${st.stratum_id}.sslr`, errors, { strictPos: true });
+        for (const st of strata) {
+          checkIv(st.sslr, `${did}.test.${t.id}.${st.stratum_id}.sslr`, errors, { strictPos: true });
+          if (st.p_given_no_disease <= 0) {
+            errors.push(`${did}.test.${t.id}.${st.stratum_id}: p_given_no_disease <= 0`);
+          } else {
+            const ratio = st.p_given_disease / st.p_given_no_disease;
+            if (ratio < st.sslr.low - 1e-6 || ratio > st.sslr.high + 1e-6) {
+              errors.push(
+                `${did}.test.${t.id}.${st.stratum_id}: V2 p1/p0 (${ratio.toFixed(3)}) outside sslr [${st.sslr.low}, ${st.sslr.high}]`,
+              );
+            }
+          }
+        }
       }
     }
     for (const gref of t.guideline_refs ?? []) {
-      if (!guidelinesMap[gref]) errors.push(`${did}.test.${t.id}: unknown guideline_ref '${gref}'`);
+      checkGuidelineRef(gref, `${did}.test.${t.id}`);
     }
   }
 
+  // V3: Subsumption DAG check (targets, superior_modality_supersedes targets, and DFS acyclicity)
   const allNodes = new Set([...findingIds, ...testIds]);
+  const subsumesAdj = new Map<string, string[]>();
   for (const t of disease.hypothesis_validation_tests ?? []) {
+    const edges: string[] = [];
     for (const sid of t.subsumes_ids ?? []) {
       if (sid === t.id || !allNodes.has(sid)) {
         errors.push(`${did}.test.${t.id}: invalid subsumes_ids target '${sid}'`);
+      } else {
+        edges.push(sid);
       }
     }
+    subsumesAdj.set(t.id, edges);
+    for (const supId of t.superior_modality_supersedes ?? []) {
+      if (supId === t.id || !testIds.has(supId)) {
+        errors.push(`${did}.test.${t.id}: V3 invalid superior_modality_supersedes target '${supId}'`);
+      }
+    }
+  }
+  if (hasDirectedCycle(subsumesAdj)) {
+    errors.push(`${did}: V3 cycle detected in subsumes_ids DAG`);
   }
 
   if (disease.definitional_gate) {
@@ -162,6 +260,7 @@ export function validateDiseaseEntryV2(
     }
   }
 
+  // V5 & V6: Treatment Schemes & PASCAL-Rx Contract
   const rxDrugs = pascalRxKb?.drugs ?? null;
   const validRxIds = rxDrugs ? new Set(Object.keys(rxDrugs)) : PASCAL_RX_SEED_DRUGS_V21;
   for (const sc of disease.treatment_schemes ?? []) {
@@ -170,12 +269,24 @@ export function validateDiseaseEntryV2(
         errors.push(`${did}.${sc.scenario_id}.${ln.line_id}: missing guideline_recommendations`);
       }
       for (const gr of ln.guideline_recommendations) {
-        if (!guidelinesMap[gr.guideline_id]) errors.push(`${did}.${ln.line_id}: unknown guideline '${gr.guideline_id}'`);
+        checkGuidelineRef(gr.guideline_id, `${did}.${ln.line_id}`);
       }
       for (const dr of ln.regimen_drugs) {
         const link = dr.pascal_concomitant_link;
         const tpl = link.medication_order_template;
         if (!VALID_ROUTES_RX.has(tpl.route)) errors.push(`${did}.${dr.drug_name_es}: invalid route`);
+        if (!VALID_INFUSION_MODES_RX.has(tpl.infusion_mode)) {
+          errors.push(`${did}.${dr.drug_name_es}: V5 invalid infusion_mode '${tpl.infusion_mode}'`);
+        }
+        if (!VALID_THERAPY_STATUS_RX.has(tpl.therapy_status)) {
+          errors.push(`${did}.${dr.drug_name_es}: V5 invalid therapy_status '${tpl.therapy_status}'`);
+        }
+        if (typeof tpl.indication_criticality !== "number" || tpl.indication_criticality < 0 || tpl.indication_criticality > 100) {
+          errors.push(`${did}.${dr.drug_name_es}: V5 indication_criticality out of [0,100]`);
+        }
+        if (dr.posology?.route && dr.posology.route !== tpl.route) {
+          errors.push(`${did}.${dr.drug_name_es}: V5 posology.route '${dr.posology.route}' != template.route '${tpl.route}'`);
+        }
         if (link.link_status === "linked_verified") {
           const rxId = link.pascal_rx_drug_id;
           if (!rxId || !validRxIds.has(rxId)) {
@@ -191,13 +302,19 @@ export function validateDiseaseEntryV2(
   }
 
   for (const crit of disease.diagnostic_criteria ?? []) {
-    if (crit.source_guideline_ref && !guidelinesMap[crit.source_guideline_ref]) {
-      errors.push(`${did}.criteria.${crit.id}: unknown source_guideline_ref '${crit.source_guideline_ref}'`);
-    }
+    if (crit.source_guideline_ref) checkGuidelineRef(crit.source_guideline_ref, `${did}.criteria.${crit.id}`);
   }
   for (const gr of disease.drug_disease_guardrails ?? []) {
-    if (gr.guideline_ref && !guidelinesMap[gr.guideline_ref]) {
-      errors.push(`${did}.guardrail.${gr.id}: unknown guideline_ref '${gr.guideline_ref}'`);
+    if (gr.guideline_ref) checkGuidelineRef(gr.guideline_ref, `${did}.guardrail.${gr.id}`);
+  }
+
+  // V10: Editorial governance cryptographic seal verification
+  if (disease.editorial_governance?.clinical_payload_sha256) {
+    const expectedSha = computeClinicalPayloadSha256(disease);
+    if (disease.editorial_governance.clinical_payload_sha256 !== expectedSha) {
+      errors.push(
+        `${did}: V10 editorial_governance.clinical_payload_sha256 mismatch (stored=${disease.editorial_governance.clinical_payload_sha256} vs computed=${expectedSha})`,
+      );
     }
   }
 
@@ -208,10 +325,11 @@ export function validateCubeV2(cube: DiseaseCubeV2, pascalRxKb?: PascalRxKbSubse
   const errors: string[] = [];
   if (cube.schema_version !== SCHEMA_VERSION) errors.push(`schema_version mismatch: ${cube.schema_version}`);
   const gmap = cube.guidelines_registry?.guidelines ?? {};
+  const cmap = cube.citations_registry?.citations ?? null;
   const diseases = cube.diseases ?? {};
   for (const [did, entry] of Object.entries(diseases)) {
     if (entry.id !== did) errors.push(`key '${did}' != id '${entry.id}'`);
-    errors.push(...validateDiseaseEntryV2(entry, gmap, pascalRxKb));
+    errors.push(...validateDiseaseEntryV2(entry, gmap, pascalRxKb, cmap));
   }
   for (const [sid, syn] of Object.entries(cube.syndromes ?? {})) {
     for (const cid of syn.candidate_disease_ids) {
@@ -221,6 +339,11 @@ export function validateCubeV2(cube: DiseaseCubeV2, pascalRxKb?: PascalRxKbSubse
   const ec = cube.explorer_concepts;
   if (ec) {
     for (const sc of ec.shared_concepts ?? []) {
+      if (sc.semiology_layer === "objective_vitals" && sc.concept_id.startsWith("concept_")) {
+        if (!sc.hpo_id && !sc.snomed_ct) {
+          errors.push(`explorer_concepts.${sc.concept_id}: canonical vital missing hpo_id/snomed_ct`);
+        }
+      }
       for (const [did, targetId] of Object.entries(sc.disease_targets)) {
         const d = diseases[did];
         if (!d) {
@@ -236,6 +359,19 @@ export function validateCubeV2(cube: DiseaseCubeV2, pascalRxKb?: PascalRxKbSubse
           errors.push(`explorer_concepts.${sc.concept_id}: unknown target '${did}:${targetId}'`);
         }
       }
+    }
+    const impliesAdj = new Map<string, string[]>();
+    for (const edge of ec.concept_relations?.implies ?? []) {
+      if (!edge.from || !edge.to || edge.from === edge.to) {
+        errors.push(`explorer_concepts.concept_relations.implies: invalid edge ${edge.from}->${edge.to}`);
+        continue;
+      }
+      const list = impliesAdj.get(edge.from) ?? [];
+      list.push(edge.to);
+      impliesAdj.set(edge.from, list);
+    }
+    if (hasDirectedCycle(impliesAdj)) {
+      errors.push("explorer_concepts.concept_relations.implies: V3 cycle detected in concept implies DAG");
     }
     for (const b of ec.modality_bundles ?? []) {
       for (const [did, targetId] of Object.entries(b.disease_targets)) {

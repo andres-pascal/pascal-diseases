@@ -12,11 +12,14 @@ import {
   AXIS_CORRELATION_MAP,
   BASE_PROCEDURAL_CLU,
   CUBE_VERSION,
+  ENGINE_VERSION,
   GRADE_CAT_WEIGHT,
   GRADE_EPIST_ETA,
   KAPPA_LAMBDA_CLU,
   LOG_ODDS_CLAMP,
   PASCAL_BADGE_MAP,
+  PASCAL_RX_CONTRACT_VERSION,
+  SCHEMA_VERSION,
   SKJ_BETA_GOLD,
   SKJ_BETA_SEMIOLOGY,
   SKJ_BETA_TEST,
@@ -34,11 +37,14 @@ import type {
   ClinicalFinding,
   CluCutsSummary,
   CriteriaItemAnswer,
+  CutoffPolicySpec,
+  DeltaRuleSpec,
   DiagnosticDecisionEnum,
   DiagnosticReasonCodeV2,
   DifferentialEvaluationResponseV2,
   DiseaseCubeV2,
   DiseaseEntry,
+  DynamicDeltaObservation,
   EvidenceGrade,
   FindingObservationState,
   HypothesisEvaluationResponseV2,
@@ -132,6 +138,69 @@ function resolvePrior(
   return { pretest: { low: Number(iv.low), high: Number(iv.high) }, overrides };
 }
 
+function resolveCutoffPolicyStratum(
+  policy: CutoffPolicySpec,
+  strata: readonly TestStratumSpec[],
+  valNum: number,
+  setting?: CareSettingDx,
+  ageYears?: number | null,
+): TestStratumSpec | undefined {
+  if (policy.kind === "setting_age_strata") {
+    const roMap = policy.rule_out_by_setting ?? {};
+    const defaultRo = Number(roMap.emergency ?? 300.0);
+    const ruleOut = setting && roMap[setting] !== undefined ? Number(roMap[setting]) : defaultRo;
+    let ageCut = Number(policy.default_age_cutoff ?? 900.0);
+    if (ageYears !== undefined && ageYears !== null) {
+      for (const band of policy.age_bands ?? []) {
+        if (band.max_age_exclusive === null || band.max_age_exclusive === undefined || ageYears < band.max_age_exclusive) {
+          ageCut = Number(band.cutoff);
+          break;
+        }
+      }
+    }
+    const highCut = Number(policy.high_cutoff ?? 5000.0);
+    const sids = policy.stratum_ids;
+    const sidTarget =
+      valNum < ruleOut
+        ? sids.below_rule_out
+        : valNum < ageCut
+          ? sids.gray_zone
+          : valNum < highCut
+            ? sids.above_age_cutoff
+            : sids.very_high;
+    return strata.find((s) => s.stratum_id === sidTarget) ?? strata[strata.length - 1];
+  }
+  if (policy.kind === "age_linear_floor") {
+    const floor = Number(policy.floor);
+    const slope = Number(policy.slope_per_year);
+    const minAge = Number(policy.min_age_for_linear ?? 50.0);
+    const effCut = ageYears !== undefined && ageYears !== null && ageYears >= minAge ? Math.max(floor, ageYears * slope) : floor;
+    const highCut = policy.high_cutoff;
+    const sids = policy.stratum_ids;
+    const sidTarget =
+      valNum < effCut
+        ? sids.below_cutoff
+        : highCut !== undefined && highCut !== null && valNum >= highCut
+          ? (sids.very_high ?? sids.above_cutoff)
+          : sids.above_cutoff;
+    return strata.find((s) => s.stratum_id === sidTarget) ?? strata[strata.length - 1];
+  }
+  return undefined;
+}
+
+function matchDeltaRule(rule: DeltaRuleSpec, t0: number, t1: number | null, absDelta: number | null): boolean {
+  if (rule.require_t1 && t1 === null) return false;
+  if (rule.lt_t0 !== undefined && !(t0 < rule.lt_t0)) return false;
+  if (rule.max_t0 !== undefined && !(t0 <= rule.max_t0)) return false;
+  if (rule.min_t0 !== undefined && !(t0 >= rule.min_t0)) return false;
+  if (rule.gt_t0 !== undefined && !(t0 > rule.gt_t0)) return false;
+  if (rule.lt_abs_delta !== undefined && (absDelta === null || !(absDelta < rule.lt_abs_delta))) return false;
+  if (rule.max_abs_delta !== undefined && (absDelta === null || !(absDelta <= rule.max_abs_delta))) return false;
+  if (rule.min_abs_delta !== undefined && (absDelta === null || !(absDelta >= rule.min_abs_delta))) return false;
+  if (rule.gt_abs_delta !== undefined && (absDelta === null || !(absDelta > rule.gt_abs_delta))) return false;
+  return true;
+}
+
 function resolveTestObservation(
   test: HypothesisTestSpec,
   rawVal: TestResultInput | null | undefined,
@@ -150,29 +219,33 @@ function resolveTestObservation(
   let matchedStratum: TestStratumSpec | undefined;
   let isNegBranch = false;
 
-  if ((mode === "ordinal_strata" || mode === "continuous_cutoffs") && test.strata && test.strata.length > 0) {
+  if (
+    (mode === "ordinal_strata" || mode === "continuous_cutoffs" || mode === "dynamic_delta") &&
+    test.strata &&
+    test.strata.length > 0
+  ) {
     const strata = test.strata;
-    if (typeof rawVal === "number") {
-      if (test.id === "nt_probnp" && (setting === "outpatient" || (ageYears !== undefined && ageYears !== null))) {
-        const ruleOut = setting === "outpatient" ? 125.0 : 300.0;
-        const ageCut =
-          ageYears !== undefined && ageYears !== null
-            ? ageYears < 50.0
-              ? 450.0
-              : ageYears > 75.0
-                ? 1800.0
-                : 900.0
-            : 900.0;
-        const sidTarget =
-          rawVal < ruleOut
-            ? "lt_300"
-            : rawVal < ageCut
-              ? "300_to_age_cutoff"
-              : rawVal < 5000.0
-                ? "age_cutoff_to_5000"
-                : "gt_5000";
-        matchedStratum = strata.find((s) => s.stratum_id === sidTarget) ?? strata[strata.length - 1];
-      } else {
+    if (mode === "dynamic_delta" && typeof rawVal === "object" && rawVal !== null) {
+      const obs = rawVal as DynamicDeltaObservation;
+      if (obs.t0 === undefined || obs.t0 === null) {
+        return { lrIv: null, eSpec: 0.0, stateLabel: "indeterminate", overrides };
+      }
+      const t0 = Number(obs.t0);
+      const t1 = obs.t1 !== undefined && obs.t1 !== null ? Number(obs.t1) : null;
+      const absDelta = t1 !== null ? Math.abs(t1 - t0) : null;
+      const matchedRule = (test.delta_rules ?? []).find((r) => matchDeltaRule(r, t0, t1, absDelta));
+      if (!matchedRule) {
+        return { lrIv: null, eSpec: 0.0, stateLabel: "indeterminate", overrides };
+      }
+      matchedStratum = strata.find((s) => s.stratum_id === matchedRule.stratum_id);
+      if (!matchedStratum) throw new Error(`Unknown delta stratum '${matchedRule.stratum_id}' for test '${test.id}'`);
+      const t1Str = t1 !== null ? `,t1=${obs.t1}` : "";
+      stateLabel = `${matchedStratum.stratum_id}(t0=${obs.t0}${t1Str})`;
+    } else if (typeof rawVal === "number") {
+      if (test.cutoff_policy) {
+        matchedStratum = resolveCutoffPolicyStratum(test.cutoff_policy, strata, rawVal, setting, ageYears);
+      }
+      if (!matchedStratum) {
         for (let idx = 0; idx < strata.length; idx++) {
           const st = strata[idx];
           const inLo = st.numeric_min === undefined || st.numeric_min === null || rawVal >= st.numeric_min;
@@ -202,7 +275,7 @@ function resolveTestObservation(
       stateLabel = matchedStratum.stratum_id;
     } else {
       matchedStratum = strata.find((s) => s.stratum_id === rawVal);
-      if (!matchedStratum) throw new Error(`Unknown stratum '${rawVal}' for test '${test.id}'`);
+      if (!matchedStratum) throw new Error(`Unknown stratum '${String(rawVal)}' for test '${test.id}'`);
       stateLabel = matchedStratum.stratum_id;
     }
     lrIv = { low: Number(matchedStratum.sslr.low), high: Number(matchedStratum.sslr.high) };
@@ -622,7 +695,9 @@ function extractTestChannels(
 
   if (
     isTest &&
-    (tItem!.result_mode === "ordinal_strata" || tItem!.result_mode === "continuous_cutoffs") &&
+    (tItem!.result_mode === "ordinal_strata" ||
+      tItem!.result_mode === "continuous_cutoffs" ||
+      tItem!.result_mode === "dynamic_delta") &&
     tItem!.strata &&
     tItem!.strata.length > 0
   ) {
@@ -633,13 +708,28 @@ function extractTestChannels(
       const p0 = Number(st.p_given_no_disease);
       let lo = Number(st.sslr.low);
       let hi = Number(st.sslr.high);
-      for (const ov of st.spectrum_overrides ?? []) {
-        if (modifierMatches(modifiers, ov) && ov.override_lr_neg) {
+      const rNom = p1 / Math.max(1e-9, p0);
+      const isNegSt = hi < 1.0 || rNom < 1.0;
+      const ovList: SpectrumOverrideSpec[] = [
+        ...(st.spectrum_overrides ?? []),
+        ...(tItem!.spectrum_overrides ?? []),
+      ];
+      for (const ov of ovList) {
+        if (!modifierMatches(modifiers, ov)) continue;
+        if (isNegSt && ov.override_lr_neg) {
           lo = Number(ov.override_lr_neg.low);
           hi = Number(ov.override_lr_neg.high);
+        } else if (!isNegSt && ov.override_lr_pos) {
+          lo = Number(ov.override_lr_pos.low);
+          hi = Number(ov.override_lr_pos.high);
+        } else if (ov.kappa_reliability !== undefined) {
+          const kp = Number(ov.kappa_reliability);
+          const muS = 0.5 * (Math.log(lo) + Math.log(hi)) * kp;
+          const sdS = 0.5 * (Math.log(hi) - Math.log(lo)) * kp;
+          lo = Math.exp(muS - sdS);
+          hi = Math.exp(muS + sdS);
         }
       }
-      const rNom = p1 / Math.max(1e-9, p0);
       let rPess: number;
       let rOpt: number;
       if (rNom >= 1.0) {
@@ -999,6 +1089,8 @@ export interface EvaluateHypothesisV2Options {
   readonly informantReliability?: InformantReliability;
   readonly abcdeCritical?: boolean;
   readonly extraEvidenceItems?: readonly ExtraEvidenceItem[];
+  readonly skipVoi?: boolean;
+  readonly skipAudit?: boolean;
 }
 
 export function evaluateHypothesisV2(
@@ -1048,6 +1140,7 @@ export function evaluateHypothesisV2(
     posterior = { low: Math.max(posterior.low, 0.95), high: Math.max(posterior.high, 0.99) };
   }
 
+  const testsById = new Map((disease.hypothesis_validation_tests ?? []).map((t) => [t.id, t]));
   const doneTests = new Set(
     Object.entries(testResults)
       .filter(([, v]) => v !== "not_done" && v !== "unknown" && v !== "indeterminate" && v !== null && v !== undefined)
@@ -1058,10 +1151,17 @@ export function evaluateHypothesisV2(
       .filter(([, v]) => v === "present" || v === "absent")
       .map(([k]) => k),
   );
+  const subsumedByDone = new Set<string>();
+  for (const tid of doneTests) {
+    for (const sid of testsById.get(tid)?.subsumes_ids ?? []) {
+      subsumedByDone.add(sid);
+    }
+  }
 
   const availTests = (disease.hypothesis_validation_tests ?? []).filter(
     (t) =>
       !doneTests.has(t.id) &&
+      !subsumedByDone.has(t.id) &&
       t.care_settings.includes(setting) &&
       !(t.lr_pos.high <= 1.0001 && t.lr_neg.low >= 0.9999),
   );
@@ -1195,48 +1295,52 @@ export function evaluateHypothesisV2(
   const treatingNow = decision === "RULED_IN_TREAT" || decision === "EMPIRIC_TREAT_AND_TEST";
 
   const nextTestsRaw: InternalVoiRec[] = [];
-  for (const t of availTests) {
-    const v1 = computeCandidateVoi1Step(posterior, treatingNow, t, "test", hc.axis_state, modifiers, stakes);
-    if (v1) nextTestsRaw.push(v1);
-  }
-
-  if (nextTestsRaw.length >= 2) {
-    for (const v1 of nextTestsRaw) {
-      const tid = v1.id;
-      const hcPos = runHcclr(disease, setting, { ...testResults, [tid]: "positive" }, options.findingResults, modifiers, options.pretestOverride, hcExtra);
-      const hcNeg = runHcclr(disease, setting, { ...testResults, [tid]: "negative" }, options.findingResults, modifiers, options.pretestOverride, hcExtra);
-      let bestAfterPos = 0.0;
-      let bestAfterNeg = 0.0;
-      for (const other of availTests) {
-        if (other.id === tid) continue;
-        const vp = computeCandidateVoi1Step(hcPos.posterior_probability, treatingNow, other, "test", hcPos.axis_state, modifiers, stakes);
-        const vn = computeCandidateVoi1Step(hcNeg.posterior_probability, treatingNow, other, "test", hcNeg.axis_state, modifiers, stakes);
-        if (vp && vp.enbs_1step_clu > bestAfterPos) bestAfterPos = vp.enbs_1step_clu;
-        if (vn && vn.enbs_1step_clu > bestAfterNeg) bestAfterNeg = vn.enbs_1step_clu;
-      }
-      const qPos = v1.predicted_p_pos;
-      v1.enbs_2step_clu = v1.enbs_1step_clu + qPos * bestAfterPos + (1.0 - qPos) * bestAfterNeg;
-    }
-  }
-
-  nextTestsRaw.sort((a, b) => {
-    if (b.enbs_2step_clu !== a.enbs_2step_clu) return b.enbs_2step_clu - a.enbs_2step_clu;
-    if (b.enbs_1step_clu !== a.enbs_1step_clu) return b.enbs_1step_clu - a.enbs_1step_clu;
-    return cmpAscii(a.id, b.id);
-  });
-
   const nextFindingsRaw: InternalVoiRec[] = [];
-  for (const f of disease.signs_and_symptoms ?? []) {
-    if (doneFindings.has(f.id)) continue;
-    const v1 = computeCandidateVoi1Step(posterior, treatingNow, f, "finding", hc.axis_state, modifiers, stakes);
-    if (v1) nextFindingsRaw.push(v1);
-  }
-  nextFindingsRaw.sort((a, b) => {
-    if (b.enbs_1step_clu !== a.enbs_1step_clu) return b.enbs_1step_clu - a.enbs_1step_clu;
-    return cmpAscii(a.id, b.id);
-  });
+  if (!options.skipVoi) {
+    for (const t of availTests) {
+      const v1 = computeCandidateVoi1Step(posterior, treatingNow, t, "test", hc.axis_state, modifiers, stakes);
+      if (v1) nextTestsRaw.push(v1);
+    }
 
-  const anchorTid = best.test_id ?? (nextTestsRaw.length > 0 ? nextTestsRaw[0].id : null);
+    if (nextTestsRaw.length >= 2) {
+      for (const v1 of nextTestsRaw) {
+        const tid = v1.id;
+        const hcPos = runHcclr(disease, setting, { ...testResults, [tid]: "positive" }, options.findingResults, modifiers, options.pretestOverride, hcExtra);
+        const hcNeg = runHcclr(disease, setting, { ...testResults, [tid]: "negative" }, options.findingResults, modifiers, options.pretestOverride, hcExtra);
+        let bestAfterPos = 0.0;
+        let bestAfterNeg = 0.0;
+        for (const other of availTests) {
+          if (other.id === tid) continue;
+          const vp = computeCandidateVoi1Step(hcPos.posterior_probability, treatingNow, other, "test", hcPos.axis_state, modifiers, stakes);
+          const vn = computeCandidateVoi1Step(hcNeg.posterior_probability, treatingNow, other, "test", hcNeg.axis_state, modifiers, stakes);
+          if (vp && vp.enbs_1step_clu > bestAfterPos) bestAfterPos = vp.enbs_1step_clu;
+          if (vn && vn.enbs_1step_clu > bestAfterNeg) bestAfterNeg = vn.enbs_1step_clu;
+        }
+        const qPos = v1.predicted_p_pos;
+        v1.enbs_2step_clu = v1.enbs_1step_clu + qPos * bestAfterPos + (1.0 - qPos) * bestAfterNeg;
+      }
+    }
+
+    nextTestsRaw.sort((a, b) => {
+      if (b.enbs_2step_clu !== a.enbs_2step_clu) return b.enbs_2step_clu - a.enbs_2step_clu;
+      if (b.enbs_1step_clu !== a.enbs_1step_clu) return b.enbs_1step_clu - a.enbs_1step_clu;
+      return cmpAscii(a.id, b.id);
+    });
+
+    for (const f of disease.signs_and_symptoms ?? []) {
+      if (doneFindings.has(f.id) || subsumedByDone.has(f.id)) continue;
+      const v1 = computeCandidateVoi1Step(posterior, treatingNow, f, "finding", hc.axis_state, modifiers, stakes);
+      if (v1) nextFindingsRaw.push(v1);
+    }
+    nextFindingsRaw.sort((a, b) => {
+      if (b.enbs_1step_clu !== a.enbs_1step_clu) return b.enbs_1step_clu - a.enbs_1step_clu;
+      return cmpAscii(a.id, b.id);
+    });
+  }
+
+  const anchorTid =
+    best.test_id ??
+    (nextTestsRaw.length > 0 ? nextTestsRaw[0].id : options.skipVoi && availTests.length > 0 ? availTests[0].id : null);
   let cluCuts: CluCutsSummary;
   if (anchorTid && testChannelCache.has(anchorTid)) {
     const [seP, spP, seO, spO, lTest, tauH] = testChannelCache.get(anchorTid)!;
@@ -1311,25 +1415,33 @@ export function evaluateHypothesisV2(
 
   const actionEvalsClean: ActionEvaluationV2[] = actionSpecs.map(({ _vertices: _, ...rest }) => rest);
 
-  const audit = computeAuditEnvelope(
-    {
-      kind: "hypothesis_v2",
-      disease_id: disease.id,
-      setting,
-      decision,
-      reason: reasonCode,
-      badge: pascalBadge.level_id,
-      p_lo: fmt6(posterior.low),
-      p_mid: fmt6(hc.posterior_mid),
-      p_hi: fmt6(posterior.high),
-      t_test: fmt6(cluCuts.t_test),
-      t_emp: cluCuts.t_emp !== null ? fmt6(cluCuts.t_emp) : "null",
-      t_conf: fmt6(cluCuts.t_conf),
-      top_test: nextTestsRaw.length > 0 ? nextTestsRaw[0].id : "none",
-      top_enbs2: nextTestsRaw.length > 0 ? fmt6(nextTestsRaw[0].enbs_2step_clu) : "0.000000",
-    },
-    options.cubeVersion ?? CUBE_VERSION,
-  );
+  const audit = options.skipAudit
+    ? {
+        engine_version: ENGINE_VERSION,
+        cube_version: options.cubeVersion ?? CUBE_VERSION,
+        schema_version: SCHEMA_VERSION,
+        pascal_rx_contract_version: PASCAL_RX_CONTRACT_VERSION,
+        output_sha256_prefix: "skipped_stage1",
+      }
+    : computeAuditEnvelope(
+        {
+          kind: "hypothesis_v2",
+          disease_id: disease.id,
+          setting,
+          decision,
+          reason: reasonCode,
+          badge: pascalBadge.level_id,
+          p_lo: fmt6(posterior.low),
+          p_mid: fmt6(hc.posterior_mid),
+          p_hi: fmt6(posterior.high),
+          t_test: fmt6(cluCuts.t_test),
+          t_emp: cluCuts.t_emp !== null ? fmt6(cluCuts.t_emp) : "null",
+          t_conf: fmt6(cluCuts.t_conf),
+          top_test: nextTestsRaw.length > 0 ? nextTestsRaw[0].id : "none",
+          top_enbs2: nextTestsRaw.length > 0 ? fmt6(nextTestsRaw[0].enbs_2step_clu) : "0.000000",
+        },
+        options.cubeVersion ?? CUBE_VERSION,
+      );
 
   const activeRfSet = new Set(activeRedFlags);
   const statFiltered = (disease.mandatory_stat_actions ?? []).filter(
