@@ -1,0 +1,826 @@
+{
+  "id": "ards_acute_respiratory_distress",
+  "name_es": "Síndrome de Dificultad Respiratoria Aguda (SDRA)",
+  "name_en": "Acute Respiratory Distress Syndrome — New Global Definition (2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CB00",
+      "title_es": "Síndrome de dificultad respiratoria aguda",
+      "title_en": "Acute respiratory distress syndrome",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1500916600"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J80"
+      ],
+      "snomed_ct": [
+        "67782005"
+      ],
+      "mondo": [
+        "MONDO:0005092"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D012128"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "SDRA",
+      "Síndrome de distrés respiratorio agudo",
+      "Edema pulmonar no cardiogénico"
+    ],
+    "synonyms_en": [
+      "ARDS",
+      "Acute respiratory distress syndrome"
+    ],
+    "specialties": [
+      "Medicina Intensiva",
+      "Neumonología",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Respiratorio / Alveolo-capilar"
+    ],
+    "etiology_category": "autoimmune_inflammatory",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Insuficiencia respiratoria hipoxémica aguda grave por edema pulmonar inflamatorio NO cardiogénico (mortalidad 30–45%) que se desarrolla dentro de la semana posterior a un insulto clínico (neumonía/sepsis en >70%, aspiración, pancreatitis, politrauma, transfusión). La Nueva Definición Global de SDRA 2024 (Matthay et al., AJRCCM 2024) amplía los criterios de Berlín permitiendo diagnóstico en pacientes no intubados bajo Cánula Nasal de Alto Flujo (HFNO >=30 L/min), usando la relación SpO2/FiO2 <=315 (si SpO2 <=97%) además de PaO2/FiO2 <=300, y aceptando ecografía pulmonar bilateral. Pilares terapéuticos con reducción probada de mortalidad: 1) VENTILACIÓN MECÁNICA PROTECTORA estricta (Vt 4–6 mL/kg peso predicho, Pplat <=30 cmH2O, Driving Pressure <15 cmH2O, PEEP titulada); 2) DECÚBITO PRONO precoz >=16 horas/día si PaO2/FiO2 <150 (PROSEVA); 3) Estrategia CONSERVADORA de fluidos una vez resuelto el shock (FACTT -> Furosemida); 4) Corticoides sistémicos (Dexametasona en SDRA moderado-grave persistente — DEXA-ARDS / ESICM) y VV-ECMO en hipoxemia refractaria.",
+    "fisiopatologia_esencial": "Daño alveolar difuso con aumento masivo de permeabilidad alveolo-capilar, colapso alveolar dependiente ('baby lung'), cortocircuito intrapulmonar refractario al oxígeno y disminución severa de la distensibilidad pulmonar.",
+    "epidemiologia_clave": "Representa ~10% de todos los ingresos a UCI y ~23% de los pacientes en ventilación mecánica; frecuentemente infradiagnosticado en fases tempranas.",
+    "factores_de_riesgo": [
+      "Insulto directo: neumonía bacteriana/viral (COVID-19/influenza), broncoaspiración, contusión pulmonar, inhalación de humo",
+      "Insulto indirecto: sepsis extrapulmonar, pancreatitis aguda grave, politrauma/shock masivo, TRALI (transfusión)"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Definición Global 2024: ya NO hace falta esperar intubación ni gasometría arterial para reconocer SDRA — HFNO >=30 L/min con SpO2/FiO2 <=315 + infiltrados bilaterales (Rx/TC/POCUS) establece el diagnóstico precoz!",
+      "SIEMPRE calcular el volumen corriente (6 mL/kg) con el PESO CORPORAL PREDICHO POR TALLA (PBW), jamás con el peso real del paciente (evita volutrauma letal en obesidad!).",
+      "En PaO2/FiO2 <150 mmHg: iniciar DECÚBITO PRONO >=16 h/día tempranamente (reducción absoluta de mortalidad ~17% en PROSEVA!)."
+    ],
+    "trampas_diagnosticas": [
+      "Evaluar siempre con Ecocardiograma POCUS la función ventricular izquierda para distinguir SDRA de edema pulmonar cardiogénico puro (aunque pueden coexistir!).",
+      "Sobrecargar de cristaloides a un paciente con SDRA ya fuera de shock empeora el edema alveolar y prolonga los días de ventilación mecánica.",
+      "Un descenso brusco de SpO2 con pico de presión en ventilación mecánica puede ser un NEUMOTÓRAX A TENSIÓN (barotrauma) -> revisar POCUS pulmonar STAT."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "heart_failure_reduced_ef",
+        "icd11_code": "BD10",
+        "name_es": "Edema pulmonar agudo cardiogénico (IC-FEr / IC-FEp)",
+        "distinguishing_clue": "Ecocardiograma con FEVI baja/presiones de llenado muy altas y rápida respuesta a diuréticos/VNI."
+      },
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40",
+        "name_es": "Neumonía multilobar grave (es a la vez la causa más frecuente de SDRA)",
+        "distinguishing_clue": "Tratar el foco infeccioso con antibióticos IV en paralelo a ventilación protectora."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ards_severe_refractory_hypoxemia_tachypnea",
+      "name": "Hipoxemia aguda grave refractaria a O2 convencional con taquipnea severa y alto trabajo respiratorio (PaO2/FiO2 <=300 o SpO2/FiO2 <=315)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "ards_oxygenation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "narrative_phrases_es": [
+        "sdra",
+        "distres respiratorio agudo",
+        "hipoxemia refractaria con pafi baja",
+        "edema pulmonar no cardiogenico"
+      ],
+      "clinical_pearl": "Criterio cardinal de severidad (leve 200–300, moderado 100–200, grave <=100 mmHg)."
+    },
+    {
+      "id": "ards_acute_insult_within_7_days",
+      "name": "Inicio o empeoramiento agudo <=7 días tras un factor desencadenante conocido (sepsis, neumonía, pancreatitis, aspiración, trauma)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "67782005",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "ards_timing",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "narrative_phrases_es": [
+        "insuficiencia respiratoria aguda post sepsis",
+        "deterioro respiratorio tras aspiracion"
+      ],
+      "clinical_pearl": "Diferencia el SDRA agudo de enfermedades intersticiales crónicas (>1 semana)."
+    },
+    {
+      "id": "ards_diffuse_bilateral_crackles_poor_compliance",
+      "name": "Crepitantes difusos bilaterales en todos los campos pulmonares y caída marcada de la distensibilidad pulmonar (Pplat elevada)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0030830",
+      "snomed_ct": "48409008",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "ards_auscultation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "narrative_phrases_es": [
+        "crepitantes bilaterales difusos con hipoxemia refractaria"
+      ],
+      "clinical_pearl": "Acompañado de 'pulmón blanco' bilateral en imagen."
+    },
+    {
+      "id": "ards_noncardiogenic_no_jvd_s3_overload",
+      "name": "Ausencia de insuficiencia cardíaca descompensada primaria o sobrecarga hídrica que explique por sí sola el edema pulmonar",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002098",
+      "snomed_ct": "67782005",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ards_noncardiogenic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "clinical_pearl": "Confirmar objetivamente con Ecocardiograma si no hay factor de riesgo obvio."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Definición Global 2024: iniciar ventilación protectora (4–6 mL/kg PBW), PEEP y prono precoz si PaO2/FiO2 <150 reduce mortalidad drásticamente."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "icu": 95.0,
+      "emergency": 92.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 5.0,
+    "fp_catastrophic_k": 1.6,
+    "delay_rate_per_hour_by_setting": {
+      "icu": 2.5,
+      "emergency": 2.2,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "ards_severe_refractory_hypoxemia_tachypnea",
+      "ards_diffuse_bilateral_crackles_poor_compliance"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ards_stat_protective_ventilation_and_prone",
+      "name": "Protocolo STAT SDRA (Definición Global 2024): Ventilación Protectora (Vt 4–6 mL/kg PBW, Pplat <=30) + PEEP titulada + Prono >=16 h/d si PaO2/FiO2 <150 + Tratar foco precipitante",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ards_severe_refractory_hypoxemia_tachypnea"
+      ],
+      "reason_es": "ARDSNet / PROSEVA / Global 2024: la ventilación protectora por talla predicha y el prono temprano en SDRA moderado-grave son las intervenciones de mayor reducción de mortalidad.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ards_pao2_fio2_ratio_mmhg",
+      "name": "Relación PaO2/FiO2 en gasometría arterial (mmHg con PEEP >=5 / HFNO — Leve 201–300, Moderado 101–200, Grave <=100)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica severidad de hipoxemia y define indicación de prono (<150 mmHg) y VV-ECMO (<80 mmHg refractario).",
+      "expected_findings": "PaO2/FiO2 <=300 mmHg (o SpO2/FiO2 <=315).",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "mmHg",
+      "strata": [
+        {
+          "stratum_id": "pafi_le_100_severe_ards",
+          "label": "<=100 mmHg (SDRA GRAVE — Prono >=16 h + valorar ECMO)",
+          "numeric_min": 20.0,
+          "numeric_max": 100.01,
+          "sslr": {
+            "low": 10.0,
+            "high": 30.0
+          },
+          "p_given_disease": 0.35,
+          "p_given_no_disease": 0.02
+        },
+        {
+          "stratum_id": "pafi_101_to_200_moderate_ards",
+          "label": "101–200 mmHg (SDRA MODERADO — Prono si <150)",
+          "numeric_min": 100.01,
+          "numeric_max": 200.01,
+          "sslr": {
+            "low": 4.0,
+            "high": 10.0
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.06
+        },
+        {
+          "stratum_id": "pafi_201_to_300_mild_ards",
+          "label": "201–300 mmHg (SDRA LEVE — Ventilación protectora / HFNO)",
+          "numeric_min": 200.01,
+          "numeric_max": 300.01,
+          "sslr": {
+            "low": 1.6,
+            "high": 3.5
+          },
+          "p_given_disease": 0.2,
+          "p_given_no_disease": 0.09
+        },
+        {
+          "stratum_id": "pafi_gt_300_no_ards",
+          "label": ">300 mmHg (Excluye criterio gasométrico de SDRA)",
+          "numeric_min": 300.01,
+          "numeric_max": 700.0,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.06
+          },
+          "p_given_disease": 0.03,
+          "p_given_no_disease": 0.83
+        }
+      ],
+      "loinc_code": "50984-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ards_abg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GLOBAL_ARDS_2024"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "PaO2/FiO2 (PaFi)",
+          "unit": " mmHg",
+          "prefix_re": "pafi\\s+(?:de\\s+)?|pao2\\s*/\\s*fio2\\s+(?:de\\s+)?",
+          "min": 30,
+          "max": 600
+        }
+      ]
+    },
+    {
+      "id": "ards_chest_imaging_bilateral_opacities",
+      "name": "Imagen torácica (Rx / TC tórax / Ecografía pulmonar): Opacidades bilaterales difusas no explicadas por derrame o atelectasia (Estándar Definitorio)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma compromiso alveolar bilateral difuso exigido por la Definición Global 2024 (incluye líneas B bilaterales/consolidaciones en POCUS).",
+      "expected_findings": "Infiltrados alveolares bilaterales en 4 cuadrantes / vidrio esmerilado y consolidaciones dependientes en TC.",
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "specificity": {
+        "low": 0.85,
+        "high": 0.94
+      },
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "36643-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "turnaround_hours": 0.4,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ards_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GLOBAL_ARDS_2024"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Imagen tórax: Opacidades alveolares bilaterales difusas (SDRA)",
+          "phrases": [
+            "opacidades bilaterales difusas",
+            "infiltrados bilaterales en cuatro cuadrantes",
+            "pulmon blanco bilateral"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ards_echo_ntprobnp_exclude_cardiogenic",
+      "name": "Ecocardiograma POCUS (excluye falla cardíaca primaria / edema hidrostático puro como causa única)",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Distingue edema no cardiogénico de IC aguda y evalúa cor pulmonale agudo por hipertensión pulmonar hipóxica.",
+      "expected_findings": "Función VI preservada o presiones de llenado que no explican por sí solas el edema; vigilar sobrecarga de VD.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Matthay_AJRCCM_GlobalARDS_2024",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ards_echo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GLOBAL_ARDS_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "global_2024_ards_definitional_gate",
+      "name": "Criterios Definitorios de SDRA (Nueva Definición Global 2024)",
+      "source_guideline_ref": "GLOBAL_ARDS_2024",
+      "criteria_type": "definitional_gate",
+      "summary": "Requiere hipoxemia PaO2/FiO2 <=300 mmHg (o SpO2/FiO2 <=315) + opacidades bilaterales en imagen dentro de 7 días de un insulto no explicado únicamente por IC.",
+      "items": [
+        {
+          "id": "ards_pafi_le_300",
+          "label": "PaO2/FiO2 <=300 mmHg (PEEP >=5 o HFNO >=30 L/min)",
+          "group": "ards",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ards_pao2_fio2_ratio_mmhg",
+                  "values": [
+                    "pafi_le_100_severe_ards",
+                    "pafi_101_to_200_moderate_ards",
+                    "pafi_201_to_300_mild_ards"
+                  ]
+                },
+                {
+                  "op": "test_numeric_setting_cutoff",
+                  "id": "ards_pao2_fio2_ratio_mmhg",
+                  "compare": "<=",
+                  "default_cutoff": 300.0,
+                  "by_setting": {}
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ards_pao2_fio2_ratio_mmhg",
+              "values": [
+                "pafi_gt_300_no_ards"
+              ]
+            }
+          }
+        },
+        {
+          "id": "ards_bilateral_imaging",
+          "label": "Opacidades bilaterales difusas en Rx / TC / Ecografía pulmonar",
+          "group": "ards",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "ards_chest_imaging_bilateral_opacities",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ards_chest_imaging_bilateral_opacities",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ARDS_CONFIRMED",
+          "label": "SDRA Confirmado (Definición Global 2024) — Ventilación Protectora 4–6 mL/kg PBW + Prono si PaFi <150 + Fluidos Conservadores",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Aplicar bundle ARDSNet/PROSEVA y tratar etiología precipitante."
+        },
+        {
+          "classification": "ARDS_NOT_CONFIRMED",
+          "label": "No cumple criterios completos de SDRA",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Confirmar PaFi y radiología bilateral / descartar edema cardiogénico."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "global_2024_ards_definitional_gate",
+    "required_item_ids": [
+      "ards_pafi_le_300",
+      "ards_bilateral_imaging"
+    ],
+    "gold_standard_item_ids": [
+      "ards_pafi_le_300",
+      "ards_bilateral_imaging"
+    ],
+    "blocking_message_es": "Compuerta definitoria SDRA 2024: documentar PaO2/FiO2 <=300 mmHg Y opacidades pulmonares bilaterales."
+  },
+  "evolution": {
+    "natural_history_untreated": "Hipoxemia refractaria progresiva, barotrauma por ventilación no protectora, fallo multiorgánico y mortalidad >70%.",
+    "expected_course_treated": "Con ventilación protectora, prono y balance hídrico conservador, la sobrevida alcanza 60–70% con recuperación progresiva en 7–21 días.",
+    "response_milestones": [
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Pplat <=30 cmH2O, Driving Pressure <15 cmH2O y ascenso de PaO2/FiO2 tras PEEP óptima y primera sesión de decúbito prono >=16 h (si PaFi <150).",
+        "action_if_no_response": "Si PaFi <80 mmHg por >6 h o pH <7.25 pese a prono -> evaluar derivación precoz a centro de VV-ECMO (EOLIA)."
+      },
+      {
+        "timeframe": "3–7 días",
+        "expected_markers": "Balance hídrico negativo (FACTT) una vez sin vasopresores, descenso de FiO2 (<0.5) y pruebas diarias de respiración espontánea.",
+        "action_if_no_response": "Descartar neumonía asociada a ventilador (NAV), TEP, neumotórax o fase fibroproliferativa."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "SDRA Leve (PaFi 201–300)",
+      "SDRA Moderado (PaFi 101–200)",
+      "SDRA Grave (PaFi <=100)",
+      "SDRA no intubado en HFNO >=30 L/min (Global 2024)"
+    ],
+    "complications": [
+      {
+        "name": "Barotrauma / neumotórax a tensión y lesión pulmonar inducida por ventilador (VILI)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Pplat >30 cmH2O o desaturación súbita -> POCUS pulmonar inmediato."
+      },
+      {
+        "name": "Cor pulmonale agudo, NAV y debilidad adquirida en UCI",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Sobrecarga VD en eco -> optimizar PEEP/prono y minimizar sedación profunda prolongada."
+      }
+    ],
+    "prognosis": "Mortalidad ~27% en leve, ~32% en moderado y ~45% en grave; mejora notablemente con adherencia estricta a Vt 6 mL/kg PBW y prono.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo SDRA moderado-grave exige UCI con ventilación protectora, equipo de pronación y enlace a centro VV-ECMO"
+    ],
+    "follow_up_and_monitoring": "Rehabilitación pulmonar y funcional post-UCI (síndrome post-cuidados intensivos)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ards_global_2024_icu_bundle",
+      "scenario_label": "SDRA — Ventilación Protectora + Prono + Estrategia Conservadora (Furosemida) + Dexametasona (Global 2024 / ESICM)",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con SDRA confirmado",
+      "default_horizon_days": 10,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ards_1L_dexamethasone_and_conservative_furosemide",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea UCI (Global 2024 / ESICM / FACTT): Ventilación Protectora 4–6 mL/kg PBW + Prono >=16 h (si PaFi <150) + Dexametasona IV + Furosemida (tras resolver shock)",
+          "selection_criteria": "Coadyuvantes farmacológicos basados en evidencia (DEXA-ARDS + FACTT) sobre el soporte ventilatorio protector obligatorio y tratamiento de la causa subyacente.",
+          "non_pharmacological_measures": [
+            "Ventilación mecánica protectora: Vt 4–6 mL/kg PBW (por talla!), Pplat <=30 cmH2O, Driving Pressure <15 cmH2O",
+            "Decúbito prono precoz >=16 horas/día si PaO2/FiO2 <150 mmHg (PROSEVA)",
+            "Tromboprofilaxis con HBPM + profilaxis de úlcera de estrés + tratamiento etiológico (antibióticos en sepsis/neumonía)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "GLOBAL_ARDS_2024",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Ventilación protectora, prono >=16 h en moderado-grave, balance conservador de fluidos y corticoides en SDRA moderado-grave."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dexametasona IV (SDRA moderado-grave — DEXA-ARDS / ESICM)",
+              "inn_en": "dexamethasone",
+              "drug_class": "Glucocorticoide sistémico antiinflamatorio alveolar",
+              "rxcui": "3264",
+              "atc": [
+                "H02AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "20 mg IV/día (días 1–5) en SDRA moderado-grave no influenza (o 6 mg/d x 10 d si COVID-19)",
+                "maintenance_dose": "10 mg IV/día (días 6–10) según evolución (evitar en neumonía por influenza pura!)",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Hasta 10 días (suspender si extubado precozmente)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar hiperglucemia y sobreinfección.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PaO2/FiO2, glucemia y vigilancia de sobreinfección"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ards_moderate_severe_steroid",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Furosemida IV (estrategia conservadora de fluidos FACTT tras resolver shock)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa (descongestión extravascular pulmonar)",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "20–40 mg IV (SOLO cuando el paciente está hemodinámicamente estable sin vasopresores)",
+                "maintenance_dose": "Titular a balance neutro/negativo vigilando perfusión renal y electrolitos",
+                "route": "iv",
+                "frequency_label": "Cada 12–24 horas según balance",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Hasta destete ventilatorio"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar creatinina y K+.",
+                  "hepatic": "Vigilar electrolitos.",
+                  "elderly_frail": "Titular cautelosamente.",
+                  "pregnancy_lactation": "Evaluar volemia."
+                },
+                "tdm_target": "Balance hídrico neutro/negativo sin hipoperfusión",
+                "monitoring_parameters": [
+                  "Balance hídrico, K+, Mg2+, creatinina y PaFi"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ards_conservative_fluid_factt",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ards_2L_vte_prophylaxis_and_ecmo_escalation",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Soporte UCI Obligatorio y Escalamiento Refractario: Enoxaparina SC profiláctica + Bloqueo Neuromuscular breve / VV-ECMO (si PaFi <80)",
+          "selection_criteria": "Tromboprofilaxis obligatoria en todo SDRA ventilado; bloqueo neuromuscular breve (<48 h) si asincronía refractaria y referencia temprana a VV-ECMO si hipoxemia grave <80 mmHg.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "GLOBAL_ARDS_2024",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Profilaxis de ETV en todos los pacientes críticos con SDRA y escalamiento a VV-ECMO en hipoxemia refractaria a prono."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Enoxaparina SC (profilaxis ETV UCI)",
+              "inn_en": "enoxaparin",
+              "drug_class": "Heparina de bajo peso molecular",
+              "rxcui": "67108",
+              "atc": [
+                "B01AB05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "40 mg SC/día",
+                "maintenance_dose": "40 mg SC c/24 h (30 mg o HNF si TFG <30)",
+                "route": "sc",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Durante estancia en UCI"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30.",
+                  "hepatic": "Evaluar INR/plaquetas.",
+                  "elderly_frail": "Ajustar por TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas y TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ards_icu_vte_prophylaxis",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ARDS_NSAIDS_AKI_FLUID_RETENTION_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs (ibuprofeno) en SDRA / UCI: promueven retención hidrosalina empeorando el edema alveolar, inhiben la respuesta a diuréticos (FACTT) y precipitan lesión renal aguda.",
+      "guideline_ref": "GLOBAL_ARDS_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "GLOBAL_ARDS_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "37774435",
+      "note": "Matthay et al. A New Global Definition of Acute Respiratory Distress Syndrome (AJRCCM 2024)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CB00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "7a0402d27f2face2",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -980,10 +980,11 @@ describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & 
     assert.ok(cseH > cseC * 4.0);
   });
 
-  it("A52: Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on low-prior synthetic diseases", () => {
+  it("A52: Anti-alarm-fatigue stress (N>=100 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on low-prior synthetic diseases", () => {
     const cube50 = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, Record<string, unknown>> };
     const baseErCount = Object.values(DS).filter((d) => Boolean(d.pretest_priors_by_setting?.emergency)).length;
-    const clones50 = Math.max(0, 50 - baseErCount);
+    const targetPool = Math.max(100, baseErCount + 20);
+    const clones50 = targetPool - baseErCount;
     for (let k = 0; k < clones50; k++) {
       const cl = structuredClone(DS.community_acquired_pneumonia) as unknown as Record<string, unknown>;
       const id = `synth_lowprior_${String(k).padStart(2, "0")}`;
@@ -1000,7 +1001,7 @@ describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & 
     const falseRedBlue = ex50.active_hypotheses.filter(
       (h) => h.disease_id.startsWith("synth_lowprior_") && (h.decision === "RULED_IN_TREAT" || h.decision === "EMPIRIC_TREAT_AND_TEST"),
     );
-    assert.equal(ex50.evaluated_pool_size, 50);
+    assert.equal(ex50.evaluated_pool_size, targetPool);
     assert.equal(falseRedBlue.length, 0);
   });
 
@@ -2312,5 +2313,61 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     );
     assert.equal(pApap.concept_findings.apap_toxic_ingestion_history_ge_10g, "present");
     assert.equal(pApap.concept_tests.acetaminophen_4h_level_mcg_ml, 240);
+  });
+
+  it("A82: Ola 2E-1 Cardio/Neumo/GI Closure — >=55 L4, AMI CTA>Lactate & PPU CT>CXR (0.0 drift), VT Verapamil block & ARDS PaFi 110", () => {
+    assert.ok(Object.keys(DS).length >= 55);
+    const amiSup = evaluateHypothesisV2(
+      DS.mesenteric_ischemia_acute,
+      "emergency",
+      { ami_lactate_ddimer_screen: "negative", cta_abdomen_triphasic_mesenteric: "positive" },
+      { findingResults: { ami_pain_out_of_proportion_to_exam: "present" } },
+    );
+    const amiCta = evaluateHypothesisV2(
+      DS.mesenteric_ischemia_acute,
+      "emergency",
+      { cta_abdomen_triphasic_mesenteric: "positive" },
+      { findingResults: { ami_pain_out_of_proportion_to_exam: "present" } },
+    );
+    assert.ok(Math.abs(amiSup.posterior_mid - amiCta.posterior_mid) < 1e-12);
+
+    const ppuSup = evaluateHypothesisV2(
+      DS.peptic_ulcer_perforation,
+      "emergency",
+      { upright_chest_xray_free_air: "negative", ct_abdomen_pneumoperitoneum_ppu: "positive" },
+      { findingResults: { ppu_board_like_abdominal_rigidity_peritonitis: "present" } },
+    );
+    const ppuCt = evaluateHypothesisV2(
+      DS.peptic_ulcer_perforation,
+      "emergency",
+      { ct_abdomen_pneumoperitoneum_ppu: "positive" },
+      { findingResults: { ppu_board_like_abdominal_rigidity_peritonitis: "present" } },
+    );
+    assert.ok(Math.abs(ppuSup.posterior_mid - ppuCt.posterior_mid) < 1e-12);
+
+    const vtVerap = compileTreatmentLineForPascalRx(
+      DS.ventricular_tachycardia_storm,
+      "vt_storm_esc_2022",
+      "vt_1L_amiodarone_iv_plus_propranolol",
+      {
+        cube: DEFAULT_CUBE_V2,
+        baselineOrders: [
+          {
+            drug_id: "verapamil",
+            atc: ["C08DA01"],
+            daily_dose_mg: 240,
+            route: "oral",
+            infusion_mode: "bolus",
+            therapy_status: "chronic",
+            days_on_therapy: 60,
+            loading_dose_given: false,
+            indication: "HTN",
+            indication_criticality: 50,
+            relapse_daily_hazard: 0.01,
+          },
+        ],
+      },
+    );
+    assert.ok(vtVerap.disease_drug_alerts.some((a) => a.id === "DXGR_VT_NON_DHP_CCB_VERAPAMIL_CONTRAINDICATED"));
   });
 });

@@ -1,0 +1,783 @@
+{
+  "id": "peptic_ulcer_perforation",
+  "name_es": "Úlcera Péptica Perforada / Perforación de Víscera Hueca",
+  "name_en": "Perforated Peptic Ulcer (WSES 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DA63",
+      "title_es": "Úlcera péptica perforada (duodenal DA63 / gástrica DA60)",
+      "title_en": "Perforated peptic ulcer (duodenal / gastric)",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1500916800"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K26.1",
+        "K25.1",
+        "K27.1"
+      ],
+      "snomed_ct": [
+        "51868009"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010438"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Úlcera péptica perforada",
+      "Perforación de víscera hueca",
+      "Neumoperitoneo por úlcera",
+      "Abdomen en tabla"
+    ],
+    "synonyms_en": [
+      "Perforated peptic ulcer",
+      "PPU",
+      "Hollow viscus perforation"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Emergentología",
+      "Gastroenterología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Digestivo / Peritoneo"
+    ],
+    "etiology_category": "traumatic_mechanical",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia quirúrgica clásica con mortalidad del 10–30% por perforación transmural de una úlcera duodenal o gástrica hacia la cavidad peritoneal libre (peritonitis química inmediata que evoluciona a peritonitis bacteriana/fúngica y shock séptico). Presentación semiológica de libro: DOLOR EPIGÁSTRICO SÚBITO 'EN PUÑALADA' (el paciente recuerda el minuto exacto de inicio!) seguido de ABDOMEN EN TABLA (rigidez involuntaria difusa y silencio auscultatorio). Guía WSES 2020: la TC abdominal detecta neumoperitoneo y líquido libre con sensibilidad >95% (supera a la radiografía de tórax en bipedestación que falla en ~20–25% de los casos!). Manejo STAT: 1) Reanimación + SNG + Omeprazol IV (IBP) + Antibióticos IV amplio espectro (Piperacilina-Tazobactam o Meropenem si shock/perforación >24 h); 2) REPARACIÓN QUIRÚRGICA URGENTE (cierre primario + parche de epiplón de Graham laparoscópico o abierto); 3) Erradicación ulterior de Helicobacter pylori y PROHIBICIÓN definitiva de AINEs!",
+    "fisiopatologia_esencial": "La exposición crónica a AINEs/aspirina (inhibición COX-1), Helicobacter pylori o tabaquismo/corticoides horada la pared gastroduodenal derramando ácido gástrico, bilis y contenido entérico al peritoneo libre.",
+    "epidemiologia_clave": "Aunque el uso de IBP redujo la cirugía electiva por úlcera, la perforación sigue siendo la principal causa de muerte por enfermedad ulcerosa péptica (especialmente en mayores >65 años que toman AINEs).",
+    "factores_de_riesgo": [
+      "Uso de AINEs (ibuprofeno, diclofenac, ketorolaco, naproxeno) o aspirina, especialmente combinados con corticoides o anticoagulantes",
+      "Infección por Helicobacter pylori, tabaquismo intenso, alcoholismo o estrés crítico (úlceras de Curling/Cushing)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "WSES 2020 (1A): una Radiografía de tórax en pie SIN aire subdiafragmático NO descarta perforación (sensibilidad solo ~70–80%) -> solicitar TC abdominal si persiste sospecha!",
+      "Score de Boey (shock al ingreso + demora >24 h + comorbilidad médica severa): predice mortalidad exponencial (Boey 3 = mortalidad >40–50%) y obliga a cobertura antibiótica amplia (+ valorar antifúngico en UCI).",
+      "Si la perforación es en ESTÓMAGO (úlcera gástrica), SIEMPRE tomar biopsias de los bordes durante la cirugía (o endoscopía diferida) para descartar cáncer gástrico perforado!"
+    ],
+    "trampas_diagnosticas": [
+      "La 'fase de calma engañosa' (2–6 horas tras el inicio): el líquido peritoneal diluye el ácido reduciendo transitoriamente el dolor justo antes de desencadenarse la peritonitis bacteriana séptica!",
+      "Puede imitar un IAM inferior (dolor epigástrico brusco con diaforesis) -> hacer siempre ECG antes de operar y jamás dar trombolíticos/anticoagulantes si hay abdomen rígido!",
+      "Los ancianos y pacientes con corticoides pueden presentar neumoperitoneo masivo con escasa rigidez abdominal."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_pancreatitis",
+        "icd11_code": "DC31",
+        "name_es": "Pancreatitis aguda grave (puede elevar amilasa/lipasa — ¡la úlcera perforada también eleva levemente amilasa!)",
+        "distinguishing_clue": "TC abdominal muestra neumoperitoneo libre en úlcera perforada."
+      },
+      {
+        "disease_id": "mesenteric_ischemia_acute",
+        "icd11_code": "DD30.1",
+        "name_es": "Isquemia mesentérica aguda",
+        "distinguishing_clue": "En IMA temprana el abdomen está blando (desproporcionado); en úlcera perforada hay rigidez en tabla precoz y aire libre."
+      },
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "IAM de cara inferior (dolor epigástrico hiperagudo)",
+        "distinguishing_clue": "ECG inmediato descarta supradesnivel ST inferior."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ppu_sudden_knife_like_epigastric_pain",
+      "name": "Dolor epigástrico hiperagudo 'en puñalada' de inicio súbito exacto que irradia rápidamente a todo el abdomen",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "21522001",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "ppu_onset_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "narrative_phrases_es": [
+        "ulcera peptica perforada",
+        "perforacion de viscera hueca",
+        "dolor epigastrico subido en punalada",
+        "dolor en punalada epigastrico"
+      ],
+      "clinical_pearl": "A diferencia de la colecistitis o apendicitis (progresivas), el paciente suele precisar la hora exacta del dolor."
+    },
+    {
+      "id": "ppu_board_like_abdominal_rigidity_peritonitis",
+      "name": "Abdomen en tabla (rigidez muscular involuntaria difusa, rebote generalizado y silencio auscultatorio — signo de Jobert)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002586",
+      "snomed_ct": "48661000",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "ppu_rigidity",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "narrative_phrases_es": [
+        "abdomen en tabla",
+        "rigidez abdominal difusa",
+        "signo de jobert"
+      ],
+      "clinical_pearl": "El paciente permanece completamente inmóvil con las rodillas flexionadas porque cualquier movimiento desata dolor insoportable."
+    },
+    {
+      "id": "ppu_nsaid_steroid_or_ulcer_history",
+      "name": "Consumo reciente de AINEs / aspirina / corticoides o antecedente de enfermedad ulcerosa péptica / H. pylori",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0004398",
+      "snomed_ct": "13200003",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "ppu_risk_drugs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "narrative_phrases_es": [
+        "toma aines cronicamente con dolor epigastrico",
+        "antecedente de ulcera peptica"
+      ],
+      "clinical_pearl": "AINEs + corticoides o anticoagulantes multiplican >10× el riesgo de perforación."
+    },
+    {
+      "id": "ppu_sepsis_tachycardia_shock_boey_rf",
+      "name": "Taquicardia extrema, hipotensión / shock séptico o demora >24 horas (factores Boey de alta mortalidad)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "76571007",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "ppu_boey_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "clinical_pearl": "Shock + demora >24 h exige reanimación intensiva, Meropenem y cirugía urgente sin demora."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Cada hora de retraso quirúrgico aumenta la mortalidad ~2–3% (WSES 2020) -> TC urgente + IBP IV + antibióticos + quirófano."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 97.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 5.2,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "icu": 3.5,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 11.0,
+    "acute_instability_red_flag_ids": [
+      "ppu_board_like_abdominal_rigidity_peritonitis",
+      "ppu_sepsis_tachycardia_shock_boey_rf"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.5,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ppu_stat_surgery_ppi_iv_abx_wses",
+      "name": "Protocolo STAT Perforación Víscera Hueca (WSES 2020): Ayuno + SNG + Omeprazol IV + Antibióticos IV amplio espectro + Cirugía Urgente (Parche de Graham)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ppu_board_like_abdominal_rigidity_peritonitis",
+        "ppu_sepsis_tachycardia_shock_boey_rf"
+      ],
+      "reason_es": "WSES 2020 (1A): control precoz del foco quirúrgico + supresión ácida IV + antibióticos reducen drásticamente sepsis y mortalidad.",
+      "turnaround_hours": 0.4,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_abdomen_pneumoperitoneum_ppu",
+      "name": "TC Abdominal (neumoperitoneo libre, líquido periduodenal/perigástrico y discontinuidad parietal — Estándar Definitorio; supera Rx de pie!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro (>95% sensibilidad, >97% especificidad): detecta micro-neumoperitoneo que pasa inadvertido en Rx de pie y localiza el sitio de perforación.",
+      "expected_findings": "Gas libre extraluminal (neumoperitoneo), líquido libre en saco menor/perihepático y engrosamiento gastroduodenal.",
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 30.0,
+        "high": 85.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.06
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "ppu_free_air_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_PPU_2020"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC abdomen: Neumoperitoneo libre (perforación de víscera hueca)",
+          "phrases": [
+            "neumoperitoneo en tc",
+            "aire libre intraperitoneal",
+            "perforacion gastroduodenal en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC abdomen: Sin neumoperitoneo ni perforación",
+          "phrases": [
+            "tc sin neumoperitoneo"
+          ]
+        }
+      ],
+      "subsumes_ids": [
+        "upright_chest_xray_free_air"
+      ],
+      "superior_modality_supersedes": [
+        "upright_chest_xray_free_air"
+      ]
+    },
+    {
+      "id": "upright_chest_xray_free_air",
+      "name": "Radiografía de tórax en bipedestación (aire libre subdiafragmático — S ~75%, negativa NO descarta perforación!)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Rápida en entornos sin TC inmediato (positiva confirma neumoperitoneo, pero falla en 20–25% -> superada por TC abdominal).",
+      "expected_findings": "Medialuna de aire subdiafragmático bilateral o derecho (signo de Popper).",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "ppu_free_air_imaging",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "guideline_refs": [
+        "WSES_PPU_2020"
+      ]
+    },
+    {
+      "id": "ppu_lactate_coag_type_screen",
+      "name": "Lactato arterial, hemograma, coagulograma, grupo/factor y ECG (descartar IAM inferior y preparar quirófano)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evalúa severidad séptica, excluye IAM inferior y prepara cirugía urgente.",
+      "expected_findings": "Leucocitosis, lactato elevado si peritonitis evolucionada.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tarasconi_WJES_PPU_2020",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "ppu_preop",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_PPU_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wses_2020_ppu_pneumoperitoneum_gate",
+      "name": "Confirmación de Perforación de Víscera Hueca (WSES 2020)",
+      "source_guideline_ref": "WSES_PPU_2020",
+      "criteria_type": "definitional_gate",
+      "summary": "Neumoperitoneo confirmado en TC abdominal (o Rx en pie positiva) + cuadro peritoneal -> reparación quirúrgica urgente.",
+      "items": [
+        {
+          "id": "ppu_free_air_confirmed",
+          "label": "Neumoperitoneo confirmado en TC abdominal (o aire subdiafragmático en Rx de pie)",
+          "group": "ppu",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "ct_abdomen_pneumoperitoneum_ppu",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "upright_chest_xray_free_air",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ct_abdomen_pneumoperitoneum_ppu",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PPU_CONFIRMED",
+          "label": "Perforación Confirmada — Omeprazol IV + Antibióticos IV + Reparación Quirúrgica Urgente (Parche de Graham)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Quirófano inmediato, biopsia si úlcera gástrica, erradicación de H. pylori y retiro definitivo de AINEs."
+        },
+        {
+          "classification": "PPU_EXCLUDED",
+          "label": "Sin neumoperitoneo en TC abdominal",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar pancreatitis aguda, colecistitis, IMA o IAM inferior."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "wses_2020_ppu_pneumoperitoneum_gate",
+    "required_item_ids": [
+      "ppu_free_air_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "ppu_free_air_confirmed"
+    ],
+    "blocking_message_es": "Compuerta definitoria WSES 2020: confirmar neumoperitoneo en TC abdominal (o aire libre subdiafragmático en Rx)."
+  },
+  "evolution": {
+    "natural_history_untreated": "Peritonitis bacteriana difusa, shock séptico refractario, fallo multiorgánico y muerte casi segura en 48–72 h.",
+    "expected_course_treated": "Con cirugía temprana (<12 h), IBP IV y antibióticos, la sobrevida es >90% en pacientes jóvenes sin shock; requiere erradicación de H. pylori y cese absoluto de AINEs.",
+    "response_milestones": [
+      {
+        "timeframe": "0–6 horas",
+        "expected_markers": "Cierre quirúrgico laparoscópico/abierto con parche de Graham y lavado peritoneal + IBP IV + antibióticos.",
+        "action_if_no_response": "En inestabilidad extrema con fuga masiva -> cirugía de control de daños en UCI."
+      },
+      {
+        "timeframe": "5–7 días y 6 semanas",
+        "expected_markers": "Retorno de tránsito intestinal, retiro de antibióticos (4–5 días post-control de foco), erradicación de H. pylori y VEDA control en úlceras gástricas.",
+        "action_if_no_response": "Fiebre o taquicardia al día 4–5 postop -> TC con contraste oral hidrosoluble para descartar fuga del parche o absceso intraabdominal."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Perforación temprana (<12 h, peritonitis química)",
+      "Perforación tardía (>24 h, peritonitis bacteriana/séptica — Boey alto)"
+    ],
+    "complications": [
+      {
+        "name": "Shock séptico y absceso intraabdominal postoperatorio o fuga del cierre",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Fiebre/taquicardia persistente al 4.º día -> TC abdominal urgente."
+      },
+      {
+        "name": "Recurrencia ulcerosa o cáncer gástrico perforado no diagnosticado",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Biopsia obligatoria y VEDA de seguimiento en toda úlcera gástrica perforada."
+      }
+    ],
+    "prognosis": "Excelente si Boey 0 (mortalidad <2%); hasta 30–50% si Boey 3 (shock + >24 h + comorbilidad).",
+    "escalation_or_hospitalization_criteria": [
+      "Toda perforación gastroduodenal confirmada exige cirugía de emergencia e internación hospitalaria/UCI"
+    ],
+    "follow_up_and_monitoring": "Suspensión perpetua de AINEs, cesación tabáquica, test y erradicación de H. pylori y VEDA a 6–8 semanas en úlcera gástrica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ppu_wses_2020_protocol",
+      "scenario_label": "Úlcera Péptica Perforada — Cirugía Urgente + Omeprazol IV + Antibióticos Amplio Espectro (WSES 2020)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con úlcera péptica perforada confirmada",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ppu_1L_omeprazole_iv_plus_piptazo_surgery",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (WSES 2020): Omeprazol IV + Piperacilina-Tazobactam IV + Reparación Quirúrgica Urgente (Parche de Graham)",
+          "selection_criteria": "Cobertura antibiótica empírica inmediata + supresión ácida IV + cierre quirúrgico precoz (laparoscópico si estable).",
+          "non_pharmacological_measures": [
+            "Ayuno absoluto, descompresión por sonda nasogástrica y reanimación con cristaloides balanceados",
+            "Reparación quirúrgica urgente (parche de Graham) + toma de cultivos peritoneales (y biopsia si úlcera gástrica)",
+            "Prohibición estricta de AINEs y erradicación posterior de H. pylori"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_PPU_2020",
+              "recommendation_class": "Strong (1A)",
+              "evidence_level": "High",
+              "section_or_note": "Cirugía urgente, antibióticos de amplio espectro IV (3–5 días tras control de foco) e inhibidor de bomba de protones IV."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Omeprazol IV (o Pantoprazol IV)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de bomba de protones (IBP)",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "40–80 mg IV STAT",
+                "maintenance_dose": "40 mg IV cada 12 horas hasta tolerar vía oral (continuar VO 4–8 semanas)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas IV -> VO",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 56,
+                  "label": "IV agudo + 4–8 sem VO"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máximo 20–40 mg/d si cirrosis severa.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Tolerancia digestiva e interacción CYP2C19 con clopidogrel (preferir pantoprazol)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ppu_acid_suppression_1L",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Piperacilina / Tazobactam IV",
+              "inn_en": "piperacillin-tazobactam",
+              "drug_class": "Betalactámico amplio espectro + anaerobios",
+              "rxcui": "312440",
+              "atc": [
+                "J01CR05"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "4.5 g IV STAT antes de quirófano",
+                "maintenance_dose": "4.5 g IV cada 6–8 h x 3–5 días tras control de foco",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "3–5 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <40.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Fiebre, leucocitos y cultivos peritoneales"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 18000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ppu_peritonitis_abx_1L",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.09
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ppu_2L_septic_shock_meropenem_iv",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Shock Séptico, Demora >24 h o Boey Alto: Meropenem IV + Omeprazol IV (+ valorar Fluconazol si UCI / Candida)",
+          "selection_criteria": "Pacientes críticos en UCI, perforación >24 h o riesgo de patógenos BLEE/nosocomiales (WSES 2020).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_PPU_2020",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Carbapenémico IV en peritonitis séptica grave / asociada a cuidados de salud (+ cobertura antifúngica selectiva en alto riesgo)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico amplio espectro",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 horas en infusión extendida",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "4–7 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cultivos y lactato"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ppu_septic_shock_meropenem",
+                  "indication_criticality": 97,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PPU_NSAIDS_ASPIRIN_ABSOLUTE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "B01AC06"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA EN ÚLCERA PÉPTICA PERFORADA (WSES 2020): suspender de inmediato y definitivamente TODOS los AINEs (ibuprofeno/diclofenac/ketorolaco) y aspirina no esencial — son la causa directa de perforación y fuga del cierre!",
+      "guideline_ref": "WSES_PPU_2020"
+    },
+    {
+      "id": "DXGR_PPU_ANTICOAGULANTS_URGENT_SURGERY_HOLD",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AE07"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VKA_WARFARIN",
+        "ANTICOAGULANT"
+      ],
+      "message": "CONTRAINDICACIÓN PERIOPERATORIA en perforación de víscera hueca: suspender inmediatamente anticoagulantes (apixabán/DOAC/warfarina) y preparar reversión si cirugía de emergencia inmediata.",
+      "guideline_ref": "WSES_PPU_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_PPU_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "31920255",
+      "note": "Tarasconi et al. Perforated and bleeding peptic ulcer: WSES guidelines (WJES 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DA63"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "2fc9099bbc29f53f",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "3.4.0-ola2d"
+CUBE_VERSION = "3.5.0-ola2e1"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -5226,10 +5226,11 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and len(ex_chron["active_hypotheses"]) == 0
           and cse_hyper > cse_chron * 4.0)
 
-    # A52: Anti-alarm-fatigue synthetic stress test (N=50 ER pool: base ER diseases + low-prior clones + isolated fever 38.4C -> 0 false Red/Blue)
+    # A52: Anti-alarm-fatigue scalable stress test (N>=100 ER pool: all real ER diseases + >=20 low-prior clones + isolated fever 38.4C -> 0 false Red/Blue)
     cube_50 = copy.deepcopy(cube)
     base_er_count = sum(1 for d in ds.values() if "emergency" in (d.get("pretest_priors_by_setting") or {}))
-    clones_50 = max(0, 50 - base_er_count)
+    target_pool_a52 = max(100, base_er_count + 20)
+    clones_50 = target_pool_a52 - base_er_count
     for k in range(clones_50):
         cl = copy.deepcopy(ds["community_acquired_pneumonia"])
         cl["id"] = f"synth_lowprior_{k:02d}"
@@ -5242,8 +5243,8 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         h["disease_id"] for h in ex_50["active_hypotheses"]
         if h["disease_id"].startswith("synth_lowprior_") and h["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
     ]
-    check("A52", f"Anti-alarm-fatigue stress (N=50 ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on {clones_50} low-prior diseases",
-          ex_50["evaluated_pool_size"] == 50 and len(false_red_blue) == 0)
+    check("A52", f"Anti-alarm-fatigue stress (N={target_pool_a52} ER pool, isolated fever 38.4C): ZERO false Blue/Red alerts on {clones_50} low-prior diseases",
+          ex_50["evaluated_pool_size"] == target_pool_a52 and len(false_red_blue) == 0)
 
     # A53: Shared-test deduplication & joint ENBS aggregation (no duplicate concept_id in recommended_pool_tests!)
     cube_sh_test = copy.deepcopy(cube)
@@ -6050,6 +6051,50 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and hypo_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
           and any(sa["id"] == "hypoglycemia_stat_iv_dextrose_or_glucagon_min0" for sa in ex_hypo["mandatory_stat_actions"])
           and "hyperglycemic_and_endocrine_crises" in syn_map)
+
+    # A82: Ola 2E-1 Cardio/Neumo/GI Closure (v3.5a) — 55 L4, 165 vignettes, AMI CTA supersedes normal lactate (0.0 drift), PPU CT supersedes negative upright CXR (0.0 drift), VT Verapamil Tier-2 block, ARDS PaFi 110 + bilateral imaging gate, Cardiogenic Shock BB/CCB block
+    ami_sup = evaluate_hypothesis_v2(
+        ds["mesenteric_ischemia_acute"], "emergency",
+        {"ami_lactate_ddimer_screen": "negative", "cta_abdomen_triphasic_mesenteric": "positive"},
+        {"ami_pain_out_of_proportion_to_exam": "present"},
+    )
+    ami_cta_only = evaluate_hypothesis_v2(
+        ds["mesenteric_ischemia_acute"], "emergency",
+        {"cta_abdomen_triphasic_mesenteric": "positive"},
+        {"ami_pain_out_of_proportion_to_exam": "present"},
+    )
+    ppu_sup = evaluate_hypothesis_v2(
+        ds["peptic_ulcer_perforation"], "emergency",
+        {"upright_chest_xray_free_air": "negative", "ct_abdomen_pneumoperitoneum_ppu": "positive"},
+        {"ppu_board_like_abdominal_rigidity_peritonitis": "present"},
+    )
+    ppu_ct_only = evaluate_hypothesis_v2(
+        ds["peptic_ulcer_perforation"], "emergency",
+        {"ct_abdomen_pneumoperitoneum_ppu": "positive"},
+        {"ppu_board_like_abdominal_rigidity_peritonitis": "present"},
+    )
+    vt_verap = compile_treatment_line_for_pascal_rx_py(
+        ds["ventricular_tachycardia_storm"], "vt_storm_esc_2022", "vt_1L_amiodarone_iv_plus_propranolol",
+        baseline_orders=[{
+            "drug_id": "verapamil", "atc": ["C08DA01"], "daily_dose_mg": 240.0, "route": "oral",
+            "infusion_mode": "bolus", "therapy_status": "chronic", "days_on_therapy": 60,
+            "loading_dose_given": False, "indication": "HTN", "indication_criticality": 50, "relapse_daily_hazard": 0.01,
+        }],
+        cube=cube,
+    )
+    ex_ards = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"concept_hypoxemia": "present", "ards_acute_insult_within_7_days": "present"},
+        concept_tests={"ards_pao2_fio2_ratio_mmhg": 110, "ards_chest_imaging_bilateral_opacities": "positive"},
+    )
+    ards_row = next(h for h in ex_ards["active_hypotheses"] if h["disease_id"] == "ards_acute_respiratory_distress")
+    check("A82", f"Ola 2E-1 Cardio/Neumo/GI Closure: {len(ds)} (>=55) L4, {len(v_run)} (>=165) vignettes, AMI CTA>Lactate & PPU CT>CXR (0.0 drift), VT Verapamil block & ARDS PaFi 110 gate",
+          len(ds) >= 55
+          and len(v_run) >= 165
+          and abs(ami_sup["posterior_mid"] - ami_cta_only["posterior_mid"]) < 1e-12
+          and abs(ppu_sup["posterior_mid"] - ppu_ct_only["posterior_mid"]) < 1e-12
+          and any(a["id"] == "DXGR_VT_NON_DHP_CCB_VERAPAMIL_CONTRAINDICATED" for a in vt_verap["disease_drug_alerts"])
+          and ards_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST"))
 
     return passed, total
 

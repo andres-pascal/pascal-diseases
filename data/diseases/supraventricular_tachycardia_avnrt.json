@@ -1,0 +1,697 @@
+{
+  "id": "supraventricular_tachycardia_avnrt",
+  "name_es": "Taquicardia Supraventricular Paroxística (TRNAV / WPW)",
+  "name_en": "Paroxysmal Supraventricular Tachycardia — AVNRT / AVRT (ESC 2019)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BC81.8",
+      "title_es": "Taquicardia por reentrada nodal auriculoventricular (TSV paroxística)",
+      "title_en": "Atrioventricular nodal re-entry tachycardia",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1500916400"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I47.1",
+        "I45.6"
+      ],
+      "snomed_ct": [
+        "6456007"
+      ],
+      "mondo": [
+        "MONDO:0005144"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013617"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Taquicardia supraventricular paroxística",
+      "TSV",
+      "TRNAV",
+      "Síndrome de Wolff-Parkinson-White"
+    ],
+    "synonyms_en": [
+      "Supraventricular tachycardia",
+      "SVT",
+      "AVNRT",
+      "WPW"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Electrofisiología",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Cardiovascular / Electrofisiología"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Taquiarritmia regular de complejo QRS estrecho (<120 ms, típicamente 150–220 lpm) de inicio y terminación súbitos ('en interruptor'), causada mayoritariamente por reentrada intranodal AV (TRNAV, ~60%) o vía accesoria ortodrómica (TRAV / WPW, ~30%). Guía ESC 2019: 1) Si INESTABILIDAD hemodinámica -> Cardioversión eléctrica sincronizada inmediata (50–100 J); 2) Si estable -> MANIOBRA DE VALSALVA MODIFICADA (elevación pasiva de piernas tras soplo 40 mmHg — ensayo REVERT: tasa de éxito ~43%, 1.ª línea no farmacológica!); 3) Si falla -> ADENOSINA IV en bolo ultrarrápido (6 mg -> 12 mg -> 18 mg) por vena antecubital seguido de bolo de 20 mL de SF (grabar tira ECG continua!); 4) 2.ª línea -> Verapamilo/Diltiazem IV o Betabloqueante IV. REGLA DE SEGURIDAD VITAL: JAMÁS usar Adenosina, Verapamilo, Diltiazem, Digoxina ni Amiodarona en una FA IRREGULAR de QRS ANCHO (FA preexcitada / WPW -> induce Fibrilación Ventricular!! Usar Procainamida o Cardioversión!).",
+    "fisiopatologia_esencial": "Circuito de reentrada anatómico rápido-lento en el nodo AV (TRNAV) o entre nodo AV y vía accesoria (TRAV/WPW) que se interrumpe bruscamente mediante bloqueo vagal o adenosínico del nodo AV.",
+    "epidemiologia_clave": "Prevalencia ~2.25/1000 adultos; muy frecuente en mujeres jóvenes sin cardiopatía estructural. La ablación por catéter tiene una tasa de curación definitiva >95% (recomendación 1B ESC 2019).",
+    "factores_de_riesgo": [
+      "Doble vía nodal AV o vía accesoria (patrón WPW con PR corto y onda delta en ECG basal)",
+      "Desencadenantes: extrasístoles auriculares, cafeína, estrés, embarazo, alcohol o simpaticomiméticos"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ESC 2019 (1B): la Maniobra de Valsalva MODIFICADA (soplar 15 s sentado -> acostar súbitamente y elevar piernas 45° durante 15 s) cuadruplica la eficacia frente a la Valsalva clásica y evita la sensación de 'paro' de la adenosina!",
+      "Recordar SIEMPRE hacer ECG de 12 derivaciones TRAS LA REVERSIÓN a ritmo sinusal para buscar onda delta / PR corto (síndrome de WPW -> derivar a ablación!).",
+      "En pacientes con ASMA SEVERA o trasplante cardíaco, evitar Adenosina (broncoespasmo severo / asistolia prolongada en corazón denervado) y preferir Diltiazem/Verapamilo (en QRS estrecho) o cardioversión."
+    ],
+    "trampas_diagnosticas": [
+      "TRAMPA MORTAL: confundir FA preexcitada (WPW: taquicardia IRREGULAR de QRS ancho/variable a >200 lpm) con TSV y dar adenosina/verapamilo/digoxina -> bloquea el nodo AV y desvía todos los impulsos por la vía accesoria provocando FV!",
+      "Si una TSV a 150 lpm exactos NO revierte con adenosina pero enlentece mostrando ondas 'en dientes de sierra', se trata de FLUTTER AURICULAR 2:1 (no TRNAV).",
+      "Si el paciente recibe dipiridamol o carbamazepina, reducir dosis inicial de adenosina a 3 mg (potencian bloqueo); la teofilina/cafeína antagonizan la adenosina."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_atrial_fibrillation",
+        "icd11_code": "BC81.3",
+        "name_es": "Fibrilación auricular con RVR (ritmo irregularmente irregular)",
+        "distinguishing_clue": "La TSV típica (TRNAV) es estrictamente REGULAR; la FA es irregular."
+      },
+      {
+        "disease_id": "ventricular_tachycardia_storm",
+        "icd11_code": "BC71.0",
+        "name_es": "Taquicardia ventricular (QRS ancho)",
+        "distinguishing_clue": "Toda taquicardia de QRS ancho en paciente con cardiopatía debe tratarse como TV, nunca con verapamilo."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "svt_abrupt_onset_regular_palpitations",
+      "name": "Palpitaciones rápidas regulares de inicio y terminación súbitos ('en interruptor', FC 150–220 lpm)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001962",
+      "snomed_ct": "80313002",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "svt_palpitations",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "narrative_phrases_es": [
+        "taquicardia supraventricular",
+        "palpitaciones subitas regulares a 180",
+        "tsv paroxistica",
+        "taquicardia regular de qrs estrecho"
+      ],
+      "clinical_pearl": "A diferencia de la taquicardia sinusal (inicio gradual), la TSV arranca y frena en un solo latido."
+    },
+    {
+      "id": "svt_neck_pounding_frog_sign",
+      "name": "Latido cervical rápido visible ('signo de la rana' por contracción auricular contra válvulas AV cerradas — clásico de TRNAV)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "6456007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "svt_neck_sign",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "narrative_phrases_es": [
+        "signo de la rana en cuello",
+        "latido fuerte en el cuello con palpitaciones"
+      ],
+      "clinical_pearl": "Característico de la TRNAV típica (activación auricular simultánea a la ventricular)."
+    },
+    {
+      "id": "svt_hemodynamic_instability_red_flag",
+      "name": "Inestabilidad hemodinámica (hipotensión, síncope, angina o disnea aguda -> cardioversión eléctrica sincronizada inmediata!)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001279",
+      "snomed_ct": "271594007",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "svt_instability",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "narrative_phrases_es": [
+        "tsv inestable con hipotension",
+        "sincope por tsv"
+      ],
+      "clinical_pearl": "En inestabilidad no probar maniobras vagales -> cardioversión sincronizada 50–100 J."
+    },
+    {
+      "id": "svt_polyuria_or_prior_vagal_termination",
+      "name": "Antecedente de episodios previos terminados con maniobras vagales o poliuria post-crisis (liberación de ANP)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000103",
+      "snomed_ct": "6456007",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "svt_history",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "narrative_phrases_es": [
+        "episodios previos de tsv",
+        "revierte con maniobra de valsalva"
+      ],
+      "clinical_pearl": "La distensión auricular rápida libera péptido natriurético auricular generando poliuria característica."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Requiere ECG 12 derivaciones inmediato para confirmar QRS estrecho regular (y excluir FA preexcitada/TV antes de adenosina o verapamilo)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "outpatient": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.05
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 72.0,
+      "outpatient": 58.0,
+      "ward": 68.0
+    },
+    "fn_catastrophic_k": 3.5,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.6,
+      "outpatient": 0.6,
+      "ward": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "svt_hemodynamic_instability_red_flag"
+    ],
+    "l_anchor_full_clu": 7.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 2.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "svt_stat_cardioversion_if_unstable",
+      "name": "Protocolo STAT TSV Inestable (ESC 2019): Cardioversión Eléctrica Sincronizada 50–100 J inmediata (en estable: ECG 12 derivaciones -> Valsalva Modificada -> Adenosina IV bolo rápido)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "svt_hemodynamic_instability_red_flag"
+      ],
+      "reason_es": "ESC 2019 (1B): cardioversión sincronizada inmediata ante hipotensión, angina o síncope; confirmar ausencia de FA preexcitada antes de fármacos nodales.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ecg_12lead_regular_narrow_svt",
+      "name": "ECG 12 derivaciones: Taquicardia REGULAR de QRS estrecho (<120 ms, 150–220 lpm, sin onda P sinusal / pseudo-r' en V1 — Estándar Definitorio)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma TSV regular de complejo estrecho y descarta FA, flutter 2:1, TV y FA preexcitada (WPW).",
+      "expected_findings": "Intervalo R-R estrictamente regular, QRS <120 ms, pseudo-r' en V1 o pseudo-S en cara inferior.",
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.93,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 25.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.06
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "11524-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "turnaround_hours": 0.08,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "svt_ecg_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_SVT_2019"
+      ],
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ECG 12 derivaciones: Taquicardia regular QRS estrecho compatible con TSV/TRNAV",
+          "phrases": [
+            "ecg con tsv",
+            "taquicardia regular qrs estrecho en ecg",
+            "pseudo r prima en v1"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "ECG 12 derivaciones: Ritmo sinusal normal sin TSV",
+          "phrases": [
+            "ritmo sinusal normal sin taquicardia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "svt_post_conversion_wpw_delta_check",
+      "name": "ECG 12 derivaciones post-conversión en ritmo sinusal (búsqueda obligatoria de patrón WPW: PR <120 ms + onda delta)",
+      "category": "electrophysiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Identifica preexcitación ventricular oculta (WPW) que obliga a derivación precoz a ablación y prohíbe bloqueantes AV en caso de FA futura.",
+      "expected_findings": "PR normal (TRNAV) o PR corto + onda delta (WPW).",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 4.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "svt_post_ecg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_SVT_2019"
+      ]
+    },
+    {
+      "id": "svt_tsh_electrolytes_baseline",
+      "name": "Electrolitos (K+, Mg2+) y TSH basal (descartar tirotoxicosis u otras causas desencadenantes)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluye desencadenantes metabólicos/tiroideos.",
+      "expected_findings": "Habitualmente normales en TRNAV idiopática.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Brugada_EHJ_ESC_SVT_2019",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "svt_baseline_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_SVT_2019"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esc_2019_svt_ecg_gate",
+      "name": "Confirmación ECG de TSV Regular de QRS Estrecho (ESC 2019)",
+      "source_guideline_ref": "ESC_SVT_2019",
+      "criteria_type": "definitional_gate",
+      "summary": "Documentación ECG de taquicardia regular QRS estrecho -> Valsalva modificada -> Adenosina IV.",
+      "items": [
+        {
+          "id": "svt_ecg_confirmed",
+          "label": "ECG 12 derivaciones confirma TSV regular de QRS estrecho (<120 ms)",
+          "group": "svt",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "ecg_12lead_regular_narrow_svt",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ecg_12lead_regular_narrow_svt",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SVT_CONFIRMED",
+          "label": "TSV Confirmada — Valsalva Modificada -> Adenosina IV 6/12/18 mg (Cardioversión si inestable)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Realizar ECG post-conversión (buscar onda delta WPW) y derivar a electrofisiología para ablación."
+        },
+        {
+          "classification": "SVT_EXCLUDED",
+          "label": "Sin confirmación ECG de TSV",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Considerar monitoreo ambulatorio / Holter o causa alternativa."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "esc_2019_svt_ecg_gate",
+    "required_item_ids": [
+      "svt_ecg_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "svt_ecg_confirmed"
+    ],
+    "blocking_message_es": "Compuerta definitoria ESC 2019: confirmar TSV regular de QRS estrecho en ECG 12 derivaciones antes de bloqueantes AV."
+  },
+  "evolution": {
+    "natural_history_untreated": "Episodios recurrentes que deterioran calidad de vida; riesgo de síncope, taquimiocardiopatía si incesante o muerte súbita si existe vía accesoria (WPW) con FA.",
+    "expected_course_treated": "Reversión inmediata (>90% con Valsalva modificada + Adenosina) y curación definitiva >95% con ablación por radiofrecuencia.",
+    "response_milestones": [
+      {
+        "timeframe": "5–15 minutos",
+        "expected_markers": "Reversión brusca a ritmo sinusal tras Valsalva modificada o bolo rápido de Adenosina 6–12 mg IV; ECG post-reversión sin onda delta.",
+        "action_if_no_response": "Si no revierte tras 18 mg de adenosina (y se descarta flutter) -> Verapamilo/Diltiazem IV o Betabloqueante IV (o cardioversión)."
+      },
+      {
+        "timeframe": "1–3 meses (Electivo)",
+        "expected_markers": "Evaluación por Electrofisiología y ablación por catéter curativa (1B ESC 2019).",
+        "action_if_no_response": "Si recurrencias frecuentes en espera de ablación -> bloqueante nodal oral (evitar en WPW manifiesto!)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TRNAV típica (lenta-rápida)",
+      "TRAV ortodrómica / WPW",
+      "Taquicardia auricular focal"
+    ],
+    "complications": [
+      {
+        "name": "Fibrilación ventricular iatrogénica al dar bloqueantes AV en FA preexcitada (WPW)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Taquicardia IRREGULAR de QRS ancho variable -> JAMÁS dar adenosina/verapamilo/digoxina!"
+      },
+      {
+        "name": "Broncoespasmo severo por Adenosina en pacientes con asma grave",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Preferir Diltiazem/Verapamilo (en QRS estrecho) si asma activa grave."
+      }
+    ],
+    "prognosis": "Excelente con ablación por catéter (tasa de curación >95%, bajas complicaciones).",
+    "escalation_or_hospitalization_criteria": [
+      "Inestabilidad hemodinámica, patrón WPW con síncope/FA preexcitada o TSV incesante refractaria -> internación/electrofisiología prioritaria"
+    ],
+    "follow_up_and_monitoring": "Derivar a Cardiología/Electrofisiología con copia impresa del ECG en taquicardia y en ritmo sinusal."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "svt_esc_2019_protocol",
+      "scenario_label": "TSV Regular QRS Estrecho — Valsalva Modificada -> Adenosina IV -> Verapamilo/Diltiazem (ESC 2019)",
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con TSV regular de complejo estrecho hemodinámicamente estable",
+      "default_horizon_days": 1,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "svt_1L_valsalva_and_adenosine_iv",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ESC 2019): Maniobra de Valsalva Modificada -> Adenosina IV 6 mg -> 12 mg -> 18 mg bolo ultrarrápido",
+          "selection_criteria": "Tratamiento de elección en TSV regular de QRS estrecho estable (grabar tira ECG continua y tener desfibrilador a la cabecera).",
+          "non_pharmacological_measures": [
+            "Intentar primero Maniobra de Valsalva Modificada (REVERT: soplo 40 mmHg x 15 s + decúbito supino con piernas elevadas 45°)",
+            "Inyectar Adenosina en vena antecubital grande seguida inmediatamente de bolo rápido de 20 mL de SF 0.9%",
+            "Realizar ECG de 12 derivaciones post-conversión para descartar síndrome de WPW (onda delta)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_SVT_2019",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "High",
+              "section_or_note": "Maniobras vagales (Valsalva modificada) de 1.ª línea, seguidas de Adenosina IV (6–18 mg) si persiste."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Adenosina IV (bolo ultrarrápido)",
+              "inn_en": "adenosine",
+              "drug_class": "Nucleósido bloqueante ultracorto del nodo AV (t1/2 <10 s)",
+              "rxcui": "296",
+              "atc": [
+                "C01EB10"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "6 mg IV en bolo ultrarrápido (1–2 s) + lavado 20 mL SF (3 mg si vía central o dipiridamol)",
+                "maintenance_dose": "Si no revierte en 1–2 min: 12 mg IV -> 18 mg IV (PROHIBIDA en FA preexcitada / trasplante cardíaco!)",
+                "route": "iv",
+                "frequency_label": "Bolo ultrarrápido único escalonado",
+                "dosing_interval_days": 0.01,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Reversión aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Advertir malestar torácico transitorio de 5–10 s.",
+                  "pregnancy_lactation": "De elección y segura en embarazo!"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Tira ECG continua durante inyección y ECG 12 derivaciones post-reversión"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 18.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "svt_narrow_qrs_adenosine_1L",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "svt_2L_diltiazem_or_verapamil_iv",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Asma Severa o Falla de Adenosina (SOLO QRS estrecho sin IC ni WPW): Diltiazem o Verapamilo IV",
+          "selection_criteria": "Alternativa cuando adenosina falla o está contraindicada (asma severa) en pacientes con QRS estrecho regular, FEVI preservada y sin preexcitación.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_SVT_2019",
+              "recommendation_class": "Conditional (2A)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Verapamilo o Diltiazem IV (2aB) si fallan maniobras vagales y adenosina, siempre excluyendo WPW/FA preexcitada e IC-FEr."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Diltiazem IV (solo QRS estrecho sin WPW ni IC-FEr)",
+              "inn_en": "diltiazem",
+              "drug_class": "Calcioantagonista no-DHP bloqueante nodal AV",
+              "rxcui": "3443",
+              "atc": [
+                "C08DB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.25 mg/kg IV lento en 2 min (~15–20 mg)",
+                "maintenance_dose": "Si necesario a 15 min: 0.35 mg/kg IV lento",
+                "route": "iv",
+                "frequency_label": "Bolo IV lento",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Reversión aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar hipotensión/bradicardia.",
+                  "pregnancy_lactation": "Preferir adenosina."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA y ritmo ECG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "svt_2L_non_dhp_ccb",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SVT_WPW_PREEXCITED_AV_BLOCKER_WARNING",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "C01AA05",
+        "C01BD01"
+      ],
+      "trigger_rx_tags": [
+        "DIGOXIN_NTI"
+      ],
+      "message": "ALERTA CRÍTICA ESC 2019 (TSV / WPW): Digoxina y Amiodarona IV (y BCC no-DHP) están CONTRAINDICADOS si existe preexcitación ventricular (WPW) con fibrilación auricular — pueden acelerar la conducción por la vía accesoria y desencadenar FIBRILACIÓN VENTRICULAR!",
+      "guideline_ref": "ESC_SVT_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_SVT_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "31504425",
+      "note": "Brugada et al. 2019 ESC Guidelines for the Management of Patients with Supraventricular Tachycardia"
+    },
+    {
+      "type": "ICD11",
+      "id": "BC81.8"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "44f8eca51e60555e",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

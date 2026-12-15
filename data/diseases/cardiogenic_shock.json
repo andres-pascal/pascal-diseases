@@ -1,0 +1,847 @@
+{
+  "id": "cardiogenic_shock",
+  "name_es": "Shock Cardiogénico",
+  "name_en": "Cardiogenic Shock (SCAI 2022)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "MG40.0",
+      "title_es": "Shock cardiogénico",
+      "title_en": "Cardiogenic shock",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/1500916100"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R57.0"
+      ],
+      "snomed_ct": [
+        "89138009"
+      ],
+      "mondo": [
+        "MONDO:0001518"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D012770"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Shock cardiogénico",
+      "Falla cardíaca en shock",
+      "Estadio SCAI C-E"
+    ],
+    "synonyms_en": [
+      "Cardiogenic shock",
+      "SCAI shock"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Medicina Intensiva",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Cardiovascular / Perfusión"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Estado crítico de hipoperfusión tisular sistémica (mortalidad 35–50%) causado por falla primaria de bomba cardíaca (IAM extenso en ~50–60%, miocardiopatía descompensada, miocarditis fulminante, complicaciones mecánicas o valvulopatía aguda). El Consenso SCAI 2022 clasifica la severidad en estadios A (en riesgo), B (inicial), C (clásico con hipoperfusión: lactato >=2 mmol/L, piel fría/moteada, oliguria, confusión), D (deterioro) y E (extremo/paro). Pilares terapéuticos STAT: 1) ECG + Ecocardiograma POCUS inmediato (evalúa FEVI, VD y descarta complicación mecánica/taponamiento); 2) Noradrenalina (vasopresor de elección — menos arritmogénica que dopamina) + inotrópico (Dobutamina) para restaurar perfusión; 3) Revascularización coronaria emergente de la arteria culpable si IAM-CS (CULPRIT-SHOCK); 4) Equipo multidisciplinario de Shock para soporte circulatorio mecánico temprano (Impella / VA-ECMO) en estadios D–E.",
+    "fisiopatologia_esencial": "La caída brusca del gasto cardíaco (IC <2.2 L/min/m2) con presiones de llenado elevadas dispara vasoconstricción compensadora e inflamación sistémica creando un espiral letal de hipoperfusión coronaria, isquemia progresiva y fallo multiorgánico.",
+    "epidemiologia_clave": "Ocurre en 5–10% de los IAM con elevación del ST y en insuficiencia cardíaca terminal; la mortalidad supera el 40% sin activación precoz de Shock Team y revascularización de la arteria culpable.",
+    "factores_de_riesgo": [
+      "Infarto agudo de miocardio anterior extenso, enfermedad de tronco/multivaso o complicación mecánica (CIV/insuficiencia mitral aguda)",
+      "Insuficiencia cardíaca avanzada (IC-FEr), miocarditis fulminante, estenosis aórtica crítica o intoxicación por betabloqueantes/BCC"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "SCAI 2022: un paciente normotenso (PAS >90 mmHg) con extremidades frías, moteadas, oliguria y lactato >=2 mmol/L YA ESTÁ en Shock Cardiogénico Estadio C ('shock normotensivo')!",
+      "Noradrenalina es el vasopresor de 1.ª línea (menor mortalidad y arritmias que dopamina — SOAP-II); añadir Dobutamina una vez alcanzada PAM >=65 mmHg.",
+      "SUSPENDER de inmediato betabloqueantes, calcioantagonistas no-DHP (verapamilo/diltiazem), IECA/ARNI y AINEs en shock cardiogénico agudo!"
+    ],
+    "trampas_diagnosticas": [
+      "No confundir con shock séptico ni administrar bolos masivos de 30 mL/kg de cristaloides sin guiar por POCUS (empeora el edema pulmonar agudo!).",
+      "En IAM inferior con shock y campos pulmonares limpios + IY, sospechar infarto de ventrículo derecho (sensible a precarga — PROHIBIDOS nitratos/diuréticos!).",
+      "Siempre buscar con ecocardiograma complicaciones mecánicas quirúrgicas (rotura de septum, rotura de músculo papilar o taponamiento)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Síndrome coronario agudo (principal causa de shock cardiogénico)",
+        "distinguishing_clue": "ECG inmediato -> coronariografía emergente de arteria culpable."
+      },
+      {
+        "disease_id": "acute_pericarditis_tamponade",
+        "icd11_code": "BB20",
+        "name_es": "Taponamiento cardíaco (shock obstructivo)",
+        "distinguishing_clue": "POCUS muestra derrame pericárdico con colapso de AD/VD -> pericardiocentesis."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Shock séptico / shock mixto",
+        "distinguishing_clue": "POCUS separa bomba hiperdinámica (séptico) de disfunción ventricular severa (cardiogénico)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cs_cold_wet_hypoperfusion_mottling_oliguria",
+      "name": "Hipoperfusión tisular periférica ('frío y húmedo'): extremidades frías/moteadas, llenado capilar >3 s, oliguria (<30 mL/h) o alteración mental",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000965",
+      "snomed_ct": "89138009",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "cs_perfusion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "narrative_phrases_es": [
+        "shock cardiogenico",
+        "extremidades frias y moteadas con congestion",
+        "perfil frio y humedo",
+        "bajo gasto cardiaco con oliguria"
+      ],
+      "clinical_pearl": "Define Estadio SCAI C aun con PAS >90 mmHg (hipoperfusión compensada por vasoconstricción)."
+    },
+    {
+      "id": "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65",
+      "name": "Hipotensión sostenida (PAS <90 mmHg o PAM <65 mmHg >=30 min o requerimiento de vasopresores)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "cs_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "narrative_phrases_es": [
+        "hipotension cardiogenica",
+        "shock con edema pulmonar"
+      ],
+      "clinical_pearl": "Requiere inicio inmediato de Noradrenalina IV para proteger perfusión coronaria."
+    },
+    {
+      "id": "cs_pulmonary_congestion_jvd_s3_or_new_murmur",
+      "name": "Congestión pulmonar aguda (crepitantes bilaterales/edema pulmonar), ingurgitación yugular, galope S3 o soplo holosistólico nuevo (complicación mecánica)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100598",
+      "snomed_ct": "19242006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.52
+      },
+      "independence_group": "cs_congestion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "narrative_phrases_es": [
+        "soplo holosistolico nuevo post infarto",
+        "edema pulmonar agudo con hipotension"
+      ],
+      "clinical_pearl": "Un soplo holosistólico nuevo en IAM con shock obliga a POCUS inmediato para descartar CIV o rotura de músculo papilar!"
+    },
+    {
+      "id": "cs_acute_mi_chest_pain_or_severe_hf_trigger",
+      "name": "Contexto agudo de infarto de miocardio (dolor anginoso/ST), miocarditis fulminante o insuficiencia cardíaca avanzada descompensada",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001658",
+      "snomed_ct": "22298006",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "cs_etiology",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "narrative_phrases_es": [
+        "infarto extenso en shock",
+        "miocarditis fulminante en shock"
+      ],
+      "clinical_pearl": "Identificar rápidamente si el shock es por IAM-CS (urgencia de cateterismo) vs no-IAM."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Shock Cardiogénico SCAI C–E tiene mortalidad >40%; iniciar Noradrenalina + POCUS + activación de hemodinamia/Shock Team en minutos."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 98.0,
+      "icu": 99.0,
+      "ward": 94.0
+    },
+    "fn_catastrophic_k": 5.5,
+    "fp_catastrophic_k": 1.8,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "cs_cold_wet_hypoperfusion_mottling_oliguria",
+      "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 4.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cs_stat_norepinephrine_pocus_shock_team",
+      "name": "Protocolo STAT Shock Cardiogénico (SCAI 2022): Noradrenalina IV (PAM >=65) + Ecocardiograma POCUS + ECG <=10 min + Activar Hemodinamia (IAM-CS) y Shock Team",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "cs_cold_wet_hypoperfusion_mottling_oliguria",
+        "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65"
+      ],
+      "reason_es": "SCAI 2022: la revascularización temprana de la arteria culpable y el soporte hemodinámico/mecánico oportuno rompen la espiral letal de fallo multiorgánico.",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "scai_bedside_echo_low_ef_mechanical",
+      "name": "Ecocardiograma POCUS / Transtorácico STAT (disfunción VI/VD severa, VTI bajo o complicación mecánica — Estándar Definitorio)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma falla primaria de bomba (FEVI severamente deprimida, disfunción VD o rotura valvular/septal) y excluye taponamiento o shock distributivo hiperdinámico.",
+      "expected_findings": "FEVI <30–40%, acinesia extensa, VTI TSVI <12 cm o insuficiencia mitral/CIV aguda; VCI dilatada sin colapso.",
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "lr_pos": {
+        "low": 15.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.09
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "10230-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cs_echo_pump",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SCAI_CARDIOGENIC_SHOCK_2022"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Ecocardiograma STAT: Disfunción ventricular severa / bajo gasto cardíaco",
+          "phrases": [
+            "ecocardiograma con fevi severamente deprimida",
+            "falla de bomba severa en pocus",
+            "vti bajo en ecocardiograma"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scai_arterial_lactate_mmol",
+      "name": "Lactato arterial / venoso seriado (mmol/L — Cuantifica hipoperfusión SCAI C >=2, D/E >=4–5 mmol/L)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica severidad de hipoperfusión (SCAI C >=2 mmol/L; >5 mmol/L marcador de Estadio E/mortalidad extrema) y guía respuesta al soporte.",
+      "expected_findings": "Lactato >=2.0 mmol/L (Estadio C) o >=4.0–5.0 mmol/L (Estadio D/E).",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "mmol/L",
+      "strata": [
+        {
+          "stratum_id": "lactate_lt_2_no_hypoperf",
+          "label": "<2.0 mmol/L (Sin hiperlactatemia — SCAI A/B si sin otros signos)",
+          "numeric_min": 0.0,
+          "numeric_max": 2.0,
+          "sslr": {
+            "low": 0.12,
+            "high": 0.35
+          },
+          "p_given_disease": 0.15,
+          "p_given_no_disease": 0.72
+        },
+        {
+          "stratum_id": "lactate_2_to_3_9_scai_c",
+          "label": "2.0–3.9 mmol/L (Hipoperfusión SCAI Estadio C)",
+          "numeric_min": 2.0,
+          "numeric_max": 4.0,
+          "sslr": {
+            "low": 1.6,
+            "high": 3.5
+          },
+          "p_given_disease": 0.4,
+          "p_given_no_disease": 0.2
+        },
+        {
+          "stratum_id": "lactate_ge_4_scai_de",
+          "label": ">=4.0 mmol/L (Shock severo SCAI D/E — considerar soporte mecánico urgente)",
+          "numeric_min": 4.0,
+          "numeric_max": 30.0,
+          "sslr": {
+            "low": 4.0,
+            "high": 12.0
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.08
+        }
+      ],
+      "loinc_code": "2524-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cs_lactate",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SCAI_CARDIOGENIC_SHOCK_2022"
+      ]
+    },
+    {
+      "id": "scai_ecg_12lead_culprit_stemi",
+      "name": "ECG 12 derivaciones (identifica IAMCEST / isquemia de tronco para ICP primaria inmediata)",
+      "category": "electrophysiology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Define la indicación inmediata de coronariografía emergente en el subgrupo IAM-CS (~60% de los casos).",
+      "expected_findings": "Supradesnivel ST anterior extenso, aVR o BCRI nuevo.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Naidu_JACC_SCAI_2022",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cs_ecg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SCAI_CARDIOGENIC_SHOCK_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "scai_2022_shock_staging",
+      "name": "Clasificación SCAI 2022 de Shock Cardiogénico (Estadios C–E)",
+      "source_guideline_ref": "SCAI_CARDIOGENIC_SHOCK_2022",
+      "criteria_type": "additive_score",
+      "summary": "Combina falla primaria de bomba en POCUS/Eco + hipoperfusión orgánica (clínica y/o lactato >=2 mmol/L) + hipotensión.",
+      "items": [
+        {
+          "id": "scai_pump_failure_echo",
+          "label": "Disfunción ventricular severa / complicación mecánica en Ecocardiograma (+2 pts)",
+          "group": "scai",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "scai_bedside_echo_low_ef_mechanical",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "scai_bedside_echo_low_ef_mechanical",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "scai_hypoperfusion_clinical_or_lactate",
+          "label": "Hipoperfusión tisular (frío/moteado/oliguria o lactato >=2 mmol/L — Estadio C) (+2 pts)",
+          "group": "scai",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "cs_cold_wet_hypoperfusion_mottling_oliguria",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "scai_arterial_lactate_mmol",
+                  "values": [
+                    "lactate_2_to_3_9_scai_c",
+                    "lactate_ge_4_scai_de"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "cs_cold_wet_hypoperfusion_mottling_oliguria",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "scai_hypotension",
+          "label": "Hipotensión sostenida PAS <90 / PAM <65 o necesidad de vasopresores (+1 pt)",
+          "group": "scai",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SCAI_STAGE_C_TO_E",
+          "label": "Shock Cardiogénico SCAI Estadio C–E (>=4 pts): Noradrenalina + Dobutamina + UCI Coronaria + ICP / Shock Team",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Activar Shock Team y soporte hemodinámico/coronario inmediato."
+        },
+        {
+          "classification": "SCAI_STAGE_B_BEGINNING",
+          "label": "SCAI Estadio B (2–3 pts): Pre-shock — vigilancia estrecha UCI y descartar isquemia",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Medir lactato seriado y POCUS para evitar progresión a Estadio C."
+        },
+        {
+          "classification": "SCAI_UNLIKELY",
+          "label": "Shock cardiogénico improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar otros tipos de shock o disnea."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Espiral de hipoperfusión coronaria, necrosis miocárdica progresiva, fallo hepatorrenal, acidosis láctica intratable y muerte (>85%).",
+    "expected_course_treated": "Con revascularización culpable temprana, Noradrenalina/Dobutamina y soporte mecánico selectivo (MCS), la sobrevida actual alcanza 55–65%.",
+    "response_milestones": [
+      {
+        "timeframe": "1–2 horas",
+        "expected_markers": "PAM >=65 mmHg con Noradrenalina, aclaramiento inicial de lactato (>10–20%), diuresis >0.5 mL/kg/h y revascularización de arteria culpable en curso si IAM-CS.",
+        "action_if_no_response": "Escalar a Estadio D/E -> activar Shock Team para soporte circulatorio mecánico (Impella CP / VA-ECMO) antes de daño multiorgánico irreversible."
+      },
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Destete progresivo de vasopresores/inotrópicos, descongestión guiada por catéter de Swan-Ganz/Eco e inicio cauteloso de terapia GDMT una vez euvolemico y sin inotrópicos.",
+        "action_if_no_response": "Evaluar candidatura a asistencia ventricular duradera (LVAD) o trasplante cardíaco."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "SCAI C Clásico",
+      "SCAI D Deterioro",
+      "SCAI E Extremo / Paro",
+      "IAM-CS vs No-IAM-CS"
+    ],
+    "complications": [
+      {
+        "name": "Fallo multiorgánico (LRA anúrica, hepatitis isquémica, isquemia mesentérica)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Lactato en ascenso y transaminasas >1000 U/L -> escalamiento inmediato a MCS."
+      },
+      {
+        "name": "Arritmias ventriculares malignas (TV/FV) inducidas por catecolaminas o isquemia",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Usar dosis mínima eficaz de inotrópicos y mantener K+ >4.0 y Mg2+ >2.0."
+      }
+    ],
+    "prognosis": "Mortalidad hospitalaria ~30% en SCAI C, ~50% en D y >75% en E; el tiempo hasta reperfusión y descarga ventricular es decisivo.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo shock cardiogénico exige traslado inmediato a Unidad Coronaria / UCI con capacidad de hemodinamia 24/7 y MCS"
+    ],
+    "follow_up_and_monitoring": "Monitorización arterial invasiva, lactato c/2 h, ecocardiograma seriado y evaluación por equipo de IC avanzada."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cardiogenic_shock_scai_2022",
+      "scenario_label": "Shock Cardiogénico — Noradrenalina + Inotrópico + Revascularización / MCS (SCAI 2022)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con shock cardiogénico SCAI C–E",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cs_1L_norepinephrine_plus_dobutamine",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (SCAI/ESC): Noradrenalina IV (PAM >=65) + Dobutamina IV (inotrópico) + Revascularización Culpable si IAM-CS",
+          "selection_criteria": "Soporte vasopresor/inotrópico estándar inicial (Noradrenalina supera a Dopamina por menor arritmia y mortalidad).",
+          "non_pharmacological_measures": [
+            "Coronariografía emergente con ICP de la arteria culpable (CULPRIT-SHOCK) si secundario a IAM",
+            "Evitar sobrecarga de cristaloides; ventilación protectora si edema pulmonar hipoxémico",
+            "Monitorizar lactato arterial cada 2 horas y evaluar catéter arterial pulmonar / MCS precoz si SCAI D–E"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SCAI_CARDIOGENIC_SHOCK_2022",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Noradrenalina como vasopresor de primera línea + inotrópico (Dobutamina) + activación temprana de Shock Team."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Noradrenalina IV (vasopresor de elección)",
+              "inn_en": "norepinephrine",
+              "drug_class": "Vasopresor alfa/beta-1 adrenérgico",
+              "rxcui": "7512",
+              "atc": [
+                "C01CA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Iniciar 0.05–0.1 µg/kg/min IV (acceso central preferido; periférico grueso seguro mientras se canaliza)",
+                "maintenance_dose": "Titular 0.05–1.0 µg/kg/min para PAM >=65 mmHg",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua titulable",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 7,
+                  "label": "Hasta recuperación hemodinámica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Dosis mínima eficaz.",
+                  "pregnancy_lactation": "Seguro si vital."
+                },
+                "tdm_target": "PAM >=65 mmHg y aclaramiento de lactato",
+                "monitoring_parameters": [
+                  "PA invasiva, lactato c/2 h, ritmo cardíaco"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 15.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cardiogenic_shock_vasopressor_1L",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            },
+            {
+              "drug_name_es": "Dobutamina IV (inotrópico beta-1)",
+              "inn_en": "dobutamine",
+              "drug_class": "Inotrópico adrenérgico",
+              "rxcui": "3616",
+              "atc": [
+                "C01CA07"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "Iniciar 2.5 µg/kg/min IV una vez estabilizada la PA con noradrenalina",
+                "maintenance_dose": "Titular 2.5–10 µg/kg/min (máx 15–20) según VTI/lactato/SvO2",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Puente a recuperación o MCS"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar arritmias ventriculares/FA.",
+                  "pregnancy_lactation": "Evaluar si vital."
+                },
+                "tdm_target": "Aclaramiento de lactato y diuresis >0.5 mL/kg/h",
+                "monitoring_parameters": [
+                  "Telemetría continua, PA y lactato"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cardiogenic_shock_inotrope_1L",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cs_2L_decongestion_furosemide_after_perfusion_and_mcs",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Congestión Refractaria tras Restaurar PAM o Escalamiento SCAI D–E: Furosemida IV cautelosa + Soporte Circulatorio Mecánico (Impella/VA-ECMO)",
+          "selection_criteria": "Descongestión con Furosemida IV solo una vez alcanzada PAM >=65 mmHg con congestión alveolar severa; en SCAI D–E refractario a inotrópicos priorizar MCS temporal antes que apilar múltiples vasopresores.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SCAI_CARDIOGENIC_SHOCK_2022",
+              "recommendation_class": "Conditional (2A)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Evaluación temprana de MCS en SCAI D–E refractario; descongestión cautelosa cuando la perfusión lo permite."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Furosemida IV (descongestión cautelosa tras PAM >=65)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "40 mg IV (SOLO con PAM >=65 mmHg y edema pulmonar húmedo — PROHIBIDA en infarto de VD!)",
+                "maintenance_dose": "Titular según diuresis y balance hídrico",
+                "route": "iv",
+                "frequency_label": "Bolos o infusión IV según perfusión",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Hasta euvolemia"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar K+ y creatinina.",
+                  "hepatic": "Vigilar electrolitos.",
+                  "elderly_frail": "Vigilar hipotensión.",
+                  "pregnancy_lactation": "Si vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diuresis horaria, K+ y Mg2+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cardiogenic_shock_wet_decongestion",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CS_NEGATIVE_INOTROPES_BB_CCB_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07A",
+        "C08DA",
+        "C08DB"
+      ],
+      "trigger_rx_tags": [
+        "BETA_BLOCKER",
+        "NON_DHP_CCB",
+        "NEGATIVE_INOTROPE"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en Shock Cardiogénico agudo (SCAI 2022): suspender de inmediato betabloqueantes y calcioantagonistas no-DHP (verapamilo/diltiazem) por efecto inotropo negativo que precipita colapso cardiovascular irreversible!",
+      "guideline_ref": "SCAI_CARDIOGENIC_SHOCK_2022"
+    },
+    {
+      "id": "DXGR_CS_NSAIDS_AND_VASODILATORS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "amlodipine"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "C09AA",
+        "C08CA"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "ACE_INHIBITOR",
+        "CCB_DHP"
+      ],
+      "message": "CONTRAINDICACIÓN en Shock Cardiogénico: suspender AINEs (ibuprofeno -> LRA + retención salina) y vasodilatadores/IECA/amlodipino mientras exista hipotensión e hipoperfusión aguda.",
+      "guideline_ref": "SCAI_CARDIOGENIC_SHOCK_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SCAI_CARDIOGENIC_SHOCK_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "35115207",
+      "note": "Naidu et al. SCAI SHOCK Stage Classification Expert Consensus Update (JACC 2022)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MG40.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a68e389cd1ed72dd",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

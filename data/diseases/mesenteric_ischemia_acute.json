@@ -1,0 +1,766 @@
+{
+  "id": "mesenteric_ischemia_acute",
+  "name_es": "Isquemia Mesentérica Aguda",
+  "name_en": "Acute Mesenteric Ischemia (WSES 2022)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "DD30.1",
+      "title_es": "Isquemia mesentérica arterial aguda",
+      "title_en": "Acute mesenteric arterial ischaemia",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1500916500"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K55.0"
+      ],
+      "snomed_ct": [
+        "235796008"
+      ],
+      "mondo": [
+        "MONDO:0005162"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D008639"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Isquemia mesentérica aguda",
+      "Infarto intestinal",
+      "Embolia de arteria mesentérica superior",
+      "Trombosis mesentérica"
+    ],
+    "synonyms_en": [
+      "Acute mesenteric ischemia",
+      "AMI",
+      "Bowel infarction"
+    ],
+    "specialties": [
+      "Cirugía Vascular",
+      "Cirugía General",
+      "Emergentología",
+      "Gastroenterología"
+    ],
+    "organ_systems": [
+      "Digestivo / Vascular"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Catástrofe vascular abdominal con mortalidad del 50–80% por oclusión aguda de la arteria mesentérica superior (embolia cardiogénica por FA ~40–50%, trombosis aterosclerótica ~25%, trombosis venosa ~10% o isquemia no oclusiva/NOMI ~20%). Signo semiológico clásico inconfundible: DOLOR ABDOMINAL AGUDO EXTREMO DESPROPORCIONADO AL EXAMEN FÍSICO (abdomen inicialmente blando sin defensa!) en un paciente añoso con fibrilación auricular o vasculopatía. Guía WSES 2022: solicitar ANGIO-TC TRIFÁSICA ABDOMINAL INMEDIATA (sensibilidad ~93%, especificidad ~96% — JAMÁS retrasar esperando elevación de lactato sérico porque un lactato normal NO descarta isquemia temprana reversible!). Tratamiento STAT: Reanimación + Heparina No Fraccionada IV + Antibióticos de amplio espectro (Piperacilina-Tazobactam o Meropenem) + REVASCULARIZACIÓN ENDOVASCULAR/QUIRÚRGICA URGENTE (laparotomía de control de daños inmediata si ya existe peritonitis o neumatosis/necrosis transmural).",
+    "fisiopatologia_esencial": "La isquemia mucosa ocurre en <1 hora provocando dolor isquémico visceral atroz con abdomen aún blando; a las 6–12 horas progresa a necrosis transmural, translocación bacteriana, acidosis láctica severa, peritonitis y shock séptico irreversible.",
+    "epidemiologia_clave": "Incidencia creciente en mayores de 70 años con FA sin anticoagulación adecuada o aterosclerosis difusa; el único factor que reduce la mortalidad <30% es el diagnóstico por Angio-TC ANTES de la necrosis transmural.",
+    "factores_de_riesgo": [
+      "Fibrilación auricular sin anticoagulación óptima, valvulopatía, trombo ventricular izquierdo o endocarditis",
+      "Aterosclerosis severa (angina mesentérica previa con pérdida de peso), estado de bajo gasto/shock (NOMI) o trombofilia (trombosis venosa mesentérica)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "TRAMPA LETAL WSES 2022: un LACTATO SÉRICO NORMAL jamás descarta Isquemia Mesentérica Aguda! Cuando el lactato sube (>4 mmol/L) y aparece abdomen en tabla, el intestino suele estar ya necrótico!",
+      "Un paciente con FA y dolor abdominal súbito severo que requiere opioides IV pero tiene abdomen blando al tacto merece Angio-TC trifásica STAT (no necesita creatinina previa para salvar el intestino!).",
+      "Iniciar Heparina no fraccionada IV (evitar HBPM por si requiere cirugía urgente) + antibióticos IV de amplio espectro al confirmar el diagnóstico."
+    ],
+    "trampas_diagnosticas": [
+      "Etiquetar el cuadro temprano como 'gastroenteritis' o 'cólico abdominal' porque el abdomen está blando y los laboratorios iniciales son normales.",
+      "Administrar AINEs o vasopresores alfa-adrenérgicos puros en dosis altas / digoxina (empeoran el vasoespasmo esplácnico!).",
+      "Realizar solo una TC sin contraste IV: una TC sin contraste NO visualiza la oclusión de la arteria mesentérica superior!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_bowel_obstruction",
+        "icd11_code": "DA91",
+        "name_es": "Obstrucción intestinal con estrangulación",
+        "distinguishing_clue": "Angio-TC abdominal diferencia oclusión vascular mesentérica de asa cerrada mecánica."
+      },
+      {
+        "disease_id": "acute_aortic_dissection",
+        "icd11_code": "BD50",
+        "name_es": "Disección aórtica con malperfusión mesentérica",
+        "distinguishing_clue": "Angio-TC toracoabdominal visualiza flap aórtico comprometiendo origen de AMS."
+      },
+      {
+        "disease_id": "peptic_ulcer_perforation",
+        "icd11_code": "DA63",
+        "name_es": "Úlcera péptica perforada",
+        "distinguishing_clue": "Produce rigidez abdominal en tabla inmediata y neumoperitoneo en TC."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ami_pain_out_of_proportion_to_exam",
+      "name": "Dolor abdominal agudo severo DESPROPORCIONADO al examen físico (abdomen inicialmente blando sin defensa)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "21522001",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "ami_pain_disproportion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "narrative_phrases_es": [
+        "isquemia mesenterica aguda",
+        "dolor abdominal desproporcionado al examen fisico",
+        "dolor abdominal intenso con abdomen blando"
+      ],
+      "clinical_pearl": "Sello semiológico temprano de oro: dispara Angio-TC trifásica STAT antes de que ocurra infarto transmural."
+    },
+    {
+      "id": "ami_atrial_fib_cardioembolic_or_vascular_risk",
+      "name": "Fibrilación auricular (especialmente mal anticoagulada), cardiopatía embolígena o angina mesentérica crónica previa",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0005110",
+      "snomed_ct": "49436004",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.52
+      },
+      "independence_group": "ami_embolic_source",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "narrative_phrases_es": [
+        "fa sin anticoagulacion con dolor abdominal",
+        "angina mesenterica previa"
+      ],
+      "clinical_pearl": "La embolia en la arteria mesentérica superior por FA explica ~50% de los casos agudos."
+    },
+    {
+      "id": "ami_acute_gut_emptying_vomiting_bloody_diarrhea",
+      "name": "Vaciamiento intestinal agudo (náuseas, vómitos y/o diarrea con sangre oculta o franca)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002014",
+      "snomed_ct": "62315008",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "ami_gi_emptying",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "narrative_phrases_es": [
+        "diarrea sanguinolenta con dolor abdominal intenso"
+      ],
+      "clinical_pearl": "La isquemia dispara hiperperistaltismo inicial seguido de íleo paralítico silencioso."
+    },
+    {
+      "id": "ami_peritonitis_shock_transmural_necrosis",
+      "name": "Signos tardíos de necrosis intestinal transmural: peritonitis difusa, distensión, shock o acidosis metabólica grave",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002586",
+      "snomed_ct": "48661000",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "ami_necrosis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "narrative_phrases_es": [
+        "peritonitis por infarto intestinal",
+        "necrosis mesenterica con shock"
+      ],
+      "clinical_pearl": "Indicación inmediata de laparotomía de emergencia + revascularización y resección."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": true,
+    "rationale": "WSES 2022: ventana crítica <6–12 horas; Angio-TC trifásica inmediata sin esperar lactato ni creatinina."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.035
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 97.0,
+      "icu": 98.0,
+      "ward": 94.0
+    },
+    "fn_catastrophic_k": 5.4,
+    "fp_catastrophic_k": 2.2,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.8
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "ami_pain_out_of_proportion_to_exam",
+      "ami_peritonitis_shock_transmural_necrosis"
+    ],
+    "l_anchor_full_clu": 11.0,
+    "l_anchor_emp_clu": 4.5,
+    "default_tx_harm_full_clu": 4.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ami_stat_cta_heparin_revascularization",
+      "name": "Protocolo STAT Isquemia Mesentérica (WSES 2022): Angio-TC Trifásica INMEDIATA + Heparina No Fraccionada IV + Antibiótico amplio espectro + Cirugía Vascular / Laparotomía",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ami_pain_out_of_proportion_to_exam",
+        "ami_peritonitis_shock_transmural_necrosis"
+      ],
+      "reason_es": "WSES 2022 (1A): cada hora de retraso incrementa exponencialmente la necrosis intestinal masiva; jamás esperar lactato elevado para pedir Angio-TC.",
+      "turnaround_hours": 0.35,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cta_abdomen_triphasic_mesenteric",
+      "name": "Angio-TC Trifásica de Abdomen (defecto de repleción en AMS / neumatosis intestinal / gas portal — Estándar Definitorio)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro (S ~93%, E ~96%): confirma oclusión arterial/venosa mesentérica y evalúa viabilidad parietal; supera al lactato sérico.",
+      "expected_findings": "Defecto de repleción en arteria mesentérica superior (AMS), falta de realce parietal, neumatosis intestinal o gas venoso portal.",
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 20.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.12,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "ami_cta_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_AMI_2022"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Angio-TC abdominal: Oclusión de arteria mesentérica superior / neumatosis intestinal",
+          "phrases": [
+            "oclusion de arteria mesenterica superior",
+            "neumatosis intestinal en angio tc",
+            "isquemia mesenterica en angiotc",
+            "gas en vena porta"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Angio-TC abdominal: Vasos mesentéricos permeables sin signos de isquemia",
+          "phrases": [
+            "vasos mesentericos permeables en angiotc"
+          ]
+        }
+      ],
+      "subsumes_ids": [
+        "ami_lactate_ddimer_screen"
+      ],
+      "superior_modality_supersedes": [
+        "ami_lactate_ddimer_screen"
+      ]
+    },
+    {
+      "id": "ami_lactate_ddimer_screen",
+      "name": "Lactato sérico y Dímero-D (ALERTA: un lactato normal JAMÁS descarta isquemia temprana!)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "El lactato elevado apoya necrosis avanzada pero su normalidad NO excluye isquemia mesentérica precoz; superado por Angio-TC.",
+      "expected_findings": "Lactato >2 mmol/L y leucocitosis marcada (tardíos); Dímero-D casi siempre elevado.",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.78
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "ami_cta_gold",
+      "axis_correlation_tier": "same_pathophysiology",
+      "guideline_refs": [
+        "WSES_AMI_2022"
+      ]
+    },
+    {
+      "id": "ami_ecg_af_and_coag_baseline",
+      "name": "ECG 12 derivaciones (FA embolígena), coagulograma, grupo y factor prequirúrgico",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Confirma FA oculta y prepara al paciente para heparina IV y cirugía vascular.",
+      "expected_findings": "FA en ~50% de las embolias mesentéricas; coagulograma basal.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bala_WJES_AMI_2022",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "ami_preop",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_AMI_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wses_2022_ami_cta_gate",
+      "name": "Confirmación por Angio-TC Trifásica de Isquemia Mesentérica Aguda (WSES 2022)",
+      "source_guideline_ref": "WSES_AMI_2022",
+      "criteria_type": "definitional_gate",
+      "summary": "Confirmación de oclusión vascular mesentérica o isquemia parietal en Angio-TC trifásica (o hallazgo intraoperatorio).",
+      "items": [
+        {
+          "id": "ami_cta_confirmed",
+          "label": "Angio-TC trifásica confirma oclusión arterial/venosa mesentérica o necrosis parietal",
+          "group": "ami",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "cta_abdomen_triphasic_mesenteric",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cta_abdomen_triphasic_mesenteric",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AMI_CONFIRMED",
+          "label": "Isquemia Mesentérica Confirmada — Heparina IV + Antibióticos + Revascularización / Laparotomía STAT",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Cirugía vascular/general inmediata; daño control + second-look a 24–48 h si necrosis."
+        },
+        {
+          "classification": "AMI_EXCLUDED",
+          "label": "Angio-TC sin oclusión ni isquemia mesentérica",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar otra causa de dolor abdominal agudo."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "wses_2022_ami_cta_gate",
+    "required_item_ids": [
+      "ami_cta_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "ami_cta_confirmed"
+    ],
+    "blocking_message_es": "Compuerta definitoria WSES 2022: confirmar isquemia/oclusión mesentérica en Angio-TC trifásica (sin retrasar por lactato normal)."
+  },
+  "evolution": {
+    "natural_history_untreated": "Infarto intestinal masivo, perforación, shock séptico refractario y mortalidad cercana al 100%.",
+    "expected_course_treated": "Con revascularización endovascular/quirúrgica temprana (<6–12 h) la sobrevida sube a 60–75%; las resecciones extensas pueden dejar síndrome de intestino corto.",
+    "response_milestones": [
+      {
+        "timeframe": "0–6 horas",
+        "expected_markers": "Reperfusión endovascular (trombectomía/stent) o embolectomía abierta + evaluación de viabilidad intestinal.",
+        "action_if_no_response": "Laparotomía de control de daños con abdomen abierto y reevaluación ('second-look') a las 24–48 horas."
+      },
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Descenso de lactato, recuperación de perfusión esplácnica y transición a anticoagulación crónica si causa embolígena (FA).",
+        "action_if_no_response": "Reoperación ante deterioro séptico o sospecha de re-trombosis."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Embolia AMS (FA)",
+      "Trombosis aterosclerótica AMS",
+      "Isquemia no oclusiva (NOMI)",
+      "Trombosis venosa mesentérica"
+    ],
+    "complications": [
+      {
+        "name": "Necrosis intestinal masiva con síndrome de intestino corto o muerte",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Acidosis láctica progresiva y neumatosis -> laparotomía de rescate."
+      },
+      {
+        "name": "Síndrome de reperfusión (hiperkalemia, acidosis, fallo multiorgánico)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Monitorización estrecha en UCI tras desoclusión de AMS."
+      }
+    ],
+    "prognosis": "Mortalidad global 50–65%, pero <20–30% cuando se diagnostica y revasculariza precozmente antes de peritonitis.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda sospecha confirmada exige UCI quirúrgica y cirugía vascular/general inmediata"
+    ],
+    "follow_up_and_monitoring": "Anticoagulación crónica indefinida en causa cardioembólica (FA) o antiagregación/estatina en trombosis aterosclerótica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ami_wses_2022_protocol",
+      "scenario_label": "Isquemia Mesentérica Aguda — Heparina No Fraccionada IV + Antibióticos + Revascularización (WSES 2022)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con isquemia mesentérica aguda confirmada",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ami_1L_ufh_iv_plus_piptazo_revascularization",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (WSES 2022): Heparina No Fraccionada IV + Piperacilina-Tazobactam IV (o Meropenem) + Revascularización Endovascular / Quirúrgica",
+          "selection_criteria": "HNF IV (reversible ante cirugía inmediata!) + cobertura antibiótica contra translocación bacteriana intestinal + revascularización urgente.",
+          "non_pharmacological_measures": [
+            "Reanimación con cristaloides balanceados, SNG descompresiva y ayuno absoluto",
+            "Revascularización endovascular urgente si sin peritonitis; laparotomía inmediata + 'second-look' 24–48 h si peritonitis/necrosis",
+            "Evitar vasopresores alfa puros en exceso y digoxina (agravan vasoespasmo esplácnico)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_AMI_2022",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Anticoagulación inmediata con HNF IV + antibióticos de amplio espectro + revascularización precoz."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Heparina No Fraccionada (HNF) IV",
+              "inn_en": "heparin unfractionated",
+              "drug_class": "Anticoagulante parenteral titulable/reversible",
+              "rxcui": "5224",
+              "atc": [
+                "B01AB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "80 UI/kg IV bolo (máx 5000 UI)",
+                "maintenance_dose": "18 UI/kg/h IV titulando aPTT 1.5–2.5× control (fácilmente reversible con protamina antes de cirugía)",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "Fase perioperatoria -> anticoagulación definitiva"
+                },
+                "adjustments": {
+                  "renal": "De elección en LRA (eliminación no renal).",
+                  "hepatic": "Monitorizar aPTT.",
+                  "elderly_frail": "Vigilar sangrado.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "aPTT 1.5–2.5× control",
+                "monitoring_parameters": [
+                  "aPTT c/6 h y plaquetas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 250.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ami_anticoagulation_ufh_1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Piperacilina / Tazobactam IV",
+              "inn_en": "piperacillin-tazobactam",
+              "drug_class": "Betalactámico antipseudomónico + anaerobios",
+              "rxcui": "312440",
+              "atc": [
+                "J01CR05"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "4.5 g IV STAT",
+                "maintenance_dose": "4.5 g IV cada 6–8 h en infusión extendida",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "Cobertura de translocación bacteriana"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <40.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar LRA si vancomicina asociada.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos de sepsis y TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 18000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ami_bacterial_translocation_prophylaxis",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ami_2L_septic_necrosis_meropenem_iv",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Shock Séptico, Necrosis o Alergia a Penicilina: Meropenem 1 g IV c/8 h + HNF IV + Laparotomía",
+          "selection_criteria": "Cobertura carbapenémica (incluye BLEE y anaerobios) en peritonitis por infarto intestinal o choque séptico.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_AMI_2022",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Carbapenémico IV en pacientes críticos o alto riesgo de patógenos multirresistentes."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico amplio espectro",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV bolo inicial",
+                "maintenance_dose": "1 g IV cada 8 horas en infusión extendida 3 h",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "Control de foco quirúrgico"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar por TFG.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG y aclaramiento de lactato"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "ami_septic_necrosis_meropenem",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AMI_NSAIDS_MUCOSAL_ISCHEMIA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en Isquemia Mesentérica Aguda: los AINEs (ibuprofeno) inhiben prostaglandinas vasodilatadoras esplácnicas, agravan la isquemia mucosa y aumentan el riesgo de perforación y sangrado!",
+      "guideline_ref": "WSES_AMI_2022"
+    },
+    {
+      "id": "DXGR_AMI_DIGOXIN_SPLANCHNIC_VASOSPASM_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C01AA05"
+      ],
+      "trigger_rx_tags": [
+        "DIGOXIN_NTI"
+      ],
+      "message": "Alerta vascular en Isquemia Mesentérica (WSES 2022): la digoxina provoca vasoconstricción directa de la arteria mesentérica superior (agravando isquemia no oclusiva/NOMI) — suspender.",
+      "guideline_ref": "WSES_AMI_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_AMI_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "36261775",
+      "note": "Bala et al. Acute mesenteric ischemia: updated guidelines of the WSES (WJES 2022)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DD30.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "7527bf66401a77de",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

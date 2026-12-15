@@ -1,0 +1,791 @@
+{
+  "id": "lower_gi_bleeding",
+  "name_es": "Hemorragia Digestiva Baja Aguda (HDB)",
+  "name_en": "Acute Lower Gastrointestinal Bleeding (ACG 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "ME24.9",
+      "title_es": "Hemorragia gastrointestinal aguda (hemorragia digestiva baja / hematoquecia ME24.A3)",
+      "title_en": "Gastrointestinal bleeding, not elsewhere classified (Lower GI bleeding / Haematochezia)",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/1500916900"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K92.1",
+        "K57.31",
+        "K62.5"
+      ],
+      "snomed_ct": [
+        "12063002"
+      ],
+      "mondo": [
+        "MONDO:0005160"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006471"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hemorragia digestiva baja",
+      "HDB",
+      "Hematoquecia aguda",
+      "Rectorragia masiva",
+      "Sangrado diverticular"
+    ],
+    "synonyms_en": [
+      "Lower gastrointestinal bleeding",
+      "LGIB",
+      "Hematochezia"
+    ],
+    "specialties": [
+      "Gastroenterología",
+      "Emergentología",
+      "Cirugía General",
+      "Radiología Intervencionista"
+    ],
+    "organ_systems": [
+      "Digestivo / Hemodinamia"
+    ],
+    "etiology_category": "cardiovascular_vascular",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Sangrado digestivo originado distalmente al ligamento de Treitz (principalmente colon: hemorragia diverticular ~30–50%, colitis isquémica, angiodisplasia, hemorroides, neoplasias y post-polipectomía) manifestado como hematoquecia (sangre rojo brillante o rojo vinoso con coágulos). Guía ACG 2023 (Sengupta et al.): 1) Reanimación hemodinámica + estrategia transfusional RESTRICTIVA (umbral Hb <7 g/dL, o <8 g/dL si cardiopatía isquémica activa); 2) Estratificar riesgo con SCORE DE OAKLAND (<=8 puntos permite alta segura y colonoscopía ambulatoria); 3) En HDB HEMODINÁMICAMENTE INESTABLE -> ANGIO-TC ABDOMINAL INMEDIATA (localiza extravasación activa para embolización superselectiva por radiología intervencionista en <90 min!) Y descartar siempre HDA masiva (hasta 10–15% de las hematoquecias con shock proceden de úlcera duodenal!); 4) En HDB estable hospitalizada -> COLONOSCOPÍA NO EMERGENTE tras preparación adecuada con polietilenglicol (sin beneficio de colonoscopía urgente <24 h frente a electiva intra-hospitalaria!). Suspender AINEs y pausar anticoagulantes durante el sangrado activo.",
+    "fisiopatologia_esencial": "Ruptura de vasos rectos en el cuello diverticular (sangrado arterial indoloro súbito), isquemia mucosa colónica (dolor + hematoquecia), ectasia vascular o ulceración tumoral; el 80% cesan espontáneamente pero conllevan alto riesgo en pacientes anticoagulados o añosos.",
+    "epidemiologia_clave": "Incidencia creciente en adultos mayores con anticoagulantes (DOAC/warfarina), antiagregantes y AINEs; la mortalidad (~2–4%) está ligada a comorbilidades cardiovasculares y hemorragia masiva no localizada.",
+    "factores_de_riesgo": [
+      "Diverticulosis colónica, angiodisplasia (estenosis aórtica / síndrome de Heyde), enfermedad vascular mesentérica o polipectomía reciente",
+      "Anticoagulantes (warfarina, DOAC), doble antiagregación y AINEs (ibuprofeno/diclofenac)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "ACG 2023 (1B): ante HDB con INESTABILIDAD HEMODINÁMICA (índice de shock FC/PAS >1), el primer estudio diagnóstico ES la ANGIO-TC ABDOMINAL (NO la colonoscopía!) para embolizar inmediatamente el vaso sangrante!",
+      "REGLA DE ORO: hasta 10–15% de los pacientes con hematoquecia profusa e hipotensión/urea elevada en realidad tienen una HEMORRAGIA DIGESTIVA ALTA masiva -> considerar VEDA si Angio-TC no muestra foco colónico o índice BUN/Cr >30!",
+      "A diferencia de la HDA, la ACG 2023 demuestra que la colonoscopía de urgencia (<24 h) NO reduce resangrado ni mortalidad frente a una colonoscopía bien preparada dentro de 24–48 h en pacientes estables!"
+    ],
+    "trampas_diagnosticas": [
+      "No administrar ácido tranexámico de rutina en HDB: el ensayo HALT-IT demostró ausencia de beneficio y aumento de eventos tromboembólicos venosos (ACG 2023 recomienda en contra!).",
+      "En pacientes tomando DOAC (apixabán/rivaroxabán) con sangrado moderado autolimitado suele bastar suspender el fármaco; reservar reversión específica / CCP solo para hemorragia potencialmente mortal.",
+      "El dolor abdominal agudo seguido de hematoquecia en un paciente mayor sugiere COLITIS ISQUÉMICA (la hemorragia diverticular suele ser indolora!)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "upper_gi_bleeding",
+        "icd11_code": "ME24.90",
+        "name_es": "Hemorragia digestiva alta masiva con tránsito acelerado (10–15% de las hematoquecias en shock!)",
+        "distinguishing_clue": "Índice BUN/creatinina >30, inestabilidad hemodinámica o antecedente de cirrosis/úlcera -> VEDA obligatoria."
+      },
+      {
+        "disease_id": "mesenteric_ischemia_acute",
+        "icd11_code": "DD30.1",
+        "name_es": "Isquemia mesentérica aguda / colitis isquémica",
+        "distinguishing_clue": "Dolor abdominal intenso precediendo la hematoquecia -> Angio-TC abdominal."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "lgib_bright_red_hematochezia_clots",
+      "name": "Hematoquecia aguda (evacuación de sangre rojo brillante o rojo vinoso con coágulos, habitualmente indolora si diverticular)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002573",
+      "snomed_ct": "405729008",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "lgib_bleed_sign",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "narrative_phrases_es": [
+        "hemorragia digestiva baja",
+        "hematoquecia con coagulos",
+        "rectorragia abundante",
+        "sangrado rojo rutilante rectal"
+      ],
+      "clinical_pearl": "Confirmar siempre con tacto rectal (distingue sangre fresca de melena) y evaluar índice de shock (FC/PAS)."
+    },
+    {
+      "id": "lgib_hemodynamic_instability_shock_index_gt1",
+      "name": "Inestabilidad hemodinámica / índice de shock >1 (FC > PAS), síncope u ortostatismo severo (indicación de Angio-TC STAT!)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "lgib_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "narrative_phrases_es": [
+        "hematoquecia con hipotension",
+        "hdb inestable",
+        "indice de shock mayor a 1 con sangrado rectal"
+      ],
+      "clinical_pearl": "ACG 2023: índice de shock >1 dispara Angio-TC abdominal STAT para localización y embolización."
+    },
+    {
+      "id": "lgib_diverticulosis_anticoagulant_nsaid_risk",
+      "name": "Antecedente de diverticulosis, polipectomía reciente (<14 días) o exposición a anticoagulantes / AINEs / antiagregantes",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002573",
+      "snomed_ct": "12063002",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "lgib_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "narrative_phrases_es": [
+        "sangrado post polipectomia",
+        "hematoquecia en paciente anticoagulado"
+      ],
+      "clinical_pearl": "Suspender AINEs y evaluar pausa de anticoagulación (retomar precozmente una vez lograda hemostasia para evitar trombosis)."
+    },
+    {
+      "id": "lgib_absence_of_hematemesis_normal_bun_cr",
+      "name": "Ausencia de hematemesis y relación BUN/creatinina <30 (apoya origen colónico frente a HDA masiva)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002573",
+      "snomed_ct": "12063002",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "lgib_source_clue",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "clinical_pearl": "Si hay inestabilidad severa o BUN/Cr >30, descartar siempre HDA rápida con VEDA."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "En sangrado activo inestable se requiere reanimación, transfusión Hb <7 y Angio-TC STAT para embolización."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.025,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "ward": 80.0,
+      "icu": 90.0,
+      "outpatient": 64.0
+    },
+    "fn_catastrophic_k": 4.2,
+    "fp_catastrophic_k": 1.8,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "ward": 1.4,
+      "icu": 2.4,
+      "outpatient": 0.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "lgib_hemodynamic_instability_shock_index_gt1"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "lgib_stat_resuscitation_cta_embolization",
+      "name": "Protocolo STAT HDB Inestable (ACG 2023): 2 Vías Gruesas + Transfusión Restrictiva (Hb <7) + Suspender Anticoagulantes/AINEs + Angio-TC Abdominal STAT (-> Embolización IR <90 min)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "lgib_hemodynamic_instability_shock_index_gt1"
+      ],
+      "reason_es": "ACG 2023 (1B): en hematoquecia con inestabilidad hemodinámica, la Angio-TC inmediata permite embolización transcatéter rápida y descarta sangrado proximal.",
+      "turnaround_hours": 0.35,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "lgib_cta_abdomen_active_bleeding",
+      "name": "Angio-TC Abdominal STAT (extravasación activa de contraste en colon — 1.º estudio en HDB inestable ACG 2023)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Localiza sangrado arterial activo (>0.3–0.5 mL/min) para embolización intervencionista inmediata sin necesidad de preparación colónica.",
+      "expected_findings": "Blush / extravasación intraluminal de contraste en colon (divertículo/angiodisplasia) o detección de foco proximal.",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.92
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "lr_pos": {
+        "low": 14.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.1,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "lgib_cta",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_LGIB_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Angio-TC abdominal: Extravasación activa colónica (HDB)",
+          "phrases": [
+            "extravasacion activa en colon en angiotc",
+            "sangrado diverticular activo en angiotc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgib_colonoscopy_after_prep",
+      "name": "Colonoscopía completa tras preparación con PEG (identifica y trata lesión colónica — Estándar Definitorio en HDB estable ACG 2023)",
+      "category": "endoscopy",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro etiológico y terapéutico (clips/termocoagulación) en pacientes estables hospitalizados (sin necesidad de urgencia <24 h).",
+      "expected_findings": "Divertículo con estigma de sangrado reciente, colitis isquémica, angiodisplasia, úlcera rectal o neoplasia.",
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.95
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "lr_pos": {
+        "low": 25.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "18746-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.5,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "lgib_colonoscopy",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_LGIB_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Colonoscopía: Foco colónico confirmado (diverticular / colitis isquémica / angiodisplasia)",
+          "phrases": [
+            "colonoscopia con sangrado diverticular",
+            "diverticulo sangrante en colonoscopia",
+            "colitis isquemica en colonoscopia"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Colonoscopía normal sin fuente colónica",
+          "phrases": [
+            "colonoscopia normal sin sangrado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lgib_hemoglobin_coag_oakland_panel",
+      "name": "Hemoglobina seriada, plaquetas, INR, BUN/creatinina y tipificación (guía umbral transfusional Hb <7 g/dL y Score de Oakland)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Define transfusión restrictiva (Hb <7), detecta coagulopatía supraterapéutica (warfarina) y calcula BUN/Cr para excluir HDA.",
+      "expected_findings": "Caída de Hb (puede ser normal inicialmente en sangrado hiperagudo!); INR elevado si AVK.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sengupta_AJG_LGIB_2023",
+      "turnaround_hours": 0.35,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "lgib_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_LGIB_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acg_2023_lgib_confirmation_and_oakland",
+      "name": "Estratificación de Riesgo y Confirmación de HDB Aguda (ACG 2023)",
+      "source_guideline_ref": "ACG_LGIB_2023",
+      "criteria_type": "additive_score",
+      "summary": "Integra hematoquecia confirmada + inestabilidad/anemia (Oakland >8 -> internar) + localización por Angio-TC (inestable) o Colonoscopía (estable).",
+      "items": [
+        {
+          "id": "lgib_hematochezia_item",
+          "label": "Hematoquecia objetiva con sangre roja/coágulos (+2 pts)",
+          "group": "lgib",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "lgib_bright_red_hematochezia_clots",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "lgib_bright_red_hematochezia_clots",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "lgib_shock_item",
+          "label": "Inestabilidad hemodinámica / Índice de shock >1 (+2 pts — Angio-TC STAT)",
+          "group": "lgib",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "lgib_hemodynamic_instability_shock_index_gt1",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "lgib_hemodynamic_instability_shock_index_gt1",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "lgib_localized_source",
+          "label": "Fuente colónica localizada en Angio-TC o Colonoscopía (+2 pts)",
+          "group": "lgib",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "lgib_cta_abdomen_active_bleeding",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "lgib_colonoscopy_after_prep",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "lgib_colonoscopy_after_prep",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "LGIB_HIGH_RISK_OR_CONFIRMED",
+          "label": "HDB Confirmada / Alto Riesgo (>=4 pts) — Internación, Hb <7 restrictiva y Angio-TC STAT si inestable / Colonoscopía tras preparación",
+          "min_score": 4,
+          "max_score": 6,
+          "clinical_action": "Suspender AINEs/anticoagulantes en sangrado activo y tratar lesión localizada."
+        },
+        {
+          "classification": "LGIB_LOW_RISK_OAKLAND",
+          "label": "Hematoquecia estable (2–3 pts) — Calcular Score de Oakland (<=8 estudio ambulatorio seguro)",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evaluar Hb, vitales y comorbilidades para decidir internación vs ambulatorio."
+        },
+        {
+          "classification": "LGIB_UNLIKELY",
+          "label": "HDB improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar diagnóstico diferencial."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "~80% cesan espontáneamente, pero 15–20% presentan hemorragia persistente/recurrente con shock hipovolémico, isquemia miocárdica o muerte si no se localiza y trata.",
+    "expected_course_treated": "Sobrevida >96% con reanimación restrictiva, embolización superselectiva en casos inestables y hemostasia colonoscópica en estables.",
+    "response_milestones": [
+      {
+        "timeframe": "1–6 horas",
+        "expected_markers": "Estabilización hemodinámica con cristaloides/transfusiones (meta Hb 7–9 g/dL) y Angio-TC -> embolización IR si sangrado activo inestable.",
+        "action_if_no_response": "Descartar HDA masiva con VEDA; si falla embolización y sangrado exanguinante -> colectomía segmentaria guiada por localización."
+      },
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Colonoscopía completa con buena preparación, hemostasia endoscópica y decisión planificada de reinicio temprano de anticoagulación/aspirina secundaria.",
+        "action_if_no_response": "Considerar video-cápsula endoscópica (sospecha de intestino delgado) si VEDA y colonoscopía son negativas."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "HDB estable de bajo riesgo (Oakland <=8)",
+      "HDB hospitalizada estable (colonoscopía diferida <24–48 h)",
+      "HDB masiva inestable (Angio-TC -> embolización IR)"
+    ],
+    "complications": [
+      {
+        "name": "Shock hemorrágico e IAM tipo 2 por anemia aguda severa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Taquicardia, caída de Hb y troponina -> transfusión dirigida."
+      },
+      {
+        "name": "Tromboembolismo (ACV/TEP) si se prolonga innecesariamente la suspensión de anticoagulación crónica",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "ACG 2023: reanudar anticoagulación tan pronto se asegure hemostasia (típicamente 3–7 días)."
+      }
+    ],
+    "prognosis": "Mortalidad baja (~2–4%) con protocolo ACG 2023; evitar uso innecesario de TXA (riesgo trombótico HALT-IT).",
+    "escalation_or_hospitalization_criteria": [
+      "Score de Oakland >8, índice de shock >1, síncope, Hb <10 g/dL, anticoagulación o comorbilidad cardíaca -> internación"
+    ],
+    "follow_up_and_monitoring": "Suspender AINEs definitivamente, mantener aspirina solo si prevención cardiovascular secundaria y planificar reinicio seguro de anticoagulación."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "lgib_acg_2023_protocol",
+      "scenario_label": "Hemorragia Digestiva Baja — Reanimación + Embolización IR / Colonoscopía (ACG 2023)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con HDB aguda",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "lgib_1L_crystalloids_restrictive_transfusion_cta_or_colo",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ACG 2023): Cristaloides Balanceados IV + Transfusión Restrictiva (Hb <7) + Suspender Anticoagulantes/AINEs (+ Angio-TC si inestable / Colonoscopía si estable)",
+          "selection_criteria": "Manejo estándar inicial para toda HDB; NO administrar ácido tranexámico de rutina (ensayo HALT-IT).",
+          "non_pharmacological_measures": [
+            "Transfusión restrictiva de glóbulos rojos si Hb <7 g/dL (<8 g/dL en enfermedad coronaria activa)",
+            "Inestable (índice shock >1): Angio-TC STAT -> embolización superselectiva IR (<90 min)",
+            "Estable hospitalizado: preparación intestinal con PEG 4 L -> colonoscopía intrahospitalaria (no requiere urgencia nocturna)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_LGIB_2023",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Transfusión restrictiva Hb <7 g/dL, Angio-TC inicial en HDB inestable y colonoscopía no emergente en estable; no usar TXA de rutina."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ringer Lactato / Cristaloide Balanceado IV",
+              "inn_en": "lactated ringers",
+              "drug_class": "Cristaloide isotónico de reanimación",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1000 mL IV bolos titulados a perfusión/PA",
+                "maintenance_dose": "Evitar hemodilución excesiva; transfundir GR si Hb <7 g/dL o hemorragia exanguinante",
+                "route": "iv",
+                "frequency_label": "Bolos titulados a hemodinamia",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Reanimación inicial"
+                },
+                "adjustments": {
+                  "renal": "Vigilar sobrecarga.",
+                  "hepatic": "Preferir balanceados.",
+                  "elderly_frail": "Vigilar congestión.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "PAM >=65 mmHg y Hb >=7 g/dL",
+                "monitoring_parameters": [
+                  "FC, PA, diuresis y Hb seriada"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "lgib_hemodynamic_resuscitation",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "lgib_2L_exclude_brisk_ugib_ppi_and_reversal",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Hematoquecia Masiva con Sospecha de HDA Rápida (Shock / BUN:Cr >30): Omeprazol IV + VEDA Urgente (+ Reversión de Warfarina/DOAC si sangrado vital)",
+          "selection_criteria": "Cobertura inmediata de HDA masiva en el 10–15% de hematoquecias con inestabilidad severa hasta descartar origen gastroduodenal.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_LGIB_2023",
+              "recommendation_class": "Strong (1B)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Descartar HDA en hematoquecia con inestabilidad hemodinámica y reservar reversión de anticoagulantes para hemorragia potencialmente mortal."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Omeprazol IV (mientras se descarta HDA masiva en shock)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de bomba de protones IV",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "80 mg IV bolo STAT si sospecha de HDA rápida",
+                "maintenance_dose": "40 mg IV c/12 h hasta confirmar origen colónico",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas hasta descartar HDA",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta localizar foco"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hallazgos de Angio-TC / VEDA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "lgib_exclude_brisk_ugib_ppi",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_LGIB_NSAIDS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en HDB (ACG 2023): suspender de inmediato y definitivamente los AINEs (ibuprofeno/diclofenac) — principal causa reversible de sangrado diverticular y resangrado colónico!",
+      "guideline_ref": "ACG_LGIB_2023"
+    },
+    {
+      "id": "DXGR_LGIB_ANTICOAGULANTS_ACTIVE_BLEED_HOLD",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AE07",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VKA_WARFARIN",
+        "ANTICOAGULANT"
+      ],
+      "message": "CONTRAINDICACIÓN durante HDB activa (ACG 2023): pausar inmediatamente anticoagulantes (apixabán/DOAC/warfarina/heparina); reservar reversión (CCP/antídoto) para sangrado vital y planificar reinicio precoz una vez lograda hemostasia.",
+      "guideline_ref": "ACG_LGIB_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACG_LGIB_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "36735555",
+      "note": "Sengupta et al. Management of Patients With Acute Lower Gastrointestinal Bleeding: ACG Guideline (AJG 2023)"
+    },
+    {
+      "type": "ICD11",
+      "id": "ME24.9"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "4d5b07ceb9f5f99f",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

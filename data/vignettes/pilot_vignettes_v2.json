@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "2.8.0-ola2d",
+  "vignettes_version": "2.9.0-ola2e1",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -2092,6 +2092,425 @@
       "expected_alert_ids": [
         "DXGR_APAP_DUPLICATE_ACETAMINOPHEN_CONTRAINDICATED",
         "DXGR_APAP_CYP2E1_HEPATOTOXIC_INDUCERS"
+      ]
+    },
+    {
+      "vignette_id": "cs_v1_icu_scai_c_echo_low_ef_lactate_4_8_treat",
+      "disease_id": "cardiogenic_shock",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "cs_cold_wet_hypoperfusion_mottling_oliguria": "present",
+        "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65": "present",
+        "cs_pulmonary_congestion_jvd_s3_or_new_murmur": "present"
+      },
+      "test_results": {
+        "scai_bedside_echo_low_ef_mechanical": "positive",
+        "scai_arterial_lactate_mmol": 4.8
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cs_v2_er_normal_echo_lactate_1_0_excluded",
+      "disease_id": "cardiogenic_shock",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "cs_cold_wet_hypoperfusion_mottling_oliguria": "absent",
+        "cs_persistent_hypotension_sbp_lt_90_or_map_lt_65": "absent"
+      },
+      "test_results": {
+        "scai_bedside_echo_low_ef_mechanical": "negative",
+        "scai_arterial_lactate_mmol": 1.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "cs_v3_rx_ibuprofen_amlodipine_contraindicated",
+      "disease_id": "cardiogenic_shock",
+      "kind": "concomitant_bridge",
+      "scenario_id": "cardiogenic_shock_scai_2022",
+      "line_id": "cs_1L_norepinephrine_plus_dobutamine",
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "amlodipine"
+      ],
+      "expected_alert_ids": [
+        "DXGR_CS_NSAIDS_AND_VASODILATORS_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "vt_v1_er_wide_qrs_ecg_icd_shocks_treat",
+      "disease_id": "ventricular_tachycardia_storm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "vt_wide_complex_palpitations_or_icd_shocks": "present",
+        "vt_structural_heart_disease_prior_mi_low_ef": "present"
+      },
+      "test_results": {
+        "ecg_12lead_wide_complex_vt": "positive"
+      },
+      "criteria_answers": {
+        "vt_ecg_documented": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "vt_v2_er_sinus_rhythm_excluded",
+      "disease_id": "ventricular_tachycardia_storm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "vt_wide_complex_palpitations_or_icd_shocks": "absent"
+      },
+      "test_results": {
+        "ecg_12lead_wide_complex_vt": "negative"
+      },
+      "criteria_answers": {
+        "vt_ecg_documented": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "vt_v3_rx_levofloxacin_qt_contraindicated",
+      "disease_id": "ventricular_tachycardia_storm",
+      "kind": "concomitant_bridge",
+      "scenario_id": "vt_storm_esc_2022",
+      "line_id": "vt_1L_amiodarone_iv_plus_propranolol",
+      "baseline_drug_ids": [
+        "levofloxacin"
+      ],
+      "expected_alert_ids": [
+        "DXGR_VT_QT_PROLONGING_AND_CLASS_IC_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "bav_v1_er_hr_32_stokes_adams_ecg_bav3_treat",
+      "disease_id": "complete_av_block_bradyarrhythmia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "bav_extreme_symptomatic_bradycardia_lt_45": "present",
+        "bav_stokes_adams_syncope_or_shock": "present"
+      },
+      "test_results": {
+        "ecg_12lead_complete_av_block": "positive"
+      },
+      "criteria_answers": {
+        "bav_ecg_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "bav_v2_er_normal_av_conduction_excluded",
+      "disease_id": "complete_av_block_bradyarrhythmia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "bav_extreme_symptomatic_bradycardia_lt_45": "absent"
+      },
+      "test_results": {
+        "ecg_12lead_complete_av_block": "negative"
+      },
+      "criteria_answers": {
+        "bav_ecg_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "bav_v3_rx_amiodarone_av_blocker_contraindicated",
+      "disease_id": "complete_av_block_bradyarrhythmia",
+      "kind": "concomitant_bridge",
+      "scenario_id": "complete_av_block_acc_aha_2018",
+      "line_id": "bav_1L_atropine_and_pacing_bridge",
+      "baseline_drug_ids": [
+        "amiodarone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_BAV_AV_NODAL_BLOCKERS_AMIODARONE_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "svt_v1_er_regular_narrow_qrs_ecg_treat",
+      "disease_id": "supraventricular_tachycardia_avnrt",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "svt_abrupt_onset_regular_palpitations": "present",
+        "svt_neck_pounding_frog_sign": "present"
+      },
+      "test_results": {
+        "ecg_12lead_regular_narrow_svt": "positive"
+      },
+      "criteria_answers": {
+        "svt_ecg_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "svt_v2_er_normal_sinus_ecg_excluded",
+      "disease_id": "supraventricular_tachycardia_avnrt",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "svt_abrupt_onset_regular_palpitations": "absent"
+      },
+      "test_results": {
+        "ecg_12lead_regular_narrow_svt": "negative"
+      },
+      "criteria_answers": {
+        "svt_ecg_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "svt_v3_rx_amiodarone_wpw_warning",
+      "disease_id": "supraventricular_tachycardia_avnrt",
+      "kind": "concomitant_bridge",
+      "scenario_id": "svt_esc_2019_protocol",
+      "line_id": "svt_1L_valsalva_and_adenosine_iv",
+      "baseline_drug_ids": [
+        "amiodarone"
+      ],
+      "expected_alert_ids": [
+        "DXGR_SVT_WPW_PREEXCITED_AV_BLOCKER_WARNING"
+      ]
+    },
+    {
+      "vignette_id": "ami_v1_er_pain_disproportion_af_cta_sma_occlusion_treat",
+      "disease_id": "mesenteric_ischemia_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ami_pain_out_of_proportion_to_exam": "present",
+        "ami_atrial_fib_cardioembolic_or_vascular_risk": "present"
+      },
+      "test_results": {
+        "cta_abdomen_triphasic_mesenteric": "positive"
+      },
+      "criteria_answers": {
+        "ami_cta_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ami_v2_er_cta_patent_mesenteric_excluded",
+      "disease_id": "mesenteric_ischemia_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ami_pain_out_of_proportion_to_exam": "absent"
+      },
+      "test_results": {
+        "cta_abdomen_triphasic_mesenteric": "negative"
+      },
+      "criteria_answers": {
+        "ami_cta_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ami_v3_rx_ibuprofen_mucosal_ischemia_contraindicated",
+      "disease_id": "mesenteric_ischemia_acute",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ami_wses_2022_protocol",
+      "line_id": "ami_1L_ufh_iv_plus_piptazo_revascularization",
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_AMI_NSAIDS_MUCOSAL_ISCHEMIA_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "ards_v1_icu_pafi_110_bilateral_opacities_treat",
+      "disease_id": "ards_acute_respiratory_distress",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "ards_severe_refractory_hypoxemia_tachypnea": "present",
+        "ards_acute_insult_within_7_days": "present",
+        "ards_diffuse_bilateral_crackles_poor_compliance": "present"
+      },
+      "test_results": {
+        "ards_pao2_fio2_ratio_mmhg": 110,
+        "ards_chest_imaging_bilateral_opacities": "positive"
+      },
+      "criteria_answers": {
+        "ards_pafi_le_300": "true",
+        "ards_bilateral_imaging": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ards_v2_ward_pafi_420_clear_lungs_excluded",
+      "disease_id": "ards_acute_respiratory_distress",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "ards_severe_refractory_hypoxemia_tachypnea": "absent"
+      },
+      "test_results": {
+        "ards_pao2_fio2_ratio_mmhg": 420,
+        "ards_chest_imaging_bilateral_opacities": "negative"
+      },
+      "criteria_answers": {
+        "ards_pafi_le_300": "false",
+        "ards_bilateral_imaging": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ards_v3_rx_ibuprofen_fluid_aki_avoid",
+      "disease_id": "ards_acute_respiratory_distress",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ards_global_2024_icu_bundle",
+      "line_id": "ards_1L_dexamethasone_and_conservative_furosemide",
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_ARDS_NSAIDS_AKI_FLUID_RETENTION_AVOID"
+      ]
+    },
+    {
+      "vignette_id": "div_v1_er_llq_crp_175_ct_confirmed_treat",
+      "disease_id": "acute_diverticulitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "diverticulitis_llq_pain_tenderness": "present",
+        "diverticulitis_age_gt50_or_prior_diverticulosis": "present"
+      },
+      "test_results": {
+        "ct_abdomen_pelvis_contrast_diverticulitis": "positive",
+        "diverticulitis_crp_mg_l": 175
+      },
+      "criteria_answers": {
+        "div_ct_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "div_v2_er_ct_negative_crp_12_excluded",
+      "disease_id": "acute_diverticulitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "diverticulitis_llq_pain_tenderness": "absent"
+      },
+      "test_results": {
+        "ct_abdomen_pelvis_contrast_diverticulitis": "negative",
+        "diverticulitis_crp_mg_l": 12
+      },
+      "criteria_answers": {
+        "div_ct_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "div_v3_rx_ibuprofen_perforation_contraindicated",
+      "disease_id": "acute_diverticulitis",
+      "kind": "concomitant_bridge",
+      "scenario_id": "diverticulitis_wses_2020_stepped",
+      "line_id": "div_1L_outpatient_amox_clav_or_cipro_metro",
+      "baseline_drug_ids": [
+        "ibuprofen"
+      ],
+      "expected_alert_ids": [
+        "DXGR_DIVERTICULITIS_NSAIDS_PERFORATION_CONTRAINDICATED"
+      ]
+    },
+    {
+      "vignette_id": "ppu_v1_er_board_abdomen_ct_pneumoperitoneum_treat",
+      "disease_id": "peptic_ulcer_perforation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ppu_sudden_knife_like_epigastric_pain": "present",
+        "ppu_board_like_abdominal_rigidity_peritonitis": "present",
+        "ppu_nsaid_steroid_or_ulcer_history": "present"
+      },
+      "test_results": {
+        "ct_abdomen_pneumoperitoneum_ppu": "positive"
+      },
+      "criteria_answers": {
+        "ppu_free_air_confirmed": "true"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ppu_v2_er_ct_no_free_air_soft_abdomen_excluded",
+      "disease_id": "peptic_ulcer_perforation",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ppu_board_like_abdominal_rigidity_peritonitis": "absent"
+      },
+      "test_results": {
+        "ct_abdomen_pneumoperitoneum_ppu": "negative"
+      },
+      "criteria_answers": {
+        "ppu_free_air_confirmed": "false"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ppu_v3_rx_ibuprofen_apixaban_contraindicated",
+      "disease_id": "peptic_ulcer_perforation",
+      "kind": "concomitant_bridge",
+      "scenario_id": "ppu_wses_2020_protocol",
+      "line_id": "ppu_1L_omeprazole_iv_plus_piptazo_surgery",
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_PPU_NSAIDS_ASPIRIN_ABSOLUTE_CONTRAINDICATED",
+        "DXGR_PPU_ANTICOAGULANTS_URGENT_SURGERY_HOLD"
+      ]
+    },
+    {
+      "vignette_id": "lgib_v1_er_hematochezia_shock_cta_active_bleed_treat",
+      "disease_id": "lower_gi_bleeding",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "lgib_bright_red_hematochezia_clots": "present",
+        "lgib_hemodynamic_instability_shock_index_gt1": "present"
+      },
+      "test_results": {
+        "lgib_cta_abdomen_active_bleeding": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "lgib_v2_outpatient_no_hematochezia_colonoscopy_neg_excluded",
+      "disease_id": "lower_gi_bleeding",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "lgib_bright_red_hematochezia_clots": "absent"
+      },
+      "test_results": {
+        "lgib_colonoscopy_after_prep": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "lgib_v3_rx_ibuprofen_apixaban_active_bleed_contraindicated",
+      "disease_id": "lower_gi_bleeding",
+      "kind": "concomitant_bridge",
+      "scenario_id": "lgib_acg_2023_protocol",
+      "line_id": "lgib_1L_crystalloids_restrictive_transfusion_cta_or_colo",
+      "baseline_drug_ids": [
+        "ibuprofen",
+        "apixaban"
+      ],
+      "expected_alert_ids": [
+        "DXGR_LGIB_NSAIDS_CONTRAINDICATED",
+        "DXGR_LGIB_ANTICOAGULANTS_ACTIVE_BLEED_HOLD"
       ]
     }
   ]
