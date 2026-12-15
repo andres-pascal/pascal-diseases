@@ -5,7 +5,7 @@
  * Returns structured JSON 503 (never HTML!) when a /data/* or .json request fails offline.
  */
 
-const CACHE_NAME = "pascal-clinico-v2.4.0-ola1a";
+const CACHE_NAME = "pascal-clinico-v2.4.1-ola1a";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -31,7 +31,18 @@ const PRECACHE_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS)).then(() => self.skipWaiting()),
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          PRECACHE_ASSETS.map((asset) =>
+            fetch(new Request(asset, { cache: "no-cache" })).then((resp) => {
+              if (resp && resp.ok) return cache.put(asset, resp);
+            }),
+          ),
+        ),
+      )
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -52,17 +63,17 @@ self.addEventListener("fetch", (event) => {
   const isDataRequest = url.pathname.includes("/data/") || url.pathname.endsWith(".json");
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => {
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() =>
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
           if (isDataRequest) {
             return new Response(
               JSON.stringify({ offline: true, error: "resource_unavailable_offline", path: url.pathname }),
@@ -70,7 +81,7 @@ self.addEventListener("fetch", (event) => {
             );
           }
           return caches.match("./index.html");
-        });
-    }),
+        }),
+      ),
   );
 });

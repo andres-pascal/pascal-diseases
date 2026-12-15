@@ -3136,13 +3136,24 @@ function render() {
   }
 }
 
-// Register offline PWA Service Worker
+// Register offline PWA Service Worker (with seamless auto-refresh on SW upgrade)
 if (
   "serviceWorker" in navigator &&
   (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")
 ) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloadedForSw = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !reloadedForSw) {
+      reloadedForSw = true;
+      window.location.reload();
+    }
+  });
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker
+      .register("./sw.js", { updateViaCache: "none" })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   });
 }
 

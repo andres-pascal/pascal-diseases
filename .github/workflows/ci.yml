@@ -1,4 +1,4 @@
-name: PASCAL-Dx CI (35 Axioms & SHA-256 Parity)
+name: PASCAL-Dx CI (65 Axioms & SHA-256 Parity)
 
 on:
   push:
@@ -23,13 +23,13 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Run Python reference engine & 35 clinical-mathematical axioms
+      - name: Run Python reference engine & 65 clinical-mathematical axioms
         run: npm run verify:py
 
       - name: Build zero-dependency ESM bundle (@pascal-dx/core)
         run: npm run build:core
 
-      - name: Run TypeScript core tests & <1e-9 / SHA-256 parity (gv1-gv8)
+      - name: Run TypeScript core tests & <1e-9 / SHA-256 parity (gv1-gv10)
         run: npm run test:core
 
       - name: Verify offline PWA client scripts syntax
