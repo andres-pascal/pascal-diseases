@@ -1,0 +1,692 @@
+{
+  "id": "mitral_regurgitation",
+  "name_es": "Insuficiencia Mitral Primaria y Secundaria (ACC/AHA VHD 2020)",
+  "name_en": "Mitral Regurgitation — Primary & Secondary (ACC/AHA VHD 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BB61",
+      "title_es": "Insuficiencia de la válvula mitral",
+      "title_en": "Mitral valve insufficiency",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1540709504"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I34.0"
+      ],
+      "snomed_ct": [
+        "48724000"
+      ],
+      "mondo": [
+        "MONDO:0005167"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D008944"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Insuficiencia mitral",
+      "Regurgitación mitral",
+      "Prolapso mitral con insuficiencia grave"
+    ],
+    "synonyms_en": [
+      "Mitral regurgitation",
+      "MR",
+      "Mitral valve prolapse"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Cirugía Cardiovascular"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "degenerative",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Valvulopatía más frecuente en práctica clínica: la **DECISIÓN CARDINAL (ACC/AHA VHD 2020 — Otto)** es separar **IM PRIMARIA (degenerativa/prolapso/rotura de cuerdas)** de **IM SECUNDARIA (funcional por dilatación VI/anular en IC/isquemia)**: 1) En **IM PRIMARIA GRAVE**, NO existe fármaco vasodilatador que evite la progresión — la intervención **ANTES de que la FEVI caiga <60% o el DTSVI supere >=40 mm** mediante **REPARACIÓN valvular mitral quirúrgica (preferida sobre reemplazo!)** restaura la expectativa de vida normal (¡recuerda: en IM grave una FEVI 'normal' de 55% ya significa disfunción sistólica VI encubierta!); 2) En **IM SECUNDARIA GRAVE**, el pilar #1 es optimizar **GDMT cuádruple de IC-FEr** (ARNI/IECA + BB + ARM + iSGLT2) y considerar **TEER transcatéter (MitraClip — criterios COAPT)** si persiste sintomática; 3) En **IM AGUDA GRAVE** (rotura de músculo papilar post-IAM o endocarditis -> edema pulmonar flash + shock con soplo suave o ausente!): **postcarga baja urgente (Nitroprusiato/BIAC) + cirugía emergente!**",
+    "fisiopatologia_esencial": "Flujo sistólico retrógrado desde el VI a la aurícula izquierda (baja impedancia) -> sobrecarga de volumen crónica con dilatación excéntrica del VI y AI, hipertensión pulmonar y disfunción sistólica progresiva; en forma aguda, la AI no distensible dispara súbitamente la presión capilar pulmonar.",
+    "epidemiologia_clave": "Prevalencia >2% en adultos y ~9% en >75 años; causa degenerativa (prolapso/flail) lidera en países desarrollados y cardiopatía reumática en regiones de bajos recursos.",
+    "factores_de_riesgo": [
+      "Prolapso de válvula mitral / enfermedad mixomatosa, endocarditis infecciosa y cardiopatía reumática (IM primaria)",
+      "IAM inferior/posterior (rotura músculo papilar!), miocardiopatía dilatada y FA crónica con dilatación auricular (IM secundaria)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "ACC/AHA VHD 2020: ¡En IM primaria grave, una FEVI de 58% YA ES ANORMAL (el VI descarga hacia una AI de baja presión) -> operar al cruzar FEVI <=60% o DTSVI >=40 mm!",
+      "Reparación quirúrgica mitral (valvuloplastia) es SIEMPRE preferida sobre reemplazo protésico en IM degenerativa (Clase I, mayor sobrevida y sin anticoagulación mecánica!).",
+      "En IM aguda por rotura de músculo papilar post-IAM, el soplo puede ser MUY SUAVE o ausente por igualación rápida de presiones VI-AI -> POCUS/Eco urgente!"
+    ],
+    "trampas_diagnosticas": [
+      "Tratar una IM primaria grave sintomática solo con IECA/diuréticos y esperar a que la FEVI baje a 40% -> daño miocárdico irreversible y mortalidad quirúrgica multiplicada!",
+      "Indicar TEER (MitraClip) en IM secundaria sin haber titulado primero GDMT óptimo completo de insuficiencia cardíaca!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "aortic_stenosis_severe",
+        "icd11_code": "BB70",
+        "name_es": "Estenosis Aórtica Grave",
+        "distinguishing_clue": "Soplo mesosistólico rudo en foco aórtico irradiado a carótidas con pulso parvus et tardus."
+      },
+      {
+        "disease_id": "acute_decompensated_heart_failure",
+        "icd11_code": "BD10",
+        "name_es": "Insuficiencia Cardíaca Descompensada",
+        "distinguishing_clue": "Puede ser causa (IM secundaria) o consecuencia (IM primaria/aguda); el Eco Doppler define el mecanismo."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mr_holosystolic_apical_murmur_radiating_axilla",
+      "name": "Soplo holosistólico en ápex irradiado a axila (o clic mesosistólico + soplo telesistólico en prolapso mitral)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031664",
+      "snomed_ct": "48724000",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "mr_murm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_Circ_VHD_2021",
+      "narrative_phrases_es": [
+        "soplo holosistolico apical irradiado a axila",
+        "insuficiencia mitral grave",
+        "prolapso mitral con soplo"
+      ],
+      "clinical_pearl": "El soplo holosistólico apical clásico se intensifica con handgrip (aumenta poscarga!)."
+    },
+    {
+      "id": "mr_exertional_dyspnea_orthopnea_af_or_pulm_hypertension",
+      "name": "Disnea de esfuerzo progresiva, fatiga, ortopnea, fibrilación auricular de novo o signos de congestión pulmonar",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "48724000",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "mr_sx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_Circ_VHD_2021",
+      "narrative_phrases_es": [
+        "disnea progresiva con soplo mitral y fa"
+      ],
+      "clinical_pearl": "La aparición de síntomas o FA nueva en IM primaria grave dispara indicación quirúrgica Clase I!"
+    },
+    {
+      "id": "mr_acute_flash_pulmonary_edema_shock_post_mi_flail",
+      "name": "Edema pulmonar fulminante o shock cardiogénico agudo post-IAM / endocarditis (rotura de músculo papilar o cuerda tendinosa — ¡IM aguda!)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100598",
+      "snomed_ct": "48724000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.85
+      },
+      "independence_group": "mr_acute",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_Circ_VHD_2021",
+      "narrative_phrases_es": [
+        "edema pulmonar agudo por rotura musculo papilar",
+        "insuficiencia mitral aguda grave"
+      ],
+      "clinical_pearl": "Emergencia quirúrgica: reducción de poscarga IV (Nitroprusiato) + BIAC + cirugía inmediata!"
+    },
+    {
+      "id": "mr_displaced_hyperdynamic_apical_impulse_s3_gallop",
+      "name": "Latido apexiano desplazado lateralmente e hiperdinámico (sobrecarga de volumen VI) con galope S3 o acentuación de P2",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001635",
+      "snomed_ct": "48724000",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "mr_apex",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_Circ_VHD_2021",
+      "narrative_phrases_es": [
+        "latido apexiano desplazado y soplo sistolico apical"
+      ],
+      "clinical_pearl": "Traduce dilatación excéntrica del VI por regurgitación crónica severa."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "ACC/AHA VHD 2020: Ecocardiograma Doppler cuantitativo (EROA >=0.40 cm2, VolReg >=60 mL, vena contracta >=0.7 cm) define etiología (primaria vs secundaria) y momento óptimo de reparación o GDMT+TEER."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 38.0,
+      "ward": 38.0,
+      "emergency": 38.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "mr_transthoracic_doppler_echo_severe_quantification",
+      "name": "Ecocardiograma Transtorácico Doppler Cuantitativo (Estándar de Oro ACC/AHA 2020: separa Primaria vs Secundaria; IM grave = EROA >=0.40 cm2, VolReg >=60 mL, VC >=0.7 cm + mide FEVI y DTSVI!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma severidad, anatomía valvular y umbrales quirúrgicos (FEVI <=60% o DTSVI >=40 mm).",
+      "expected_findings": "Regurgitación mitral grave con anatomía de velos/cuerdas (primaria) o tethering/dilatación VI (secundaria).",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.09
+      },
+      "result_mode": "binary",
+      "loinc_code": "10230-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_Circ_VHD_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "mr_echo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_VHD_2020"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Ecocardiograma Doppler confirma Insuficiencia Mitral Grave (EROA >=0.40 / VC >=0.7 cm)",
+          "phrases": [
+            "eco confirma insuficiencia mitral grave",
+            "regurgitacion mitral severa por doppler"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Ecocardiograma sin insuficiencia mitral significativa",
+          "phrases": [
+            "eco valvula mitral normal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mr_transesophageal_echo_3d_repair_teer_planning",
+      "name": "Ecocardiograma Transesofágico 3D (ETE — Planificación de Reparación Quirúrgica Mitral vs TEER/MitraClip y exclusión de endocarditis)",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Mapea exactamente los festones (A1-A3 / P1-P3) para reparación valvular o elegibilidad TEER.",
+      "expected_findings": "Detalle anatómico preciso de prolapso/flail o tethering anular.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "10230-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Otto_Circ_VHD_2021",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "mr_tee",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_VHD_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "mr_acc_aha_vhd_2020_intervention_criteria",
+      "name": "Criterios ACC/AHA VHD 2020 de Severidad e Intervención en IM",
+      "source_guideline_ref": "ACC_AHA_VHD_2020",
+      "criteria_type": "additive_score",
+      "summary": "IM grave cuantificada por Eco Doppler + diferenciación Primaria (reparación si síntomas, FEVI <=60% o DTSVI >=40 mm) vs Secundaria (GDMT cuádruple -> TEER).",
+      "items": [
+        {
+          "id": "mr_c_echo",
+          "label": "Ecocardiograma Doppler confirma IM grave (EROA >=0.40 cm2 o VC >=0.7 cm) (+3 pts)",
+          "group": "mr",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "mr_transthoracic_doppler_echo_severe_quantification",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "mr_transthoracic_doppler_echo_severe_quantification",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "mr_c_sx",
+          "label": "Síntomas (disnea/IC) o soplo holosistólico apical característico (+1 pt)",
+          "group": "mr",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "mr_holosystolic_apical_murmur_radiating_axilla",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "mr_holosystolic_apical_murmur_radiating_axilla",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SEVERE_MR_HEART_TEAM",
+          "label": "IM Grave Confirmada (>=3 pts) — Evaluación por Heart Team (Reparación quirúrgica si Primaria; GDMT cuádruple +/- TEER si Secundaria)!",
+          "min_score": 3,
+          "max_score": 4,
+          "clinical_action": "Definir Primaria vs Secundaria; ETE 3D + derivar a Heart Team Valvular."
+        },
+        {
+          "classification": "MR_EVALUATE_ECHO",
+          "label": "Sospecha Valvular (1–2 pts) — Solicitar Ecocardiograma Transtorácico Doppler",
+          "min_score": 1,
+          "max_score": 2,
+          "clinical_action": "Cuantificar severidad y función VI."
+        },
+        {
+          "classification": "MR_EXCLUDED",
+          "label": "IM grave descartada (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Seguimiento general."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Remodelado irreversible del VI, fibrilación auricular, hipertensión pulmonar y muerte por insuficiencia cardíaca.",
+    "expected_course_treated": "Reparación mitral oportuna en IM primaria restaura sobrevida normal; GDMT + TEER reduce hospitalizaciones y mortalidad en IM secundaria COAPT.",
+    "response_milestones": [
+      {
+        "timeframe": "3–6 meses (IM secundaria con GDMT)",
+        "expected_markers": "Reducción del volumen regurgitante y mejoría de clase NYHA con GDMT máximo tolerado.",
+        "action_if_no_response": "Evaluación por Heart Team para TEER (MitraClip)."
+      },
+      {
+        "timeframe": "Vigilancia anual/semestral (IM primaria asintomática)",
+        "expected_markers": "FEVI >60% y DTSVI <40 mm estables.",
+        "action_if_no_response": "Derivar a reparación quirúrgica mitral en centro de excelencia."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "IM Primaria crónica (prolapso/flail -> reparación quirúrgica)",
+      "IM Secundaria/Funcional (IC-FEr/FA -> GDMT + TEER)",
+      "IM Aguda grave (rotura papilar -> cirugía emergente)"
+    ],
+    "complications": [
+      {
+        "name": "Disfunción sistólica VI irreversible por cirugía tardía",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "No esperar a FEVI <50%; umbral de alarma es FEVI <=60% o DTSVI >=40 mm!"
+      },
+      {
+        "name": "Hipertensión pulmonar grave y FA crónica",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Indicaciones Clase IIa/I de intervención mitral."
+      }
+    ],
+    "prognosis": "Sobrevida normal tras reparación temprana en IM primaria; condicionada por cardiopatía subyacente en IM secundaria.",
+    "escalation_or_hospitalization_criteria": [
+      "Edema pulmonar agudo, shock post-IAM o disnea clase III–IV refractaria"
+    ],
+    "follow_up_and_monitoring": "Ecocardiograma cada 6–12 meses en IM grave asintomática; perfil renal y K+ si GDMT."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mr_acc_aha_2020_gdmt_and_repair",
+      "scenario_label": "Insuficiencia Mitral — Descongestión + GDMT (IM Secundaria) / Puente a Reparación Quirúrgica (IM Primaria) (ACC/AHA 2020)",
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "patient_population": "Adultos con IM grave",
+      "default_horizon_days": 180,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mr_1L_furosemide_gdmt_and_heart_team_repair",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ACC/AHA 2020 Clase I): IM Primaria Grave -> Reparación Quirúrgica Mitral (antes de FEVI <=60% / DTSVI >=40 mm) + Furosemida sintomática; IM Secundaria -> GDMT Cuádruple de IC-FEr (ARNI/IECA + BB + Espironolactona + iSGLT2) antes de TEER!",
+          "selection_criteria": "Abordaje guiado por mecanismo: cirugía reparadora definitiva en primaria y GDMT máximo + TEER en secundaria.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACC_AHA_VHD_2020",
+              "recommendation_class": "Class I",
+              "evidence_level": "High",
+              "section_or_note": "Reparación quirúrgica preferida en IM primaria grave; GDMT completo obligatorio antes de TEER en IM secundaria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Furosemida VO/IV (alivio congestivo en sobrecarga de volumen)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–80 mg VO/d según signos de congestión pulmonar",
+                "route": "oral",
+                "frequency_label": "c/12–24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Según congestión"
+                },
+                "adjustments": {
+                  "renal": "Ajustar según respuesta renal.",
+                  "hepatic": "Vigilar electrolitos.",
+                  "elderly_frail": "Riesgo ortostatismo.",
+                  "pregnancy_lactation": "Solo si necesario."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "K+, Mg2+, creatinina, peso diario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mr_decongestion",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Espironolactona VO (pilar GDMT en IM secundaria con IC-FEr — ¡vigilar K+ y TFG!)",
+              "inn_en": "spironolactone",
+              "drug_class": "Antagonista receptor mineralocorticoide",
+              "rxcui": "9997",
+              "atc": [
+                "C03DA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "25 mg VO/24 h (si K+ <=5.0 mEq/L y TFG >=30 mL/min)",
+                "route": "oral",
+                "frequency_label": "c/24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico GDMT"
+                },
+                "adjustments": {
+                  "renal": "CONTRAINDICADO si TFG <30 o K+ >5.2!",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar hiperpotasemia.",
+                  "pregnancy_lactation": "CONTRAINDICADO en embarazo!"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "K+ y creatinina a 1 sem y mensual"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "spironolactone",
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mr_secondary_gdmt",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mr_2L_acute_afterload_reduction_and_teer_mitraclip",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / IM Secundaria Refractaria o IM Aguda (ACC/AHA 2020 Clase IIa/I): Reparación Borde-a-Borde Transcatéter (TEER/MitraClip) si IM secundaria sintomática pese a GDMT óptimo (FEVI 20–50%, criterios COAPT); en IM Aguda Grave -> Nitroprusiato IV + Cirugía Emergente!",
+          "selection_criteria": "Reduce mortalidad y rehospitalizaciones en IM secundaria COAPT y salva la vida en rotura aguda de músculo papilar.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACC_AHA_VHD_2020",
+              "recommendation_class": "Class IIa / Class I",
+              "evidence_level": "Moderate",
+              "section_or_note": "TEER razonable en IM secundaria severa persistente tras GDMT máximo (COAPT); cirugía urgente en IM aguda."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metoprolol Succinato VO (pilar GDMT en IM secundaria con IC-FEr previo a TEER)",
+              "inn_en": "metoprolol",
+              "drug_class": "Betabloqueante beta-1 selectivo",
+              "rxcui": "6918",
+              "atc": [
+                "C07AB02"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "25–200 mg VO/24 h titulado a máxima dosis tolerada",
+                "route": "oral",
+                "frequency_label": "c/24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico GDMT"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Titular lento.",
+                  "pregnancy_lactation": "Aceptable si indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FC, PA, remodelado VI en Eco"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mr_secondary_bb",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MR_NSAIDS_FLUID_RETENTION_PULMONARY_EDEMA_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "EVITAR AINEs (Ibuprofeno/Naproxeno) en Insuficiencia Mitral Grave: elevan la poscarga y retienen sodio -> precipitan edema agudo de pulmón y descompensación de IC!",
+      "guideline_ref": "ACC_AHA_VHD_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACC_AHA_VHD_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "33332149",
+      "note": "Otto et al. 2020 ACC/AHA Valvular Heart Disease Guideline (Circulation 2021)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BB61"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c7dd64e07cce3a01",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

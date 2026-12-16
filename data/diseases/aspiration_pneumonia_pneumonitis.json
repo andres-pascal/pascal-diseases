@@ -1,0 +1,663 @@
+{
+  "id": "aspiration_pneumonia_pneumonitis",
+  "name_es": "Neumonía y Neumonitis por Aspiración (NEJM 2019 — Mandell & Niederman)",
+  "name_en": "Aspiration Pneumonia & Chemical Pneumonitis (NEJM 2019)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CA71",
+      "title_es": "Neumonitis debida a sólidos y líquidos",
+      "title_en": "Pneumonitis due to solids and liquids",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1231438456"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J69.0"
+      ],
+      "snomed_ct": [
+        "422588002"
+      ],
+      "mondo": [
+        "MONDO:0005248"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011015"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Neumonía por aspiración",
+      "Neumonitis química de Mendelson",
+      "Broncoaspiración pulmonar"
+    ],
+    "synonyms_en": [
+      "Aspiration pneumonia",
+      "Chemical pneumonitis",
+      "Mendelson syndrome"
+    ],
+    "specialties": [
+      "Neumonología",
+      "Medicina Interna",
+      "UCI"
+    ],
+    "organ_systems": [
+      "Respiratorio"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Distinción clínica crítica y cambio de paradigma moderno (NEJM 2019 — Mandell & Niederman; IDSA/ATS 2019): 1) **NEUMONITIS QUÍMICA POR ASPIRACIÓN (Síndrome de Mendelson):** lesión alveolar estéril aguda por ácido gástrico (pH <2.5) tras vómito/convulsión/sedación -> hipoxemia e infiltrado en horas que **RESUELVE en 24–48 horas** -> **¡NO iniciar antibióticos empíricos de rutina ni corticoides (solo soporte O2/vía aérea y observación 48 h)!**; 2) **NEUMONÍA BACTERIANA POR ASPIRACIÓN:** infección parenquimatosa en zonas pulmonares declives (segmentos posteriores de lóbulos superiores o superiores/basales de lóbulos inferiores) en pacientes con **disfagia neurogénica** (ACV, demencia, Parkinson, intoxicación) -> **¡CAMBIO DE PARADIGMA MICROBIOLÓGICO: NO AÑADIR COBERTURA ANAEROBIA DE RUTINA (NO Metronidazol ni Clindamicina!)** — los patógenos reales son los mismos de NAC/HAP (*S. pneumoniae*, *S. aureus*, *H. influenzae*, *Enterobacterales*) -> **Ampicilina-Sulbactam, Amoxicilina-Clavulánico o Ceftriaxona** (añadir Metronidazol/Clindamicina **SOLO** si hay **absceso pulmonar, empiema o neumonía necrotizante cavitada**!).",
+    "fisiopatologia_esencial": "Macroaspiración de contenido gástrico ácido estéril (lesión química directa de neumocitos tipo I/II) o micro/macroaspiración repetida de secreciones orofaríngeas colonizadas en pacientes con falla del reflejo tusígeno y deglutorio.",
+    "epidemiologia_clave": "Representa 5–15% de todas las neumonías adquiridas en la comunidad y es causa principal de mortalidad en ancianos con ACV o demencia avanzada.",
+    "factores_de_riesgo": [
+      "Disfagia orofaríngea (ACV, Parkinson, demencia, miastenia, ELA) y alteración de conciencia (convulsión, ebriedad, opioides/BZD)",
+      "Mala higiene bucodental, ERGE severo, obstrucción esofágica y sonda nasogástrica (¡NO previene aspiración!)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "NEJM 2019 / IDSA 2019: ¡Se acabó la era de añadir Metronidazol o Clindamicina a TODA neumonía por aspiración! Solo aumenta C. difficile y efectos adversos sin mejorar mortalidad (reservar anaerobios exclusivamente para absceso pulmonar o empiema!).",
+      "Ante una broncoaspiración presenciada en urgencias sin infección previa (neumonitis química): soporta con O2 y reevalúa a las 48 h — si resuelve, ahorraste antibióticos innecesarios!",
+      "Prevención basada en evidencia: elevación de cabecera 30–45°, evaluación fonoaudiológica de deglución e higiene oral — ¡EVITAR sedantes/opioides/anticolinérgicos que deprimen la deglución!"
+    ],
+    "trampas_diagnosticas": [
+      "Añadir rutinariamente Clindamicina o Metronidazol a Ceftriaxona en neumonía por aspiración no complicada -> colitis por Clostridioides difficile evitable!",
+      "Prescribir Corticoides sistémicos para la neumonitis química por aspiración -> NO mejoran mortalidad y aumentan infecciones nosocomiales!",
+      "Poner sonda nasogástrica o PEG creyendo que elimina la neumonía aspirativa en demencia avanzada -> NO la previene!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40.0",
+        "name_es": "Neumonía Adquirida en la Comunidad Clásica",
+        "distinguishing_clue": "Mismo espectro antibiótico habitual salvo absceso/empiema; sin evento claro de disfagia/aspiración."
+      },
+      {
+        "disease_id": "hospital_acquired_pneumonia_vap",
+        "icd11_code": "CA40",
+        "name_es": "HAP/VAP (>48 h hospitalizado)",
+        "distinguishing_clue": "Si la aspiración ocurre >=48 h tras ingreso -> cubrir patógenos nosocomiales (Pseudomonas/MRSA)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "asp_dysphagia_stroke_dementia_or_witnessed_aspiration_event",
+      "name": "Disfagia neurogénica conocida (ACV, demencia, Parkinson), alteración de conciencia/sedación o evento presenciado de vómito/broncoaspiración",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002015",
+      "snomed_ct": "422588002",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "asp_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mandell_NEJM_Aspiration_2019",
+      "narrative_phrases_es": [
+        "broncoaspiracion presenciada con hipoxemia",
+        "disfagia post acv con neumonia por aspiracion",
+        "neumonia aspirativa"
+      ],
+      "clinical_pearl": "Contexto predisponente esencial: separa neumonitis química (<48 h aguda tras vómito) de neumonía bacteriana (>48 h/subaguda)."
+    },
+    {
+      "id": "asp_dependent_lobe_crackles_hypoxemia_foul_sputum",
+      "name": "Hipoxemia aguda, taquipnea, crepitantes en segmentos pulmonares declives (base derecha frecuente) o esputo purulento/fétido (si absceso/necrosis)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "422588002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.14,
+        "high": 0.32
+      },
+      "independence_group": "asp_lung",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mandell_NEJM_Aspiration_2019",
+      "narrative_phrases_es": [
+        "crepitantes en base derecha e hipoxemia tras aspiracion",
+        "esputo fetido con cavitacion pulmonar"
+      ],
+      "clinical_pearl": "¡El esputo pútrido o cavitación en Rx/TC SÍ obliga a añadir cobertura anaerobia!"
+    },
+    {
+      "id": "asp_persistence_gt_48h_or_pulmonary_abscess_empyema",
+      "name": "Persistencia o empeoramiento clínico/radiológico >48 horas tras aspiración (distingue infección bacteriana de neumonitis química!) o presencia de cavitación/empiema",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002090",
+      "snomed_ct": "422588002",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "independence_group": "asp_48h",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mandell_NEJM_Aspiration_2019",
+      "narrative_phrases_es": [
+        "infiltrado que persiste mas de 48 horas tras aspiracion",
+        "absceso pulmonar post aspiracion"
+      ],
+      "clinical_pearl": "Clave NEJM 2019 para decidir inicio de antibióticos vs observación en neumonitis química."
+    },
+    {
+      "id": "asp_impaired_gag_cough_reflex_or_sedative_intoxication",
+      "name": "Abolición del reflejo tusígeno/nauseoso, intoxicación alcohólica/farmacológica, convulsión reciente o enfermedad neuromuscular bulbar",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002015",
+      "snomed_ct": "422588002",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.2
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "asp_gag",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mandell_NEJM_Aspiration_2019",
+      "narrative_phrases_es": [
+        "sedacion excesiva o convulsion con riesgo broncoaspiracion"
+      ],
+      "clinical_pearl": "Identifica pacientes de alto riesgo que requieren vía aérea protegida y evaluación fonoaudiológica."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "NEJM 2019: Estabilizar oxigenación/vía aérea; confirmar infiltrado declive por Rx/TC; antibiótico beta-lactámico SIN anaerobios rutinarios (salvo absceso/empiema) y observación 48 h si neumonitis química estéril."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "icu": {
+      "low": 0.06,
+      "high": 0.15
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 88.0,
+      "icu": 92.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 4.8,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 10.5,
+    "acute_instability_red_flag_ids": [
+      "asp_dependent_lobe_crackles_hypoxemia_foul_sputum"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "asp_stat_airway_suction_oxygen_head_elevation_and_cxr",
+      "label": "STAT (NEJM 2019): Asegurar vía aérea + aspiración orofaríngea + O2 para SpO2 >=92% + cabecera 30–45° + NPO hasta prueba de deglución + Rx tórax (NO corticoides; antibióticos solo si neumonía/sepsis, SIN anaerobios rutinarios salvo absceso!)",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.14,
+      "guideline_ref": "NEJM_ASPIRATION_2019"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "asp_cxr_or_ct_dependent_segment_infiltrate",
+      "name": "Radiografía o TC de Tórax (Infiltrado en Segmentos Pulmonares Declives — basal derecho / posterior superior — y búsqueda de cavitación/absceso o empiema!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma compromiso parenquimatoso declive y detecta cavitación/derrame (única indicación de cobertura anaerobia adicional!).",
+      "expected_findings": "Consolidación en lóbulo inferior derecho o segmentos posteriores superiores; nivel hidroaéreo si absceso.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mandell_NEJM_Aspiration_2019",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "asp_cxr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_ASPIRATION_2019"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Rx/TC confirma infiltrado en segmento declive compatible con aspiración",
+          "phrases": [
+            "rx infiltrado base derecha por aspiracion",
+            "tc neumonia aspirativa declive"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Rx/TC limpia sin infiltrado aspirativo",
+          "phrases": [
+            "rx torax normal sin aspiracion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asp_bedside_swallow_evaluation_dysphagia_screen",
+      "name": "Evaluación Formal de la Deglución (Fonoaudiología / Videofluoroscopía — Obligatoria antes de reiniciar vía oral para prevenir re-aspiración!)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Previene recurrencias fatales ajustando texturas/postura deglutoria y retirando sedantes.",
+      "expected_findings": "Identificación de aspiración silente o disfagia orofaríngea.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "72133-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mandell_NEJM_Aspiration_2019",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "asp_swal",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_ASPIRATION_2019"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "asp_nejm_2019_pneumonia_vs_pneumonitis_criteria",
+      "name": "Algoritmo NEJM 2019: Neumonía Bacteriana vs Neumonitis Química por Aspiración",
+      "source_guideline_ref": "NEJM_ASPIRATION_2019",
+      "criteria_type": "additive_score",
+      "summary": "Disfagia/evento aspirativo + infiltrado en segmento declive -> separar neumonitis química (<48 h sin ATB) de neumonía bacteriana (beta-lactámico sin Metronidazol salvo absceso/empiema).",
+      "items": [
+        {
+          "id": "asp_c_ev",
+          "label": "Disfagia neurogénica o evento claro de broncoaspiración (+2 pts)",
+          "group": "asp",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "asp_dysphagia_stroke_dementia_or_witnessed_aspiration_event",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "asp_dysphagia_stroke_dementia_or_witnessed_aspiration_event",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "asp_c_img",
+          "label": "Rx/TC con infiltrado en segmentos pulmonares declives (+3 pts)",
+          "group": "asp",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "asp_cxr_or_ct_dependent_segment_infiltrate",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "asp_cxr_or_ct_dependent_segment_infiltrate",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ASPIRATION_CONFIRMED",
+          "label": "Síndrome Aspirativo Confirmado (>=4 pts) — Soporte + Cabecera 30–45° + Deglución; Beta-lactámico (SIN Metronidazol salvo absceso/empiema!) si neumonía bacteriana!",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Ampicilina-Sulbactam o Ceftriaxona si neumonía; observar 48 h sin ATB si neumonitis química estable."
+        },
+        {
+          "classification": "ASPIRATION_WORKUP",
+          "label": "Sospecha de Aspiración (2–3 pts) — Rx tórax + oximetría + NPO",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Confirmar infiltrado y saturación."
+        },
+        {
+          "classification": "ASPIRATION_EXCLUDED",
+          "label": "Aspiración pulmonar improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar otras causas de disnea."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Neumonitis química puede progresar a SDRA; neumonía aspirativa evoluciona a sepsis, absceso pulmonar o empiema.",
+    "expected_course_treated": "Resolución en 24–48 h en neumonitis química; respuesta en 48–72 h con curso de 5–7 días en neumonía aspirativa no complicada.",
+    "response_milestones": [
+      {
+        "timeframe": "48 h (punto crítico NEJM 2019)",
+        "expected_markers": "Resolución rápida en neumonitis química (sin ATB) o mejoría febril/oximétrica en neumonía tratada.",
+        "action_if_no_response": "TC de tórax para descartar absceso necrotizante o empiema (donde SÍ se añade cobertura anaerobia + drenaje)."
+      },
+      {
+        "timeframe": "Día 5–7 de tratamiento (neumonía bacteriana no complicada)",
+        "expected_markers": "Estabilidad clínica, afebril >=48 h y plan nutricional seguro por fonoaudiología -> suspender antibiótico.",
+        "action_if_no_response": "Descartar empiema, obstrucción por cuerpo extraño o neumonía nosocomial MDR."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Neumonitis Química Estéril (Mendelson -> soporte sin ATB ni corticoides!)",
+      "Neumonía Bacteriana por Aspiración no complicada (beta-lactámico 5–7 d sin anaerobios extra)",
+      "Absceso Pulmonar / Empiema Post-Aspiración (añadir anaerobios + drenaje!)"
+    ],
+    "complications": [
+      {
+        "name": "Colitis por Clostridioides difficile por uso injustificado de Clindamicina/Metronidazol",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Evitar cobertura anaerobia adicional si no hay absceso, cavitación ni empiema!"
+      },
+      {
+        "name": "SDRA o re-aspiración recurrente por sedación/opioides",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Desprescribir BZD, opioides y anticolinérgicos en pacientes con disfagia!"
+      }
+    ],
+    "prognosis": "Mortalidad ~10–20% en ancianos frágiles; la prevención de recurrencias (deglución + desprescripción sedantes) define sobrevida a largo plazo.",
+    "escalation_or_hospitalization_criteria": [
+      "Hipoxemia SpO2 <90%, distrés respiratorio, shock o imposibilidad de proteger vía aérea"
+    ],
+    "follow_up_and_monitoring": "Oximetría, evaluación de deglución, higiene oral y revisión de fármacos depresores del SNC."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "asp_nejm_2019_beta_lactam_no_routine_anaerobe",
+      "scenario_label": "Neumonía Bacteriana por Aspiración — Beta-lactámico 5–7 d SIN Metronidazol/Clindamicina Rutinarios (NEJM 2019)",
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos con neumonía bacteriana por aspiración (excluir neumonitis química estéril <48 h)",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "asp_1L_ampicillin_sulbactam_or_ceftriaxone_5_7d",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (NEJM 2019 / IDSA-ATS): Ampicilina-Sulbactam 1.5–3 g IV c/6 h (o Ceftriaxona 1–2 g IV/24 h o Amoxicilina-Clavulánico 875/125 mg VO c/12 h) x 5–7 días — ¡NO añadir Metronidazol ni Clindamicina salvo absceso pulmonar o empiema! (Si neumonitis química estéril estable: SIN antibióticos ni corticoides!)",
+          "selection_criteria": "Cubre patógenos respiratorios reales minimizando toxicidad y riesgo de C. difficile.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_ASPIRATION_2019",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "No se recomienda añadir cobertura anaerobia específica de rutina en neumonía por aspiración no complicada; tampoco corticoides en neumonitis química."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ampicilina-Sulbactam IV (1.ª línea hospitalaria en neumonía aspirativa; paso a Amoxicilina-Clavulánico VO)",
+              "inn_en": "ampicillin_sulbactam",
+              "drug_class": "Penicilina + inhibidor de beta-lactamasa",
+              "rxcui": "57962",
+              "atc": [
+                "J01CR01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1.5–3 g IV c/6 h x 5–7 días (desescalar a Amoxicilina-Clavulánico 875/125 mg VO c/12 h al estabilizar)",
+                "route": "iv",
+                "frequency_label": "c/6 h",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5 a 7 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si TFG <30 mL/min.",
+                  "hepatic": "Vigilar transaminasas.",
+                  "elderly_frail": "Vigilar carga sódica en IC.",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Oximetría, fiebre/leucocitos a 48 h, deglución"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "asp_pneumonia_1L",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "asp_2L_ceftriaxone_or_add_metronidazole_only_if_abscess_empyema",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Escenario Complicado (NEJM 2019): Ceftriaxona 1–2 g IV/24 h (sin anaerobios si no complicada!) — O añadir Metronidazol 500 mg IV/VO c/8 h EXCLUSIVAMENTE si hay Absceso Pulmonar, Empiema o Neumonía Necrotizante Cavitada!",
+          "selection_criteria": "Aplica stewardship anaerobio riguroso: cero Metronidazol/Clindamicina salvo necrosis/absceso/empiema documentado.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_ASPIRATION_2019",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Reservar cobertura anaerobia adicional exclusivamente para absceso pulmonar, empiema o cavitación necrotizante."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV (alternativa 1.ª/2.ª línea sin carga sódica en neumonía aspirativa no complicada)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1–2 g IV c/24 h x 5–7 días (solo añadir Metronidazol si absceso/empiema!)",
+                "route": "iv",
+                "frequency_label": "c/24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5 a 7 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución biliar.",
+                  "elderly_frail": "Bien tolerada en ancianos con IC.",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Oximetría, fiebre, evolución radiológica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "asp_ceftriaxone",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.22
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ASP_OPIOIDS_SEDATIVES_ANTICHOLINERGICS_REASPIRATION_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "fentanyl",
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "N05BA",
+        "N05CD"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID",
+        "BENZODIAZEPINE",
+        "CNS_RESP_DEPRESSANT"
+      ],
+      "message": "ALERTA DE SEGURIDAD NEJM 2019 en Aspiración Pulmonar: ¡EVITAR Opioides (Fentanilo), Benzodiacepinas y Sedantes/Anticolinérgicos (Quetiapina) — deprimen el reflejo tusígeno y deglutorio provocando re-aspiración fatal! (Y evitar Corticoides sistémicos inútiles en neumonitis química!)",
+      "guideline_ref": "NEJM_ASPIRATION_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NEJM_ASPIRATION_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "30763196",
+      "note": "Mandell LA, Niederman MS. Aspiration Pneumonia (NEJM 2019)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CA71"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e1cec659f463f7f8",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

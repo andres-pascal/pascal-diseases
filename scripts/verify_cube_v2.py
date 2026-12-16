@@ -6444,6 +6444,69 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and poly_row["decision"] == "RULED_IN_TREAT"
           and any(a["id"] == "DXGR_POLY_BEERS_HIGH_RISK_NSAID_ANTICHOLINERGIC_OPIOID_AVOID" for a in poly_row["rx_coupling"]["alerts"]))
 
+    # A92: Ola 4B — Cardiología (>=50% P0+P1!) + Neumonología & Cap. 07 Sueño live (121 -> 135 L4)
+    ex_pvt = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"pvt_mechanical_valve_muffled_absent_click_and_new_dyspnea": "present", "pvt_subtherapeutic_inr_or_inappropriate_doac_use": "present"},
+        concept_tests={"pvt_tee_and_cinefluoroscopy_stuck_mechanical_leaflet": "positive"},
+        baseline_drug_ids=["apixaban", "rifampin"],
+    )
+    pvt_row = next(h for h in ex_pvt["active_hypotheses"] if h["disease_id"] == "prosthetic_valve_thrombosis")
+    ex_raaa = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"raaa_sudden_severe_abdominal_flank_or_back_pain_age_gt_60": "present", "raaa_hypotension_syncope_or_hemorrhagic_shock": "present"},
+        concept_tests={"raaa_bedside_pocus_abdominal_aorta_ge_3cm": "positive"},
+        baseline_drug_ids=["apixaban"],
+    )
+    raaa_row = next(h for h in ex_raaa["active_hypotheses"] if h["disease_id"] == "ruptured_abdominal_aortic_aneurysm")
+    ex_ppcm = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"ppcm_late_pregnancy_or_postpartum_orthopnea_pnd_dyspnea": "present", "ppcm_pulmonary_crackles_s3_gallop_jvd_cardiogenic_shock": "present"},
+        concept_tests={"ppcm_transthoracic_echo_lvef_lt_45_no_other_cause": "positive"},
+        baseline_drug_ids=["spironolactone"],
+    )
+    ppcm_row = next(h for h in ex_ppcm["active_hypotheses"] if h["disease_id"] == "peripartum_cardiomyopathy")
+    ex_osa = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"osa_loud_habitual_snoring_and_witnessed_apneas_gasping": "present", "osa_excessive_daytime_sleepiness_morning_headache_fatigue": "present"},
+        concept_tests={"stop_bang_osa_screening_score": 6.0, "ahi_apnea_hypopnea_index_events_hr": 36.0},
+        baseline_drug_ids=["fentanyl"],
+    )
+    osa_row = next(h for h in ex_osa["active_hypotheses"] if h["disease_id"] == "obstructive_sleep_apnea")
+    ex_pad = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"pad_intermittent_claudication_exertional_calf_pain_relieved_rest": "present", "pad_diminished_absent_pedal_pulses_bruit_cool_shiny_skin": "present"},
+        concept_tests={"abi_ankle_brachial_index": 0.62},
+        baseline_drug_ids=["omeprazole", "clarithromycin"],
+    )
+    pad_row = next(h for h in ex_pad["active_hypotheses"] if h["disease_id"] == "peripheral_artery_disease")
+    ex_hap = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"hapvap_onset_ge_48h_hospital_or_mechanical_ventilation": "present", "hapvap_purulent_tracheal_secretions_worsening_oxygenation_fio2": "present"},
+        concept_tests={"hapvap_cxr_ct_new_infiltrate_plus_endotracheal_culture": "positive"},
+        baseline_drug_ids=["valproate", "venlafaxine"],
+    )
+    hap_row = next(h for h in ex_hap["active_hypotheses"] if h["disease_id"] == "hospital_acquired_pneumonia_vap")
+    check("A92", f"Ola 4B Cardio>=50% & Neumo/Cap.07 Sueño (v4.2): {len(ds)} (>=135) L4, {len(v_run)} (>=405) vignettes, Cap.07 live, PVT DOAC CONTRAINDICATED, rAAA POCUS STAT, PPCM BOARD, OSA STOP-BANG 6/AHI 36 Fentanyl block, PAD ABI 0.62 & HAP/VAP Valproate/Venla block",
+          len(ds) >= 135
+          and len(v_run) >= 405
+          and "07" in mf_v3["chapters"]
+          and sc_by_id["cardiologia"]["p0_p1_coverage_pct"] >= 50.0
+          and pvt_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "pvt_stat_iv_ufh_urgent_tee_fluoroscopy_and_heart_team_lysis_vs_surgery" for sa in ex_pvt["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_PVT_DOACS_MECHANICAL_VALVE_FATAL_THROMBOSIS_CONTRAINDICATED" for a in pvt_row["rx_coupling"]["alerts"])
+          and raaa_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "raaa_stat_bedside_pocus_vascular_surgery_permissive_hypotension" for sa in ex_raaa["mandatory_stat_actions"])
+          and ppcm_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_PPCM_RAAS_BLOCKERS_SPIRONOLACTONE_TERATOGENIC_IN_PREGNANCY_CONTRAINDICATED" for a in ppcm_row["rx_coupling"]["alerts"])
+          and osa_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_OSA_OPIOIDS_BENZODIAZEPINES_FATAL_NOCTURNAL_APNEA_CONTRAINDICATED" for a in osa_row["rx_coupling"]["alerts"])
+          and pad_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_PAD_OMEPRAZOLE_CLOPIDOGREL_AND_CLARITHROMYCIN_STATIN_DDI_AVOID" for a in pad_row["rx_coupling"]["alerts"])
+          and hap_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_HAPVAP_MEROPENEM_VALPROATE_SEIZURES_CONTRAINDICATED" for a in hap_row["rx_coupling"]["alerts"])
+          and any(a["id"] == "DXGR_HAPVAP_LINEZOLID_SEROTONERGICS_SYNDROME_CONTRAINDICATED" for a in hap_row["rx_coupling"]["alerts"]))
+
     return passed, total
 
 

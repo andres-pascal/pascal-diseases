@@ -1,0 +1,762 @@
+{
+  "id": "ruptured_abdominal_aortic_aneurysm",
+  "name_es": "Aneurisma de Aorta Abdominal Roto — rAAA (SVS 2018)",
+  "name_en": "Ruptured Abdominal Aortic Aneurysm — rAAA (SVS 2018)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BD50.41",
+      "title_es": "Aneurisma de la aorta abdominal con rotura",
+      "title_en": "Abdominal aortic aneurysm with rupture",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1908496835"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I71.3"
+      ],
+      "snomed_ct": [
+        "233985008"
+      ],
+      "mondo": [
+        "MONDO:0005015"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D017544"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "rAAA",
+      "Aneurisma aórtico abdominal roto",
+      "Rotura de AAA"
+    ],
+    "synonyms_en": [
+      "Ruptured AAA",
+      "Ruptured abdominal aortic aneurysm"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Cirugía Vascular",
+      "Emergencias"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Catástrofe vascular con mortalidad global >80% si no se repara en <90 min (meta puerta-intervención SVS 2018!). La tríada clásica (dolor abdominal/flanco/lumbar súbito + hipotensión/síncope + masa abdominal pulsátil) aparece completa en <50% — ¡el error letal más frecuente es diagnosticar erróneamente **CÓLICO RENAL** en un varón >60 años fumador con dolor en flanco + hipotensión! **DIAGNÓSTICO A PIE DE CAMA:** **POCUS aórtico STAT** en <2 min (sensibilidad >95% para AAA >=3.0 cm -> si paciente inestable + AAA confirmado -> **QUIRÓFANO INMEDIATO SIN ESPERAR TC**!). Si está estable, Angio-TC ultrarrápida define anatomía para **EVAR de emergencia** (preferido sobre reparación abierta si anatomía favorable -> menor mortalidad a 30 días!). **REANIMACIÓN:** **Hipotensión permisiva (PAS 70–90 mmHg manteniendo conciencia!)** + transfusión masiva balanceada 1:1:1 -> ¡JAMÁS infundir cristaloides agresivos para subir PAS >120 (revienta el coágulo retroperitoneal y diluye factores!) y **REVERTIR anticoagulantes** inmediatamente!",
+    "fisiopatologia_esencial": "Degeneración elastolítica de la túnica media aórtica (tabaquismo + HTA + edad) que provoca dilatación progresiva (Ley de Laplace) hasta superar la resistencia parietal y romperse al retroperitoneo (taponamiento temporal) o cavidad peritoneal libre (exanguinación fulminante).",
+    "epidemiologia_clave": "Varones >=65 años fumadores (prevalencia tamizaje ~4–8%); riesgo anual de rotura salta dramáticamente con diámetro >=5.5 cm.",
+    "factores_de_riesgo": [
+      "Varón >=60 años con tabaquismo activo o pasado e historia familiar de AAA",
+      "AAA conocido en vigilancia o debut como 'cólico nefrítico' de novo en >60 años"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "SVS 2018: ¡TODO varón >60 años con primer episodio de 'cólico renal' o lumbalgia aguda + síncope/hipotensión exige POCUS de aorta abdominal en 60 segundos!",
+      "Hipotensión permisiva (PAS objetivo 70–90 mmHg con sensorio preservado) evita la 'tríada letal' y el desplazamiento del coágulo retroperitoneal!",
+      "EVAR de emergencia (cuando anatómicamente factible) es 1.ª línea SVS 2018 sobre cirugía abierta por menor mortalidad perioperatoria."
+    ],
+    "trampas_diagnosticas": [
+      "Mandar a un paciente hipotenso con POCUS mostrando AAA de 7 cm a esperar Angio-TC sin cirujano vascular al lado -> paro exanguinante en el tomógrafo!",
+      "Reanimar con 4 litros de cristaloides y noradrenalina para normalizar PAS a 130 mmHg -> aumenta sangrado retroperitoneal letal!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_aortic_dissection",
+        "icd11_code": "BD50.0",
+        "name_es": "Disección Aórtica Aguda",
+        "distinguishing_clue": "Dolor torácico desgarrante con asimetría de pulsos/PA braquial; flap intimal en angio-TC."
+      },
+      {
+        "disease_id": "nephrolithiasis_renal_colic",
+        "icd11_code": "GB70",
+        "name_es": "Cólico Renal (¡el gran simulador peligroso!)",
+        "distinguishing_clue": "POCUS aórtico normal (<3 cm) + hemodinamia estable; jamás asumir litiasis sin descartar AAA en >60 a."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "raaa_sudden_severe_abdominal_flank_or_back_pain_age_gt_60",
+      "name": "Dolor abdominal, lumbar o en flanco de inicio súbito y gran intensidad en adulto >60 años (frecuentemente simula cólico renal!)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "233985008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "raaa_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "narrative_phrases_es": [
+        "dolor lumbar subitos con hipotension aneurisma",
+        "dolor abdominal y flanco con sincope mayor 60",
+        "sospecha rotura aaa"
+      ],
+      "clinical_pearl": "Dolor en flanco/espalda + edad >60 años = POCUS aórtico obligatorio!"
+    },
+    {
+      "id": "raaa_hypotension_syncope_or_hemorrhagic_shock",
+      "name": "Hipotensión (PAS <90 mmHg), síncope inicial o signos de shock hemorrágico (palidez, diaforesis, taquicardia)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "233985008",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "raaa_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "narrative_phrases_es": [
+        "shock hemorragico con masa pulsatil",
+        "sincope e hipotension por aneurisma aorta"
+      ],
+      "clinical_pearl": "El síncope transitorio seguido de recuperación parcial refleja taponamiento retroperitoneal temporal!"
+    },
+    {
+      "id": "raaa_pulsatile_abdominal_mass_or_known_aaa",
+      "name": "Masa abdominal pulsátil palpable (o antecedente conocido de AAA >=5 cm) o equimosis en flanco (Grey-Turner tardío)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0004942",
+      "snomed_ct": "233985008",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "raaa_mass",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "narrative_phrases_es": [
+        "masa abdominal pulsatil",
+        "aneurisma de aorta abdominal conocido con dolor"
+      ],
+      "clinical_pearl": "Su ausencia NO excluye rAAA (especialmente en obesidad o hipotensión profunda!)."
+    },
+    {
+      "id": "raaa_smoking_history_or_flank_ecchymosis_grey_turner",
+      "name": "Tabaquismo intenso (>20 paq/año), sexo masculino >=65 años o dolor irradiado a ingle/escroto simulando cólico nefrítico",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "233985008",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "raaa_epi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "narrative_phrases_es": [
+        "varon mayor fumador con dolor lumbar agudo sospecha aaa"
+      ],
+      "clinical_pearl": "El 75% de los AAA ocurren en varones fumadores >60 años!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "SVS 2018: Emergencia vascular hiperaguda (meta puerta-intervención <90 min): POCUS STAT + hipotensión permisiva + activación inmediata de Cirugía Vascular (EVAR/abierta)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.14
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.15
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 98.0,
+      "icu": 98.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 4.8,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.5,
+      "icu": 4.5,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.5,
+    "acute_instability_red_flag_ids": [
+      "raaa_hypotension_syncope_or_hemorrhagic_shock",
+      "raaa_pulsatile_abdominal_mass_or_known_aaa"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "raaa_stat_bedside_pocus_vascular_surgery_permissive_hypotension",
+      "label": "STAT (<5 min): POCUS aórtico a pie de cama + activar Cirugía Vascular/Quirófano (meta <90 min EVAR/abierta) + 2 vías gruesas + hipotensión permisiva (PAS 70–90 mmHg) + protocolo transfusión masiva 1:1:1 y REVERSIÓN de anticoagulantes!",
+      "timing": "Minuto 0–5 (antes de TC si inestable)",
+      "trigger_min_posterior": 0.1,
+      "guideline_ref": "SVS_AAA_2018"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "raaa_bedside_pocus_abdominal_aorta_ge_3cm",
+      "name": "POCUS Aórtico Abdominal a Pie de Cama STAT (Diámetro Aórtico >=3.0 cm — ¡En paciente inestable confirma AAA y lleva DIRECTO a Quirófano!)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identifica AAA en <2 min con sensibilidad >95% sin sacar al paciente inestable de reanimación.",
+      "expected_findings": "Aorta abdominal dilatada >=3.0 cm (frecuentemente >5.5 cm) con o sin líquido libre/hematoma retroperitoneal.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "24558-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "turnaround_hours": 0.05,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "raaa_pocus",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SVS_AAA_2018"
+      ],
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "POCUS positivo: AAA >=3.0 cm visible a pie de cama",
+          "phrases": [
+            "pocus aorta dilatada aneurisma",
+            "ecografia confirma aaa roto"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "POCUS negativo: aorta abdominal normal (<3 cm) visualizada en toda su extensión",
+          "phrases": [
+            "aorta abdominal normal en pocus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raaa_cta_abdomen_pelvis_rupture_evar_planning",
+      "name": "Angio-TC Abdomen-Pelvis Ultrarrápida (SOLO si hemodinámicamente estable — confirma extravasación/hematoma retroperitoneal y mide cuello aórtico para EVAR)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro para rotura y planificación anatómica de EVAR de emergencia en pacientes estables.",
+      "expected_findings": "Hematoma retroperitoneal, signo de la semiluna hiperdensa o extravasación activa de contraste desde AAA.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "raaa_cta",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SVS_AAA_2018"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Angio-TC confirma rAAA con hematoma retroperitoneal / extravasación",
+          "phrases": [
+            "angio tc confirma rotura aaa",
+            "hematoma retroperitoneal por aaa"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Angio-TC descarta rotura aórtica",
+          "phrases": [
+            "angio tc sin rotura aortica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raaa_type_crossmatch_coag_lactate_baseline",
+      "name": "Tipificación y Pruebas Cruzadas STAT + Coagulograma + Fibrinógeno + Lactato (Guía transfusión masiva 1:1:1 y reversión anticoagulante)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Prepara protocolo MTP 1:1:1 y reversión inmediata de Warfarina/DOACs sin retrasar quirófano.",
+      "expected_findings": "Acidosis láctica, caída hematocrito diferida o coagulopatía dilucional.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "882-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Chaikof_JVS_SVS_AAA_2018",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "raaa_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SVS_AAA_2018"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "raaa_svs_2018_emergency_pathway",
+      "name": "Ruta de Emergencia SVS 2018 para rAAA (Meta Puerta-Intervención <90 min)",
+      "source_guideline_ref": "SVS_AAA_2018",
+      "criteria_type": "additive_score",
+      "summary": "Clínica compatible (>60 a dolor + shock/masa) + POCUS/Angio-TC con AAA >=3 cm -> Hipotensión permisiva + EVAR/reparación quirúrgica inmediata.",
+      "items": [
+        {
+          "id": "raaa_c_pain",
+          "label": "Dolor abdominal/flanco/lumbar súbito o shock/masa pulsátil (+2 pts)",
+          "group": "raaa",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "raaa_sudden_severe_abdominal_flank_or_back_pain_age_gt_60",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "raaa_sudden_severe_abdominal_flank_or_back_pain_age_gt_60",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "raaa_c_img",
+          "label": "AAA confirmado por POCUS STAT o Angio-TC (+3 pts)",
+          "group": "raaa",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "raaa_bedside_pocus_abdominal_aorta_ge_3cm",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "raaa_bedside_pocus_abdominal_aorta_ge_3cm",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "RAAA_OR_IMMEDIATE",
+          "label": "rAAA Confirmado (>=4 pts) — EVAR o Reparación Abierta INMEDIATA (<90 min) + Hipotensión Permisiva!",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Transferencia inmediata a quirófano híbrido/vascular sin demora."
+        },
+        {
+          "classification": "RAAA_SUSPECTED_POCUS",
+          "label": "Sospecha Alta rAAA (2–3 pts) — POCUS aórtico STAT a pie de cama!",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "POCUS inmediato + 2 vías gruesas + pruebas cruzadas."
+        },
+        {
+          "classification": "RAAA_UNLIKELY",
+          "label": "Baja probabilidad (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Buscar causas alternativas."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad cercana al 100% por shock exanguinante en minutos a horas.",
+    "expected_course_treated": "Sobrevida hospitalaria ~65–75% con EVAR emergente protocolizado puerta-intervención <90 min.",
+    "response_milestones": [
+      {
+        "timeframe": "<90 min (Puerta-Intervención SVS)",
+        "expected_markers": "Control proximal aórtico (balón endo-oclusivo / endoprótesis EVAR o clampaje abierto).",
+        "action_if_no_response": "Transfusión masiva 1:1:1 y cirugía de control de daños."
+      },
+      {
+        "timeframe": "24–72 h post-reparación UCI",
+        "expected_markers": "Vigilancia estrecha de Síndrome Compartimental Abdominal (PIA <20 mmHg), isquemia colónica y IRA.",
+        "action_if_no_response": "Laparotomía descompresiva si síndrome compartimental abdominal."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Rotura retroperitoneal contenida (ventana dorada para EVAR)",
+      "Rotura intraperitoneal libre (shock fulminante)",
+      "Fístula aorto-cava / aorto-entérica"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome Compartimental Abdominal (SCA) post-EVAR por hematoma retroperitoneal masivo",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Oliguria + presión pico ventilatoria alta + PIA >20 mmHg -> descompresión quirúrgica!"
+      },
+      {
+        "name": "Isquemia colónica (arteria mesentérica inferior)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Diarrea sanguinolenta + acidosis láctica postoperatoria -> sigmoidoscopía urgente!"
+      }
+    ],
+    "prognosis": "Emergencia tiempo-dependiente crítica; EVAR emergente reduce mortalidad operatoria frente a cirugía abierta.",
+    "escalation_or_hospitalization_criteria": [
+      "100% requiere Quirófano Vascular/Híbrido inmediato + UCI postoperatoria"
+    ],
+    "follow_up_and_monitoring": "PIA seriada, diuresis, lactato, Hb/coagulación y Angio-TC vigilancia de endofugas post-EVAR."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "raaa_svs_2018_resuscitation_and_evar",
+      "scenario_label": "rAAA — Hipotensión Permisiva + Reversión Anticoagulación + EVAR/Reparación Abierta (SVS 2018)",
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos con rotura de AAA",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "raaa_1L_evar_permissive_hypotension_massive_transfusion",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea SVS 2018 (Grade 1C): EVAR de Emergencia (o Reparación Abierta si anatomía desfavorable) + Hipotensión Permisiva (PAS 70–90 mmHg) + Transfusión Masiva 1:1:1 + Reversión inmediata de Warfarina (CCP 4-factores) o DOACs + Ácido Tranexámico",
+          "selection_criteria": "Control hemostático definitivo <90 min evitando coagulopatía dilucional por cristaloides excesivos.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SVS_AAA_2018",
+              "recommendation_class": "Strong / Grade 1C",
+              "evidence_level": "Moderate",
+              "section_or_note": "EVAR preferido sobre abierto cuando anatómicamente factible; hipotensión permisiva PAS 70–90 mmHg."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Concentrados de Hematíes + Plasma + Plaquetas (1:1:1) + CCP si anticoagulado",
+              "inn_en": "packed_red_blood_cells_massive_transfusion",
+              "drug_class": "Hemoderivados / Reversión hemostática",
+              "rxcui": "828265",
+              "atc": [
+                "B05AX01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Activar MTP 1:1:1 manteniendo PAS 70–90 mmHg",
+                "maintenance_dose": "Guiado por Hb, fibrinógeno >150–200 mg/dL, ROTEM/TEG y hemostasia quirúrgica",
+                "route": "iv",
+                "frequency_label": "Bolos guiados por MTP",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Fase aguda hemorrágica"
+                },
+                "adjustments": {
+                  "renal": "Monitorear Ca2+ iónico y K+.",
+                  "hepatic": "Corregir coagulopatía.",
+                  "elderly_frail": "Evitar sobrecarga cristaloides!",
+                  "pregnancy_lactation": "N/A."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAS 70–90 mmHg, estado mental, Hb, fibrinógeno, Ca2+, PIA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "raaa_mtp",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.9
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ácido Tranexámico IV (adyuvante antifibrinolítico en hemorragia mayor)",
+              "inn_en": "tranexamic_acid",
+              "drug_class": "Antifibrinolítico",
+              "rxcui": "10691",
+              "atc": [
+                "B02AA02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1 g IV en 10 min",
+                "maintenance_dose": "1 g IV infusión en 8 h",
+                "route": "iv",
+                "frequency_label": "Dosis carga + infusión 8 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Fase aguda"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si Cr >1.36 mg/dL (riesgo convulsiones).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Precaución tromboembolismo post-control.",
+                  "pregnancy_lactation": "N/A."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemostasia, función renal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "raaa_txa",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "raaa_2L_open_surgical_repair_and_warfarin_reversal_pcc",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Anatomía No Apta para EVAR (SVS 2018): Reparación Quirúrgica Abierta Emergente + Complejo Protrombínico 4-Factores (CCP 25–50 UI/kg IV + Vitamina K 10 mg IV) si Warfarina (o Andexanet/CCP si DOAC)",
+          "selection_criteria": "Cuello aórtico corto/angulado o inestabilidad extrema sin disponibilidad inmediata de endoprótesis.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SVS_AAA_2018",
+              "recommendation_class": "Strong / Grade 1C",
+              "evidence_level": "Moderate",
+              "section_or_note": "Reparación abierta inmediata si anatomía hostil para EVAR + reversión inmediata de anticoagulación."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Noradrenalina IV (solo rescate si PAS <70 mmHg con hipoperfusión cerebral/coronaria refractaria a hemoderivados!)",
+              "inn_en": "norepinephrine",
+              "drug_class": "Vasopresor rescate",
+              "rxcui": "7512",
+              "atc": [
+                "C01CA03"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Titular a PAS mínima 70–80 mmHg SOLO hasta clampaje aórtico!",
+                "route": "iv",
+                "frequency_label": "Infusión continua",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Puente a control aórtico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Evitar sobre-elevar PAS >90 antes de control!",
+                  "pregnancy_lactation": "N/A."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAS objetivo 70–90 mmHg, estado mental"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "raaa_rescue_vasopressor",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.7
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_RAAA_ANTICOAGULANTS_THROMBOLYTICS_FATAL_BLEEDING_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB",
+        "B01AD",
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "THROMBOLYTIC"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA SVS 2018 en rAAA: ¡SUSPENDER Y REVERTIR INMEDIATAMENTE anticoagulantes (Apixabán/DOACs, Warfarina -> CCP 4-factores + Vit K, Heparina -> Protamina) y evitar AINEs/trombolíticos (hemorragia exanguinante mortal)!",
+      "guideline_ref": "SVS_AAA_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SVS_AAA_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "29097163",
+      "note": "Chaikof et al. SVS Practice Guidelines on AAA (J Vasc Surg 2018)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BD50.41"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "0142ad88203393f5",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

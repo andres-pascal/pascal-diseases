@@ -1,0 +1,710 @@
+{
+  "id": "atrial_flutter",
+  "name_es": "Aleteo (Flutter) Auricular (ACC/AHA/HRS)",
+  "name_en": "Atrial Flutter (ACC/AHA/HRS)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "BC81.4",
+      "title_es": "Aleteo auricular",
+      "title_en": "Atrial flutter",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1867634809"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I48.3"
+      ],
+      "snomed_ct": [
+        "5370000"
+      ],
+      "mondo": [
+        "MONDO:0004981"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001282"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Flutter auricular",
+      "Aleteo auricular",
+      "Taquicardia regular 150 lpm en dientes de sierra"
+    ],
+    "synonyms_en": [
+      "Atrial flutter",
+      "Typical CTI atrial flutter"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Electrofisiología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "degenerative",
+    "temporal_pattern": "paroxysmal",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Taquiarritmia macro-reentrante auricular organizada (frecuencia auricular ~300 lpm, usualmente con bloqueo AV 2:1 -> **¡frecuencia ventricular REGULAR fija de ~150 lpm!**) que se confirma en ECG de 12 derivaciones por ondas F en **'dientes de sierra'** negativas en II, III y aVF (flutter típico dependiente del istmo cavotricuspídeo — ICT; ACC/AHA/HRS — Page). **TRES REGLAS DE ORO CLÍNICAS:** 1) **ANTICOAGULACIÓN IDÉNTICA A LA FIBRILACIÓN AURICULAR:** ¡Usar exactamente el mismo riesgo CHA2DS2-VASc/VA para DOACs (Apixabán/Rivaroxabán/Dabigatrán) — el flutter tiene igual riesgo de ACV embólico que la FA!; 2) **PELIGRO MORTAL DE ANTIARRÍTMICOS CLASE Ic (Flecainida/Propafenona) SOLOS:** enlentecen la frecuencia auricular de 300 a 200 lpm permitiendo conducción AV **1:1 a 200–220 lpm** con colapso hemodinámico -> ¡SIEMPRE co-administrar bloqueador nodal AV!; 3) **ABLACIÓN CON CATÉTER DEL ICT = CURATIVA >90–95% (Clase I)!** (El control de frecuencia suele ser MÁS DIFÍCIL que en la FA!).",
+    "fisiopatologia_esencial": "Circuito macro-reentrante estable en la aurícula derecha alrededor del anillo tricuspídeo (istmo cavotricuspídeo — típico antihorario) o alrededor de cicatrices auriculares (flutter atípico).",
+    "epidemiologia_clave": "Segunda taquiarritmia sostenida más frecuente tras la FA; coexiste con FA hasta en 50% de los pacientes a largo plazo.",
+    "factores_de_riesgo": [
+      "EPOC / hipertensión pulmonar, cardiopatía estructural, insuficiencia cardíaca y cirugía cardíaca previa",
+      "Hipertiroidismo, apnea obstructiva del sueño y alcohol"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "¡SOSPECHA INSTANTÁNEA DE FLUTTER: Cualquier paciente con taquicardia de complejo estrecho REGULAR clavada en 150 lpm (140–160 lpm) es Flutter 2:1 hasta demostrar lo contrario!",
+      "Cardioversión eléctrica sincronizada de baja energía (50–100 J bifásico) es sumamente eficaz (Clase I si inestable o para control de ritmo tras anticoagulación/ETE).",
+      "Ablación por radiofrecuencia del istmo cavotricuspídeo (ICT) tiene éxito >92% con bajísima complicación -> tratamiento definitivo de elección (Clase I ACC/AHA/HRS)!"
+    ],
+    "trampas_diagnosticas": [
+      "Administrar Flecainida o Propafenona sin betabloqueante/diltiazem previo -> precipita conducción 1:1 a >200 lpm con QRS ancho aberrante simulando TV y shock!",
+      "NO anticoagular un flutter auricular creyendo que 'solo la FA da ACV' -> error grave de guías!",
+      "Dar Verapamilo o Diltiazem IV a un paciente con flutter e insuficiencia cardíaca descompensada (FEVI reducida) -> shock cardiogénico!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "atrial_fibrillation",
+        "icd11_code": "BC81.3",
+        "name_es": "Fibrilación Auricular",
+        "distinguishing_clue": "Ritmo IRREGULARMENTE irregular sin ondas F organizadas."
+      },
+      {
+        "disease_id": "supraventricular_tachycardia",
+        "icd11_code": "BC81.1",
+        "name_es": "Taquicardia Paroxística Supraventricular (TRIN/TRAV)",
+        "distinguishing_clue": "Termina abruptamente con adenosina; en flutter la adenosina solo abre el bloqueo AV revelando los dientes de sierra!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "aflt_regular_tachycardia_approx_150_bpm_2to1_block",
+      "name": "Taquicardia regular persistente alrededor de ~150 lpm (conducción AV 2:1 clásica — sospechar SIEMPRE flutter!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "5370000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "aflt_hr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Page_Circ_SVT_Flutter_2016",
+      "narrative_phrases_es": [
+        "taquicardia regular a 150 lpm",
+        "flutter auricular 2 a 1",
+        "aleteo auricular"
+      ],
+      "clinical_pearl": "A 150 lpm exactos y constantes, busca ondas F ocultas en II, III, aVF y V1!"
+    },
+    {
+      "id": "aflt_palpitations_dyspnea_fatigue_or_presyncope",
+      "name": "Palpitaciones rápidas regulares, intolerancia al esfuerzo, disnea o presíncope",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001962",
+      "snomed_ct": "5370000",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "aflt_sx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Page_Circ_SVT_Flutter_2016",
+      "narrative_phrases_es": [
+        "palpitaciones rapidas regulares con disnea"
+      ],
+      "clinical_pearl": "Puede debutar como taquicardiomiopatía (IC con FEVI baja reversible tras ablación!)."
+    },
+    {
+      "id": "aflt_hemodynamic_instability_hypotension_ischemia_pulm_edema",
+      "name": "Inestabilidad hemodinámica (hipotensión, angina isquémica, edema pulmonar o alteración mental -> cardioversión eléctrica STAT!)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "5370000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.85
+      },
+      "independence_group": "aflt_inst",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Page_Circ_SVT_Flutter_2016",
+      "narrative_phrases_es": [
+        "flutter auricular inestable con hipotension"
+      ],
+      "clinical_pearl": "Indicación Clase I de cardioversión eléctrica sincronizada inmediata (50–100 J bifásico)!"
+    },
+    {
+      "id": "aflt_structural_heart_disease_copd_or_post_cardiac_surgery",
+      "name": "Antecedente de EPOC/hipertensión pulmonar, cardiopatía estructural, valvulopatía o cirugía cardíaca previa",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001635",
+      "snomed_ct": "5370000",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "aflt_bg",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Page_Circ_SVT_Flutter_2016",
+      "narrative_phrases_es": [
+        "antecedente epoc o cardiopatia con taquicardia regular"
+      ],
+      "clinical_pearl": "El remodelado auricular derecho favorece el circuito macro-reentrante del istmo cavotricuspídeo."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "ACC/AHA/HRS: Confirmación definitoria en ECG de 12 derivaciones (ondas F en dientes de sierra a ~300 lpm); evaluar estabilidad, anticoagulación idéntica a FA y ablación curativa del ICT."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.11
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 38.0,
+      "ward": 38.0,
+      "emergency": 38.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "aflt_12lead_ecg_sawtooth_f_waves_300bpm",
+      "name": "ECG de 12 Derivaciones (Estándar de Oro: Ondas F en 'dientes de sierra' a ~250–320 lpm negativas en II, III, aVF y positivas en V1 sin línea isoeléctrica!)",
+      "category": "ecg",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma definitivamente el diagnóstico de flutter auricular típico o atípico.",
+      "expected_findings": "Ondas F regulares en dientes de sierra (si dudas a 150 lpm -> maniobra vagal o adenosina 6 mg IV desenmascara las ondas F!).",
+      "lr_pos": {
+        "low": 28.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "11524-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Page_Circ_SVT_Flutter_2016",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "aflt_ecg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_HRS_SVT_FLUTTER_2016"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "specificity": {
+        "low": 0.96,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ECG confirma ondas F en dientes de sierra a ~300 lpm (Flutter Auricular)",
+          "phrases": [
+            "ecg ondas f en dientes de sierra",
+            "ecg confirma flutter auricular"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "ECG en ritmo sinusal o FA sin ondas F organizadas",
+          "phrases": [
+            "ecg ritmo sinusal sin flutter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aflt_echocardiogram_tee_lvef_laa_thrombus",
+      "name": "Ecocardiograma Transtorácico (FEVI/estructural) + ETE previo a cardioversión si duración >=48 h sin anticoagulación >=3 semanas",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evalúa FEVI (prohíbe Diltiazem/Verapamilo si FEVI <=40%) y descarta trombo en orejuela izquierda antes de cardioversión.",
+      "expected_findings": "Descarta trombo en orejuela AI y define función sistólica VI.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "10230-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Page_Circ_SVT_Flutter_2016",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "aflt_echo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_HRS_SVT_FLUTTER_2016"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aflt_acc_aha_hrs_criteria",
+      "name": "Criterios Diagnósticos y Manejo ACC/AHA/HRS de Flutter Auricular",
+      "source_guideline_ref": "ACC_AHA_HRS_SVT_FLUTTER_2016",
+      "criteria_type": "additive_score",
+      "summary": "ECG con ondas F organizadas (~300 lpm) + estratificación CHA2DS2-VASc/VA para anticoagulación + control frecuencia/ritmo y ablación ICT.",
+      "items": [
+        {
+          "id": "aflt_c_ecg",
+          "label": "ECG con ondas F en dientes de sierra (~250–320 lpm) (+3 pts)",
+          "group": "aflt",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "aflt_12lead_ecg_sawtooth_f_waves_300bpm",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "aflt_12lead_ecg_sawtooth_f_waves_300bpm",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "aflt_c_hr",
+          "label": "Taquicardia regular ~150 lpm (bloqueo 2:1) (+1 pt)",
+          "group": "aflt",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "aflt_regular_tachycardia_approx_150_bpm_2to1_block",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "aflt_regular_tachycardia_approx_150_bpm_2to1_block",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AFLUTTER_CONFIRMED",
+          "label": "Flutter Auricular Confirmado (>=3 pts) — Control de frecuencia + Anticoagulación según CHA2DS2-VASc + Ablación ICT (Clase I)!",
+          "min_score": 3,
+          "max_score": 4,
+          "clinical_action": "Betabloqueante/Diltiazem (si FEVI normal) + Apixabán si riesgo embólico + derivar Electrofisiología para ablación ICT."
+        },
+        {
+          "classification": "AFLUTTER_SUSPECTED",
+          "label": "Sospecha clínica (1–2 pts) — ECG 12 derivaciones inmediato",
+          "min_score": 1,
+          "max_score": 2,
+          "clinical_action": "Obtener ECG (maniobra vagal si dudas a 150 lpm)."
+        },
+        {
+          "classification": "AFLUTTER_EXCLUDED",
+          "label": "Flutter descartado (0 pts)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Investigar otra causa de palpitaciones."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "ACV cardioembólico, taquicardiomiopatía progresiva e insuficiencia cardíaca.",
+    "expected_course_treated": "Curación >90–95% del flutter típico tras ablación por catéter del ICT (¡mantener anticoagulación si CHA2DS2-VASc alto por riesgo de FA oculta!).",
+    "response_milestones": [
+      {
+        "timeframe": "Agudo (0–24 h)",
+        "expected_markers": "FC <110 lpm (o ritmo sinusal tras cardioversión) y anticoagulación iniciada.",
+        "action_if_no_response": "Cardioversión eléctrica sincronizada (tras ETE si >=48 h)."
+      },
+      {
+        "timeframe": "1–3 meses",
+        "expected_markers": "Ablación curativa del ICT y recuperación de FEVI si había taquicardiomiopatía.",
+        "action_if_no_response": "Vigilar aparición de fibrilación auricular concomitante."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Flutter típico antihorario (ICT-dependiente, 90%)",
+      "Flutter típico horario",
+      "Flutter atípico (cicatriz post-quirúrgica/post-ablación)"
+    ],
+    "complications": [
+      {
+        "name": "Conducción AV 1:1 iatrogénica (>200 lpm) tras Flecainida/Propafenona sin bloqueador AV",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "QRS ancho aberrante a 220 lpm -> cardioversión eléctrica inmediata!"
+      },
+      {
+        "name": "ACV isquémico cardioembólico",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Prevenido con anticoagulación idéntica a la FA!"
+      }
+    ],
+    "prognosis": "Excelente con ablación del ICT; vigilancia crónica por alta coexistencia con FA.",
+    "escalation_or_hospitalization_criteria": [
+      "Inestabilidad hemodinámica, IC aguda o FC refractaria >150 lpm"
+    ],
+    "follow_up_and_monitoring": "ECG, control de FC, función renal para DOACs y evaluación electrofisiológica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "aflt_acc_aha_hrs_rate_anticoag_ablation",
+      "scenario_label": "Flutter Auricular — Control de Frecuencia + Anticoagulación (CHA2DS2-VASc) + Ablación ICT (ACC/AHA/HRS)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con flutter auricular hemodinámicamente estables",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "aflt_1L_beta_blocker_apixaban_and_cti_ablation",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ACC/AHA/HRS Clase I): Betabloqueante (Metoprolol) o Diltiazem (SOLO si FEVI conservada!) para control de frecuencia + Apixabán 5 mg c/12 h (mismo criterio CHA2DS2-VASc que FA!) + Ablación por Catéter del ICT (curativa >92%!)",
+          "selection_criteria": "Control nodal AV seguro + prevención embólica + ablación definitiva del circuito reentrante.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACC_AHA_HRS_SVT_FLUTTER_2016",
+              "recommendation_class": "Class I",
+              "evidence_level": "High",
+              "section_or_note": "Anticoagulación igual a FA; ablación por catéter del ICT es Clase I en flutter sintomático o refractario."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metoprolol Succinato / Tartrato VO/IV (control de frecuencia seguro incluso en IC estable)",
+              "inn_en": "metoprolol",
+              "drug_class": "Betabloqueante beta-1 selectivo",
+              "rxcui": "6918",
+              "atc": [
+                "C07AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2.5–5 mg IV c/5 min (máx 15 mg) si agudo",
+                "maintenance_dose": "25–100 mg VO c/12–24 h",
+                "route": "oral",
+                "frequency_label": "c/12–24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Hasta ablación / crónico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar bradicardia.",
+                  "pregnancy_lactation": "Seguridad aceptable."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FC, PA, ECG PR"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "aflt_rate_control",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Apixabán VO (anticoagulación obligatoria según CHA2DS2-VASc igual que FA!)",
+              "inn_en": "apixaban",
+              "drug_class": "Anticoagulante oral directo inhibidor Xa",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg VO c/12 h (2.5 mg c/12 h si >=2: edad >=80 a, peso <=60 kg, Cr >=1.5)",
+                "route": "oral",
+                "frequency_label": "c/12 h",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico según riesgo embólico"
+                },
+                "adjustments": {
+                  "renal": "Ajustar/vigilar si CrCl <25 mL/min.",
+                  "hepatic": "Evitar Child C.",
+                  "elderly_frail": "Evaluar criterio 2.5 mg.",
+                  "pregnancy_lactation": "Evitar (HBPM en embarazo)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CrCl anual, Hb, sangrado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aflt_anticoag",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "aflt_2L_synchronized_cardioversion_or_amiodarone_ibutilide",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Inestabilidad o Control de Ritmo (ACC/AHA/HRS Clase I): Cardioversión Eléctrica Sincronizada (50–100 J bifásico — inmediata si inestable, o tras ETE/3 sem anticoagulación!) o Amiodarona IV si IC con FEVI reducida (EVITAR Verapamilo/Diltiazem en IC-FEr!)",
+          "selection_criteria": "Restaura ritmo sinusal eficazmente cuando falla control de frecuencia o existe compromiso hemodinámico.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACC_AHA_HRS_SVT_FLUTTER_2016",
+              "recommendation_class": "Class I",
+              "evidence_level": "High",
+              "section_or_note": "Cardioversión sincronizada 50–100 J tiene éxito >95% en flutter auricular."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amiodarona IV/VO (control de frecuencia/ritmo en flutter con IC-FEr donde Diltiazem está contraindicado!)",
+              "inn_en": "amiodarone",
+              "drug_class": "Antiarrítmico Clase III",
+              "rxcui": "703",
+              "atc": [
+                "C01BD01"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "150 mg IV en 10 min",
+                "maintenance_dose": "1 mg/min x 6 h -> 0.5 mg/min x 18 h (o 200 mg VO/d puente a ablación)",
+                "route": "iv",
+                "frequency_label": "Infusión / c/24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 90,
+                  "label": "Puente a ablación ICT"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Vigilar transaminasas.",
+                  "elderly_frail": "Vigilar QTc/bradicardia.",
+                  "pregnancy_lactation": "Evitar embarazo (tiroides fetal)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG QTc, TSH, hepatograma, Rx tórax"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amiodarone",
+                "medication_order_template": {
+                  "daily_dose_mg": 400.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "aflt_amio_hf",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AFLT_CLASS_IC_WITHOUT_AV_BLOCKER_1TO1_CONDUCTION_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BC"
+      ],
+      "trigger_rx_tags": [
+        "CLASS_IC_ANTIARRHYTHMIC"
+      ],
+      "message": "ALERTA ELECTROFISIOLÓGICA ACC/AHA/HRS en Flutter Auricular: ¡JAMÁS administrar antiarrítmicos Clase Ic (Flecainida/Propafenona) sin bloqueador nodal AV previo (riesgo de flutter 1:1 letal a >200 lpm)! Si usas Amiodarona para control de ritmo/frecuencia, vigila QTc y toxicidad tiroidea/pulmonar!",
+      "guideline_ref": "ACC_AHA_HRS_SVT_FLUTTER_2016"
+    },
+    {
+      "id": "DXGR_AFLT_RIFAMPIN_DOAC_STROKE_FAILURE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04A",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "CONTRAINDICACIÓN PASCAL-Rx en Flutter Auricular: Rifampicina/Fenitoína inducen fuertemente CYP3A4/P-gp y ANULAN el efecto de Apixabán/DOACs -> riesgo extremo de ACV embólico!",
+      "guideline_ref": "ACC_AHA_HRS_SVT_FLUTTER_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACC_AHA_HRS_SVT_FLUTTER_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "26399662",
+      "note": "Page et al. ACC/AHA/HRS SVT & Atrial Flutter Guideline (Circulation 2016)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BC81.4"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "fd1074f0d2625997",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

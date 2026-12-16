@@ -1,0 +1,766 @@
+{
+  "id": "hospital_acquired_pneumonia_vap",
+  "name_es": "Neumonía Nosocomial (HAP) y Asociada a Ventilación Mecánica (VAP) (IDSA/ATS 2016)",
+  "name_en": "Hospital-Acquired (HAP) & Ventilator-Associated Pneumonia (VAP) (IDSA/ATS 2016)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "CA40",
+      "title_es": "Neumonía nosocomial / asociada a ventilador",
+      "title_en": "Pneumonia (hospital-acquired / ventilator-associated)",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1879560101"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J15.9"
+      ],
+      "snomed_ct": [
+        "425464007"
+      ],
+      "mondo": [
+        "MONDO:0005249"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011014"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "HAP",
+      "VAP",
+      "Neumonía nosocomial",
+      "Neumonía asociada a ventilación mecánica NAVM"
+    ],
+    "synonyms_en": [
+      "HAP",
+      "VAP",
+      "Hospital-acquired pneumonia",
+      "Ventilator-associated pneumonia"
+    ],
+    "specialties": [
+      "Neumonología",
+      "UCI",
+      "Infectología"
+    ],
+    "organ_systems": [
+      "Respiratorio"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección del parénquima pulmonar que debuta **>=48 horas tras el ingreso hospitalario (HAP)** o **>=48 horas tras la intubación endotraqueal (VAP)** (IDSA/ATS 2016 — Kalil). Los patógenos dominantes son **Bacilos Gram-negativos multidrogorresistentes (*Pseudomonas aeruginosa*, *Enterobacterales* BLEE, *Acinetobacter*)** y ***Staphylococcus aureus* (SARM/MRSA)**! **REGLAS DE ORO IDSA/ATS 2016:** 1) **Diagnóstico:** Nuevo infiltrado radiológico progresivo + >=2 signos clínicos (secreciones purulentas, leucocitosis/leucopenia, empeoramiento de FiO2/PaO2-FiO2 o fiebre intrahospitalaria) + **muestreo microbiológico respiratorio (aspirado endotraqueal semicuantitativo o LBA) ANTES de iniciar/cambiar antibióticos (sin retrasar la 1.ª dosis si shock!)**; 2) **EMPÍRICO AMPLIO GUIADO POR ANTIBIOGRAMA LOCAL:** Cubrir *P. aeruginosa* (**Piperacilina-Tazobactam, Cefepime o Meropenem**) + cobertura anti-MRSA (**Vancomicina** o **Linezolid**) si riesgo de MRSA/UCI >10–20%/shock; 3) **DESESCALADA OBLIGATORIA a las 48–72 h** según cultivos (¡hisopado nasal MRSA negativo tiene VPN >95% para suspender Vancomicina!) y **DURACIÓN CORTA DE 7 DÍAS (Strong Recommendation IDSA/ATS 2016!)** — ¡NO 14–21 días salvo empiema o absceso!",
+    "fisiopatologia_esencial": "Microaspiración de flora orofaríngea/gástrica colonizada por patógenos hospitalarios (biofilm en tubo endotraqueal en VAP) que supera las defensas mucociliares -> consolidación alveolar purulenta, hipoxemia y sepsis.",
+    "epidemiologia_clave": "Infección nosocomial de mayor mortalidad en UCI (~20–50% atribuible en VAP con shock séptico); prolonga estancia UCI 6–10 días.",
+    "factores_de_riesgo": [
+      "Ventilación mecánica invasiva >=48 h o hospitalización >=48 h",
+      "Antibióticos IV en los últimos 90 días (factor #1 de riesgo de patógenos MDR: Pseudomonas/MRSA!) y shock séptico/SDRA"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "IDSA/ATS 2016: ¡7 DÍAS de antibiótico son suficientes para la inmensa mayoría de HAP/VAP (incluso por Pseudomonas o S. aureus no complicado!) — prolongar a 14 días solo aumenta resistencia y toxicidad!",
+      "Hisopado nasal para MRSA negativo tiene VPN >95% en neumonía nosocomial -> ¡herramienta oro de stewardship para suspender Vancomicina a las 24–48 h!",
+      "¡PELIGRO NEFROTÓXICO PASCAL-Rx: La combinación Vancomicina + Piperacilina-Tazobactam TRIPLICA el riesgo de Lesión Renal Aguda (AKI) — preferir Cefepime o Meropenem + Vancomicina (o usar Linezolid si sin ISRS)!"
+    ],
+    "trampas_diagnosticas": [
+      "Dejar empíricamente Vancomicina + Meropenem durante 14 días sin revisar los cultivos a las 48 h -> sobreinfección por C. difficile, AKI y bacterias pan-resistentes!",
+      "Combinar Linezolid anti-MRSA con ISRS/Venlafaxina en un paciente de UCI -> Síndrome Serotoninérgico letal!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "aspiration_pneumonia_pneumonitis",
+        "icd11_code": "CA71",
+        "name_es": "Neumonitis Química por Aspiración (Mendelson)",
+        "distinguishing_clue": "Evento de broncoaspiración presenciado con infiltrado rápido que resuelve en 24–48 h sin antibióticos!"
+      },
+      {
+        "disease_id": "ards_acute_respiratory_distress",
+        "icd11_code": "CB00",
+        "name_es": "SDRA / Edema Pulmonar No Cardiogénico",
+        "distinguishing_clue": "Infiltrados bilaterales difusos sin secreciones purulentas ni patógeno respiratorio (aunque la VAP puede desencadenar SDRA!)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hapvap_onset_ge_48h_hospital_or_mechanical_ventilation",
+      "name": "Inicio de cuadro respiratorio >=48 horas después del ingreso hospitalario (HAP) o >=48 horas tras intubación endotraqueal (VAP)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002090",
+      "snomed_ct": "425464007",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "hap_time",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kalil_CID_HAP_VAP_2016",
+      "narrative_phrases_es": [
+        "neumonia nosocomial despues de 48 horas",
+        "neumonia asociada a ventilacion mecanica",
+        "vap en uci"
+      ],
+      "clinical_pearl": "Criterio temporal definitorio que separa HAP/VAP de NAC comunitaria!"
+    },
+    {
+      "id": "hapvap_purulent_tracheal_secretions_worsening_oxygenation_fio2",
+      "name": "Secreciones traqueobronquiales purulentas nuevas, aumento sostenido de requerimientos de FiO2/PEEP o caída de PaO2/FiO2 con leucocitosis/bandemia",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "425464007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "hap_resp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kalil_CID_HAP_VAP_2016",
+      "narrative_phrases_es": [
+        "secreciones purulentas por tubo endotraqueal y empeoramiento oxigenacion",
+        "aumento de fio2 y peep en ventilador"
+      ],
+      "clinical_pearl": "No depende de fiebre genérica aislada — evalúa oxigenación + secreciones + tiempo >=48 h!"
+    },
+    {
+      "id": "hapvap_prior_iv_abx_90d_or_septic_shock_mdr_risk",
+      "name": "Exposición a antibióticos IV en los últimos 90 días, shock séptico o estancia UCI >5 días (alto riesgo de Pseudomonas MDR y MRSA!)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031273",
+      "snomed_ct": "425464007",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "hap_mdr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kalil_CID_HAP_VAP_2016",
+      "narrative_phrases_es": [
+        "antibioticos previos 90 dias riesgo pseudomonas mrsa"
+      ],
+      "clinical_pearl": "Exige cobertura empírica anti-Pseudomonas (doble si shock/alto riesgo MDR) + anti-MRSA hasta desescalar!"
+    },
+    {
+      "id": "hapvap_new_leukocytosis_bandemia_or_nosocomial_fever_spike",
+      "name": "Leucocitosis (>12,000/uL) o leucopenia (<4,000/uL), elevación de procalcitonina o deterioro hemodinámico intrahospitalario >=48 h",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001974",
+      "snomed_ct": "425464007",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "hap_wbc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kalil_CID_HAP_VAP_2016",
+      "narrative_phrases_es": [
+        "leucocitosis con secreciones purulentas en uci"
+      ],
+      "clinical_pearl": "Complementa secreciones purulentas + hipoxemia + nuevo infiltrado (sin depender de fiebre aislada)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "IDSA/ATS 2016: Iniciar cobertura empírica anti-Pseudomonas + anti-MRSA tras tomar aspirado endotraqueal/hemocultivos en <1 h si shock; desescalar a 48–72 h y acortar a 7 días."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.1,
+      "high": 0.24
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.8,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 3.0,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.5,
+    "acute_instability_red_flag_ids": [
+      "hapvap_purulent_tracheal_secretions_worsening_oxygenation_fio2",
+      "hapvap_prior_iv_abx_90d_or_septic_shock_mdr_risk"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hapvap_stat_respiratory_cultures_and_broad_empiric_abx_within_1h",
+      "label": "STAT (IDSA/ATS 2016): Aspirado endotraqueal/esputo + 2 sets hemocultivos + hisopado nasal MRSA -> iniciar cobertura empírica IV anti-Pseudomonas (Cefepime o Meropenem) + anti-MRSA (Vancomicina o Linezolid) sin demora + plan de desescalada a 48 h y curso de 7 días!",
+      "timing": "Minuto 0–60",
+      "trigger_min_posterior": 0.15,
+      "guideline_ref": "IDSA_ATS_HAP_VAP_2016"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hapvap_cxr_ct_new_infiltrate_plus_endotracheal_culture",
+      "name": "Radiografía/TC de Tórax (Nuevo Infiltrado Progresivo) + Cultivo Respiratorio Semicuantitativo (Aspirado Endotraqueal / LBA — IDSA/ATS 2016)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma consolidación parenquimatosa nueva >=48 h e identifica patógeno y susceptibilidad para desescalada obligatoria.",
+      "expected_findings": "Nuevo infiltrado alveolar/consolidación + aislamiento bacteriano significativo (*P. aeruginosa*, *S. aureus*, *Enterobacterales*).",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kalil_CID_HAP_VAP_2016",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hap_cxr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_ATS_HAP_VAP_2016"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Nuevo infiltrado radiológico >=48 h + secreciones/cultivo respiratorio positivo (HAP/VAP)",
+          "phrases": [
+            "nuevo infiltrado radiologico en ventilacion mecanica",
+            "aspirado traqueal positivo pseudomonas mrsa"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sin infiltrado pulmonar nuevo (considerar traqueobronquitis o foco extrapulmonar)",
+          "phrases": [
+            "radiografia sin infiltrados nuevos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hapvap_mrsa_nasal_pcr_deescalation_stewardship",
+      "name": "PCR Nasal para SARM/MRSA (VPN >95% — Herramienta de Stewardship para suspender Vancomicina/Linezolid precozmente!)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Permite retirar cobertura anti-MRSA empírica con altísima seguridad si negativa.",
+      "expected_findings": "PCR nasal MRSA negativa -> suspender Vancomicina/Linezolid en 24–48 h.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "88122-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kalil_CID_HAP_VAP_2016",
+      "turnaround_hours": 6.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "icu",
+        "ward"
+      ],
+      "independence_group": "hap_mrsa",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_ATS_HAP_VAP_2016"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "hapvap_idsa_ats_2016_criteria",
+      "name": "Criterios Diagnósticos y Stewardship IDSA/ATS 2016 para HAP/VAP",
+      "source_guideline_ref": "IDSA_ATS_HAP_VAP_2016",
+      "criteria_type": "additive_score",
+      "summary": "Hospitalización/ventilación >=48 h + nuevo infiltrado radiológico + secreciones purulentas/hipoxemia -> empírico amplio + desescalada 48 h + duración 7 días.",
+      "items": [
+        {
+          "id": "hap_c_48h",
+          "label": "Inicio >=48 h tras ingreso hospitalario o intubación endotraqueal (+2 pts)",
+          "group": "hap",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "hapvap_onset_ge_48h_hospital_or_mechanical_ventilation",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "hapvap_onset_ge_48h_hospital_or_mechanical_ventilation",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "hap_c_img",
+          "label": "Nuevo infiltrado radiológico progresivo + muestreo respiratorio (+3 pts)",
+          "group": "hap",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "hapvap_cxr_ct_new_infiltrate_plus_endotracheal_culture",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "hapvap_cxr_ct_new_infiltrate_plus_endotracheal_culture",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HAP_VAP_CONFIRMED",
+          "label": "HAP/VAP Confirmada (>=4 pts) — Anti-Pseudomonas + Anti-MRSA -> Desescalar a 48 h según cultivos y completar 7 días!",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Iniciar esquema IV amplio (preferir Cefepime/Meropenem + Vancomicina o Linezolid) y reevaluar cultivos en 48 h."
+        },
+        {
+          "classification": "HAP_VAP_EMPIRIC_WORKUP",
+          "label": "Sospecha HAP/VAP (2–3 pts) — Rx/TC + cultivos respiratorios + empírico si shock",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "No demorar antibióticos si deterioro respiratorio o sepsis."
+        },
+        {
+          "classification": "HAP_VAP_EXCLUDED",
+          "label": "HAP/VAP improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Buscar causa extrapulmonar de fiebre/hipoxemia en UCI."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión rápida a shock séptico refractario, SDRA y muerte (mortalidad >50% con terapia empírica inadecuada).",
+    "expected_course_treated": "Estabilización de oxigenación y descenso de secreciones en 48–72 h; curación en 7 días con menor selección MDR.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 h (Pausa Antibiótica Obligatoria!)",
+        "expected_markers": "Resultados de cultivo respiratorio + PCR MRSA -> desescalar al espectro más estrecho eficaz!",
+        "action_if_no_response": "Descartar patógeno MDR no cubierto, empiema, absceso pulmonar o causa no infecciosa (TEP/atelectasia)."
+      },
+      {
+        "timeframe": "Día 7 (Meta de Finalización IDSA/ATS)",
+        "expected_markers": "Mejoría clínica y hemodinámica -> SUSPENDER antibióticos al día 7!",
+        "action_if_no_response": "Solo extender si empiema, absceso necrotizante o bacteriemia complicada."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "HAP sin riesgo MDR (monoterapia anti-Pseudomonas)",
+      "HAP/VAP de Alto Riesgo MDR / Shock Séptico (doble cobertura Gram-negativos + anti-MRSA -> desescalar!)"
+    ],
+    "complications": [
+      {
+        "name": "Lesión Renal Aguda (AKI) iatrogénica por Vancomicina + Piperacilina-Tazobactam",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Usar Cefepime o Meropenem en lugar de Pip-Tazo cuando se co-administra Vancomicina!"
+      },
+      {
+        "name": "Infección secundaria por C. difficile o colonización por bacterias pan-resistentes",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Prevenida con desescalada a 48 h y duración estricta de 7 días!"
+      }
+    ],
+    "prognosis": "Dependiente de idoneidad del empírico inicial, reserva fisiológica y prevención de complicaciones en UCI.",
+    "escalation_or_hospitalization_criteria": [
+      "Requiere UCI si VAP, shock séptico o requerimiento creciente de soporte ventilatorio"
+    ],
+    "follow_up_and_monitoring": "Cultivos respiratorios a 48 h, creatinina diaria, AUC/valle de Vancomicina (o plaquetas si Linezolid), PaO2/FiO2."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hapvap_idsa_ats_2016_empiric_and_7d",
+      "scenario_label": "HAP/VAP Alto Riesgo MDR — Meropenem (o Cefepime) + Linezolid (o Vancomicina) x 7 d con Desescalada (IDSA/ATS 2016)",
+      "care_settings": [
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos hospitalizados/ventilados con HAP/VAP y riesgo MDR o MRSA",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hapvap_1L_meropenem_plus_linezolid_or_vancomycin_7d",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Alto Riesgo MDR/MRSA (IDSA/ATS 2016 Strong): Meropenem 1 g IV c/8 h (infusión extendida 3 h — o Cefepime 2 g IV c/8 h; evitar Pip-Tazo + Vancomicina!) + Vancomicina IV (guiada por AUC 400–600) O Linezolid 600 mg IV c/12 h (excelente penetración pulmonar; ¡verificar SIN ISRS!) x 7 días",
+          "selection_criteria": "Cubre Pseudomonas/BLEE + MRSA evitando la sinergia nefrotóxica Pip-Tazo + Vancomicina; desescalar estrictamente a 48 h.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ATS_HAP_VAP_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Curso recomendado de 7 días (Strong Recommendation) + desescalada basada en cultivos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (anti-Pseudomonas + anti-BLEE — ¡CONTRAINDICADO con Valproato!)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV en 30 min",
+                "maintenance_dose": "1 g IV c/8 h (infusión extendida 3 h en UCI) x 7 días",
+                "route": "iv",
+                "frequency_label": "c/8 h",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días exactos (IDSA/ATS 2016!)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar convulsiones si ERC.",
+                  "pregnancy_lactation": "Seguridad aceptable."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cultivos a 48 h para desescalar, creatinina, PaO2/FiO2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hapvap_antipseudomonal",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.45
+                }
+              }
+            },
+            {
+              "drug_name_es": "Linezolid IV (anti-MRSA pulmonar de alta penetración — alternativa a Vancomicina en AKI; ¡CONTRAINDICADO con ISRS/Venlafaxina!)",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona anti-MRSA",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV c/12 h x 7 días (suspender a 48 h si PCR nasal/cultivo MRSA negativo!)",
+                "route": "iv",
+                "frequency_label": "c/12 h",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "7 días (suspender antes si sin MRSA)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (ventaja en AKI!).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar plaquetas.",
+                  "pregnancy_lactation": "Evitar salvo vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas, interacción serotoninérgica, PCR MRSA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "hapvap_antimrsa",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hapvap_2L_cefepime_plus_vancomycin_auc_avoid_piptazo_aki",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Alternativa Preferida si Valproato o ISRS Activos (IDSA/ATS 2016): Cefepime 2 g IV c/8 h (respeta niveles de Valproato y evita AKI de Pip-Tazo!) + Vancomicina IV guiada por AUC/MIC 400–600 (respeta ISRS sin síndrome serotoninérgico!) x 7 días",
+          "selection_criteria": "Combinación de oro en UCI cuando Meropenem (Valproato) o Linezolid (ISRS/Fentanilo) están contraindicados.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_ATS_HAP_VAP_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cefepime + Vancomicina AUC protege contra AKI de Pip-Tazo+Vancomicina y contra interacciones Meropenem-Valproato / Linezolid-ISRS."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Cefepime IV (cefalosporina 4.ª gen anti-Pseudomonas — segura con Valproato y menor AKI con Vancomicina!)",
+              "inn_en": "cefepime",
+              "drug_class": "Cefalosporina 4.ª generación",
+              "rxcui": "20481",
+              "atc": [
+                "J01DE01"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "2 g IV en 30 min",
+                "maintenance_dose": "2 g IV c/8 h (infusión extendida 3 h) x 7 días",
+                "route": "iv",
+                "frequency_label": "c/8 h",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días (IDSA/ATS)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar estrictamente si TFG <60 mL/min (riesgo neurotoxicidad/encefalopatía!).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar neurotoxicidad en ERC!",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria, estado mental, cultivos 48 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hapvap_cefepime",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.4
+                }
+              }
+            },
+            {
+              "drug_name_es": "Vancomicina IV (anti-MRSA guiada por AUC 400–600 — segura con ISRS/Fentanilo!)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-MRSA",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV dosis carga (máx 3 g)",
+                "maintenance_dose": "15–20 mg/kg IV c/8–12 h guiado por AUC 400–600 mg·h/L (suspender si PCR nasal MRSA negativa!)",
+                "route": "iv",
+                "frequency_label": "c/8–12 h",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Hasta descartar MRSA o 7 días"
+                },
+                "adjustments": {
+                  "renal": "Ajuste renal estricto + TDM obligatorio!",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Evitar Pip-Tazo concomitante!",
+                  "pregnancy_lactation": "Solo si grave."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "AUC/niveles séricos, creatinina diaria, PCR MRSA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hapvap_vanco",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.35
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HAPVAP_MEROPENEM_VALPROATE_SEIZURES_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "CONTRAINDICACIÓN PASCAL-Rx en HAP/VAP: ¡Meropenem desploma los niveles de Ácido Valproico en >80% en 24 h causando estatus epiléptico refractario! Cambiar a Cefepime si el paciente recibe Valproato!",
+      "guideline_ref": "IDSA_ATS_HAP_VAP_2016"
+    },
+    {
+      "id": "DXGR_HAPVAP_LINEZOLID_SEROTONERGICS_SYNDROME_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "paroxetine",
+        "venlafaxine",
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX16",
+        "N06AX21"
+      ],
+      "trigger_rx_tags": [
+        "SSRI",
+        "SNRI",
+        "SEROTONERGIC"
+      ],
+      "message": "CONTRAINDICACIÓN PASCAL-Rx en HAP/VAP: ¡JAMÁS usar Linezolid con Paroxetina, Venlafaxina o Fentanilo (inhibición MAO -> Síndrome Serotoninérgico letal en UCI)! Usar Vancomicina (con Cefepime/Meropenem) en su lugar!",
+      "guideline_ref": "IDSA_ATS_HAP_VAP_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_ATS_HAP_VAP_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "27594030",
+      "note": "Kalil et al. 2016 IDSA/ATS HAP/VAP Guidelines (CID 2016)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CA40"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "0ce0f2160aa8bebb",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

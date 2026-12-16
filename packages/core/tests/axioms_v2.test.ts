@@ -2684,4 +2684,54 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(oudRow?.decision, "RULED_IN_TREAT");
     assert.ok(oudRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_OUD_QT_AND_CYP_INDUCER_METHADONE_BZD_CAUTION"));
   });
+
+  it("A92: Ola 4B Cardio >=50% & Neumo/Cap.07 Sueño — >=135 L4, Cap.07 live, PVT Apixaban CONTRAINDICATED, OSA STOP-BANG 6/AHI 36 Fentanyl block & PAD ABI 0.62", () => {
+    assert.ok(Object.keys(DS).length >= 135);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["07"], "Chapter 07 Sleep shard must be live");
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("cardiologia")?.p0_p1_coverage_pct ?? 0) >= 50.0);
+
+    const pPvt = parseClinicalNarrative(
+      "Paciente con desaparicion del clic metalico valvula mecanica, inr subterapeutico con valvula mecanica y ete confirma trombosis de valvula protesica; toma apixaban.",
+      DEFAULT_CUBE_V2,
+    );
+    const exPvt = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pPvt.concept_findings,
+      conceptTests: pPvt.concept_tests,
+      baselineDrugIds: pPvt.baseline_drug_ids,
+    });
+    const pvtRow = exPvt.active_hypotheses.find((h) => h.disease_id === "prosthetic_valve_thrombosis");
+    assert.equal(pvtRow?.decision, "RULED_IN_TREAT");
+    assert.ok(pvtRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_PVT_DOACS_MECHANICAL_VALVE_FATAL_THROMBOSIS_CONTRAINDICATED"));
+
+    const pOsa = parseClinicalNarrative(
+      "Varon de 56 anos con ronquido fuerte con pausas respiratorias presenciadas, somnolencia diurna excesiva y cefalea matutina, stop bang de 6 e iah de 36; toma fentanilo.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pOsa.concept_tests.stop_bang_osa_screening_score, 6);
+    assert.equal(pOsa.concept_tests.ahi_apnea_hypopnea_index_events_hr, 36);
+    const exOsa = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pOsa.concept_findings,
+      conceptTests: pOsa.concept_tests,
+      baselineDrugIds: pOsa.baseline_drug_ids,
+    });
+    const osaRow = exOsa.active_hypotheses.find((h) => h.disease_id === "obstructive_sleep_apnea");
+    assert.equal(osaRow?.decision, "RULED_IN_TREAT");
+    assert.ok(osaRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_OSA_OPIOIDS_BENZODIAZEPINES_FATAL_NOCTURNAL_APNEA_CONTRAINDICATED"));
+
+    const pPad = parseClinicalNarrative(
+      "Paciente fumador con claudicacion intermitente en pantorrillas, pulsos pedios ausentes y pies frios e itb de 0.62; toma omeprazol y claritromicina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pPad.concept_tests.abi_ankle_brachial_index, 0.62);
+    const exPad = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pPad.concept_findings,
+      conceptTests: pPad.concept_tests,
+      baselineDrugIds: pPad.baseline_drug_ids,
+    });
+    const padRow = exPad.active_hypotheses.find((h) => h.disease_id === "peripheral_artery_disease");
+    assert.equal(padRow?.decision, "RULED_IN_TREAT");
+    assert.ok(padRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_PAD_OMEPRAZOLE_CLOPIDOGREL_AND_CLARITHROMYCIN_STATIN_DDI_AVOID"));
+  });
 });

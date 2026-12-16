@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "4.1.0-ola4a",
+  "vignettes_version": "4.2.0-ola4b",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -5272,6 +5272,551 @@
       },
       "test_results": {
         "ybocs_ocd_severity_score": 2.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "raaa_v1_er_flank_shock_pocus_aaa_confirmed_or",
+      "disease_id": "ruptured_abdominal_aortic_aneurysm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "raaa_sudden_severe_abdominal_flank_or_back_pain_age_gt_60": "present",
+        "raaa_hypotension_syncope_or_hemorrhagic_shock": "present"
+      },
+      "test_results": {
+        "raaa_bedside_pocus_abdominal_aorta_ge_3cm": "positive",
+        "raaa_cta_abdomen_pelvis_rupture_evar_planning": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "raaa_v2_er_pain_shock_empiric_pocus_vascular",
+      "disease_id": "ruptured_abdominal_aortic_aneurysm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "raaa_sudden_severe_abdominal_flank_or_back_pain_age_gt_60": "present",
+        "raaa_hypotension_syncope_or_hemorrhagic_shock": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "raaa_v3_er_no_shock_normal_aorta_pocus_excluded",
+      "disease_id": "ruptured_abdominal_aortic_aneurysm",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "raaa_hypotension_syncope_or_hemorrhagic_shock": "absent",
+        "raaa_pulsatile_abdominal_mass_or_known_aaa": "absent"
+      },
+      "test_results": {
+        "raaa_bedside_pocus_abdominal_aorta_ge_3cm": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ppcm_v1_er_postpartum_orthopnea_echo_lvef_confirmed",
+      "disease_id": "peripartum_cardiomyopathy",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ppcm_late_pregnancy_or_postpartum_orthopnea_pnd_dyspnea": "present",
+        "ppcm_pulmonary_crackles_s3_gallop_jvd_cardiogenic_shock": "present"
+      },
+      "test_results": {
+        "ppcm_transthoracic_echo_lvef_lt_45_no_other_cause": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ppcm_v2_er_postpartum_pulm_edema_empiric_echo",
+      "disease_id": "peripartum_cardiomyopathy",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "ppcm_late_pregnancy_or_postpartum_orthopnea_pnd_dyspnea": "present",
+        "ppcm_pulmonary_crackles_s3_gallop_jvd_cardiogenic_shock": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "ppcm_v3_ward_normal_echo_excluded",
+      "disease_id": "peripartum_cardiomyopathy",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "ppcm_pulmonary_crackles_s3_gallop_jvd_cardiogenic_shock": "absent"
+      },
+      "test_results": {
+        "ppcm_transthoracic_echo_lvef_lt_45_no_other_cause": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "aflt_v1_er_hr150_sawtooth_ecg_confirmed",
+      "disease_id": "atrial_flutter",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aflt_regular_tachycardia_approx_150_bpm_2to1_block": "present",
+        "aflt_palpitations_dyspnea_fatigue_or_presyncope": "present"
+      },
+      "test_results": {
+        "aflt_12lead_ecg_sawtooth_f_waves_300bpm": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "aflt_v2_outpatient_palpitations_needs_ecg",
+      "disease_id": "atrial_flutter",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "aflt_regular_tachycardia_approx_150_bpm_2to1_block": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "aflt_v3_outpatient_sinus_ecg_excluded",
+      "disease_id": "atrial_flutter",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "aflt_regular_tachycardia_approx_150_bpm_2to1_block": "absent"
+      },
+      "test_results": {
+        "aflt_12lead_ecg_sawtooth_f_waves_300bpm": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "mr_v1_outpatient_apical_murmur_echo_severe_confirmed",
+      "disease_id": "mitral_regurgitation",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mr_holosystolic_apical_murmur_radiating_axilla": "present",
+        "mr_exertional_dyspnea_orthopnea_af_or_pulm_hypertension": "present"
+      },
+      "test_results": {
+        "mr_transthoracic_doppler_echo_severe_quantification": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "mr_v2_outpatient_murmur_needs_doppler_echo",
+      "disease_id": "mitral_regurgitation",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mr_holosystolic_apical_murmur_radiating_axilla": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "mr_v3_outpatient_normal_echo_excluded",
+      "disease_id": "mitral_regurgitation",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mr_holosystolic_apical_murmur_radiating_axilla": "absent"
+      },
+      "test_results": {
+        "mr_transthoracic_doppler_echo_severe_quantification": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pad_v1_outpatient_claudication_abi_062_confirmed",
+      "disease_id": "peripheral_artery_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pad_intermittent_claudication_exertional_calf_pain_relieved_rest": "present",
+        "pad_diminished_absent_pedal_pulses_bruit_cool_shiny_skin": "present"
+      },
+      "test_results": {
+        "abi_ankle_brachial_index": 0.62
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pad_v2_outpatient_claudication_needs_abi",
+      "disease_id": "peripheral_artery_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pad_intermittent_claudication_exertional_calf_pain_relieved_rest": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "pad_v3_outpatient_normal_abi_112_excluded",
+      "disease_id": "peripheral_artery_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "pad_intermittent_claudication_exertional_calf_pain_relieved_rest": "absent"
+      },
+      "test_results": {
+        "abi_ankle_brachial_index": 1.12
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "sync_v1_outpatient_prodrome_ortho_ecg_normal_confirmed",
+      "disease_id": "vasovagal_and_orthostatic_syncope",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "sync_autonomic_prodrome_nausea_diaphoresis_standing_trigger": "present",
+        "sync_orthostatic_bp_drop_ge_20_systolic_standing_3min": "present"
+      },
+      "test_results": {
+        "sync_12lead_ecg_normal_plus_active_standing_test": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "sync_v2_er_prodrome_needs_ecg_and_standing_bp",
+      "disease_id": "vasovagal_and_orthostatic_syncope",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sync_autonomic_prodrome_nausea_diaphoresis_standing_trigger": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "sync_v3_er_abnormal_ecg_cardiac_syncope_excluded",
+      "disease_id": "vasovagal_and_orthostatic_syncope",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "sync_autonomic_prodrome_nausea_diaphoresis_standing_trigger": "absent",
+        "sync_orthostatic_bp_drop_ge_20_systolic_standing_3min": "absent"
+      },
+      "test_results": {
+        "sync_12lead_ecg_normal_plus_active_standing_test": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pcas_v1_icu_rosc_coma_shock_ecg_confirmed",
+      "disease_id": "post_cardiac_arrest_syndrome",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "pcas_rosc_achieved_comatose_not_following_commands": "present",
+        "pcas_post_arrest_shock_myocardial_stunning_vasoplegia": "present"
+      },
+      "test_results": {
+        "pcas_immediate_12lead_ecg_post_rosc_stemi_check": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pcas_v2_er_rosc_shock_empiric_bundle",
+      "disease_id": "post_cardiac_arrest_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "pcas_post_arrest_shock_myocardial_stunning_vasoplegia": "present",
+        "pcas_post_arrest_myoclonus_seizures_or_fever_risk": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "pcas_v3_icu_no_arrest_excluded",
+      "disease_id": "post_cardiac_arrest_syndrome",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "pcas_rosc_achieved_comatose_not_following_commands": "absent"
+      },
+      "test_results": {
+        "pcas_immediate_12lead_ecg_post_rosc_stemi_check": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "pvt_v1_er_no_click_low_inr_tee_stuck_confirmed",
+      "disease_id": "prosthetic_valve_thrombosis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "pvt_mechanical_valve_muffled_absent_click_and_new_dyspnea": "present",
+        "pvt_subtherapeutic_inr_or_inappropriate_doac_use": "present"
+      },
+      "test_results": {
+        "pvt_tee_and_cinefluoroscopy_stuck_mechanical_leaflet": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "pvt_v2_er_muffled_click_doac_empiric_ufh_tee",
+      "disease_id": "prosthetic_valve_thrombosis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "pvt_mechanical_valve_muffled_absent_click_and_new_dyspnea": "present",
+        "pvt_cardiogenic_shock_pulm_edema_or_systemic_embolism": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "pvt_v3_ward_mobile_discs_tee_neg_excluded",
+      "disease_id": "prosthetic_valve_thrombosis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "pvt_mechanical_valve_muffled_absent_click_and_new_dyspnea": "absent"
+      },
+      "test_results": {
+        "pvt_tee_and_cinefluoroscopy_stuck_mechanical_leaflet": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "rhd_v1_ward_polyarthritis_echo_aso_pos_confirmed",
+      "disease_id": "rheumatic_heart_disease",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "rhd_migratory_polyarthritis_large_joints_post_strep": "present",
+        "rhd_new_mitral_aortic_murmur_or_sydenham_chorea_erythema_marginatum": "present"
+      },
+      "test_results": {
+        "rhd_echo_doppler_valvulitis_plus_aso_antidnase_b": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "rhd_v2_outpatient_migratory_arthritis_needs_echo_aso",
+      "disease_id": "rheumatic_heart_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "rhd_migratory_polyarthritis_large_joints_post_strep": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "rhd_v3_outpatient_normal_echo_aso_neg_excluded",
+      "disease_id": "rheumatic_heart_disease",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "rhd_migratory_polyarthritis_large_joints_post_strep": "absent"
+      },
+      "test_results": {
+        "rhd_echo_doppler_valvulitis_plus_aso_antidnase_b": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hapvap_v1_icu_48h_purulent_new_infiltrate_confirmed",
+      "disease_id": "hospital_acquired_pneumonia_vap",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "hapvap_onset_ge_48h_hospital_or_mechanical_ventilation": "present",
+        "hapvap_purulent_tracheal_secretions_worsening_oxygenation_fio2": "present"
+      },
+      "test_results": {
+        "hapvap_cxr_ct_new_infiltrate_plus_endotracheal_culture": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hapvap_v2_ward_48h_mdr_empiric_abx_pending_cxr",
+      "disease_id": "hospital_acquired_pneumonia_vap",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hapvap_purulent_tracheal_secretions_worsening_oxygenation_fio2": "present",
+        "hapvap_prior_iv_abx_90d_or_septic_shock_mdr_risk": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hapvap_v3_ward_no_infiltrate_cxr_neg_excluded",
+      "disease_id": "hospital_acquired_pneumonia_vap",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hapvap_onset_ge_48h_hospital_or_mechanical_ventilation": "absent"
+      },
+      "test_results": {
+        "hapvap_cxr_ct_new_infiltrate_plus_endotracheal_culture": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "asp_v1_ward_dysphagia_dependent_infiltrate_confirmed",
+      "disease_id": "aspiration_pneumonia_pneumonitis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "asp_dysphagia_stroke_dementia_or_witnessed_aspiration_event": "present",
+        "asp_dependent_lobe_crackles_hypoxemia_foul_sputum": "present"
+      },
+      "test_results": {
+        "asp_cxr_or_ct_dependent_segment_infiltrate": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "asp_v2_er_witnessed_aspiration_hypoxemia_empiric_airway",
+      "disease_id": "aspiration_pneumonia_pneumonitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "asp_dysphagia_stroke_dementia_or_witnessed_aspiration_event": "present",
+        "asp_dependent_lobe_crackles_hypoxemia_foul_sputum": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "asp_v3_ward_clean_cxr_no_aspiration_excluded",
+      "disease_id": "aspiration_pneumonia_pneumonitis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "asp_dysphagia_stroke_dementia_or_witnessed_aspiration_event": "absent"
+      },
+      "test_results": {
+        "asp_cxr_or_ct_dependent_segment_infiltrate": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "gas_v1_outpatient_centor4_radt_pos_confirmed",
+      "disease_id": "acute_pharyngotonsillitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gas_tonsillar_exudates_and_tender_anterior_cervical_nodes": "present",
+        "gas_absence_of_cough_rhinorrhea_hoarseness_conjunctivitis": "present"
+      },
+      "test_results": {
+        "centor_mcisaac_strep_score": 4.0,
+        "gas_rapid_antigen_detection_test_radt_throat_swab": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "gas_v2_outpatient_exudates_needs_radt_stewardship",
+      "disease_id": "acute_pharyngotonsillitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gas_tonsillar_exudates_and_tender_anterior_cervical_nodes": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "gas_v3_outpatient_centor0_radt_neg_viral_excluded",
+      "disease_id": "acute_pharyngotonsillitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "gas_tonsillar_exudates_and_tender_anterior_cervical_nodes": "absent"
+      },
+      "test_results": {
+        "centor_mcisaac_strep_score": 0.0,
+        "gas_rapid_antigen_detection_test_radt_throat_swab": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ars_v1_outpatient_abrs_12d_clinical_confirmed",
+      "disease_id": "acute_viral_rhinosinusitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ars_nasal_congestion_purulent_discharge_facial_pressure": "present",
+        "ars_idsa_bacterial_criteria_ge_10d_severe_or_double_sickening": "present"
+      },
+      "test_results": {
+        "ars_idsa_clinical_temporal_assessment_no_routine_imaging": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ars_v2_outpatient_facial_pressure_needs_idsa_temporal_check",
+      "disease_id": "acute_viral_rhinosinusitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ars_nasal_congestion_purulent_discharge_facial_pressure": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ars_v3_outpatient_no_sinus_criteria_excluded",
+      "disease_id": "acute_viral_rhinosinusitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ars_nasal_congestion_purulent_discharge_facial_pressure": "absent"
+      },
+      "test_results": {
+        "ars_idsa_clinical_temporal_assessment_no_routine_imaging": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "osa_v1_outpatient_stopbang6_ahi36_cpap_confirmed",
+      "disease_id": "obstructive_sleep_apnea",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "osa_loud_habitual_snoring_and_witnessed_apneas_gasping": "present",
+        "osa_excessive_daytime_sleepiness_morning_headache_fatigue": "present"
+      },
+      "test_results": {
+        "stop_bang_osa_screening_score": 6.0,
+        "ahi_apnea_hypopnea_index_events_hr": 36.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "osa_v2_outpatient_snoring_eds_needs_stopbang_psg",
+      "disease_id": "obstructive_sleep_apnea",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "osa_loud_habitual_snoring_and_witnessed_apneas_gasping": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "osa_v3_outpatient_stopbang1_ahi2_excluded",
+      "disease_id": "obstructive_sleep_apnea",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "osa_loud_habitual_snoring_and_witnessed_apneas_gasping": "absent"
+      },
+      "test_results": {
+        "stop_bang_osa_screening_score": 1.0,
+        "ahi_apnea_hypopnea_index_events_hr": 2.0
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }
