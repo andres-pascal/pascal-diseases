@@ -1,0 +1,650 @@
+{
+  "id": "uncomplicated_cystitis",
+  "name_es": "Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)",
+  "name_en": "Acute Uncomplicated Cystitis (IDSA / ESCMID)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "GC00.1",
+      "title_es": "Cistitis infecciosa",
+      "title_en": "Infectious cystitis",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1215898552"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N30.0"
+      ],
+      "snomed_ct": [
+        "38822007"
+      ],
+      "mondo": [
+        "MONDO:0005013"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003556"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Cistitis aguda no complicada",
+      "Infección urinaria baja",
+      "ITU baja"
+    ],
+    "synonyms_en": [
+      "Uncomplicated cystitis",
+      "Acute uncomplicated UTI"
+    ],
+    "specialties": [
+      "Nefro-Urología",
+      "Infectología",
+      "Medicina Interna",
+      "Gineco-Obstetricia"
+    ],
+    "organ_systems": [
+      "renal"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección bacteriana aguda de la vejiga (E. coli en ~75–85%) en mujeres no embarazadas, inmunocompetentes y sin anomalías urológicas. Presentación clásica: disuria + polaquiuria + urgencia miccional SIN fiebre, SIN dolor lumbar/puñopercusión (que indicarían pielonefritis!) y SIN flujo o irritación vaginal (que sugerirían vaginitis/ITS!). STEWARDSHIP ANTIBIÓTICO IDSA/ESCMID: 1L Nitrofurantoína 100 mg c/12 h x 5 días (evitar si TFG <30!) O Fosfomicina trometamol 3 g dosis única; RESERVAR fluoroquinolonas (Ciprofloxacino/Levofloxacino) por grave daño colateral y resistencia!",
+    "fisiopatologia_esencial": "Ascenso de E. coli uropatógena desde flora perineal/periuretral con adherencia vía fimbrias P/tipo 1 al urotelio vesical -> inflamación mucosa superficial sin invasión parenquimatosa renal.",
+    "epidemiologia_clave": "Una de las infecciones bacterianas ambulatorias más frecuentes (>50% de las mujeres tendrán ≥1 episodio en su vida); la bacteriuria asintomática NO debe tratarse (salvo embarazo o cirugía urológica!).",
+    "factores_de_riesgo": [
+      "Actividad sexual reciente / uso de espermicidas",
+      "Antecedente de cistitis previa",
+      "Posmenopausia (déficit estrogénico urogenital)",
+      "No embarazada ni anomalía estructural (de lo contrario = ITU complicada!)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Combinación de disuria + polaquiuria SIN flujo/irritación vaginal ni fiebre otorga una probabilidad pre-prueba >90% de cistitis: en mujeres sanas no embarazadas NO es obligatorio urocultivo!",
+      "STEWARDSHIP IDSA: NUNCA usar Fluoroquinolonas (Ciprofloxacino/Levofloxacino) como 1.ª línea en cistitis no complicada -> usar Nitrofurantoína 5 d o Fosfomicina 3 g DU!",
+      "NUNCA tratar bacteriuria asintomática en mujeres no embarazadas, ancianos ni portadores de sonda (aumenta resistencia y C. difficile sin beneficio clínico!)."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir Nitrofurantoína o Fosfomicina cuando hay FIEBRE o dolor lumbar (no alcanzan niveles tisulares renales -> falla terapéutica en pielonefritis!).",
+      "Diagnosticar cistitis sin preguntar por flujo/prurito vaginal (vaginitis o cervicitis por Chlamydia/Gonococo imitan disuria!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Pielonefritis aguda (fiebre, escalofríos, dolor lumbar)",
+      "Vulvovaginitis / cervicitis por ITS (Chlamydia/Gonococo)",
+      "Cistitis intersticial / síndrome vejiga dolorosa",
+      "Urolitiasis distal"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cys_acute_dysuria_frequency_urgency_suprapubic",
+      "name": "Disuria aguda, polaquiuria, urgencia miccional y molestia suprapúbica",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0100518",
+      "snomed_ct": "38822007",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "cy_dys",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "narrative_phrases_es": [
+        "disuria polaquiuria y urgencia miccional sin fiebre cistitis",
+        "ardor al orinar y polaquiuria infeccion urinaria baja"
+      ],
+      "clinical_pearl": "Disuria + polaquiuria juntas tienen LR+ >5–8 si no hay flujo vaginal ni fiebre!"
+    },
+    {
+      "id": "cys_absence_of_fever_flank_pain_and_vaginal_discharge",
+      "name": "Ausencia de fiebre/dolor lumbar (descarta pielonefritis) Y ausencia de flujo/prurito vaginal (descarta vaginitis/ITS)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0100518",
+      "snomed_ct": "38822007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "cy_ex",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "narrative_phrases_es": [
+        "sin fiebre sin dolor lumbar y sin flujo vaginal cistitis no complicada",
+        "disuria sin fiebre ni leucorrea itu baja"
+      ],
+      "clinical_pearl": "La presencia de flujo vaginal reduce drásticamente la probabilidad de cistitis (LR- ~0.3)!"
+    },
+    {
+      "id": "cys_gross_hematuria_or_prior_uti_history",
+      "name": "Hematuria macroscópica terminal o antecedente de cistitis aguda previa con síntomas idénticos",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000790",
+      "snomed_ct": "38822007",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "cy_hem",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "narrative_phrases_es": [
+        "disuria con hematuria terminal cistitis aguda",
+        "antecedente de cistitis con sintomas tipicos"
+      ],
+      "clinical_pearl": "En una mujer joven con cistitis típica, la hematuria terminal no suele cambiar el manejo ambulatorio (pero en >50 años/fumadora requiere confirmar resolución!)."
+    },
+    {
+      "id": "cys_normal_vitals_nonpregnant_immunocompetent",
+      "name": "Signos vitales normales (afebril, normotensa), no embarazada y sin sonda ni anomalía urológica",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0100518",
+      "snomed_ct": "38822007",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "cy_un",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "narrative_phrases_es": [
+        "afebril signos vitales normales cistitis no complicada",
+        "mujer sana no embarazada con disuria aguda"
+      ],
+      "clinical_pearl": "Embarazo, fiebre, sexo masculino o uropatía clasifican el cuadro como ITU complicada -> SIEMPRE urocultivo!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.2
+    },
+    "emergency": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 26.0,
+      "ward": 28.0,
+      "emergency": 28.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cys_urine_dipstick_nitrites_and_leukocyte_esterase",
+      "name": "Tira Reactiva Urinaria (Nitritos y/o Esterasa Leucocitaria Positivos)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma piuria/bacteriuria en 2 minutos cuando la clínica es dudosa o incompleta.",
+      "expected_findings": "Esterasa leucocitaria positiva y/o nitritos positivos (nitritos tienen Sp >95% para enterobacterias!).",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "loinc_code": "5802-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "cy_dip",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CYSTITIS_2011"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.78,
+        "high": 0.9
+      },
+      "specificity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Tira reactiva positiva (nitritos y/o esterasa leucocitaria +) compatible con cistitis",
+          "phrases": [
+            "tira reactiva urinaria nitritos y esterasa positivos cistitis",
+            "sedimento con piuria y bacteriuria cistitis aguda"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Tira reactiva completamente negativa (esterasa y nitritos negativos) hace muy improbable cistitis",
+          "phrases": [
+            "tira reactiva negativa esterasa y nitritos negativos descarta cistitis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cys_urine_culture_if_atypical_recurrent_or_treatment_failure",
+      "name": "Urocultivo con Antibiograma (Indicaciones: recurrencia, fallo terapéutico, embarazo, atípica o duda diagnóstica — NO rutinario en 1.º episodio típico!)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identifica patógeno y susceptibilidad (ej. BLEE) en casos recurrentes o refractarios.",
+      "expected_findings": "Crecimiento ≥10^3–10^5 UFC/mL de E. coli u otro uropatógeno.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 38.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "630-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "cy_cul",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CYSTITIS_2011"
+      ]
+    },
+    {
+      "id": "cys_pregnancy_test_and_sti_screen_if_indicated",
+      "name": "Prueba de Embarazo (en edad fértil si duda) y Tamizaje ITS (NAAT Chlamydia/Gonococo si flujo o piuria estéril)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Evita teratogenicidad/selección errónea en embarazo y evita pasar por alto uretritis/cervicitis por ITS.",
+      "expected_findings": "Prueba de embarazo negativa; NAAT ITS negativo.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "2106-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gupta_CID_Cystitis_2011",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "cy_prg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CYSTITIS_2011"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_cystitis_criteria_2011",
+      "name": "Criterios IDSA / ESCMID de Cistitis Aguda No Complicada",
+      "source_guideline_ref": "IDSA_CYSTITIS_2011",
+      "criteria_type": "additive_score",
+      "summary": "Síntomas urinarios bajos (disuria/polaquiuria/urgencia) sin signos sistémicos ni vaginales + piuria/nitritos positivos.",
+      "items": [
+        {
+          "id": "cy_crit_sym",
+          "label": "Disuria, polaquiuria o urgencia SIN fiebre, dolor lumbar ni síntomas vaginales",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "cy_crit_dip",
+          "label": "Confirmación por tira reactiva (esterasa/nitritos) o urocultivo si cuadro atípico/recurrente",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "UNCOMPLICATED_CYSTITIS_CONFIRMED",
+          "label": "Criterios cumplidos para Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "UNCOMPLICATED_CYSTITIS_SUSPECTED",
+          "label": "Sospecha parcial de Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "UNCOMPLICATED_CYSTITIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Resolución clínica en 24–72 h tras antibiótico de primera línea; rara progresión a pielonefritis (~1–2%) si no tratada.",
+    "expected_course_treated": "Excelente (>90% curación clínica y microbiológica con Nitrofurantoína o Fosfomicina).",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 48–72",
+        "expected_markers": "Alivio franco de disuria y polaquiuria; si persiste o aparece fiebre -> urocultivo y evaluar pielonefritis/BLEE.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 5 (Fin de Nitrofurantoína)",
+        "expected_markers": "Curación clínica sin necesidad de urocultivo de control en pacientes asintomáticas no embarazadas.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Pielonefritis ascendente",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Pielonefritis ascendente"
+      },
+      {
+        "name": "ITU recurrente (≥2 en 6 meses o ≥3 en 1 año -> profilaxis/estrógenos tópicos en posmenopausia)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "ITU recurrente (≥2 en 6 meses o ≥3 en 1 año -> profilaxis/estrógenos tópicos en posmenopausia)"
+      },
+      {
+        "name": "Selección de gérmenes multirresistentes o C. difficile por uso inapropiado de quinolonas",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Selección de gérmenes multirresistentes o C. difficile por uso inapropiado de quinolonas"
+      }
+    ],
+    "prognosis": "Excelente (>90% curación clínica y microbiológica con Nitrofurantoína o Fosfomicina).",
+    "escalation_or_hospitalization_criteria": [
+      "No realizar urocultivo de control si resuelve; consultar inmediatamente si aparece fiebre, escalofríos o dolor lumbar."
+    ],
+    "follow_up_and_monitoring": "No realizar urocultivo de control si resuelve; consultar inmediatamente si aparece fiebre, escalofríos o dolor lumbar."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cys_1l_nitrofurantoin_or_fosfomycin_idsa",
+      "scenario_label": "Stewardship 1L: Nitrofurantoína 5 d o Fosfomicina 3 g DU (IDSA / ESCMID)",
+      "care_settings": [
+        "outpatient"
+      ],
+      "patient_population": "Pacientes con Cistitis Aguda No Complicada (IDSA / ESCMID · Stewardship)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cys_1l_nitrofurantoin_5d",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Preferida (IDSA/ESCMID): Nitrofurantoína Macrocristales/Monohidrato 100 mg VO c/12 h x 5 días (evitar si TFG <30 mL/min o pielonefritis!)",
+          "selection_criteria": "Indicación según guía IDSA_CYSTITIS_2011.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CYSTITIS_2011",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Preferida (IDSA/ESCMID): Nitrofurantoína Macrocristales/Monohidrato 100 mg VO c/12 h x 5 días (evitar si TFG <30 mL/min o pielonefritis!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Nitrofurantoína Monohidrato/Macrocristales VO (1L stewardship IDSA — mínimo daño colateral!)",
+              "inn_en": "nitrofurantoin",
+              "drug_class": "Antiséptico urinario nitrofurano",
+              "rxcui": "7454",
+              "atc": [
+                "J01XE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 horas con comidas durante 5 días",
+                "route": "oral",
+                "frequency_label": "Cada 12 h x 5 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 5,
+                  "label": "5 días exactos"
+                },
+                "adjustments": {
+                  "renal": "CONTRAINDICADA si CrCl <30 mL/min (fallo de concentración urinaria y neuropatía!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Evitar uso prolongado crónico (fibrosis pulmonar); evitar si TFG <30",
+                  "pregnancy_lactation": "Evitar en 1.º trimestre si alternativa y al término (38–42 sem, riesgo hemólisis neonatal)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Resolución síntomas a 48–72 h",
+                  "TFG >30 mL/min"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 200,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Cistitis no complicada 1L IDSA",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cys_2l_fosfomycin_3g_single_dose",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Alternativa de Dosis Única (IDSA/ESCMID — segura en ERC y embarazo!): Fosfomicina Trometamol 3 g VO dosis única",
+          "selection_criteria": "Indicación según guía IDSA_CYSTITIS_2011.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CYSTITIS_2011",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Alternativa de Dosis Única (IDSA/ESCMID — segura en ERC y embarazo!): Fosfomicina Trometamol 3 g VO dosis única"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fosfomicina Trometamol VO (dosis única 3 g — activa incluso contra E. coli BLEE!)",
+              "inn_en": "fosfomycin",
+              "drug_class": "Derivado del ácido fosfónico",
+              "rxcui": "4550",
+              "atc": [
+                "J01XX01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "3 g VO en agua dosis única (preferible al acostarse tras vaciar vejiga)",
+                "maintenance_dose": "Dosis única (NO usar en pielonefritis!)",
+                "route": "oral",
+                "frequency_label": "Dosis única",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "1 día (dosis única)"
+                },
+                "adjustments": {
+                  "renal": "Segura en ERC (a diferencia de Nitrofurantoína!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Excelente adherencia en adulto mayor",
+                  "pregnancy_lactation": "Segura en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Resolución clínica en 48–72 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Cistitis no complicada dosis única",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CYSTITIS_FLUOROQUINOLONES_STEWARDSHIP_AVOID_FIRST_LINE",
+      "severity": "HIGH_RISK",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA"
+      ],
+      "message": "CISTITIS AGUDA NO COMPLICADA (IDSA/ESCMID Stewardship): Ciprofloxacino y Levofloxacino NO deben usarse como 1.ª línea (alerta FDA/EMA por tendinopatía, neuropatía, aneurisma aórtico y daño colateral con resistencia/C. difficile) — prescribir Nitrofurantoína 5 d o Fosfomicina 3 g DU!",
+      "guideline_ref": "IDSA_CYSTITIS_2011",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_CYSTITIS_2011"
+    },
+    {
+      "type": "PMID",
+      "id": "21292654",
+      "note": "Gupta_CID_Cystitis_2011"
+    },
+    {
+      "type": "ICD11",
+      "id": "GC00.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a300bf36d1389979",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

@@ -6772,6 +6772,67 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and rpgn_row["decision"] == "RULED_IN_TREAT"
           and any(a["id"] == "DXGR_RPGN_NSAIDS_CONTRAST_ANTICOAG_BIOPSY_AND_LIVE_VACCINES_CONTRAINDICATED" for a in rpgn_row["rx_coupling"]["alerts"]))
 
+    # A98: Ola 5C — Neurología (>=30% P0+P1) + Nefro-Urología (>=40% P0+P1) (190 -> 204 L4)
+    ex_mg = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"mg_fluctuating_ptosis_diplopia_bulbar_weakness_fatigue": "present", "mg_respiratory_impairment_single_breath_count_lt_20_orthopnea": "present"},
+        concept_tests={"mg_achr_musk_antibodies_or_rns_decrement_and_fvc_nif": "positive"},
+        baseline_drug_ids=["ciprofloxacin", "clarithromycin"],
+    )
+    mg_row = next(h for h in ex_mg["active_hypotheses"] if h["disease_id"] == "myasthenic_crisis")
+    ex_tia = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"tia_transient_focal_weakness_aphasia_or_amaurosis_resolved": "present", "tia_vascular_risk_htn_age60_dm_afib_or_carotid_stenosis": "present"},
+        concept_tests={"abcd2_tia_stroke_risk_score": 6.0},
+        baseline_drug_ids=["omeprazole"],
+    )
+    tia_row = next(h for h in ex_tia["active_hypotheses"] if h["disease_id"] == "transient_ischemic_attack")
+    ex_sero = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"sero_spontaneous_inducible_or_ocular_clonus_hyperreflexia": "present", "sero_serotonergic_drug_combo_linezolid_ssri_snri_fentanyl": "present"},
+        concept_tests={"sero_hunter_toxicity_criteria_bedside_eval": "positive"},
+        baseline_drug_ids=["linezolid", "venlafaxine"],
+    )
+    sero_row = next(h for h in ex_sero["active_hypotheses"] if h["disease_id"] == "serotonin_syndrome")
+    ex_ces = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"ces_saddle_anesthesia_perineal_sensory_loss": "present", "ces_acute_urinary_retention_overflow_or_fecal_incontinence": "present"},
+        concept_tests={"ces_emergency_lumbosacral_or_whole_spine_mri": "positive"},
+        baseline_drug_ids=["apixaban"],
+    )
+    ces_row = next(h for h in ex_ces["active_hypotheses"] if h["disease_id"] == "cauda_equina_spinal_compression")
+    ex_neph = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"neph_periorbital_anasarca_edema_and_foamy_urine": "present", "neph_hypoalbuminemia_lt_3_and_hyperlipidemia": "present"},
+        concept_tests={"urine_protein_24h_nephrotic_g_day": 6.5},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    neph_row = next(h for h in ex_neph["active_hypotheses"] if h["disease_id"] == "nephrotic_syndrome")
+    ex_ain = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"ain_unexplained_aki_after_ppi_nsaid_antibiotic_or_ici": "present", "ain_sterile_pyuria_wbc_casts_and_subnephrotic_proteinuria": "present"},
+        concept_tests={"ain_renal_biopsy_interstitial_lymphocytic_eosinophilic_infiltrate": "positive"},
+        baseline_drug_ids=["omeprazole", "ibuprofen"],
+    )
+    ain_row = next(h for h in ex_ain["active_hypotheses"] if h["disease_id"] == "acute_interstitial_nephritis")
+    check("A98", f"Ola 5C Neurología>=30% + Nefro-Uro>=40% (v5.3): {len(ds)} (>=204) L4, {len(v_run)} (>=612) vignettes, Neuro {sc_by_id['neurologia']['p0_p1_coverage_pct']}%, Nefro {sc_by_id['nefro_urologia']['p0_p1_coverage_pct']}%, MG FQ/Macrolide block, TIA ABCD2 6, Serotonin Hunter/Linezolid, Cauda Equina STAT, Nephrotic 6.5g & AIN PPI stop",
+          len(ds) >= 204
+          and len(v_run) >= 612
+          and sc_by_id["neurologia"]["p0_p1_coverage_pct"] >= 30.0
+          and sc_by_id["nefro_urologia"]["p0_p1_coverage_pct"] >= 40.0
+          and mg_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_MG_FLUOROQUINOLONES_MACROLIDES_AMINOGLYCOSIDES_MGSO4_CONTRAINDICATED" for a in mg_row["rx_coupling"]["alerts"])
+          and tia_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_TIA_OMEPRAZOLE_CLOPIDOGREL_AND_NSAIDS_CONTRAINDICATED" for a in tia_row["rx_coupling"]["alerts"])
+          and sero_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_SEROTONIN_LINEZOLID_VENLAFAXINE_PAROXETINE_FENTANYL_ONDANSETRON_CONTRAINDICATED" for a in sero_row["rx_coupling"]["alerts"])
+          and ces_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "ces_stat_emergency_spine_mri_neurosurgery_consult_and_reverse_anticoag" for sa in ex_ces["mandatory_stat_actions"])
+          and neph_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_NEPHROTIC_NSAIDS_CONTRAINDICATED_AKI_AND_EDEMA" for a in neph_row["rx_coupling"]["alerts"])
+          and ain_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_AIN_PPI_OMEPRAZOLE_NSAIDS_RIFAMPIN_CULPRITS_CONTRAINDICATED" for a in ain_row["rx_coupling"]["alerts"]))
+
     return passed, total
 
 

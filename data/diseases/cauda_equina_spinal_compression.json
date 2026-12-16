@@ -1,0 +1,635 @@
+{
+  "id": "cauda_equina_spinal_compression",
+  "name_es": "Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)",
+  "name_en": "Cauda Equina Syndrome & Acute Spinal Cord Compression",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "8B40",
+      "title_es": "Síndrome de la cola de caballo",
+      "title_en": "Cauda equina syndrome",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1402789994"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G83.4"
+      ],
+      "snomed_ct": [
+        "192970008"
+      ],
+      "mondo": [
+        "MONDO:0019184"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D020069"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Síndrome de cola de caballo",
+      "Síndrome de cauda equina",
+      "Compresión medular aguda"
+    ],
+    "synonyms_en": [
+      "Cauda equina syndrome",
+      "CES",
+      "Acute spinal cord compression"
+    ],
+    "specialties": [
+      "Neurología",
+      "Urgencias",
+      "Traumatología",
+      "Oncología"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "anatomical_mechanical",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neuroquirúrgica por compresión masiva de las raíces nerviosas lumbosacras (L2–S5) o de la médula espinal por hernia discal central masiva, metástasis vertebral, hematoma epidural o absceso. Banderas rojas críticas: lumbociática bilateral, anestesia en silla de montar (perineal/perianal), retención urinaria aguda (residuo postmiccional >200 mL) o incontinencia urinaria/fecal y debilidad progresiva en miembros inferiores. CONDUCTA STAT: RM de columna urgente INMEDIATA + descompresión quirúrgica de emergencia (<24–48 h; Dexametasona IV STAT si sospecha neoplásica metastásica!).",
+    "fisiopatologia_esencial": "Compresión mecánica e isquemia axonal de raíces sacras S2–S4 (inervación vesical/esfinteriana y perineal) -> la descompresión antes de la retención urinaria indolora completa (CES-I vs CES-R) determina la recuperación esfinteriana permanente.",
+    "epidemiologia_clave": "~1–2% de las hernias discales quirúrgicas; una de las causas más frecuentes de secuela irreversible (vejiga neurogénica/paraplejia) y litigio médico por retraso diagnóstico.",
+    "factores_de_riesgo": [
+      "Hernia discal lumbar central masiva (L4–L5 / L5–S1)",
+      "Cáncer metastásico vertebral (pulmón, mama, próstata, mieloma)",
+      "Anticoagulación o punción lumbar (hematoma epidural espinal)",
+      "Trauma vertebral / espondilodiscitis"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Operar en fase INCOMPLETA (CES-I: alteración urinaria incipiente o anestesia perineal sin retención indolora completa) logra recuperación esfinteriana >80%; retrasar hasta CES-R (retención completa) deja secuelas permanentes!",
+      "Medir residuo postmiccional con ecógrafo vesical (POCUS): un volumen >200–300 mL apoya el diagnóstico, pero un residuo normal NO descarta CES temprano!",
+      "Si antecedente de cáncer y compresión medular metastásica -> administrar Dexametasona 10 mg IV STAT mientras se obtiene la RM!"
+    ],
+    "trampas_diagnosticas": [
+      "Diferir la RM lumbar al día siguiente o a consulta ambulatoria ante lumbalgia con anestesia perineal o retención urinaria.",
+      "Confiar en un tono esfinteriano 'normal' al tacto rectal para descartar síndrome de cola de caballo (baja sensibilidad!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Lumbociática radicular simple",
+      "Absceso epidural espinal",
+      "Infarto medular (arteria espinal anterior)",
+      "Mielitis transversa / Guillain-Barré"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ces_saddle_anesthesia_perineal_sensory_loss",
+      "name": "Anestesia o hipoestesia en 'silla de montar' (región perineal, genital, glútea medial y perianal — raíces S2–S5)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003474",
+      "snomed_ct": "192970008",
+      "lr_pos": {
+        "low": 7.5,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "ce_sad",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lavy_BMJ_CaudaEquina_2009",
+      "narrative_phrases_es": [
+        "anestesia en silla de montar lumbalgia cola de caballo",
+        "hipoestesia perineal sindrome de cauda equina"
+      ],
+      "clinical_pearl": "Explorar sensibilidad táctil y algésica perineal en TODA lumbalgia con síntomas bilaterales o urinarios!"
+    },
+    {
+      "id": "ces_acute_urinary_retention_overflow_or_fecal_incontinence",
+      "name": "Retención urinaria aguda (residuo postmiccional >200 mL / globo vesical), incontinencia por rebosamiento o incontinencia fecal",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000016",
+      "snomed_ct": "192970008",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "ce_uri",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lavy_BMJ_CaudaEquina_2009",
+      "narrative_phrases_es": [
+        "lumbalgia con retencion urinaria e incontinencia cola de caballo",
+        "vejiga neurogenica aguda compresion medular"
+      ],
+      "clinical_pearl": "La retención urinaria indolora con rebosamiento es el signo más constante de CES avanzado (CES-R)."
+    },
+    {
+      "id": "ces_bilateral_sciatica_and_progressive_lower_limb_weakness",
+      "name": "Lumbociática bilateral severa y debilidad motora progresiva en miembros inferiores (pie caído / paraparesia / arreflexia aquílea)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001258",
+      "snomed_ct": "192970008",
+      "lr_pos": {
+        "low": 4.8,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "ce_mot",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lavy_BMJ_CaudaEquina_2009",
+      "narrative_phrases_es": [
+        "lumbociatica bilateral y paraparesia progresiva compresion medular",
+        "debilidad piernas bilateral sindrome cola de caballo"
+      ],
+      "clinical_pearl": "La progresión de dolor radicular unilateral a bilateral es la señal de alarma clásica de hernia central masiva."
+    },
+    {
+      "id": "ces_known_malignancy_or_anticoagulant_spinal_risk",
+      "name": "Antecedente de neoplasia metastásica (próstata, mama, pulmón, mieloma) o anticoagulación activa",
+      "kind": "risk_factor",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002664",
+      "snomed_ct": "192970008",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ce_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lavy_BMJ_CaudaEquina_2009",
+      "narrative_phrases_es": [
+        "cancer metastasico con dolor espalda y debilidad piernas compresion medular",
+        "hematoma epidural espinal en anticoagulado"
+      ],
+      "clinical_pearl": "En cáncer + dolor dorsal/lumbar + debilidad -> Dexametasona IV STAT + RM de columna COMPLETA!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 96.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 3.5,
+      "ward": 2.2
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "ces_saddle_anesthesia_perineal_sensory_loss",
+      "ces_acute_urinary_retention_overflow_or_fecal_incontinence",
+      "ces_bilateral_sciatica_and_progressive_lower_limb_weakness"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ces_stat_emergency_spine_mri_neurosurgery_consult_and_reverse_anticoag",
+      "label": "STAT Cola de Caballo (BMJ/BASS): RM de Columna Urgente INMEDIATA + Interconsulta Neurocirugía/Traumatología STAT (<24 h descompresión) + Sondaje vesical + Dexametasona 10 mg IV si metástasis + suspender/revertir anticoagulantes — La descompresión quirúrgica precoz salva la continencia esfinteriana y la marcha.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "BMJ_CAUDA_EQUINA_2009"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ces_emergency_lumbosacral_or_whole_spine_mri",
+      "name": "RM de Columna Lumbosacra (o Columna Completa si cáncer) de Emergencia (Estándar de Oro)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma compresión severa del saco tecal/cola de caballo y define etiología (hernia, tumor, hematoma) para cirugía STAT.",
+      "expected_findings": "Extrusión discal central masiva, masa epidural o hematoma con obliteración del canal espinal.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "binary",
+      "loinc_code": "24977-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lavy_BMJ_CaudaEquina_2009",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ce_mri",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BMJ_CAUDA_EQUINA_2009"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.96,
+        "high": 0.995
+      },
+      "specificity": {
+        "low": 0.96,
+        "high": 0.995
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RM de columna confirma compresión masiva de la cola de caballo / médula espinal",
+          "phrases": [
+            "rm lumbar confirma sindrome de cola de caballo",
+            "rm columna compresion medular masiva hernia central"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "RM de columna sin compresión del saco tecal descarta síndrome de cola de caballo",
+          "phrases": [
+            "rm lumbar sin compresion descarta cola de caballo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ces_bladder_pocus_postvoid_residual_gt_200ml",
+      "name": "Ecografía Vesical (POCUS) de Residuo Postmiccional (>200 mL)",
+      "category": "procedure",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Cuantifica retención urinaria aguda a pie de cama como marcador objetivo de disfunción sacra S2–S4.",
+      "expected_findings": "Residuo postmiccional >200–300 mL o globo vesical.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "79282-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Lavy_BMJ_CaudaEquina_2009",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ce_pvr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BMJ_CAUDA_EQUINA_2009"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bass_cauda_equina_criteria_2009",
+      "name": "Criterios BMJ / BASS de Síndrome de Cola de Caballo",
+      "source_guideline_ref": "BMJ_CAUDA_EQUINA_2009",
+      "criteria_type": "additive_score",
+      "summary": "Déficit neurológico sacro (anestesia en silla de montar y/o disfunción esfinteriana) + compresión del saco tecal confirmada por RM urgente.",
+      "items": [
+        {
+          "id": "ce_crit_rf",
+          "label": "Anestesia en silla de montar, retención/incontinencia urinaria o déficit motor bilateral progresivo",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "ce_crit_mri",
+          "label": "RM urgente confirma compresión masiva de cola de caballo o médula espinal",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CAUDA_EQUINA_SPINAL_COMPRESSION_CONFIRMED",
+          "label": "Criterios cumplidos para Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "CAUDA_EQUINA_SPINAL_COMPRESSION_SUSPECTED",
+          "label": "Sospecha parcial de Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "CAUDA_EQUINA_SPINAL_COMPRESSION_UNLIKELY",
+          "label": "Criterios no cumplidos para Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin descompresión quirúrgica de emergencia evoluciona en horas a paraplejia flácida y vejiga/intestino neurogénico permanentes.",
+    "expected_course_treated": "Excelente (>80% continencia) si descompresión en fase incompleta <24 h; reservada si CES-R prolongado.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–24 (Descompresión quirúrgica)",
+        "expected_markers": "Laminectomía/discectomía urgente (o radioterapia + esteroides si metástasis irresecable) detiene necrosis axonal.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Meses 3–12",
+        "expected_markers": "Recuperación progresiva de fuerza y función vesical (óptima si operado antes de retención indolora completa).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Vejiga neurogénica permanente con autocateterismo",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Vejiga neurogénica permanente con autocateterismo"
+      },
+      {
+        "name": "Incontinencia fecal y disfunción sexual crónica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Incontinencia fecal y disfunción sexual crónica"
+      },
+      {
+        "name": "Paraplejia / pie caído permanente",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Paraplejia / pie caído permanente"
+      }
+    ],
+    "prognosis": "Excelente (>80% continencia) si descompresión en fase incompleta <24 h; reservada si CES-R prolongado.",
+    "escalation_or_hospitalization_criteria": [
+      "Rehabilitación neurológica intensiva, urodinamia si persiste disfunción vesical y manejo oncológico si metastásico."
+    ],
+    "follow_up_and_monitoring": "Rehabilitación neurológica intensiva, urodinamia si persiste disfunción vesical y manejo oncológico si metastásico."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ces_1l_urgent_decompression_and_dexamethasone_if_tumor",
+      "scenario_label": "Descompresión Quirúrgica STAT + Dexametasona IV (si Metástasis · BMJ/BASS)",
+      "care_settings": [
+        "emergency"
+      ],
+      "patient_population": "Pacientes con Síndrome de Cola de Caballo y Compresión Medular Aguda (BMJ / BASS)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ces_1l_dexamethasone_metastatic_bridge",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "Puente Médico en Compresión Medular Metastásica + Analgesia: Dexametasona 10 mg IV STAT -> 4 mg IV c/6 h (NO dar corticoides si se sospecha absceso epidural!)",
+          "selection_criteria": "Indicación según guía BMJ_CAUDA_EQUINA_2009.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BMJ_CAUDA_EQUINA_2009",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Puente Médico en Compresión Medular Metastásica + Analgesia: Dexametasona 10 mg IV STAT -> 4 mg IV c/6 h (NO dar corticoides si se sospecha absceso epidural!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dexametasona IV (compresión medular metastásica — puente a cirugía/radioterapia)",
+              "inn_en": "dexamethasone",
+              "drug_class": "Corticosteroide antiedema medular",
+              "rxcui": "3264",
+              "atc": [
+                "H02AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg IV bolo STAT (si neoplasia metastásica; evitar si absceso infeccioso!)",
+                "maintenance_dose": "4 mg IV/VO cada 6 horas hasta cirugía/radioterapia + descenso progresivo",
+                "route": "iv",
+                "frequency_label": "Cada 6 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Puente a cirugía/RT + descenso"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar hiperglucemia, delirium y gastritis (añadir IBP)",
+                  "pregnancy_lactation": "Evaluar beneficio neurológico"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Examen motor/sensitivo horario",
+                  "Glucemia",
+                  "Residuo vesical"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 16,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Compresión medular metastásica",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ces_2l_acetaminophen_multimodal_analgesia",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Analgesia Multimodal Segura Pre-Quirúrgica (evitar AINEs preoperatorios y opioides sedantes excesivos): Paracetamol IV/VO",
+          "selection_criteria": "Indicación según guía BMJ_CAUDA_EQUINA_2009.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BMJ_CAUDA_EQUINA_2009",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Analgesia Multimodal Segura Pre-Quirúrgica (evitar AINEs preoperatorios y opioides sedantes excesivos): Paracetamol IV/VO"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol IV/VO (analgesia preoperatoria sin riesgo de hematoma espinal)",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no opioide",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1000 mg IV/VO cada 6–8 h (máx 3–4 g/d)",
+                "maintenance_dose": "1000 mg cada 6–8 h",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "Perioperatorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Máx 2 g/d si hepatopatía",
+                  "elderly_frail": "Seguro en adulto mayor",
+                  "pregnancy_lactation": "Seguro"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Dolor EVA",
+                  "Perfil hepático"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Analgesia prequirúrgica CES",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CES_ANTICOAGULANTS_AND_NSAIDS_PREOP_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban",
+        "ibuprofen",
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "M01A"
+      ],
+      "message": "SÍNDROME DE COLA DE CABALLO (BMJ/BASS): Apixabán/anticoagulantes y AINEs (ibuprofeno) están CONTRAINDICADOS antes de cirugía espinal urgente y en hematoma epidural espinal (suspender/revertir STAT!); evitar exceso de opioides (fentanilo) que empeoran la retención urinaria y enmascaran deterioro neurológico!",
+      "guideline_ref": "BMJ_CAUDA_EQUINA_2009",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BMJ_CAUDA_EQUINA_2009"
+    },
+    {
+      "type": "PMID",
+      "id": "19336488",
+      "note": "Lavy_BMJ_CaudaEquina_2009"
+    },
+    {
+      "type": "ICD11",
+      "id": "8B40"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "2e8d5f73d5d40599",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

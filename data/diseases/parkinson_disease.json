@@ -1,0 +1,619 @@
+{
+  "id": "parkinson_disease",
+  "name_es": "Enfermedad de Parkinson (MDS / JAMA 2020)",
+  "name_en": "Parkinson Disease (MDS / JAMA 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "8A00.0",
+      "title_es": "Enfermedad de Parkinson",
+      "title_en": "Parkinson disease",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1063311859"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G20"
+      ],
+      "snomed_ct": [
+        "49049000"
+      ],
+      "mondo": [
+        "MONDO:0005180"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010300"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Enfermedad de Parkinson",
+      "Parkinsonismo idiopático"
+    ],
+    "synonyms_en": [
+      "Parkinson disease",
+      "Idiopathic Parkinsonism"
+    ],
+    "specialties": [
+      "Neurología",
+      "Medicina Interna",
+      "Geriatría"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "degenerative",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno neurodegenerativo dopaminérgico progresivo definido por los criterios MDS: BRADICINESIA OBLIGATORIA (enlentecimiento con decremento de amplitud/velocidad) MÁS al menos uno de: temblor de reposo asimétrico (4–6 Hz, 'cuenta monedas') o rigidez en rueda dentada, con respuesta dramática y sostenida a Levodopa. Tratamiento 1L más eficaz: Levodopa/Carbidopa. REGLA HOSPITALARIA DE SEGURIDAD VITAL: NUNCA suspender ni retrasar los horarios de Levodopa durante un ingreso/cirugía (riesgo de síndrome parkinsonismo-hiperpirexia letal tipo SNM!) y NUNCA administrar bloqueadores D2 (Metoclopramida, Haloperidol, Risperidona — usar solo Quetiapina/Pimavanserina/Clozapina si psicosis y Ondansetrón/Domperidona para náuseas!).",
+    "fisiopatologia_esencial": "Degeneración progresiva de neuronas dopaminérgicas de la sustancia negra pars compacta con cuerpos de Lewy (alfa-sinucleína) -> depleción dopaminérgica estriatal y síntomas no motores (hiposmia, trastorno conductual del sueño REM, estreñimiento, depresión).",
+    "epidemiologia_clave": "Segunda enfermedad neurodegenerativa más frecuente (~1% de >60 años); prevalencia duplicada en los últimos 25 años.",
+    "factores_de_riesgo": [
+      "Edad avanzada (>60 años)",
+      "Historia familiar (LRRK2, GBA, PRKN)",
+      "Exposición a pesticidas/solventes",
+      "Pródromos: trastorno de conducta del sueño REM, anosmia, estreñimiento crónico"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "La BRADICINESIA con decremento es OBLIGATORIA para el diagnóstico de Parkinson (MDS): sin bradicinesia, un temblor aislado NO es Parkinson (pensar en temblor esencial!).",
+      "ALERTA HOSPITALARIA: Respetar al minuto los horarios de Levodopa/Carbidopa del paciente ingresado; si NPO/cirugía -> parche de Rotigotina o Levodopa por SNG — NUNCA suspender bruscamente!",
+      "Para psicosis en Parkinson -> Quetiapina (o Pimavanserina/Clozapina); JAMAIS dar Haloperidol ni Metoclopramida!"
+    ],
+    "trampas_diagnosticas": [
+      "Diagnosticar Parkinson sin excluir parkinsonismo farmacológico (metoclopramida, antipsicóticos, valproato, flunarizina!).",
+      "Confundir atrofia multisistémica/PSP (caídas tempranas en el 1.º año, parálisis mirada vertical, disautonomía severa, escasa respuesta a Levodopa) con Parkinson idiopático."
+    ],
+    "diagnosticos_diferenciales": [
+      "Temblor esencial (acción/postural bilateral, sin bradicinesia)",
+      "Parkinsonismo farmacológico (valproato/antipsicóticos/metoclopramida)",
+      "Parálisis supranuclear progresiva (PSP) / AMS",
+      "Demencia por cuerpos de Lewy / hidrocefalia normotensiva"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pd_bradykinesia_decrement_mandatory_and_micrographia",
+      "name": "Bradicinesia obligatoria (enlentecimiento motor progresivo con decremento al golpeteo digital, hipomimia, micrografía y pasos cortos)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002067",
+      "snomed_ct": "49049000",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "pd_br",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Armstrong_JAMA_Parkinson_2020",
+      "narrative_phrases_es": [
+        "bradicinesia hipomimia micrografia enfermedad de parkinson",
+        "enlentecimiento motor y marcha a pasos cortos parkinson"
+      ],
+      "clinical_pearl": "Sin bradicinesia no hay parkinsonismo (criterio esencial MDS 2015)."
+    },
+    {
+      "id": "pd_asymmetric_resting_pill_rolling_tremor_or_cogwheel_rigidity",
+      "name": "Temblor de reposo asimétrico (4–6 Hz en 'cuenta monedas' que disminuye al actuar) y/o rigidez en 'rueda dentada'",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002322",
+      "snomed_ct": "49049000",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "pd_tr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Armstrong_JAMA_Parkinson_2020",
+      "narrative_phrases_es": [
+        "temblor de reposo asimetrico y rigidez en rueda dentada parkinson",
+        "temblor cuenta monedas unilateral enfermedad de parkinson"
+      ],
+      "clinical_pearl": "El inicio asimétrico es un criterio de soporte clave frente al parkinsonismo farmacológico (usualmente simétrico!)."
+    },
+    {
+      "id": "pd_clear_dramatic_sustained_levodopa_response",
+      "name": "Respuesta clara, marcada y sostenida a la prueba terapéutica con Levodopa/Carbidopa",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002067",
+      "snomed_ct": "49049000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "pd_ld",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Armstrong_JAMA_Parkinson_2020",
+      "narrative_phrases_es": [
+        "respuesta franca a levodopa confirma enfermedad de parkinson",
+        "mejoria motora marcada con levodopa carbidopa"
+      ],
+      "clinical_pearl": "Ausencia de respuesta a dosis adecuadas de Levodopa (≥600–1000 mg/d) obliga a reconsiderar parkinsonismo atípico (PSP/AMS)!"
+    },
+    {
+      "id": "pd_nonmotor_rem_sleep_behavior_hyposmia_constipation",
+      "name": "Pródromos no motores típicos: hiposmia/anosmia, trastorno conductual del sueño REM (actuar sueños) y estreñimiento crónico",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0004409",
+      "snomed_ct": "49049000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "pd_nm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Armstrong_JAMA_Parkinson_2020",
+      "narrative_phrases_es": [
+        "hiposmia trastorno sueno rem y temblor de reposo parkinson",
+        "anosmia y bradicinesia enfermedad de parkinson"
+      ],
+      "clinical_pearl": "El trastorno conductual del sueño REM tiene un valor predictivo >80% para sinucleinopatía a largo plazo."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Enfermedad de Parkinson (MDS / JAMA 2020)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 32.0,
+      "ward": 34.0,
+      "emergency": 34.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pd_mds_clinical_criteria_and_levodopa_challenge",
+      "name": "Evaluación Clínica MDS (Bradicinesia + Temblor Reposo/Rigidez + Respuesta Levodopa + Exclusión Fármacos D2/Atípicos)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "El diagnóstico de la enfermedad de Parkinson es CLÍNICO (criterios MDS 2015); la respuesta a Levodopa confirma el fenotipo dopaminérgico.",
+      "expected_findings": "Parkinsonismo asimétrico con respuesta sostenida a Levodopa y sin banderas rojas de parkinsonismo atípico.",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 48.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "72133-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Armstrong_JAMA_Parkinson_2020",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "pd_mds",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PARKINSON_2020"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.91,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Criterios MDS cumplidos + respuesta franca a Levodopa (Enfermedad de Parkinson confirmada)",
+          "phrases": [
+            "criterios mds positivos respuesta a levodopa enfermedad de parkinson",
+            "diagnostico clinico mds enfermedad de parkinson"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sin bradicinesia o causa farmacológica/vascular evidente descarta Parkinson idiopático",
+          "phrases": [
+            "sin bradicinesia descarta enfermedad de parkinson"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pd_brain_mri_structural_rule_out_or_datscan",
+      "name": "RM Cerebral Estructural (Descartar hidrocefalia normotensiva, lesiones vasculares o signos de AMS/PSP) ± DaT-SPECT si duda con temblor esencial",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Excluye parkinsonismo secundario/estructural; DaT-SPECT diferencia temblor esencial o parkinsonismo farmacológico (normal) del degenerativo (anormal).",
+      "expected_findings": "RM estructural normal para la edad; DaT-SPECT con reducción estriatal asimétrica si realizado.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "loinc_code": "24590-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Armstrong_JAMA_Parkinson_2020",
+      "turnaround_hours": 48.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "pd_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PARKINSON_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "mds_parkinson_criteria_2015",
+      "name": "Criterios Clínicos MDS de Enfermedad de Parkinson (JAMA 2020)",
+      "source_guideline_ref": "JAMA_PARKINSON_2020",
+      "criteria_type": "additive_score",
+      "summary": "Bradicinesia obligatoria + temblor de reposo o rigidez + respuesta a Levodopa + ausencia de criterios de exclusión (fármacos D2/atípicos).",
+      "items": [
+        {
+          "id": "pd_crit_brad",
+          "label": "Bradicinesia con decremento + temblor de reposo (4–6 Hz) y/o rigidez asimétrica",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "pd_crit_ldopa",
+          "label": "Respuesta motora clara a Levodopa sin causas secundarias farmacológicas ni exclusiones absolutas",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PARKINSON_DISEASE_CONFIRMED",
+          "label": "Criterios cumplidos para Enfermedad de Parkinson (MDS / JAMA 2020)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "PARKINSON_DISEASE_SUSPECTED",
+          "label": "Sospecha parcial de Enfermedad de Parkinson (MDS / JAMA 2020)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "PARKINSON_DISEASE_UNLIKELY",
+          "label": "Criterios no cumplidos para Enfermedad de Parkinson (MDS / JAMA 2020)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión lenta a lo largo de 10–20 años hacia fluctuaciones motoras, caídas, disfagia y deterioro cognitivo; calidad de vida sustancialmente mejorada con terapia dopaminérgica y ejercicio.",
+    "expected_course_treated": "Supervivencia prolongada (>10–20 años) con control motor excelente en la primera década y rehabilitación multidisciplinaria.",
+    "response_milestones": [
+      {
+        "timeframe": "Semanas 4–8 (Inicio Levodopa/Carbidopa)",
+        "expected_markers": "Mejoría marcada (>30–50%) de bradicinesia, rigidez y autonomía en actividades diarias.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Años 3–7",
+        "expected_markers": "Ajuste fraccionado de dosis o adyuvantes (IMAO-B, agonistas, inhibidores COMT) si aparece fenómeno wearing-off o discinesias.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Enfermedad de Parkinson (MDS / JAMA 2020)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome parkinsonismo-hiperpirexia letal (si se suspende abruptamente Levodopa en el hospital!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome parkinsonismo-hiperpirexia letal (si se suspende abruptamente Levodopa en el hospital!)"
+      },
+      {
+        "name": "Caídas y fractura de cadera",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Caídas y fractura de cadera"
+      },
+      {
+        "name": "Neumonía aspirativa por disfagia y psicosis/demencia tardía",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Neumonía aspirativa por disfagia y psicosis/demencia tardía"
+      }
+    ],
+    "prognosis": "Supervivencia prolongada (>10–20 años) con control motor excelente en la primera década y rehabilitación multidisciplinaria.",
+    "escalation_or_hospitalization_criteria": [
+      "Ejercicio aeróbico/fisioterapia continua, control de hipotensión ortostática y estreñimiento, respeto estricto de horarios de Levodopa en internaciones."
+    ],
+    "follow_up_and_monitoring": "Ejercicio aeróbico/fisioterapia continua, control de hipotensión ortostática y estreñimiento, respeto estricto de horarios de Levodopa en internaciones."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pd_1l_levodopa_carbidopa_jama2020",
+      "scenario_label": "Levodopa/Carbidopa 1L + Terapia Segura de Psicosis/No-Motor (JAMA 2020)",
+      "care_settings": [
+        "outpatient"
+      ],
+      "patient_population": "Pacientes con Enfermedad de Parkinson (MDS / JAMA 2020)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "pd_1l_levodopa_carbidopa",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Motor (JAMA 2020): Levodopa/Carbidopa 100/25 mg VO 3 veces/día (titular según respuesta; NUNCA suspender abruptamente en internación!)",
+          "selection_criteria": "Indicación según guía JAMA_PARKINSON_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_PARKINSON_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Motor (JAMA 2020): Levodopa/Carbidopa 100/25 mg VO 3 veces/día (titular según respuesta; NUNCA suspender abruptamente en internación!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levodopa / Carbidopa VO (1L de mayor eficacia motora — nunca suspender de golpe!)",
+              "inn_en": "levodopa_carbidopa",
+              "drug_class": "Precursor dopaminérgico + inhibidor DDC",
+              "rxcui": "103919",
+              "atc": [
+                "N04BA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Iniciar 50/12.5 mg VO c/8 h y titular en 1–2 semanas a 100/25 mg VO 3 veces/día",
+                "maintenance_dose": "300–800 mg/d de Levodopa divididos en 3–5 tomas (alejar 30 min de comidas muy proteicas)",
+                "route": "oral",
+                "frequency_label": "3–4 veces al día en horario estricto",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico indefinido (NUNCA suspender!)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Sin ajuste mayor",
+                  "elderly_frail": "Primera línea absoluta en >65–70 años (menos alucinaciones que agonistas!)",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta motora ON/OFF",
+                  "Hipotensión ortostática",
+                  "Discinesias / alucinaciones"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 300,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Enfermedad de Parkinson 1L",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pd_2l_quetiapine_safe_psychosis",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Si Psicosis/Alucinaciones Incapacitantes en Parkinson (Tras descartar infección/delirium): Quetiapina dosis bajas (o Pimavanserina/Clozapina — NUNCA Haloperidol!)",
+          "selection_criteria": "Indicación según guía JAMA_PARKINSON_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_PARKINSON_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Si Psicosis/Alucinaciones Incapacitantes en Parkinson (Tras descartar infección/delirium): Quetiapina dosis bajas (o Pimavanserina/Clozapina — NUNCA Haloperidol!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Quetiapina VO dosis bajas (único atípico habitual con mínimo bloqueo D2 en Parkinson)",
+              "inn_en": "quetiapine",
+              "drug_class": "Antipsicótico atípico baja afinidad D2",
+              "rxcui": "51272",
+              "atc": [
+                "N05AH04"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "12.5–25 mg VO noche",
+                "maintenance_dose": "12.5–100 mg/d VO según respuesta (evitar dosis altas/sedación)",
+                "route": "oral",
+                "frequency_label": "Cada 24 h nocturna",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 180,
+                  "label": "Reevaluar periódicamente"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Reducir dosis en hepatopatía",
+                  "elderly_frail": "Vigilar hipotensión ortostática, caídas y QTc",
+                  "pregnancy_lactation": "Evitar"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Alucinaciones",
+                  "TA ortostática",
+                  "QTc"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "quetiapine",
+                "medication_order_template": {
+                  "daily_dose_mg": 25,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Psicosis asociada a Parkinson",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PD_VALPROATE_AND_TYPICAL_ANTIPSYCHOTICS_METOCLOPRAMIDE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "A03FA01",
+        "N05AA",
+        "N05AD",
+        "N03AG01"
+      ],
+      "message": "ENFERMEDAD DE PARKINSON (JAMA 2020): Bloqueadores dopaminérgicos D2 (metoclopramida, haloperidol, fenotiazinas, risperidona) y Valproato están CONTRAINDICADOS porque agravan severamente la rigidez/acinesia y pueden precipitar crisis acinética/SNM! Además, NUNCA suspender Levodopa bruscamente!",
+      "guideline_ref": "JAMA_PARKINSON_2020",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JAMA_PARKINSON_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32044947",
+      "note": "Armstrong_JAMA_Parkinson_2020"
+    },
+    {
+      "type": "ICD11",
+      "id": "8A00.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "140aa1a112f95efb",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

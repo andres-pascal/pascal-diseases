@@ -1,0 +1,665 @@
+{
+  "id": "acute_interstitial_nephritis",
+  "name_es": "Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)",
+  "name_en": "Drug-Induced Acute Interstitial Nephritis (AIN)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "GB50",
+      "title_es": "Nefritis tubulointersticial aguda",
+      "title_en": "Acute tubulo-interstitial nephritis",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1538312020"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N10"
+      ],
+      "snomed_ct": [
+        "28637003"
+      ],
+      "mondo": [
+        "MONDO:0005375"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009395"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Nefritis intersticial aguda",
+      "NIA medicamentosa",
+      "Nefritis tubulointersticial aguda por fármacos"
+    ],
+    "synonyms_en": [
+      "Acute interstitial nephritis",
+      "AIN",
+      "Drug-induced tubulointerstitial nephritis"
+    ],
+    "specialties": [
+      "Nefro-Urología",
+      "Medicina Interna",
+      "Infectología"
+    ],
+    "organ_systems": [
+      "renal"
+    ],
+    "etiology_category": "autoimmune",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Lesión renal aguda (o subaguda) mediada por hipersensibilidad inmune (células T) del intersticio tubular, causada en >70% de los casos por FÁRMACOS: Inhibidores de la Bomba de Protones (Omeprazol — causa #1 en ancianos!), AINEs (Ibuprofeno), antibióticos (betalactámicos, rifampicina, TMP-SMX, fluoroquinolonas) e inhibidores de checkpoints inmunes (anti-PD1/CTLA4). TRAMPA CLÁSICA: la tríada alérgica (fiebre + rash + eosinofilia) aparece en MENOS DEL 10% (especialmente ausente en NIA por IBP/AINEs!). Hallazgos clave: LRA no oligúrica + piuria estéril + cilindros leucocitarios. PILAR TERAPÉUTICO #1: SUSPENDER INMEDIATAMENTE EL FÁRMACO CULPABLE + Prednisona 1 mg/kg/d si no mejora la creatinina en 3–7 días o biopsia confirma inflamación intersticial sin fibrosis!",
+    "fisiopatologia_esencial": "Reacción de hipersensibilidad tipo IV (linfocitos T) contra haptenos farmacológicos unidos a membrana basal tubular -> edema e infiltrado intersticial de linfocitos/eosinófilos -> si no se suspende el fármaco, progresa en >2–3 semanas a fibrosis intersticial irreversible (ERC)!",
+    "epidemiologia_clave": "Responsable del 10–20% de todas las biopsias por LRA de origen incierto; los IBP (Omeprazol) y los inhibidores de checkpoint oncológicos son causas de rápido crecimiento.",
+    "factores_de_riesgo": [
+      "Inhibidores de la bomba de protones (Omeprazol, Pantoprazol — incluso tras meses de uso!)",
+      "AINEs (Ibuprofeno, Naproxeno, Diclofenaco)",
+      "Antibióticos (Penicilinas, Cefalosporinas, Rifampicina, Ciprofloxacino, TMP-SMX)",
+      "Inhibidores de puntos de control inmunitarios (Nivolumab, Pembrolizumab)"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "outpatient",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "NO descartar NIA por ausencia de fiebre, rash o eosinofilia (<10% presentan la tríada clásica; con Omeprazol o AINEs suele cursar como LRA silente con piuria estéril!).",
+      "NO confiar en eosinofiluria aislada (baja sensibilidad ~30% y especificidad pobre): la clave diagnóstica es el historial farmacológico + cilindros leucocitarios/piuria estéril + biopsia renal si duda!",
+      "SUSPENDER DE INMEDIATO EL FÁRMACO CULPABLE (Omeprazol, AINE, antibiótico) es la medida más eficaz; si la creatinina no baja en 3–7 días -> iniciar Prednisona precoz (<7–14 d) antes de que aparezca fibrosis irreversible!"
+    ],
+    "trampas_diagnosticas": [
+      "Mantener el Omeprazol o el AINE en un paciente hospitalizado con LRA inexplicada atribuyéndolo solo a 'deshidratación' o 'NTA'.",
+      "Retrasar corticoides >3–4 semanas en NIA severa -> fibrosis tubulointersticial permanente y ERC."
+    ],
+    "diagnosticos_diferenciales": [
+      "Necrosis tubular aguda (NTA — cilindros granulosos pardos)",
+      "Glomerulonefritis aguda / GNRP (cilindros hemáticos/acantocitos)",
+      "Pielonefritis aguda (urocultivo positivo)",
+      "Nefropatía por ateroembolia"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ain_unexplained_aki_after_ppi_nsaid_antibiotic_or_ici",
+      "name": "Lesión renal aguda/subaguda (ascenso de creatinina en días–semanas) tras exposición a IBP (Omeprazol), AINEs, betalactámicos, Rifampicina, TMP-SMX o inmunoterapia",
+      "kind": "risk_factor",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001919",
+      "snomed_ct": "28637003",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "ai_drg",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "narrative_phrases_es": [
+        "lra tras omeprazol o ibuprofeno nefritis intersticial aguda",
+        "deterioro renal subagudo por ibp o antibioticos nia"
+      ],
+      "clinical_pearl": "Los IBP pueden disparar NIA incluso tras semanas o meses de exposición (y a menudo sin rash ni fiebre!)."
+    },
+    {
+      "id": "ain_sterile_pyuria_wbc_casts_and_subnephrotic_proteinuria",
+      "name": "Piuria estéril (leucocituria con urocultivo negativo), cilindros leucocitarios y proteinuria leve/tubular (<1–2 g/d)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012085",
+      "snomed_ct": "28637003",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "ai_sed",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "narrative_phrases_es": [
+        "piuria esteril con cilindros leucocitarios y lra nefritis intersticial",
+        "leucocituria urocultivo negativo tras omeprazol nia"
+      ],
+      "clinical_pearl": "Cilindros leucocitarios + urocultivo negativo en LRA son un marcador fortísimo de nefritis intersticial aguda!"
+    },
+    {
+      "id": "ain_hypersensitivity_fever_rash_or_peripheral_eosinophilia",
+      "name": "Signos de hipersensibilidad sistémica: febrícula, exantema maculopapular, artralgias o eosinofilia periférica (tríada completa <10%!)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001880",
+      "snomed_ct": "28637003",
+      "lr_pos": {
+        "low": 4.8,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ai_hyp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "narrative_phrases_es": [
+        "lra con fiebre rash y eosinofilia nefritis intersticial aguda",
+        "eosinofilia periferica y falla renal por antibioticos nia"
+      ],
+      "clinical_pearl": "Su presencia eleva mucho la probabilidad (especialmente con betalactámicos/rifampicina), pero su ausencia NUNCA descarta NIA!"
+    },
+    {
+      "id": "ain_tubular_dysfunction_rta_fanconi_or_normoglycemic_glycosuria",
+      "name": "Disfunción tubular proximal/distal: glucosuria normoglucémica, hipokalemia/hiperkalemia, acidosis metabólica hiperclorémica o poliuria",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001994",
+      "snomed_ct": "28637003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "ai_tub",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "narrative_phrases_es": [
+        "glucosuria normoglucemica y acidosis tubular en lra nia",
+        "disfuncion tubular aguda nefritis intersticial"
+      ],
+      "clinical_pearl": "Glucosuria con glucemia normal + piuria estéril orienta fuertemente a daño tubulointersticial."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 38.0,
+      "ward": 42.0,
+      "emergency": 42.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ain_stat_withdraw_culprit_ppi_nsaid_abx_immediately",
+      "label": "Conducta Prioritaria NIA (Kidney Int): SUSPENDER INMEDIATAMENTE el fármaco sospechoso (Omeprazol, Ibuprofeno, antibiótico o checkpoint) + documentar alergia renal + monitorizar creatinina 3–7 días para decidir Prednisona/biopsia — La retirada precoz del gatillo evita la progresión a fibrosis intersticial y ERC terminal.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "KI_AIN_2010"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ain_renal_biopsy_interstitial_lymphocytic_eosinophilic_infiltrate",
+      "name": "Biopsia Renal (Estándar de Oro definitivo: edema intersticial + infiltrado linfocitario/eosinófilo + tubulitis con glomérulos respetados)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma NIA de forma definitiva (especialmente si no mejora tras 5–7 días de retiro del fármaco o antes de corticoides prolongados) y cuantifica fibrosis.",
+      "expected_findings": "Infiltrado inflamatorio intersticial (linfocitos T, eosinófilos) y tubulitis sin necrosis tubular dominante ni semilunas.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "5778-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "turnaround_hours": 48.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "ai_bx",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KI_AIN_2010"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Biopsia renal confirma infiltrado intersticial linfocitario/eosinófilo y tubulitis (NIA confirmada)",
+          "phrases": [
+            "biopsia renal confirma nefritis intersticial aguda con tubulitis",
+            "infiltrado intersticial eosinofilico en biopsia renal nia"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Biopsia renal sin infiltrado intersticial inflamatorio descarta NIA",
+          "phrases": [
+            "biopsia renal descarta nefritis intersticial aguda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ain_urine_microscopy_sterile_pyuria_wbc_casts_and_culture",
+      "name": "Microscopía de Sedimento Urinario (Cilindros Leucocitarios / Piuria) + Urocultivo Negativo (Piuria Estéril)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Diferencia NIA (cilindros leucocitarios sin bacterias) de NTA (cilindros pardos) y de pielonefritis (urocultivo+).",
+      "expected_findings": "Leucocituria con cilindros leucocitarios y urocultivo negativo.",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "5778-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "ward",
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "ai_ua",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KI_AIN_2010"
+      ]
+    },
+    {
+      "id": "ain_cbc_eosinophilia_renal_ultrasound_and_drug_audit",
+      "name": "Hemograma (Eosinofilia) + Ecografía Renal (Riñones normales/aumentados sin hidronefrosis) + Auditoría Farmacológica Completa",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Descarta uropatía obstructiva, identifica eosinofilia de apoyo y señala fármacos ocultos (IBP/AINEs OTC).",
+      "expected_findings": "Riñones sin obstrucción (a menudo levemente edematosos), creatinina en ascenso y fármaco gatillo identificado.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "711-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Praga_KI_AIN_2010",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "ward",
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "ai_us",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KI_AIN_2010"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "praga_ain_criteria_2010",
+      "name": "Criterios Clínico-Patológicos de Nefritis Intersticial Aguda (Praga/KI)",
+      "source_guideline_ref": "KI_AIN_2010",
+      "criteria_type": "additive_score",
+      "summary": "LRA asociada a fármaco gatillo (IBP/AINE/antibiótico/ICI) + sedimento inflamatorio estéril + confirmación por respuesta al retiro o biopsia renal.",
+      "items": [
+        {
+          "id": "ai_crit_exp",
+          "label": "LRA temporalmente asociada a exposición a fármaco culpable (IBP, AINE, antibiótico, checkpoint) + piuria estéril",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "ai_crit_bx",
+          "label": "Biopsia renal con infiltrado tubulointersticial o mejoría clara tras retiro del fármaco + corticoides",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ACUTE_INTERSTITIAL_NEPHRITIS_CONFIRMED",
+          "label": "Criterios cumplidos para Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "ACUTE_INTERSTITIAL_NEPHRITIS_SUSPECTED",
+          "label": "Sospecha parcial de Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "ACUTE_INTERSTITIAL_NEPHRITIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin retirada del fármaco, el infiltrado inflamatorio se transforma en fibrosis intersticial en 2–4 semanas causando ERC irreversible; el retiro temprano + corticoides logra recuperación total/parcial en >75%.",
+    "expected_course_treated": "Buena si se suspende el culpable precozmente y se inicia Prednisona antes de las 2 semanas en casos sin mejoría espontánea.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 3–7 (Post-retiro del fármaco culpable)",
+        "expected_markers": "Descenso espontáneo de creatinina; si NO desciende o LRA es grave (estadio 2–3) -> iniciar Prednisona 1 mg/kg/d (idealmente <14 d)!",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 4–8 (Descenso de Prednisona)",
+        "expected_markers": "Recuperación progresiva de TFG basal; descenso gradual de corticoides en 4–8 semanas (más lento en NIA por checkpoints!).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Fibrosis intersticial y enfermedad renal crónica permanente",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Fibrosis intersticial y enfermedad renal crónica permanente"
+      },
+      {
+        "name": "Necesidad transitoria de hemodiálisis",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Necesidad transitoria de hemodiálisis"
+      },
+      {
+        "name": "Recidiva fulminante si re-exposición inadvertida al fármaco culpable (ej. reiniciar Omeprazol o Rifampicina!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Recidiva fulminante si re-exposición inadvertida al fármaco culpable (ej. reiniciar Omeprazol o Rifampicina!)"
+      }
+    ],
+    "prognosis": "Buena si se suspende el culpable precozmente y se inicia Prednisona antes de las 2 semanas en casos sin mejoría espontánea.",
+    "escalation_or_hospitalization_criteria": [
+      "Registrar prohibición permanente del fármaco culpable (sustituir IBP por famotidina si precisa!), control quincenal de creatinina durante descenso esteroideo."
+    ],
+    "follow_up_and_monitoring": "Registrar prohibición permanente del fármaco culpable (sustituir IBP por famotidina si precisa!), control quincenal de creatinina durante descenso esteroideo."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ain_1l_drug_withdrawal_and_prednisone_ki2010",
+      "scenario_label": "Retiro Inmediato del Fármaco Culpable + Prednisona Precoz si No Mejora (Kidney Int)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Nefritis Intersticial Aguda (NIA por Fármacos · Kidney Int)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ain_1l_prednisone_early_if_no_recovery",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L si No Mejora en 3–7 d Tras Retiro del Fármaco (o Biopsia/LRA Grave · Kidney Int): Prednisona 1 mg/kg/d VO (máx 60 mg) x 2–4 sem -> descenso en 4–6 sem",
+          "selection_criteria": "Indicación según guía KI_AIN_2010.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "KI_AIN_2010",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L si No Mejora en 3–7 d Tras Retiro del Fármaco (o Biopsia/LRA Grave · Kidney Int): Prednisona 1 mg/kg/d VO (máx 60 mg) x 2–4 sem -> descenso en 4–6 sem"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Prednisona VO (1L en NIA persistente tras suspender culpable — evita fibrosis!)",
+              "inn_en": "prednisone",
+              "drug_class": "Corticosteroide antiinflamatorio renal",
+              "rxcui": "8640",
+              "atc": [
+                "H02AB07"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 mg/kg/día VO (máx 60 mg/d) durante 2–4 semanas tras descartar infección",
+                "maintenance_dose": "Descenso gradual a lo largo de 4–6 semanas (total ~6–8 semanas)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 60,
+                  "label": "6–8 semanas con descenso"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar glucemia, TA y usar famotidina (NO reintroducir Omeprazol!) si gastroprotección",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina cada 3–7 d",
+                  "Glucemia",
+                  "Ionograma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 60,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Nefritis intersticial aguda persistente",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ain_2l_methylprednisolone_pulses_severe_dialysis",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2L NIA Severa / Dependiente de Diálisis o Asociada a Inmunoterapia (ICI Grado 3–4): Metilprednisolona 250–500 mg/d IV x 3 d -> Prednisona oral",
+          "selection_criteria": "Indicación según guía KI_AIN_2010.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "KI_AIN_2010",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "2L NIA Severa / Dependiente de Diálisis o Asociada a Inmunoterapia (ICI Grado 3–4): Metilprednisolona 250–500 mg/d IV x 3 d -> Prednisona oral"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metilprednisolona IV (pulsos en NIA grave / anúrica / anti-PD1)",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Corticoide IV en pulsos",
+              "rxcui": "6902",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "250–500 mg IV cada 24 h x 3 días",
+                "maintenance_dose": "Transición a Prednisona 1 mg/kg/d VO con descenso lento",
+                "route": "iv",
+                "frequency_label": "Cada 24 h x 3 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 60,
+                  "label": "3 d IV + descenso VO"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar glucemia, fluidos e infecciones",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria",
+                  "Diuresis",
+                  "Glucemia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "NIA severa / inmunoterapia",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AIN_PPI_OMEPRAZOLE_NSAIDS_RIFAMPIN_CULPRITS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "omeprazole",
+        "ibuprofen",
+        "rifampin",
+        "ciprofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "A02BC",
+        "M01A",
+        "J04AB02"
+      ],
+      "message": "NEFRITIS INTERSTICIAL AGUDA (Kidney Int): Omeprazol/IBP, AINEs (ibuprofeno), Rifampicina y Fluoroquinolonas (ciprofloxacino) son causas directas de NIA — SUSPENDER INMEDIATAMENTE el culpable y NO re-exponer (si requiere protección gástrica bajo Prednisona -> usar Famotidina en vez de IBP)!",
+      "guideline_ref": "KI_AIN_2010",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "KI_AIN_2010"
+    },
+    {
+      "type": "PMID",
+      "id": "20336051",
+      "note": "Praga_KI_AIN_2010"
+    },
+    {
+      "type": "ICD11",
+      "id": "GB50"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "ef6a004ec9f8b3c4",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

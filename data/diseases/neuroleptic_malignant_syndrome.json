@@ -1,0 +1,679 @@
+{
+  "id": "neuroleptic_malignant_syndrome",
+  "name_es": "Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)",
+  "name_en": "Neuroleptic Malignant Syndrome (NMS)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "8A0Y",
+      "title_es": "Otros trastornos especificados del movimiento (Síndrome neuroléptico maligno)",
+      "title_en": "Other specified movement disorders (Neuroleptic malignant syndrome)",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1414882792"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G21.0"
+      ],
+      "snomed_ct": [
+        "490008"
+      ],
+      "mondo": [
+        "MONDO:0015984"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009459"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "SNM",
+      "Síndrome neuroléptico maligno",
+      "Síndrome parkinsonismo-hiperpirexia"
+    ],
+    "synonyms_en": [
+      "Neuroleptic malignant syndrome",
+      "NMS"
+    ],
+    "specialties": [
+      "Neurología",
+      "Psiquiatría",
+      "Terapia Intensiva",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "toxic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia idiosincrásica potencialmente mortal desencadenada por antagonistas dopaminérgicos D2 (antipsicóticos típicos/atípicos, metoclopramida) o por SUSPENSIÓN ABRUPTA de Levodopa en Parkinson. Tétrada clásica ('FEVER'): Fiebre/hipertermia >38.5–40°C, Encefalopatía/mutismo, inestabilidad autonómica (taquicardia, TA lábil, diaforesis), Rigidez muscular difusa en 'tubo de plomo' (SIN clonus ni hiperreflexia — a diferencia del síndrome serotoninérgico!) y CK marcadamente elevada (>1,000–10,000 U/L) + leucocitosis. CONDUCTA STAT: SUSPENDER el antipsicótico/reintroducir Levodopa + enfriamiento + hidratación agresiva (prevenir rabdomiólisis/LRA) + Benzodiacepinas + Dantroleno y/o Bromocriptina en casos moderados-graves!",
+    "fisiopatologia_esencial": "Bloqueo abrupto y masivo de receptores dopaminérgicos D2 hipotalámicos (termorregulación/autonomía) y nigroestriatales (rigidez extrema -> rabdomiólisis -> mioglobinuria -> LRA).",
+    "epidemiologia_clave": "Incidencia 0.02–0.2% en expuestos a antipsicóticos (típicos > atípicos); mortalidad reducida de >30% a ~5–10% con diagnóstico precoz y soporte en UCI.",
+    "factores_de_riesgo": [
+      "Inicio o escalada rápida de antipsicóticos (haloperidol, flufenazina, risperidona, olanzapina, quetiapina)",
+      "Suspensión abrupta de Levodopa/agonistas dopaminérgicos en Parkinson",
+      "Uso de antieméticos bloqueadores D2 (metoclopramida, proclorperazina)",
+      "Deshidratación, agitación, catatonía previa o antecedente de SNM"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Diferenciar SNM vs Síndrome Serotoninérgico: SNM cursa en DÍAS con RIGIDEZ EN TUBO DE PLOMO, bradicinecia e HIPORREFLEXIA (CK muy alta); el Serotoninérgico cursa en HORAS con CLONUS e HIPERREFLEXIA!",
+      "NUNCA administrar otro antipsicótico para tratar la agitación o confusión de un paciente con SNM -> empeoramiento mortal (usar Lorazepam IV!).",
+      "Si el SNM fue precipitado por suspensión brusca de Levodopa en un paciente con Parkinson -> REINTRODUCIR Levodopa de inmediato (por SNG si es necesario)!"
+    ],
+    "trampas_diagnosticas": [
+      "Confundir SNM con sepsis o meningitis sin preguntar por antipsicóticos/metoclopramida y sin medir CK.",
+      "Confundir SNM con síndrome serotoninérgico y dar ciproheptadina en vez de dantroleno/bromocriptina."
+    ],
+    "diagnosticos_diferenciales": [
+      "Síndrome serotoninérgico",
+      "Catatonía maligna",
+      "Hipertermia maligna anestésica",
+      "Meningoencefalitis / golpe de calor / delirium tremens"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "nms_lead_pipe_rigidity_bradykinesia_hyporeflexia",
+      "name": "Rigidez muscular generalizada en 'tubo de plomo' (resistencia uniforme sin clonus) con bradicinesia/hiporreflexia",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002063",
+      "snomed_ct": "490008",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "nm_rig",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Strawn_AJP_NMS_2007",
+      "narrative_phrases_es": [
+        "rigidez en tubo de plomo fiebre y antipsicoticos snm",
+        "sindrome neuroleptico maligno rigidez difusa"
+      ],
+      "clinical_pearl": "La rigidez en tubo de plomo sin clonus distingue al SNM del síndrome serotoninérgico!"
+    },
+    {
+      "id": "nms_dopamine_antagonist_exposure_or_levodopa_withdrawal",
+      "name": "Exposición reciente (1–14 d) a antipsicótico / metoclopramida O suspensión súbita de Levodopa",
+      "kind": "risk_factor",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "490008",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "independence_group": "nm_exp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Strawn_AJP_NMS_2007",
+      "narrative_phrases_es": [
+        "tras inicio de haloperidol o quetiapina fiebre y rigidez",
+        "suspension brusca de levodopa con hipertermia y rigidez"
+      ],
+      "clinical_pearl": "Revisar siempre medicación PRN (haloperidol o metoclopramida administrados en urgencias/planta!)."
+    },
+    {
+      "id": "nms_hyperthermia_ge_38_5_autonomic_instability_diaphoresis",
+      "name": "Hipertermia (≥38.5–40°C) + inestabilidad autonómica (taquicardia, TA muy lábil, taquipnea, diaforesis profusa)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "490008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "nm_aut",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Strawn_AJP_NMS_2007",
+      "narrative_phrases_es": [
+        "hipertermia diaforesis taquicardia y rigidez tras neurolepticos",
+        "disautonomia y fiebre alta sindrome neuroleptico maligno"
+      ],
+      "clinical_pearl": "Fiebre que NO responde a antipiréticos (paracetamol/AINEs) -> requiere enfriamiento físico + tratamiento específico!"
+    },
+    {
+      "id": "nms_encephalopathy_mutism_stupor_agitation",
+      "name": "Encefalopatía aguda fluctuante (confusión, delirio, mutismo o estupor) que suele preceder a la fiebre",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "490008",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "nm_enc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Strawn_AJP_NMS_2007",
+      "narrative_phrases_es": [
+        "estupor mutismo fiebre y rigidez por antipsicoticos",
+        "encefalopatia aguda sindrome neuroleptico maligno"
+      ],
+      "clinical_pearl": "El cambio mental precede a la rigidez y fiebre en >80% de los casos."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "emergency": {
+      "low": 0.015,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 97.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "icu": 3.5,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "nms_lead_pipe_rigidity_bradykinesia_hyporeflexia",
+      "nms_hyperthermia_ge_38_5_autonomic_instability_diaphoresis"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "nms_stat_stop_dopamine_blocker_cool_hydrate_bzd_and_dantrolene_bromocriptine",
+      "label": "STAT SNM (Strawn/Caroff): SUSPENDER inmediatamente todo antipsicótico/metoclopramida (o reintroducir Levodopa!) + UCI + enfriamiento + cristaloides IV (prevenir LRA por CK!) + Lorazepam IV + Dantroleno y/o Bromocriptina — Detiene la rabdomiólisis hipertermia-dependiente y evita falla renal/paro autonómico.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "AJP_NMS_2007"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "nms_ck_gt_1000_leukocytosis_myoglobinuria_and_exclude_cns_infection",
+      "name": "CPK Sérica (>1,000–10,000 U/L) + Leucocitosis + Electrolitos/Creatinina/Mioglobina + Exclusión de Infección del SNC",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica rabdomiólisis característica (>4x LSN) y guía prevención de LRA e hiperkalemia.",
+      "expected_findings": "CK >1,000 U/L (>90% de casos), leucocitosis 10–40k, hierro sérico bajo y ausencia de infección meníngea.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 38.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "2157-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Strawn_AJP_NMS_2007",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "nm_ck",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AJP_NMS_2007"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "CK >1,000 U/L + rigidez en tubo de plomo tras antagonista D2 (SNM confirmado)",
+          "phrases": [
+            "ck elevada y rigidez en tubo de plomo sindrome neuroleptico maligno",
+            "cpk mayor 1000 tras antipsicoticos snm"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "CK normal sin rigidez ni exposición a bloqueador D2 descarta SNM",
+          "phrases": [
+            "ck normal sin rigidez descarta sindrome neuroleptico maligno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nms_head_ct_lp_and_blood_cultures_rule_out_mimics",
+      "name": "TC Craneal / Punción Lumbar (si fiebre + sensorio) + Hemocultivos + Perfil Hepático/Coagulación (CID)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Descarta meningitis/encefalitis y detecta coagulación intravascular diseminada o falla multiorgánica.",
+      "expected_findings": "LCR normal sin pleocitosis; vigilancia de coagulopatía y función renal.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Strawn_AJP_NMS_2007",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.015,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "nm_mim",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AJP_NMS_2007"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "dsm5_caroff_nms_criteria",
+      "name": "Criterios Internacionales de Consenso (Caroff/Strawn) para SNM",
+      "source_guideline_ref": "AJP_NMS_2007",
+      "criteria_type": "additive_score",
+      "summary": "Exposición a antagonista D2 (o retirada de Levodopa) + hipertermia + rigidez en tubo de plomo + disautonomía + encefalopatía + CK elevada.",
+      "items": [
+        {
+          "id": "nm_crit_exp",
+          "label": "Exposición reciente a bloqueador dopaminérgico D2 o suspensión súbita de dopaminérgico",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "nm_crit_tetrad",
+          "label": "Hipertermia + rigidez en tubo de plomo + disautonomía/encefalopatía + CK >4x LSN (excluyendo infección/serotonina)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "NEUROLEPTIC_MALIGNANT_SYNDROME_CONFIRMED",
+          "label": "Criterios cumplidos para Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "NEUROLEPTIC_MALIGNANT_SYNDROME_SUSPECTED",
+          "label": "Sospecha parcial de Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "NEUROLEPTIC_MALIGNANT_SYNDROME_UNLIKELY",
+          "label": "Criterios no cumplidos para Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin retirada del fármaco y soporte en UCI progresa a rabdomiólisis masiva, LRA hiperkalémica, CID, tromboembolismo y muerte (>30%).",
+    "expected_course_treated": "Recuperación completa en >85–90% con retiro inmediato del agente y cuidados intensivos.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 24–72",
+        "expected_markers": "Descenso térmico, disminución de rigidez y caída progresiva de CK con dantroleno/bromocriptina e hidratación.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Días 7–14",
+        "expected_markers": "Resolución completa en la mayoría de casos (más prolongado tras antipsicóticos de depósito!); esperar ≥2 semanas antes de considerar reintroducción de bajo riesgo.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Rabdomiólisis severa y lesión renal aguda hiperkalémica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Rabdomiólisis severa y lesión renal aguda hiperkalémica"
+      },
+      {
+        "name": "Neumonía aspirativa y fallo respiratorio",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Neumonía aspirativa y fallo respiratorio"
+      },
+      {
+        "name": "CID y tromboembolismo pulmonar (iniciar profilaxis TVP!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "CID y tromboembolismo pulmonar (iniciar profilaxis TVP!)"
+      }
+    ],
+    "prognosis": "Recuperación completa en >85–90% con retiro inmediato del agente y cuidados intensivos.",
+    "escalation_or_hospitalization_criteria": [
+      "Documentar alergia/contraindicación estricta en historia clínica; si requiere antipsicótico futuro tras ≥2 sem -> usar atípico de baja potencia o TEC."
+    ],
+    "follow_up_and_monitoring": "Documentar alergia/contraindicación estricta en historia clínica; si requiere antipsicótico futuro tras ≥2 sem -> usar atípico de baja potencia o TEC."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "nms_1l_dantrolene_bromocriptine_support",
+      "scenario_label": "Retiro D2 + Soporte UCI + Dantroleno y/o Bromocriptina (Strawn/Caroff)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Síndrome Neuroléptico Maligno (SNM · Strawn/Caroff AJP)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "nms_1l_dantrolene_iv_plus_bromocriptine",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L SNM Moderado-Grave (Rigidez intensa / Hipertermia >40°C / CK muy alta): Dantroleno IV + Bromocriptina VO/SNG (+ Lorazepam IV y cristaloides)",
+          "selection_criteria": "Indicación según guía AJP_NMS_2007.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AJP_NMS_2007",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L SNM Moderado-Grave (Rigidez intensa / Hipertermia >40°C / CK muy alta): Dantroleno IV + Bromocriptina VO/SNG (+ Lorazepam IV y cristaloides)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dantroleno Sódico IV (relajante muscular directo en SNM severo)",
+              "inn_en": "dantrolene",
+              "drug_class": "Antagonista receptor rianodina RyR1",
+              "rxcui": "3105",
+              "atc": [
+                "M03CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1–2.5 mg/kg IV bolo inicial (repetir c/6 h según rigidez/fiebre, máx 10 mg/kg/d)",
+                "maintenance_dose": "1–2.5 mg/kg IV c/6 h x 48–72 h hasta control térmico/rigidez",
+                "route": "iv",
+                "frequency_label": "Cada 6 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Hasta resolución térmica/rigidez"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "EVITAR si hepatopatía severa (hepatotóxico!)",
+                  "elderly_frail": "Vigilar debilidad muscular y tromboflebitis",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Temperatura central",
+                  "CK diaria",
+                  "AST/ALT"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 400,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "SNM rigidez e hipertermia severa",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.24
+                }
+              }
+            },
+            {
+              "drug_name_es": "Bromocriptina VO/SNG (agonista dopaminérgico central — continuar 7–10 d tras resolución!)",
+              "inn_en": "bromocriptine",
+              "drug_class": "Agonista dopaminérgico D2",
+              "rxcui": "1760",
+              "atc": [
+                "N04BC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2.5 mg VO/SNG cada 8 h (titular hasta 5–10 mg c/8 h si precisa)",
+                "maintenance_dose": "2.5–5 mg c/8 h durante 7–10 días con descenso lento (evita rebote!)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–10 días + descenso gradual"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Precaución hepatopatía",
+                  "elderly_frail": "Vigilar hipotensión, psicosis y vómitos",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Rigidez / sensorio",
+                  "TA",
+                  "CK"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 15,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "SNM restauración tono dopaminérgico",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "nms_2l_lorazepam_iv_mild_moderate",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Leve/Moderado o Adyuvante (Agitación / Catatonía): Lorazepam 1–2 mg IV cada 4–6 h",
+          "selection_criteria": "Indicación según guía AJP_NMS_2007.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AJP_NMS_2007",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Leve/Moderado o Adyuvante (Agitación / Catatonía): Lorazepam 1–2 mg IV cada 4–6 h"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IV (control de agitación/rigidez sin bloqueo D2)",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina GABA-A",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1–2 mg IV cada 4–6 h",
+                "maintenance_dose": "Titular a sedación suave sin depresión respiratoria",
+                "route": "iv",
+                "frequency_label": "Cada 4–6 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Fase aguda"
+                },
+                "adjustments": {
+                  "renal": "Seguro en ERC",
+                  "hepatic": "Preferido en hepatopatía (glucuronidación)",
+                  "elderly_frail": "Iniciar 0.5–1 mg en adulto mayor",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Nivel conciencia / FR",
+                  "Rigidez"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "SNM agitación/catatonía",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_NMS_ANTIPSYCHOTICS_AND_DOPAMINE_BLOCKERS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "N05A",
+        "A03FA01"
+      ],
+      "message": "SÍNDROME NEUROLÉPTICO MALIGNO (Strawn/Caroff): TODOS los antipsicóticos (incluida Quetiapina, haloperidol, risperidona) y bloqueadores D2 (metoclopramida) están ESTRICTAMENTE CONTRAINDICADOS en fase aguda — precipitan rabdomiólisis masiva y muerte! Usar Lorazepam IV para agitación.",
+      "guideline_ref": "AJP_NMS_2007",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AJP_NMS_2007"
+    },
+    {
+      "type": "PMID",
+      "id": "17541044",
+      "note": "Strawn_AJP_NMS_2007"
+    },
+    {
+      "type": "ICD11",
+      "id": "8A0Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "45f98b8268854ba3",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

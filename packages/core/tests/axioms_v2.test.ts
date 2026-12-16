@@ -2964,4 +2964,53 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(crypRow?.decision, "RULED_IN_TREAT");
     assert.ok(crypRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_CRYP_RIFAMPIN_AMIODARONE_NSAIDS_QT_NEPHROTOX_CONTRAINDICATED"));
   });
+
+  it("A98: Ola 5C Neurología>=30% + Nefro-Uro>=40% — >=204 L4, TIA ABCD2 6, Nephrotic 6.5g & Serotonin Hunter/Linezolid Zero-Code E2E", () => {
+    assert.ok(Object.keys(DS).length >= 204);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("neurologia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+    assert.ok((bySpec.get("nefro_urologia")?.p0_p1_coverage_pct ?? 0) >= 40.0);
+
+    const pTia = parseClinicalNarrative(
+      "Paciente mayor 60 anos hipertenso diabetico con ait, hemiparesia transitoria y afasia resuelta ait y ABCD2 de 6; toma omeprazol.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pTia.concept_tests.abcd2_tia_stroke_risk_score, 6);
+    const exTia = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pTia.concept_findings,
+      conceptTests: pTia.concept_tests,
+      baselineDrugIds: pTia.baseline_drug_ids,
+    });
+    const tiaRow = exTia.active_hypotheses.find((h) => h.disease_id === "transient_ischemic_attack");
+    assert.equal(tiaRow?.decision, "RULED_IN_TREAT");
+    assert.ok(tiaRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_TIA_OMEPRAZOLE_CLOPIDOGREL_AND_NSAIDS_CONTRAINDICATED"));
+
+    const pSero = parseClinicalNarrative(
+      "Paciente con combinacion linezolid con venlafaxina o paroxetina, clonus espontaneo e hiperreflexia sindrome serotoninergico y criterios de hunter positivos sindrome serotoninergico; recibe linezolid y venlafaxina.",
+      DEFAULT_CUBE_V2,
+    );
+    const exSero = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pSero.concept_findings,
+      conceptTests: pSero.concept_tests,
+      baselineDrugIds: pSero.baseline_drug_ids,
+    });
+    const seroRow = exSero.active_hypotheses.find((h) => h.disease_id === "serotonin_syndrome");
+    assert.equal(seroRow?.decision, "RULED_IN_TREAT");
+    assert.ok(seroRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_SEROTONIN_LINEZOLID_VENLAFAXINE_PAROXETINE_FENTANYL_ONDANSETRON_CONTRAINDICATED"));
+
+    const pNeph = parseClinicalNarrative(
+      "Paciente con edema periorbitario anasarca y orina espumosa sindrome nefrotico, hipoalbuminemia menor 2.5 y colesterol alto sindrome nefrotico y proteinuria 24h de 6.5; toma ibuprofeno.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pNeph.concept_tests.urine_protein_24h_nephrotic_g_day, 6.5);
+    const exNeph = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: pNeph.concept_findings,
+      conceptTests: pNeph.concept_tests,
+      baselineDrugIds: pNeph.baseline_drug_ids,
+    });
+    const nephRow = exNeph.active_hypotheses.find((h) => h.disease_id === "nephrotic_syndrome");
+    assert.equal(nephRow?.decision, "RULED_IN_TREAT");
+    assert.ok(nephRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_NEPHROTIC_NSAIDS_CONTRAINDICATED_AKI_AND_EDEMA"));
+  });
 });

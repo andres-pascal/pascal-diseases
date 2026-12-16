@@ -1,0 +1,642 @@
+{
+  "id": "myasthenic_crisis",
+  "name_es": "Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)",
+  "name_en": "Myasthenia Gravis & Myasthenic Crisis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "8C60",
+      "title_es": "Miastenia gravis",
+      "title_en": "Myasthenia gravis",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1528840182"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G70.01"
+      ],
+      "snomed_ct": [
+        "91637004"
+      ],
+      "mondo": [
+        "MONDO:0016107"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009157"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Crisis miasténica",
+      "Miastenia gravis con fallo respiratorio",
+      "Debilidad bulbar miasténica"
+    ],
+    "synonyms_en": [
+      "Myasthenic crisis",
+      "Myasthenia gravis"
+    ],
+    "specialties": [
+      "Neurología",
+      "Terapia Intensiva",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "autoimmune",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neuromuscular por empeoramiento agudo de debilidad diafragmática/bulbar que amenaza la ventilación en miastenia gravis (anticuerpos anti-AChR o anti-MuSK). Criterio de intubación electiva precoz ('regla 20-30-40': CVF <20 mL/kg, NIF >-30 cmH2O, conteo único <20, disfagia severa o debilidad de flexores cervicales — NO esperar hipercapnia ni desaturación!). Terapia rápida 1L: Plasmaféresis (PLEX) o Inmunoglobulina IV (IVIG 2 g/kg) + SUSPENDER fármacos gatillo (fluoroquinolonas, aminoglucósidos, macrólidos, MgSO4, beta-bloqueantes) y SUSPENDER piridostigmina tras intubar!",
+    "fisiopatologia_esencial": "Autoanticuerpos IgG contra receptores nicotínicos de acetilcolina (AChR ~85%) o MuSK (~5-8%) bloquean/destruyen la placa motora postsináptica -> fatigabilidad fluctuante sin pérdida sensitiva ni arreflexia.",
+    "epidemiologia_clave": "15–20% de los pacientes con miastenia gravis sufrirán al menos una crisis miasténica; mortalidad <5% con soporte ventilatorio temprano e IVIG/PLEX.",
+    "factores_de_riesgo": [
+      "Infección respiratoria / urinaria (gatillo #1)",
+      "Fármacos contraindicados (fluoroquinolonas, aminoglucósidos, macrólidos, MgSO4, beta-bloqueantes)",
+      "Suspensión de inmunosupresión o inicio de dosis altas de corticoides sin puente IVIG/PLEX",
+      "Timoma / cirugía / embarazo"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "NUNCA esperar hipercapnia o SpO2 baja para intubar (en debilidad neuromuscular la desaturación es TARDÍA y precede al paro!): usar regla 20-30-40 (CVF <20 mL/kg, NIF >-30 cmH2O) o incapacidad de contar hasta 20 en una sola respiración.",
+      "SUSPENDER Piridostigmina inmediatamente tras intubar (evita broncorrea masiva y crisis colinérgica!).",
+      "NUNCA dar fluoroquinolonas (ciprofloxacino/levofloxacino), aminoglucósidos, macrólidos (claritromicina) ni sulfato de magnesio en miastenia gravis -> precipitan paro respiratorio!"
+    ],
+    "trampas_diagnosticas": [
+      "Iniciar pulsos altos de corticoides SIN cobertura simultánea de IVIG/PLEX (empeoramiento paradójico agudo en los primeros 5–10 días!).",
+      "Usar succinilcolina a dosis estándar o dosis plenas de rocuronio sin monitorización neuromuscular (hipersensibilidad extrema a bloqueantes no despolarizantes!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Síndrome de Guillain-Barré",
+      "Botulismo",
+      "Crisis colinérgica",
+      "Síndrome de Lambert-Eaton / ELA bulbar"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mg_fluctuating_ptosis_diplopia_bulbar_weakness_fatigue",
+      "name": "Debilidad neuromuscular fatigante fluctuante (ptosis asimétrica, diplopía, disartria nasal, disfagia o caída cefálica) con reflejos/sensibilidad conservados",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003473",
+      "snomed_ct": "91637004",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "mg_bul",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Narayanaswami_Neurology_MG_2021",
+      "narrative_phrases_es": [
+        "ptosis diplopia y disfagia fluctuante crisis miastenica",
+        "debilidad bulbar miastenia gravis con fatigabilidad",
+        "crisis miastenica debilidad cuello"
+      ],
+      "clinical_pearl": "La debilidad de flexores del cuello correlaciona estrechamente con debilidad diafragmática!"
+    },
+    {
+      "id": "mg_respiratory_impairment_single_breath_count_lt_20_orthopnea",
+      "name": "Compromiso ventilatorio inminente: incapacidad para contar hasta 20 en una respiración, tos débil, uso de accesorios, respiración paradójica o CVF <20 mL/kg",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002747",
+      "snomed_ct": "91637004",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "mg_resp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Narayanaswami_Neurology_MG_2021",
+      "narrative_phrases_es": [
+        "crisis miastenica con disnea conteo menor 20 y cvf baja",
+        "insuficiencia respiratoria por miastenia gravis"
+      ],
+      "clinical_pearl": "La pulsioximetría normal NO descarta fatiga diafragmática inminente -> medir CVF/NIF seriados!"
+    },
+    {
+      "id": "mg_trigger_infection_or_contraindicated_drug_exposure",
+      "name": "Antecedente de miastenia gravis (o timoma) con gatillo infeccioso o exposición a fluoroquinolona / macrólido / aminoglucósido / magnesio",
+      "kind": "risk_factor",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0003473",
+      "snomed_ct": "91637004",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "mg_trg",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Narayanaswami_Neurology_MG_2021",
+      "narrative_phrases_es": [
+        "miastenia gravis empeorada tras ciprofloxacino o claritromicina",
+        "antecedente de miastenia gravis con infeccion respiratoria"
+      ],
+      "clinical_pearl": "Revisar lista de fármacos prohibidos en todo ingreso de paciente miasténico!"
+    },
+    {
+      "id": "mg_ice_pack_test_positive_ptosis_improvement",
+      "name": "Prueba de bolsa de hielo positiva (mejoría de ptosis ≥2 mm tras 2 min de frío local en el párpado)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000508",
+      "snomed_ct": "91637004",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "mg_ice",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Narayanaswami_Neurology_MG_2021",
+      "narrative_phrases_es": [
+        "prueba del hielo positiva mejora ptosis miastenia",
+        "test bolsa de hielo positivo en ptosis"
+      ],
+      "clinical_pearl": "Prueba rápida a pie de cama con sensibilidad ~80% y especificidad ~95% para ptosis miasténica."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 98.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "mg_fluctuating_ptosis_diplopia_bulbar_weakness_fatigue",
+      "mg_respiratory_impairment_single_breath_count_lt_20_orthopnea"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "mg_stat_icu_fvc_nif_airway_stop_triggers_and_ivig_or_plex",
+      "label": "STAT Crisis Miasténica (MGFA 2020): Ingreso UCI + CVF/NIF seriados (intubar si CVF <20 mL/kg o NIF >-30 cmH2O) + suspender antibióticos prohibidos + IVIG 2 g/kg o PLEX (suspender piridostigmina al intubar!) — Previene paro respiratorio hipoxémico súbito y acelera destete ventilatorio.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "MG_CONSENSUS_2020"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "mg_achr_musk_antibodies_or_rns_decrement_and_fvc_nif",
+      "name": "CVF/NIF Seriados (<20 mL/kg / >-30 cmH2O) + Anticuerpos Anti-AChR / Anti-MuSK o EMG con Estimulación Repetitiva (>10% decremento)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma diagnóstico de placa motora y cuantifica el umbral crítico de fallo ventilatorio.",
+      "expected_findings": "Anti-AChR/MuSK positivos o decremento >10% en RNS + caída crítica de CVF/NIF.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "11564-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Narayanaswami_Neurology_MG_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mg_ab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "MG_CONSENSUS_2020"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Anti-AChR/MuSK positivo + CVF <20 mL/kg / NIF >-30 cmH2O (Crisis Miasténica confirmada)",
+          "phrases": [
+            "anticuerpos anti achr positivos cvf menor 20 crisis miastenica",
+            "decremento en estimulacion repetitiva miastenia gravis"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "CVF/NIF normales y serología/EMG de fibra única normales descartan crisis miasténica",
+          "phrases": [
+            "emg normal y anti achr negativo descarta miastenia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mg_chest_ct_thymoma_and_infection_trigger_workup",
+      "name": "TC de Tórax (Descartar Timoma) + Búsqueda de Infección Gatillo (Rx tórax, urocultivo, TSH, electrolitos Mg/K)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Identifica timoma asociado (~15%) y el foco infeccioso gatillo para elegir antibiótico SEGURO (ej. betalactámico, NO quinolona/macrólido!).",
+      "expected_findings": "Masa mediastínica anterior (timoma) y/o foco infeccioso desencadenante.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "24627-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Narayanaswami_Neurology_MG_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mg_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "MG_CONSENSUS_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "mgfa_crisis_criteria_2020",
+      "name": "Criterios MGFA 2020 de Crisis Miasténica",
+      "source_guideline_ref": "MG_CONSENSUS_2020",
+      "criteria_type": "additive_score",
+      "summary": "Miastenia gravis (AChR/MuSK/RNS) con debilidad respiratoria o bulbar que requiere ventilación mecánica o soporte no invasivo.",
+      "items": [
+        {
+          "id": "mg_crit_dx",
+          "label": "Debilidad fluctuante bulbar/respiratoria compatible con miastenia gravis (AChR/MuSK/RNS)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "mg_crit_resp",
+          "label": "Fallo respiratorio inminente (CVF <20 mL/kg, NIF >-30 cmH2O o necesidad de soporte ventilatorio)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MYASTHENIC_CRISIS_CONFIRMED",
+          "label": "Criterios cumplidos para Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "MYASTHENIC_CRISIS_SUSPECTED",
+          "label": "Sospecha parcial de Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "MYASTHENIC_CRISIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin soporte ventilatorio e inmunoterapia rápida, la fatiga diafragmática lleva a hipoventilación fatal y aspiración.",
+    "expected_course_treated": "Mortalidad <5% en UCI especializada; mediana de ventilación mecánica ~7–14 días.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 2–5 (PLEX / IVIG)",
+        "expected_markers": "Mejoría progresiva de CVF >20–25 mL/kg, NIF <-30 cmH2O y recuperación de fuerza bulbar (PLEX actúa más rápido en anti-MuSK!).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 2–4",
+        "expected_markers": "Extubación exitosa, reintroducción gradual de piridostigmina y optimización de inmunosupresión de mantenimiento.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Paro respiratorio hipoxémico",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Paro respiratorio hipoxémico"
+      },
+      {
+        "name": "Neumonía aspirativa y asociada a ventilación",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Neumonía aspirativa y asociada a ventilación"
+      },
+      {
+        "name": "Crisis colinérgica por exceso de piridostigmina",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Crisis colinérgica por exceso de piridostigmina"
+      },
+      {
+        "name": "Empeoramiento paradójico por inicio abrupto de corticoides altos",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Empeoramiento paradójico por inicio abrupto de corticoides altos"
+      }
+    ],
+    "prognosis": "Mortalidad <5% en UCI especializada; mediana de ventilación mecánica ~7–14 días.",
+    "escalation_or_hospitalization_criteria": [
+      "Seguimiento por Neurología, timectomía diferida si timoma o MG AChR+ generalizada <65 años, tarjeta de fármacos prohibidos."
+    ],
+    "follow_up_and_monitoring": "Seguimiento por Neurología, timectomía diferida si timoma o MG AChR+ generalizada <65 años, tarjeta de fármacos prohibidos."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mg_1l_ivig_or_plex_rescue",
+      "scenario_label": "Rescate Inmunológico Rápido (IVIG / PLEX) + Soporte Ventilatorio (MGFA 2020)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Miastenia Gravis y Crisis Miasténica (Consenso Internacional 2020)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mg_1l_ivig_or_plex",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Crisis Miasténica (MGFA 2020): Inmunoglobulina IV (IVIG) 0.4 g/kg/d x 5 d (total 2 g/kg) O Plasmaféresis (5 recambios en 7–10 d; preferir PLEX en anti-MuSK!)",
+          "selection_criteria": "Indicación según guía MG_CONSENSUS_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "MG_CONSENSUS_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Crisis Miasténica (MGFA 2020): Inmunoglobulina IV (IVIG) 0.4 g/kg/d x 5 d (total 2 g/kg) O Plasmaféresis (5 recambios en 7–10 d; preferir PLEX en anti-MuSK!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Inmunoglobulina Humana IV (IVIG rescate crisis miasténica)",
+              "inn_en": "human_immunoglobulin_iv",
+              "drug_class": "Inmunoglobulina polivalente IV",
+              "rxcui": "5640",
+              "atc": [
+                "J06BA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.4 g/kg/día IV durante 5 días (dosis total 2 g/kg) O PLEX 5 sesiones si anti-MuSK / inestabilidad severa",
+                "maintenance_dose": "Suspender piridostigmina mientras esté intubado; iniciar prednisona gradual tras inicio de IVIG/PLEX",
+                "route": "iv",
+                "frequency_label": "Cada 24 h x 5 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 5,
+                  "label": "5 días (2 g/kg total)"
+                },
+                "adjustments": {
+                  "renal": "Usar formulación sin sacarosa e infusión lenta si ERC (riesgo LRA)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar sobrecarga de volumen, trombosis y meningitis aséptica",
+                  "pregnancy_lactation": "Segura en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CVF / NIF cada 4–6 h",
+                  "Creatinina",
+                  "Signos trombosis / hiperviscosidad"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 28000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Crisis miasténica rescate 1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mg_2l_pyridostigmine_post_extubation",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Post-Extubación / Sintomático (NO durante ventilación invasiva!): Piridostigmina VO + Inmunosupresión de Mantenimiento",
+          "selection_criteria": "Indicación según guía MG_CONSENSUS_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "MG_CONSENSUS_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Post-Extubación / Sintomático (NO durante ventilación invasiva!): Piridostigmina VO + Inmunosupresión de Mantenimiento"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Piridostigmina VO (reiniciar SOLO al destete/post-extubación)",
+              "inn_en": "pyridostigmine",
+              "drug_class": "Inhibidor de acetilcolinesterasa",
+              "rxcui": "8997",
+              "atc": [
+                "N07AA02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "60 mg VO cada 4–6 h (suspender durante VM invasiva por broncorrea!)",
+                "route": "oral",
+                "frequency_label": "Cada 4–6 h post-extubación",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 365,
+                  "label": "Mantenimiento sintomático"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste mayor",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar bradicardia, diarrea y fasciculaciones (signos colinérgicos)",
+                  "pregnancy_lactation": "Compatible en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Secreciones bronquiales",
+                  "FC",
+                  "Fuerza bulbar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 240,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Miastenia gravis sintomático",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MG_FLUOROQUINOLONES_MACROLIDES_AMINOGLYCOSIDES_MGSO4_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin",
+        "clarithromycin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA",
+        "J01FA",
+        "J01GB",
+        "B05XA05",
+        "C07A"
+      ],
+      "message": "CRISIS MIASTÉNICA (MGFA 2020): Fluoroquinolonas (ciprofloxacino, levofloxacino), macrólidos (claritromicina), aminoglucósidos, sulfato de magnesio IV y beta-bloqueantes están CONTRAINDICADOS — empeoran gravemente el bloqueo neuromuscular y pueden precipitar PARO RESPIRATORIO!",
+      "guideline_ref": "MG_CONSENSUS_2020",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "MG_CONSENSUS_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "33144515",
+      "note": "Narayanaswami_Neurology_MG_2021"
+    },
+    {
+      "type": "ICD11",
+      "id": "8C60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "ed0c0bd13a9e0302",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

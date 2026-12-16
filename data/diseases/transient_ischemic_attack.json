@@ -1,0 +1,756 @@
+{
+  "id": "transient_ischemic_attack",
+  "name_es": "Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)",
+  "name_en": "Transient Ischemic Attack (TIA · ABCD2 / AHA-ASA 2021)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "8B10",
+      "title_es": "Ataque isquémico transitorio",
+      "title_en": "Transient ischaemic attack",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1713490476"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G45.9"
+      ],
+      "snomed_ct": [
+        "266257000"
+      ],
+      "mondo": [
+        "MONDO:0005556"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002546"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "AIT",
+      "Accidente isquémico transitorio",
+      "Isquemia cerebral transitoria",
+      "Amaurosis fugax"
+    ],
+    "synonyms_en": [
+      "Transient ischemic attack",
+      "TIA"
+    ],
+    "specialties": [
+      "Neurología",
+      "Urgencias",
+      "Medicina Interna",
+      "Cardiología"
+    ],
+    "organ_systems": [
+      "neurologic",
+      "cardiovascular"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Episodio transitorio de disfunción neurológica por isquemia focal cerebral, medular o retiniana SIN infarto agudo en RM-DWI (definición tisular moderna AHA/ASA!). Es una EMERGENCIA PREVENTIVA: el mayor riesgo de ACV discapacitante ocurre en las primeras 48 horas! Evaluar neuroimagen + vasos carotídeos/intracraneales + ECG/FA de inmediato; si AIT de alto riesgo (ABCD2 ≥4) sin FA ni hemorragia -> Doble Antiagregación (DAPT: AAS + Clopidogrel) durante 21 días (CHANCE/POINT) + Estatina de alta intensidad + endarterectomía precoz (<14 d) si estenosis carotídea ≥70%!",
+    "fisiopatologia_esencial": "Tromboembolismo arterio-arterial (placa carotídea inestable), cardioembólico (FA) o enfermedad de pequeño vaso provoca isquemia focal transitoria que revierte antes de la necrosis celular — alerta inminente de oclusión definitiva.",
+    "epidemiologia_clave": "Riesgo de ACV a 90 días alcanza 10–15% sin intervención (la mitad en las primeras 48 horas); la evaluación urgente y DAPT reducen el riesgo en ~80%.",
+    "factores_de_riesgo": [
+      "Hipertensión arterial y fibrilación auricular",
+      "Estenosis carotídea aterosclerótica",
+      "Diabetes mellitus, dislipidemia y tabaquismo",
+      "AIT previo reciente ('crescendo TIA')"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "En AIT de alto riesgo (ABCD2 ≥4) SIN indicación de anticoagulación -> iniciar DAPT (AAS + Clopidogrel con carga 300 mg) dentro de las primeras 24 horas y mantener SOLO 21 días (luego monoterapia -> reduce sangrado!).",
+      "NUNCA combinar Omeprazol con Clopidogrel (inhibición CYP2C19 bloquea activación del Clopidogrel -> usar Pantoprazol!).",
+      "Todo AIT requiere ECG inmediato (descartar FA -> anticoagulación DOAC en vez de DAPT!) e imagen vascular carotídea en <24–48 horas."
+    ],
+    "trampas_diagnosticas": [
+      "Enviar a casa a un AIT de alto riesgo (ABCD2 ≥4 o episodios en crescendo) con turno ambulatorio a 3 semanas sin TC, ECG ni DAPT.",
+      "Confundir un infarto pequeño con recuperación clínica (DWI positiva = ACV menor, no AIT) o un imitador (migraña con aura, crisis focal, hipoglucemia)."
+    ],
+    "diagnosticos_diferenciales": [
+      "ACV isquémico menor (RM-DWI positiva)",
+      "Aura migrañosa",
+      "Crisis epiléptica focal / parálisis de Todd",
+      "Hipoglucemia / hematoma subdural"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "tia_transient_focal_weakness_aphasia_or_amaurosis_resolved",
+      "name": "Déficit neurológico focal agudo en territorio vascular (hemiparesia unilateral, disfasia/afasia o amaurosis fugax) completamente resuelto",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "266257000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "ti_foc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kleindorfer_Stroke_TIA_2021",
+      "narrative_phrases_es": [
+        "hemiparesia transitoria y afasia resuelta ait",
+        "ataque isquemico transitorio amaurosis fugax",
+        "deficit focal transitorio resuelto en minutos"
+      ],
+      "clinical_pearl": "Los síntomas 'negativos' súbitos (pérdida de fuerza/lenguaje/visión) favorecen AIT frente a aura migrañosa progresiva!"
+    },
+    {
+      "id": "tia_duration_ge_10_to_60_min_or_crescendo_episodes",
+      "name": "Duración ≥10–60 minutos o episodios repetitivos ('AIT en crescendo' / síndrome de alarma capsular)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "266257000",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "ti_dur",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kleindorfer_Stroke_TIA_2021",
+      "narrative_phrases_es": [
+        "ait en crescendo episodios repetitivos de debilidad",
+        "duracion mayor 60 minutos ataque isquemico transitorio"
+      ],
+      "clinical_pearl": "AIT en crescendo = riesgo extremo de ACV masivo inminente -> hospitalización urgente!"
+    },
+    {
+      "id": "tia_vascular_risk_htn_age60_dm_afib_or_carotid_stenosis",
+      "name": "Factores vasculares mayores: edad ≥60 años, TA ≥140/90 mmHg, diabetes, fibrilación auricular o soplo/estenosis carotídea",
+      "kind": "risk_factor",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000822",
+      "snomed_ct": "266257000",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "ti_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kleindorfer_Stroke_TIA_2021",
+      "narrative_phrases_es": [
+        "paciente mayor 60 anos hipertenso diabetico con ait",
+        "estenosis carotidea o fibrilacion auricular con ait"
+      ],
+      "clinical_pearl": "Si se detecta FA -> cambiar estrategia de DAPT a anticoagulación oral con DOAC (Apixabán)!"
+    },
+    {
+      "id": "tia_no_hemorrhage_no_dwi_infarct_and_normal_glucose",
+      "name": "Glucemia capilar normal (excluye hipoglucemia) y neuroimagen sin hemorragia ni lesión isquémica establecida",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "266257000",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "ti_ex",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kleindorfer_Stroke_TIA_2021",
+      "narrative_phrases_es": [
+        "tc sin hemorragia y glucemia normal en ait",
+        "rm dwi negativa confirma ataque isquemico transitorio"
+      ],
+      "clinical_pearl": "Verificar SIEMPRE glucemia capilar STAT antes de asumir etiología vascular!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "icu": 90.0,
+      "ward": 80.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.2,
+      "ward": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "tia_transient_focal_weakness_aphasia_or_amaurosis_resolved",
+      "tia_duration_ge_10_to_60_min_or_crescendo_episodes"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tia_stat_ct_glucose_ecg_carotid_imaging_and_dapt_if_abcd2_ge_4",
+      "label": "STAT AIT (AHA/ASA 2021): Glucemia + TC craneal (descartar hemorragia) + ECG (descartar FA) + Doppler/Angio-TC carotídeo <24 h + DAPT 21 días (AAS + Clopidogrel) si ABCD2 ≥4 y sin FA — Previene hasta 80% de los ACV tempranos en las críticas primeras 48 horas.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "AHA_TIA_2021"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "abcd2_tia_stroke_risk_score",
+      "name": "Escala ABCD2 de Riesgo de ACV Precoz Post-AIT (0–7 puntos: Edad ≥60, TA ≥140/90, Clínica focal, Duración, Diabetes)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estratifica riesgo de ACV a 48 h y selecciona indicación de DAPT 21 días (ABCD2 ≥4) e ingreso urgente.",
+      "expected_findings": "≥6 puntos: riesgo muy alto (8% ACV a 48 h); 4–5 puntos: riesgo moderado-alto (DAPT 21 d); 0–3: bajo riesgo.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 40.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "numeric_min": 0.0,
+          "numeric_max": 3.5,
+          "stratum_id": "abcd2_low",
+          "label": "ABCD2 0–3 (Riesgo bajo de AIT de alto riesgo / considerar imitadores)",
+          "sslr": {
+            "low": 0.08,
+            "high": 0.22
+          },
+          "p_given_disease": 0.121946,
+          "p_given_no_disease": 0.919195
+        },
+        {
+          "numeric_min": 3.5,
+          "numeric_max": 5.5,
+          "stratum_id": "abcd2_moderate",
+          "label": "ABCD2 4–5 (Riesgo moderado-alto — indicación de DAPT 21 d + estudio carotídeo <24 h)",
+          "sslr": {
+            "low": 4.5,
+            "high": 10.5
+          },
+          "p_given_disease": 0.439027,
+          "p_given_no_disease": 0.063869
+        },
+        {
+          "numeric_min": 5.5,
+          "numeric_max": 7.5,
+          "stratum_id": "abcd2_high",
+          "label": "ABCD2 6–7 (Riesgo muy alto de ACV en 48 h — ingreso + DAPT STAT + Angio-TC urgente)",
+          "sslr": {
+            "low": 16.0,
+            "high": 42.0
+          },
+          "p_given_disease": 0.439027,
+          "p_given_no_disease": 0.016936
+        }
+      ],
+      "loinc_code": "72089-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kleindorfer_Stroke_TIA_2021",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "ti_abcd2",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_TIA_2021"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "prefix_re": "abcd2|escala\\ abcd2|score\\ abcd2|puntaje\\ abcd2",
+          "label_es": "Escala ABCD2 de Riesgo de ACV Precoz Post-AIT",
+          "unit": "puntos",
+          "min": 0.0,
+          "max": 7.5
+        }
+      ]
+    },
+    {
+      "id": "tia_noncontrast_ct_mri_dwi_and_carotid_cta_doppler",
+      "name": "TC Craneal (Excluye hemorragia) + RM-DWI + Angio-TC / Doppler Carotídeo (<24 h) + ECG/Holter",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Descarta hemorragia/infarto establecido y detecta estenosis carotídea quirúrgica (≥70%) o FA.",
+      "expected_findings": "Sin hemorragia/infarto agudo en DWI; identifica placa carotídea vulnerable o fuente cardioembólica.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Kleindorfer_Stroke_TIA_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "ti_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_TIA_2021"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aha_tia_abcd2_criteria_2021",
+      "name": "Criterios AHA/ASA 2021 de AIT y Estratificación ABCD2",
+      "source_guideline_ref": "AHA_TIA_2021",
+      "criteria_type": "additive_score",
+      "summary": "Déficit neurológico focal transitorio resuelto sin infarto agudo en imagen + estratificación ABCD2 y estudio vascular/cardíaco urgente.",
+      "items": [
+        {
+          "id": "ti_crit_foc",
+          "label": "Síndrome isquémico focal neurológico/retiniano transitorio completamente resuelto sin hemorragia ni DWI+",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "ti_crit_abcd",
+          "label": "Estratificación ABCD2 ≥4 o estenosis vascular / FA identificada para prevención secundaria STAT",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TRANSIENT_ISCHEMIC_ATTACK_CONFIRMED",
+          "label": "Criterios cumplidos para Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "TRANSIENT_ISCHEMIC_ATTACK_SUSPECTED",
+          "label": "Sospecha parcial de Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "TRANSIENT_ISCHEMIC_ATTACK_UNLIKELY",
+          "label": "Criterios no cumplidos para Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin prevención urgente, ~5% sufre un ACV isquémico en 48 h y 10–15% en 90 días.",
+    "expected_course_treated": "Reducción del 80% de ACV temprano cuando se implementa protocolo urgente de AIT (EXPRESS/CHANCE/POINT).",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–24",
+        "expected_markers": "TC negativa para hemorragia, inicio de DAPT (AAS + Clopidogrel) + Atorvastatina 80 mg + Doppler/Angio-TC carotídeo + ECG.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 21 (Fin de DAPT)",
+        "expected_markers": "Suspender uno de los antiagregantes para continuar monoterapia indefinida (evita sangrado mayor); cirugía carotídea <14 d si estenosis ≥70%.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "ACV isquémico mayor discapacitante precoz",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "ACV isquémico mayor discapacitante precoz"
+      },
+      {
+        "name": "Recurrencia en crescendo por estenosis carotídea crítica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Recurrencia en crescendo por estenosis carotídea crítica"
+      },
+      {
+        "name": "Hemorragia digestiva por DAPT prolongada >21–90 días",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hemorragia digestiva por DAPT prolongada >21–90 días"
+      }
+    ],
+    "prognosis": "Reducción del 80% de ACV temprano cuando se implementa protocolo urgente de AIT (EXPRESS/CHANCE/POINT).",
+    "escalation_or_hospitalization_criteria": [
+      "Control TA (<130/80 mmHg), LDL (<55–70 mg/dL), cesación tabáquica, búsqueda de FA paroxística y desescalada de DAPT al día 21."
+    ],
+    "follow_up_and_monitoring": "Control TA (<130/80 mmHg), LDL (<55–70 mg/dL), cesación tabáquica, búsqueda de FA paroxística y desescalada de DAPT al día 21."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "tia_1l_dapt_21d_plus_statin_aha2021",
+      "scenario_label": "DAPT 21 días (AAS + Clopidogrel) + Estatina Alta Intensidad (AHA/ASA 2021)",
+      "care_settings": [
+        "emergency"
+      ],
+      "patient_population": "Pacientes con Ataque Isquémico Transitorio (AIT · ABCD2 / AHA-ASA 2021)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "tia_1l_aspirin_clopidogrel_atorvastatin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L AIT Alto Riesgo (ABCD2 ≥4, sin FA · AHA/ASA 2021): AAS 160–325 mg carga -> 81–100 mg/d + Clopidogrel 300 mg carga -> 75 mg/d x 21 d + Atorvastatina 80 mg/d",
+          "selection_criteria": "Indicación según guía AHA_TIA_2021.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_TIA_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L AIT Alto Riesgo (ABCD2 ≥4, sin FA · AHA/ASA 2021): AAS 160–325 mg carga -> 81–100 mg/d + Clopidogrel 300 mg carga -> 75 mg/d x 21 d + Atorvastatina 80 mg/d"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ácido Acetilsalicílico (AAS) VO (tras excluir hemorragia en TC)",
+              "inn_en": "aspirin",
+              "drug_class": "Antiagregante inhibidor COX-1",
+              "rxcui": "1191",
+              "atc": [
+                "B01AC06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "160–325 mg VO dosis de carga STAT tras TC sin sangre",
+                "maintenance_dose": "81–100 mg VO cada 24 h (combinado con Clopidogrel x 21 d)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 21,
+                  "max_days": 365,
+                  "label": "21 d DAPT -> monoterapia crónica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Precaución sangrado GI",
+                  "elderly_frail": "Agregar Pantoprazol (NO Omeprazol!) si riesgo GI",
+                  "pregnancy_lactation": "Dosis bajas compatibles si indicado"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Síntomas neurológicos",
+                  "Signos de sangrado GI"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "AIT prevención secundaria 1L",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Clopidogrel VO (DAPT 21 d — NO combinar con Omeprazol!)",
+              "inn_en": "clopidogrel",
+              "drug_class": "Antiagregante inhibidor P2Y12",
+              "rxcui": "32968",
+              "atc": [
+                "B01AC04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "300 mg VO dosis de carga STAT (CHANCE/POINT)",
+                "maintenance_dose": "75 mg VO cada 24 h durante 21 días -> suspender al día 21 y dejar monoterapia!",
+                "route": "oral",
+                "frequency_label": "Cada 24 h x 21 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 21,
+                  "max_days": 21,
+                  "label": "Exactamente 21 días DAPT"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Evitar en hepatopatía severa",
+                  "elderly_frail": "Evitar Omeprazol (inhibe CYP2C19 -> usar Pantoprazol!)",
+                  "pregnancy_lactation": "Evitar salvo indicación estricta"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Sangrado",
+                  "Recambio a monoterapia día 21"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 75,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "AIT alto riesgo DAPT 21d",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Atorvastatina VO (estatina de alta intensidad)",
+              "inn_en": "atorvastatin",
+              "drug_class": "Estatina inhibidor HMG-CoA reductasa",
+              "rxcui": "83367",
+              "atc": [
+                "C10AA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "80 mg VO cada 24 h",
+                "maintenance_dose": "40–80 mg VO cada 24 h (objetivo LDL <55–70 mg/dL)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico indefinido"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Controlar transaminasas basales",
+                  "elderly_frail": "Vigilar mialgias e interacciones CYP3A4 (claritromicina!)",
+                  "pregnancy_lactation": "Contraindicada en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Perfil lipídico LDL",
+                  "ALT/AST",
+                  "Mialgias/CK"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "atorvastatin",
+                "medication_order_template": {
+                  "daily_dose_mg": 80,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "AIT prevención vascular alta intensidad",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "tia_2l_apixaban_if_afib",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L si Fibrilación Auricular Detectada (AHA/ASA 2021): Anticoagulación Oral Directa (Apixabán 5 mg c/12 h en lugar de DAPT!)",
+          "selection_criteria": "Indicación según guía AHA_TIA_2021.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_TIA_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L si Fibrilación Auricular Detectada (AHA/ASA 2021): Anticoagulación Oral Directa (Apixabán 5 mg c/12 h en lugar de DAPT!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Apixabán VO (elección en AIT cardioembólico por FA)",
+              "inn_en": "apixaban",
+              "drug_class": "Anticoagulante oral directo anti-Xa",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg VO c/12 h (2.5 mg c/12 h si ≥2 criterios: edad ≥80, peso ≤60 kg, Cr ≥1.5)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico indefinido en FA"
+                },
+                "adjustments": {
+                  "renal": "Ajustar según criterios renales",
+                  "hepatic": "Evitar Child-Pugh C",
+                  "elderly_frail": "Aplicar criterios de dosis reducida",
+                  "pregnancy_lactation": "Contraindicado en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "Hb / sangrado",
+                  "Adherencia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 10,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "AIT con fibrilación auricular",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TIA_OMEPRAZOLE_CLOPIDOGREL_AND_NSAIDS_CONTRAINDICATED",
+      "severity": "HIGH_RISK",
+      "trigger_drug_ids": [
+        "omeprazole",
+        "ibuprofen",
+        "clarithromycin"
+      ],
+      "trigger_atc_prefixes": [
+        "A02BC01",
+        "M01A",
+        "J01FA09"
+      ],
+      "message": "AIT (AHA/ASA 2021): Omeprazol inhibe CYP2C19 y REDUCE la activación antiagregante de Clopidogrel (reemplazar por Pantoprazol!); Ibuprofeno antagoniza el efecto antiplaquetario del AAS y eleva sangrado GI; Claritromicina inhibe CYP3A4 con riesgo de rabdomiólisis bajo Atorvastatina 80 mg!",
+      "guideline_ref": "AHA_TIA_2021",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_TIA_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "34024117",
+      "note": "Kleindorfer_Stroke_TIA_2021"
+    },
+    {
+      "type": "ICD11",
+      "id": "8B10"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "415718a00d00916a",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

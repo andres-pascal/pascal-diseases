@@ -1,0 +1,690 @@
+{
+  "id": "subdural_epidural_hematoma",
+  "name_es": "Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)",
+  "name_en": "Intracranial Subdural & Epidural Hematoma (BTF)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "NA07.60",
+      "title_es": "Hematoma subdural traumático agudo",
+      "title_en": "Acute traumatic subdural haemorrhage",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1449078273"
+    },
+    "cross_maps": {
+      "icd10": [
+        "S06.5"
+      ],
+      "snomed_ct": [
+        "95453001"
+      ],
+      "mondo": [
+        "MONDO:0024600"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006408"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hematoma subdural agudo",
+      "Hematoma subdural crónico",
+      "Hematoma epidural intracraneal"
+    ],
+    "synonyms_en": [
+      "Subdural hematoma",
+      "Epidural hematoma",
+      "SDH",
+      "EDH"
+    ],
+    "specialties": [
+      "Neurología",
+      "Urgencias",
+      "Terapia Intensiva",
+      "Toxicología y Trauma"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "anatomical_mechanical",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Hemorragia extra-axial intracraneal con alto riesgo de herniación cerebral transtentorial. HEMATOMA EPIDURAL (EDH): rotura arterial (arteria meníngea media tras fractura temporal), lente BICONVEXA que NO cruza suturas, clásico intervalo lúcido seguido de deterioro rápido y anisocoria (III par). HEMATOMA SUBDURAL (SDH): rotura de venas puente corticales (caída leve en adulto mayor anticoagulado!), forma SEMILUNAR/CÓNCAVA que SÍ cruza suturas. CONDUCTA STAT: TC craneal sin contraste inmediata + REVERSIÓN URGENTE DE ANTICOAGULANTES (CCP 4-factores si Warfarina/Apixabán) + control HIC (Manitol/Solución salina hipertónica) + evacuación neuroquirúrgica (espesor >10 mm, desviación línea media >5 mm, EDH >30 mL o caída GCS ≥2)!",
+    "fisiopatologia_esencial": "Acumulación rápida de sangre en espacio epidural o subdural supera la distensibilidad intracraneal (doctrina Monro-Kellie) -> desplazamiento de línea media -> herniación del uncus (midriasis ipsilateral + hemiparesia) y compresión del tronco.",
+    "epidemiologia_clave": "Mortalidad de SDH agudo con GCS <8 alcanza 40–60%; en EDH tratado quirúrgicamente a tiempo la mortalidad cae a <10% ('hablar y morir' prevenible!).",
+    "factores_de_riesgo": [
+      "Trauma craneoencefálico (caídas, accidentes) — incluso trauma mínimo en >65 años!",
+      "Anticoagulación (Warfarina, Apixabán, Rivaroxabán) o antiagregación",
+      "Alcoholismo crónico y atrofia cerebral (tensión en venas puente)",
+      "Coagulopatía / trombocitopenia"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA BTF DE CIRUGÍA INMEDIATA: Evacuar todo EDH >30 cm³ independientemente del GCS, y todo SDH agudo con espesor >10 mm o desviación de línea media >5 mm!",
+      "En TODO adulto mayor con caída reciente (o sin recordar caída) bajo Apixabán/Warfarina + cefalea, confusión o caídas progresivas -> pedir TC craneal (SDH subagudo/crónico imita demencia o ACV!).",
+      "REVERTIR ANTICOAGULACIÓN EN MINUTOS: CCP de 4 factores + Vitamina K si Warfarina, o CCP 4F / Andexanet si Apixabán — NUNCA esperar al resultado del INR si el sangrado amenaza la vida!"
+    ],
+    "trampas_diagnosticas": [
+      "Dar de alta sin TC craneal a un paciente anticoagulado que sufrió un golpe en la cabeza 'leve' con GCS 15.",
+      "Bajar la presión arterial de forma agresiva en un paciente con HIC aguda -> colapsa la presión de perfusión cerebral (PPC = PAM − PIC)!"
+    ],
+    "diagnosticos_diferenciales": [
+      "Hemorragia intraparenquimatosa primaria",
+      "Hemorragia subaracnoidea",
+      "ACV isquémico agudo",
+      "Delirium / demencia rápidamente progresiva (en SDH crónico)"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sdh_head_trauma_or_fall_with_anticoagulation_elderly",
+      "name": "Trauma craneoencefálico o caída (incluso leve en >65 años o alcoholismo) especialmente bajo anticoagulación/antiagregación",
+      "kind": "risk_factor",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "95453001",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "sd_tr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bullock_Neurosurg_SDH_EDH_2006",
+      "narrative_phrases_es": [
+        "caida y golpe en la cabeza en paciente con apixaban o warfarina",
+        "trauma craneoencefalico con hematoma subdural o epidural"
+      ],
+      "clinical_pearl": "Cualquier TCE en paciente anticoagulado requiere TC craneal urgente aunque el examen neurológico inicial sea normal!"
+    },
+    {
+      "id": "sdh_lucid_interval_or_rapid_gcs_decline_anisocoria",
+      "name": "Intervalo lúcido seguido de deterioro rápido del GCS, somnolencia progresiva o anisocoria (midriasis fija ipsilateral por herniación uncal)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "95453001",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "sd_gcs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bullock_Neurosurg_SDH_EDH_2006",
+      "narrative_phrases_es": [
+        "intervalo lucido deterioro del sensorio y anisocoria hematoma epidural",
+        "caida del glasgow y midriasis ipsilateral herniacion uncal"
+      ],
+      "clinical_pearl": "Midriasis ipsilateral + caída del GCS = herniación uncal inminente -> hiperosmolar STAT + quirófano inmediato!"
+    },
+    {
+      "id": "sdh_progressive_headache_confusion_or_focal_hemiparesis",
+      "name": "Cefalea intensa/progresiva, vómitos, confusión fluctuante o hemiparesia/afasia focal",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "95453001",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "sd_foc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bullock_Neurosurg_SDH_EDH_2006",
+      "narrative_phrases_es": [
+        "cefalea progresiva confusion y hemiparesia hematoma subdural",
+        "adulto mayor con confusion progresiva y debilidad tras caida"
+      ],
+      "clinical_pearl": "El hematoma subdural crónico es el 'gran simulador' en geriatría (imita demencia, delirium o AIT)."
+    },
+    {
+      "id": "sdh_skull_fracture_signs_battle_raccoon_or_seizures",
+      "name": "Signos de fractura de base/temporal (equimosis mastoidea/periorbitaria, otorragia) o crisis convulsivas postraumáticas",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "95453001",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "sd_fx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bullock_Neurosurg_SDH_EDH_2006",
+      "narrative_phrases_es": [
+        "fractura temporal con otorragia y hematoma epidural",
+        "crisis convulsiva postraumatica hematoma intracraneal"
+      ],
+      "clinical_pearl": "La fractura del hueso temporal cruza la arteria meníngea media -> altísimo riesgo de EDH!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 97.0,
+      "icu": 98.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.0,
+      "icu": 4.5,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "sdh_lucid_interval_or_rapid_gcs_decline_anisocoria",
+      "sdh_progressive_headache_confusion_or_focal_hemiparesis"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "sdh_stat_noncontrast_ct_reverse_anticoag_hyperosmolar_and_neurosurgery",
+      "label": "STAT Hematoma Subdural/Epidural (BTF): TC Craneal sin Contraste STAT (<15 min) + Reversión Inmediata de Anticoagulación (CCP 4F) + Elevar cabecera 30° / Salino hipertónico 3% o Manitol si herniación + Neurocirugía STAT — Evita herniación transtentorial fatal y salva la función neurológica.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "BTF_ICH_TRAUMA_2006"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "sdh_noncontrast_head_ct_extraaxial_collection_midline_shift",
+      "name": "TC Craneal sin Contraste Urgente (Estándar de Oro: lente biconvexa EDH vs semiluna cóncava SDH + desviación línea media)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma inmediatamente tipo, volumen, espesor (>10 mm) y desviación de línea media (>5 mm) para cirugía STAT.",
+      "expected_findings": "Colección extra-axial biconvexa (EDH) o semilunar (SDH) con efecto de masa.",
+      "lr_pos": {
+        "low": 40.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.04
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bullock_Neurosurg_SDH_EDH_2006",
+      "turnaround_hours": 0.3,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sd_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTF_ICH_TRAUMA_2006"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.96,
+        "high": 0.995
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 0.999
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC craneal confirma hematoma subdural semilunar o epidural biconvexo",
+          "phrases": [
+            "tc craneal confirma hematoma subdural agudo con desviacion",
+            "tc confirma hematoma epidural biconvexo"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC craneal sin colección extra-axial ni hemorragia descarta SDH/EDH agudo",
+          "phrases": [
+            "tc craneal normal sin sangre descarta hematoma subdural"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sdh_coagulation_inr_platelets_and_type_screen",
+      "name": "INR / TTPa / Plaquetas / Fibrinógeno + Grupo y Factor (Crucial para reversión STAT y quirófano)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Detecta coagulopatía iatrogénica o trombocitopenia que exige reversión inmediata antes de craneotomía.",
+      "expected_findings": "INR supraterapéutico, uso de DOAC o plaquetas <100k.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "6301-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Bullock_Neurosurg_SDH_EDH_2006",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sd_coag",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTF_ICH_TRAUMA_2006"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "btf_sdh_edh_surgical_criteria_2006",
+      "name": "Criterios BTF de Hematoma Subdural/Epidural Quirúrgico",
+      "source_guideline_ref": "BTF_ICH_TRAUMA_2006",
+      "criteria_type": "additive_score",
+      "summary": "Colección extra-axial confirmada por TC con criterios de evacuación urgente (EDH >30 mL; SDH >10 mm o desviación >5 mm o deterioro GCS ≥2).",
+      "items": [
+        {
+          "id": "sd_crit_ct",
+          "label": "TC sin contraste demuestra hematoma subdural (semilunar) o epidural (biconvexo)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "sd_crit_mass",
+          "label": "Efecto de masa quirúrgico (EDH >30 mL, SDH >10 mm / línea media >5 mm) o deterioro neurológico",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SUBDURAL_EPIDURAL_HEMATOMA_CONFIRMED",
+          "label": "Criterios cumplidos para Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "SUBDURAL_EPIDURAL_HEMATOMA_SUSPECTED",
+          "label": "Sospecha parcial de Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "SUBDURAL_EPIDURAL_HEMATOMA_UNLIKELY",
+          "label": "Criterios no cumplidos para Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin evacuación quirúrgica y reversión de anticoagulación, el hematoma expansivo causa herniación uncal/amigdalina y muerte cerebral en horas.",
+    "expected_course_treated": "EDH evacuado a tiempo tiene supervivencia >90%; SDH agudo severo depende de edad, GCS inicial y rapidez quirúrgica.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–4 (Reversión + Craneotomía/Trépano)",
+        "expected_markers": "Evacuación del coágulo, normalización de PIC/línea media y reversión de anisocoria.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Días 1–7 (UCI Neurocrítica)",
+        "expected_markers": "Profilaxis anticonvulsiva 7 días (Levetiracetam), TC control y movilización/rehabilitación progresiva.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Herniación cerebral fatal",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Herniación cerebral fatal"
+      },
+      {
+        "name": "Resangrado / recurrencia de hematoma subdural crónico",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Resangrado / recurrencia de hematoma subdural crónico"
+      },
+      {
+        "name": "Crisis epilépticas postraumáticas tempranas",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Crisis epilépticas postraumáticas tempranas"
+      },
+      {
+        "name": "Trombosis venosa profunda (balance riesgo-beneficio para reinicio de profilaxis)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Trombosis venosa profunda (balance riesgo-beneficio para reinicio de profilaxis)"
+      }
+    ],
+    "prognosis": "EDH evacuado a tiempo tiene supervivencia >90%; SDH agudo severo depende de edad, GCS inicial y rapidez quirúrgica.",
+    "escalation_or_hospitalization_criteria": [
+      "TC control seriada, suspensión de profilaxis anticonvulsiva al día 7 si sin crisis, y evaluación neuroquirúrgica antes de reiniciar anticoagulantes."
+    ],
+    "follow_up_and_monitoring": "TC control seriada, suspensión de profilaxis anticonvulsiva al día 7 si sin crisis, y evaluación neuroquirúrgica antes de reiniciar anticoagulantes."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "sdh_1l_reversal_hyperosmolar_and_seizure_prophylaxis",
+      "scenario_label": "Reversión Anticoagulación + Terapia Hiperosmolar + Profilaxis Anticonvulsiva (BTF)",
+      "care_settings": [
+        "emergency"
+      ],
+      "patient_population": "Pacientes con Hematoma Subdural y Epidural Intracraneal (BTF / Neurocirugía)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "sdh_1l_pcc_4factor_and_mannitol_hts",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Emergencia HIC / Anticoagulado (BTF): CCP 4-Factores IV STAT (reversión Warfarina/Apixabán) + Manitol 20% o Salino Hipertónico 3% si herniación + Craneotomía",
+          "selection_criteria": "Indicación según guía BTF_ICH_TRAUMA_2006.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTF_ICH_TRAUMA_2006",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Emergencia HIC / Anticoagulado (BTF): CCP 4-Factores IV STAT (reversión Warfarina/Apixabán) + Manitol 20% o Salino Hipertónico 3% si herniación + Craneotomía"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Complejo Protrombínico de 4 Factores (CCP-4F IV — reversión STAT anticoagulantes)",
+              "inn_en": "prothrombin_complex_concentrate_4f",
+              "drug_class": "Concentrado de factores II, VII, IX, X",
+              "rxcui": "1424234",
+              "atc": [
+                "B02BD01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–50 UI/kg IV STAT (+ Vitamina K 10 mg IV si Warfarina; 50 UI/kg si Apixabán/Rivaroxabán!)",
+                "maintenance_dose": "Dosis única STAT + verificar INR a los 15–30 min",
+                "route": "iv",
+                "frequency_label": "Dosis única STAT",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Reversión inmediata pre-cirugía"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Precaución trombosis",
+                  "elderly_frail": "Sin ajuste por edad",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "INR 15 min post-infusión",
+                  "Expansión en TC",
+                  "Signos trombosis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Reversión STAT hematoma intracraneal",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            },
+            {
+              "drug_name_es": "Manitol 20% IV (o Solución Salina Hipertónica 3% — puente antiherniación)",
+              "inn_en": "mannitol",
+              "drug_class": "Diurético osmótico / antiedema cerebral",
+              "rxcui": "6628",
+              "atc": [
+                "B05BC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.5–1 g/kg IV en 15–20 min ante anisocoria o herniación inminente",
+                "maintenance_dose": "0.25–0.5 g/kg IV c/4–6 h vigilando osmolaridad <320 mOsm/L (preferir SSH 3% si hipotenso!)",
+                "route": "iv",
+                "frequency_label": "Bolo puente a quirófano",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Puente agudo UCI"
+                },
+                "adjustments": {
+                  "renal": "Evitar si anuria/LRA -> usar SSH 3%!",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Evitar hipotensión (colapsa PPC!)",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Sodio / osmolaridad sérica",
+                  "TA / PAM (>80)",
+                  "Pupilas / GCS"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 70000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Herniación intracraneal aguda",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "sdh_2l_levetiracetam_7d_prophylaxis",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Profilaxis Anticonvulsiva Temprana (7 días en TCE grave/SDH agudo — preferido sobre Fenitoína!): Levetiracetam IV",
+          "selection_criteria": "Indicación según guía BTF_ICH_TRAUMA_2006.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTF_ICH_TRAUMA_2006",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Profilaxis Anticonvulsiva Temprana (7 días en TCE grave/SDH agudo — preferido sobre Fenitoína!): Levetiracetam IV"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levetiracetam IV (profilaxis anticonvulsiva 7 d sin interacciones CYP!)",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticonvulsivo ligando SV2A",
+              "rxcui": "187832",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1000–1500 mg IV carga",
+                "maintenance_dose": "500–1000 mg IV/VO cada 12 h durante 7 días (suspender al día 7 si no hubo crisis!)",
+                "route": "iv",
+                "frequency_label": "Cada 12 h x 7 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días exactos"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si CrCl <50 mL/min",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar irritabilidad/somnolencia",
+                  "pregnancy_lactation": "Preferido en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Crisis clínicas/EEG",
+                  "Creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Profilaxis crisis postraumáticas 7d",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SDH_ANTICOAGULANTS_AND_NSAIDS_STRICTLY_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB",
+        "M01A"
+      ],
+      "message": "HEMATOMA SUBDURAL / EPIDURAL (BTF): Apixabán, Warfarina, heparinas y AINEs (ibuprofeno) están ESTRICTAMENTE CONTRAINDICADOS — provocan expansión catastrófica del hematoma intracraneal y herniación fatal! Suspender y revertir inmediatamente con CCP-4F!",
+      "guideline_ref": "BTF_ICH_TRAUMA_2006",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BTF_ICH_TRAUMA_2006"
+    },
+    {
+      "type": "PMID",
+      "id": "16710967",
+      "note": "Bullock_Neurosurg_SDH_EDH_2006"
+    },
+    {
+      "type": "ICD11",
+      "id": "NA07.60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "cb30fa0d2d8976ff",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

@@ -1,0 +1,693 @@
+{
+  "id": "serotonin_syndrome",
+  "name_es": "Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)",
+  "name_en": "Serotonin Syndrome (Hunter Criteria · NEJM)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "8D85",
+      "title_es": "Síndrome serotoninérgico",
+      "title_en": "Serotonin syndrome",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1741367558"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T43.2"
+      ],
+      "snomed_ct": [
+        "191883005"
+      ],
+      "mondo": [
+        "MONDO:0018151"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D020230"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Toxicidad serotoninérgica",
+      "Síndrome serotoninérgico",
+      "Tormenta serotoninérgica"
+    ],
+    "synonyms_en": [
+      "Serotonin syndrome",
+      "Serotonin toxicity"
+    ],
+    "specialties": [
+      "Neurología",
+      "Toxicología",
+      "Urgencias",
+      "Terapia Intensiva",
+      "Psiquiatría"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "toxic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Toxicidad aguda potencialmente letal por exceso de serotonina sináptica tras combinación de fármacos serotoninérgicos (¡CLÁSICO HOSPITALARIO: Linezolid — inhibidor MAO — combinado con ISRS/IRSN como Venlafaxina o Paroxetina, o Fentanilo/Tramadol/Ondansetrón!). Inicio rápido (<24 h). Criterios de Hunter (Se 84%, Sp 97%): presencia de CLONUS ESPONTÁNEO, CLONUS INDUCIBLE/OCULAR + agitación/diaforesis, o temblor + hiperreflexia (extremidades inferiores > superiores!). CONDUCTA STAT: SUSPENDER TODOS los serotoninérgicos + Benzodiacepinas IV + enfriamiento + Ciproheptadina en casos moderados-graves (intubación/parálisis no despolarizante si T >41.1°C!).",
+    "fisiopatologia_esencial": "Hiperestimulación de receptores postsinápticos 5-HT1A y 5-HT2A en tronco encefálico y médula espinal -> hiperexcitabilidad neuromuscular (clonus, hiperreflexia), disautonomía e hipertermia por contracción muscular sostenida.",
+    "epidemiologia_clave": "Frecuente e infradiagnosticado en polifarmacia hospitalaria (especialmente Linezolid + ISRS/IRSN/opioides fenilpiperidínicos); mortalidad <1–5% con reconocimiento precoz, pero fatal si hipertermia >41°C no controlada.",
+    "factores_de_riesgo": [
+      "Linezolid (inhibidor MAO reversible!) + ISRS/IRSN (Venlafaxina, Paroxetina, Sertralina)",
+      "Opioides serotoninérgicos (Fentanilo, Tramadol, Meperidina, Metadona) + antidepresivos",
+      "Sobredosis de ISRS/IRSN, litio, triptanes, hierba de San Juan o azul de metileno",
+      "Antieméticos 5-HT3 (Ondansetrón) en polifarmacia serotoninérgica"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "EL CLONUS (espontáneo, inducible aquíleo u ocular) es el signo clínico más específico del síndrome serotoninérgico (Criterios de Hunter: Sp 97%) y lo distingue inmediatamente del SNM!",
+      "REGLA DE ORO DE CONCOMITANCIA (PASCAL-Rx): NUNCA administrar Linezolid junto con Venlafaxina, Paroxetina u otros ISRS/IRSN -> riesgo extremo de tormenta serotoninérgica!",
+      "La hipertermia >41°C NO responde a Paracetamol ni AINEs (es de origen muscular, no hipotalámico): requiere benzodiacepinas, enfriamiento y parálisis neuromuscular (vecuronio/rocuronio, NO succinilcolina!)."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir el clonus y la hiperreflexia con síndrome neuroléptico maligno y administrar bromocriptina (empeora la toxicidad serotoninérgica!).",
+      "Administrar Fentanilo o Tramadol para analgesia/sedación o Ondansetrón para vómitos en un paciente con síndrome serotoninérgico activo!"
+    ],
+    "diagnosticos_diferenciales": [
+      "Síndrome neuroléptico maligno (rigidez tubo de plomo + hiporreflexia)",
+      "Síndrome anticolinérgico (piel seca, midriasis, SIN clonus)",
+      "Hipertermia maligna",
+      "Abstinencia alcohólica / delirium tremens"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sero_spontaneous_inducible_or_ocular_clonus_hyperreflexia",
+      "name": "Clonus espontáneo, clonus aquíleo inducible o clonus ocular + hiperreflexia (predominio en miembros inferiores)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002169",
+      "snomed_ct": "191883005",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "sr_cln",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dunkley_QJM_Hunter_2003",
+      "narrative_phrases_es": [
+        "clonus espontaneo e hiperreflexia sindrome serotoninergico",
+        "clonus inducible ocular y agitacion por linezolid venlafaxina",
+        "criterios de hunter clonus positivo"
+      ],
+      "clinical_pearl": "Clonus espontáneo + exposición a agente serotoninérgico basta por sí solo para cumplir Criterios de Hunter!"
+    },
+    {
+      "id": "sero_serotonergic_drug_combo_linezolid_ssri_snri_fentanyl",
+      "name": "Exposición reciente (<24 h) a agente o combinación serotoninérgica (Linezolid + Venlafaxina/Paroxetina, Fentanilo, Tramadol, Ondansetrón, Hierba de San Juan)",
+      "kind": "risk_factor",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "191883005",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "independence_group": "sr_exp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Boyer_NEJM_Serotonin_2005",
+      "narrative_phrases_es": [
+        "combinacion linezolid con venlafaxina o paroxetina",
+        "uso de fentanilo tramadol e isrs sindrome serotoninergico"
+      ],
+      "clinical_pearl": "Chequear siempre PASCAL Concomitant: Linezolid es un IMAO no selectivo que interactúa letalmente con ISRS/IRSN!"
+    },
+    {
+      "id": "sero_autonomic_instability_diaphoresis_tachycardia_hyperthermia",
+      "name": "Disautonomía aguda: diaforesis profusa, taquicardia, hipertensión/labilidad, midriasis, diarrea/ruidos hiperactivos e hipertermia (>38°C)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000975",
+      "snomed_ct": "191883005",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "sr_aut",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Boyer_NEJM_Serotonin_2005",
+      "narrative_phrases_es": [
+        "diaforesis taquicardia hipertermia y diarrea sindrome serotoninergico",
+        "piel sudorosa midriasis y fiebre toxicidad serotoninergica"
+      ],
+      "clinical_pearl": "Piel húmeda/diaforética + ruidos intestinales hiperactivos distinguen del síndrome anticolinérgico (piel seca + íleo)!"
+    },
+    {
+      "id": "sero_agitation_delirium_tremor_and_hypertonia",
+      "name": "Agitación psicomotriz, ansiedad, confusión/delirio, temblor grueso o hipertonía muscular con fiebre >38°C",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000713",
+      "snomed_ct": "191883005",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "sr_agi",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dunkley_QJM_Hunter_2003",
+      "narrative_phrases_es": [
+        "agitacion temblor e hipertonia muscular con fiebre serotoninergica",
+        "delirium agitado con clonus toxicidad serotoninergica"
+      ],
+      "clinical_pearl": "Agitación + clonus inducible cumple directamente los Criterios de Hunter."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "icu": 96.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "icu": 3.5,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "sero_spontaneous_inducible_or_ocular_clonus_hyperreflexia",
+      "sero_autonomic_instability_diaphoresis_tachycardia_hyperthermia"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "sero_stat_stop_all_serotonergics_bzd_iv_cooling_and_cyproheptadine",
+      "label": "STAT Síndrome Serotoninérgico (Hunter / NEJM): SUSPENDER TODOS los serotoninérgicos (Linezolid/ISRS/IRSN/Fentanilo/Ondansetrón) + Benzodiacepinas IV + enfriamiento activo + Ciproheptadina 12 mg VO/SNG si moderado-grave (intubar + parálisis si T >41.1°C!) — Previene hipertermia maligna >41°C, rabdomiólisis, CID y paro cardiorrespiratorio.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "NEJM_SEROTONIN_2005"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "sero_hunter_toxicity_criteria_bedside_eval",
+      "name": "Evaluación Clínica Estructurada por Criterios de Hunter (Clonus espontáneo / inducible+agitación / ocular+diaforesis / temblor+hiperreflexia)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro clínico (Se 84%, Sp 97%) que no requiere espera de laboratorio para confirmar e iniciar tratamiento.",
+      "expected_findings": "Cumplimiento de al menos 1 rama de Hunter en presencia de agente serotoninérgico.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "72133-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dunkley_QJM_Hunter_2003",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sr_hun",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_SEROTONIN_2005"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.8,
+        "high": 0.9
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Criterios de Hunter POSITIVOS (clonus espontáneo/inducible + exposición serotoninérgica)",
+          "phrases": [
+            "criterios de hunter positivos sindrome serotoninergico",
+            "clonus positivo cumple criterios de hunter"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sin clonus, sin hiperreflexia ni exposición serotoninérgica — Hunter negativo",
+          "phrases": [
+            "criterios de hunter negativos descarta sindrome serotoninergico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sero_ck_electrolytes_abg_coag_and_ecg_safety_panel",
+      "name": "Panel de Severidad (CPK, Ionograma, Creatinina, Gases/Lactato, Coagulación CID y ECG)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Detecta complicaciones letales: rabdomiólisis, acidosis metabólica, hiperkalemia, CID y QT prolongado.",
+      "expected_findings": "CK elevada si hipertonía, acidosis láctica o prolongación QTc; descarta toxicidad alternativa.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "2157-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Boyer_NEJM_Serotonin_2005",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "sr_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_SEROTONIN_2005"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "hunter_serotonin_criteria_2003",
+      "name": "Criterios de Toxicidad Serotoninérgica de Hunter (QJM 2003)",
+      "source_guideline_ref": "NEJM_SEROTONIN_2005",
+      "criteria_type": "additive_score",
+      "summary": "Exposición a agente serotoninérgico + (clonus espontáneo O clonus inducible/ocular con agitación/diaforesis O temblor+hiperreflexia O hipertonía+T>38°C+clonus).",
+      "items": [
+        {
+          "id": "sr_crit_exp",
+          "label": "Exposición conocida a fármaco o combinación serotoninérgica (ISRS/IRSN/Linezolid/Fentanilo/IMAO)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "sr_crit_hunter",
+          "label": "Clonus espontáneo, clonus inducible/ocular + agitación/diaforesis, o temblor + hiperreflexia",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SEROTONIN_SYNDROME_CONFIRMED",
+          "label": "Criterios cumplidos para Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "SEROTONIN_SYNDROME_SUSPECTED",
+          "label": "Sospecha parcial de Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "SEROTONIN_SYNDROME_UNLIKELY",
+          "label": "Criterios no cumplidos para Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin suspensión del agente y control de agitación/hipertermia progresa en horas a T >41°C, rabdomiólisis, CID, falla renal y muerte.",
+    "expected_course_treated": "Excelente (>95% recuperación sin secuelas en 24–48 h) si se diagnostica y suspende el gatillo rápidamente.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 6–24",
+        "expected_markers": "Resolución clínica completa en >70% dentro de las 24 h tras suspender el agente y administrar benzodiacepinas/ciproheptadina.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Horas 24–72",
+        "expected_markers": "Normalización de CK, reflejos y temperatura (más lento si agente de vida media larga como Fluoxetina!).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Hipertermia maligna >41°C con necrosis muscular y rabdomiólisis",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hipertermia maligna >41°C con necrosis muscular y rabdomiólisis"
+      },
+      {
+        "name": "Coagulación intravascular diseminada (CID) y acidosis metabólica severa",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Coagulación intravascular diseminada (CID) y acidosis metabólica severa"
+      },
+      {
+        "name": "Convulsiones, rigidez torácica y paro respiratorio",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Convulsiones, rigidez torácica y paro respiratorio"
+      }
+    ],
+    "prognosis": "Excelente (>95% recuperación sin secuelas en 24–48 h) si se diagnostica y suspende el gatillo rápidamente.",
+    "escalation_or_hospitalization_criteria": [
+      "Conciliación farmacológica con PASCAL Concomitant, evitar re-exposición a combinaciones IMAO/Linezolid+ISRS y educar al paciente."
+    ],
+    "follow_up_and_monitoring": "Conciliación farmacológica con PASCAL Concomitant, evitar re-exposición a combinaciones IMAO/Linezolid+ISRS y educar al paciente."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "sero_1l_bzd_plus_cyproheptadine_nejm",
+      "scenario_label": "Retiro Serotoninérgicos + Benzodiacepinas IV + Ciproheptadina (NEJM Boyer)",
+      "care_settings": [
+        "emergency"
+      ],
+      "patient_population": "Pacientes con Síndrome Serotoninérgico (Criterios de Hunter · NEJM Boyer)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "sero_1l_lorazepam_plus_cyproheptadine",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Moderado-Grave (NEJM): Lorazepam 2–4 mg IV (control de agitación, clonus e hipertermia) + Ciproheptadina 12 mg VO/SNG carga -> 2 mg c/2 h (antagonista 5-HT2A)",
+          "selection_criteria": "Indicación según guía NEJM_SEROTONIN_2005.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_SEROTONIN_2005",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Moderado-Grave (NEJM): Lorazepam 2–4 mg IV (control de agitación, clonus e hipertermia) + Ciproheptadina 12 mg VO/SNG carga -> 2 mg c/2 h (antagonista 5-HT2A)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IV (1L control de agitación, temblor y producción muscular de calor)",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina GABA-A",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2–4 mg IV STAT (repetir c/10–15 min hasta sedación tranquila)",
+                "maintenance_dose": "1–2 mg IV c/4–6 h PRN agitación/clonus",
+                "route": "iv",
+                "frequency_label": "Según respuesta",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "24–48 h fase aguda"
+                },
+                "adjustments": {
+                  "renal": "Seguro en ERC",
+                  "hepatic": "Seguro en hepatopatía",
+                  "elderly_frail": "Iniciar dosis bajas en adulto mayor",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Temperatura",
+                  "Clonus / agitación",
+                  "FR / SpO2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 8,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Síndrome serotoninérgico 1L",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.24
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ciproheptadina VO/SNG (antagonista 5-HT2A específico para casos moderados-graves)",
+              "inn_en": "cyproheptadine",
+              "drug_class": "Antagonista serotoninérgico 5-HT2A / H1",
+              "rxcui": "3014",
+              "atc": [
+                "R06AX02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "12 mg VO o triturada por SNG dosis inicial",
+                "maintenance_dose": "2 mg cada 2 horas hasta respuesta clínica -> mantenimiento 8 mg c/6 h (máx 32 mg/d)",
+                "route": "oral",
+                "frequency_label": "Carga 12 mg -> 2 mg c/2 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "24–48 h hasta resolución"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste mayor",
+                  "hepatic": "Precaución hepatopatía",
+                  "elderly_frail": "Sedación y efecto anticolinérgico leve",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Clonus",
+                  "Temperatura",
+                  "TA (riesgo hipotensión transitoria)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 24,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Antídoto 5-HT2A síndrome serotoninérgico",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "sero_2l_esmolol_autonomic_crisis",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Crisis Hipertensiva/Taquicardia Severa Autonómica: Agente IV de acción ultracorta (Esmolol — EVITAR Propranolol que puede enmascarar shock!)",
+          "selection_criteria": "Indicación según guía NEJM_SEROTONIN_2005.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_SEROTONIN_2005",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Crisis Hipertensiva/Taquicardia Severa Autonómica: Agente IV de acción ultracorta (Esmolol — EVITAR Propranolol que puede enmascarar shock!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Esmolol IV (control hemodinámico titulable en disautonomía severa)",
+              "inn_en": "esmolol",
+              "drug_class": "Beta-bloqueante cardioselectivo ultracorto",
+              "rxcui": "49737",
+              "atc": [
+                "C07AB09"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mcg/kg IV en 1 min",
+                "maintenance_dose": "50–200 mcg/kg/min IV titulable por minuto",
+                "route": "iv",
+                "frequency_label": "Infusión continua",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Horas hasta estabilidad"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Rápidamente reversible si cae la TA",
+                  "pregnancy_lactation": "Evaluar beneficio vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TA invasiva",
+                  "FC continua"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Disautonomía hiperadrenérgica severa",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SEROTONIN_LINEZOLID_VENLAFAXINE_PAROXETINE_FENTANYL_ONDANSETRON_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "linezolid",
+        "venlafaxine",
+        "paroxetine",
+        "fentanyl",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "J01XX08",
+        "N06AB",
+        "N06AX",
+        "N02AB",
+        "A04AA"
+      ],
+      "message": "SÍNDROME SEROTONINÉRGICO (Hunter / NEJM): Linezolid (IMAO!), Venlafaxina, Paroxetina, Fentanilo y Ondansetrón están ESTRICTAMENTE CONTRAINDICADOS — agravan la tormenta serotoninérgica con riesgo de hipertermia >41°C y muerte! Suspender todos los gatillos inmediatamente.",
+      "guideline_ref": "NEJM_SEROTONIN_2005",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NEJM_SEROTONIN_2005"
+    },
+    {
+      "type": "PMID",
+      "id": "15784664",
+      "note": "Boyer_NEJM_Serotonin_2005"
+    },
+    {
+      "type": "PMID",
+      "id": "12925718",
+      "note": "Dunkley_QJM_Hunter_2003"
+    },
+    {
+      "type": "ICD11",
+      "id": "8D85"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "df382ad11eb65a41",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

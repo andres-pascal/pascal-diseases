@@ -1,0 +1,710 @@
+{
+  "id": "acute_bacterial_prostatitis",
+  "name_es": "Prostatitis Bacteriana Aguda (JAMA 2025)",
+  "name_en": "Acute Bacterial Prostatitis (JAMA 2025)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "GA91.Y",
+      "title_es": "Otras enfermedades inflamatorias especificadas de la próstata (Prostatitis bacteriana aguda)",
+      "title_en": "Other specified inflammatory diseases of prostate (Acute bacterial prostatitis)",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1685498434"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N41.0"
+      ],
+      "snomed_ct": [
+        "236629009"
+      ],
+      "mondo": [
+        "MONDO:0005477"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011472"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Prostatitis bacteriana aguda",
+      "Prostatitis aguda infecciosa"
+    ],
+    "synonyms_en": [
+      "Acute bacterial prostatitis",
+      "ABP"
+    ],
+    "specialties": [
+      "Nefro-Urología",
+      "Infectología",
+      "Urgencias",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "renal"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección bacteriana aguda del parénquima prostático (E. coli ~70%, Klebsiella, Pseudomonas o Neisseria/Chlamydia en <35 años) con fiebre alta, escalofríos, disuria intensa, dolor perineal/suprapúbico, retención urinaria aguda y próstata edematosa, caliente y exquisitamente dolorosa. REGLAS DE SEGURIDAD CRÍTICAS (JAMA 2025): (1) NUNCA realizar masaje prostático vigoroso (riesgo de bacteriemia y shock séptico!), (2) NUNCA usar Nitrofurantoína ni Fosfomicina oral (no penetran parénquima prostático!), (3) usar Ceftriaxona IV si fiebre/sepsis -> desescalar según urocultivo a Ciprofloxacino/Levofloxacino o TMP-SMX durante 14–28 días!",
+    "fisiopatologia_esencial": "Reflujo intraprostático de orina infectada o instrumentación urológica (biopsia transrectal/sonda) produce inflamación supurativa aguda de los acinos prostáticos con alto riesgo de bacteriemia o absceso prostático.",
+    "epidemiologia_clave": "Representa ~5–10% de todas las prostatitis; ~2–5% tras biopsia prostática transrectal (alto riesgo de E. coli resistente a quinolonas -> usar Ceftriaxona/Meropenem IV empírico!).",
+    "factores_de_riesgo": [
+      "Biopsia prostática transrectal o instrumentación uretral reciente",
+      "Hiperplasia prostática benigna / retención urinaria / sonda vesical",
+      "ITU o epididimitis previa",
+      "Diabetes mellitus / inmunosupresión (riesgo de absceso prostático)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "NUNCA hacer masaje prostático en prostatitis aguda -> riesgo grave de precipitar bacteriemia y shock séptico!",
+      "NUNCA tratar una prostatitis aguda con Nitrofurantoína ni Fosfomicina (no penetran el tejido prostático!) ni con cursos cortos de 3–5 días: requiere 14–28 días de antibiótico con buena penetración prostática!",
+      "Si la fiebre NO cede a las 48–72 h de antibiótico adecuado -> realizar TC pélvica o ecografía transrectal para descartar ABSCESO PROSTÁTICO!"
+    ],
+    "trampas_diagnosticas": [
+      "Tratar a un hombre febril con disuria como una simple 'cistitis' con Nitrofurantoína 5 días -> recaída, absceso prostático o sepsis.",
+      "Sondar repetida/traumáticamente una retención urinaria aguda en prostatitis severa sin antibiótico previo (si falla sondaje suave único -> cistostomía suprapúbica!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Pielonefritis aguda",
+      "Orquiepididimitis aguda",
+      "Absceso prostático",
+      "Prostatitis crónica / síndrome de dolor pélvico crónico"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "abp_acute_fever_chills_dysuria_perineal_pain",
+      "name": "Fiebre aguda con escalofríos + disuria severa, polaquiuria, chorro débil y dolor perineal/suprapúbico/sacral",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "236629009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "ap_sym",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "narrative_phrases_es": [
+        "hombre con fiebre escalofrios disuria y dolor perineal prostatitis aguda",
+        "prostatitis bacteriana aguda fiebre y retencion urinaria"
+      ],
+      "clinical_pearl": "En un hombre, fiebre + síntomas urinarios bajos es prostatitis aguda hasta demostrar lo contrario!"
+    },
+    {
+      "id": "abp_tender_boggy_warm_prostate_gentle_dre",
+      "name": "Próstata edematosa, caliente y marcadamente dolorosa al tacto rectal SUAVE (sin masaje!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000024",
+      "snomed_ct": "236629009",
+      "lr_pos": {
+        "low": 7.5,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "ap_dre",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "narrative_phrases_es": [
+        "prostata caliente dolorosa edematosa al tacto rectal prostatitis aguda",
+        "dolor prostatico exquisito fiebre"
+      ],
+      "clinical_pearl": "El tacto rectal debe ser ÚNICAMENTE suave para confirmar sensibilidad; JAMAIS masajear la próstata!"
+    },
+    {
+      "id": "abp_recent_prostate_biopsy_catheter_or_retention",
+      "name": "Antecedente de biopsia prostática transrectal, sondaje/instrumentación uretral o retención urinaria aguda concomitante",
+      "kind": "risk_factor",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000016",
+      "snomed_ct": "236629009",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "ap_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "narrative_phrases_es": [
+        "fiebre y disuria tras biopsia prostatica transrectal",
+        "prostatitis aguda con globo vesical"
+      ],
+      "clinical_pearl": "Post-biopsia prostática = altísima tasa de E. coli FQ-resistente/BLEE -> iniciar Ceftriaxona o Carbapenémico IV!"
+    },
+    {
+      "id": "abp_systemic_sepsis_or_sti_risk_under35",
+      "name": "Signos sistémicos (taquicardia, hipotensión, leucocitosis/PCR alta) o riesgo de ITS en menores de 35 años",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100806",
+      "snomed_ct": "236629009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "ap_sep",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "narrative_phrases_es": [
+        "sepsis urinaria por prostatitis aguda",
+        "prostatitis bacteriana en varon joven sospecha its"
+      ],
+      "clinical_pearl": "En <35 años sexualmente activos, cubrir N. gonorrhoeae (Ceftriaxona) + C. trachomatis (Doxiciclina)!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Prostatitis Bacteriana Aguda (JAMA 2025)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 42.0,
+      "ward": 48.0,
+      "emergency": 48.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "abp_stat_cultures_no_massage_and_prostate_penetrating_abx",
+      "label": "STAT Prostatitis Aguda (JAMA 2025): Urocultivo + Hemocultivos (si fiebre/sepsis) + NO masajear próstata + Ceftriaxona IV (si sepsis/post-biopsia) o Fluoroquinolona/TMP-SMX con penetración prostática (NO Nitrofurantoína!) — Evita bacteriemia iatrogénica, absceso prostático y recaída crónica.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "JAMA_PROSTATITIS_2025"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "abp_midstream_urine_culture_and_urinalysis_pyuria",
+      "name": "Urocultivo de Chorro Medio + Sedimento Urinario (Estándar de Oro — SIEMPRE antes de antibióticos!)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma piuria y aísla uropatógeno + antibiograma para completar 14–28 días de terapia oral dirigida.",
+      "expected_findings": "Piuria significativa y urocultivo positivo (E. coli, Klebsiella, Proteus, Pseudomonas).",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 38.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "630-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "ap_uc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATITIS_2025"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.91,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Urocultivo y piuria positivos en hombre febril con dolor prostático (Prostatitis Aguda confirmada)",
+          "phrases": [
+            "urocultivo positivo y piuria confirman prostatitis bacteriana aguda",
+            "e coli en urocultivo prostatitis aguda"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sedimento sin piuria y urocultivo negativo descartan prostatitis bacteriana aguda",
+          "phrases": [
+            "orina normal sin piuria descarta prostatitis bacteriana aguda"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abp_blood_cultures_and_crp_creatinine",
+      "name": "Hemocultivos x2 (si fiebre/sepsis/hospitalizado) + PCR/Hemograma/Creatinina (NO pedir PSA en fase aguda -> falsamente altísimo!)",
+      "category": "microbiology",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Detecta bacteriemia concurrente (~20%) y evalúa gravedad séptica.",
+      "expected_findings": "Hemocultivos positivos en bacteriemia; leucocitosis y PCR alta.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "ap_bc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATITIS_2025"
+      ]
+    },
+    {
+      "id": "abp_pelvic_ct_or_trus_if_persistent_fever_48_72h_abscess",
+      "name": "TC Pélvica con Contraste o Ecografía Transrectal (SOLO si fiebre persiste >48–72 h o diabetes/inmunosupresión — descartar Absceso Prostático)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Detecta absceso prostático que requiere drenaje transuretral/percutáneo además de antibióticos.",
+      "expected_findings": "Colección hipodensa intraprostática con realce en anillo si absceso; próstata edematosa difusa sin absceso.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "24865-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Borgert_JAMA_Prostatitis_2025",
+      "turnaround_hours": 4.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "ap_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATITIS_2025"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "jama_abp_criteria_2025",
+      "name": "Criterios JAMA 2025 de Prostatitis Bacteriana Aguda",
+      "source_guideline_ref": "JAMA_PROSTATITIS_2025",
+      "criteria_type": "additive_score",
+      "summary": "Fiebre/dolor perineal/LUTS agudos + próstata dolorosa al tacto suave + piuria/urocultivo positivo (sin masaje prostático).",
+      "items": [
+        {
+          "id": "ap_crit_clin",
+          "label": "Fiebre aguda + síntomas urinarios irritativos/obstructivos + dolor perineal o próstata caliente/dolorosa",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "ap_crit_mic",
+          "label": "Piuria y urocultivo/hemocultivo positivos para uropatógeno (descartando absceso si no responde en 72 h)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ACUTE_BACTERIAL_PROSTATITIS_CONFIRMED",
+          "label": "Criterios cumplidos para Prostatitis Bacteriana Aguda (JAMA 2025)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "ACUTE_BACTERIAL_PROSTATITIS_SUSPECTED",
+          "label": "Sospecha parcial de Prostatitis Bacteriana Aguda (JAMA 2025)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "ACUTE_BACTERIAL_PROSTATITIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Prostatitis Bacteriana Aguda (JAMA 2025)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin antibiótico penetrante prostático (14–28 d) evoluciona a bacteriemia/sepsis, retención urinaria aguda, absceso prostático o prostatitis bacteriana crónica.",
+    "expected_course_treated": "Curación completa >90% con 14–28 días de antibiótico dirigido de alta penetración prostática.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 48–72",
+        "expected_markers": "Defervescencia y alivio de disuria; si sigue febril -> TC pélvica para descartar absceso prostático y revisar antibiograma!",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 2–4 (Fin de curso)",
+        "expected_markers": "Curación completa tras 14–28 días; esperar ≥4–6 semanas tras curación si se requiere medir PSA!",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Prostatitis Bacteriana Aguda (JAMA 2025)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Shock séptico / bacteriemia (especialmente si se hizo masaje prostático!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Shock séptico / bacteriemia (especialmente si se hizo masaje prostático!)"
+      },
+      {
+        "name": "Absceso prostático",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Absceso prostático"
+      },
+      {
+        "name": "Retención urinaria aguda y prostatitis bacteriana crónica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Retención urinaria aguda y prostatitis bacteriana crónica"
+      }
+    ],
+    "prognosis": "Curación completa >90% con 14–28 días de antibiótico dirigido de alta penetración prostática.",
+    "escalation_or_hospitalization_criteria": [
+      "Completar 14–28 días de terapia oral dirigida; estudio urológico (flujometría/PSA diferido ≥6 sem) tras resolución."
+    ],
+    "follow_up_and_monitoring": "Completar 14–28 días de terapia oral dirigida; estudio urológico (flujometría/PSA diferido ≥6 sem) tras resolución."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "abp_1l_ceftriaxone_to_fq_or_tmpsmx_jama2025",
+      "scenario_label": "Ceftriaxona IV (Hospital) -> Levofloxacino / Ciprofloxacino o TMP-SMX 14–28 d (JAMA 2025)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Prostatitis Bacteriana Aguda (JAMA 2025)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "abp_1l_ceftriaxone_to_levofloxacin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Hospital/Febril (JAMA 2025): Ceftriaxona 1–2 g IV c/24 h (Meropenem si post-biopsia/BLEE!) -> paso oral según antibiograma a Levofloxacino 500 mg/d (o Ciprofloxacino 500 mg c/12 h / TMP-SMX) hasta 14–28 días",
+          "selection_criteria": "Indicación según guía JAMA_PROSTATITIS_2025.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_PROSTATITIS_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Hospital/Febril (JAMA 2025): Ceftriaxona 1–2 g IV c/24 h (Meropenem si post-biopsia/BLEE!) -> paso oral según antibiograma a Levofloxacino 500 mg/d (o Ciprofloxacino 500 mg c/12 h / TMP-SMX) hasta 14–28 días"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV (1L empírica hospitalaria antes de paso a vía oral)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación IV",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1–2 g IV cada 24 h (si post-biopsia o shock séptico -> escalar a Meropenem!)",
+                "maintenance_dose": "Mantener hasta afebril 24–48 h y antibiograma -> paso a vía oral penetrante",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "Hasta afebril -> paso oral"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Excelente perfil de seguridad",
+                  "pregnancy_lactation": "No aplica (varones)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica",
+                  "Urocultivo/hemocultivo",
+                  "Residuo vesical"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Prostatitis aguda empírica IV",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Levofloxacino VO (alta penetración prostática — paso oral dirigido por 14–28 d)",
+              "inn_en": "levofloxacin",
+              "drug_class": "Fluoroquinolona penetración prostática",
+              "rxcui": "82122",
+              "atc": [
+                "J01MA12"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO cada 24 horas hasta completar 14–28 días (si sensible en urocultivo!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 h x 14–28 d",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "14–28 días totales"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si CrCl <50 mL/min",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar tendinopatía, QTc y delirium en >65 años (alternativa: TMP-SMX!)",
+                  "pregnancy_lactation": "No aplica"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Sensibilidad urocultivo",
+                  "QTc",
+                  "Síntomas tendinosos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "levofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 500,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Prostatitis bacteriana aguda oral",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "abp_2l_tamsulosin_plus_tmpsmx",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Alternativa Oral Dirigida (si resistencia/alergia FQ): TMP-SMX DS 160/800 mg c/12 h x 14–28 d + Tamsulosina 0.4 mg/d si LUTS obstructivos",
+          "selection_criteria": "Indicación según guía JAMA_PROSTATITIS_2025.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_PROSTATITIS_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa Oral Dirigida (si resistencia/alergia FQ): TMP-SMX DS 160/800 mg c/12 h x 14–28 d + Tamsulosina 0.4 mg/d si LUTS obstructivos"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tamsulosina VO (adyuvante para aliviar síntomas obstructivos y facilitar vaciado)",
+              "inn_en": "tamsulosin",
+              "drug_class": "Bloqueador alfa-1A uroselectivo",
+              "rxcui": "77492",
+              "atc": [
+                "G04CA02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.4 mg VO cada 24 h tras la cena",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 30,
+                  "label": "Mientras persistan LUTS"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Precaución hepatopatía grave",
+                  "elderly_frail": "Vigilar hipotensión ortostática",
+                  "pregnancy_lactation": "No aplica"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Flujo miccional",
+                  "TA ortostática"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.4,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Prostatitis aguda LUTS obstructivos",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PROSTATITIS_NITROFURANTOIN_CALCIUM_CHELATION_AND_QT_DRUGS",
+      "severity": "HIGH_RISK",
+      "trigger_drug_ids": [
+        "calcium_carbonate",
+        "amiodarone",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "J01XE",
+        "J01XX01",
+        "A12AA"
+      ],
+      "message": "PROSTATITIS BACTERIANA AGUDA (JAMA 2025): Nitrofurantoína y Fosfomicina NO penetran parénquima prostático (fallo terapéutico!); separar Carbonato de Calcio ≥2–4 h de Levofloxacino/Ciprofloxacino (quelación bloquea absorción!) y vigilar prolongación QTc con Amiodarona u Ondansetrón!",
+      "guideline_ref": "JAMA_PROSTATITIS_2025",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JAMA_PROSTATITIS_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "40788632",
+      "note": "Borgert_JAMA_Prostatitis_2025"
+    },
+    {
+      "type": "ICD11",
+      "id": "GA91.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "3a237f9d1498a797",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}
