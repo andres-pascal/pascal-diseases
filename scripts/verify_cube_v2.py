@@ -6389,6 +6389,61 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and noso_cov.get("p1_verified", 0) >= 24
           and mf_v3["compression_ratio"] < 0.40)
 
+    # A91: Ola 4A — Medicina Interna Gral (>=55% P0+P1, opens Cap. 24) + Psiquiatría (>=50% P0+P1) (108 -> 121 L4)
+    sc_by_id = {s["specialty_id"]: s for s in mf_v3.get("specialty_catalog", [])}
+    ex_cat = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"cat_stupor_mutism_staring_posturing_waxy_flexibility": "present", "cat_malignant_autonomic_instability_rigidity_ck_high": "present"},
+        concept_tests={"bush_francis_catatonia_screening_score": 7.0},
+        baseline_drug_ids=["quetiapine"],
+    )
+    cat_row = next(h for h in ex_cat["active_hypotheses"] if h["disease_id"] == "catatonia_acute")
+    ex_suic = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"suic_active_ideation_intent_plan_or_recent_attempt": "present", "suic_lethal_means_access_and_prior_attempt": "present"},
+        concept_tests={"cssrs_suicidality_severity_score": 5.0},
+    )
+    suic_row = next(h for h in ex_suic["active_hypotheses"] if h["disease_id"] == "suicide_crisis_acute_assessment")
+    ex_bzdw = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"bzdw_abrupt_cessation_chronic_benzodiazepine": "present", "bzdw_withdrawal_seizures_delirium_perceptual_distortions": "present"},
+        concept_tests={"ciwa_b_benzodiazepine_withdrawal_score": 52.0},
+        baseline_drug_ids=["phenytoin"],
+    )
+    bzdw_row = next(h for h in ex_bzdw["active_hypotheses"] if h["disease_id"] == "benzodiazepine_withdrawal")
+    ex_oud = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"oud_withdrawal_mydriasis_piloerection_rhinorrhea_diarrhea": "present", "oud_compulsive_use_craving_loss_of_control_tolerance": "present"},
+        concept_tests={"cows_clinical_opiate_withdrawal_scale": 16.0},
+        baseline_drug_ids=["amiodarone", "rifampin"],
+    )
+    oud_row = next(h for h in ex_oud["active_hypotheses"] if h["disease_id"] == "opioid_use_disorder_withdrawal")
+    ex_poly = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"poly_ge_5_chronic_meds_and_beers_pim": "present", "poly_anticholinergic_sedative_burden_confusion_dry_mouth": "present"},
+        concept_tests={"chronic_medication_count_polypharmacy": 11.0, "beers_stopp_concomitant_interaction_audit": "positive"},
+        baseline_drug_ids=["ibuprofen", "paroxetine", "omeprazole"],
+    )
+    poly_row = next(h for h in ex_poly["active_hypotheses"] if h["disease_id"] == "polypharmacy_deprescribing")
+    check("A91", f"Ola 4A Med.Interna>=55% & Psiquiatría>=50% (v4.1): {len(ds)} (>=121) L4, {len(v_run)} (>=363) vignettes, Cap.24 live, Catatonia BFCRS 7/no-AP, Suicide C-SSRS 5 1:1, BZD-W CIWA-B 52, OUD COWS 16 & Polypharmacy Beers",
+          len(ds) >= 121
+          and len(v_run) >= 363
+          and "24" in mf_v3["chapters"]
+          and sc_by_id["medicina_interna_gral"]["p0_p1_coverage_pct"] >= 55.0
+          and sc_by_id["psiquiatria"]["p0_p1_coverage_pct"] >= 50.0
+          and cat_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "catatonia_stat_lorazepam_challenge_stop_antipsychotics_dvt_prophylaxis" for sa in ex_cat["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_CATATONIA_ANTIPSYCHOTICS_PRECIPITATE_MALIGNANT_NMS_CONTRAINDICATED" for a in cat_row["rx_coupling"]["alerts"])
+          and suic_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "suicide_stat_1to1_safe_room_lethal_means_and_tox_screen" for sa in ex_suic["mandatory_stat_actions"])
+          and bzdw_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "bzdw_stat_iv_diazepam_lorazepam_and_never_flumazenil" for sa in ex_bzdw["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_BZDW_PHENYTOIN_ANTIPSYCHOTICS_LOWER_SEIZURE_THRESHOLD_AVOID" for a in bzdw_row["rx_coupling"]["alerts"])
+          and oud_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_OUD_QT_AND_CYP_INDUCER_METHADONE_BZD_CAUTION" for a in oud_row["rx_coupling"]["alerts"])
+          and poly_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_POLY_BEERS_HIGH_RISK_NSAID_ANTICHOLINERGIC_OPIOID_AVOID" for a in poly_row["rx_coupling"]["alerts"]))
+
     return passed, total
 
 

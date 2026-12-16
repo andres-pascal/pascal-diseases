@@ -1,0 +1,805 @@
+{
+  "id": "acute_agitation_behavioral_emergency",
+  "name_es": "Agitación Psicomotriz Aguda en Urgencias (AAEP Project BETA)",
+  "name_en": "Acute Agitation & Behavioral Emergency (AAEP Project BETA)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "MB24.F",
+      "title_es": "Agitación psicomotriz aguda / Emergencia conductual",
+      "title_en": "Acute psychomotor agitation / Behavioral emergency",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1946365956"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R45.1"
+      ],
+      "snomed_ct": [
+        "24199005"
+      ],
+      "mondo": [
+        "MONDO:0024603"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011595"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Agitación psicomotriz",
+      "Emergencia conductual",
+      "Paciente agitado en urgencias",
+      "Project BETA"
+    ],
+    "synonyms_en": [
+      "Acute agitation",
+      "Behavioral emergency",
+      "Project BETA"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Urgencias",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Psiquiátrico / Emergencia Conductual"
+    ],
+    "etiology_category": "psychiatric",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia conductual caracterizada por hiperactividad motora, hostilidad verbal o riesgo inminente de agresión física a sí mismo o al personal (Consenso AAEP **Project BETA** — Wilson et al.). **PRINCIPIO #1 SALVAVIDAS:** ¡**DESCARTAR CAUSAS MÉDICAS REVERSIBLES ANTES DE ETIQUETAR COMO PSIQUIÁTRICA** (hipoglucemia, hipoxemia, sepsis, delirium, TCE, intoxicación simpaticomimética o abstinencia alcohólica/BZD)! **ESCALERA TERAPÉUTICA PROJECT BETA:** 1) **Desescalada verbal no coercitiva** + ofrecer medicación **ORAL** voluntaria primero (Risperidona/Olanzapina ODT o Lorazepam VO — evita trauma y sujeciones!); 2) Si agitación violenta con peligro inminente sin cooperación -> farmacoterapia IM dirigida por etiología: **Psicosis primaria** -> **Olanzapina IM 10 mg** (o Haloperidol 5 mg + Lorazepam 2 mg IM); **Intoxicación por estimulantes / Abstinencia alcohol-BZD** -> **Benzodiacepina (Lorazepam/Midazolam IM)** (NO antipsicóticos solos!); **Delirium** -> dosis bajas de Haloperidol tras vigilar QTc (NO BZD!). **REGLA MORTAL DE SEGURIDAD FARMACOLÓGICA (CAJA NEGRA):** **¡JAMÁS COMBINAR OLANZAPINA IM + BENZODIACEPINA PARENTERAL (Lorazepam/Midazolam IM/IV) EN LA MISMA HORA!** (riesgo documentado de bradicardia extrema, hipotensión y paro cardiorrespiratorio fatal!) y vigilar **QTc** antes de Haloperidol/Droperidol!",
+    "fisiopatologia_esencial": "Hiperactivación aguda catecolaminérgica/dopaminérgica o pérdida de inhibición prefrontal secundaria a hipoxia/hipoglucemia, intoxicación/abstinencia, delirium o psicosis aguda.",
+    "epidemiologia_clave": "Representa ~1.5–2% de todas las consultas en servicios de urgencias; la desescalada verbal temprana evita >50% de contenciones físicas.",
+    "factores_de_riesgo": [
+      "Intoxicación por estimulantes (cocaína/anfetaminas), alcohol o abstinencia",
+      "Psicosis aguda descompensada, manía, delirium médico, hipoglucemia o traumatismo craneoencefálico"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "AAEP Project BETA: La meta de la sedación de urgencia es CALMAR SIN DORMIR PROFUNDAMENTE (RASS 0 a -1), permitiendo la entrevista clínica y manteniendo segura la vía aérea!",
+      "¡REGLA DE ORO OLANZAPINA IM: esperar al menos 1–2 horas entre Olanzapina IM y cualquier Benzodiacepina parenteral (y evitar Olanzapina IM en pacientes intoxicados con alcohol!) por riesgo de colapso cardiorrespiratorio!",
+      "Medir glucemia capilar y SpO2 en cuanto sea seguro acercarse: una hipoglucemia severa (35 mg/dL) o hipoxemia simulan perfectamente psicosis violenta!"
+    ],
+    "trampas_diagnosticas": [
+      "Combinar Olanzapina 10 mg IM + Lorazepam 2 mg IM simultáneamente -> apnea, hipotensión severa y muerte súbita!",
+      "Usar contención física en decúbito prono (compresión torácica -> asfixia posicional fatal!) o administrar Haloperidol en abstinencia alcohólica/cocaína con QTc largo!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "delirium_acute_confusional",
+        "icd11_code": "6D70",
+        "name_es": "Delirium Médico Agudo",
+        "distinguishing_clue": "Edad >45 sin historia psiquiátrica previa, signos vitales alterados o inatención fluctuante -> causa médica!"
+      },
+      {
+        "disease_id": "severe_hypoglycemia",
+        "icd11_code": "5A21",
+        "name_es": "Hipoglucemia Severa",
+        "distinguishing_clue": "Glucemia capilar STAT descarta causa inmediatamente reversible en 10 segundos!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "agit_severe_motor_restlessness_verbal_threat_violence_risk",
+      "name": "Agitación psicomotriz aguda intensa: inquietud motora marcada, gritos/amenazas verbales o riesgo inminente de agresión física (BARS >=6 / RASS >=+2)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000713",
+      "snomed_ct": "24199005",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 40.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "agit_mot",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "narrative_phrases_es": [
+        "agitacion psicomotriz aguda",
+        "emergencia conductual violenta",
+        "paciente agitado con riesgo de agresion"
+      ],
+      "clinical_pearl": "Activa protocolo seguro de desescalada verbal, despeje de peligros y farmacoterapia dirigida."
+    },
+    {
+      "id": "agit_medical_red_flags_new_onset_gt_45_abnormal_vitals",
+      "name": "Banderas rojas de etiología MÉDICA orgánica: primer episodio >45 años, signos vitales anormales (fiebre/hipoxemia/taquicardia), trauma cefálico o focalidad neurológica",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "24199005",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "agit_med",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "narrative_phrases_es": [
+        "agitacion con signos vitales alterados y fiebre"
+      ],
+      "clinical_pearl": "Obliga a glucemia capilar, SpO2 y estudio médico urgente antes de atribuir a psiquiatría!"
+    },
+    {
+      "id": "agit_psychosis_mania_or_stimulant_intoxication_context",
+      "name": "Contexto etiológico orientador: psicosis/esquizofrenia, manía bipolar, intoxicación aguda por cocaína/anfetaminas/alcohol o abstinencia",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000709",
+      "snomed_ct": "24199005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "agit_ctx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "narrative_phrases_es": [
+        "agitacion por psicosis aguda",
+        "agitacion por cocaina o estimulantes"
+      ],
+      "clinical_pearl": "Dicta el fármaco correcto: antipsicótico en psicosis vs benzodiacepina en estimulantes/abstinencia!"
+    },
+    {
+      "id": "agit_unresponsive_to_verbal_deescalation",
+      "name": "Falla de desescalada verbal estructurada y rechazo de medicación oral voluntaria con escalada conductual",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000713",
+      "snomed_ct": "24199005",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "agit_esc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "narrative_phrases_es": [
+        "no responde a desescalada verbal urgencias"
+      ],
+      "clinical_pearl": "Indicación de tranquilización rápida parenteral (evitando SIEMPRE Olanzapina IM + BZD!)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Project BETA: Desescalada verbal + despeje médico rápido (glucemia/SpO2) y sedación segura dirigida (meta calma, no coma!) sin retraso ante violencia inminente."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 88.0,
+      "icu": 92.0,
+      "ward": 82.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.5,
+      "icu": 2.8,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "agit_severe_motor_restlessness_verbal_threat_violence_risk",
+      "agit_unresponsive_to_verbal_deescalation",
+      "agit_medical_red_flags_new_onset_gt_45_abnormal_vitals"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "agitation_stat_verbal_deescalation_glucose_spo2_and_safe_im_rule",
+      "name": "Protocolo STAT Agitación (Project BETA): 1) Seguridad entorno + Desescalada verbal -> 2) Glucemia capilar + SpO2/Vitales (descartar hipoglucemia/hipoxia!) -> 3) Oral primero -> si IM: Olanzapina IM SOLA O Haloperidol+Lorazepam (¡NUNCA Olanzapina IM + BZD!)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "agit_severe_motor_restlessness_verbal_threat_violence_risk",
+        "agit_unresponsive_to_verbal_deescalation",
+        "agit_medical_red_flags_new_onset_gt_45_abnormal_vitals"
+      ],
+      "reason_es": "Project BETA: evita violencia, hipoglucemia no detectada y paro cardiorrespiratorio por combinación prohibida Olanzapina IM + BZD!",
+      "turnaround_hours": 0.1,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bars_behavioral_activity_rating_scale",
+      "name": "Escala BARS de Actividad Conductual (1–7: 4 normal; 5 signos evidentes de agitación -> verbal/oral; 6–7 VIOLENCIA/AGITACIÓN SEVERA -> intervención inmediata!)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estandariza la gravedad de la agitación y evalúa respuesta a los 15–30 min buscando BARS 3–4 (calmado, no comatoso).",
+      "expected_findings": "BARS 6–7 confirma emergencia conductual grave.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "bars_1_to_4_calm",
+          "label": "BARS 1–4 (Normal o sedado — sin agitación aguda)",
+          "numeric_min": 1.0,
+          "numeric_max": 5.0,
+          "sslr": {
+            "low": 0.02,
+            "high": 0.1
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.85
+        },
+        {
+          "stratum_id": "bars_5_moderate_verbal_oral",
+          "label": "BARS 5 (Agitación moderada — Desescalada verbal + Medicación ORAL voluntaria!)",
+          "numeric_min": 5.0,
+          "numeric_max": 6.0,
+          "sslr": {
+            "low": 2.5,
+            "high": 7.5
+          },
+          "p_given_disease": 0.41,
+          "p_given_no_disease": 0.11
+        },
+        {
+          "stratum_id": "bars_6_to_7_severe_im",
+          "label": "BARS 6–7 (Agitación Grave / Violencia — Tranquilización segura inmediata!)",
+          "numeric_min": 6.0,
+          "numeric_max": 8.0,
+          "sslr": {
+            "low": 8.0,
+            "high": 25.0
+          },
+          "p_given_disease": 0.55,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "72108-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "turnaround_hours": 0.05,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "agit_bars",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAEP_PROJECT_BETA_2012"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Escala BARS",
+          "unit": " /7",
+          "prefix_re": "(?:escala\\s+bars|bars)\\s+(?:de\\s+)?",
+          "min": 1,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "id": "agitation_point_of_care_glucose_spo2_and_ecg_qtc",
+      "name": "Glucemia Capilar STAT + Oximetría SpO2 + Signos Vitales + ECG (QTc basal antes de antipsicóticos parenterales)",
+      "category": "bedside_exam",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluye hipoglucemia/hipoxemia tratables en segundos y previene Torsades por Haloperidol/Droperidol.",
+      "expected_findings": "Sin hipoglucemia ni hipoxemia y QTc <500 ms.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2339-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "turnaround_hours": 0.1,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "agit_poc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAEP_PROJECT_BETA_2012"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms"
+      ]
+    },
+    {
+      "id": "agitation_focused_medical_tox_workup",
+      "name": "Panel Médico Dirigido (solo si signos vitales anormales, >45 a de novo o sospecha toxíndrome: electrolitos, tóxicos, TC craneal)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Diferencia psicosis primaria de delirium tóxico-metabólico o hemorragia intracraneal.",
+      "expected_findings": "Sin causa orgánica aguda no tratada.",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 3.5
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "loinc_code": "24323-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Wilson_WestJEM_BETA_2012",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "agit_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAEP_PROJECT_BETA_2012"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "project_beta_agitation_criteria",
+      "name": "Algoritmo AAEP Project BETA de Agitación Aguda",
+      "source_guideline_ref": "AAEP_PROJECT_BETA_2012",
+      "criteria_type": "additive_score",
+      "summary": "BARS >=5–7 + Despeje médico rápido -> Desescalada verbal + Oral 1.ª línea -> IM dirigido por etiología (NUNCA Olanzapina IM + BZD!).",
+      "items": [
+        {
+          "id": "ag_c_bars",
+          "label": "Agitación severa confirmada (BARS 5–7 / riesgo violencia) (+2 pts)",
+          "group": "ag",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "bars_behavioral_activity_rating_scale",
+                  "values": [
+                    "bars_5_moderate_verbal_oral",
+                    "bars_6_to_7_severe_im"
+                  ]
+                },
+                {
+                  "op": "finding",
+                  "id": "agit_severe_motor_restlessness_verbal_threat_violence_risk",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "bars_behavioral_activity_rating_scale",
+              "values": [
+                "bars_1_to_4_calm"
+              ]
+            }
+          }
+        },
+        {
+          "id": "ag_c_esc",
+          "label": "Falla de desescalada verbal o banderas médicas activas (+2 pts)",
+          "group": "ag",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "agit_unresponsive_to_verbal_deescalation",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "agit_medical_red_flags_new_onset_gt_45_abnormal_vitals",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "agit_unresponsive_to_verbal_deescalation",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "AGITATION_EMERGENCY_IM_SAFE",
+          "label": "Emergencia Conductual Grave (4 pts) — Glucemia/SpO2 + Tranquilización Segura Dirigida (NUNCA Olanzapina IM + BZD!)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Intervención farmacológica segura y monitoreo de vía aérea/signos vitales."
+        },
+        {
+          "classification": "AGITATION_VERBAL_ORAL_1L",
+          "label": "Agitación Moderada (2–3 pts) — Desescalada Verbal + Ofrecer Oral (Olanzapina/Risperidona ODT o Lorazepam VO)",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evitar sujeción física si colabora con vía oral."
+        },
+        {
+          "classification": "AGITATION_UNLIKELY",
+          "label": "Sin emergencia conductual (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluación clínica habitual."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Lesiones al paciente o personal, rabdomiólisis/acidosis láctica por lucha física extrema y eventos adversos evitables por sujeción.",
+    "expected_course_treated": "Calma segura (BARS 3–4) en 15–30 min permitiendo evaluación médica y psiquiátrica completa.",
+    "response_milestones": [
+      {
+        "timeframe": "15–30 minutos",
+        "expected_markers": "Descenso a BARS 3–4 (calmado, respirando bien, SpO2 >=95%), signos vitales estables.",
+        "action_if_no_response": "Re-evaluar causa médica oculta y segunda dosis segura respetando regla anti-Olanzapina+BZD!"
+      },
+      {
+        "timeframe": "2–4 horas",
+        "expected_markers": "Evaluación diagnóstica completa de la patología de base y definición de destino (ingreso vs alta segura).",
+        "action_if_no_response": "Descartar intoxicación severa, encefalitis o estado postictal."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Agitación por psicosis primaria (antipsicótico)",
+      "Agitación por estimulantes/abstinencia (benzodiacepina)",
+      "Agitación por delirium médico (tratar causa + evitar BZD!)"
+    ],
+    "complications": [
+      {
+        "name": "Paro cardiorrespiratorio por combinación prohibida Olanzapina IM + Benzodiacepina parenteral",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "¡Separar mínimo 1–2 horas o elegir Haloperidol + Lorazepam IM en su lugar!"
+      },
+      {
+        "name": "Prolongación del QTc / Torsades de Pointes por Haloperidol en pacientes con otros fármacos QT",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Revisar medicación concomitante QT en Concomitant Pascal y realizar ECG!"
+      }
+    ],
+    "prognosis": "Excelente resolución aguda con protocolos de desescalada y selección farmacológica segura.",
+    "escalation_or_hospitalization_criteria": [
+      "Saturación <92%, inestabilidad vital, delirio agitado con hipertermia (>39 °C) o riesgo suicida/homicida -> UCI/ingreso"
+    ],
+    "follow_up_and_monitoring": "Oximetría, FR, PA, nivel de sedación (BARS) cada 15 min tras sedación parenteral y ECG QTc."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "agitation_project_beta_olanzapine_or_haloperidol_lorazepam",
+      "scenario_label": "Agitación Aguda — Olanzapina ODT/IM (SOLA!) o Haloperidol + Lorazepam (AAEP Project BETA)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con agitación psicomotriz aguda tras descartar hipoglucemia/hipoxia",
+      "default_horizon_days": 1,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "agit_1L_olanzapine_odt_or_im_alone",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Psicosis Aguda (Project BETA): Olanzapina 5–10 mg VO/ODT (o 10 mg IM si rechaza VO — ¡PROHIBIDO combinar Olanzapina IM con Benzodiacepinas ni alcohol!)",
+          "selection_criteria": "Rápida acción calmante con mínimo riesgo de distonía aguda y bajo impacto en QTc (NUNCA co-administrar con BZD parenteral!).",
+          "non_pharmacological_measures": [
+            "Desescalada verbal en espacio tranquilo con distancia de seguridad, sin confrontación y evitando contención en prono"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAEP_PROJECT_BETA_2012",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Ofrecer oral primero (antipsicótico atípico ODT); si IM, Olanzapina IM sola (separada >=1–2 h de BZD!)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Olanzapina ODT / IM (SOLA — ¡NO mezclar IM con Benzodiacepinas!)",
+              "inn_en": "olanzapine",
+              "drug_class": "Antipsicótico atípico de acción rápida",
+              "rxcui": "61381",
+              "atc": [
+                "N05AH03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg VO/ODT o IM dosis única (2.5–5 mg en ancianos!)",
+                "maintenance_dose": "Reevaluar a los 30–60 min; no exceder 20–30 mg/24 h",
+                "route": "im",
+                "frequency_label": "Dosis aguda puntual",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Episodio agudo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Usar 2.5–5 mg (riesgo ortostatismo/caídas!).",
+                  "pregnancy_lactation": "Evaluar urgencia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2, PA, BARS c/15 min — confirmar CERO BZD simultánea!"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "agit_1L_olanzapine",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "agit_2L_haloperidol_plus_lorazepam_or_bzd_for_stimulants",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Agitación Indiferenciada o Intoxicación Estimulantes: Lorazepam 2 mg IM/VO (solo en estimulantes/abstinencia) O Haloperidol 5 mg + Lorazepam 2 mg IM (verificar QTc!)",
+          "selection_criteria": "Haloperidol + Lorazepam IM es segura y clásica en agitación grave indiferenciada; en intoxicación por cocaína/estimulantes o abstinencia usar Benzodiacepina SOLA!",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAEP_PROJECT_BETA_2012",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Benzodiacepinas son 1.ª línea en intoxicación por estimulantes/abstinencia; Haloperidol + Lorazepam IM opción clásica segura si QTc normal."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IM/VO (Elección en estimulantes/abstinencia o combinado con Haloperidol)",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina ansiolítica parenteral",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "2 mg IM/VO dosis única (¡NUNCA junto con Olanzapina IM!)",
+                "maintenance_dose": "Repetir si persiste agitación a los 30–60 min vigilando FR/SpO2",
+                "route": "im",
+                "frequency_label": "Dosis aguda puntual",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Episodio agudo"
+                },
+                "adjustments": {
+                  "renal": "Seguro.",
+                  "hepatic": "Seguro.",
+                  "elderly_frail": "Usar 0.5–1 mg (evitar en delirium!).",
+                  "pregnancy_lactation": "Evaluar urgencia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FR, SpO2, BARS"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "agit_2L_lorazepam",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Haloperidol IM (Combinado con Lorazepam en agitación psicótica — vigilar QTc!)",
+              "inn_en": "haloperidol",
+              "drug_class": "Antipsicótico típico de alta potencia",
+              "rxcui": "5093",
+              "atc": [
+                "N05AD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "5 mg IM (2.5 mg ancianos) si QTc <500 ms",
+                "maintenance_dose": "Dosis puntual de rescate agudo",
+                "route": "im",
+                "frequency_label": "Dosis puntual",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Episodio agudo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Dosis baja 0.5–1 mg.",
+                  "pregnancy_lactation": "Evaluar urgencia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG QTc, signos extrapiramidales/distonía"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "agit_2L_haloperidol",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.045
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AGIT_QT_PROLONGING_DRUGS_HALOPERIDOL_TORSADES_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "ondansetron",
+        "levofloxacin",
+        "clarithromycin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "A04AA01",
+        "J01MA12",
+        "J01FA09"
+      ],
+      "trigger_rx_tags": [
+        "QT_PROLONGING"
+      ],
+      "message": "ALERTA PASCAL-Rx en Agitación Aguda (Project BETA): Amiodarona, Ondansetrón, Levofloxacino y Claritromicina prolongan el QTc -> evitar Haloperidol/Droperidol (riesgo de Torsades de Pointes) y recordar: ¡JAMÁS combinar Olanzapina IM + Benzodiacepina parenteral!",
+      "guideline_ref": "AAEP_PROJECT_BETA_2012"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AAEP_PROJECT_BETA_2012"
+    },
+    {
+      "type": "PMID",
+      "id": "22461918",
+      "note": "Wilson et al. AAEP Project BETA Psychopharmacology of Agitation (WestJEM 2012)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MB24.F"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "8d813046894db29a",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

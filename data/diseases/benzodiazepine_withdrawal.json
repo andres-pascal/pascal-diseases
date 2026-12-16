@@ -1,0 +1,742 @@
+{
+  "id": "benzodiazepine_withdrawal",
+  "name_es": "Síndrome de Abstinencia de Benzodiacepinas (NEJM / ASAM)",
+  "name_en": "Benzodiazepine Withdrawal Syndrome (NEJM / ASAM)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "6C44.4",
+      "title_es": "Abstinencia de sedantes, hipnóticos o ansiolíticos",
+      "title_en": "Sedative, hypnotic or anxiolytic withdrawal",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1152091451"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F13.3"
+      ],
+      "snomed_ct": [
+        "191480000"
+      ],
+      "mondo": [
+        "MONDO:0005166"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D019970"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Abstinencia de benzodiacepinas",
+      "Abstinencia de clonazepam/alprazolam",
+      "Síndrome de discontinuación BZD"
+    ],
+    "synonyms_en": [
+      "Benzodiazepine withdrawal",
+      "Sedative hypnotic withdrawal"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Toxicología",
+      "Urgencias",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Neurológico / Psiquiátrico"
+    ],
+    "etiology_category": "toxic_drug",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neuropsiquiátrica potencialmente **MORTAL** desencadenada por suspensión brusca o reducción rápida de benzodiacepinas de uso crónico (alprazolam, clonazepam, lorazepam, diazepam — inicio en 1–4 días en vida media corta y 4–10 días en vida media larga; Revisión NEJM — Soyka 2017). Fisiopatología idéntica al Delirium Tremens (pérdida súbita de tono GABA-A + hiperexcitabilidad glutamatérgica NMDA): ansiedad extrema, insomnio, temblor, diaforesis, taquicardia/hipertensión, hipersensibilidad sensorial/perceptiva y complicaciones letales: **CONVULSIONES TÓNICO-CLÓNICAS / ESTATUS EPILÉPTICO Y DELIRIUM CON INESTABILIDAD AUTONÓMICA**! **TRATAMIENTO SALVAVIDAS STAT:** **REINSTAURACIÓN / SUSTITUCIÓN CON BENZODIACEPINA DE VIDA MEDIA LARGA (Diazepam IV/VO)** (o Lorazepam en cirrosis avanzada!) titulando hasta calmar hiperactividad autonómica, seguida de **DESCENSO GRADUAL LENTO** (10–25% cada 1–2 semanas ambulatorio; Fenobarbital IV en UCI si refractario!). **CONTRAINDICACIÓN MORTAL ABSOLUTA:** **¡JAMÁS ADMINISTRAR FLUMAZENIL!** (precipita estatus epiléptico refractario y arritmias letales!) y **EVITAR Fenitoína** (ineficaz en convulsiones por abstinencia GABAérgica!).",
+    "fisiopatologia_esencial": "Adaptación crónica con infrarregulación de receptores GABA-A -> al suspender abruptamente la benzodiacepina se desata hiperactividad glutamatérgica/noradrenérgica masiva -> temblor, hipertermia, psicosis, convulsiones y estatus epiléptico.",
+    "epidemiologia_clave": "Uno de los pocos síndromes de abstinencia (junto con alcohol y barbitúricos) directamente potencialmente mortales; riesgo máximo con alprazolam/lorazepam en dosis altas >4 semanas.",
+    "factores_de_riesgo": [
+      "Uso diario >4 semanas de benzodiacepinas (especialmente alprazolam/lorazepam de vida media corta o dosis altas)",
+      "Hospitalización aguda sin conciliación de BZD domiciliaria, pérdida de receta o suspensión abrupta"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Soyka NEJM 2017: El inicio de la abstinencia puede retrasarse hasta 5–10 días tras suspender Diazepam o Clonazepam (metabolitos activos de vida media larga!) -> preguntar SIEMPRE por suspensiones de las últimas 2 semanas!",
+      "Para estabilizar y descender, rotar a DIAZEPAM (vida media larga, niveles séricos estables sin picos de rebote) salvo cirrosis Child B/C donde se prefiere LORAZEPAM/OXAZEPAM!",
+      "Las convulsiones por abstinencia de BZD se tratan con BENZODIACEPINAS IV (o Fenobarbital IV en UCI si refractarias) — ¡la Fenitoína NO funciona!"
+    ],
+    "trampas_diagnosticas": [
+      "Administrar FLUMAZENIL a un paciente con uso crónico de benzodiacepinas -> desencadena estatus epiléptico refractario intratable y muerte!",
+      "Tratar la abstinencia de alprazolam con antipsicóticos (Haloperidol/Quetiapina) solos -> bajan el umbral convulsivo y precipitan convulsiones!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "alcohol_withdrawal_delirium_tremens",
+        "icd11_code": "6C40.4",
+        "name_es": "Abstinencia Alcohólica / Delirium Tremens",
+        "distinguishing_clue": "Clínica casi idéntica (y frecuentemente coexisten!) — en alcohol añadir SIEMPRE Tiamina IV STAT!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "bzdw_abrupt_cessation_chronic_benzodiazepine",
+      "name": "Suspensión abrupta o reducción rápida reciente (1–10 días) de benzodiacepinas de uso crónico diario (alprazolam, clonazepam, lorazepam, diazepam)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000739",
+      "snomed_ct": "191480000",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "bzdw_hx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "narrative_phrases_es": [
+        "abstinencia de benzodiacepinas",
+        "suspendio clonazepam bruscamente",
+        "suspendio alprazolam de golpe"
+      ],
+      "clinical_pearl": "Interrogar SIEMPRE el tiempo transcurrido desde la última dosis (puede tardar hasta 10 días con vida media larga!)."
+    },
+    {
+      "id": "bzdw_autonomic_hyperactivity_tremor_tachycardia_diaphoresis",
+      "name": "Hiperactividad autonómica aguda: temblor fino/grueso, diaforesis, taquicardia, hipertensión, náuseas, agitación intensa e insomnio severo",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001337",
+      "snomed_ct": "191480000",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "bzdw_auto",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "narrative_phrases_es": [
+        "temblor diaforesis y taquicardia tras suspender benzodiacepinas",
+        "ansiedad extrema y temblor abstinencia bzd"
+      ],
+      "clinical_pearl": "Correlaciona con el riesgo inmediato de progresión a convulsiones y delirium."
+    },
+    {
+      "id": "bzdw_withdrawal_seizures_delirium_perceptual_distortions",
+      "name": "Banderas rojas críticas: crisis convulsivas tónico-clónicas, delirium/desorientación, alucinaciones visuales/táctiles o hipersensibilidad extrema a luz/sonidos",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "191480000",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "bzdw_sev",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "narrative_phrases_es": [
+        "convulsion por abstinencia de benzodiacepinas",
+        "delirium tras suspender clonazepam"
+      ],
+      "clinical_pearl": "Exige Diazepam/Lorazepam IV STAT y monitorización en UCI!"
+    },
+    {
+      "id": "bzdw_severe_rebound_anxiety_palpitations_paresthesias",
+      "name": "Ansiedad de rebote paralizante, palpitaciones, parestesias, tinnitus, despersonalización o espasmos musculares",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000739",
+      "snomed_ct": "191480000",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "bzdw_reb",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "narrative_phrases_es": [
+        "parestesias y despersonalizacion por abstinencia bzd"
+      ],
+      "clinical_pearl": "La hipersensibilidad perceptiva (luz, sonidos, sabor metálico) es muy característica de la abstinencia de BZD."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "NEJM 2017: Ante hiperactividad autonómica o convulsiones tras suspender BZD, administrar Benzodiacepina IV STAT inmediatamente sin esperar toxicología!"
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.8,
+      "icu": 3.2,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "bzdw_withdrawal_seizures_delirium_perceptual_distortions",
+      "bzdw_autonomic_hyperactivity_tremor_tachycardia_diaphoresis"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "bzdw_stat_iv_diazepam_lorazepam_and_never_flumazenil",
+      "name": "Protocolo STAT Abstinencia BZD (NEJM 2017): 1) Diazepam 10 mg IV (o Lorazepam 2–4 mg IV en cirrosis!) c/10–15 min hasta calmar agitación/convulsiones -> 2) ¡JAMÁS FLUMAZENIL! -> 3) Fenobarbital IV en UCI si refractaria!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "bzdw_withdrawal_seizures_delirium_perceptual_distortions",
+        "bzdw_autonomic_hyperactivity_tremor_tachycardia_diaphoresis"
+      ],
+      "reason_es": "Previene estatus epiléptico fatal, hipertermia maligna y colapso autonómico!",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ciwa_b_benzodiazepine_withdrawal_score",
+      "name": "Escala CIWA-B de Abstinencia de Benzodiacepinas (0–80 pts: >=21 moderada; >=41 grave con alto riesgo convulsivo/delirium!)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica la severidad de la abstinencia de benzodiacepinas y guía titulación sintomática.",
+      "expected_findings": "CIWA-B >=41 indica abstinencia grave que exige carga IV y monitorización estrecha.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "ciwab_lt_21_mild",
+          "label": "CIWA-B <21 puntos (Leve — iniciar equivalencia oral y taper gradual)",
+          "numeric_min": 0.0,
+          "numeric_max": 21.0,
+          "sslr": {
+            "low": 0.05,
+            "high": 0.2
+          },
+          "p_given_disease": 0.1,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "ciwab_21_to_40_moderate",
+          "label": "CIWA-B 21–40 puntos (Moderada — Diazepam oral/IV protocolizado)",
+          "numeric_min": 21.0,
+          "numeric_max": 41.0,
+          "sslr": {
+            "low": 2.0,
+            "high": 6.0
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "ciwab_ge_41_severe",
+          "label": "CIWA-B >=41 puntos (Grave / Riesgo Convulsivo — Diazepam/Lorazepam IV STAT + UCI!)",
+          "numeric_min": 41.0,
+          "numeric_max": 90.0,
+          "sslr": {
+            "low": 6.0,
+            "high": 20.0
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "72108-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bzdw_ciwa",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_BZD_WITHDRAWAL_2017"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Escala CIWA-B",
+          "unit": " pts",
+          "prefix_re": "(?:ciwa-b|ciwa\\s+b)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 80
+        }
+      ]
+    },
+    {
+      "id": "bzdw_medication_reconciliation_and_urine_tox_screen",
+      "name": "Conciliación Farmacológica (confirmar dosis/tiempo desde última BZD) + Glucemia/Electrolitos/Mg2+ y Toxicológico (descartar co-abstinencia alcohólica/opioide)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identifica dosis equivalente previa y excluye hipoglucemia, hiponatremia o co-intoxicación.",
+      "expected_findings": "Historial confirmado de uso crónico y suspensión reciente sin causa metabólica alternativa.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "3390-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bzdw_tox",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_BZD_WITHDRAWAL_2017"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l"
+      ]
+    },
+    {
+      "id": "bzdw_head_ct_if_first_seizure_or_head_trauma",
+      "name": "TC Craneal sin contraste (SOLO si primera convulsión, trauma cefálico, déficit focal o estado mental no responde a BZD)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Excluye hematoma subdural o lesión estructural oculta.",
+      "expected_findings": "Sin hemorragia ni lesión ocupante.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Soyka_NEJM_BZD_2017",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "bzdw_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_BZD_WITHDRAWAL_2017"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "dsm5_bzd_withdrawal_criteria",
+      "name": "Criterios Diagnósticos de Abstinencia de Benzodiacepinas (DSM-5-TR / CIE-11)",
+      "source_guideline_ref": "NEJM_BZD_WITHDRAWAL_2017",
+      "criteria_type": "additive_score",
+      "summary": "Suspensión de BZD crónica + Hiperactividad autonómica / CIWA-B >=21 / convulsiones -> Diazepam/Lorazepam IV STAT + Taper gradual.",
+      "items": [
+        {
+          "id": "bzdw_c_hx",
+          "label": "Cese o reducción reciente de BZD de uso prolongado (+2 pts)",
+          "group": "bzdw",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "bzdw_abrupt_cessation_chronic_benzodiazepine",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "bzdw_abrupt_cessation_chronic_benzodiazepine",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "bzdw_c_sx",
+          "label": "Hiperactividad autonómica, convulsiones/delirium o CIWA-B >=21 (+2 pts)",
+          "group": "bzdw",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "bzdw_autonomic_hyperactivity_tremor_tachycardia_diaphoresis",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "ciwa_b_benzodiazepine_withdrawal_score",
+                  "values": [
+                    "ciwab_21_to_40_moderate",
+                    "ciwab_ge_41_severe"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "ciwa_b_benzodiazepine_withdrawal_score",
+              "values": [
+                "ciwab_lt_21_mild"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BZD_WITHDRAWAL_CONFIRMED_STAT",
+          "label": "Abstinencia de Benzodiacepinas Confirmada (4 pts) — Diazepam/Lorazepam STAT + Plan de Taper Gradual (NO Flumazenil!)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Estabilizar con BZD de vida media larga y planificar descenso lento seguro."
+        },
+        {
+          "classification": "BZD_WITHDRAWAL_SUSPECTED",
+          "label": "Sospecha de Abstinencia BZD (2–3 pts) — Monitorear CIWA-B y signos vitales",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Conciliar dosis domiciliaria y evitar cese brusco."
+        },
+        {
+          "classification": "BZD_WITHDRAWAL_UNLIKELY",
+          "label": "Abstinencia BZD improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar causas alternativas de agitación o convulsión."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Convulsiones tónico-clónicas, estatus epiléptico refractario, delirium autonómico hipertermico y muerte.",
+    "expected_course_treated": "Estabilización rápida en horas tras carga de Diazepam/Lorazepam; el descenso gradual seguro toma semanas a meses (10–25% c/1–2 semanas).",
+    "response_milestones": [
+      {
+        "timeframe": "1–4 horas",
+        "expected_markers": "Control del temblor, taquicardia y agitación con RASS 0 a -1 sin convulsiones.",
+        "action_if_no_response": "Escalar dosis de Diazepam IV o añadir Fenobarbital IV en UCI si abstinencia refractaria!"
+      },
+      {
+        "timeframe": "4–12 semanas (taper ambulatorio)",
+        "expected_markers": "Reducción progresiva sin recaída ni síndrome prolongado, apoyada con TCC/ISRS si ansiedad de base.",
+        "action_if_no_response": "Enlentecer descenso a 5–10% cada 2–4 semanas (los últimos miligramos son los más difíciles!)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Abstinencia aguda leve-moderada",
+      "Abstinencia grave con convulsiones/delirium (emergencia UCI)",
+      "Síndrome de abstinencia prolongado"
+    ],
+    "complications": [
+      {
+        "name": "Estatus epiléptico refractario y muerte (especialmente si se administra Flumazenil!)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "¡Flumazenil estrictamente contraindicado en uso crónico de BZD!"
+      },
+      {
+        "name": "Recaída en policonsumo o ideación suicida durante taper excesivamente rápido",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Taper lento individualizado + psicoterapia."
+      }
+    ],
+    "prognosis": "Excelente supervivencia si se reconoce y trata con carga GABAérgica precoz.",
+    "escalation_or_hospitalization_criteria": [
+      "Convulsiones, delirium, inestabilidad autonómica (FC >110/PA elevada/fiebre) o consumo >40 mg/d equivalentes diazepam -> hospitalización/UCI"
+    ],
+    "follow_up_and_monitoring": "Signos vitales, CIWA-B y nivel de sedación seriados; seguimiento estrecho en Psiquiatría/Adicciones al alta."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "bzd_withdrawal_nejm_2017_diazepam_taper",
+      "scenario_label": "Abstinencia de Benzodiacepinas — Diazepam IV/VO (o Lorazepam en Cirrosis) + Fenobarbital si Refractaria",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con síndrome de abstinencia aguda de benzodiacepinas",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "bzdw_1L_diazepam_long_acting_stabilization",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (NEJM 2017): Diazepam 10 mg IV c/10–15 min hasta sedación ligera (o Lorazepam 2–4 mg IV si cirrosis/anciano!) -> estabilizar en equivalencia oral y descender 10–25% c/1–2 sem",
+          "selection_criteria": "Sustitución cruzada con BZD de vida media larga para evitar fluctuaciones y suprimir crisis convulsivas.",
+          "non_pharmacological_measures": [
+            "Monitorización continua cardiorrespiratoria y vía aérea",
+            "Plan escrito de descenso gradual y TCC para ansiedad/insomnio subyacente"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_BZD_WITHDRAWAL_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Sustitución a benzodiacepina de acción prolongada (Diazepam) y descenso gradual es el estándar de oro."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Diazepam IV/VO (1.ª línea de estabilización y taper lento)",
+              "inn_en": "diazepam",
+              "drug_class": "Benzodiacepina agonista GABA-A de vida media larga",
+              "rxcui": "3322",
+              "atc": [
+                "N05BA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg IV STAT (repetir c/10–15 min hasta calma en cuadro grave)",
+                "maintenance_dose": "Dosis equivalente oral diaria dividida -> reducir 10–25% cada 1–2 semanas",
+                "route": "iv",
+                "frequency_label": "Carga STAT -> taper gradual",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 90,
+                  "label": "Semanas a meses (taper lento!)"
+                },
+                "adjustments": {
+                  "renal": "Precaución en ERC avanzada.",
+                  "hepatic": "PREFERIR LORAZEPAM en cirrosis (metabolitos activos de diazepam acumulan!).",
+                  "elderly_frail": "Preferir Lorazepam/dosis reducidas.",
+                  "pregnancy_lactation": "Evitar cese brusco en embarazo (riesgo fetal -> taper supervisado!)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CIWA-B, FR/SpO2, nivel de conciencia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 30.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "bzdw_1L_diazepam",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "bzdw_2L_lorazepam_hepatic_or_phenobarbital_icu",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Cirrosis Avanzada o Ancianos (Lorazepam 2–4 mg IV) / Abstinencia Refractaria en UCI (Fenobarbital IV 130–260 mg)",
+          "selection_criteria": "Lorazepam no tiene metabolitos activos hepáticos (glucuronidación directa); Fenobarbital rescata cuadros refractarios a altas dosis de BZD en UCI.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_BZD_WITHDRAWAL_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Lorazepam en insuficiencia hepática y fenobarbital en cuadros refractarios monitorizados."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IV/VO (Elección en Cirrosis / Ancianos)",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina sin metabolitos hepáticos activos",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "2–4 mg IV STAT si convulsión/agitación en cirrosis",
+                "maintenance_dose": "1–2 mg c/4–6 h titulado por CIWA-B -> descenso gradual",
+                "route": "iv",
+                "frequency_label": "Titulado por síntomas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 30,
+                  "label": "Estabilización + taper"
+                },
+                "adjustments": {
+                  "renal": "Seguro.",
+                  "hepatic": "ELECCIÓN SEGURA EN CIRROSIS!",
+                  "elderly_frail": "Preferido en ancianos.",
+                  "pregnancy_lactation": "Supervisión obstétrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FR/SpO2, CIWA-B, sedación"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "bzdw_2L_lorazepam",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BZDW_PHENYTOIN_ANTIPSYCHOTICS_LOWER_SEIZURE_THRESHOLD_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "phenytoin",
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "V03AB25",
+        "N03AB02",
+        "N05AD",
+        "N05AH"
+      ],
+      "trigger_rx_tags": [
+        "ANTIEPILEPTIC",
+        "ANTIPSYCHOTIC"
+      ],
+      "message": "ALERTA CRÍTICA en Abstinencia de Benzodiacepinas (NEJM): ¡FLUMAZENIL (V03AB25) está ABSOLUTAMENTE CONTRAINDICADO (estatus epiléptico fatal!), Fenitoína es INEFICAZ en convulsiones por abstinencia y los antipsicóticos (Quetiapina/Haloperidol) bajan el umbral convulsivo!",
+      "guideline_ref": "NEJM_BZD_WITHDRAWAL_2017"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NEJM_BZD_WITHDRAWAL_2017"
+    },
+    {
+      "type": "PMID",
+      "id": "28328330",
+      "note": "Soyka M. Treatment of Benzodiazepine Dependence (NEJM 2017)"
+    },
+    {
+      "type": "ICD11",
+      "id": "6C44.4"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "95ec3c9c013620cf",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "syndromes_version": "4.0.0-ola3d",
+  "syndromes_version": "4.1.0-ola4a",
   "last_updated": "2026-12-15",
   "syndromes": {
     "acute_dyspnea_adult": {
@@ -964,6 +964,58 @@
       "other_causes_prior_weight": 0.25,
       "mutually_exclusive_clusters": [],
       "coexistence_pairs": [],
+      "shared_concept_mappings": []
+    },
+    "acute_psychiatric_emergency_agitation_catatonia_suicide_panel": {
+      "syndrome_id": "acute_psychiatric_emergency_agitation_catatonia_suicide_panel",
+      "name_es": "Emergencia Psiquiátrica Aguda (Agitación Project BETA + Catatonía + Crisis Suicida + Abstinencia BZD)",
+      "description_es": "Panel psiquiátrico de guardia: separa Catatonía (PROHIBIDOS antipsicóticos -> Prueba Lorazepam!) de Agitación psicótica (NUNCA Olanzapina IM + BZD!), Abstinencia BZD (PROHIBIDO Flumazenil!) y Crisis Suicida (1:1 + C-SSRS + Stanley-Brown!).",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "candidate_disease_ids": [
+        "acute_agitation_behavioral_emergency",
+        "catatonia_acute",
+        "suicide_crisis_acute_assessment",
+        "benzodiazepine_withdrawal"
+      ],
+      "cant_miss_disease_ids": [
+        "suicide_crisis_acute_assessment",
+        "catatonia_acute",
+        "benzodiazepine_withdrawal"
+      ],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [],
+      "shared_concept_mappings": []
+    },
+    "geriatric_polypharmacy_falls_chronic_pain_panel": {
+      "syndrome_id": "geriatric_polypharmacy_falls_chronic_pain_panel",
+      "name_es": "Medicina Interna y Geriatría: Polifarmacia Beers + Caídas/Fragilidad + Dolor Crónico / Opioides",
+      "description_es": "Panel de desprescripción PASCAL Clínico × Concomitant Pascal: integra criterios AGS Beers 2023, World Falls Guidelines y CDC Opioids 2022.",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "candidate_disease_ids": [
+        "polypharmacy_deprescribing",
+        "geriatric_falls_frailty",
+        "chronic_pain_opioid_stewardship"
+      ],
+      "cant_miss_disease_ids": [],
+      "other_causes_prior_weight": 0.25,
+      "mutually_exclusive_clusters": [],
+      "coexistence_pairs": [
+        {
+          "diseases": [
+            "polypharmacy_deprescribing",
+            "geriatric_falls_frailty"
+          ],
+          "clinical_note_es": "La polifarmacia con FRIDs (Beers 2023) y el síndrome de caídas coexisten habitualmente y comparten la desprescripción como intervención #1."
+        }
+      ],
       "shared_concept_mappings": []
     }
   }

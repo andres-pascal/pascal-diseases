@@ -1,0 +1,751 @@
+{
+  "id": "chronic_pain_opioid_stewardship",
+  "name_es": "Dolor Crónico No Oncológico y Uso Seguro de Opioides (CDC 2022)",
+  "name_en": "Chronic Non-Cancer Pain & Opioid Stewardship (CDC 2022)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "MG30",
+      "title_es": "Dolor crónico",
+      "title_en": "Chronic pain",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/1546881962"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G89.29"
+      ],
+      "snomed_ct": [
+        "82423001"
+      ],
+      "mondo": [
+        "MONDO:0024602"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D059350"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Dolor crónico",
+      "Dolor crónico no oncológico",
+      "Manejo seguro de opioides",
+      "Stewardship opioides"
+    ],
+    "synonyms_en": [
+      "Chronic pain",
+      "Opioid stewardship",
+      "Chronic non-cancer pain"
+    ],
+    "specialties": [
+      "Medicina Interna",
+      "Medicina del Dolor",
+      "Atención Primaria",
+      "Rehabilitación"
+    ],
+    "organ_systems": [
+      "Neurológico / Musculoesquelético / Sistémico"
+    ],
+    "etiology_category": "multifactorial_idiopathic",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Dolor persistente o recurrente durante **`>3 meses`** más allá del tiempo normal de curación tisular, clasificado por mecanismo en **nociceptivo** (artrosis/lumbalgia), **neuropático** (neuropatía diabética/postherpética) o **nociplástico** (fibromialgia; Guía CDC 2022 — Dowell et al.). **PRINCIPIOS RECTORES CDC 2022 (Strong):** 1) **TERAPIAS NO FARMACOLÓGICAS Y NO OPIOIDES SON SIEMPRE 1.ª LÍNEA** (ejercicio terapéutico/fisioterapia, TCC del dolor, **Duloxetina**, **Gabapentina/Pregabalina**, AINEs tópicos -> los opioides NO son superiores a los no opioides en lumbalgia/artrosis crónica y conllevan alto riesgo de sobredosis y dependencia!); 2) Si un paciente YA recibe opioides crónicos: calcular **Equivalentes de Morfina Diarios (`MME/día`)**, ofrecer **NALOXONA DOMICILIARIA** si **`MME >=50/día`** o factores de riesgo, y **¡JAMÁS realizar suspensiones bruscas ni descensos forzados rápidos!** (disparan suicidio, dolor rebote y migración a fentanilo ilícito -> taper colaborativo lento `~10%/mes`!); 3) **ADVERTENCIA DE CAJA NEGRA FDA/CDC:** ¡**EVITAR CO-PRESCRIPCIÓN DE OPIOIDES + BENZODIACEPINAS** (multiplica x4–10 la mortalidad por depresión respiratoria!)!",
+    "fisiopatologia_esencial": "Sensibilización periférica y central de vías nociceptivas espinales y supraespinales con pérdida de modulación descendente inhibitoria (serotonina/noradrenalina) e hiperalgesia paradójica inducida por opioides crónicos.",
+    "epidemiologia_clave": "Afecta a ~20% de adultos en el mundo; primera causa de años vividos con discapacidad y foco central de prevención de mortalidad por sobredosis.",
+    "factores_de_riesgo": [
+      "Osteoartritis, lumbalgia crónica, neuropatía diabética, fibromialgia y comorbilidad depresiva/ansiosa",
+      "Uso crónico de opioides >=50 MME/día, co-prescripción con benzodiacepinas/gabapentinoides, SAOS o ERC"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "CDC 2022 (Strong): La Duloxetina (IRSN) tiene eficacia demostrada tanto en dolor neuropático como en lumbalgia crónica, artrosis y fibromialgia — opción ancla de 1.ª línea!",
+      "Co-prescribir NALOXONA nasal/IM para el hogar a todo paciente con >=50 MME/día, historia de sobredosis, trastorno por uso de sustancias o uso concomitante de benzodiacepinas!",
+      "En pacientes estables con terapia opioide crónica heredada, la CDC 2022 advierte EXPRESAMENTE contra reducciones rápidas o abandono del paciente: acordar descensos muy lentos (ej. 10% por mes) solo si los daños superan los beneficios funcionales!"
+    ],
+    "trampas_diagnosticas": [
+      "Combinar Opioides (Fentanilo/Oxicodona) + Benzodiacepinas + Gabapentina en dosis altas -> depresión respiratoria nocturna letal!",
+      "Suspender abruptamente un opioide crónico -> síndrome de abstinencia severo, crisis de dolor, riesgo suicida y consumo ilícito!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "opioid_use_disorder_withdrawal",
+        "icd11_code": "6C43.4",
+        "name_es": "Trastorno por Consumo de Opioides (TUO)",
+        "distinguishing_clue": "Si hay pérdida de control, craving intenso o uso compulsivo pese al daño -> diagnosticar TUO e iniciar Buprenorfina (NO simple taper)!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cpain_persistent_pain_gt_3_months_functional_impact",
+      "name": "Dolor persistente >=3 meses (lumbalgia, artrosis, neuropático quemante/lancinante o nociplástico difuso) con impacto funcional (escala PEG >=4)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012532",
+      "snomed_ct": "82423001",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "cp_dur",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "narrative_phrases_es": [
+        "dolor cronico no oncologico",
+        "dolor cronico mayor de 3 meses",
+        "dolor neuropatico cronico"
+      ],
+      "clinical_pearl": "Evaluar SIEMPRE función (PEG: Pain, Enjoyment, General activity), no solo el número 0–10!"
+    },
+    {
+      "id": "cpain_neuropathic_or_nociplastic_descriptors",
+      "name": "Descriptores de mecanismo neuropático/nociplástico: ardor, corriente eléctrica, alodinia, parestesias o dolor generalizado con fatiga/sueño no reparador",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0003401",
+      "snomed_ct": "82423001",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "independence_group": "cp_mech",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "narrative_phrases_es": [
+        "dolor neuropatico urente con alodinia",
+        "fibromialgia dolor cronico difuso"
+      ],
+      "clinical_pearl": "Responde mucho mejor a Duloxetina/Gabapentina/TCC que a opioides!"
+    },
+    {
+      "id": "cpain_high_dose_opioid_ge_50_mme_or_bzd_coprescription",
+      "name": "Bandera de riesgo de sobredosis (CDC 2022): uso de opioides crónicos >=50 MME/día, co-prescripción con benzodiacepinas o somnolencia/SAOS",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012532",
+      "snomed_ct": "82423001",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "cp_mme",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "narrative_phrases_es": [
+        "opioides cronicos mayor de 50 mme",
+        "toma opioides y benzodiazepinas para dolor cronico"
+      ],
+      "clinical_pearl": "Indicación directa de Naloxona domiciliaria + revisión segura sin retirada brusca!"
+    },
+    {
+      "id": "cpain_comorbid_depression_anxiety_insomnia",
+      "name": "Comorbilidad bidireccional frecuente: síntomas depresivos, ansiedad, catastrofismo del dolor o insomnio crónico",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000716",
+      "snomed_ct": "82423001",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "cp_psych",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "narrative_phrases_es": [
+        "dolor cronico con insomnio y depresion"
+      ],
+      "clinical_pearl": "Tratar la comorbilidad psicológica mejora directamente los resultados de dolor y función."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "CDC 2022: Evaluar intensidad+función (PEG), carga opioide (MME/día) y descartar banderas rojas estructurales antes de optimizar plan multimodal no opioide."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.14,
+      "high": 0.3
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 34.0,
+      "ward": 34.0,
+      "emergency": 34.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "daily_opioid_mme_dose_stewardship",
+      "name": "Cálculo de Carga Opioide Diaria (MME/día — Equivalentes de Morfina Oral; >=50 MME/día duplica riesgo de sobredosis -> Naloxona domiciliaria CDC 2022!)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estratifica riesgo de sobredosis opioide y guía co-prescripción de Naloxona y estrategia multimodal.",
+      "expected_findings": ">=50 MME/día marca umbral de alto riesgo CDC 2022 (y >=90 MME riesgo muy alto!).",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.7
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "MME/día",
+      "is_gold_standard": false,
+      "strata": [
+        {
+          "stratum_id": "mme_0_to_49_low_or_none",
+          "label": "0–49 MME/día (Sin opioides o dosis baja — priorizar terapias no opioides!)",
+          "numeric_min": 0.0,
+          "numeric_max": 50.0,
+          "sslr": {
+            "low": 0.35,
+            "high": 0.85
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "mme_50_to_89_elevated_naloxone",
+          "label": "50–89 MME/día (Riesgo Aumentado — Co-prescribir Naloxona + Plan Multimodal!)",
+          "numeric_min": 50.0,
+          "numeric_max": 90.0,
+          "sslr": {
+            "low": 1.5,
+            "high": 4.5
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.14
+        },
+        {
+          "stratum_id": "mme_ge_90_high_overdose_risk",
+          "label": ">=90 MME/día (Alto Riesgo de Sobredosis — Naloxona obligatoria + Taper colaborativo lento si daños > beneficio!)",
+          "numeric_min": 90.0,
+          "numeric_max": 1000.0,
+          "sslr": {
+            "low": 2.5,
+            "high": 7.5
+          },
+          "p_given_disease": 0.25,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "loinc_code": "91146-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "cp_dose",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_OPIOIDS_2022"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Carga opioide (MME/d)",
+          "unit": " MME/d",
+          "prefix_re": "(?:mme|equivalentes\\s+de\\s+morfina)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 1000
+        }
+      ]
+    },
+    {
+      "id": "peg_functional_pain_scale_and_red_flag_screen",
+      "name": "Escala Funcional PEG (Pain, Enjoyment, General Activity >=4) + Descarte de Banderas Rojas Estructurales (cauda equina, neoplasia, infección vertebral)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma dolor crónico con impacto funcional y excluye patología espinal quirúrgica o neoplásica oculta.",
+      "expected_findings": "PEG >=4 sostenido >3 meses sin banderas rojas quirúrgicas agudas.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "91147-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "cp_peg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_OPIOIDS_2022"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.95
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.96
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Escala PEG >=4 (>3 meses) sin banderas rojas estructurales agudas",
+          "phrases": [
+            "escala peg elevada dolor cronico",
+            "dolor cronico funcional confirmado"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sin dolor crónico funcional (o bandera roja estructural que exige urgencia)",
+          "phrases": [
+            "escala peg baja sin dolor cronico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cpain_pdmp_and_oud_depression_screening",
+      "name": "Revisión de Registro de Prescripciones (PDMP) + Cribado de TUO (DSM-5) y Depresión (PHQ-9)",
+      "category": "clinical_score",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta co-prescripciones ocultas (benzodiacepinas/múltiples prescriptores) y diferencia dolor crónico de TUO.",
+      "expected_findings": "Perfil de seguridad farmacológica y salud mental documentado.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "44249-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Dowell_MMWR_CDC_Opioids_2022",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "cp_pdmp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_OPIOIDS_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "cdc_2022_chronic_pain_stewardship_criteria",
+      "name": "Criterios de Manejo Multimodal y Stewardship Opioide (CDC 2022)",
+      "source_guideline_ref": "CDC_OPIOIDS_2022",
+      "criteria_type": "additive_score",
+      "summary": "Dolor >=3 meses + impacto funcional (PEG) -> 1.ª línea NO opioide (Duloxetina/Gabapentina/Fisioterapia) + Naloxona si >=50 MME.",
+      "items": [
+        {
+          "id": "cp_c_chr",
+          "label": "Dolor crónico no oncológico >=3 meses con impacto funcional (PEG >=4) (+2 pts)",
+          "group": "cp",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "cpain_persistent_pain_gt_3_months_functional_impact",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "peg_functional_pain_scale_and_red_flag_screen",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "peg_functional_pain_scale_and_red_flag_screen",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "cp_c_risk",
+          "label": "Alto riesgo opioide (>=50 MME/d o co-prescripción BZD) o fenotipo neuropático/nociplástico (+2 pts)",
+          "group": "cp",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "cpain_high_dose_opioid_ge_50_mme_or_bzd_coprescription",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "daily_opioid_mme_dose_stewardship",
+                  "values": [
+                    "mme_50_to_89_elevated_naloxone",
+                    "mme_ge_90_high_overdose_risk"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "cpain_high_dose_opioid_ge_50_mme_or_bzd_coprescription",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CHRONIC_PAIN_MULTIMODAL_STEWARDSHIP",
+          "label": "Dolor Crónico con Riesgo Opioide (4 pts) — Optimizar Duloxetina/Gabapentina + Naloxona + Taper lento colaborativo (NO brusco!)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Asegurar terapias no opioides 1.ª línea, Naloxona domiciliaria y retirar BZD."
+        },
+        {
+          "classification": "CHRONIC_PAIN_NONOPIOID_1L",
+          "label": "Dolor Crónico Confirmado (2–3 pts) — Fisioterapia + TCC + Duloxetina / Gabapentina (1.ª línea CDC 2022)",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Evitar iniciar opioides como 1.ª línea; medir meta funcional PEG >=30% mejora."
+        },
+        {
+          "classification": "CHRONIC_PAIN_UNLIKELY",
+          "label": "Sin dolor crónico estructurado (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar dolor agudo o causa estructural específica."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Discapacidad física progresiva, depresión, escalada de dosis opioides con tolerancia/hiperalgesia y riesgo elevado de sobredosis fatal.",
+    "expected_course_treated": "Mejora funcional sostenida (>=30% en escala PEG) con rehabilitación activa, psicoterapia del dolor y moduladores no opioides.",
+    "response_milestones": [
+      {
+        "timeframe": "4–8 semanas",
+        "expected_markers": "Descenso >=30% en escala funcional PEG y buena tolerancia de Duloxetina/Gabapentina + fisioterapia.",
+        "action_if_no_response": "Ajustar dosis, rotar clase no opioide o derivar a Unidad Multidisciplinaria de Dolor."
+      },
+      {
+        "timeframe": "3–6 meses (si taper opioide)",
+        "expected_markers": "Reducción gradual cómoda sin abstinencia ni deterioro anímico; Naloxona vigente en el hogar.",
+        "action_if_no_response": "Pausar taper y evaluar TUO subyacente (rotar a Buprenorfina si cumple criterios DSM-5!)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Dolor nociceptivo crónico (artrosis/lumbalgia)",
+      "Dolor neuropático crónico",
+      "Dolor nociplástico (fibromialgia)",
+      "Terapia opioide crónica heredada (>=50 MME)"
+    ],
+    "complications": [
+      {
+        "name": "Depresión respiratoria fatal por co-prescripción Opioide + Benzodiacepina",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Advertencia caja negra FDA: evitar siempre la combinación y proveer Naloxona!"
+      },
+      {
+        "name": "Crisis suicida / abstinencia severa por suspensión brusca forzada de opioides",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Jamás suspender opioides crónicos de forma abrupta!"
+      }
+    ],
+    "prognosis": "Mejora funcional significativa con enfoque biopsicosocial multimodal no opioide.",
+    "escalation_or_hospitalization_criteria": [
+      "Banderas rojas neurológicas (síndrome de cola de caballo -> RM STAT!), sobredosis opioide o crisis suicida -> urgencias"
+    ],
+    "follow_up_and_monitoring": "Escala PEG, revisión de PDMP, efectos adversos y estado anímico cada 1–3 meses."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "chronic_pain_cdc_2022_nonopioid_first_line",
+      "scenario_label": "Dolor Crónico No Oncológico — Duloxetina + Gabapentina 1.ª Línea No Opioide (CDC 2022)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos con dolor crónico no oncológico (neuropático, lumbalgia, artrosis, fibromialgia)",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cpain_1L_duloxetine_and_physical_therapy",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea No Opioide (CDC 2022 Strong): Duloxetina 30 -> 60 mg VO/día (eficaz en dolor neuropático, lumbalgia, artrosis y fibromialgia!) + Ejercicio terapéutico / TCC",
+          "selection_criteria": "Primera línea farmacológica no opioide de amplio espectro (evitar con Linezolid/IMAO -> síndrome serotoninérgico! y en TFG <30).",
+          "non_pharmacological_measures": [
+            "Ejercicio aeróbico/fortalecimiento progresivo supervisado y Terapia Cognitivo-Conductual (TCC) del dolor",
+            "AINEs tópicos (diclofenaco gel) para artrosis localizada (mínima absorción sistémica!)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CDC_OPIOIDS_2022",
+              "recommendation_class": "Category A (Strong)",
+              "evidence_level": "High",
+              "section_or_note": "Maximizar terapias no farmacológicas y no opioides (IRSN, gabapentinoides, AINEs tópicos) como primera línea en dolor crónico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Duloxetina VO (IRSN 1.ª línea en dolor neuropático/lumbalgia/fibromialgia)",
+              "inn_en": "duloxetine",
+              "drug_class": "Inhibidor dual de recaptación serotonina-noradrenalina",
+              "rxcui": "72625",
+              "atc": [
+                "N06AX21"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "30 mg VO/d x 1 semana -> 60 mg VO/día (evaluar respuesta a 4–8 semanas; no suspender bruscamente!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 60,
+                  "max_days": 365,
+                  "label": "Evaluar eficacia funcional a 6–8 sem"
+                },
+                "adjustments": {
+                  "renal": "EVITAR si TFG <30 mL/min!",
+                  "hepatic": "EVITAR en hepatopatía/alcoholismo.",
+                  "elderly_frail": "Vigilar hiponatremia y ortostatismo.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Escala PEG, PA, Na+, signos serotoninérgicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 60.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cpain_1L_duloxetine",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cpain_2L_gabapentin_neuropathic_caution_sedation",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Dolor Neuropático Predominante (CDC 2022): Gabapentina inicio 300 mg noche -> titular a 300–600 mg c/8 h (ajustar en ERC y vigilar sedación si co-existe opioide!)",
+          "selection_criteria": "Efectiva en neuropatía diabética y neuralgia postherpética; ajustar estrictamente por TFG y evitar combinación sedante excesiva con opioides/BZD.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CDC_OPIOIDS_2022",
+              "recommendation_class": "Category A",
+              "evidence_level": "High",
+              "section_or_note": "Gabapentinoides recomendados en dolor neuropático (vigilando riesgo aditivo de depresión respiratoria con opioides!)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Gabapentina VO (Modulador alfa-2-delta para dolor neuropático)",
+              "inn_en": "gabapentin",
+              "drug_class": "Antineuropático modulador canales calcio",
+              "rxcui": "25480",
+              "atc": [
+                "N03AX12"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "300 mg VO noche -> titular gradualmente a 300–600 mg c/8 h (máx 1800–3600 mg/d; ajustar por TFG!)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 60,
+                  "max_days": 365,
+                  "label": "Reevaluar a 6–8 semanas"
+                },
+                "adjustments": {
+                  "renal": "REDUCIR OBLIGATORIAMENTE si TFG <60 (toxicidad/mioclonías!).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Iniciar 100 mg noche por riesgo de caídas/sedación!",
+                  "pregnancy_lactation": "Evaluar especialista."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Escala PEG, sedación, TFG, edema"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 900.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cpain_2L_gabapentin",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CPAIN_OPIOID_BZD_SEROTONIN_OVERDOSE_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "fentanyl",
+        "linezolid"
+      ],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N02A",
+        "J01XX08"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "OPIOID",
+        "MAOI_LINEZOLID"
+      ],
+      "message": "ALERTA CDC 2022 / CAJA NEGRA FDA: Evitar co-prescripción de Opioides (Fentanilo) + Benzodiacepinas (riesgo mortal de depresión respiratoria -> prescribir Naloxona!) y NO combinar Duloxetina con Linezolid (Síndrome Serotoninérgico)!",
+      "guideline_ref": "CDC_OPIOIDS_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "CDC_OPIOIDS_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "36327391",
+      "note": "Dowell et al. CDC Clinical Practice Guideline for Prescribing Opioids for Pain (MMWR 2022)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MG30"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "053b38030ac80aec",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

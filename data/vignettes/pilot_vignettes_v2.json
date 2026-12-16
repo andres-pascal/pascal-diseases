@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "4.0.0-ola3d",
+  "vignettes_version": "4.1.0-ola4a",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -4765,6 +4765,513 @@
       },
       "test_results": {
         "timed_up_and_go_tug_seconds": 8.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "fuo_v1_ward_fever3w_baseline_neg_confirmed",
+      "disease_id": "fever_of_unknown_origin",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "fuo_documented_fever_ge_38_3_ge_3_weeks": "present",
+        "fuo_constitutional_night_sweats_weight_loss_fatigue": "present"
+      },
+      "test_results": {
+        "fuo_minimum_baseline_workup_cultures_hiv_igra_ct": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "fuo_v2_outpatient_constitutional_needs_baseline_workup",
+      "disease_id": "fever_of_unknown_origin",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "fuo_constitutional_night_sweats_weight_loss_fatigue": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "fuo_v3_ward_source_found_not_fuo_excluded",
+      "disease_id": "fever_of_unknown_origin",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "fuo_documented_fever_ge_38_3_ge_3_weeks": "absent"
+      },
+      "test_results": {
+        "fuo_minimum_baseline_workup_cultures_hiv_igra_ct": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "poly_v1_outpatient_11meds_beers_pos_confirmed",
+      "disease_id": "polypharmacy_deprescribing",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "poly_ge_5_chronic_meds_and_beers_pim": "present",
+        "poly_anticholinergic_sedative_burden_confusion_dry_mouth": "present"
+      },
+      "test_results": {
+        "chronic_medication_count_polypharmacy": 11.0,
+        "beers_stopp_concomitant_interaction_audit": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "poly_v2_outpatient_cascade_validate_audit",
+      "disease_id": "polypharmacy_deprescribing",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "poly_prescribing_cascade_or_inappropriate_ppi_nsaid": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "poly_v3_outpatient_2meds_clean_audit_excluded",
+      "disease_id": "polypharmacy_deprescribing",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "poly_ge_5_chronic_meds_and_beers_pim": "absent"
+      },
+      "test_results": {
+        "chronic_medication_count_polypharmacy": 2.0,
+        "beers_stopp_concomitant_interaction_audit": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "padis_v1_icu_cam_icu_pos_agitation_confirmed",
+      "disease_id": "icu_acquired_delirium_sedation",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "padis_icu_acute_fluctuating_inattention_cam_icu": "present",
+        "padis_agitation_ventilator_dyssynchrony_self_extubation_risk": "present"
+      },
+      "test_results": {
+        "cam_icu_validated_delirium_assessment": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "padis_v2_icu_self_extubation_empiric_abcdef",
+      "disease_id": "icu_acquired_delirium_sedation",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "padis_agitation_ventilator_dyssynchrony_self_extubation_risk": "present",
+        "padis_benzodiazepine_or_deep_sedation_exposure": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "padis_v3_icu_cam_icu_neg_calm_excluded",
+      "disease_id": "icu_acquired_delirium_sedation",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "padis_icu_acute_fluctuating_inattention_cam_icu": "absent",
+        "padis_agitation_ventilator_dyssynchrony_self_extubation_risk": "absent"
+      },
+      "test_results": {
+        "cam_icu_validated_delirium_assessment": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "cpain_v1_outpatient_pain6m_mme100_peg_pos_confirmed",
+      "disease_id": "chronic_pain_opioid_stewardship",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "cpain_persistent_pain_gt_3_months_functional_impact": "present",
+        "cpain_high_dose_opioid_ge_50_mme_or_bzd_coprescription": "present"
+      },
+      "test_results": {
+        "peg_functional_pain_scale_and_red_flag_screen": "positive",
+        "daily_opioid_mme_dose_stewardship": 100.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cpain_v2_outpatient_neuropathic_needs_peg",
+      "disease_id": "chronic_pain_opioid_stewardship",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "cpain_neuropathic_or_nociplastic_descriptors": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "cpain_v3_outpatient_no_chronic_pain_peg_neg_excluded",
+      "disease_id": "chronic_pain_opioid_stewardship",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "cpain_persistent_pain_gt_3_months_functional_impact": "absent"
+      },
+      "test_results": {
+        "peg_functional_pain_scale_and_red_flag_screen": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "bzdw_v1_icu_seizure_ciwab_52_confirmed_treat",
+      "disease_id": "benzodiazepine_withdrawal",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "bzdw_abrupt_cessation_chronic_benzodiazepine": "present",
+        "bzdw_autonomic_hyperactivity_tremor_tachycardia_diaphoresis": "present",
+        "bzdw_withdrawal_seizures_delirium_perceptual_distortions": "present"
+      },
+      "test_results": {
+        "ciwa_b_benzodiazepine_withdrawal_score": 52.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "bzdw_v2_er_abrupt_stop_tremor_empiric_diazepam",
+      "disease_id": "benzodiazepine_withdrawal",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "bzdw_abrupt_cessation_chronic_benzodiazepine": "present",
+        "bzdw_autonomic_hyperactivity_tremor_tachycardia_diaphoresis": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "bzdw_v3_ward_no_bzd_ciwab_4_excluded",
+      "disease_id": "benzodiazepine_withdrawal",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "bzdw_abrupt_cessation_chronic_benzodiazepine": "absent"
+      },
+      "test_results": {
+        "ciwa_b_benzodiazepine_withdrawal_score": 4.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "cat_v1_ward_bfcrs_7_lorazepam_pos_confirmed",
+      "disease_id": "catatonia_acute",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cat_stupor_mutism_staring_posturing_waxy_flexibility": "present",
+        "cat_echolalia_echopraxia_grimacing_verbigeration": "present"
+      },
+      "test_results": {
+        "bush_francis_catatonia_screening_score": 7.0,
+        "lorazepam_challenge_test_bfcrs_response": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "cat_v2_er_malignant_catatonia_empiric_lorazepam",
+      "disease_id": "catatonia_acute",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "cat_stupor_mutism_staring_posturing_waxy_flexibility": "present",
+        "cat_malignant_autonomic_instability_rigidity_ck_high": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "cat_v3_ward_bfcrs_0_no_motor_signs_excluded",
+      "disease_id": "catatonia_acute",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "cat_stupor_mutism_staring_posturing_waxy_flexibility": "absent"
+      },
+      "test_results": {
+        "bush_francis_catatonia_screening_score": 0.0,
+        "lorazepam_challenge_test_bfcrs_response": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "suic_v1_er_plan_means_cssrs_5_confirmed_1to1",
+      "disease_id": "suicide_crisis_acute_assessment",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "suic_active_ideation_intent_plan_or_recent_attempt": "present",
+        "suic_lethal_means_access_and_prior_attempt": "present"
+      },
+      "test_results": {
+        "cssrs_suicidality_severity_score": 5.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "suic_v2_er_active_plan_empiric_safety_stat",
+      "disease_id": "suicide_crisis_acute_assessment",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "suic_active_ideation_intent_plan_or_recent_attempt": "present",
+        "suic_severe_hopelessness_agitation_intoxication": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "suic_v3_outpatient_cssrs_0_no_ideation_excluded",
+      "disease_id": "suicide_crisis_acute_assessment",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "suic_active_ideation_intent_plan_or_recent_attempt": "absent"
+      },
+      "test_results": {
+        "cssrs_suicidality_severity_score": 0.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "agit_v1_er_violent_bars_7_confirmed_treat",
+      "disease_id": "acute_agitation_behavioral_emergency",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "agit_severe_motor_restlessness_verbal_threat_violence_risk": "present",
+        "agit_unresponsive_to_verbal_deescalation": "present"
+      },
+      "test_results": {
+        "bars_behavioral_activity_rating_scale": 7.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "agit_v2_er_escalating_threat_empiric_beta",
+      "disease_id": "acute_agitation_behavioral_emergency",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "agit_severe_motor_restlessness_verbal_threat_violence_risk": "present",
+        "agit_unresponsive_to_verbal_deescalation": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "agit_v3_ward_calm_bars_4_excluded",
+      "disease_id": "acute_agitation_behavioral_emergency",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "agit_severe_motor_restlessness_verbal_threat_violence_risk": "absent"
+      },
+      "test_results": {
+        "bars_behavioral_activity_rating_scale": 4.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "schiz_v1_outpatient_delusions_interview_pos_confirmed",
+      "disease_id": "schizophrenia_acute_psychosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "schiz_delusions_auditory_hallucinations_disorganized_speech": "present",
+        "schiz_duration_ge_1m_active_or_6m_total_no_substance": "present"
+      },
+      "test_results": {
+        "schiz_dsm5_icd11_structured_psychosis_interview": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "schiz_v2_outpatient_negative_sx_needs_interview",
+      "disease_id": "schizophrenia_acute_psychosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "schiz_negative_symptoms_avolition_flat_affect_decline": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "schiz_v3_outpatient_no_psychosis_interview_neg_excluded",
+      "disease_id": "schizophrenia_acute_psychosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "schiz_delusions_auditory_hallucinations_disorganized_speech": "absent"
+      },
+      "test_results": {
+        "schiz_dsm5_icd11_structured_psychosis_interview": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "panic_v1_outpatient_attacks_1m_pdss_confirmed",
+      "disease_id": "panic_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "panic_recurrent_unexpected_attacks_peak_lt_10min": "present",
+        "panic_anticipatory_anxiety_or_agoraphobia_ge_1m": "present"
+      },
+      "test_results": {
+        "panic_dsm5_icd11_clinical_interview_pdss": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "panic_v2_outpatient_er_visits_needs_ecg_tsh_pdss",
+      "disease_id": "panic_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "panic_repeated_normal_er_cardiac_visits": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "panic_v3_outpatient_no_attacks_pdss_neg_excluded",
+      "disease_id": "panic_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "panic_recurrent_unexpected_attacks_peak_lt_10min": "absent"
+      },
+      "test_results": {
+        "panic_dsm5_icd11_clinical_interview_pdss": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "oud_v1_er_withdrawal_cows_16_buprenorphine_ready",
+      "disease_id": "opioid_use_disorder_withdrawal",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "oud_withdrawal_mydriasis_piloerection_rhinorrhea_diarrhea": "present",
+        "oud_compulsive_use_craving_loss_of_control_tolerance": "present"
+      },
+      "test_results": {
+        "cows_clinical_opiate_withdrawal_scale": 16.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "oud_v2_outpatient_prior_od_needs_cows_dsm",
+      "disease_id": "opioid_use_disorder_withdrawal",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "oud_prior_overdose_or_recent_abstinence_tolerance_loss": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "oud_v3_outpatient_no_use_cows_1_excluded",
+      "disease_id": "opioid_use_disorder_withdrawal",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "oud_withdrawal_mydriasis_piloerection_rhinorrhea_diarrhea": "absent",
+        "oud_compulsive_use_craving_loss_of_control_tolerance": "absent"
+      },
+      "test_results": {
+        "cows_clinical_opiate_withdrawal_scale": 1.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ptsd_v1_outpatient_flashbacks_pcl5_58_confirmed",
+      "disease_id": "post_traumatic_stress_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ptsd_trauma_exposure_plus_intrusive_flashbacks_nightmares": "present",
+        "ptsd_persistent_avoidance_of_trauma_reminders": "present"
+      },
+      "test_results": {
+        "pcl5_ptsd_checklist_score": 58.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ptsd_v2_outpatient_hyperarousal_needs_pcl5",
+      "disease_id": "post_traumatic_stress_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ptsd_hyperarousal_hypervigilance_startle_insomnia": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ptsd_v3_outpatient_no_trauma_pcl5_10_excluded",
+      "disease_id": "post_traumatic_stress_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ptsd_trauma_exposure_plus_intrusive_flashbacks_nightmares": "absent"
+      },
+      "test_results": {
+        "pcl5_ptsd_checklist_score": 10.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "ocd_v1_outpatient_rituals_ybocs_28_confirmed",
+      "disease_id": "obsessive_compulsive_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ocd_intrusive_egodystonic_obsessions_distress": "present",
+        "ocd_repetitive_neutralizing_compulsions_gt_1h_day": "present"
+      },
+      "test_results": {
+        "ybocs_ocd_severity_score": 28.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "ocd_v2_outpatient_insight_needs_ybocs",
+      "disease_id": "obsessive_compulsive_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ocd_preserved_insight_vs_poor_insight_differentiation": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "ocd_v3_outpatient_no_obsessions_ybocs_2_excluded",
+      "disease_id": "obsessive_compulsive_disorder",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "ocd_intrusive_egodystonic_obsessions_distress": "absent"
+      },
+      "test_results": {
+        "ybocs_ocd_severity_score": 2.0
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }

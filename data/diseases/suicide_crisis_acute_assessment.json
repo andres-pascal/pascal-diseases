@@ -1,0 +1,760 @@
+{
+  "id": "suicide_crisis_acute_assessment",
+  "name_es": "Crisis Suicida Aguda e Intervención de Seguridad (Stanley-Brown / C-SSRS)",
+  "name_en": "Acute Suicide Crisis & Safety Planning (Stanley-Brown / C-SSRS)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "MB26.A",
+      "title_es": "Ideación y conducta suicida aguda (Crisis Suicida)",
+      "title_en": "Acute suicidal crisis and suicidal ideation",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1993904276"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R45.851",
+        "T14.91"
+      ],
+      "snomed_ct": [
+        "6471006"
+      ],
+      "mondo": [
+        "MONDO:0005169"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013405"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Crisis suicida",
+      "Ideación suicida activa",
+      "Intento de suicidio",
+      "Riesgo suicida agudo"
+    ],
+    "synonyms_en": [
+      "Suicide crisis",
+      "Suicidal ideation",
+      "Suicide attempt"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Urgencias",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Psiquiátrico / Emergencia Conductual"
+    ],
+    "etiology_category": "psychiatric",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia médica y psiquiátrica de máxima prioridad caracterizada por ideación suicida activa con intención, plan específico, preparación, acceso a medios letales o intento autolítico reciente (Intervención de Planificación de Seguridad Stanley-Brown — *JAMA Psychiatry* 2018; escala **C-SSRS**!). **PROTOCOLO SALVAVIDAS MINUTO 0 EN URGENCIAS:** 1) **Observación continua 1:1 en entorno libre de objetos letales** (nunca dejar solo al paciente ni confiar en 'contratos de no suicidio' — ¡ineficaces y obsoletos!); 2) **Estabilización médica/toxicológica inmediata** si hubo ingesta (¡siempre pedir **Paracetamol**, Salicilatos y ECG aunque niegue ingesta!); 3) **Estratificación estructurada con C-SSRS (0–5)**: intención/plan/conducta (`>=4–5`) -> hospitalización psiquiátrica protegida; riesgo moderado-alta ambulatoria -> **Plan de Seguridad de Stanley-Brown de 6 pasos + Restricción Colaborativa de Medios Letales (armas, fármacos tóxicos) + contacto telefónico estructurado** (reduce conducta suicida a la mitad en *JAMA Psychiatry* 2018!); 4) **Tratamiento de la patología de base** (Litio en trastorno bipolar/TDM recurrente y Clozapina en esquizofrenia son los fármacos con mayor evidencia de reducción de mortalidad suicida; Ketamina/Esketamina en centros especializados para ideación severa refractaria!). **ALERTA PASCAL-Rx:** ¡**NO entregar cantidades letales de Tricíclicos (Amitriptilina), Opioides o Benzodiacepinas** al alta y evitar monoterapia antidepresiva sin vigilar activación o bipolaridad oculta!",
+    "fisiopatologia_esencial": "Convergencia aguda de dolor psicológico intolerable, desesperanza, impulsividad/desinhibición (alcohol/sustancias) y acceso inmediato a un medio letal.",
+    "epidemiologia_clave": ">700,000 muertes anuales globales; la primera semana post-alta hospitalaria psiquiátrica y los días posteriores a una visita a urgencias son las ventanas de máximo riesgo vital.",
+    "factores_de_riesgo": [
+      "Intento suicida previo (el predictor individual más potente!), plan activo con intención y acceso inmediato a medios letales (armas de fuego, fármacos letales)",
+      "Depresión mayor, trastorno bipolar, intoxicación alcohólica/sustancias, aislamiento agudo o pérdida reciente"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "Stanley-Brown JAMA Psychiatry 2018: Un Plan de Seguridad escrito colaborativo de 6 pasos + restricción de medios letales + llamada de seguimiento post-alta redujo en ~45% los comportamientos suicidas a 6 meses!",
+      "¡NUNCA usar 'contratos de no suicidio' ('prométeme que no te harás daño'): carecen de toda evidencia protectora y dan falsa seguridad clínica!",
+      "Al prescribir psicofármacos tras una crisis suicida, dispensar cantidades pequeñas no letales (7–14 días) y evitar absolutamente antidepresivos tricíclicos (altamente letales en sobredosis)!"
+    ],
+    "trampas_diagnosticas": [
+      "Dejar a un paciente con intento autolítico sin observación 1:1 en el box de urgencias o sin retirar cinturones/cordones/medicamentos del bolso!",
+      "Dar de alta tras un intento con paracetamol o polifármacos sin medir niveles séricos de Paracetamol a las 4 h y ECG (QTc/QRS)!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "major_depressive_disorder",
+        "icd11_code": "6A70",
+        "name_es": "Trastorno Depresivo Mayor",
+        "distinguishing_clue": "Tratar el episodio depresivo subyacente con seguimiento estrecho post-crisis."
+      },
+      {
+        "disease_id": "bipolar_disorder",
+        "icd11_code": "6A60",
+        "name_es": "Trastorno Bipolar (Episodio Mixto/Depresivo)",
+        "distinguishing_clue": "Máximo riesgo suicida en episodios mixtos -> Litio tiene efecto antisuicida específico!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "suic_active_ideation_intent_plan_or_recent_attempt",
+      "name": "Ideación suicida ACTIVA con intención de actuar, plan específico estructurado, preparación o intento de suicidio reciente",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031589",
+      "snomed_ct": "6471006",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "suic_plan",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "narrative_phrases_es": [
+        "crisis suicida aguda",
+        "ideacion suicida con plan e intencion",
+        "intento de suicidio reciente",
+        "riesgo suicida inminente"
+      ],
+      "clinical_pearl": "Dispara inmediatamente observación 1:1, entorno seguro y evaluación psiquiátrica urgente!"
+    },
+    {
+      "id": "suic_lethal_means_access_and_prior_attempt",
+      "name": "Acceso inmediato a medios letales (arma de fuego, venenos, grandes cantidades de fármacos) y/o antecedente de intento autolítico previo",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031589",
+      "snomed_ct": "6471006",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "suic_means",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "narrative_phrases_es": [
+        "acceso a medios letales e intento previo",
+        "tiene arma o pastillas para suicidarse"
+      ],
+      "clinical_pearl": "La restricción colaborativa de medios letales (involucrando familia) es la intervención preventiva más eficaz!"
+    },
+    {
+      "id": "suic_severe_hopelessness_agitation_intoxication",
+      "name": "Desesperanza extrema, agitación ansiosa severa, insomnio total, nota de despedida o intoxicación aguda por alcohol/sustancias",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000716",
+      "snomed_ct": "6471006",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "suic_acute",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "narrative_phrases_es": [
+        "desesperanza extrema con nota de despedida",
+        "crisis suicida con alcohol"
+      ],
+      "clinical_pearl": "La intoxicación etílica aguda multiplica la impulsividad suicida -> reevaluar SIEMPRE una vez sobrio!"
+    },
+    {
+      "id": "suic_passive_death_wishes_without_plan",
+      "name": "Deseos pasivos de muerte ('ojalá no despertara') sin intención ni plan específico",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031589",
+      "snomed_ct": "6471006",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "suic_pass",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "narrative_phrases_es": [
+        "deseos pasivos de morir sin plan"
+      ],
+      "clinical_pearl": "Exige completar escala C-SSRS completa y elaborar Plan de Seguridad de Stanley-Brown."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "Stanley-Brown / C-SSRS: Ante ideación con plan/intención o intento reciente, activar protección 1:1 STAT y evaluación médica/toxicológica sin demora!"
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "outpatient": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 98.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.2,
+      "icu": 3.5,
+      "ward": 2.2
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "suic_active_ideation_intent_plan_or_recent_attempt",
+      "suic_lethal_means_access_and_prior_attempt",
+      "suic_severe_hopelessness_agitation_intoxication"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "suicide_stat_1to1_safe_room_lethal_means_and_tox_screen",
+      "name": "Protocolo STAT Crisis Suicida (Stanley-Brown / C-SSRS): 1) Observación continua 1:1 en box seguro libre de objetos letales -> 2) Paracetamol sérico + ECG si sospecha ingesta -> 3) Restricción de medios letales + Plan de Seguridad Stanley-Brown + Psiquiatría URGENTE!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "suic_active_ideation_intent_plan_or_recent_attempt",
+        "suic_lethal_means_access_and_prior_attempt",
+        "suic_severe_hopelessness_agitation_intoxication"
+      ],
+      "reason_es": "Protección vital inmediata + Plan de Seguridad Stanley-Brown (reduce eventos suicidas ~45% en JAMA Psychiatry 2018!).",
+      "turnaround_hours": 0.1,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cssrs_suicidality_severity_score",
+      "name": "Escala Columbia de Severidad Suicida — C-SSRS (0–5: 1–2 pasiva/activa sin plan; 3 método sin intención; 4–5 INTENCIÓN/PLAN ACTIVO = Alto Riesgo -> Hospitalización / 1:1!)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estandariza la estratificación de riesgo suicida y separa alta segura con Plan Stanley-Brown de ingreso urgente.",
+      "expected_findings": "C-SSRS 4–5 (intención/plan activo) o conducta reciente define riesgo suicida alto.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "nivel",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "cssrs_0_none",
+          "label": "C-SSRS 0 (Sin ideación ni conducta suicida actual)",
+          "numeric_min": 0.0,
+          "numeric_max": 1.0,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.06
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.88
+        },
+        {
+          "stratum_id": "cssrs_1_to_3_low_mod",
+          "label": "C-SSRS 1–3 (Ideación sin intención/plan firme — Plan de Seguridad Stanley-Brown + Restricción de medios + Seguimiento estrecho!)",
+          "numeric_min": 1.0,
+          "numeric_max": 4.0,
+          "sslr": {
+            "low": 2.5,
+            "high": 7.5
+          },
+          "p_given_disease": 0.38,
+          "p_given_no_disease": 0.09
+        },
+        {
+          "stratum_id": "cssrs_4_to_5_high_imminent",
+          "label": "C-SSRS 4–5 (INTENCIÓN / PLAN ACTIVO — Observación 1:1 + Ingreso Psiquiátrico Protegido!)",
+          "numeric_min": 4.0,
+          "numeric_max": 6.0,
+          "sslr": {
+            "low": 12.0,
+            "high": 40.0
+          },
+          "p_given_disease": 0.6,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "loinc_code": "93245-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "suic_cssrs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SPI_SUICIDE_JAMA_2018"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Escala C-SSRS",
+          "unit": " /5",
+          "prefix_re": "(?:c-ssrs|cssrs|columbia)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "id": "suicide_medical_tox_acetaminophen_ecg_clearance",
+      "name": "Despeje Médico-Toxicológico Obligatorio en Urgencias: Paracetamol sérico, Alcoholemia/Tóxicos, Glucemia, beta-hCG y ECG (QRS/QTc)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta sobreingestas ocultas potencialmente mortales (paracetamol/tricíclicos) antes del traslado psiquiátrico.",
+      "expected_findings": "Estabilidad médica confirmada y sin toxíndrome oculto.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "3298-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "suic_med",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SPI_SUICIDE_JAMA_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms"
+      ]
+    },
+    {
+      "id": "stanley_brown_safety_plan_and_lethal_means_counseling",
+      "name": "Elaboración Colaborativa del Plan de Seguridad Stanley-Brown (6 pasos) + Verificación con Familia de Restricción de Medios Letales",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Intervención estructurada con evidencia de nivel A que reduce a la mitad nuevos intentos post-urgencias.",
+      "expected_findings": "Plan escrito completado y medios letales asegurados fuera del hogar.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "loinc_code": "93373-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Stanley_JAMAPsychiatry_SPI_2018",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "suic_spi",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SPI_SUICIDE_JAMA_2018"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "cssrs_stanley_brown_suicide_criteria",
+      "name": "Criterios de Crisis Suicida y Plan de Seguridad (C-SSRS / Stanley-Brown)",
+      "source_guideline_ref": "SPI_SUICIDE_JAMA_2018",
+      "criteria_type": "additive_score",
+      "summary": "C-SSRS >=4 o intento/plan activo -> 1:1 + Ingreso Psiquiátrico; C-SSRS 1–3 -> Plan Stanley-Brown + Restricción medios + Seguimiento <72 h.",
+      "items": [
+        {
+          "id": "suic_c_high",
+          "label": "C-SSRS 4–5 (intención/plan activo) o intento suicida reciente (+2 pts)",
+          "group": "suic",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "cssrs_suicidality_severity_score",
+                  "values": [
+                    "cssrs_4_to_5_high_imminent"
+                  ]
+                },
+                {
+                  "op": "finding",
+                  "id": "suic_active_ideation_intent_plan_or_recent_attempt",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cssrs_suicidality_severity_score",
+              "values": [
+                "cssrs_0_none"
+              ]
+            }
+          }
+        },
+        {
+          "id": "suic_c_means",
+          "label": "Acceso a medios letales, desesperanza extrema o intoxicación concomitante (+2 pts)",
+          "group": "suic",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "suic_lethal_means_access_and_prior_attempt",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "suic_severe_hopelessness_agitation_intoxication",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "suic_lethal_means_access_and_prior_attempt",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SUICIDE_CRISIS_HIGH_INPATIENT",
+          "label": "Crisis Suicida de Alto Riesgo (4 pts) — Observación 1:1 STAT + Ingreso Psiquiátrico Protegido + Despeje Toxicológico",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "No dar alta; mantener 1:1 y trasladar a psiquiatría hospitalaria tras despeje médico."
+        },
+        {
+          "classification": "SUICIDE_RISK_SPI_FOLLOWUP",
+          "label": "Riesgo Suicida Activo (2–3 pts) — Plan Stanley-Brown + Restricción Medios Letales + Llamada/Cita <72 h",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Involucrar red de apoyo, limitar cantidades de fármacos y asegurar seguimiento cercano."
+        },
+        {
+          "classification": "SUICIDE_RISK_LOW",
+          "label": "Sin crisis suicida aguda (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Abordar salud mental ambulatoria habitual."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Altísima letalidad por conducta autolítica consumada en la ventana aguda y post-alta.",
+    "expected_course_treated": "Reducción significativa (~45%) de conductas suicidas mediante Plan de Seguridad Stanley-Brown, restricción de medios, psicoterapia y tratamiento específico del trastorno afectivo.",
+    "response_milestones": [
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Seguridad física garantizada, despeje toxicológico completo y contacto de seguimiento telefónico/presencial activo.",
+        "action_if_no_response": "Prolongar hospitalización protegida y evaluar TEC o Ketamina/Esketamina en crisis depresiva suicida refractaria."
+      },
+      {
+        "timeframe": "2–6 semanas",
+        "expected_markers": "Descenso sostenido de C-SSRS, adherencia al Plan Stanley-Brown y estabilización con terapia específica (Litio/ISRS/TCC).",
+        "action_if_no_response": "Intensificar nivel de cuidado (hospital de día / reingreso)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Crisis suicida aguda de alto riesgo (C-SSRS 4–5)",
+      "Ideación suicida sin intención firme (C-SSRS 1–3)",
+      "Post-intento autolítico (despeje toxicológico obligatorio!)"
+    ],
+    "complications": [
+      {
+        "name": "Reintento letal en los primeros 7–30 días post-alta sin seguimiento",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Programar cita <72 h + llamadas de seguimiento (Stanley-Brown SPI+)!"
+      },
+      {
+        "name": "Sobredosis fatal con medicación psiquiátrica dispensada (ADT/Litio en exceso)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Dispensar cantidades limitadas no letales y evitar antidepresivos tricíclicos!"
+      }
+    ],
+    "prognosis": "Altamente prevenible con restricción de medios letales, planificación estructurada y continuidad asistencial.",
+    "escalation_or_hospitalization_criteria": [
+      "C-SSRS 4–5, intento reciente con alta letalidad, psicosis/comandos alucinatorios o ausencia de red de contención -> hospitalización obligatoria"
+    ],
+    "follow_up_and_monitoring": "Contacto telefónico estructurado en 24–72 h post-alta y control psiquiátrico semanal el primer mes."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "suicide_crisis_stanley_brown_lithium_and_safe_ssri",
+      "scenario_label": "Crisis Suicida — Plan Stanley-Brown + Estabilización Antisuicida (Litio en Bipolar/TDM / Sertralina en cantidades seguras)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "patient_population": "Adultos en crisis suicida aguda tras estabilización de seguridad 1:1",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "suic_1L_safety_plan_and_safe_ssri_limited_supply",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (Stanley-Brown SPI+ / Depresión Unipolar): Plan de Seguridad 6 pasos + Restricción Medios + Sertralina 50–100 mg/d en dispensación limitada segura (descartar antes bipolaridad!)",
+          "selection_criteria": "ISRS seguro en sobredosis (a diferencia de ADT!) tras excluir episodio bipolar/mixto; vigilar activación las primeras 2 semanas.",
+          "non_pharmacological_measures": [
+            "Plan de Seguridad Stanley-Brown escrito + retirada verificada de armas/fármacos tóxicos + líneas de crisis 24/7",
+            "Psicoterapia centrada en prevención suicida (TCC-SP / DBT) y llamada de seguimiento <72 h"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SPI_SUICIDE_JAMA_2018",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "SPI+ reduce en ~45% las conductas suicidas y duplica la vinculación ambulatoria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Sertralina VO (ISRS seguro en sobredosis — dispensación limitada 7–14 d!)",
+              "inn_en": "sertraline",
+              "drug_class": "ISRS de alto margen de seguridad toxicológica",
+              "rxcui": "36437",
+              "atc": [
+                "N06AB06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "50 mg VO/día (titular hasta 100–200 mg/d; vigilar activación/bipolaridad en semanas 1–2)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Mantenimiento mínimo 6–12 m"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir en cirrosis.",
+                  "elderly_frail": "Vigilar Na+.",
+                  "pregnancy_lactation": "ISRS preferido en embarazo/lactancia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "C-SSRS semanal inicial, activación, Na+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 50.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "suic_1L_safe_ssri",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "suic_2L_lithium_antisuicidal_bipolar_or_recurrent_mdd",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Trastorno Bipolar o Depresión Recurrente de Alto Riesgo Suicida: Carbonato de Litio (único estabilizador con reducción demostrada de mortalidad por suicidio — dispensar supervisado!)",
+          "selection_criteria": "Indicado en bipolaridad o TDM recurrente severa con litemia monitorizada y custodia familiar de medicación (estrecho margen terapéutico en sobredosis!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SPI_SUICIDE_JAMA_2018",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Litio reduce significativamente el riesgo de suicidio consumado en trastornos del ánimo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Carbonato de Litio VO (Efecto antisuicida específico — custodia/litemia!)",
+              "inn_en": "lithium_carbonate",
+              "drug_class": "Estabilizador del ánimo antisuicida",
+              "rxcui": "6448",
+              "atc": [
+                "N05AN01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "300 mg VO c/12 h titulando a litemia 0.6–0.8 mEq/L (evitar AINEs/diuréticos y supervisar suministro!)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Mantenimiento supervisado"
+                },
+                "adjustments": {
+                  "renal": "Ajustar/evitar si TFG <30–45!",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Meta baja 0.4–0.6 mEq/L.",
+                  "pregnancy_lactation": "Asesorar riesgo Ebstein en 1T."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Litemia c/5–7 d inicial, TFG, TSH, custodia segura"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "suic_2L_lithium",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SUICIDE_TCA_OPIOID_OVERDOSE_LETHALITY_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "fentanyl",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AA",
+        "N02A",
+        "N05BA"
+      ],
+      "trigger_rx_tags": [
+        "TCA",
+        "OPIOID",
+        "BENZODIAZEPINE",
+        "NSAID"
+      ],
+      "message": "ALERTA DE SEGURIDAD EN CRISIS SUICIDA: ¡EVITAR prescribir cantidades letales de Tricíclicos (N06AA — arritmias mortales en sobredosis!), Opioides (Fentanilo) o Benzodiacepinas, y evitar AINEs (Ibuprofeno) si el paciente inicia Litio (toxicidad lítica grave)!",
+      "guideline_ref": "SPI_SUICIDE_JAMA_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SPI_SUICIDE_JAMA_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "29998307",
+      "note": "Stanley, Brown et al. Safety Planning Intervention With Follow-up in the ED (JAMA Psychiatry 2018)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MB26.A"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "9166ece42daa24f7",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

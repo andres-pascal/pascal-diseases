@@ -1,0 +1,742 @@
+{
+  "id": "opioid_use_disorder_withdrawal",
+  "name_es": "Trastorno por Consumo y Abstinencia de Opioides — TUO (ASAM 2020)",
+  "name_en": "Opioid Use Disorder & Withdrawal — OUD (ASAM 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "6C43.4",
+      "title_es": "Abstinencia de opioides / Trastorno por consumo de opioides",
+      "title_en": "Opioid withdrawal / Opioid dependence",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento o del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1422892687"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F11.23"
+      ],
+      "snomed_ct": [
+        "87132004"
+      ],
+      "mondo": [
+        "MONDO:0005165"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009293"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Abstinencia de opioides",
+      "Trastorno por consumo de opioides",
+      "TUO",
+      "Dependencia de opioides",
+      "Buprenorfina"
+    ],
+    "synonyms_en": [
+      "Opioid use disorder",
+      "OUD",
+      "Opioid withdrawal"
+    ],
+    "specialties": [
+      "Psiquiatría",
+      "Medicina de Adicciones",
+      "Urgencias",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Psiquiátrico / Adicciones"
+    ],
+    "etiology_category": "toxic_drug",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno crónico tratable por uso compulsivo de opioides (heroína, fentanilo, oxicodona/morfina) y síndrome de abstinencia aguda noradrenérgica (piloerección/'piel de gallina', midriasis, rinorrea/lagrimeo, diarrea, vómitos, mialgias/artralgias intensas, diaforesis y ansiedad; Actualización ASAM 2020 — Crotty et al.). **TERAPIA SALVAVIDAS DE 1.ª LÍNEA (ASAM 2020 Strong):** ¡Iniciar **MEDICACIÓN PARA TUO (MOUD): BUPRENORFINA-NALOXONA sublingual o METADONA** — reduce la mortalidad por sobredosis y mortalidad total en **>50%** (la 'desintoxicación' aislada sin MOUD tiene >80% de recaída y MULTIPLICA las muertes por pérdida de tolerancia!) + entregar **NALOXONA DOMICILIARIA** a TODOS! **REGLA CRÍTICA DE INDUCCIÓN DE BUPRENORFINA (¡EVITAR ABSTINENCIA PRECIPITADA!):** la Buprenorfina es un agonista parcial de altísima afinidad -> **MEDIR ESCALA COWS** y administrar la 1.ª dosis SOLO cuando **`COWS >=8–12`** (abstinencia leve-moderada objetiva ya instalada: midriasis, piloerección, taquicardia -> en usuarios de fentanilo ilícito considerar microinducción o esperar >=24–48 h + COWS >=12–13)! **CONTRAINDICACIÓN PASCAL-Rx:** ¡**NO combinar Metadona con fármacos QTc (Amiodarona, Levofloxacino, Claritromicina)** ni **Buprenorfina/Metadona con Benzodiacepinas no supervisadas**!",
+    "fisiopatologia_esencial": "Desensibilización de receptores opioides mu -> al cesar el opioide se desinhibe masivamente el locus coeruleus (tormenta noradrenérgica) -> cuadro visceral/autonómico severo e intenso craving que impulsa recaída mortal.",
+    "epidemiologia_clave": "Principal motor de la crisis global de muertes por sobredosis; iniciar Buprenorfina directamente desde urgencias duplica la retención en tratamiento a 30 días!",
+    "factores_de_riesgo": [
+      "Uso ilícito de fentanilo/heroína o escalada de opioides prescritos, sobredosis previa y alta hospitalaria/carcelaria reciente (pérdida de tolerancia!)",
+      "Uso concomitante de benzodiacepinas o alcohol (multiplica letalidad!)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "ASAM 2020 (Strong): ¡NUNCA administrar Buprenorfina estándar a un paciente con COWS <8 que aún tiene agonista pleno (fentanilo/metadona/heroína) en sus receptores — desplaza al agonista y desencadena una ABSTINENCIA PRECIPITADA brutal! Esperar COWS >=8–12 (o usar protocolo de microinducción Bernese)!",
+      "Iniciar Buprenorfina-Naloxona directamente en Urgencias ('ED-initiated Buprenorphine') + entrega gratuita de Naloxona nasal + puente a clínica ambulatoria salva vidas de forma inmediata!",
+      "Tamizar siempre VIH, Hepatitis C (VHC), Hepatitis B y ofrecer profilaxis/tratamiento curativo de VHC y PrEP!"
+    ],
+    "trampas_diagnosticas": [
+      "Ofrecer únicamente 'desintoxicación con clonidina y alta sin MOUD': la pérdida de tolerancia tras 5–7 días de abstinencia hace que una recaída normal sea MORTAL!",
+      "Prescribir Metadona a un paciente tomando Claritromicina, Amiodarona o Levofloxacino sin ECG QTc -> riesgo severo de Torsades de Pointes!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "opioid_overdose_acute",
+        "icd11_code": "NE61",
+        "name_es": "Sobredosis Aguda de Opioides (Opuesto: Depresión Respiratoria/Miosis)",
+        "distinguishing_clue": "Sobredosis = miosis puntiforme + bradipnea -> Naloxona STAT; Abstinencia = midriasis + diarrea/piloerección -> Buprenorfina!"
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "oud_withdrawal_mydriasis_piloerection_rhinorrhea_diarrhea",
+      "name": "Signos objetivos de abstinencia opioide (COWS): midriasis, piloerección ('piel de gallina'), lagrimeo/rinorrea, bostezos, diaforesis, diarrea/vómitos, taquicardia y dolor óseo-muscular",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0011499",
+      "snomed_ct": "87132004",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "oud_wd",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "narrative_phrases_es": [
+        "abstinencia de opioides",
+        "piloereccion midriasis y diarrea por opioides",
+        "sindrome de abstinencia heroina o fentanilo"
+      ],
+      "clinical_pearl": "Los signos objetivos (midriasis, piloerección, taquicardia) garantizan que es seguro iniciar Buprenorfina (COWS >=8–12)!"
+    },
+    {
+      "id": "oud_compulsive_use_craving_loss_of_control_tolerance",
+      "name": "Criterios DSM-5 de TUO: uso compulsivo de opioides, craving intenso, pérdida de control, tolerancia o continuación del consumo pese a consecuencias graves/sobredosis",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000708",
+      "snomed_ct": "87132004",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "oud_use",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "narrative_phrases_es": [
+        "trastorno por consumo de opioides",
+        "dependencia de fentanilo o heroina",
+        "craving intenso opioides"
+      ],
+      "clinical_pearl": "Indicación directa de MOUD a largo plazo (Buprenorfina o Metadona) + Naloxona!"
+    },
+    {
+      "id": "oud_prior_overdose_or_recent_abstinence_tolerance_loss",
+      "name": "Antecedente de sobredosis previa o período reciente de abstinencia (prisión/hospital/detox -> pérdida aguda de tolerancia con máximo riesgo fatal!)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002093",
+      "snomed_ct": "87132004",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "oud_od",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "narrative_phrases_es": [
+        "antecedente de sobredosis opioide",
+        "alto riesgo de sobredosis tras abstinencia"
+      ],
+      "clinical_pearl": "Entregar Naloxona nasal inmediatamente antes del alta!"
+    },
+    {
+      "id": "oud_iv_use_bloodborne_risk_hiv_hcv",
+      "name": "Uso de opioides por vía intravenosa (riesgo de VHC, VIH, endocarditis infecciosa y abscesos cutáneos)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002719",
+      "snomed_ct": "87132004",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "oud_iv",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "narrative_phrases_es": [
+        "uso de opioides intravenosos"
+      ],
+      "clinical_pearl": "Solicitar serologías VIH/VHC/VHB y auscultar soplos si hay fiebre."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": false,
+    "rationale": "ASAM 2020: Medir escala COWS (>=8–12 antes de Buprenorfina estándar!) para inducir MOUD sin abstinencia precipitada y proveer Naloxona."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "emergency": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 52.0,
+      "ward": 52.0,
+      "emergency": 52.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cows_clinical_opiate_withdrawal_scale",
+      "name": "Escala Clínica de Abstinencia de Opioides — COWS (0–48 pts: 5–12 leve; >=8–12 UMBRAL SEGURO para inducción estándar de Buprenorfina SL; >=13 moderada-grave!)",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantifica objetivamente la abstinencia opioide y determina el momento seguro exacto para iniciar Buprenorfina sin precipitar abstinencia!",
+      "expected_findings": "COWS >=12–13 confirma abstinencia moderada-grave lista para inducción inmediata con Buprenorfina 4–8 mg SL.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "cows_lt_8_wait_no_bup",
+          "label": "COWS <8 puntos (Sin abstinencia suficiente — ¡ESPERAR antes de Buprenorfina estándar para evitar abstinencia precipitada!)",
+          "numeric_min": 0.0,
+          "numeric_max": 8.0,
+          "sslr": {
+            "low": 0.02,
+            "high": 0.1
+          },
+          "p_given_disease": 0.05,
+          "p_given_no_disease": 0.85
+        },
+        {
+          "stratum_id": "cows_8_to_12_mild_ready",
+          "label": "COWS 8–12 puntos (Abstinencia Leve-Moderada — Umbral seguro para inducción de Buprenorfina SL si agonista corto!)",
+          "numeric_min": 8.0,
+          "numeric_max": 13.0,
+          "sslr": {
+            "low": 2.5,
+            "high": 7.5
+          },
+          "p_given_disease": 0.35,
+          "p_given_no_disease": 0.1
+        },
+        {
+          "stratum_id": "cows_ge_13_moderate_severe",
+          "label": "COWS >=13 puntos (Abstinencia Moderada-Grave — Inducción Buprenorfina 4–8 mg SL INMEDIATA!)",
+          "numeric_min": 13.0,
+          "numeric_max": 50.0,
+          "sslr": {
+            "low": 8.0,
+            "high": 24.0
+          },
+          "p_given_disease": 0.6,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "loinc_code": "91383-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "oud_cows",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASAM_OUD_2020"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Escala COWS",
+          "unit": " pts",
+          "prefix_re": "(?:escala\\s+cows|cows)\\s+(?:de\\s+)?",
+          "min": 0,
+          "max": 48
+        }
+      ]
+    },
+    {
+      "id": "oud_dsm5_structured_assessment_and_urine_fentanyl_tox",
+      "name": "Evaluación DSM-5 de TUO (>=2 criterios en 12 m) + Toxicología Urinaria (panel ampliado incluyendo Fentanilo/Metadona — define estrategia de inducción!)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma TUO e identifica fentanilo lipofílico o metadona (que requieren espera mayor o microinducción para Buprenorfina).",
+      "expected_findings": "Criterios DSM-5 positivos y perfil de opioide identificado.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "19295-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "oud_dsm",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASAM_OUD_2020"
+      ]
+    },
+    {
+      "id": "oud_hiv_hcv_hbv_lfts_and_ecg_qtc_before_methadone",
+      "name": "Panel Pre-MOUD (ASAM 2020): VIH, Anti-VHC, HBsAg, Hepatograma, Test de Embarazo y ECG (QTc OBLIGATORIO si se elige Metadona!)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta infecciones virales tratables y asegura QTc <450–500 ms antes de Metadona.",
+      "expected_findings": "Serologías, hepatograma y QTc basales documentados.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "24325-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Crotty_JAddictMed_ASAM_OUD_2020",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "oud_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASAM_OUD_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "asam_2020_oud_moud_criteria",
+      "name": "Criterios Diagnósticos y de Inducción MOUD en TUO (ASAM 2020)",
+      "source_guideline_ref": "ASAM_OUD_2020",
+      "criteria_type": "additive_score",
+      "summary": "TUO DSM-5 + Abstinencia COWS >=8–12 -> Inducción Buprenorfina-Naloxona SL (o Metadona) + Naloxona domiciliaria.",
+      "items": [
+        {
+          "id": "oud_c_dsm",
+          "label": "Trastorno por Consumo de Opioides (uso compulsivo/craving/tolerancia) (+2 pts)",
+          "group": "oud",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "oud_compulsive_use_craving_loss_of_control_tolerance",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "oud_dsm5_structured_assessment_and_urine_fentanyl_tox",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "oud_compulsive_use_craving_loss_of_control_tolerance",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "oud_c_cows",
+          "label": "Abstinencia objetiva instalada (COWS >=8–13 o midriasis/piloerección) (+2 pts)",
+          "group": "oud",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "cows_clinical_opiate_withdrawal_scale",
+                  "values": [
+                    "cows_8_to_12_mild_ready",
+                    "cows_ge_13_moderate_severe"
+                  ]
+                },
+                {
+                  "op": "finding",
+                  "id": "oud_withdrawal_mydriasis_piloerection_rhinorrhea_diarrhea",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cows_clinical_opiate_withdrawal_scale",
+              "values": [
+                "cows_lt_8_wait_no_bup"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "OUD_READY_BUPRENORPHINE_MOUD",
+          "label": "TUO con Abstinencia Lista para Inducción (4 pts) — Buprenorfina-Naloxona SL + Naloxona Domiciliaria (ASAM 2020)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Iniciar Buprenorfina 4–8 mg SL -> meta 16 mg/d + puente ambulatorio."
+        },
+        {
+          "classification": "OUD_WAIT_OR_MICROINDUCTION",
+          "label": "TUO Confirmado (2–3 pts) — Esperar COWS >=8–12 (o microinducción) y entregar Naloxona",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Soporte sintomático (clonidina/ondansetrón) mientras alcanza COWS >=8–12."
+        },
+        {
+          "classification": "OUD_UNLIKELY",
+          "label": "TUO improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar dolor crónico u otros trastornos."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Altísima mortalidad por sobredosis de fentanilo/heroína, endocarditis bacteriana, VIH/VHC y recaída >80% tras desintoxicación sin mantenimiento.",
+    "expected_course_treated": "Con MOUD mantenido (Buprenorfina o Metadona), la mortalidad disminuye >50%, cesan la abstinencia y el craving y se recupera estabilidad funcional.",
+    "response_milestones": [
+      {
+        "timeframe": "1–3 horas post-1.ª dosis Buprenorfina SL",
+        "expected_markers": "Alivio rápido de abstinencia (caída COWS <5) sin abstinencia precipitada.",
+        "action_if_no_response": "Si empeora abruptamente (abstinencia precipitada): rescate con dosis más altas de Buprenorfina (macrodosis) + clonidina/ondansetrón!"
+      },
+      {
+        "timeframe": "1–3 meses de mantenimiento MOUD",
+        "expected_markers": "Retención en tratamiento, supresión del craving y vinculación a cuidados VIH/VHC/salud mental.",
+        "action_if_no_response": "Optimizar dosis (16–24 mg/d), valorar Buprenorfina mensual SC o rotar a Metadona."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Abstinencia aguda opioide (inducción ED/hospitalaria)",
+      "Mantenimiento MOUD a largo plazo",
+      "Embarazo con TUO (¡Buprenorfina o Metadona OBLIGATORIAS — nunca detox agudo en embarazo!)"
+    ],
+    "complications": [
+      {
+        "name": "Abstinencia precipitada por administrar Buprenorfina con COWS <8 / fentanilo activo",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Confirmar COWS >=8–12 (>12–13 si fentanilo) antes de inducción estándar!"
+      },
+      {
+        "name": "Torsades de Pointes por Metadona + prolongadores del QTc o depresión respiratoria con Benzodiacepinas",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "ECG QTc obligatorio bajo Metadona y reducción de daños + Naloxona siempre!"
+      }
+    ],
+    "prognosis": "Excelente reducción de mortalidad y recuperación funcional sostenida mientras se mantenga MOUD (no fijar plazo arbitrario para suspender!).",
+    "escalation_or_hospitalization_criteria": [
+      "Sobredosis con depresión respiratoria, sepsis/endocarditis o abstinencia severa con deshidratación/embarazo -> urgencias"
+    ],
+    "follow_up_and_monitoring": "COWS en inducción, control clínico semanal inicial -> mensual, Naloxona vigente y ECG QTc anual si Metadona."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "oud_asam_2020_buprenorphine_and_methadone",
+      "scenario_label": "TUO y Abstinencia Opioide — Buprenorfina-Naloxona SL 1.ª Línea / Metadona 2.ª Línea + Naloxona (ASAM 2020)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos y embarazadas con TUO y abstinencia opioide",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "oud_1L_buprenorphine_naloxone_sl_after_cows_ge_8",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ASAM 2020 Strong): Buprenorfina-Naloxona Sublingual (4–8 mg SL cuando COWS >=8–12 -> titular a 16 mg/día) + Naloxona Nasal Domiciliaria",
+          "selection_criteria": "Agonista parcial con efecto techo respiratorio (altísima seguridad en sobredosis!), iniciable en urgencias o APS y seguro en embarazo!",
+          "non_pharmacological_measures": [
+            "Entrega inmediata de Naloxona nasal + educación a familia/pares sobre signos de sobredosis",
+            "Consejería psicosocial voluntaria (¡NUNCA condicionar el acceso a Buprenorfina a asistir a terapia!)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASAM_OUD_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Buprenorfina y Metadona son terapias de 1.ª línea salvavidas que reducen mortalidad >50%; evitar detox sin mantenimiento."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Buprenorfina-Naloxona Sublingual (Solo iniciar con COWS >=8–12!)",
+              "inn_en": "buprenorphine_naloxone",
+              "drug_class": "Agonista parcial mu de alta afinidad (MOUD 1.ª línea)",
+              "rxcui": "352362",
+              "atc": [
+                "N07BC51"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4–8 mg SL cuando COWS >=8–12 (repetir 4–8 mg a la hora hasta máx 16 mg día 1)",
+                "maintenance_dose": "16 mg SL una vez al día (rango 8–24 mg/d mantenimiento crónico)",
+                "route": "sublingual",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "Mantenimiento indefinido (no suspender arbitrariamente!)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Usar buprenorfina sola si cirrosis grave.",
+                  "elderly_frail": "Titular suave.",
+                  "pregnancy_lactation": "SEGURA Y RECOMENDADA EN EMBARAZO (ASAM 2020)!"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "COWS en inducción, supresión de craving, retención"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 16.0,
+                  "route": "sublingual",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "oud_1L_buprenorphine",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.025
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "oud_2L_methadone_full_agonist_high_tolerance",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Alta Tolerancia a Fentanilo o Falla a Buprenorfina (ASAM 2020 Strong): Metadona VO 20–30 mg inicial -> titulación lenta supervisada (¡ECG QTc obligatorio!)",
+          "selection_criteria": "Agonista mu pleno con máxima retención en dependencia severa de fentanilo; requiere titulación lenta (vida media larga -> riesgo acumulación días 3–5!) y vigilancia estricta de QTc/CYP3A4.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASAM_OUD_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Metadona es terapia de 1.ª línea equivalente en programas estructurados, ideal en alta tolerancia; vigilar QTc e interacciones CYP."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metadona VO (Agonista pleno — titulación lenta + ECG QTc!)",
+              "inn_en": "methadone",
+              "drug_class": "Agonista opioide pleno de acción prolongada",
+              "rxcui": "6813",
+              "atc": [
+                "N07BC02"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "20–30 mg VO día 1 (¡NO subir más rápido que c/3–5 días por acumulación!)",
+                "maintenance_dose": "60–120 mg VO/día mantenimiento supervisado",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "Mantenimiento supervisado"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste mayor.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Vigilar sedación y QTc.",
+                  "pregnancy_lactation": "ESTÁNDAR SEGURO EN EMBARAZO (evitar abstinencia fetal!)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG QTc basal y al subir >100 mg, sedación días 1–5, interacciones CYP"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "oud_2L_methadone",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_OUD_QT_AND_CYP_INDUCER_METHADONE_BZD_CAUTION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "rifampin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA09",
+        "J04AB02",
+        "J01MA12",
+        "N05BA"
+      ],
+      "trigger_rx_tags": [
+        "QT_PROLONGING",
+        "STRONG_CYP3A4_INDUCER",
+        "BENZODIAZEPINE"
+      ],
+      "message": "ALERTA PASCAL-Rx en TUO (ASAM 2020): Amiodarona, Claritromicina y Levofloxacino prolongan QTc con Metadona (Torsades!); Rifampicina induce CYP3A4 y PRECIPITA ABSTINENCIA OPIOIDE severa bajo Metadona; co-uso con Benzodiacepinas aumenta riesgo respiratorio (proveer Naloxona, NO negar MOUD!)!",
+      "guideline_ref": "ASAM_OUD_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ASAM_OUD_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32209915",
+      "note": "Crotty et al. ASAM National Practice Guideline for Opioid Use Disorder 2020 Focused Update (J Addict Med 2020)"
+    },
+    {
+      "type": "ICD11",
+      "id": "6C43.4"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "0c25ba25f0eae09e",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

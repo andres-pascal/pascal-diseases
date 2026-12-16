@@ -1,0 +1,778 @@
+{
+  "id": "icu_acquired_delirium_sedation",
+  "name_es": "Analgesia, Sedación y Delirium en UCI — Bundle ABCDEF (SCCM PADIS)",
+  "name_en": "ICU Pain, Agitation/Sedation & Delirium — PADIS / ABCDEF Bundle",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "MB24.F",
+      "title_es": "Agitación, sedación y delirium en paciente crítico UCI (PADIS)",
+      "title_en": "ICU-acquired delirium and agitation/sedation syndrome",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/1356170161"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F05",
+        "R45.1"
+      ],
+      "snomed_ct": [
+        "2776000"
+      ],
+      "mondo": [
+        "MONDO:0005570"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003693"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Delirium en UCI",
+      "Sedación UCI",
+      "PADIS",
+      "Bundle ABCDEF"
+    ],
+    "synonyms_en": [
+      "ICU delirium",
+      "PADIS",
+      "ABCDEF bundle"
+    ],
+    "specialties": [
+      "Medicina Intensiva",
+      "Medicina Interna",
+      "Anestesiología"
+    ],
+    "organ_systems": [
+      "Neurológico / Crítico UCI"
+    ],
+    "etiology_category": "toxic_drug",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Disfunción cerebral aguda de altísima prevalencia en UCI (~30–80% en ventilación mecánica), íntimamente ligada al exceso de sedación profunda y benzodiacepinas, que incrementa mortalidad, días de ventilación mecánica y demencia post-UCI (Guías SCCM PADIS — Devlin et al.). **PRINCIPIOS RECTORES PADIS (Strong):** 1) **Analgosedación ('Analgesia Primero')** titulando dolor antes que sedantes; 2) **SEDACIÓN LIGERA (`RASS 0 a -2`)** con vacaciones diarias de sedación y pruebas de respiración espontánea (Bundle **ABCDEF**!); 3) **NO BENZODIACEPINAS EN UCI:** elegir **Propofol** o **Dexmedetomidina** en lugar de Midazolam/Lorazepam (las benzodiacepinas son el mayor predictor iatrogénico modificable de delirium en UCI!!); 4) **Tamizaje obligatorio cada turno con CAM-ICU o ICDSC** (recordar que el **delirium HIPOACTIVO** es el más frecuente y el de peor pronóstico!); 5) **NO usar Haloperidol ni antipsicóticos de rutina para prevenir o tratar delirium** (PADIS Conditional Against — reservar solo para agitación severa con riesgo de autoextubación tras vigilar QTc!)!",
+    "fisiopatologia_esencial": "Neuroinflamación sistémica (sepsis/hipoxia) + disrupción sueño-vigilia UCI + acumulación de benzodiacepinas/opioides/anticolinérgicos -> desequilibrio colinérgico-dopaminérgico -> delirium hiperactivo, hipoactivo o mixto y prolongación de VM.",
+    "epidemiologia_clave": "Afecta a ~30% de pacientes UCI generales y hasta 70–80% en ventilación mecánica; cada día de delirium en UCI incrementa la mortalidad a 6 meses ~10%.",
+    "factores_de_riesgo": [
+      "Infusiones continuas de Benzodiacepinas (Midazolam/Lorazepam) y sedación profunda (RASS -4/-5)",
+      "Sepsis, ventilación mecánica, hipoxemia, inmovilidad, edad avanzada y privación de sueño/gafas/audífonos"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "SCCM PADIS (Strong): ¡Usar Propofol o Dexmedetomidina en lugar de Midazolam/Lorazepam para sedación en adultos ventilados — acorta el destete y reduce drásticamente el delirium!",
+      "La Dexmedetomidina es especialmente útil en UCI cuando el delirium hiperactivo impide el destete/extubación (permite sedación cooperativa sin depresión respiratoria — vigilar bradicardia/hipotensión!).",
+      "Implementar el Bundle ABCDEF completo (Assess pain, Both SAT+SBT, Choice of analgesia/sedation, Delirium, Early mobility, Family engagement) reduce mortalidad hospitalaria en ~30–60%!"
+    ],
+    "trampas_diagnosticas": [
+      "Dejar a un paciente ventilado en infusión continua de Midazolam en RASS -4 sin necesidad clínica (SDRA grave/PIC) -> dispara delirium prolongado y debilidad adquirida en UCI!",
+      "Prescribir Haloperidol o Quetiapina de rutina para delirium hipoactivo silencioso -> cero beneficio demostrado (ensayo MIND-USA) y riesgo real de QTc largo/Torsades!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "alcohol_withdrawal_delirium_tremens",
+        "icd11_code": "6C40.4",
+        "name_es": "Delirium Tremens (Excepción donde SÍ se usan BZD!)",
+        "distinguishing_clue": "En abstinencia alcohólica o de benzodiacepinas, las BZD SÍ son el tratamiento de 1.ª línea (única gran excepción a la regla anti-BZD en UCI!)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "padis_icu_acute_fluctuating_inattention_cam_icu",
+      "name": "Paciente crítico en UCI con cambio agudo/fluctuante del estado mental e inatención (CAM-ICU positivo — hiperactivo o hipoactivo silencioso!)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "padis_cam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "narrative_phrases_es": [
+        "delirium en uci",
+        "cam icu positivo",
+        "delirium asociado a ventilacion mecanica"
+      ],
+      "clinical_pearl": "El fenotipo hipoactivo pasa inadvertido sin tamizaje activo con CAM-ICU cada 8–12 h!"
+    },
+    {
+      "id": "padis_agitation_ventilator_dyssynchrony_self_extubation_risk",
+      "name": "Agitación psicomotriz en UCI (RASS +2 a +4), desadaptación al ventilador o riesgo inminente de autoextubación/retirada de catéteres",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000713",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "padis_agit",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "narrative_phrases_es": [
+        "agitacion en uci con riesgo de autoextubacion",
+        "rass alto en ventilacion mecanica"
+      ],
+      "clinical_pearl": "Evaluar SIEMPRE dolor (CPOT/BPS), hipoxemia, globo vesical y desadaptación antes de subir sedantes!"
+    },
+    {
+      "id": "padis_benzodiazepine_or_deep_sedation_exposure",
+      "name": "Exposición a infusión de benzodiacepinas (midazolam/lorazepam), sedación profunda prolongada (RASS <=-3) o privación de sueño/movilidad en UCI",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "padis_bzd",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "narrative_phrases_es": [
+        "sedacion profunda con midazolam en uci"
+      ],
+      "clinical_pearl": "Suspender benzodiacepinas y pasar a sedación ligera (RASS 0 a -2) con Dexmedetomidina/Propofol!"
+    },
+    {
+      "id": "padis_uncontrolled_pain_hypoxia_sepsis_precipitant",
+      "name": "Desencadenante médico activo en UCI: dolor no controlado (BPS/CPOT alto), sepsis, hipoxemia, retención urinaria o desequilibrio metabólico",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "2776000",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "padis_trig",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "narrative_phrases_es": [
+        "dolor no controlado causando agitacion uci"
+      ],
+      "clinical_pearl": "La analgosedación multimodal reduce drásticamente el requerimiento de sedantes."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "SCCM PADIS: Tamizaje CAM-ICU + RASS inmediato en UCI; rotar a Dexmedetomidina/Propofol y aplicar Bundle ABCDEF sin retraso ante agitación/autoextubación!"
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.25,
+      "high": 0.5
+    },
+    "emergency": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.06,
+      "high": 0.16
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 84.0,
+      "icu": 90.0,
+      "ward": 78.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.8,
+      "icu": 2.2,
+      "ward": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "padis_agitation_ventilator_dyssynchrony_self_extubation_risk",
+      "padis_icu_acute_fluctuating_inattention_cam_icu"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "padis_stat_abcdef_bundle_light_sedation_and_stop_bzd",
+      "name": "Protocolo STAT PADIS / Bundle ABCDEF: 1) Descartar hipoxia/hipoglucemia/dolor (CPOT/BPS) -> 2) SUSPENDER Benzodiacepinas -> 3) Titular sedación ligera (RASS 0 a -2) con Dexmedetomidina o Propofol + SAT/SBT diario!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "padis_agitation_ventilator_dyssynchrony_self_extubation_risk",
+        "padis_icu_acute_fluctuating_inattention_cam_icu"
+      ],
+      "reason_es": "SCCM PADIS: el bundle ABCDEF y evitar benzodiacepinas reducen mortalidad UCI, días de ventilación y deterioro cognitivo post-UCI!",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cam_icu_validated_delirium_assessment",
+      "name": "Evaluación CAM-ICU / ICDSC Validada (Estándar de Oro PADIS — cambio agudo/fluctuante + inatención + RASS alterado o pensamiento desorganizado)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Diagnostica objetivamente delirium en pacientes ventilados o no verbales en <2 minutos.",
+      "expected_findings": "CAM-ICU positivo confirma delirium adquirido en UCI.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "binary",
+      "loinc_code": "72107-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "padis_tool",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SCCM_PADIS_2018"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.8,
+        "high": 0.92
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "CAM-ICU positivo (Delirium en UCI confirmado)",
+          "phrases": [
+            "cam icu positivo confirmado",
+            "icdsc mayor o igual a 4"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "CAM-ICU negativo (Sin delirium en UCI)",
+          "phrases": [
+            "cam icu negativo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rass_sedation_scale_and_cpot_pain_assessment",
+      "name": "Escala RASS (meta sedación ligera 0 a -2) + Escala de Dolor Conductual CPOT/BPS (analgosedación primero!)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Guía titulación segura de analgosedación evitando sobersedación profunda (RASS <=-3).",
+      "expected_findings": "RASS fuera de meta (+2 a +4 agitación o <=-3 sobersedación) / CPOT >=3.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "72108-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.0,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "padis_rass",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SCCM_PADIS_2018"
+      ]
+    },
+    {
+      "id": "padis_abg_glucose_electrolytes_qtc_safety",
+      "name": "Gasometría (PaO2/PaCO2), Glucemia capilar, Electrolitos y ECG (QTc basal si se contempla rescate antipsicótico)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descarta causas reversibles inmediatas de agitación UCI (hipoxemia, hipercapnia, hipoglucemia) y mide QTc.",
+      "expected_findings": "Causas metabólicas/respiratorias corregidas y QTc conocido.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "24336-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Devlin_CritCareMed_PADIS_2018",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "padis_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SCCM_PADIS_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "potassium_meq_l",
+        "magnesium_mg_dl"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "sccm_padis_icu_delirium_criteria",
+      "name": "Criterios PADIS de Delirium y Analgosedación en UCI (SCCM)",
+      "source_guideline_ref": "SCCM_PADIS_2018",
+      "criteria_type": "additive_score",
+      "summary": "CAM-ICU positivo + Desregulación RASS/Dolor -> Bundle ABCDEF + Dexmedetomidina/Propofol (evitar BZD!).",
+      "items": [
+        {
+          "id": "pad_c_cam",
+          "label": "CAM-ICU / ICDSC positivo para delirium en UCI (+2 pts)",
+          "group": "pad",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "cam_icu_validated_delirium_assessment",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "finding",
+                  "id": "padis_icu_acute_fluctuating_inattention_cam_icu",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cam_icu_validated_delirium_assessment",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "pad_c_rass",
+          "label": "Agitación (RASS >=+2), riesgo autoextubación o sobersedación por BZD (+2 pts)",
+          "group": "pad",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "padis_agitation_ventilator_dyssynchrony_self_extubation_risk",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "rass_sedation_scale_and_cpot_pain_assessment",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "padis_agitation_ventilator_dyssynchrony_self_extubation_risk",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ICU_DELIRIUM_PADIS_ACTIVE",
+          "label": "Delirium / Agitación UCI Confirmado (4 pts) — Bundle ABCDEF + Dexmedetomidina (NO Benzodiacepinas!)",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Suspender BZD, optimizar analgesia y titular sedación ligera RASS 0 a -2."
+        },
+        {
+          "classification": "ICU_DELIRIUM_MONITOR",
+          "label": "Delirium / Riesgo PADIS (2–3 pts) — Completar CAM-ICU + Movilización precoz",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Medidas no farmacológicas, sueño nocturno y control del dolor."
+        },
+        {
+          "classification": "ICU_DELIRIUM_UNLIKELY",
+          "label": "Sin delirium UCI (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Mantener prevención ABCDEF diaria."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Prolongación de ventilación mecánica, autoextubación, mortalidad incrementada y deterioro neurocognitivo crónico tipo demencia post-UCI (síndrome post-UCI).",
+    "expected_course_treated": "Acortamiento significativo de días de delirium y ventilación mediante protocolo ABCDEF, analgesia multimodal y sedación ligera sin benzodiacepinas.",
+    "response_milestones": [
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Logro de RASS 0 a -2 confortable, dolor controlado (CPOT <3) y éxito en prueba diaria de despertar (SAT).",
+        "action_if_no_response": "Re-evaluar sepsis oculta, abstinencia alcohólica/nicotina no detectada o síndrome serotoninérgico."
+      },
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "CAM-ICU negativo sostenido, extubación exitosa y movilización precoz fuera de cama.",
+        "action_if_no_response": "Descartar patología estructural SNC o encefalopatía metabólica/farmacológica persistente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Delirium hipoactivo UCI (más frecuente y letal)",
+      "Delirium hiperactivo (riesgo autoextubación)",
+      "Delirium mixto"
+    ],
+    "complications": [
+      {
+        "name": "Bradicardia / hipotensión por Dexmedetomidina o síndrome de infusión de Propofol (PRIS)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Evitar bolos de carga de Dexmedetomidina; vigilar triglicéridos/CK/lactato bajo Propofol >48 h!"
+      },
+      {
+        "name": "Deterioro cognitivo persistente post-UCI y debilidad adquirida en UCI",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Prevenible con movilización precoz y cero benzodiacepinas!"
+      }
+    ],
+    "prognosis": "Mejoría sustancial de supervivencia y autonomía cognitiva al alta con adherencia estricta al bundle ABCDEF.",
+    "escalation_or_hospitalization_criteria": [
+      "Manejo en UCI con monitoreo hemodinámico continuo, RASS y CAM-ICU por turno"
+    ],
+    "follow_up_and_monitoring": "CPOT/BPS, RASS c/2–4 h, CAM-ICU c/8–12 h, FC/PA bajo Dexmedetomidina y QTc si rescate antipsicótico."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "padis_2018_dexmedetomidine_analgosedation",
+      "scenario_label": "Delirium / Agitación UCI — Dexmedetomidina + Analgesia Multimodal (SCCM PADIS — Cero BZD!)",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos críticos en UCI con agitación o delirium impidiendo destete",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "padis_1L_dexmedetomidine_light_sedation",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Sedación Ligera / Destete con Delirium Agitado (SCCM PADIS Strong): Dexmedetomidina IV 0.2–0.7 mcg/kg/h (máx 1.5; SIN bolo de carga para evitar bradicardia!) + Analgesia primero (Paracetamol IV)",
+          "selection_criteria": "Elección en agitación/delirium que impide extubación o sedación ligera sin depresión respiratoria (evitar si bloqueo AV/bradicardia severa!).",
+          "non_pharmacological_measures": [
+            "Bundle ABCDEF completo: gafas/audífonos puestos, orientación frecuente, protección del sueño nocturno (luz/ruido), movilización precoz y presencia familiar!"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SCCM_PADIS_2018",
+              "recommendation_class": "Strong / Conditional",
+              "evidence_level": "Moderate",
+              "section_or_note": "Sedantes no benzodiacepínicos (Dexmedetomidina o Propofol) preferidos sobre BZD; Dexmedetomidina recomendada en delirium que dificulta el destete."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dexmedetomidina IV (Sedación cooperativa sin depresión respiratoria)",
+              "inn_en": "dexmedetomidine",
+              "drug_class": "Agonista alfa-2 adrenérgico central UCI",
+              "rxcui": "48937",
+              "atc": [
+                "N05CM18"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.2–0.7 mcg/kg/h IV (hasta 1.5 mcg/kg/h; omitir bolo de carga!) titulando a RASS 0 a -2",
+                "route": "iv",
+                "frequency_label": "Infusión continua titulada",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Mínimo necesario hasta extubación/resolución"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Reducir dosis en cirrosis.",
+                  "elderly_frail": "Vigilar bradicardia e hipotensión.",
+                  "pregnancy_lactation": "Evaluar UCI."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "FC, PA, RASS c/2 h, CAM-ICU c/8 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.8,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "padis_1L_dexmedetomidine",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol IV/VO (Analgesia multimodal ahorradora de opioides — PADIS)",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico adyuvante no opioide",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1000 mg IV/VO cada 6–8 horas (reduce requerimientos de opioides y delirium!)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Durante fase dolorosa UCI"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 2 g/d en cirrosis.",
+                  "elderly_frail": "Vigilar PA tras infusión IV rápida.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Escala dolor CPOT/BPS, transaminasas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "padis_1L_multimodal_analgesia",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "padis_2L_short_term_haloperidol_only_severe_distress",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Rescate Breve SOLO si Alucinaciones/Agitación Severa con Riesgo Físico (QTc <500 ms!): Haloperidol 2.5–5 mg IV/IM dosis puntual (suspender al resolver — NO mantenimiento!)",
+          "selection_criteria": "Solo para sufrimiento severo o riesgo de autoextubación refractario; NUNCA para delirium hipoactivo ni profilaxis (verificar QTc y Mg2+/K+!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SCCM_PADIS_2018",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Low",
+              "section_or_note": "Uso restringido exclusivamente a síntomas angustiosos graves o agitación peligrosa a corto plazo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Haloperidol IV/IM (Rescate puntual — vigilar QTc!)",
+              "inn_en": "haloperidol",
+              "drug_class": "Antipsicótico de rescate agudo",
+              "rxcui": "5093",
+              "atc": [
+                "N05AD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "2.5–5 mg IV/IM puntual si agitación extrema con QTc <500 ms",
+                "maintenance_dose": "Reevaluar necesidad cada 24 h y suspender antes del alta de UCI!",
+                "route": "iv",
+                "frequency_label": "Rescate puntual",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Mínimo indispensable (<=3 d)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Dosis bajas (0.5–1 mg) en ancianos.",
+                  "pregnancy_lactation": "Evitar salvo urgencia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG QTc diario, K+, Mg2+, distonía"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "padis_2L_haloperidol_rescue",
+                  "indication_criticality": 76,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PADIS_BZD_AND_QT_DRUGS_IN_ICU_DELIRIUM_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "ondansetron",
+        "levofloxacin",
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "C01BD01",
+        "A04AA01",
+        "J01MA12"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "QT_PROLONGING"
+      ],
+      "message": "Alerta SCCM PADIS en UCI: ¡EVITAR Benzodiacepinas (Midazolam/Lorazepam son el #1 causante de delirium UCI salvo abstinencia alcohólica!) y vigilar suma de fármacos prolongadores del QTc (Amiodarona, Ondansetrón, Levofloxacino, Quetiapina/Haloperidol -> Torsades)!",
+      "guideline_ref": "SCCM_PADIS_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SCCM_PADIS_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "30113842",
+      "note": "Devlin et al. SCCM PADIS Clinical Practice Guidelines (Crit Care Med 2018)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MB24.F"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "600c6ffb94dbe7a6",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

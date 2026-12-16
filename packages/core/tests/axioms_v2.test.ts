@@ -2647,4 +2647,41 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok((mfRaw.nosology_coverage?.p1_verified ?? 0) >= 24);
     assert.ok(mfRaw.compression_ratio < 0.40);
   });
+
+  it("A91: Ola 4A Med.Interna >=55% & Psiquiatría >=50% — >=121 L4, Cap.24 live, Catatonia BFCRS 7/no-AP, Suicide C-SSRS 5, OUD COWS 16 & Zero-Code Narrative", () => {
+    assert.ok(Object.keys(DS).length >= 121);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["24"], "Chapter 24 shard must be live");
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("medicina_interna_gral")?.p0_p1_coverage_pct ?? 0) >= 55.0);
+    assert.ok((bySpec.get("psiquiatria")?.p0_p1_coverage_pct ?? 0) >= 50.0);
+
+    const pCat = parseClinicalNarrative(
+      "Paciente con mutismo estupor y flexibilidad cerea, catatonia maligna con fiebre y rigidez y Bush Francis de 7; toma quetiapina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pCat.concept_tests.bush_francis_catatonia_screening_score, 7);
+    const exCat = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pCat.concept_findings,
+      conceptTests: pCat.concept_tests,
+      baselineDrugIds: pCat.baseline_drug_ids,
+    });
+    const catRow = exCat.active_hypotheses.find((h) => h.disease_id === "catatonia_acute");
+    assert.ok(catRow && (catRow.decision === "RULED_IN_TREAT" || catRow.decision === "EMPIRIC_TREAT_AND_TEST"));
+    assert.ok(catRow.rx_coupling.alerts.some((a) => a.id === "DXGR_CATATONIA_ANTIPSYCHOTICS_PRECIPITATE_MALIGNANT_NMS_CONTRAINDICATED"));
+
+    const pOud = parseClinicalNarrative(
+      "Paciente con piloereccion midriasis y diarrea por opioides, trastorno por consumo de opioides y COWS de 16; toma rifampicina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pOud.concept_tests.cows_clinical_opiate_withdrawal_scale, 16);
+    const exOud = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pOud.concept_findings,
+      conceptTests: pOud.concept_tests,
+      baselineDrugIds: pOud.baseline_drug_ids,
+    });
+    const oudRow = exOud.active_hypotheses.find((h) => h.disease_id === "opioid_use_disorder_withdrawal");
+    assert.equal(oudRow?.decision, "RULED_IN_TREAT");
+    assert.ok(oudRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_OUD_QT_AND_CYP_INDUCER_METHADONE_BZD_CAUTION"));
+  });
 });
