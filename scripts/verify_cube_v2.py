@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "5.0.0-ola4-specialty-depth"
+CUBE_VERSION = "6.0.0-ola5-hospital-26ch"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -6833,6 +6833,100 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and ain_row["decision"] == "RULED_IN_TREAT"
           and any(a["id"] == "DXGR_AIN_PPI_OMEPRAZOLE_NSAIDS_RIFAMPIN_CULPRITS_CONTRAINDICATED" for a in ain_row["rx_coupling"]["alerts"]))
 
+    # A99: Ola 5D — Gineco-Obstetricia (>=30% P0+P1) + Reuma + Caps. 23 & 26 live (204 -> 218 L4)
+    ex_prev = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"prev_painless_bright_red_bleeding_gt_20w_soft_uterus": "present", "prev_risk_prior_cesarean_hypertension_trauma_or_cocaine": "present"},
+        concept_tests={"prev_obstetric_ultrasound_placental_location_and_ctg": "positive"},
+        baseline_drug_ids=["apixaban", "ibuprofen"],
+    )
+    prev_row = next(h for h in ex_prev["active_hypotheses"] if h["disease_id"] == "placenta_previa_abruption")
+    ex_aflp = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"aflp_third_trimester_vomiting_epigastric_pain_polydipsia_jaundice": "present", "aflp_severe_hypoglycemia_coagulopathy_and_encephalopathy": "present"},
+        concept_tests={"swansea_aflp_criteria_score": 8.0},
+        baseline_drug_ids=["acetaminophen", "valproate"],
+    )
+    aflp_row = next(h for h in ex_aflp["active_hypotheses"] if h["disease_id"] == "acute_fatty_liver_of_pregnancy")
+    ex_hg = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"hg_intractable_vomiting_weight_loss_gt_5pct_first_trimester": "present", "hg_dehydration_ketonuria_hypokalemia_metabolic_alkalosis": "present"},
+        concept_tests={"puqe_hyperemesis_score": 14.0},
+        baseline_drug_ids=["amiodarone"],
+    )
+    hg_row = next(h for h in ex_hg["active_hypotheses"] if h["disease_id"] == "hyperemesis_gravidarum")
+    ex_icp = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"icp_severe_nocturnal_palmoplantar_pruritus_without_primary_rash": "present", "icp_elevated_transaminases_or_mild_jaundice_without_coagulopathy": "present"},
+        concept_tests={"maternal_serum_bile_acids_umol_l": 110.0},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    icp_row = next(h for h in ex_icp["active_hypotheses"] if h["disease_id"] == "intrahepatic_cholestasis_pregnancy")
+    ex_ipv = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"ipv_disclosure_sexual_or_physical_assault_within_72_120h": "present", "ipv_strangulation_red_flags_hoarseness_petechiae_neck_pain": "present"},
+        concept_tests={"ipv_clinical_forensic_safety_strangulation_and_sti_baseline_panel": "positive"},
+        baseline_drug_ids=["rifampin"],
+    )
+    ipv_row = next(h for h in ex_ipv["active_hypotheses"] if h["disease_id"] == "intimate_partner_violence_clinical")
+    ex_hae = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"hae_recurrent_nonpruritic_angioedema_without_urticaria_refractory_epi": "present", "hae_laryngeal_airway_edema_stridor_hoarseness_dysphagia": "present"},
+        concept_tests={"hae_low_c4_and_c1_inhibitor_antigen_function_panel": "positive"},
+        baseline_drug_ids=["tamoxifen"],
+    )
+    hae_row = next(h for h in ex_hae["active_hypotheses"] if h["disease_id"] == "hereditary_angioedema")
+    ex_sjw = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"sjw_undisclosed_st_johns_wort_hypericum_or_herbal_supplement_use": "present", "sjw_subtherapeutic_anticoagulant_immunosuppressant_or_contraceptive_failure": "present"},
+        concept_tests={"sjw_structured_herbal_reconciliation_and_tdm_inr_interaction_audit": "positive"},
+        baseline_drug_ids=["apixaban", "venlafaxine", "linezolid"],
+    )
+    sjw_row = next(h for h in ex_sjw["active_hypotheses"] if h["disease_id"] == "herb_drug_st_johns_wort_toxicity")
+    check("A99", f"Ola 5D Gineco>=30% + Reuma + Caps.23/26 (v6.0): {len(ds)} (>=218) L4, {len(v_run)} (>=654) vignettes, Caps.23 & 26 live, Gineco {sc_by_id['gineco_obstetricia']['p0_p1_coverage_pct']}%, Previa no-VE STAT, AFLP Swansea 8, HG PUQE 14 Thiamine STAT, ICP BA 110, IPV PEP, HAE Icatibant & SJW CYP3A4/Serotonin block",
+          len(ds) >= 218
+          and len(v_run) >= 654
+          and "23" in mf_v3["chapters"]
+          and "26" in mf_v3["chapters"]
+          and sc_by_id["gineco_obstetricia"]["p0_p1_coverage_pct"] >= 30.0
+          and prev_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "prev_stat_no_digital_vaginal_exam_usg_two_iv_lines_type_cross_ctg_and_cesarean_if_unstable" for sa in ex_prev["mandatory_stat_actions"])
+          and aflp_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_AFLP_ACETAMINOPHEN_VALPROATE_NSAIDS_AND_ANTICOAG_CONTRAINDICATED" for a in aflp_row["rx_coupling"]["alerts"])
+          and hg_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "hg_stat_thiamine_100mg_iv_before_dextrose_saline_kcl_repletion_and_antiemetics" for sa in ex_hg["mandatory_stat_actions"])
+          and icp_row["decision"] == "RULED_IN_TREAT"
+          and ipv_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "ipv_stat_private_safety_strangulation_check_hiv_pep_lt72h_ec_lt120h_and_sti_prophylaxis" for sa in ex_ipv["mandatory_stat_actions"])
+          and hae_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "hae_stat_icatibant_sc_or_c1inh_iv_airway_protection_and_stop_acei_estrogens" for sa in ex_hae["mandatory_stat_actions"])
+          and sjw_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_SJW_APIXABAN_VENLAFAXINE_PAROXETINE_LINEZOLID_SIMVASTATIN_TAMOXIFEN_CONTRAINDICATED" for a in sjw_row["rx_coupling"]["alerts"]))
+
+    # A100: FULL OLA 5 CLOSURE (v6.0) — 218 L4 (D3-E1-Rx2), 654 vignettes, ALL 26/26 OFFICIAL WHO ICD-11 CHAPTERS COMPLETE!
+    all_26_ch = [f"{i:02d}" for i in range(1, 27)]
+    live_chapters = sorted(mf_v3["chapters"].keys())
+    all_d3_e1_rx2_v6 = all(audit_disease_maturity_v2(d, cube["guidelines_registry"]["guidelines"], pascal_rx_kb, True, cube["citations_registry"]["citations"])["vector_maturity"] == "D3-E1-Rx2" for d in ds.values())
+    check("A100", f"FULL OLA 5 CLOSURE (v6.0): {len(ds)} (>=218) L4 D3-E1-Rx2, {len(v_run)} (>=654) vignettes, ALL {len(live_chapters)}/26 OFFICIAL WHO ICD-11 CHAPTERS LIVE, 16/16 specialties (Gastro {sc_by_id['gastro_cirugia']['p0_p1_coverage_pct']}%, Infecto {sc_by_id['infectologia']['p0_p1_coverage_pct']}%, Neuro {sc_by_id['neurologia']['p0_p1_coverage_pct']}%, Nefro {sc_by_id['nefro_urologia']['p0_p1_coverage_pct']}%, Gineco {sc_by_id['gineco_obstetricia']['p0_p1_coverage_pct']}%) & core ratio {mf_v3['compression_ratio']:.3f} (<0.40)",
+          len(ds) >= 218
+          and len(v_run) >= 654
+          and all_d3_e1_rx2_v6
+          and all(ch in mf_v3["chapters"] for ch in all_26_ch)
+          and len(live_chapters) == 26
+          and len(sc_by_id) == 16
+          and all(s["l4_verified"] >= 4 for s in sc_by_id.values())
+          and sc_by_id["medicina_interna_gral"]["p0_p1_coverage_pct"] >= 55.0
+          and sc_by_id["cardiologia"]["p0_p1_coverage_pct"] >= 50.0
+          and sc_by_id["psiquiatria"]["p0_p1_coverage_pct"] >= 50.0
+          and sc_by_id["endocrinologia"]["p0_p1_coverage_pct"] >= 40.0
+          and sc_by_id["nefro_urologia"]["p0_p1_coverage_pct"] >= 40.0
+          and sc_by_id["neumonologia"]["p0_p1_coverage_pct"] >= 34.0
+          and sc_by_id["gineco_obstetricia"]["p0_p1_coverage_pct"] >= 30.0
+          and sc_by_id["neurologia"]["p0_p1_coverage_pct"] >= 30.0
+          and sc_by_id["gastro_cirugia"]["p0_p1_coverage_pct"] >= 30.0
+          and sc_by_id["infectologia"]["p0_p1_coverage_pct"] >= 28.0
+          and mf_v3["compression_ratio"] < 0.40)
+
     return passed, total
 
 
@@ -6932,8 +7026,8 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
         "treatment_schemes": compact_schemes,
         "drug_disease_guardrails": d.get("drug_disease_guardrails", []),
     }
-    if "spectrum_prior_overrides" in d and d["spectrum_prior_overrides"]:
-        out["spectrum_prior_overrides"] = d["spectrum_prior_overrides"]
+    if "prior_spectrum_overrides" in d and d["prior_spectrum_overrides"]:
+        out["prior_spectrum_overrides"] = d["prior_spectrum_overrides"]
     if "definitional_gate" in d and d["definitional_gate"]:
         out["definitional_gate"] = d["definitional_gate"]
     if "mandatory_stat_actions" in d and d["mandatory_stat_actions"]:

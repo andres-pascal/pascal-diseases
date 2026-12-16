@@ -1,0 +1,681 @@
+{
+  "id": "chorioamnionitis_intraamniotic",
+  "name_es": "Infección Intraamniótica / Corioamnionitis (ACOG CO 712)",
+  "name_en": "Intraamniotic Infection / Chorioamnionitis (ACOG CO 712)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "JA88.1",
+      "title_es": "Infección del saco amniótico y de las membranas",
+      "title_en": "Infection of amniotic sac and membranes",
+      "chapter_code": "18",
+      "chapter_name_es": "Embarazo, parto o puerperio",
+      "foundation_uri": "http://id.who.int/icd/entity/1031019354"
+    },
+    "cross_maps": {
+      "icd10": [
+        "O41.1"
+      ],
+      "snomed_ct": [
+        "11612004"
+      ],
+      "mondo": [
+        "MONDO:0005356"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002820"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Corioamnionitis",
+      "Infección intraamniótica",
+      "Triple I"
+    ],
+    "synonyms_en": [
+      "Chorioamnionitis",
+      "Intraamniotic infection",
+      "Triple I"
+    ],
+    "specialties": [
+      "Gineco-Obstetricia",
+      "Infectología",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "reproductive"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección polimicrobiana ascendente aguda de líquido amniótico, membranas, placenta y/o decidua durante el embarazo o trabajo de parto (ACOG Committee Opinion 712). Diagnóstico clínico de sospecha: FIEBRE MATERNA (≥39.0°C aislada O 38.0–38.9°C persistente a los 30 min) MÁS ≥1 de: taquicardia fetal basal >160 lpm (>10 min), leucocitosis materna >15,000/µL sin corticoides, o secreción cervical purulenta. CONDUCTA STAT: **Ampicilina 2 g IV c/6 h + Gentamicina 5 mg/kg IV c/24 h** + antipirético (Paracetamol) + **PARTO** (¡la corioamnionitis por sí sola NO es indicación de cesárea; si hay cesárea añadir cobertura anaerobia con Clindamicina o Metronidazol!).",
+    "fisiopatologia_esencial": "Ascenso bacteriano vaginal/cervical (Ureaplasma, Mycoplasma, E. coli, GBS, anaerobios) tras rotura de membranas o trabajo de parto prolongado -> inflamación coriodecidual -> sepsis materna, atonía uterina y sepsis/parálisis cerebral neonatal.",
+    "epidemiologia_clave": "Complica ~2–5% de los partos a término y hasta 25–40% de los partos pretérmino con PPROM; los antibióticos intraparto reducen drásticamente la sepsis neonatal temprana!",
+    "factores_de_riesgo": [
+      "Rotura prematura de membranas prolongada (>18 horas)",
+      "Trabajo de parto prolongado y múltiples tactos vaginales",
+      "Colonización por Estreptococo Grupo B (GBS) o vaginosis bacteriana",
+      "Líquido amniótico meconial / monitoreo interno"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "INICIAR ANTIBIÓTICOS INTRAPARTO INMEDIATAMENTE (Ampicilina + Gentamicina) sin esperar al parto: reduce drásticamente sepsis neonatal, neumonía y endometritis materna (ACOG 712)!",
+      "La corioamnionitis aislada NO es indicación de cesárea: inducir/conducir parto vaginal salvo indicación obstétrica estándar (y si cesárea -> agregar Clindamicina o Metronidazol para anaerobios!).",
+      "Avisar INMEDIATAMENTE a Neonatología antes del nacimiento para evaluación/manejo de sepsis neonatal precoz!"
+    ],
+    "trampas_diagnosticas": [
+      "Atribuir una fiebre materna ≥38°C con taquicardia fetal únicamente a 'analgesia epidural' y retrasar antibióticos IV.",
+      "Prolongar antibióticos innecesariamente tras parto vaginal no complicado (ACOG 712: usualmente basta 1 dosis adicional postparto o suspender tras parto vaginal afebril!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Fiebre aislada asociada a epidural (sin taquicardia fetal ni leucocitosis)",
+      "Pielonefritis aguda en embarazo",
+      "Apendicitis aguda / neumonía materna",
+      "Desprendimiento placentario"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cho_maternal_intrapartum_fever_ge_38_or_39",
+      "name": "Fiebre materna intraparto/gestacional (≥39.0°C única o 38.0–38.9°C repetida a los 30 min)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "11612004",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "ch_fev",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_CO712_Chorio_2017",
+      "narrative_phrases_es": [
+        "fiebre materna intraparto mayor 38.5 corioamnionitis",
+        "gestante con fiebre 39 grados infeccion intraamniotica"
+      ],
+      "clinical_pearl": "La fiebre materna es el criterio cardinal de entrada de ACOG 712 (Triple I)!"
+    },
+    {
+      "id": "cho_fetal_tachycardia_gt_160_or_maternal_tachycardia",
+      "name": "Taquicardia fetal basal sostenida (>160 lpm durante >10 min) y/o taquicardia materna (>100 lpm)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "11612004",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "ch_fhr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_CO712_Chorio_2017",
+      "narrative_phrases_es": [
+        "taquicardia fetal mayor 160 y fiebre materna corioamnionitis",
+        "fiebre en trabajo de parto con taquicardia fetal"
+      ],
+      "clinical_pearl": "La taquicardia fetal a menudo precede a la fiebre materna en la infección intraamniótica!"
+    },
+    {
+      "id": "cho_purulent_foul_amniotic_fluid_or_uterine_fundal_tenderness",
+      "name": "Secreción purulenta/fétida por orificio cervical externo o dolor a la palpación del fondo uterino entre contracciones",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "11612004",
+      "lr_pos": {
+        "low": 7.5,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "ch_pus",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_CO712_Chorio_2017",
+      "narrative_phrases_es": [
+        "liquido amniotico purulento fetido y dolor uterino corioamnionitis",
+        "sensibilidad uterina y fiebre intraparto"
+      ],
+      "clinical_pearl": "Líquido purulento del OCE es altamente específico de infección intraamniótica."
+    },
+    {
+      "id": "cho_prolonged_rom_gt_18h_or_maternal_wbc_gt_15000",
+      "name": "Rotura de membranas prolongada (>18 h) / múltiples tactos vaginales y/o leucocitosis materna >15,000/µL (sin corticoides recientes)",
+      "kind": "risk_factor",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001974",
+      "snomed_ct": "11612004",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "ch_wbc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_CO712_Chorio_2017",
+      "narrative_phrases_es": [
+        "rotura de membranas prolongada mayor 18 horas con fiebre y leucocitosis",
+        "leucocitosis mayor 15000 en gestante febril corioamnionitis"
+      ],
+      "clinical_pearl": "Recordar que Betametasona antenatal eleva transitoriamente los leucocitos durante 3–5 días!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Infección Intraamniótica / Corioamnionitis (ACOG CO 712)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.5,
+      "icu": 3.0,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "cho_maternal_intrapartum_fever_ge_38_or_39",
+      "cho_fetal_tachycardia_gt_160_or_maternal_tachycardia"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cho_stat_ampicillin_plus_gentamicin_iv_antipyretic_expedite_delivery_and_alert_nicu",
+      "label": "STAT Corioamnionitis (ACOG CO 712): Ampicilina 2 g IV c/6 h + Gentamicina 5 mg/kg IV c/24 h INMEDIATAMENTE (+ Clindamicina/Metronidazol si cesárea) + Paracetamol IV + proceder al parto + avisar a Neonatología — Reduce sepsis neonatal temprana, encefalopatía neonatal y sepsis/atonía materna.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "ACOG_CO712_IAI_2017"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cho_acog712_clinical_criteria_ctg_and_cbc",
+      "name": "Evaluación Clínica ACOG 712 (Curva Térmica + CTG Continuo + Hemograma Leucocitos >15,000/µL + Especuloscopía)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "El diagnóstico de sospecha de infección intraamniótica es CLÍNICO para no demorar ni 1 minuto el antibiótico intraparto.",
+      "expected_findings": "Fiebre materna ≥38–39°C + taquicardia fetal >160 lpm, leucocitosis >15k o secreción purulenta.",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 48.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "72133-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_CO712_Chorio_2017",
+      "turnaround_hours": 0.3,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.001,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "ch_acg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_CO712_IAI_2017"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.91,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Criterios ACOG 712 cumplidos (Fiebre materna + taquicardia fetal/leucocitosis/pus)",
+          "phrases": [
+            "criterios acog 712 positivos corioamnionitis confirmada",
+            "fiebre intraparto y taquicardia fetal confirman infeccion intraamniotica"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Afebril con CTG normal, sin leucocitosis ni líquido purulento descarta corioamnionitis",
+          "phrases": [
+            "afebril y ctg normal descarta corioamnionitis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cho_placental_pathology_and_maternal_blood_cultures_if_septic",
+      "name": "Histopatología Placentaria Postparto (Estándar confirmatorio) + Hemocultivos Maternos (si sepsis/fiebre alta)",
+      "category": "microbiology",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Confirma infección histológica/microbiológica y guía escalada si fiebre puerperal refractaria.",
+      "expected_findings": "Infiltración polimorfonuclear de corion/amnios y/o aislamiento bacteriano.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_CO712_Chorio_2017",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ch_pat",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_CO712_IAI_2017"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acog712_triple_i_criteria_2017",
+      "name": "Criterios ACOG CO 712 (Triple I) de Infección Intraamniótica",
+      "source_guideline_ref": "ACOG_CO712_IAI_2017",
+      "criteria_type": "additive_score",
+      "summary": "Fiebre materna (≥39.0°C o 38.0–38.9°C repetida) + ≥1 criterio objetivo (taquicardia fetal >160, leucocitosis >15k o líquido purulento).",
+      "items": [
+        {
+          "id": "ch_crit_fev",
+          "label": "Fiebre materna intraparto ≥39.0°C (o 38.0–38.9°C persistente)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "ch_crit_sec",
+          "label": "Taquicardia fetal >160 lpm, leucocitosis >15,000/µL o secreción cervical purulenta",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CHORIOAMNIONITIS_INTRAAMNIOTIC_CONFIRMED",
+          "label": "Criterios cumplidos para Infección Intraamniótica / Corioamnionitis (ACOG CO 712)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "CHORIOAMNIONITIS_INTRAAMNIOTIC_SUSPECTED",
+          "label": "Sospecha parcial de Infección Intraamniótica / Corioamnionitis (ACOG CO 712)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "CHORIOAMNIONITIS_INTRAAMNIOTIC_UNLIKELY",
+          "label": "Criterios no cumplidos para Infección Intraamniótica / Corioamnionitis (ACOG CO 712)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin antibióticos intraparto y finalización del embarazo evoluciona a bacteriemia/shock séptico materno, atonía uterina/HPP y sepsis/muerte neonatal.",
+    "expected_course_treated": "Excelente evolución materna y neonatal cuando se administran Ampicilina + Gentamicina inmediatamente ante la sospecha clínica.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–2 (Antibióticos + Antipirético)",
+        "expected_markers": "Descenso térmico materno, estabilización de frecuencia cardíaca fetal y progresión segura al parto.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Postparto 24 h",
+        "expected_markers": "Resolución febril tras el alumbramiento; si se realizó cesárea -> 1 dosis postparto + cobertura anaerobia (Clindamicina/Metronidazol); vigilar atonía uterina!",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Infección Intraamniótica / Corioamnionitis (ACOG CO 712)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Sepsis neonatal precoz, neumonía y daño neurológico fetal",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Sepsis neonatal precoz, neumonía y daño neurológico fetal"
+      },
+      {
+        "name": "Hemorragia postparto por atonía uterina (tener uterotónicos listos!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hemorragia postparto por atonía uterina (tener uterotónicos listos!)"
+      },
+      {
+        "name": "Endometritis puerperal, infección de herida y shock séptico materno",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Endometritis puerperal, infección de herida y shock séptico materno"
+      }
+    ],
+    "prognosis": "Excelente evolución materna y neonatal cuando se administran Ampicilina + Gentamicina inmediatamente ante la sospecha clínica.",
+    "escalation_or_hospitalization_criteria": [
+      "Vigilancia estrecha de tono uterino postparto (riesgo HPP), curva térmica 24–48 h y evaluación neonatal según calculadora de sepsis temprana."
+    ],
+    "follow_up_and_monitoring": "Vigilancia estrecha de tono uterino postparto (riesgo HPP), curva térmica 24–48 h y evaluación neonatal según calculadora de sepsis temprana."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cho_1l_ampicillin_gentamicin_acog712",
+      "scenario_label": "Ampicilina + Gentamicina IV (+ Clindamicina/Metronidazol si Cesárea · ACOG 712)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Infección Intraamniótica / Corioamnionitis (ACOG CO 712)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cho_1l_ampicillin_plus_gentamicin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Estándar (ACOG CO 712): Ampicilina 2 g IV c/6 h + Gentamicina 5 mg/kg IV c/24 h (añadir Clindamicina 900 mg c/8 h o Metronidazol 500 mg c/8 h si cesárea!)",
+          "selection_criteria": "Indicación según guía ACOG_CO712_IAI_2017.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_CO712_IAI_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Estándar (ACOG CO 712): Ampicilina 2 g IV c/6 h + Gentamicina 5 mg/kg IV c/24 h (añadir Clindamicina 900 mg c/8 h o Metronidazol 500 mg c/8 h si cesárea!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ampicilina IV (1L ACOG 712 — cobertura GBS, enterococo y Listeria)",
+              "inn_en": "ampicillin",
+              "drug_class": "Aminopenicilina IV",
+              "rxcui": "733",
+              "atc": [
+                "J01CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT intraparto",
+                "maintenance_dose": "2 g IV cada 6 horas hasta el parto (+ 1 dosis post-cesárea)",
+                "route": "iv",
+                "frequency_label": "Cada 6 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta el parto (1 dosis extra si cesárea)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si CrCl <30 mL/min",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Segura en embarazo (1L ACOG)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Temperatura materna",
+                  "CTG fetal",
+                  "Alergia penicilinas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 8000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Corioamnionitis 1L ACOG 712",
+                  "indication_criticality": 97,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            },
+            {
+              "drug_name_es": "Gentamicina IV (1L ACOG 712 — cobertura Gram- sinérgica)",
+              "inn_en": "gentamicin",
+              "drug_class": "Aminoglucósido IV",
+              "rxcui": "1596450",
+              "atc": [
+                "J01GB03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "5 mg/kg IV dosis única diaria (o 2 mg/kg carga -> 1.5 mg/kg c/8 h)",
+                "maintenance_dose": "5 mg/kg IV cada 24 horas hasta el parto",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta el parto"
+                },
+                "adjustments": {
+                  "renal": "Ajustar estrictamente si ERC o preeclampsia con oliguria!",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Estándar obstétrico en corioamnionitis aguda (curso corto seguro)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina / diuresis",
+                  "Curva térmica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 350,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Corioamnionitis Gram- 1L ACOG 712",
+                  "indication_criticality": 97,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cho_2l_clindamycin_add_on_cesarean",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Obligatorio si Cesárea (o Alergia Grave a Penicilina con Vancomicina + Gentamicina): Clindamicina 900 mg IV c/8 h (cobertura anaerobia)",
+          "selection_criteria": "Indicación según guía ACOG_CO712_IAI_2017.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_CO712_IAI_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Obligatorio si Cesárea (o Alergia Grave a Penicilina con Vancomicina + Gentamicina): Clindamicina 900 mg IV c/8 h (cobertura anaerobia)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Clindamicina IV (cobertura anaerobia obligatoria post-cesárea en corioamnionitis)",
+              "inn_en": "clindamycin",
+              "drug_class": "Lincosamida IV",
+              "rxcui": "2582",
+              "atc": [
+                "J01FF01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "900 mg IV al pinzamiento de cordón si cesárea",
+                "maintenance_dose": "900 mg IV c/8 h x 1 dosis extra post-cesárea (o hasta afebril 24 h si persiste fiebre)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Cobertura post-cesárea"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Precaución hepatopatía",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Segura en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diarrea (C. difficile)",
+                  "Temperatura puerperal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2700,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Corioamnionitis anaerobios cesárea",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CHORIO_DOXYCYCLINE_FLUOROQUINOLONES_AND_NSAIDS_PREGNANCY_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "doxycycline",
+        "ciprofloxacin",
+        "levofloxacin",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "J01AA",
+        "J01MA",
+        "M01A"
+      ],
+      "message": "CORIOAMNIONITIS (ACOG 712): Doxiciclina (dientes/hueso fetal), Fluoroquinolonas (ciprofloxacino/levofloxacino) y AINEs en 3.º trimestre (ibuprofeno -> cierre prematuro del ductus arterioso fetal y oligohidramnios!) están CONTRAINDICADOS en embarazo — usar Paracetamol para fiebre + Ampicilina/Gentamicina IV!",
+      "guideline_ref": "ACOG_CO712_IAI_2017",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACOG_CO712_IAI_2017"
+    },
+    {
+      "type": "PMID",
+      "id": "28742677",
+      "note": "ACOG_CO712_Chorio_2017"
+    },
+    {
+      "type": "ICD11",
+      "id": "JA88.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "74f2ed509836bdb7",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

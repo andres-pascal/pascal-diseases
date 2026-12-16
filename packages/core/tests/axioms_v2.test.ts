@@ -3013,4 +3013,73 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(nephRow?.decision, "RULED_IN_TREAT");
     assert.ok(nephRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_NEPHROTIC_NSAIDS_CONTRAINDICATED_AKI_AND_EDEMA"));
   });
+
+  it("A99: Ola 5D Gineco>=30% + Reuma + Caps.23/26 — >=218 L4, Caps.23 & 26 live, Hyperemesis PUQE 14, Cholestasis BA 110 & St. John's Wort Zero-Code E2E", () => {
+    assert.ok(Object.keys(DS).length >= 218);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["23"], "Chapter 23 External Causes shard must be live");
+    assert.ok(mfRaw.chapters["26"], "Chapter 26 Traditional Medicine shard must be live");
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("gineco_obstetricia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+
+    const pHg = parseClinicalNarrative(
+      "Gestante con vomitos incoercibles embarazo perdida peso mayor 5 por ciento hiperemesis gravidica, embarazada deshidratada con cetonuria e hipokalemia hiperemesis gravidica y PUQE de 14; toma amiodarona.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pHg.concept_tests.puqe_hyperemesis_score, 14);
+    const exHg = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: pHg.concept_findings,
+      conceptTests: pHg.concept_tests,
+      baselineDrugIds: pHg.baseline_drug_ids,
+    });
+    const hgRow = exHg.active_hypotheses.find((h) => h.disease_id === "hyperemesis_gravidarum");
+    assert.equal(hgRow?.decision, "RULED_IN_TREAT");
+    assert.ok(exHg.mandatory_stat_actions.some((s) => s.id === "hg_stat_thiamine_100mg_iv_before_dextrose_saline_kcl_repletion_and_antiemetics"));
+
+    const pIcp = parseClinicalNarrative(
+      "Embarazada 34 semanas con prurito palmoplantar nocturno sin rash embarazo colestasis intrahepatica, embarazada con prurito y transaminasas elevadas colestasis obstetrica y ácidos biliares de 110.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pIcp.concept_tests.maternal_serum_bile_acids_umol_l, 110);
+    const exIcp = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: pIcp.concept_findings,
+      conceptTests: pIcp.concept_tests,
+      baselineDrugIds: pIcp.baseline_drug_ids,
+    });
+    const icpRow = exIcp.active_hypotheses.find((h) => h.disease_id === "intrahepatic_cholestasis_pregnancy");
+    assert.equal(icpRow?.decision, "RULED_IN_TREAT");
+
+    const pSjw = parseClinicalNarrative(
+      "Paciente que toma hierba de san juan hypericum perforatum con medicamentos, inr subterapeutico o trombosis bajo apixaban por hierba de san juan y conciliacion confirma interaccion grave por hierba de san juan; toma apixaban y venlafaxina.",
+      DEFAULT_CUBE_V2,
+    );
+    const exSjw = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pSjw.concept_findings,
+      conceptTests: pSjw.concept_tests,
+      baselineDrugIds: pSjw.baseline_drug_ids,
+    });
+    const sjwRow = exSjw.active_hypotheses.find((h) => h.disease_id === "herb_drug_st_johns_wort_toxicity");
+    assert.equal(sjwRow?.decision, "RULED_IN_TREAT");
+    assert.ok(sjwRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_SJW_APIXABAN_VENLAFAXINE_PAROXETINE_LINEZOLID_SIMVASTATIN_TAMOXIFEN_CONTRAINDICATED"));
+  });
+
+  it("A100: FULL OLA 5 CLOSURE (v6.0) — >=218 L4, >=654 vignettes, ALL 26/26 OFFICIAL WHO ICD-11 CHAPTERS COMPLETE, 16/16 specialties & <40% core ratio", () => {
+    assert.ok(Object.keys(DS).length >= 218);
+    const vRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vignettes", "pilot_vignettes_v2.json"), "utf-8"));
+    assert.ok(vRaw.vignettes.length >= 654);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.equal(Object.keys(mfRaw.chapters).length, 26, "ALL 26/26 official WHO ICD-11 chapters must be live!");
+    for (let ch = 1; ch <= 26; ch++) {
+      const code = String(ch).padStart(2, "0");
+      assert.ok(mfRaw.chapters[code], `WHO ICD-11 Chapter ${code} must be present in manifest_v3`);
+    }
+    assert.ok(mfRaw.compression_ratio < 0.40, `Engine core compression ratio ${mfRaw.compression_ratio} must stay <0.40`);
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; l4_verified: number; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.equal(bySpec.size, 16);
+    assert.ok((bySpec.get("gastro_cirugia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+    assert.ok((bySpec.get("infectologia")?.p0_p1_coverage_pct ?? 0) >= 28.0);
+    assert.ok((bySpec.get("neurologia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+    assert.ok((bySpec.get("nefro_urologia")?.p0_p1_coverage_pct ?? 0) >= 40.0);
+    assert.ok((bySpec.get("gineco_obstetricia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+  });
 });

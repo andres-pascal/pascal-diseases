@@ -1,0 +1,731 @@
+{
+  "id": "preterm_labor_pprom",
+  "name_es": "Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)",
+  "name_en": "Preterm Labor & Preterm Prelabor Rupture of Membranes (PPROM · ACOG PB 217)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "JB00",
+      "title_es": "Trabajo de parto pretérmino",
+      "title_en": "Preterm labour",
+      "chapter_code": "18",
+      "chapter_name_es": "Embarazo, parto o puerperio",
+      "foundation_uri": "http://id.who.int/icd/entity/1279765547"
+    },
+    "cross_maps": {
+      "icd10": [
+        "O60.0",
+        "O42.9"
+      ],
+      "snomed_ct": [
+        "6383007"
+      ],
+      "mondo": [
+        "MONDO:0005358"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D007752"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Parto pretérmino",
+      "Amenaza de parto pretérmino",
+      "PPROM",
+      "Rotura prematura de membranas pretérmino"
+    ],
+    "synonyms_en": [
+      "Preterm labor",
+      "PPROM",
+      "Preterm prelabor rupture of membranes"
+    ],
+    "specialties": [
+      "Gineco-Obstetricia",
+      "Pediatría",
+      "Urgencias"
+    ],
+    "organ_systems": [
+      "reproductive"
+    ],
+    "etiology_category": "inflammatory",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Contracciones uterinas regulares con cambio cervical progresivo entre las 20 y 36+6 semanas, y/o rotura prematura de membranas antes de las 37 semanas (PPROM). PILARES SALVADORES DE VIDAS NEONATALES (ACOG PB 217): (1) **Betametasona 12 mg IM c/24 h x 2** (maduración pulmonar 24–33+6 sem; considerar 34–36+6 sem si sin curso previo), (2) **Sulfato de Magnesio IV** si parto inminente <32 sem (neuroprotección fetal contra parálisis cerebral!), (3) **Antibióticos de Latencia en PPROM <34 sem**: Ampicilina + Azitromicina (¡JAMAIS Amoxicilina-Clavulánico por riesgo de enterocolitis necrotizante neonatal!) + profilaxis GBS intraparto, (4) **Tocolisis corta (48 h)** SOLO para permitir efecto esteroideo/traslado (Nifedipino 1L — NO tocolizar si corioamnionitis, DPPNI o >34 sem!), y (5) EVITAR tactos digitales en PPROM (usar especuloscopía estéril!).",
+    "fisiopatologia_esencial": "Activación inflamatoria/infecciosa decidual, sobredistensión uterina o insuficiencia cervical desencadenan degradación de matriz de membranas y activación miometrial prematura -> morbilidad por inmadurez pulmonar/neurológica.",
+    "epidemiologia_clave": "El parto pretérmino afecta ~10% de todos los nacimientos y es la causa #1 de mortalidad neonatal y en menores de 5 años en el mundo; PPROM causa ~30–40% de los partos pretérmino.",
+    "factores_de_riesgo": [
+      "Parto pretérmino o PPROM previo (predictor #1!)",
+      "Cuello uterino corto (<25 mm en ecografía transvaginal)",
+      "Infección genitourinaria / vaginosis bacteriana / corioamnionitis",
+      "Embarazo múltiple, polihidramnios, tabaquismo, sangrado anteparto"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "EN PPROM: ¡EVITAR TACTOS VAGINALES DIGITALES! (acortan drásticamente la latencia y disparan corioamnionitis y sepsis neonatal -> usar especuloscopía estéril para ver salida de líquido en fondo de saco!).",
+      "EN PPROM <34 sem: Usar Ampicilina + Azitromicina (prolonga latencia y reduce morbilidad neonatal) y NUNCA usar Amoxicilina-Clavulánico (ensayo ORACLE demostró aumento de enterocolitis necrotizante neonatal!).",
+      "Si edad gestacional <32 semanas y parto pretérmino inminente -> administrar Sulfato de Magnesio IV para neuroprotección cerebral fetal (reduce parálisis cerebral ~30%)!"
+    ],
+    "trampas_diagnosticas": [
+      "Administrar Indometacina/AINEs como tocolítico en gestaciones ≥32 semanas -> cierre prematuro del ductus arterioso fetal e hipertensión pulmonar persistente neonatal!",
+      "Mantener tocolíticos de mantenimiento crónico >48 horas o tocolizar en presencia de corioamnionitis o sufrimiento fetal."
+    ],
+    "diagnosticos_diferenciales": [
+      "Contracciones de Braxton Hicks (sin cambio cervical)",
+      "Incontinencia urinaria / leucorrea (imitan PPROM)",
+      "Corioamnionitis clínica establecida",
+      "Desprendimiento prematuro de placenta"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ptl_regular_painful_contractions_with_cervical_change_lt_37w",
+      "name": "Contracciones uterinas regulares dolorosas (<37 semanas) acompañadas de dilatación o borramiento cervical progresivo (o cuello <25 mm)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001622",
+      "snomed_ct": "6383007",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "pt_con",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB217_PPROM_2020",
+      "narrative_phrases_es": [
+        "contracciones regulares y dilatacion cervical antes de 37 semanas parto pretermino",
+        "amenaza de parto pretermino cuello corto"
+      ],
+      "clinical_pearl": "Sin modificación cervical ni PPROM, la mayoría de las contracciones pretérmino no progresan a parto inminente."
+    },
+    {
+      "id": "ptl_gush_or_continuous_leakage_clear_amniotic_fluid_lt_37w",
+      "name": "Pérdida súbita en chorro o goteo continuo de líquido claro/amniótico por vagina antes de las 37 semanas (PPROM)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001788",
+      "snomed_ct": "44223004",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "pt_rom",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB217_PPROM_2020",
+      "narrative_phrases_es": [
+        "perdida de liquido amniotico antes de 37 semanas pprom",
+        "rotura prematura de membranas pretermino salida de liquido"
+      ],
+      "clinical_pearl": "Ante sospecha de PPROM: ¡cero tactos digitales — especuloscopía estéril directa!"
+    },
+    {
+      "id": "ptl_prior_preterm_birth_multiple_gestation_or_short_cervix",
+      "name": "Antecedente de parto pretérmino previo, gestación múltiple, cerclaje o infección urinaria/vaginal",
+      "kind": "risk_factor",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001622",
+      "snomed_ct": "6383007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "pt_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB217_PPROM_2020",
+      "narrative_phrases_es": [
+        "antecedente de parto pretermino previo con contracciones",
+        "embarazo gemelar con amenaza de parto pretermino"
+      ],
+      "clinical_pearl": "El antecedente de parto pretérmino espontáneo es el factor de riesgo clínico más potente."
+    },
+    {
+      "id": "ptl_pelvic_pressure_low_backache_or_mucoid_bloody_show",
+      "name": "Presión pélvica intensa, dolor lumbar sordo persistente o expulsión de tapón mucoso sanguinolento <37 semanas",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "6383007",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "pt_pr",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB217_PPROM_2020",
+      "narrative_phrases_es": [
+        "presion pelvica dolor lumbar y tapon mucoso embarazo 30 semanas",
+        "sintomas prodomicos parto pretermino"
+      ],
+      "clinical_pearl": "Evaluar longitud cervical por ecografía transvaginal y descartar ITU/corioamnionitis."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.14
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 92.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.5,
+      "icu": 2.5,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "ptl_regular_painful_contractions_with_cervical_change_lt_37w",
+      "ptl_gush_or_continuous_leakage_clear_amniotic_fluid_lt_37w"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ptl_stat_sterile_speculum_no_digital_betamethasone_mgso4_lt32w_latency_abx_and_short_tocolysis",
+      "label": "STAT Parto Pretérmino / PPROM (ACOG PB 217): Especuloscopía estéril (NO tacto digital en PPROM!) + Betametasona 12 mg IM (<34 sem) + MgSO4 IV neuroprotección (<32 sem) + Ampicilina + Azitromicina si PPROM <34 sem + Nifedipino 48 h si sin infección — Reduce drásticamente síndrome de dificultad respiratoria, hemorragia intraventricular, parálisis cerebral y sepsis neonatal.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "ACOG_PB217_PROM_2020"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ptl_sterile_speculum_pooling_ferning_nitrazine_or_tvus_cervix",
+      "name": "Especuloscopía Estéril (Pooling vaginal + Arborización en helecho / Nitrazina / PAMG-1) y/o Ecografía Transvaginal Longitud Cervical (<25 mm)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma objetivamente PPROM sin introducir bacterias ascendentes y estratifica riesgo real de parto pretérmino en 7 días.",
+      "expected_findings": "Líquido amniótico en fondo de saco + arborización/PAMG-1 positivo o acortamiento cervical <25 mm con contracciones.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "11525-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB217_PPROM_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "pt_sp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_PB217_PROM_2020"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.93,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Especuloscopía positiva (pooling/helecho/PAMG-1) o cuello <25 mm con dilatación confirman PPROM/parto pretérmino",
+          "phrases": [
+            "especuloscopia confirma rotura prematura de membranas pprom",
+            "pooling vaginal y helecho positivo pprom",
+            "longitud cervical menor 25 mm parto pretermino"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sin pérdida amniótica y cuello largo cerrado (>30 mm) descartan PPROM y parto pretérmino inminente",
+          "phrases": [
+            "especuloscopia negativa y cuello largo cerrado descarta pprom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ptl_ctg_gbs_swab_urinalysis_and_infection_screen",
+      "name": "CTG Fetal Continuo + Cultivo Rectovaginal GBS + Sedimento/Urocultivo + Descarte de Corioamnionitis",
+      "category": "microbiology",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Confirma bienestar fetal, descarta infección urinaria/corioamnionitis y guía profilaxis GBS intraparto.",
+      "expected_findings": "Trazado fetal reactivo; descarta fiebre/corioamnionitis (contraindicación de tocolisis!).",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "result_mode": "binary",
+      "loinc_code": "630-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB217_PPROM_2020",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "pt_ctg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_PB217_PROM_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acog217_pprom_ptl_criteria",
+      "name": "Criterios ACOG PB 217 de Parto Pretérmino y PPROM",
+      "source_guideline_ref": "ACOG_PB217_PROM_2020",
+      "criteria_type": "additive_score",
+      "summary": "Edad gestacional <37 semanas con pérdida amniótica confirmada por especuloscopía estéril (PPROM) o contracciones regulares con modificación cervical.",
+      "items": [
+        {
+          "id": "pt_crit_eg",
+          "label": "Gestación entre 20 y 36+6 semanas con contracciones regulares o salida de líquido",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "pt_crit_conf",
+          "label": "Confirmación por especuloscopía estéril (pooling/helecho/PAMG-1) o cambio cervical / eco <25 mm",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PRETERM_LABOR_PPROM_CONFIRMED",
+          "label": "Criterios cumplidos para Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "PRETERM_LABOR_PPROM_SUSPECTED",
+          "label": "Sospecha parcial de Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "PRETERM_LABOR_PPROM_UNLIKELY",
+          "label": "Criterios no cumplidos para Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin corticoides antenatales, neuroprotección ni antibióticos de latencia, el nacimiento <34 sem conlleva alta tasa de SDR, hemorragia intraventricular, enterocolitis necrotizante y muerte neonatal.",
+    "expected_course_treated": "La tríada Betametasona + MgSO4 (<32 sem) + antibióticos de latencia (en PPROM) transforma radicalmente la supervivencia y neurodesarrollo del prematuro.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–48 (Ventana de Esteroides / Traslado)",
+        "expected_markers": "Maduración pulmonar fetal completa (Betametasona x 2), neuroprotección con MgSO4 si <32 sem e inminente, y traslado a centro con UCIN.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semana 34+0 (En PPROM Expectante)",
+        "expected_markers": "Balancear inducción a las 34 sem vs manejo expectante estrecho (ACOG PB 217) evitando infección intraamniótica.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome de dificultad respiratoria (SDR), hemorragia intraventricular y parálisis cerebral neonatal",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome de dificultad respiratoria (SDR), hemorragia intraventricular y parálisis cerebral neonatal"
+      },
+      {
+        "name": "Corioamnionitis y prolapso de cordón umbilical en PPROM",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Corioamnionitis y prolapso de cordón umbilical en PPROM"
+      },
+      {
+        "name": "Edema pulmonar materno si tocolisis excesiva o combinación inapropiada",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Edema pulmonar materno si tocolisis excesiva o combinación inapropiada"
+      }
+    ],
+    "prognosis": "La tríada Betametasona + MgSO4 (<32 sem) + antibióticos de latencia (en PPROM) transforma radicalmente la supervivencia y neurodesarrollo del prematuro.",
+    "escalation_or_hospitalization_criteria": [
+      "Ingreso hospitalario en PPROM con vigilancia materna/fetal diaria; en embarazos futuros, evaluar progesterona vaginal y cerclaje según longitud cervical."
+    ],
+    "follow_up_and_monitoring": "Ingreso hospitalario en PPROM con vigilancia materna/fetal diaria; en embarazos futuros, evaluar progesterona vaginal y cerclaje según longitud cervical."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ptl_1l_betamethasone_mgso4_latency_abx_nifedipine",
+      "scenario_label": "Betametasona + MgSO4 (<32 sem) + Ampicilina/Azitromicina (PPROM) + Nifedipino 48 h (ACOG PB 217)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Amenaza de Parto Pretérmino y Rotura Prematura de Membranas (PPROM · ACOG PB 217)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ptl_1l_betamethasone_plus_latency_abx",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Maduración Pulmonar + Latencia PPROM <34 sem (ACOG PB 217): Betametasona 12 mg IM c/24 h x 2 + Ampicilina 2 g IV c/6 h (48 h) -> Amoxicilina VO (5 d) + Azitromicina 1 g VO DU (+ MgSO4 IV si parto inminente <32 sem!)",
+          "selection_criteria": "Indicación según guía ACOG_PB217_PROM_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_PB217_PROM_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Maduración Pulmonar + Latencia PPROM <34 sem (ACOG PB 217): Betametasona 12 mg IM c/24 h x 2 + Ampicilina 2 g IV c/6 h (48 h) -> Amoxicilina VO (5 d) + Azitromicina 1 g VO DU (+ MgSO4 IV si parto inminente <32 sem!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Betametasona IM (maduración pulmonar fetal — reduce mortalidad neonatal y SDR!)",
+              "inn_en": "betamethasone",
+              "drug_class": "Corticosteroide antenatal",
+              "rxcui": "1514",
+              "atc": [
+                "H02AB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "12 mg IM dosis 1 STAT (24–33+6 sem)",
+                "maintenance_dose": "12 mg IM segunda dosis a las 24 h",
+                "route": "im",
+                "frequency_label": "Cada 24 h x 2 dosis",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 2,
+                  "label": "2 dosis en 24 h"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Estándar de oro antenatal ACOG"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CTG fetal",
+                  "Glucemia materna"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 12,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Maduración pulmonar parto pretérmino",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.22
+                }
+              }
+            },
+            {
+              "drug_name_es": "Azitromicina VO (componente macrólido de latencia PPROM — reemplaza Eritromicina, mejor tolerancia!)",
+              "inn_en": "azithromycin",
+              "drug_class": "Macrólido latencia PPROM",
+              "rxcui": "18631",
+              "atc": [
+                "J01FA10"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg VO dosis única (junto con Ampicilina IV -> Amoxicilina VO x 7 d totales; NO amoxicilina-clavulánico!)",
+                "maintenance_dose": "Dosis única 1 g VO",
+                "route": "oral",
+                "frequency_label": "Dosis única",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Latencia PPROM 7 días totales"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Precaución hepatopatía",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Preferida en protocolo ACOG PPROM"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos corioamnionitis",
+                  "CTG fetal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "PPROM antibiótico de latencia",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Sulfato de Magnesio IV (neuroprotección cerebral fetal obligatoria si parto inminente <32 semanas!)",
+              "inn_en": "magnesium_sulfate",
+              "drug_class": "Neuroprotector fetal IV",
+              "rxcui": "6585",
+              "atc": [
+                "B05XA05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4–6 g IV carga en 20–30 min (si parto esperado en <24 h y EG <32 sem)",
+                "maintenance_dose": "1–2 g/h IV infusión hasta el parto o máx 24 h",
+                "route": "iv",
+                "frequency_label": "Infusión continua",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta el parto (máx 24 h)"
+                },
+                "adjustments": {
+                  "renal": "Reducir/ajustar si oliguria o creatinina elevada (riesgo toxicidad!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Reduce parálisis cerebral ~30% en <32 sem!"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Reflejos rotulianos",
+                  "FR >12",
+                  "Diuresis >30 mL/h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 24000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Neuroprotección fetal <32 semanas",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ptl_2l_nifedipine_short_tocolysis_48h",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Tocolisis Corta (Máx 48 h SOLO para completar Betametasona en trabajo de parto pretérmino SIN infección ni sangrado!): Nifedipino VO",
+          "selection_criteria": "Indicación según guía ACOG_PB217_PROM_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_PB217_PROM_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Tocolisis Corta (Máx 48 h SOLO para completar Betametasona en trabajo de parto pretérmino SIN infección ni sangrado!): Nifedipino VO"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Nifedipino VO (tocolítico 1L x 48 h — vigilar TA si combinado con MgSO4!)",
+              "inn_en": "nifedipine",
+              "drug_class": "Calcioantagonista dihidropiridínico",
+              "rxcui": "7417",
+              "atc": [
+                "C08CA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "20 mg VO carga (repetir 10–20 mg a los 30 min si persisten contracciones)",
+                "maintenance_dose": "10–20 mg VO c/6–8 h durante MÁXIMO 48 horas",
+                "route": "oral",
+                "frequency_label": "Cada 6–8 h x 48 h máx",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Máximo 48 horas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Precaución hepatopatía",
+                  "elderly_frail": "No aplica",
+                  "pregnancy_lactation": "Tocolítico 1L ACOG (vigilar hipotensión/bloqueo neuromuscular con MgSO4!)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TA materna",
+                  "Dinámica uterina",
+                  "CTG fetal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 60,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Tocolisis corta 48 h",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PTL_NSAIDS_DUCTUS_CLOSURE_AND_AMOXICLAV_NEC_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "doxycycline",
+        "ciprofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "J01CR02",
+        "J01AA",
+        "J01MA"
+      ],
+      "message": "PARTO PRETÉRMINO / PPROM (ACOG PB 217): Amoxicilina-Clavulánico está CONTRAINDICADA en PPROM (ensayo ORACLE -> enterocolitis necrotizante neonatal!); AINEs (ibuprofeno/indometacina) >32 semanas están CONTRAINDICADOS (cierre prematuro del ductus arterioso fetal y oligohidramnios!); evitar Doxiciclina y Fluoroquinolonas en embarazo!",
+      "guideline_ref": "ACOG_PB217_PROM_2020",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACOG_PB217_PROM_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32080050",
+      "note": "ACOG_PB217_PPROM_2020"
+    },
+    {
+      "type": "ICD11",
+      "id": "JB00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "442c46cf472d32a2",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

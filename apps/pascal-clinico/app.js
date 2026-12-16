@@ -427,6 +427,21 @@ const NARRATIVE_EXAMPLES = {
     setting: "emergency",
     text: "Varón de 48 años en tratamiento con fenitoína hace 4 semanas presenta rash y eosinofilia tras fenitoína, rash extenso con edema facial y adenopatías DRESS, hepatitis y lesión renal con rash y eosinofilia y score RegiSCAR de 7; toma fenitoína e ibuprofeno.",
   },
+  maddreyHep: {
+    label: "Ej: Hepatitis Alcohólica (Maddrey 48)",
+    setting: "ward",
+    text: "Varón de 52 años con etilismo crónico presenta ictericia aguda fiebre y hepatomegalia dolorosa hepatitis alcoholica, ast mayor que alt relacion 2 a 1 con bilirrubina alta y Maddrey de 48; toma paracetamol y valproato.",
+  },
+  serotoninHunter: {
+    label: "Ej: Serotoninérgico (Linezolid + Venla)",
+    setting: "emergency",
+    text: "Mujer de 56 años con combinación linezolid con venlafaxina o paroxetina presenta clonus espontáneo e hiperreflexia síndrome serotoninérgico y criterios de Hunter positivos síndrome serotoninérgico; recibe linezolid y venlafaxina.",
+  },
+  hyperemesisThiamine: {
+    label: "Ej: Hiperémesis (PUQE 14 · Tiamina)",
+    setting: "ward",
+    text: "Gestante de 10 semanas con vómitos incoercibles embarazo pérdida peso mayor 5 por ciento hiperémesis gravídica, embarazada deshidratada con cetonuria e hipokalemia hiperémesis gravídica y PUQE de 14; toma amiodarona.",
+  },
 };
 
 function createEmptyNarrativeOwned() {

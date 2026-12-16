@@ -18,7 +18,7 @@ import type {
 
 export const ENGINE_VERSION = "2.2.0";
 export const SCHEMA_VERSION = "2.0.0" as const;
-export const CUBE_VERSION = "5.0.0-ola4-specialty-depth";
+export const CUBE_VERSION = "6.0.0-ola5-hospital-26ch";
 export const PASCAL_RX_CONTRACT_VERSION = "2.1.0" as const;
 
 export const LOG_ODDS_CLAMP = 20.0;
