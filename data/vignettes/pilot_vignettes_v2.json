@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "4.2.0-ola4b",
+  "vignettes_version": "4.3.0-ola4c",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -5817,6 +5817,518 @@
       "test_results": {
         "stop_bang_osa_screening_score": 1.0,
         "ahi_apnea_hypopnea_index_events_hr": 2.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hypok_v1_er_u_waves_k21_confirmed_treat",
+      "disease_id": "severe_hypokalemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hypok_profound_proximal_muscle_weakness_cramps_or_paralysis": "present",
+        "hypok_ecg_u_waves_t_flattening_st_depression_or_torsades": "present"
+      },
+      "test_results": {
+        "serum_potassium_hypok_meq_l": 2.1
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hypok_v2_er_u_waves_weakness_empiric_kcl_mg",
+      "disease_id": "severe_hypokalemia",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hypok_profound_proximal_muscle_weakness_cramps_or_paralysis": "present",
+        "hypok_ecg_u_waves_t_flattening_st_depression_or_torsades": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hypok_v3_ward_k41_no_weakness_excluded",
+      "disease_id": "severe_hypokalemia",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hypok_profound_proximal_muscle_weakness_cramps_or_paralysis": "absent"
+      },
+      "test_results": {
+        "serum_potassium_hypok_meq_l": 4.1
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hca_v1_er_lethargy_ca154_confirmed_treat",
+      "disease_id": "hypercalcemic_crisis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hca_altered_mental_status_lethargy_stupor_or_coma": "present",
+        "hca_severe_polyuria_polydipsia_dehydration_and_aki": "present"
+      },
+      "test_results": {
+        "corrected_serum_calcium_mg_dl": 15.4
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hca_v2_er_short_qt_stupor_empiric_saline",
+      "disease_id": "hypercalcemic_crisis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hca_altered_mental_status_lethargy_stupor_or_coma": "present",
+        "hca_ecg_short_qt_interval_or_known_malignancy_myeloma": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hca_v3_ward_ca94_normal_excluded",
+      "disease_id": "hypercalcemic_crisis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hca_altered_mental_status_lethargy_stupor_or_coma": "absent"
+      },
+      "test_results": {
+        "corrected_serum_calcium_mg_dl": 9.4
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hypoca_v1_er_trousseau_laryngospasm_ca_low_confirmed",
+      "disease_id": "severe_hypocalcemia_tetany",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hypoca_perioral_paresthesias_carpopedal_spasm_trousseau": "present",
+        "hypoca_laryngospasm_stridor_seizures_or_prolonged_qtc": "present"
+      },
+      "test_results": {
+        "hypoca_ionized_or_corrected_calcium_low_confirmatory": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hypoca_v2_er_post_thyroidectomy_trousseau_empiric_ca_iv",
+      "disease_id": "severe_hypocalcemia_tetany",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hypoca_perioral_paresthesias_carpopedal_spasm_trousseau": "present",
+        "hypoca_recent_thyroidectomy_parathyroidectomy_or_denosumab": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hypoca_v3_ward_normal_ionized_ca_excluded",
+      "disease_id": "severe_hypocalcemia_tetany",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hypoca_perioral_paresthesias_carpopedal_spasm_trousseau": "absent"
+      },
+      "test_results": {
+        "hypoca_ionized_or_corrected_calcium_low_confirmatory": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hnat_v1_icu_coma_polyuria_na164_confirmed",
+      "disease_id": "hypernatremia_diabetes_insipidus",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "hnat_altered_sensorium_lethargy_irritability_seizures_coma": "present",
+        "hnat_massive_polyuria_dilute_urine_and_intense_thirst_di": "present"
+      },
+      "test_results": {
+        "serum_sodium_hypernatremia_meq_l": 164.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hnat_v2_er_polyuria_lethargy_empiric_check_na",
+      "disease_id": "hypernatremia_diabetes_insipidus",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "hnat_altered_sensorium_lethargy_irritability_seizures_coma": "present",
+        "hnat_massive_polyuria_dilute_urine_and_intense_thirst_di": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hnat_v3_ward_na140_normal_excluded",
+      "disease_id": "hypernatremia_diabetes_insipidus",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hnat_altered_sensorium_lethargy_irritability_seizures_coma": "absent"
+      },
+      "test_results": {
+        "serum_sodium_hypernatremia_meq_l": 140.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "wern_v1_er_nystagmus_ataxia_caine_mri_confirmed",
+      "disease_id": "wernicke_korsakoff_thiamine",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "wern_malnutrition_alcohol_hyperemesis_or_bariatric_surgery": "present",
+        "wern_oculomotor_nystagmus_sixth_nerve_palsy_ophthalmoplegia": "present",
+        "wern_cerebellar_gait_ataxia_wide_based_stance": "present"
+      },
+      "test_results": {
+        "wern_caine_clinical_criteria_and_magnesium_glucose_panel": "positive",
+        "wern_brain_mri_flair_dwi_mammillary_thalami_periaqueductal": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "wern_v2_er_hyperemesis_nystagmus_empiric_thiamine_stat",
+      "disease_id": "wernicke_korsakoff_thiamine",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "wern_malnutrition_alcohol_hyperemesis_or_bariatric_surgery": "present",
+        "wern_oculomotor_nystagmus_sixth_nerve_palsy_ophthalmoplegia": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "wern_v3_ward_caine_neg_mri_neg_excluded",
+      "disease_id": "wernicke_korsakoff_thiamine",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "wern_malnutrition_alcohol_hyperemesis_or_bariatric_surgery": "absent",
+        "wern_oculomotor_nystagmus_sixth_nerve_palsy_ophthalmoplegia": "absent"
+      },
+      "test_results": {
+        "wern_caine_clinical_criteria_and_magnesium_glucose_panel": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "mala_v1_icu_metformin_aki_abg_lactate22_confirmed",
+      "disease_id": "lactic_acidosis_metformin_mela",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "mala_metformin_exposure_with_acute_aki_vomiting_diarrhea": "present",
+        "mala_kussmaul_tachypnea_severe_vasoplegic_shock_hypothermia": "present"
+      },
+      "test_results": {
+        "mala_abg_ph_le_715_high_lactate_and_creatinine_aki": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "mala_v2_er_metformin_shock_kussmaul_empiric_extrip",
+      "disease_id": "lactic_acidosis_metformin_mela",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "mala_metformin_exposure_with_acute_aki_vomiting_diarrhea": "present",
+        "mala_kussmaul_tachypnea_severe_vasoplegic_shock_hypothermia": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "mala_v3_er_normal_abg_lactate_excluded",
+      "disease_id": "lactic_acidosis_metformin_mela",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "mala_metformin_exposure_with_acute_aki_vomiting_diarrhea": "absent"
+      },
+      "test_results": {
+        "mala_abg_ph_le_715_high_lactate_and_creatinine_aki": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "dyslip_v1_outpatient_xanthomas_ldl245_confirmed",
+      "disease_id": "dyslipidemia_atherogenic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "dyslip_elevated_ldl_or_atherogenic_lipid_profile_screening": "present",
+        "dyslip_established_ascvd_diabetes_or_high_10yr_risk": "present"
+      },
+      "test_results": {
+        "serum_ldl_cholesterol_mg_dl": 245.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "dyslip_v2_outpatient_ascvd_needs_lipid_panel",
+      "disease_id": "dyslipidemia_atherogenic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "dyslip_established_ascvd_diabetes_or_high_10yr_risk": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "dyslip_v3_outpatient_ldl72_optimal_excluded",
+      "disease_id": "dyslipidemia_atherogenic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "dyslip_elevated_ldl_or_atherogenic_lipid_profile_screening": "absent"
+      },
+      "test_results": {
+        "serum_ldl_cholesterol_mg_dl": 72.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "osteo_v1_outpatient_fragility_fx_dxa_confirmed",
+      "disease_id": "osteoporosis_fragility_fracture",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "osteo_fragility_fracture_hip_vertebral_wrist_low_trauma": "present",
+        "osteo_postmenopausal_age_ge_65_low_bmi_or_parent_hip_fx": "present"
+      },
+      "test_results": {
+        "osteo_dxa_tscore_le_minus_25_or_fragility_fracture": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "osteo_v2_outpatient_height_loss_needs_dxa",
+      "disease_id": "osteoporosis_fragility_fracture",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "osteo_height_loss_gt_4cm_thoracic_kyphosis_back_pain": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "osteo_v3_outpatient_normal_dxa_excluded",
+      "disease_id": "osteoporosis_fragility_fracture",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "osteo_fragility_fracture_hip_vertebral_wrist_low_trauma": "absent"
+      },
+      "test_results": {
+        "osteo_dxa_tscore_le_minus_25_or_fragility_fracture": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "tls_v1_icu_burkitt_cairo_bishop_confirmed_rasburicase",
+      "disease_id": "tumor_lysis_syndrome",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "tls_high_grade_hematologic_malignancy_post_chemo_or_steroids": "present",
+        "tls_hyperkalemia_peaked_t_waves_or_arrhythmia": "present",
+        "tls_oliguria_acute_kidney_injury_and_fluid_overload": "present"
+      },
+      "test_results": {
+        "tls_cairo_bishop_metabolic_panel_uric_k_phos_ca": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "tls_v2_ward_burkitt_oliguria_empiric_hydration_labs",
+      "disease_id": "tumor_lysis_syndrome",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "tls_high_grade_hematologic_malignancy_post_chemo_or_steroids": "present",
+        "tls_oliguria_acute_kidney_injury_and_fluid_overload": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "tls_v3_ward_normal_panel_excluded",
+      "disease_id": "tumor_lysis_syndrome",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "tls_high_grade_hematologic_malignancy_post_chemo_or_steroids": "absent"
+      },
+      "test_results": {
+        "tls_cairo_bishop_metabolic_panel_uric_k_phos_ca": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "hit_v1_icu_4ts7_pf4_pos_confirmed_argatroban",
+      "disease_id": "heparin_induced_thrombocytopenia",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "hit_platelet_drop_gt_50pct_day_5_to_10_after_heparin": "present",
+        "hit_new_venous_or_arterial_thrombosis_skin_necrosis_on_heparin": "present"
+      },
+      "test_results": {
+        "hit_4ts_pretest_score": 7.0,
+        "hit_anti_pf4_elisa_and_sra_functional_assay": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "hit_v2_ward_plt_drop_thrombosis_empiric_stop_heparin",
+      "disease_id": "heparin_induced_thrombocytopenia",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hit_platelet_drop_gt_50pct_day_5_to_10_after_heparin": "present",
+        "hit_new_venous_or_arterial_thrombosis_skin_necrosis_on_heparin": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "hit_v3_ward_4ts2_pf4_neg_excluded",
+      "disease_id": "heparin_induced_thrombocytopenia",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "hit_platelet_drop_gt_50pct_day_5_to_10_after_heparin": "absent"
+      },
+      "test_results": {
+        "hit_4ts_pretest_score": 2.0,
+        "hit_anti_pf4_elisa_and_sra_functional_assay": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "scd_v1_er_voc_hypoxemia_cxr_acs_confirmed",
+      "disease_id": "sickle_cell_vasoocclusive_acs",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "scd_severe_acute_bone_back_chest_vasoocclusive_pain": "present",
+        "scd_acs_chest_pain_hypoxemia_tachypnea_wheezing_fever": "present"
+      },
+      "test_results": {
+        "scd_cxr_new_pulmonary_infiltrate_acs_and_cbc_reticulocytes": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "scd_v2_er_voc_chest_hypoxemia_empiric_opioid_abx",
+      "disease_id": "sickle_cell_vasoocclusive_acs",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "scd_severe_acute_bone_back_chest_vasoocclusive_pain": "present",
+        "scd_acs_chest_pain_hypoxemia_tachypnea_wheezing_fever": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "scd_v3_ward_no_pain_clean_cxr_excluded",
+      "disease_id": "sickle_cell_vasoocclusive_acs",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "scd_severe_acute_bone_back_chest_vasoocclusive_pain": "absent"
+      },
+      "test_results": {
+        "scd_cxr_new_pulmonary_infiltrate_acs_and_cbc_reticulocytes": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "svcs_v1_er_cape_edema_ct_obstruction_confirmed",
+      "disease_id": "superior_vena_cava_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "svcs_facial_neck_upper_limb_edema_cape_distribution": "present",
+        "svcs_dilated_thoracic_collateral_veins_and_pemberton_sign": "present"
+      },
+      "test_results": {
+        "svcs_contrast_ct_chest_venography_svc_obstruction": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "svcs_v2_er_cape_edema_stridor_empiric_stent_ct",
+      "disease_id": "superior_vena_cava_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "svcs_facial_neck_upper_limb_edema_cape_distribution": "present",
+        "svcs_grade4_emergency_stridor_laryngeal_or_cerebral_edema": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "svcs_v3_ward_patent_svc_ct_neg_excluded",
+      "disease_id": "superior_vena_cava_syndrome",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "svcs_facial_neck_upper_limb_edema_cape_distribution": "absent"
+      },
+      "test_results": {
+        "svcs_contrast_ct_chest_venography_svc_obstruction": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "mm_v1_outpatient_crab_bm_spep_confirmed",
+      "disease_id": "multiple_myeloma",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mm_bone_pain_back_ribs_lytic_lesions_or_pathologic_fracture": "present",
+        "mm_normocytic_anemia_fatigue_and_high_protein_gap_rouleaux": "present",
+        "mm_hypercalcemia_or_renal_insufficiency_light_chain_cast": "present"
+      },
+      "test_results": {
+        "mm_spep_ife_serum_flc_and_bone_marrow_ge_10pct_plasma_cells": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "mm_v2_outpatient_bone_pain_anemia_needs_spep_flc",
+      "disease_id": "multiple_myeloma",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mm_bone_pain_back_ribs_lytic_lesions_or_pathologic_fracture": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "mm_v3_outpatient_spep_bm_neg_excluded",
+      "disease_id": "multiple_myeloma",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "mm_bone_pain_back_ribs_lytic_lesions_or_pathologic_fracture": "absent",
+        "mm_normocytic_anemia_fatigue_and_high_protein_gap_rouleaux": "absent"
+      },
+      "test_results": {
+        "mm_spep_ife_serum_flc_and_bone_marrow_ge_10pct_plasma_cells": "negative"
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }

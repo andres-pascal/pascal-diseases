@@ -6507,6 +6507,68 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(a["id"] == "DXGR_HAPVAP_MEROPENEM_VALPROATE_SEIZURES_CONTRAINDICATED" for a in hap_row["rx_coupling"]["alerts"])
           and any(a["id"] == "DXGR_HAPVAP_LINEZOLID_SEROTONERGICS_SYNDROME_CONTRAINDICATED" for a in hap_row["rx_coupling"]["alerts"]))
 
+    # A93: Ola 4C — Endocrinología (>40% P0+P1!) + Hemato-Oncología & Cap. 02 Neoplasias live (135 -> 148 L4)
+    ex_hit = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"hit_platelet_drop_gt_50pct_day_5_to_10_after_heparin": "present", "hit_new_venous_or_arterial_thrombosis_skin_necrosis_on_heparin": "present"},
+        concept_tests={"hit_4ts_pretest_score": 7.0, "hit_anti_pf4_elisa_and_sra_functional_assay": "positive"},
+        baseline_drug_ids=["rifampin", "ibuprofen"],
+    )
+    hit_row = next(h for h in ex_hit["active_hypotheses"] if h["disease_id"] == "heparin_induced_thrombocytopenia")
+    ex_tls = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"tls_high_grade_hematologic_malignancy_post_chemo_or_steroids": "present", "tls_hyperkalemia_peaked_t_waves_or_arrhythmia": "present", "tls_oliguria_acute_kidney_injury_and_fluid_overload": "present"},
+        concept_tests={"tls_cairo_bishop_metabolic_panel_uric_k_phos_ca": "positive"},
+        baseline_drug_ids=["spironolactone", "calcium_carbonate"],
+    )
+    tls_row = next(h for h in ex_tls["active_hypotheses"] if h["disease_id"] == "tumor_lysis_syndrome")
+    ex_hk = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"hypok_profound_proximal_muscle_weakness_cramps_or_paralysis": "present", "hypok_ecg_u_waves_t_flattening_st_depression_or_torsades": "present"},
+        concept_tests={"serum_potassium_hypok_meq_l": 2.1},
+        baseline_drug_ids=["furosemide", "ondansetron"],
+    )
+    hk_row = next(h for h in ex_hk["active_hypotheses"] if h["disease_id"] == "severe_hypokalemia")
+    ex_hca = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"hca_altered_mental_status_lethargy_stupor_or_coma": "present", "hca_severe_polyuria_polydipsia_dehydration_and_aki": "present"},
+        concept_tests={"corrected_serum_calcium_mg_dl": 15.4},
+        baseline_drug_ids=["calcium_carbonate", "ibuprofen"],
+    )
+    hca_row = next(h for h in ex_hca["active_hypotheses"] if h["disease_id"] == "hypercalcemic_crisis")
+    ex_wern = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"wern_malnutrition_alcohol_hyperemesis_or_bariatric_surgery": "present", "wern_oculomotor_nystagmus_sixth_nerve_palsy_ophthalmoplegia": "present"},
+        baseline_drug_ids=["fentanyl"],
+    )
+    wern_row = next(h for h in ex_wern["active_hypotheses"] if h["disease_id"] == "wernicke_korsakoff_thiamine")
+    ex_mm = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"mm_bone_pain_back_ribs_lytic_lesions_or_pathologic_fracture": "present", "mm_normocytic_anemia_fatigue_and_high_protein_gap_rouleaux": "present", "mm_hypercalcemia_or_renal_insufficiency_light_chain_cast": "present"},
+        concept_tests={"mm_spep_ife_serum_flc_and_bone_marrow_ge_10pct_plasma_cells": "positive"},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    mm_row = next(h for h in ex_mm["active_hypotheses"] if h["disease_id"] == "multiple_myeloma")
+    check("A93", f"Ola 4C Endocrino>40% & Hemato-Onco/Cap.02 Neoplasias (v4.3): {len(ds)} (>=148) L4, {len(v_run)} (>=444) vignettes, Cap.02 live, HIT 4Ts 7 NO-Heparin/Warfarin, TLS Rasburicase/G6PD, HipoK 2.1 Mg2+/QT, HiperCa 15.4, Wernicke Thiamine STAT & Myeloma SLiM-CRAB NSAID block",
+          len(ds) >= 148
+          and len(v_run) >= 444
+          and "02" in mf_v3["chapters"]
+          and sc_by_id["endocrinologia"]["p0_p1_coverage_pct"] >= 40.0
+          and hit_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "hit_stat_stop_all_heparin_start_non_heparin_anticoag_no_warfarin_no_platelets" for sa in ex_hit["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_HIT_HEPARINS_LMWH_AND_ACUTE_WARFARIN_GANGRENE_CONTRAINDICATED" for a in hit_row["rx_coupling"]["alerts"])
+          and tls_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "tls_stat_iv_hydration_no_k_rasburicase_g6pd_check_telemetry_and_q4h_labs" for sa in ex_tls["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_TLS_NSAIDS_POTASSIUM_SPARING_AND_ASYMPTOMATIC_CALCIUM_CONTRAINDICATED" for a in tls_row["rx_coupling"]["alerts"])
+          and hk_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_HYPOK_LOOP_DIURETICS_QT_DRUGS_TORSADES_CONTRAINDICATED" for a in hk_row["rx_coupling"]["alerts"])
+          and hca_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_HCA_CALCIUM_SUPPLEMENTS_THIAZIDES_NSAIDS_WORSEN_CRISIS_CONTRAINDICATED" for a in hca_row["rx_coupling"]["alerts"])
+          and wern_row["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
+          and any(sa["id"] == "wern_stat_high_dose_iv_thiamine_500mg_before_dextrose_plus_mgso4" for sa in ex_wern["mandatory_stat_actions"])
+          and mm_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_MM_NSAIDS_CAST_NEPHROPATHY_AKI_CONTRAINDICATED" for a in mm_row["rx_coupling"]["alerts"]))
+
     return passed, total
 
 

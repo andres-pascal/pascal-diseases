@@ -1,0 +1,691 @@
+{
+  "id": "hypernatremia_diabetes_insipidus",
+  "name_es": "Hipernatremia Grave y Deficiencia de AVP / Diabetes Insípida (NEJM — Adrogué)",
+  "name_en": "Severe Hypernatremia & AVP Deficiency / Diabetes Insipidus (NEJM — Adrogué)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-15",
+  "taxonomy": {
+    "icd11": {
+      "code": "5C71",
+      "title_es": "Hiperosmolalidad o hipernatremia",
+      "title_en": "Hyperosmolality or hypernatraemia",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1554205136"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E87.0",
+        "E23.2"
+      ],
+      "snomed_ct": [
+        "39355002"
+      ],
+      "mondo": [
+        "MONDO:0005151"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006947"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hipernatremia grave",
+      "Deficiencia de arginina vasopresina AVP-D",
+      "Diabetes insípida central y nefrogénica"
+    ],
+    "synonyms_en": [
+      "Severe hypernatremia",
+      "AVP deficiency",
+      "Central diabetes insipidus"
+    ],
+    "specialties": [
+      "Endocrinología",
+      "Nefrología",
+      "UCI",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Endocrino / Electrolitos",
+      "Neurológico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno hiperosmolar crítico (**Na+ sérico >145 mEq/L; GRAVE >=155–160 mEq/L**) que refleja siempre un **déficit relativo de agua libre** (pérdidas hipotónicas no repuestas por falta de acceso al agua — ancianos/UCI — o **Deficiencia de Arginina Vasopresina [AVP-D / Diabetes Insípida Central]** o **Resistencia a AVP [Nefrogénica por Litio/Hipercalcemia]**; NEJM — Adrogué & Madias). **REGLA DE ORO NEUROCRÍTICA DE CORRECCIÓN (EVITAR EDEMA CEREBRAL MORTAL!):** En hipernatremia **CRÓNICA (>48 h o duración desconocida)**, las neuronas acumulan osmolitos orgánicos -> corregir el Na+ demasiado rápido provoca **EDEMA CEREBRAL CATASTRÓFICO Y HERNIACIÓN** -> **LIMITE MÁXIMO DE DESCENSO <=8 a 10 mEq/L en 24 horas** (<=0.5 mEq/L/h) con agua libre enteral o **Dextrosa 5% IV / NaCl 0.45%** (¡reanimar primero con NaCl 0.9% SOLO si hay shock hipovolémico!). Solo en hipernatremia **HIPERAGUDA (<24 h, ej. sobrecarga de Na+ o DI post-hipofisectomía inmediata)** se permite corrección rápida (1–2 mEq/L/h). **DIAGNÓSTICO DE AVP-D (DI CENTRAL):** Poliuria masiva (>3 L/d o >250 mL/h) con **orina muy diluida (OsmU <300 mOsm/kg)** pese a hipernatremia -> **Prueba de Desmopresina (DDAVP 1–2 mcg IV/SC)** aumenta OsmU >50% en AVP-D central (sin respuesta en resistencia nefrogénica por Litio!).",
+    "fisiopatologia_esencial": "Pérdida neta de agua libre (>Na+) -> hiperosmolalidad plasmática que extrae agua de las neuronas (retracción cerebral con riesgo de hemorragia venosa puente); a las 24–48 h las neuronas sintetizan osmolitos protectores que vuelven peligroso el descenso brusco del Na+.",
+    "epidemiologia_clave": "Mortalidad de 30–50% en hipernatremia grave (>=160 mEq/L) hospitalizada/UCI (marcador de fragilidad extrema y fallo de acceso al agua); AVP-D ocurre frecuentemente tras neurocirugía hipofisaria/TCE.",
+    "factores_de_riesgo": [
+      "Adulto mayor con demencia/encamado sin acceso libre al agua, paciente intubado en UCI o pérdidas febriles/GI no repuestas",
+      "Neurocirugía hipofisaria/TCE/tumor selar (AVP-D central) o tratamiento crónico con Litio / hipercalcemia (AVP-R nefrogénica)"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "NEJM Adrogué: ¡Usa la fórmula de Adrogué-Madias para calcular el cambio de Na+ por litro de solución y mide Na+ cada 2–4 horas para NO superar 8–10 mEq/L de descenso en 24 h en casos crónicos!",
+      "En un paciente con neurocirugía selar/TCE que orina >250–300 mL/h de orina 'como agua' (densidad <1.005, OsmU <200) y Na+ en ascenso -> **Desmopresina (DDAVP) 1–2 mcg IV/SC** + reposición de agua libre!",
+      "La vía ENTERAL (agua libre por boca o sonda nasogástrica) es la forma más fisiológica y segura de reponer agua libre cuando está disponible!"
+    ],
+    "trampas_diagnosticas": [
+      "Bajar el Na+ de 168 a 148 mEq/L en 12 horas en un anciano con hipernatremia crónica -> edema cerebral masivo, convulsiones y muerte!",
+      "Tratar una hipernatremia de 162 mEq/L con 3 litros de NaCl 0.9% en un paciente euvolémico sin shock -> ¡empeora aún más la hipernatremia si tiene DI (pérdida de agua pura en orina)!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "hyperosmolar_hyperglycemic_state",
+        "icd11_code": "5A22.1",
+        "name_es": "Estado Hiperosmolar Hiperglucémico (EHH)",
+        "distinguishing_clue": "Glucemia >600 mg/dL + poliuria osmótica glucosúrica; corregir siempre el Na+ medido por la hiperglucemia!"
+      },
+      {
+        "disease_id": "severe_hyponatremia_siadh",
+        "icd11_code": "5C72",
+        "name_es": "Hiponatremia (opuesto — riesgo por sobretratamiento con Desmopresina!)",
+        "distinguishing_clue": "Vigilar estrictamente el Na+ tras DDAVP para evitar hiponatremia iatrogénica."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hnat_altered_sensorium_lethargy_irritability_seizures_coma",
+      "name": "Alteración del estado mental progresiva: letargia, irritabilidad, debilidad muscular, hiperreflexia, convulsiones o coma (retracción cerebral osmolar)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "39355002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "hn_neuro",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Adrogue_NEJM_Hypernatremia_2000",
+      "narrative_phrases_es": [
+        "hipernatremia severa con somnolencia y confusion",
+        "sodio alto con coma y deshidratacion",
+        "hipernatremia grave"
+      ],
+      "clinical_pearl": "La gravedad neurológica depende tanto del valor absoluto (>=155–160) como de la velocidad de ascenso!"
+    },
+    {
+      "id": "hnat_massive_polyuria_dilute_urine_and_intense_thirst_di",
+      "name": "Poliuria masiva hipotónica (>3 L/24 h o >250 mL/h con orina clara 'como agua', densidad <1.005) y sed intensa (en AVP-D / Diabetes Insípida)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000103",
+      "snomed_ct": "39355002",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "independence_group": "hn_di",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Adrogue_NEJM_Hypernatremia_2000",
+      "narrative_phrases_es": [
+        "poliuria masiva orina diluida diabetes insipida",
+        "deficiencia de vasopresina avp con polidipsia"
+      ],
+      "clinical_pearl": "Mientras el mecanismo de la sed y el acceso al agua están intactos, la DI mantiene Na+ normal — ¡en cuanto pierden acceso al agua (cirugía/UCI), el Na+ se dispara en horas!"
+    },
+    {
+      "id": "hnat_impaired_water_access_elderly_icu_or_pituitary_surgery",
+      "name": "Incapacidad de acceso al agua (anciano frágil, demencia, paciente sedado/intubado en UCI) o neurocirugía hipofisaria/TCE reciente",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0003228",
+      "snomed_ct": "39355002",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "hn_acc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Adrogue_NEJM_Hypernatremia_2000",
+      "narrative_phrases_es": [
+        "anciano deshidratado sin acceso al agua con sodio alto",
+        "postoperatorio hipofisario con poliuria"
+      ],
+      "clinical_pearl": "Los adultos mayores con demencia y los pacientes de UCI representan >80% de las hipernatremias hospitalarias!"
+    },
+    {
+      "id": "hnat_dry_mucous_membranes_lithium_or_hypercalcemia_n_di",
+      "name": "Mucosas secas, signos de depleción de volumen o exposición crónica a Litio / hipercalcemia / diuresis osmótica (manitol, urea, nutrición enteral hiperproteica)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001944",
+      "snomed_ct": "39355002",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.2
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "hn_vol",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Adrogue_NEJM_Hypernatremia_2000",
+      "narrative_phrases_es": [
+        "usuario de litio con poliuria e hipernatremia"
+      ],
+      "clinical_pearl": "El Litio es la causa farmacológica #1 de Diabetes Insípida Nefrogénica (resistencia a AVP -> Amilorida)!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "NEJM Adrogué: Na+ >=155 mEq/L exige reposición calculada de agua libre (D5% IV / enteral) limitando descenso <=8–10 mEq/L/24 h en casos crónicos + DDAVP si AVP-D central."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 94.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "hnat_altered_sensorium_lethargy_irritability_seizures_coma",
+      "hnat_massive_polyuria_dilute_urine_and_intense_thirst_di"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hnat_stat_free_water_deficit_calc_slow_correction_max_10_24h_and_urine_osm",
+      "label": "STAT (NEJM Adrogué): Medir Osmolaridad Urinaria + calcular déficit de agua libre -> reponer agua libre (enteral o D5% IV) con descenso MÁXIMO <=8–10 mEq/L/24 h si >48 h/desconocida (¡NaCl 0.9% solo si shock!) + DDAVP 1–2 mcg IV/SC si AVP-D central!",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.14,
+      "guideline_ref": "NEJM_HYPERNATREMIA_2000"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "serum_sodium_hypernatremia_meq_l",
+      "name": "Sodio Sérico — Na+ (Estándar Definitorio: >145 mEq/L; >=155 mEq/L = Hipernatremia Grave con alto riesgo neurológico!)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma hipernatremia, cuantifica déficit de agua libre y guía monitoreo estricto c/2–4 h.",
+      "expected_findings": "<146 normal; 146–154 leve-moderada; >=155 grave.",
+      "lr_pos": {
+        "low": 24.0,
+        "high": 52.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "mEq/L",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "na_lt_146_normal_excludes_hypernatremia",
+          "label": "Na+ <146 mEq/L — Normal (descarta hipernatremia)",
+          "numeric_min": 110.0,
+          "numeric_max": 146.0,
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.9,
+          "sslr": {
+            "low": 0.01,
+            "high": 0.05
+          }
+        },
+        {
+          "stratum_id": "na_146_to_154_mild_mod_hypernatremia",
+          "label": "Na+ 146–154 mEq/L — Hipernatremia Leve-Moderada (agua libre enteral/D5% y buscar etiología)",
+          "numeric_min": 146.0,
+          "numeric_max": 155.0,
+          "p_given_disease": 0.28,
+          "p_given_no_disease": 0.08,
+          "sslr": {
+            "low": 2.4,
+            "high": 5.0
+          }
+        },
+        {
+          "stratum_id": "na_ge_155_severe_hypernatremia",
+          "label": "Na+ >=155 mEq/L — HIPERNATREMIA GRAVE (descenso controlado <=8–10 mEq/L/24 h si crónica + OsmU!)",
+          "numeric_min": 155.0,
+          "numeric_max": 205.0,
+          "p_given_disease": 0.7,
+          "p_given_no_disease": 0.02,
+          "sslr": {
+            "low": 24.0,
+            "high": 52.0
+          }
+        }
+      ],
+      "loinc_code": "2951-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Adrogue_NEJM_Hypernatremia_2000",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "hn_na",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_HYPERNATREMIA_2000"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "prefix_re": "(?:sodio|na\\+?)(?:\\s+serico)?",
+          "label_es": "Sodio (Na+)",
+          "unit": " mEq/L",
+          "min": 115,
+          "max": 200
+        }
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l"
+      ]
+    },
+    {
+      "id": "hnat_urine_osmolality_and_ddavp_response_test",
+      "name": "Osmolaridad Urinaria (<300 mOsm/kg pese a hipernatremia = Diabetes Insípida!) + Respuesta a Desmopresina (separa AVP-D Central vs Nefrogénica)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Separa pérdidas extrarrenales (OsmU >600–800) de Diabetes Insípida (OsmU <300) y guía uso de DDAVP.",
+      "expected_findings": "OsmU <300 mOsm/kg confirma DI; aumento >50% tras DDAVP confirma AVP-D central.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2695-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Adrogue_NEJM_Hypernatremia_2000",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "hn_uosm",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_HYPERNATREMIA_2000"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "hnat_adrogue_correction_criteria",
+      "name": "Criterios de Hipernatremia Grave y Corrección Segura (NEJM Adrogué)",
+      "source_guideline_ref": "NEJM_HYPERNATREMIA_2000",
+      "criteria_type": "additive_score",
+      "summary": "Na+ >=155 mEq/L + alteración mental/poliuria -> reponer agua libre limitando descenso <=8–10 mEq/L/24 h si crónica; DDAVP si AVP-D central.",
+      "items": [
+        {
+          "id": "hn_c_na",
+          "label": "Sodio sérico >=155 mEq/L (+3 pts)",
+          "group": "hn",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_stratum",
+              "id": "serum_sodium_hypernatremia_meq_l",
+              "strata": [
+                "na_ge_155_severe_hypernatremia"
+              ]
+            },
+            "false_when": {
+              "op": "test_stratum",
+              "id": "serum_sodium_hypernatremia_meq_l",
+              "strata": [
+                "na_lt_146_normal_excludes_hypernatremia"
+              ]
+            }
+          }
+        },
+        {
+          "id": "hn_c_sx",
+          "label": "Encefalopatía hiperosmolar o poliuria masiva diluida (+2 pts)",
+          "group": "hn",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "hnat_altered_sensorium_lethargy_irritability_seizures_coma",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "hnat_altered_sensorium_lethargy_irritability_seizures_coma",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SEVERE_HYPERNATREMIA_CONTROLLED_FREE_WATER",
+          "label": "Hipernatremia Grave Confirmada (>=3 pts) — Agua libre enteral/D5% (máx -8 a -10 mEq/L/24 h si crónica!) + OsmU + DDAVP si AVP-D!",
+          "min_score": 3,
+          "max_score": 5,
+          "clinical_action": "Monitorizar Na+ cada 2–4 h y evitar sobrecorrección."
+        },
+        {
+          "classification": "HYPERNATREMIA_WORKUP",
+          "label": "Sospecha clínica (2 pts) — Medir Na+ sérico, glucemia y OsmU",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Confirmar natremia y volumen intravascular."
+        },
+        {
+          "classification": "HYPERNATREMIA_EXCLUDED",
+          "label": "Hipernatremia descartada (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Buscar otra causa de alteración mental."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Hemorragia subdural/subaracnoidea por retracción cerebral, coma hiperosmolar y muerte.",
+    "expected_course_treated": "Recuperación neurológica progresiva en 48–72 h respetando la tasa máxima de descenso <=8–10 mEq/L/24 h.",
+    "response_milestones": [
+      {
+        "timeframe": "Primeras 6–12 horas",
+        "expected_markers": "Descenso controlado de Na+ a ~0.3–0.4 mEq/L/h sin empeoramiento neurológico ni convulsiones.",
+        "action_if_no_response": "Recalcular pérdidas insensibles/urinarias continuas (si DI activa, añadir DDAVP!)."
+      },
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Na+ <145 mEq/L y resolución de encefalopatía; plan de prevención de recurrencia (acceso al agua / DDAVP crónico).",
+        "action_if_no_response": "RM hipofisaria si AVP-D central de novo."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Hipernatremia Crónica >48 h (descenso LENTO <=8–10 mEq/L/24 h!)",
+      "Hipernatremia Hiperaguda <24 h (descenso más rápido 1–2 mEq/L/h permitido)",
+      "AVP-D Central (DDAVP) vs AVP-R Nefrogénica (suspender Litio/Amilorida)"
+    ],
+    "complications": [
+      {
+        "name": "Edema cerebral agudo y herniación por descenso demasiado rápido del Na+ en hipernatremia crónica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Jamás exceder -10 mEq/L en 24 horas en casos crónicos o de duración incierta!"
+      },
+      {
+        "name": "Hemorragia venosa intracraneal por retracción cerebral severa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Si focalidad neurológica súbita -> TC craneal!"
+      }
+    ],
+    "prognosis": "Mortalidad elevada si coexistente con sepsis/fragilidad; totalmente reversible en AVP-D manejada adecuadamente.",
+    "escalation_or_hospitalization_criteria": [
+      "Na+ >=155 mEq/L, alteración mental, convulsiones o poliuria >300 mL/h -> ingreso UCI/monitorización estrecha"
+    ],
+    "follow_up_and_monitoring": "Na+ sérico c/2–4 h durante corrección, diuresis horaria, OsmU y glucemia (si infusión D5%)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hnat_adrogue_d5w_and_desmopressin",
+      "scenario_label": "Hipernatremia Grave / AVP-D — Agua Libre (Enteral/D5% IV Lento) + Desmopresina si DI Central (NEJM)",
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con hipernatremia grave (>=155 mEq/L) o deficiencia de AVP",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hnat_1L_free_water_d5w_controlled_rate",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (NEJM Adrogué): Reposición de Agua Libre (agua enteral o Dextrosa 5% IV — ¡NaCl 0.9% previo SOLO si shock!) calculada por fórmula de Adrogué-Madias para bajar Na+ <=8–10 mEq/L en 24 h (medir Na+ c/2–4 h!)",
+          "selection_criteria": "Corrige el déficit de agua libre evitando edema cerebral por descenso brusco de osmolalidad.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_HYPERNATREMIA_2000",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Máxima tasa de corrección 0.5 mEq/L/h (<=10 mEq/L/24 h) en hipernatremia crónica; añadir pérdidas continuas al cálculo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dextrosa 5% en Agua IV (o Agua Libre Enteral — vehículo puro de agua libre!)",
+              "inn_en": "dextrose_5_percent_water",
+              "drug_class": "Solución hipotónica de agua libre",
+              "rxcui": "237648",
+              "atc": [
+                "B05BA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Calcular déficit = ACT × ((Na/140) - 1) + pérdidas continuas",
+                "maintenance_dose": "Infundir en 48–72 h limitando descenso <=8–10 mEq/L cada 24 h (vigilar glucemia!)",
+                "route": "iv",
+                "frequency_label": "Infusión continua guiada c/2–4 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "48 a 72 horas"
+                },
+                "adjustments": {
+                  "renal": "Vigilar congestión en ERC/IC.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Preferir agua enteral si seguro.",
+                  "pregnancy_lactation": "Segura."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Na+ sérico c/2–4 h, glucemia, diuresis horaria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2500.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hnat_free_water",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hnat_2L_desmopressin_central_avp_deficiency",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / AVP-D (Diabetes Insípida Central): Desmopresina (DDAVP) 1–2 mcg IV/SC c/12–24 h (o 0.1–0.2 mg VO / spray nasal) — ¡NO usar en DI Nefrogénica por Litio (ahí suspender Litio + Amilorida/Tiazida)!",
+          "selection_criteria": "Detiene la poliuria hipotónica masiva en AVP-D central (post-neurocirugía/TCE/tumores selares).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_HYPERNATREMIA_2000",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "DDAVP es terapia específica de sustitución en DI central; vigilar sobrecorrección e hiponatremia."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Desmopresina — DDAVP IV/SC (terapia específica de AVP-D / Diabetes Insípida Central)",
+              "inn_en": "desmopressin",
+              "drug_class": "Análogo sintético selectivo V2 de vasopresina",
+              "rxcui": "3251",
+              "atc": [
+                "H01BA02"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "1–2 mcg IV/SC dosis inicial",
+                "maintenance_dose": "Repetir solo cuando reaparezca poliuria (>200 mL/h) y Na+ estable (evitar hiponatremia!)",
+                "route": "iv",
+                "frequency_label": "PRN poliuria / c/12–24 h",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 365,
+                  "label": "Según permanencia de AVP-D"
+                },
+                "adjustments": {
+                  "renal": "Precaución si TFG <50.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Alto riesgo hiponatremia en ancianos!",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Na+ sérico c/4–6 h, diuresis y OsmU"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.002,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hnat_ddavp",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.35
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HNAT_LITHIUM_LOOP_DIURETICS_NSAIDS_WORSEN_DI_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "furosemide",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N05AN01",
+        "C03CA",
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "ALERTA PASCAL-Rx en Hipernatremia / Diabetes Insípida: ¡EVITAR Diuréticos de asa (Furosemida — empeoran pérdida de agua libre!) y evaluar suspensión de Litio (causa #1 de Diabetes Insípida Nefrogénica) y AINEs en deshidratación hiperosmolar (IRA)!",
+      "guideline_ref": "NEJM_HYPERNATREMIA_2000"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NEJM_HYPERNATREMIA_2000"
+    },
+    {
+      "type": "PMID",
+      "id": "10816188",
+      "note": "Adrogué HJ, Madias NE. Hypernatremia (NEJM 2000)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5C71"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "9030af8aa3c725cd",
+    "last_verified_at": "2026-12-15",
+    "next_review_due": "2027-12-15",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-15"
+      }
+    ]
+  }
+}

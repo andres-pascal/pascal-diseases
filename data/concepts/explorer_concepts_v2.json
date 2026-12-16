@@ -1,5 +1,5 @@
 {
-  "concepts_version": "4.2.0-ola4b",
+  "concepts_version": "4.3.0-ola4c",
   "last_updated": "2026-12-15",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
@@ -39,7 +39,10 @@
         "aspiration_pneumonia_pneumonitis",
         "acute_pharyngotonsillitis",
         "acute_viral_rhinosinusitis",
-        "obstructive_sleep_apnea"
+        "obstructive_sleep_apnea",
+        "sickle_cell_vasoocclusive_acs",
+        "superior_vena_cava_syndrome",
+        "lactic_acidosis_metformin_mela"
       ],
       "focus_domains": [
         "respiratorio",
@@ -75,7 +78,9 @@
         "ruptured_abdominal_aortic_aneurysm",
         "atrial_flutter",
         "prosthetic_valve_thrombosis",
-        "post_cardiac_arrest_syndrome"
+        "post_cardiac_arrest_syndrome",
+        "sickle_cell_vasoocclusive_acs",
+        "superior_vena_cava_syndrome"
       ],
       "focus_domains": [
         "cardiovascular",
@@ -143,7 +148,8 @@
         "peripartum_cardiomyopathy",
         "mitral_regurgitation",
         "prosthetic_valve_thrombosis",
-        "rheumatic_heart_disease"
+        "rheumatic_heart_disease",
+        "superior_vena_cava_syndrome"
       ],
       "focus_domains": [
         "cardiovascular",
@@ -190,7 +196,12 @@
         "catatonia_acute",
         "acute_agitation_behavioral_emergency",
         "vasovagal_and_orthostatic_syncope",
-        "post_cardiac_arrest_syndrome"
+        "post_cardiac_arrest_syndrome",
+        "hypercalcemic_crisis",
+        "severe_hypocalcemia_tetany",
+        "hypernatremia_diabetes_insipidus",
+        "wernicke_korsakoff_thiamine",
+        "lactic_acidosis_metformin_mela"
       ],
       "focus_domains": [
         "neurologico",
@@ -295,7 +306,11 @@
         "testicular_torsion",
         "chronic_kidney_disease",
         "nephrolithiasis_renal_colic",
-        "rhabdomyolysis"
+        "rhabdomyolysis",
+        "hypercalcemic_crisis",
+        "hypernatremia_diabetes_insipidus",
+        "tumor_lysis_syndrome",
+        "multiple_myeloma"
       ],
       "focus_domains": [
         "genitourinario",
@@ -355,7 +370,16 @@
         "polypharmacy_deprescribing",
         "chronic_pain_opioid_stewardship",
         "benzodiazepine_withdrawal",
-        "opioid_use_disorder_withdrawal"
+        "opioid_use_disorder_withdrawal",
+        "severe_hypokalemia",
+        "hypercalcemic_crisis",
+        "severe_hypocalcemia_tetany",
+        "hypernatremia_diabetes_insipidus",
+        "wernicke_korsakoff_thiamine",
+        "lactic_acidosis_metformin_mela",
+        "dyslipidemia_atherogenic",
+        "osteoporosis_fragility_fracture",
+        "tumor_lysis_syndrome"
       ],
       "focus_domains": [
         "endocrino_metabolico",
@@ -370,7 +394,11 @@
       "subtitle_es": "Sin filtro de motivo de consulta: recorre toda la semiología del entorno asistencial.",
       "focus_disease_ids": [
         "peripheral_artery_disease",
-        "obstructive_sleep_apnea"
+        "obstructive_sleep_apnea",
+        "heparin_induced_thrombocytopenia",
+        "multiple_myeloma",
+        "dyslipidemia_atherogenic",
+        "osteoporosis_fragility_fracture"
       ],
       "focus_domains": []
     }
@@ -2645,6 +2673,79 @@
       "saos",
       "stop bang",
       "cpap"
+    ],
+    "serum_potassium_hypok_meq_l": [
+      "hipopotasemia",
+      "hipokalemia",
+      "potasio bajo",
+      "ondas u"
+    ],
+    "corrected_serum_calcium_mg_dl": [
+      "hipercalcemia",
+      "crisis hipercalcemica",
+      "calcio alto"
+    ],
+    "hypoca_ionized_or_corrected_calcium_low_confirmatory": [
+      "hipocalcemia",
+      "tetania",
+      "trousseau",
+      "chvostek"
+    ],
+    "serum_sodium_hypernatremia_meq_l": [
+      "hipernatremia",
+      "diabetes insipida",
+      "deficiencia avp",
+      "sodio alto"
+    ],
+    "wern_brain_mri_flair_dwi_mammillary_thalami_periaqueductal": [
+      "wernicke",
+      "korsakoff",
+      "deficit tiamina"
+    ],
+    "mala_abg_ph_le_715_high_lactate_and_creatinine_aki": [
+      "mala",
+      "acidosis lactica metformina",
+      "extrip"
+    ],
+    "serum_ldl_cholesterol_mg_dl": [
+      "dislipidemia",
+      "hipercolesterolemia",
+      "ldl alto",
+      "estatina"
+    ],
+    "osteo_dxa_tscore_le_minus_25_or_fragility_fracture": [
+      "osteoporosis",
+      "densitometria dxa",
+      "fractura fragilidad"
+    ],
+    "tls_cairo_bishop_metabolic_panel_uric_k_phos_ca": [
+      "lisis tumoral",
+      "slt",
+      "cairo bishop",
+      "rasburicasa"
+    ],
+    "hit_4ts_pretest_score": [
+      "hit",
+      "trombocitopenia heparina",
+      "score 4ts",
+      "anti pf4"
+    ],
+    "scd_cxr_new_pulmonary_infiltrate_acs_and_cbc_reticulocytes": [
+      "drepanocitosis",
+      "anemia falciforme",
+      "sindrome toracico agudo"
+    ],
+    "svcs_contrast_ct_chest_venography_svc_obstruction": [
+      "vena cava superior",
+      "svcs",
+      "edema esclavina",
+      "pemberton"
+    ],
+    "mm_spep_ife_serum_flc_and_bone_marrow_ge_10pct_plasma_cells": [
+      "mieloma multiple",
+      "slim crab",
+      "pico monoclonal",
+      "bence jones"
     ]
   },
   "modality_bundles": [

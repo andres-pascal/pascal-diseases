@@ -2734,4 +2734,53 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(padRow?.decision, "RULED_IN_TREAT");
     assert.ok(padRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_PAD_OMEPRAZOLE_CLOPIDOGREL_AND_CLARITHROMYCIN_STATIN_DDI_AVOID"));
   });
+
+  it("A93: Ola 4C Endocrino >=40% & Hemato-Onco/Cap.02 Neoplasias — >=148 L4, Cap.02 live, HIT 4Ts 7, HipoK 2.1, HiperCa 15.4 & Myeloma SLiM-CRAB NSAID block", () => {
+    assert.ok(Object.keys(DS).length >= 148);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["02"], "Chapter 02 Neoplasms shard must be live");
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("endocrinologia")?.p0_p1_coverage_pct ?? 0) >= 40.0);
+
+    const pHit = parseClinicalNarrative(
+      "Paciente con caida de plaquetas mayor 50 por ciento tras heparina, trombosis nueva bajo tratamiento con heparina, score 4Ts de 7 y anti pf4 positivo confirma hit; toma ibuprofeno.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pHit.concept_tests.hit_4ts_pretest_score, 7);
+    const exHit = evaluateExplorerPool(DEFAULT_CUBE_V2, "icu", {
+      conceptFindings: pHit.concept_findings,
+      conceptTests: pHit.concept_tests,
+      baselineDrugIds: pHit.baseline_drug_ids,
+    });
+    const hitRow = exHit.active_hypotheses.find((h) => h.disease_id === "heparin_induced_thrombocytopenia");
+    assert.equal(hitRow?.decision, "RULED_IN_TREAT");
+    assert.ok(hitRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HIT_HEPARINS_LMWH_AND_ACUTE_WARFARIN_GANGRENE_CONTRAINDICATED"));
+
+    const pHk = parseClinicalNarrative(
+      "Paciente con debilidad muscular severa por hipopotasemia, ecg con ondas u prominentes y qt largo y potasio de 2.1; toma furosemida y ondansetron.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pHk.concept_tests.serum_potassium_hypok_meq_l, 2.1);
+    const exHk = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pHk.concept_findings,
+      conceptTests: pHk.concept_tests,
+      baselineDrugIds: pHk.baseline_drug_ids,
+    });
+    const hkRow = exHk.active_hypotheses.find((h) => h.disease_id === "severe_hypokalemia");
+    assert.equal(hkRow?.decision, "RULED_IN_TREAT");
+    assert.ok(hkRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_HYPOK_LOOP_DIURETICS_QT_DRUGS_TORSADES_CONTRAINDICATED"));
+
+    const pMm = parseClinicalNarrative(
+      "Adulto de 68 anos con dolor oseo lumbar con lesiones osteoliticas, anemia normocitica con brecha proteica alta y rouleaux, hipercalcemia e insuficiencia renal por mieloma y medula osea mayor 10 por ciento celulas plasmaticas mieloma; toma ibuprofeno.",
+      DEFAULT_CUBE_V2,
+    );
+    const exMm = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pMm.concept_findings,
+      conceptTests: pMm.concept_tests,
+      baselineDrugIds: pMm.baseline_drug_ids,
+    });
+    const mmRow = exMm.active_hypotheses.find((h) => h.disease_id === "multiple_myeloma");
+    assert.equal(mmRow?.decision, "RULED_IN_TREAT");
+    assert.ok(mmRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_MM_NSAIDS_CAST_NEPHROPATHY_AKI_CONTRAINDICATED"));
+  });
 });
