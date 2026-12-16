@@ -1154,6 +1154,7 @@ interface ZeroBaselineEntry {
   readonly semEffBf: number;
   readonly criteriaSummaries: readonly CriteriaEvaluationResponse[];
   readonly rxCoupling: DiseaseRxCouplingSummary;
+  readonly row: ExplorerHypothesisEntry;
 }
 
 export interface CompiledCubeIndex {
@@ -1161,6 +1162,8 @@ export interface CompiledCubeIndex {
   readonly disease_count: number;
   readonly catalog: readonly ExplorerConceptCatalogEntry[];
   readonly catById: ReadonlyMap<string, ExplorerConceptCatalogEntry>;
+  readonly diseaseToFindingConcepts: ReadonlyMap<string, readonly ExplorerConceptCatalogEntry[]>;
+  readonly diseaseToTestConcepts: ReadonlyMap<string, readonly ExplorerConceptCatalogEntry[]>;
   readonly aliases: Readonly<Record<string, string>>;
   readonly impliesEdges: readonly (readonly [string, string])[];
   readonly ccMap: ReadonlyMap<string, ChiefComplaintSpec>;
@@ -1198,6 +1201,19 @@ export function compileCubeIndex(cube: DiseaseCubeV2): CompiledCubeIndex {
   const ec = cube.explorer_concepts;
   const catalog = buildExplorerConceptCatalog(cube);
   const catById = new Map<string, ExplorerConceptCatalogEntry>(catalog.map((c) => [c.concept_id, c]));
+  const diseaseToFindingConcepts = new Map<string, ExplorerConceptCatalogEntry[]>();
+  const diseaseToTestConcepts = new Map<string, ExplorerConceptCatalogEntry[]>();
+  for (const c of catalog) {
+    const dest = c.kind === "finding" ? diseaseToFindingConcepts : diseaseToTestConcepts;
+    for (const did of Object.keys(c.disease_targets)) {
+      let arr = dest.get(did);
+      if (!arr) {
+        arr = [];
+        dest.set(did, arr);
+      }
+      arr.push(c);
+    }
+  }
   const aliases: Record<string, string> = { ...(ec?.concept_aliases ?? {}) };
   const impliesEdges: Array<readonly [string, string]> = (ec?.concept_relations?.implies ?? [])
     .filter((e) => Boolean(e.from && e.to))
@@ -1274,6 +1290,8 @@ export function compileCubeIndex(cube: DiseaseCubeV2): CompiledCubeIndex {
     disease_count: Object.keys(diseases).length,
     catalog,
     catById,
+    diseaseToFindingConcepts,
+    diseaseToTestConcepts,
     aliases,
     impliesEdges,
     ccMap,
@@ -1326,6 +1344,7 @@ function getZeroBaselineForSetting(
       safe_alternative_line_label_es: null,
       all_1l_blocked: false,
     };
+    const row = buildExplorerRow(d, ev, ev.posterior_probability, ev.effective_bayes_factor, csums, rxC);
     map.set(did, {
       eval: ev,
       hasVoi: !largePool,
@@ -1333,6 +1352,7 @@ function getZeroBaselineForSetting(
       semEffBf: ev.effective_bayes_factor,
       criteriaSummaries: csums,
       rxCoupling: rxC,
+      row,
     });
   }
   idx.zeroBaselineBySetting[setting] = map;
@@ -1883,14 +1903,18 @@ export function evaluateExplorerPool(
   const backgroundHypotheses: ExplorerHypothesisEntry[] = [];
 
   for (const did of candidateIds) {
-    const row = buildExplorerRow(
-      diseases[did],
-      evals.get(did)!,
-      semProbs.get(did)!,
-      semBfs.get(did)!,
-      criteriaSummariesByDid.get(did) ?? [],
-      rxCouplings.get(did)!,
-    );
+    const zb = zeroBase?.get(did);
+    const row =
+      useFastIndex && !touchedIds.has(did) && !targetSet.has(did) && zb
+        ? zb.row
+        : buildExplorerRow(
+            diseases[did],
+            evals.get(did)!,
+            semProbs.get(did)!,
+            semBfs.get(did)!,
+            criteriaSummariesByDid.get(did) ?? [],
+            rxCouplings.get(did)!,
+          );
     if (row.pool_status === "ACTIVE_MATCH") activeHypotheses.push(row);
     else if (row.pool_status === "RULED_OUT_BY_EVIDENCE") ruledOutHypotheses.push(row);
     else backgroundHypotheses.push(row);
@@ -1951,8 +1975,24 @@ export function evaluateExplorerPool(
     targetTestVoi.set(did, new Map(ev.recommended_next_tests.map((r) => [r.id, r])));
   }
 
+  let findingCandidates: Iterable<ExplorerConceptCatalogEntry>;
+  let testCandidates: Iterable<ExplorerConceptCatalogEntry>;
+  if (useFastIndex && idx) {
+    const fSet = new Set<ExplorerConceptCatalogEntry>();
+    const tSet = new Set<ExplorerConceptCatalogEntry>();
+    for (const did of targetSet) {
+      for (const c of idx.diseaseToFindingConcepts.get(did) ?? []) fSet.add(c);
+      for (const c of idx.diseaseToTestConcepts.get(did) ?? []) tSet.add(c);
+    }
+    findingCandidates = fSet;
+    testCandidates = tSet;
+  } else {
+    findingCandidates = catalog;
+    testCandidates = catalog;
+  }
+
   const recommendedPoolFindings: ExplorerPoolActionRec[] = [];
-  for (const c of catalog) {
+  for (const c of findingCandidates) {
     if (c.kind !== "finding" || doneFindingCids.has(c.concept_id)) continue;
     let sumEvsi = 0.0;
     let maxBurden = 0.0;
@@ -2036,7 +2076,7 @@ export function evaluateExplorerPool(
   }
 
   // Shared-test deduplication & joint ENBS aggregation (no duplicate concept_id!)
-  for (const c of catalog) {
+  for (const c of testCandidates) {
     if (c.kind !== "test" || doneTestCids.has(c.concept_id)) continue;
     let sumEvsi = 0.0;
     let maxBurden = 0.0;

@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "4.0.0-ola3-specialty-catalog"
+CUBE_VERSION = "5.0.0-ola4-specialty-depth"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -6568,6 +6568,86 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and any(sa["id"] == "wern_stat_high_dose_iv_thiamine_500mg_before_dextrose_plus_mgso4" for sa in ex_wern["mandatory_stat_actions"])
           and mm_row["decision"] == "RULED_IN_TREAT"
           and any(a["id"] == "DXGR_MM_NSAIDS_CAST_NEPHROPATHY_AKI_CONTRAINDICATED" for a in mm_row["rx_coupling"]["alerts"]))
+
+    # A94: Ola 4D — Pediatría (opens Cap. 19 Perinatal/Neonatal!) + Dermatología + Oftalmo/ORL (148 -> 162 L4)
+    ex_neosep = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"neosep_thermal_instability_hypothermia_or_neonatal_fever_le_28d": "present", "neosep_respiratory_distress_grunting_apnea_or_desaturation": "present", "neosep_lethargy_poor_feeding_hypotonia_or_poor_perfusion": "present"},
+        concept_tests={"neosep_blood_culture_and_csf_lp_analysis": "positive"},
+        baseline_drug_ids=["calcium_carbonate", "ciprofloxacin"],
+    )
+    neosep_row = next(h for h in ex_neosep["active_hypotheses"] if h["disease_id"] == "neonatal_sepsis")
+    ex_neoj = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"neoj_early_jaundice_lt_24h_or_cephalocaudal_progression": "present", "neoj_acute_bilirubin_encephalopathy_lethargy_high_cry_opisthotonos": "present"},
+        concept_tests={"neonatal_total_serum_bilirubin_mg_dl": 26.0},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    neoj_row = next(h for h in ex_neoj["active_hypotheses"] if h["disease_id"] == "neonatal_jaundice_hyperbilirubinemia")
+    ex_croup = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"croup_barking_seal_cough_hoarseness_night_onset": "present", "croup_inspiratory_stridor_at_rest_and_suprasternal_retractions": "present"},
+        concept_tests={"westley_croup_severity_score": 9.0},
+        baseline_drug_ids=["fentanyl"],
+    )
+    croup_row = next(h for h in ex_croup["active_hypotheses"] if h["disease_id"] == "pediatric_croup_laryngotracheitis")
+    ex_dress = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"dress_culprit_drug_exposure_2_to_6_weeks_phenytoin_allopurinol_vanco": "present", "dress_extensive_morbilliform_rash_gt_50pct_bsa_and_facial_edema": "present", "dress_internal_organ_involvement_hepatitis_aki_myocarditis": "present"},
+        concept_tests={"regiscar_dress_validation_score": 7.0},
+        baseline_drug_ids=["phenytoin", "ibuprofen"],
+    )
+    dress_row = next(h for h in ex_dress["active_hypotheses"] if h["disease_id"] == "dress_syndrome")
+    ex_crao = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"crao_sudden_painless_profound_monocular_vision_loss": "present", "crao_relative_afferent_pupillary_defect_rapd_marcus_gunn": "present"},
+        concept_tests={"crao_dilated_fundoscopy_cherry_red_spot_retinal_whitening_oct": "positive"},
+        baseline_drug_ids=["apixaban"],
+    )
+    crao_row = next(h for h in ex_crao["active_hypotheses"] if h["disease_id"] == "central_retinal_artery_occlusion")
+    ex_bppv = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"bppv_brief_spinning_vertigo_lt_60s_triggered_by_head_turn_bed": "present", "bppv_normal_neurologic_exam_normal_gait_no_central_red_flags": "present"},
+        concept_tests={"bppv_dix_hallpike_maneuver_torsional_upbeating_nystagmus": "positive"},
+        baseline_drug_ids=["quetiapine"],
+    )
+    bppv_row = next(h for h in ex_bppv["active_hypotheses"] if h["disease_id"] == "bppv_benign_vertigo")
+    check("A94", f"Ola 4D Pediatría/Cap.19 + Derm + Oftalmo/ORL: {len(ds)} (>=162) L4, {len(v_run)} (>=486) vignettes, Cap.19 live, Neonatal Sepsis NO-Ceftriaxone, Jaundice TSB 26 STAT, Croup Westley 9 + Fentanyl block, DRESS RegiSCAR 7 + Phenytoin block, CRAO Apixaban tPA block & BPPV Dix-Hallpike NO-suppressants",
+          len(ds) >= 162
+          and len(v_run) >= 486
+          and "19" in mf_v3["chapters"]
+          and neosep_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "neosep_stat_blood_culture_lp_glucose_ampicillin_gentamicin_never_ceftriaxone" for sa in ex_neosep["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_NEOSEP_CEFTRIAXONE_KERNICTERUS_AND_CALCIUM_PRECIPITATION_CONTRAINDICATED" for a in neosep_row["rx_coupling"]["alerts"])
+          and neoj_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "neoj_stat_tsb_dat_intensive_led_phototherapy_and_exchange_if_abe_or_ge25" for sa in ex_neoj["mandatory_stat_actions"])
+          and croup_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_CROUP_OPIOIDS_SEDATIVES_AND_UNNECESSARY_ANTIBIOTICS_AVOID" for a in croup_row["rx_coupling"]["alerts"])
+          and dress_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "dress_stat_stop_culprit_drug_visceral_panel_troponin_and_systemic_steroids" for sa in ex_dress["mandatory_stat_actions"])
+          and any(a["id"] == "DXGR_DRESS_CULPRIT_AROMATIC_AEDS_ALLOPURINOL_REEXPOSURE_CONTRAINDICATED" for a in dress_row["rx_coupling"]["alerts"])
+          and crao_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_CRAO_ACTIVE_DOACS_CONTRAINDICATE_IV_THROMBOLYSIS_CONTRAINDICATED" for a in crao_row["rx_coupling"]["alerts"])
+          and bppv_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_BPPV_VESTIBULAR_SUPPRESSANTS_BENZOS_ANTIHISTAMINES_STRONG_AGAINST" for a in bppv_row["rx_coupling"]["alerts"]))
+
+    # A95: FULL OLA 4 CLOSURE (v5.0 Option 1+2): 162 L4 D3-E1-Rx2, 486 vignettes, 21/26 ICD-11 chapters, 16/16 specialties, Core milestones & compact <40% core
+    active_spec_count = sum(1 for s in mf_v3.get("specialty_catalog", []) if s.get("l4_verified", 0) >= 1)
+    check("A95", f"FULL OLA 4 CLOSURE (v5.0 Option 1+2): {len(ds)} L4 D3-E1-Rx2, {len(v_run)} vignettes, {len(mf_v3['chapters'])}/26 ICD-11 shards (02/07/19/24 live), {active_spec_count}/16 specialties, MI {sc_by_id['medicina_interna_gral']['p0_p1_coverage_pct']}% >=55%, Psiq {sc_by_id['psiquiatria']['p0_p1_coverage_pct']}% >=50%, Cardio {sc_by_id['cardiologia']['p0_p1_coverage_pct']}% >=50%, Endo {sc_by_id['endocrinologia']['p0_p1_coverage_pct']}% >=40%, core ratio {mf_v3['compression_ratio']:.3f} <0.40",
+          len(ds) >= 162
+          and len(v_run) >= 486
+          and len(mf_v3["chapters"]) >= 21
+          and all(ch in mf_v3["chapters"] for ch in ("02", "07", "19", "24"))
+          and active_spec_count >= 16
+          and sc_by_id["medicina_interna_gral"]["p0_p1_coverage_pct"] >= 55.0
+          and sc_by_id["psiquiatria"]["p0_p1_coverage_pct"] >= 50.0
+          and sc_by_id["cardiologia"]["p0_p1_coverage_pct"] >= 50.0
+          and sc_by_id["endocrinologia"]["p0_p1_coverage_pct"] >= 40.0
+          and sc_by_id["pediatria"]["l4_verified"] >= 9
+          and sc_by_id["hemato_oncologia"]["l4_verified"] >= 9
+          and sc_by_id["dermatologia"]["l4_verified"] >= 6
+          and sc_by_id["oftalmo_orl"]["l4_verified"] >= 6
+          and mf_v3["compression_ratio"] < 0.40)
 
     return passed, total
 

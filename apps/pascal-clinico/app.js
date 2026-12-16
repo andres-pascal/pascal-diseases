@@ -412,6 +412,21 @@ const NARRATIVE_EXAMPLES = {
     setting: "outpatient",
     text: "Varón de 79 años con caídas recurrentes en adulto mayor, hipotensión ortostática en adulto mayor, polifarmacia con benzodiazepinas y caídas y TUG de 22; toma quetiapina, paroxetina y furosemida.",
   },
+  prostheticValve: {
+    label: "Ej: Prótesis Valvular (Apixabán)",
+    setting: "emergency",
+    text: "Mujer de 61 años portadora de prótesis mitral mecánica con disnea progresiva, desaparición del clic metálico válvula mecánica, paciente con válvula mecánica tomando apixabán y ETE confirma trombosis de válvula protésica.",
+  },
+  hitThrombosis: {
+    label: "Ej: HIT Hemato (4Ts 7)",
+    setting: "icu",
+    text: "Varón de 64 años en postoperatorio de cirugía cardíaca con caída de plaquetas mayor 50 por ciento tras heparina, trombosis nueva bajo tratamiento con heparina, score 4Ts de 7 y anti PF4 positivo confirma HIT; toma ibuprofeno.",
+  },
+  dressSyndrome: {
+    label: "Ej: DRESS (RegiSCAR 7)",
+    setting: "emergency",
+    text: "Varón de 48 años en tratamiento con fenitoína hace 4 semanas presenta rash y eosinofilia tras fenitoína, rash extenso con edema facial y adenopatías DRESS, hepatitis y lesión renal con rash y eosinofilia y score RegiSCAR de 7; toma fenitoína e ibuprofeno.",
+  },
 };
 
 function createEmptyNarrativeOwned() {

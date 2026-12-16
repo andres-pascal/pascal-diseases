@@ -1,5 +1,5 @@
 {
-  "vignettes_version": "4.3.0-ola4c",
+  "vignettes_version": "5.0.0-ola4-complete",
   "last_updated": "2026-12-15",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
@@ -6329,6 +6329,550 @@
       },
       "test_results": {
         "mm_spep_ife_serum_flc_and_bone_marrow_ge_10pct_plasma_cells": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "croup_v1_er_barking_stridor_westley9_confirmed",
+      "disease_id": "pediatric_croup_laryngotracheitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "croup_barking_seal_cough_hoarseness_night_onset": "present",
+        "croup_inspiratory_stridor_at_rest_and_suprasternal_retractions": "present"
+      },
+      "test_results": {
+        "westley_croup_severity_score": 9.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "croup_v2_er_stridor_rest_empiric_dexa_epi",
+      "disease_id": "pediatric_croup_laryngotracheitis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "croup_barking_seal_cough_hoarseness_night_onset": "present",
+        "croup_inspiratory_stridor_at_rest_and_suprasternal_retractions": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "croup_v3_outpatient_no_bark_westley1_excluded",
+      "disease_id": "pediatric_croup_laryngotracheitis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "croup_barking_seal_cough_hoarseness_night_onset": "absent",
+        "croup_inspiratory_stridor_at_rest_and_suprasternal_retractions": "absent"
+      },
+      "test_results": {
+        "westley_croup_severity_score": 1.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "intus_v1_er_colic_lethargy_us_target_confirmed",
+      "disease_id": "pediatric_intussusception",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "intus_intermittent_severe_colicky_crying_drawing_knees_up": "present",
+        "intus_profound_lethargy_or_bilious_vomiting": "present"
+      },
+      "test_results": {
+        "intus_abdominal_ultrasound_target_donut_sign": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "intus_v2_er_colic_lethargy_empiric_us_fluids",
+      "disease_id": "pediatric_intussusception",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "intus_intermittent_severe_colicky_crying_drawing_knees_up": "present",
+        "intus_profound_lethargy_or_bilious_vomiting": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "intus_v3_er_normal_us_no_colic_excluded",
+      "disease_id": "pediatric_intussusception",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "intus_intermittent_severe_colicky_crying_drawing_knees_up": "absent"
+      },
+      "test_results": {
+        "intus_abdominal_ultrasound_target_donut_sign": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "neosep_v1_icu_apnea_hypothermia_bc_pos_confirmed",
+      "disease_id": "neonatal_sepsis",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "neosep_thermal_instability_hypothermia_or_neonatal_fever_le_28d": "present",
+        "neosep_respiratory_distress_grunting_apnea_or_desaturation": "present",
+        "neosep_lethargy_poor_feeding_hypotonia_or_poor_perfusion": "present"
+      },
+      "test_results": {
+        "neosep_blood_culture_and_csf_lp_analysis": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "neosep_v2_er_grunting_lethargy_empiric_amp_gent",
+      "disease_id": "neonatal_sepsis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "neosep_thermal_instability_hypothermia_or_neonatal_fever_le_28d": "present",
+        "neosep_respiratory_distress_grunting_apnea_or_desaturation": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "neosep_v3_ward_well_neonate_bc_neg_excluded",
+      "disease_id": "neonatal_sepsis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "neosep_thermal_instability_hypothermia_or_neonatal_fever_le_28d": "absent",
+        "neosep_respiratory_distress_grunting_apnea_or_desaturation": "absent"
+      },
+      "test_results": {
+        "neosep_blood_culture_and_csf_lp_analysis": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "neoj_v1_icu_early_jaundice_tsb26_exchange_confirmed",
+      "disease_id": "neonatal_jaundice_hyperbilirubinemia",
+      "kind": "hypothesis",
+      "setting": "icu",
+      "finding_results": {
+        "neoj_early_jaundice_lt_24h_or_cephalocaudal_progression": "present",
+        "neoj_acute_bilirubin_encephalopathy_lethargy_high_cry_opisthotonos": "present"
+      },
+      "test_results": {
+        "neonatal_total_serum_bilirubin_mg_dl": 26.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "neoj_v2_ward_early_jaundice_hemolysis_empiric_photo",
+      "disease_id": "neonatal_jaundice_hyperbilirubinemia",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "neoj_early_jaundice_lt_24h_or_cephalocaudal_progression": "present",
+        "neoj_isoimmune_hemolysis_abo_rh_g6pd_or_cephalohematoma": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "neoj_v3_ward_tsb7_no_early_jaundice_excluded",
+      "disease_id": "neonatal_jaundice_hyperbilirubinemia",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "neoj_early_jaundice_lt_24h_or_cephalocaudal_progression": "absent"
+      },
+      "test_results": {
+        "neonatal_total_serum_bilirubin_mg_dl": 7.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "febs_v1_er_simple_lt15m_normal_neuro_confirmed",
+      "disease_id": "pediatric_febrile_seizure",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "febs_child_6m_to_5y_generalized_seizure_lt_15min_with_fever": "present",
+        "febs_rapid_return_to_normal_baseline_no_meningismus": "present"
+      },
+      "test_results": {
+        "febs_clinical_neuro_exam_and_fever_source_eval_no_routine_ct_eeg": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "febs_v2_outpatient_viral_fh_needs_neuro_eval",
+      "disease_id": "pediatric_febrile_seizure",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "febs_viral_uri_or_otitis_focus_and_family_history": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "febs_v3_er_meningismus_neg_eval_excluded",
+      "disease_id": "pediatric_febrile_seizure",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "febs_child_6m_to_5y_generalized_seizure_lt_15min_with_fever": "absent"
+      },
+      "test_results": {
+        "febs_clinical_neuro_exam_and_fever_source_eval_no_routine_ct_eeg": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "puti_v1_outpatient_infant_cath_pyuria_50k_confirmed",
+      "disease_id": "pediatric_uti_febrile",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "puti_febrile_infant_2_to_24m_no_clear_respiratory_source": "present",
+        "puti_uncircumcised_boy_female_or_prior_uti_hydronephrosis": "present"
+      },
+      "test_results": {
+        "puti_catheterized_urinalysis_pyuria_and_culture_ge_50k_cfu": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "puti_v2_outpatient_febrile_infant_needs_catheter_ua",
+      "disease_id": "pediatric_uti_febrile",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "puti_febrile_infant_2_to_24m_no_clear_respiratory_source": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "puti_v3_outpatient_clean_ua_neg_culture_excluded",
+      "disease_id": "pediatric_uti_febrile",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "puti_febrile_infant_2_to_24m_no_clear_respiratory_source": "absent"
+      },
+      "test_results": {
+        "puti_catheterized_urinalysis_pyuria_and_culture_ge_50k_cfu": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "dress_v1_ward_phenytoin_facial_edema_regiscar7_confirmed",
+      "disease_id": "dress_syndrome",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "dress_culprit_drug_exposure_2_to_6_weeks_phenytoin_allopurinol_vanco": "present",
+        "dress_extensive_morbilliform_rash_gt_50pct_bsa_and_facial_edema": "present",
+        "dress_internal_organ_involvement_hepatitis_aki_myocarditis": "present"
+      },
+      "test_results": {
+        "regiscar_dress_validation_score": 7.0
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "dress_v2_er_allopurinol_rash_hepatitis_empiric_stop",
+      "disease_id": "dress_syndrome",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "dress_culprit_drug_exposure_2_to_6_weeks_phenytoin_allopurinol_vanco": "present",
+        "dress_extensive_morbilliform_rash_gt_50pct_bsa_and_facial_edema": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "dress_v3_ward_regiscar0_no_culprit_excluded",
+      "disease_id": "dress_syndrome",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "dress_culprit_drug_exposure_2_to_6_weeks_phenytoin_allopurinol_vanco": "absent"
+      },
+      "test_results": {
+        "regiscar_dress_validation_score": 0.0
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "urt_v1_outpatient_wheals_lt24h_no_anaph_confirmed",
+      "disease_id": "acute_urticaria_angioedema",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "urt_pruritic_evanescent_wheals_resolving_lt_24h": "present",
+        "urt_no_anaphylaxis_no_wheeze_normal_bp_and_duration_lt_6w": "present"
+      },
+      "test_results": {
+        "urt_clinical_dermatologic_check_lt24h_and_exclude_anaphylaxis": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "urt_v2_outpatient_viral_trigger_needs_check",
+      "disease_id": "acute_urticaria_angioedema",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "urt_recent_viral_illness_or_nsaid_cofactor_trigger": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "urt_v3_outpatient_fixed_purpuric_neg_excluded",
+      "disease_id": "acute_urticaria_angioedema",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "urt_pruritic_evanescent_wheals_resolving_lt_24h": "absent"
+      },
+      "test_results": {
+        "urt_clinical_dermatologic_check_lt24h_and_exclude_anaphylaxis": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "psor_v1_outpatient_silvery_plaques_pasi_confirmed",
+      "disease_id": "psoriasis_vulgaris_erythrodermic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "psor_well_demarcated_erythematous_silvery_scale_plaques_extensors": "present",
+        "psor_nail_pitting_oil_drop_onycholysis_or_koebner": "present"
+      },
+      "test_results": {
+        "psor_clinical_bsa_pasi_and_psa_screening_assessment": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "psor_v2_outpatient_dactylitis_needs_derm_eval",
+      "disease_id": "psoriasis_vulgaris_erythrodermic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "psor_psoriatic_arthritis_dactylitis_enthesitis_morning_stiffness": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "psor_v3_outpatient_no_plaques_derm_neg_excluded",
+      "disease_id": "psoriasis_vulgaris_erythrodermic",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "psor_well_demarcated_erythematous_silvery_scale_plaques_extensors": "absent"
+      },
+      "test_results": {
+        "psor_clinical_bsa_pasi_and_psa_screening_assessment": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "scab_v1_outpatient_burrows_nocturnal_dermoscopy_confirmed",
+      "disease_id": "scabies_pediculosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "scab_intense_nocturnal_pruritus_worsening_in_bed": "present",
+        "scab_classic_burrows_interdigital_wrists_and_genital_nodules": "present"
+      },
+      "test_results": {
+        "scab_dermoscopy_delta_wing_sign_or_iacs_clinical_diagnosis": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "scab_v2_outpatient_nocturnal_itch_needs_dermoscopy",
+      "disease_id": "scabies_pediculosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "scab_intense_nocturnal_pruritus_worsening_in_bed": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "scab_v3_outpatient_no_burrows_dermoscopy_neg_excluded",
+      "disease_id": "scabies_pediculosis",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "scab_classic_burrows_interdigital_wrists_and_genital_nodules": "absent"
+      },
+      "test_results": {
+        "scab_dermoscopy_delta_wing_sign_or_iacs_clinical_diagnosis": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "crao_v1_er_painless_loss_rapd_cherry_red_confirmed",
+      "disease_id": "central_retinal_artery_occlusion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "crao_sudden_painless_profound_monocular_vision_loss": "present",
+        "crao_relative_afferent_pupillary_defect_rapd_marcus_gunn": "present"
+      },
+      "test_results": {
+        "crao_dilated_fundoscopy_cherry_red_spot_retinal_whitening_oct": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "crao_v2_er_painless_loss_gca_risk_empiric_stroke_code",
+      "disease_id": "central_retinal_artery_occlusion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "crao_sudden_painless_profound_monocular_vision_loss": "present",
+        "crao_age_ge_50_gca_screen_jaw_claudication_or_temporal_pain": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "crao_v3_er_normal_fundoscopy_excluded",
+      "disease_id": "central_retinal_artery_occlusion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "crao_sudden_painless_profound_monocular_vision_loss": "absent"
+      },
+      "test_results": {
+        "crao_dilated_fundoscopy_cherry_red_spot_retinal_whitening_oct": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "rd_v1_er_flashes_curtain_pocus_confirmed",
+      "disease_id": "retinal_detachment",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rd_sudden_flashes_photopsias_and_shower_of_new_floaters": "present",
+        "rd_painless_progressive_dark_curtain_visual_field_defect": "present"
+      },
+      "test_results": {
+        "rd_dilated_indirect_ophthalmoscopy_or_bedside_ocular_pocus": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "rd_v2_er_flashes_curtain_empiric_same_day_ophtho",
+      "disease_id": "retinal_detachment",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "rd_sudden_flashes_photopsias_and_shower_of_new_floaters": "present",
+        "rd_painless_progressive_dark_curtain_visual_field_defect": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "rd_v3_outpatient_attached_retina_excluded",
+      "disease_id": "retinal_detachment",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "rd_painless_progressive_dark_curtain_visual_field_defect": "absent"
+      },
+      "test_results": {
+        "rd_dilated_indirect_ophthalmoscopy_or_bedside_ocular_pocus": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "mast_v1_er_protruding_pinna_ct_coalescent_confirmed",
+      "disease_id": "acute_mastoiditis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "mast_postauricular_erythema_swelling_tenderness_loss_of_crease": "present",
+        "mast_protruding_pinna_displaced_anterior_inferior": "present"
+      },
+      "test_results": {
+        "mast_contrast_ct_temporal_bone_and_brain_coalescence_abscess": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "mast_v2_er_postauricular_edema_aom_empiric_iv_ent",
+      "disease_id": "acute_mastoiditis",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "mast_postauricular_erythema_swelling_tenderness_loss_of_crease": "present",
+        "mast_concurrent_or_recent_aom_bulging_tm_and_persistent_fever": "present"
+      },
+      "test_results": {},
+      "expected_decision": "EMPIRIC_TREAT_AND_TEST"
+    },
+    {
+      "vignette_id": "mast_v3_ward_normal_ct_no_postauricular_excluded",
+      "disease_id": "acute_mastoiditis",
+      "kind": "hypothesis",
+      "setting": "ward",
+      "finding_results": {
+        "mast_postauricular_erythema_swelling_tenderness_loss_of_crease": "absent"
+      },
+      "test_results": {
+        "mast_contrast_ct_temporal_bone_and_brain_coalescence_abscess": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "bppv_v1_outpatient_bed_turn_dix_hallpike_pos_epley",
+      "disease_id": "bppv_benign_vertigo",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "bppv_brief_spinning_vertigo_lt_60s_triggered_by_head_turn_bed": "present",
+        "bppv_normal_neurologic_exam_normal_gait_no_central_red_flags": "present"
+      },
+      "test_results": {
+        "bppv_dix_hallpike_maneuver_torsional_upbeating_nystagmus": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "bppv_v2_outpatient_brief_vertigo_needs_dix_hallpike",
+      "disease_id": "bppv_benign_vertigo",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "bppv_nausea_without_hearing_loss_tinnitus_or_ear_fullness": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "bppv_v3_outpatient_dix_hallpike_neg_no_pos_vertigo_excluded",
+      "disease_id": "bppv_benign_vertigo",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "bppv_brief_spinning_vertigo_lt_60s_triggered_by_head_turn_bed": "absent"
+      },
+      "test_results": {
+        "bppv_dix_hallpike_maneuver_torsional_upbeating_nystagmus": "negative"
       },
       "expected_decision": "RULED_OUT_EXCLUDE"
     }

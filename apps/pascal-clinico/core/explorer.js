@@ -953,6 +953,19 @@ export function compileCubeIndex(cube) {
             c.concept_id,
             c
         ]));
+    const diseaseToFindingConcepts = new Map();
+    const diseaseToTestConcepts = new Map();
+    for (const c of catalog){
+        const dest = c.kind === "finding" ? diseaseToFindingConcepts : diseaseToTestConcepts;
+        for (const did of Object.keys(c.disease_targets)){
+            let arr = dest.get(did);
+            if (!arr) {
+                arr = [];
+                dest.set(did, arr);
+            }
+            arr.push(c);
+        }
+    }
     const aliases = {
         ...ec?.concept_aliases ?? {}
     };
@@ -1039,6 +1052,8 @@ export function compileCubeIndex(cube) {
         disease_count: Object.keys(diseases).length,
         catalog,
         catById,
+        diseaseToFindingConcepts,
+        diseaseToTestConcepts,
         aliases,
         impliesEdges,
         ccMap,
@@ -1083,13 +1098,15 @@ function getZeroBaselineForSetting(cube, idx, setting) {
             safe_alternative_line_label_es: null,
             all_1l_blocked: false
         };
+        const row = buildExplorerRow(d, ev, ev.posterior_probability, ev.effective_bayes_factor, csums, rxC);
         map.set(did, {
             eval: ev,
             hasVoi: !largePool,
             semProb: ev.posterior_probability,
             semEffBf: ev.effective_bayes_factor,
             criteriaSummaries: csums,
-            rxCoupling: rxC
+            rxCoupling: rxC,
+            row
         });
     }
     idx.zeroBaselineBySetting[setting] = map;
@@ -1550,7 +1567,8 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
     const ruledOutHypotheses = [];
     const backgroundHypotheses = [];
     for (const did of candidateIds){
-        const row = buildExplorerRow(diseases[did], evals.get(did), semProbs.get(did), semBfs.get(did), criteriaSummariesByDid.get(did) ?? [], rxCouplings.get(did));
+        const zb = zeroBase?.get(did);
+        const row = useFastIndex && !touchedIds.has(did) && !targetSet.has(did) && zb ? zb.row : buildExplorerRow(diseases[did], evals.get(did), semProbs.get(did), semBfs.get(did), criteriaSummariesByDid.get(did) ?? [], rxCouplings.get(did));
         if (row.pool_status === "ACTIVE_MATCH") activeHypotheses.push(row);
         else if (row.pool_status === "RULED_OUT_BY_EVIDENCE") ruledOutHypotheses.push(row);
         else backgroundHypotheses.push(row);
@@ -1602,8 +1620,23 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
                 r
             ])));
     }
+    let findingCandidates;
+    let testCandidates;
+    if (useFastIndex && idx) {
+        const fSet = new Set();
+        const tSet = new Set();
+        for (const did of targetSet){
+            for (const c of idx.diseaseToFindingConcepts.get(did) ?? [])fSet.add(c);
+            for (const c of idx.diseaseToTestConcepts.get(did) ?? [])tSet.add(c);
+        }
+        findingCandidates = fSet;
+        testCandidates = tSet;
+    } else {
+        findingCandidates = catalog;
+        testCandidates = catalog;
+    }
     const recommendedPoolFindings = [];
-    for (const c of catalog){
+    for (const c of findingCandidates){
         if (c.kind !== "finding" || doneFindingCids.has(c.concept_id)) continue;
         let sumEvsi = 0.0;
         let maxBurden = 0.0;
@@ -1679,7 +1712,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
             });
         }
     }
-    for (const c of catalog){
+    for (const c of testCandidates){
         if (c.kind !== "test" || doneTestCids.has(c.concept_id)) continue;
         let sumEvsi = 0.0;
         let maxBurden = 0.0;

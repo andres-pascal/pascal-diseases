@@ -2783,4 +2783,86 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(mmRow?.decision, "RULED_IN_TREAT");
     assert.ok(mmRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_MM_NSAIDS_CAST_NEPHROPATHY_AKI_CONTRAINDICATED"));
   });
+
+  it("A94: Ola 4D Pediatría/Cap.19 + Derm + Oftalmo/ORL — >=162 L4, Cap.19 live, Croup Westley 9, Neonatal Jaundice TSB 26, DRESS RegiSCAR 7 & BPPV Dix-Hallpike Zero-Code E2E", () => {
+    assert.ok(Object.keys(DS).length >= 162);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["19"], "Chapter 19 Perinatal/Neonatal shard must be live");
+
+    const pCroup = parseClinicalNarrative(
+      "Nino de 2 anos con tos perruna de foca con disfonia en nino, estridor inspiratorio en reposo y tiraje supraesternal y score Westley de 9; toma claritromicina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pCroup.concept_tests.westley_croup_severity_score, 9);
+    const exCroup = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pCroup.concept_findings,
+      conceptTests: pCroup.concept_tests,
+      baselineDrugIds: pCroup.baseline_drug_ids,
+    });
+    const croupRow = exCroup.active_hypotheses.find((h) => h.disease_id === "pediatric_croup_laryngotracheitis");
+    assert.equal(croupRow?.decision, "RULED_IN_TREAT");
+    assert.ok(croupRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_CROUP_OPIOIDS_SEDATIVES_AND_UNNECESSARY_ANTIBIOTICS_AVOID"));
+
+    const pNeoj = parseClinicalNarrative(
+      "Recien nacido con ictericia neonatal en primeras 24 horas de vida, opistotonos y llanto agudo encefalopatia bilirubinica kernicterus y bilirrubina total de 26; toma ibuprofeno.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pNeoj.concept_tests.neonatal_total_serum_bilirubin_mg_dl, 26);
+    const exNeoj = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pNeoj.concept_findings,
+      conceptTests: pNeoj.concept_tests,
+      baselineDrugIds: pNeoj.baseline_drug_ids,
+    });
+    const neojRow = exNeoj.active_hypotheses.find((h) => h.disease_id === "neonatal_jaundice_hyperbilirubinemia");
+    assert.equal(neojRow?.decision, "RULED_IN_TREAT");
+    assert.ok(exNeoj.mandatory_stat_actions.some((s) => s.id === "neoj_stat_tsb_dat_intensive_led_phototherapy_and_exchange_if_abe_or_ge25"));
+
+    const pDress = parseClinicalNarrative(
+      "Paciente con rash y eosinofilia tras fenitoina, rash extenso con edema facial y adenopatias dress, hepatitis y lesion renal con rash y eosinofilia y score RegiSCAR de 7; toma fenitoina e ibuprofeno.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pDress.concept_tests.regiscar_dress_validation_score, 7);
+    const exDress = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pDress.concept_findings,
+      conceptTests: pDress.concept_tests,
+      baselineDrugIds: pDress.baseline_drug_ids,
+    });
+    const dressRow = exDress.active_hypotheses.find((h) => h.disease_id === "dress_syndrome");
+    assert.equal(dressRow?.decision, "RULED_IN_TREAT");
+    assert.ok(dressRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_DRESS_CULPRIT_AROMATIC_AEDS_ALLOPURINOL_REEXPOSURE_CONTRAINDICATED"));
+
+    const pBppv = parseClinicalNarrative(
+      "Adulto de 62 anos con vertigo rotatorio breve menor 1 minuto al girar en la cama, vertigo posicional con examen neurologico normal y marcha conservada y dix hallpike positivo con nistagmo torsional; toma quetiapina.",
+      DEFAULT_CUBE_V2,
+    );
+    const exBppv = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pBppv.concept_findings,
+      conceptTests: pBppv.concept_tests,
+      baselineDrugIds: pBppv.baseline_drug_ids,
+    });
+    const bppvRow = exBppv.active_hypotheses.find((h) => h.disease_id === "bppv_benign_vertigo");
+    assert.equal(bppvRow?.decision, "RULED_IN_TREAT");
+    assert.ok(bppvRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_BPPV_VESTIBULAR_SUPPRESSANTS_BENZOS_ANTIHISTAMINES_STRONG_AGAINST"));
+  });
+
+  it("A95: FULL OLA 4 CLOSURE (v5.0 Option 1+2) — >=162 L4, >=21 ICD-11 chapters (02/07/19/24), 16/16 specialties, MI>=55%/Psiq>=50%/Cardio>=50%/Endo>=40% & <40% core ratio", () => {
+    assert.ok(Object.keys(DS).length >= 162);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(Object.keys(mfRaw.chapters).length >= 21);
+    for (const ch of ["02", "07", "19", "24"]) {
+      assert.ok(mfRaw.chapters[ch], `Chapter ${ch} shard must be live`);
+    }
+    const specs = mfRaw.specialty_catalog as Array<{ specialty_id: string; l4_verified: number; p0_p1_coverage_pct: number }>;
+    assert.ok(specs.filter((s) => s.l4_verified >= 1).length >= 16);
+    const bySpec = new Map(specs.map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("medicina_interna_gral")?.p0_p1_coverage_pct ?? 0) >= 55.0);
+    assert.ok((bySpec.get("psiquiatria")?.p0_p1_coverage_pct ?? 0) >= 50.0);
+    assert.ok((bySpec.get("cardiologia")?.p0_p1_coverage_pct ?? 0) >= 50.0);
+    assert.ok((bySpec.get("endocrinologia")?.p0_p1_coverage_pct ?? 0) >= 40.0);
+    assert.ok((bySpec.get("pediatria")?.l4_verified ?? 0) >= 9);
+    assert.ok((bySpec.get("hemato_oncologia")?.l4_verified ?? 0) >= 9);
+    assert.ok((bySpec.get("dermatologia")?.l4_verified ?? 0) >= 6);
+    assert.ok((bySpec.get("oftalmo_orl")?.l4_verified ?? 0) >= 6);
+    assert.ok(mfRaw.compression_ratio < 0.4);
+  });
 });
