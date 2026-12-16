@@ -1,0 +1,686 @@
+{
+  "id": "toxic_shock_syndrome",
+  "name_es": "Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)",
+  "name_en": "Toxic Shock Syndrome (Staphylococcal / Streptococcal)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1C45",
+      "title_es": "Síndrome de choque tóxico",
+      "title_en": "Toxic shock syndrome",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1274993067"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A48.3"
+      ],
+      "snomed_ct": [
+        "18504008"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D012772"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Síndrome de shock tóxico",
+      "TSS",
+      "Shock tóxico estafilocócico",
+      "Shock tóxico estreptocócico"
+    ],
+    "synonyms_en": [
+      "Toxic shock syndrome",
+      "TSS",
+      "STSS"
+    ],
+    "specialties": [
+      "Infectología",
+      "Terapia Intensiva",
+      "Medicina de Urgencias",
+      "Dermatología"
+    ],
+    "organ_systems": [
+      "cardiovascular",
+      "integumentary"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Choque vasodilatador fulminante con fallo multiorgánico (≥3 sistemas) mediado por superantígenos bacterianos (TSST-1 de S. aureus o exotoxinas pirogénicas de S. pyogenes/GAS). Tríada de sospecha: fiebre alta + hipotensión rápida + eritrodermia difusa tipo 'quemadura solar' (con descamación palmoplantar tardía a 1–2 semanas) + diarrea/vómitos/LRA/coagulopatía. Manejo STAT UCI: reanimación + RETIRO/DESBRIDAMIENTO inmediato del foco (tampón vaginal, gasa nasal, herida quirúrgica, fascitis) + Vancomicina + Meropenem/β-lactámico + CLINDAMICINA IV (o Linezolid) OBLIGATORIA para inhibir síntesis ribosomal de toxinas + IGIV en STSS refractario!",
+    "fisiopatologia_esencial": "Los superantígenos entrelazan directamente el CMH-II con el receptor T activando hasta 20% de los linfocitos T -> tormenta masiva de TNF-α, IL-1 e IFN-γ -> fuga capilar, vasoplejia y necrosis multiorgánica.",
+    "epidemiologia_clave": "Mortalidad 5–15% en TSS estafilocócico y 30–60% en TSS estreptocócico (especialmente asociado a fascitis necrotizante).",
+    "factores_de_riesgo": [
+      "Tampones retenidos / dispositivos intravaginales / empaquetamiento nasal",
+      "Heridas quirúrgicas (incluso aparentemente limpias!), quemaduras o mastitis",
+      "Infección invasiva por S. pyogenes (fascitis necrotizante, celulitis, varicela, puerperio)"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "AÑADIR SIEMPRE Clindamicina (o Linezolid) a la terapia bactericida (Vancomicina/β-lactámico) — la Clindamicina apaga la fábrica ribosomal de toxinas superantigénicas!",
+      "Examinar SIEMPRE vagina (retirar tampón/cuerpo extraño!), fosas nasales y todas las heridas quirúrgicas (una herida quirúrgica en TSS estafilocócico puede parecer engañosamente poco inflamada!).",
+      "En TSS estreptocócico (GAS) con shock refractario -> considerar IGIV para neutralizar superantígenos y desbridamiento quirúrgico inmediato si hay dolor desproporcionado!"
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en hemocultivos negativos para descartar TSS estafilocócico (en S. aureus TSS los hemocultivos son negativos en >85% de los casos porque media toxina, mientras que en GAS STSS son positivos en ~60%!).",
+      "Olvidar añadir Clindamicina o Linezolid antitoxina."
+    ],
+    "diagnosticos_diferenciales": [
+      "Shock séptico bacteriano convencional / meningococcemia",
+      "Síndrome de Stevens-Johnson / NET / DRESS",
+      "MIS-C / Enfermedad de Kawasaki",
+      "Fiebre manchada (Rickettsiosis) / Leptospirosis"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "tss_acute_high_fever_hypotension_and_sunburn_erythroderma",
+      "name": "Fiebre alta (≥38.9 °C), hipotensión/shock rápido y eritrodermia macular difusa tipo 'quemadura solar' (con hiperemia mucosa)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001019",
+      "snomed_ct": "18504008",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "tss_rash",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Schupp_Antibiotics_TSS_2024",
+      "narrative_phrases_es": [
+        "fiebre alta shock y eritrodermia tipo quemadura solar shock toxico",
+        "sindrome de shock toxico estafilococico estreptococico",
+        "exantema difuso con hipotension y fallo multiorganico tss"
+      ],
+      "clinical_pearl": "La descamación palmoplantar ocurre 1–2 semanas después (útil retrospectivamente, no esperar para tratar!)."
+    },
+    {
+      "id": "tss_multiorgan_ge3_gi_aki_liver_coag_platelets_ck",
+      "name": "Compromiso multisistémico (≥3 órganos): vómitos/diarrea profusa, LRA, elevación transaminasas/bili, plaquetas <100k, CK alta o confusión",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001873",
+      "snomed_ct": "18504008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "tss_org",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Schupp_Antibiotics_TSS_2024",
+      "narrative_phrases_es": [
+        "fallo multiorganico con diarrea lra plaquetas bajas y rash shock toxico",
+        "compromiso renal hepatico y coagulopatia en tss"
+      ],
+      "clinical_pearl": "Criterio central CDC para TSS estafilocócico y estreptocócico."
+    },
+    {
+      "id": "tss_retained_tampon_nasal_packing_surgical_wound_or_gas_soft_tissue",
+      "name": "Tampón vaginal retenido, taponamiento nasal, herida quirúrgica reciente o infección agresiva de partes blandas (GAS)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "18504008",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "tss_src",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Schupp_Antibiotics_TSS_2024",
+      "narrative_phrases_es": [
+        "shock toxico tras tampon vaginal o taponamiento nasal",
+        "herida quirurgica o celulitis con shock fulminante tss"
+      ],
+      "clinical_pearl": "Búsqueda y retiro/drenaje físico del foco es obligatorio en la primera hora."
+    },
+    {
+      "id": "tss_mucous_hyperemia_strawberry_tongue_or_late_desquamation",
+      "name": "Hiperemia conjuntival/orofaríngea/vaginal ('lengua aframbuesada') o descamación palmoplantar tardía",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000988",
+      "snomed_ct": "18504008",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "tss_muc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Schupp_Antibiotics_TSS_2024",
+      "narrative_phrases_es": [
+        "hiperemia conjuntival lengua aframbuesada y shock toxico",
+        "descamacion palmoplantar tras eritrodermia tss"
+      ],
+      "clinical_pearl": "Simula Kawasaki/MIS-C en jóvenes -> siempre cubrir sepsis/TSS inicialmente."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 98.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "tss_acute_high_fever_hypotension_and_sunburn_erythroderma",
+      "tss_multiorgan_ge3_gi_aki_liver_coag_platelets_ck",
+      "tss_retained_tampon_nasal_packing_surgical_wound_or_gas_soft_tissue"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tss_stat_remove_foreign_body_debride_vancomycin_meropenem_plus_clindamycin_antitoxin_and_ivig_if_stss",
+      "label": "STAT Shock Tóxico: reanimación vasopresora + retirar tampón/gasa o desbridar herida + Vancomicina + β-lactámico + CLINDAMICINA IV (antitoxina!) + considerar IGIV si STSS refractario — La Clindamicina inhibe la producción de superantígenos y el control físico del foco detiene la liberación continua de toxinas.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "TSS_REVIEW_2024"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "tss_cdc_clinical_organ_panel_and_source_blood_cultures",
+      "name": "Panel Multiorgánico CDC (Cr, Bilirrubina/ALT, Plaquetas, CK, Coagulación) + Cultivos de Herida/Vagina/Sangre (S. aureus / S. pyogenes)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma criterios CDC de compromiso ≥3 órganos + hipotensión y aísla S. pyogenes (STSS) o S. aureus en foco.",
+      "expected_findings": "Fallo ≥3 sistemas + aislamiento de GAS (sangre/tejido) o S. aureus en foco con exclusión de meningococo/rickettsia.",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 50.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Schupp_Antibiotics_TSS_2024",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "tss_cdc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TSS_REVIEW_2024"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.88,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Criterios CDC positivos (shock + eritrodermia + ≥3 órganos / aislamiento S. aureus o GAS)",
+          "phrases": [
+            "criterios cdc positivos sindrome de shock toxico",
+            "aislamiento gas o s aureus con shock y fallo multiorganico tss"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Sin compromiso multiorgánico ni shock (excluye TSS)",
+          "phrases": [
+            "sin fallo multiorganico descarta shock toxico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tss_pelvic_wound_imaging_and_serology_ruleout",
+      "name": "Examen Pélvico/Nasal/Heridas + Imagen si Sospecha Fascitis + Exclusión de Meningococo/Sarampión/Rickettsia",
+      "category": "procedure",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Localiza focos ocultos (tampón/absceso/fascitis) y descarta imitadores exantemáticos.",
+      "expected_findings": "Hallazgo y remoción de cuerpo extraño o colección quirúrgica.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Schupp_Antibiotics_TSS_2024",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "tss_ex",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TSS_REVIEW_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "cdc_tss_criteria_2024",
+      "name": "Criterios CDC para Síndrome de Shock Tóxico",
+      "source_guideline_ref": "TSS_REVIEW_2024",
+      "criteria_type": "additive_score",
+      "summary": "Fiebre ≥38.9 °C + hipotensión + rash/descamación + compromiso ≥3 sistemas + exclusión de otros patógenos.",
+      "items": [
+        {
+          "id": "tss_crit_shock_rash",
+          "label": "Hipotensión/shock + fiebre alta y eritrodermia difusa (o aislamiento GAS invasivo)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "tss_crit_multiorgan",
+          "label": "Compromiso ≥3 sistemas (GI, renal, hepático, hematológico, muscular, mucosas, SNC)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TOXIC_SHOCK_SYNDROME_CONFIRMED",
+          "label": "Criterios cumplidos para Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "TOXIC_SHOCK_SYNDROME_SUSPECTED",
+          "label": "Sospecha parcial de Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "TOXIC_SHOCK_SYNDROME_UNLIKELY",
+          "label": "Criterios no cumplidos para Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin Clindamicina, soporte UCI y control de foco, evoluciona en horas a CID, SDRA y muerte.",
+    "expected_course_treated": "Sobrevida >85–90% en S. aureus TSS; mortalidad 30–50% en GAS STSS con fascitis.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 h",
+        "expected_markers": "Destete progresivo de vasopresores, caída de lactato y desescalada (Cefazolina/Penicilina + Clindamicina si SAMS/GAS).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Días 10–14",
+        "expected_markers": "Recuperación renal/hepática, descamación palmoplantar esperada y educación para evitar tampones si TSS menstrual.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Shock refractario, SDRA y CID",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Shock refractario, SDRA y CID"
+      },
+      {
+        "name": "Fascitis necrotizante con necesidad de desbridamiento extenso o amputación (STSS)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Fascitis necrotizante con necesidad de desbridamiento extenso o amputación (STSS)"
+      },
+      {
+        "name": "Recurrencia en TSS menstrual si se reutilizan tampones",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Recurrencia en TSS menstrual si se reutilizan tampones"
+      }
+    ],
+    "prognosis": "Sobrevida >85–90% en S. aureus TSS; mortalidad 30–50% en GAS STSS con fascitis.",
+    "escalation_or_hospitalization_criteria": [
+      "Completar 10–14 días de antibióticos dirigidos (Clindamicina hasta 48–72 h estable), seguimiento renal y prevención de recurrencia."
+    ],
+    "follow_up_and_monitoring": "Completar 10–14 días de antibióticos dirigidos (Clindamicina hasta 48–72 h estable), seguimiento renal y prevención de recurrencia."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "tss_1l_vanc_clinda_beta_lactam",
+      "scenario_label": "Terapia Bactericida + Antitoxina Ribosomal (Clindamicina / Linezolid) + IGIV si STSS",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Síndrome de Shock Tóxico (Estafilocócico / Estreptocócico)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "tss_1l_vancomycin_clindamycin_meropenem",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Empírico UCI: Vancomicina IV + Clindamicina 900 mg IV c/8 h (ANTITOXINA obligatoria!) + Meropenem (o Pip-Tazo) IV",
+          "selection_criteria": "Indicación según guía TSS_REVIEW_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "TSS_REVIEW_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Empírico UCI: Vancomicina IV + Clindamicina 900 mg IV c/8 h (ANTITOXINA obligatoria!) + Meropenem (o Pip-Tazo) IV"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Clindamicina IV (inhibidor de síntesis de toxinas!)",
+              "inn_en": "clindamycin",
+              "drug_class": "Lincosamida antitoxina",
+              "rxcui": "2582",
+              "atc": [
+                "J01FF01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "900 mg IV STAT",
+                "maintenance_dose": "600–900 mg IV cada 8 h (bloquea síntesis de TSST-1 y exotoxinas GAS -> mantener hasta 48–72 h estable!)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Hasta 48–72 h estable (curso total 10–14 d)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Precaución hepatopatía grave",
+                  "elderly_frail": "Vigilar diarrea por C. difficile",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estabilidad hemodinámica",
+                  "Lactato",
+                  "Control de foco"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2700,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Shock tóxico antitoxina",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.22
+                }
+              }
+            },
+            {
+              "drug_name_es": "Meropenem IV (empírico amplio + Vancomicina)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 h + Vancomicina IV (desescalar a Cefazolina si SAMS o Penicilina G si GAS!)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "10–14 días totales"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Emergencia vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos",
+                  "Creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Shock tóxico cobertura amplia",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "tss_2l_linezolid_plus_ivig",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Alternativa Antitoxina+SARM (o STSS refractario): Linezolid 600 mg IV c/12 h (cubre SARM + inhibe toxinas!) ± IGIV 1 g/kg día 1",
+          "selection_criteria": "Indicación según guía TSS_REVIEW_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "TSS_REVIEW_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa Antitoxina+SARM (o STSS refractario): Linezolid 600 mg IV c/12 h (cubre SARM + inhibe toxinas!) ± IGIV 1 g/kg día 1"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Linezolid IV (cubre SARM y bloquea síntesis de toxinas)",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona anti-SARM antitoxina",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "600 mg IV STAT",
+                "maintenance_dose": "600 mg IV cada 12 h (CUIDADO: inhibidor MAO -> síndrome serotoninérgico con ISRS/IRSN/fentanilo!)",
+                "route": "iv",
+                "frequency_label": "Cada 12 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "10–14 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (ventaja si LRA grave!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar plaquetas si >14 d",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas",
+                  "Interacciones serotoninérgicas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "TSS SARM antitoxina",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TSS_LINEZOLID_SEROTONIN_VALPROATE_MEROPENEM_NSAIDS_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "venlafaxine",
+        "paroxetine",
+        "valproate",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX",
+        "N03AG01",
+        "M01A"
+      ],
+      "message": "Shock Tóxico: Si se usa Linezolid antitoxina, Venlafaxina/Paroxetina (ISRS/IRSN) están CONTRAINDICADOS (síndrome serotoninérgico fatal!); con Meropenem, Valproato está CONTRAINDICADO; evitar AINEs (empeoran LRA y se asocian a fascitis GAS fulminante!).",
+      "guideline_ref": "TSS_REVIEW_2024",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "TSS_REVIEW_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "38247655",
+      "note": "Schupp_Antibiotics_TSS_2024"
+    },
+    {
+      "type": "ICD11",
+      "id": "1C45"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e5c748e500d66b2f",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

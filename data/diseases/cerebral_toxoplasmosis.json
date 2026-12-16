@@ -1,0 +1,666 @@
+{
+  "id": "cerebral_toxoplasmosis",
+  "name_es": "Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)",
+  "name_en": "Cerebral Toxoplasmosis in Immunocompromised Hosts (NIH)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F57.1",
+      "title_es": "Meningoencefalitis por Toxoplasma gondii",
+      "title_en": "Meningoencephalitis due to Toxoplasma gondii",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1772990970"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B58.2"
+      ],
+      "snomed_ct": [
+        "76272004"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D020306"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Toxoplasmosis cerebral",
+      "Neurotoxoplasmosis",
+      "Lesiones en anillo VIH"
+    ],
+    "synonyms_en": [
+      "Cerebral toxoplasmosis",
+      "Toxoplasma encephalitis"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neurología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Encefalitis necrotizante multifocal por reactivación de Toxoplasma gondii en VIH avanzado (CD4 <100/µL, IgG Toxoplasma positiva, sin profilaxis). Presentación: fiebre, cefalea, hemiparesia/déficit focal y convulsiones con múltiples lesiones captantes en anillo con edema en ganglios basales y unión corticomedular en RM/TC. Tratamiento empírico inmediato (prueba terapéutica 14 días): TMP-SMX dosis altas o Pirimetamina + Sulfadiazina + Leucovorina; si NO hay mejoría clínica/radiológica al día 14 -> biopsia estereotáxica (descartar linfoma primario del SNC!).",
+    "fisiopatologia_esencial": "Reactivación de quistes tisulares latentes de T. gondii al caer la inmunidad celular CD4 <100/µL -> abscesos necróticos multifocales con efecto de masa y edema vasogénico.",
+    "epidemiologia_clave": "Causa #1 de lesión cerebral con efecto de masa en VIH/SIDA; >85% responden clínica y radiológicamente dentro de los primeros 14 días de tratamiento específico.",
+    "factores_de_riesgo": [
+      "VIH con CD4 <100/µL sin profilaxis TMP-SMX",
+      "Serología IgG anti-Toxoplasma positiva (>95% de casos)",
+      "Trasplante de médula ósea alogénico o corazón"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "NO usar corticoides (Dexametasona) de rutina salvo edema masivo con riesgo de herniación (los esteroides encogen también el linfoma primario del SNC y confunden la respuesta terapéutica al día 14!).",
+      "Si NO hay respuesta clínica en 7–14 días o imagen no mejora a los 14 días -> sospechar linfoma primario del SNC (EBV en LCR / biopsia) o tuberculoma!",
+      "Administrar SIEMPRE Ácido folínico (Leucovorina — NUNCA ácido fólico simple!) con Pirimetamina para prevenir pancitopenia grave."
+    ],
+    "trampas_diagnosticas": [
+      "Hacer punción lumbar sin TC/RM previa (riesgo de herniación cerebral por efecto de masa!).",
+      "Dar Dexametasona sin efecto de masa grave y luego confundir regresión de linfoma con toxoplasmosis."
+    ],
+    "diagnosticos_diferenciales": [
+      "Linfoma primario del SNC (lesión única periventricular, EBV+)",
+      "Tuberculoma cerebral / absceso bacteriano",
+      "Leucoencefalopatía multifocal progresiva (LMP — sin realce ni efecto de masa)",
+      "Nocardiosis / criptococoma cerebral"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "toxo_hiv_cd4_lt_100_positive_igg_no_prophylaxis",
+      "name": "VIH con CD4 <100/µL (sin profilaxis TMP-SMX) y serología IgG anti-Toxoplasma positiva",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002721",
+      "snomed_ct": "76272004",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "tx_host",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "narrative_phrases_es": [
+        "vih cd4 menor 100 igg toxoplasma positiva con foco neurologico",
+        "toxoplasmosis cerebral en paciente vih",
+        "neurotoxoplasmosis lesiones en anillo"
+      ],
+      "clinical_pearl": "IgG negativa hace muy improbable la toxoplasmosis (<5% de casos)."
+    },
+    {
+      "id": "toxo_focal_neuro_deficit_hemiparesis_aphasia_or_seizures",
+      "name": "Déficit neurológico focal subagudo (hemiparesia, afasia, ataxia, pares craneales) o crisis convulsivas nuevas",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "76272004",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "tx_foc",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "narrative_phrases_es": [
+        "paciente vih con hemiparesia convulsiones y fiebre toxoplasmosis",
+        "deficit focal subagudo y lesiones cerebrales en anillo"
+      ],
+      "clinical_pearl": "El compromiso de ganglios basales puede producir también hemicorea o distonía."
+    },
+    {
+      "id": "toxo_subacute_headache_fever_and_confusion",
+      "name": "Cefalea progresiva, fiebre y confusión o somnolencia",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "76272004",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "independence_group": "tx_hd",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "narrative_phrases_es": [
+        "cefalea fiebre y confusion en vih avanzado toxoplasma",
+        "encefalitis focal con fiebre en inmunocomprometido"
+      ],
+      "clinical_pearl": "Suele evolucionar en días a semanas."
+    },
+    {
+      "id": "toxo_clinical_radiologic_response_14d_trial",
+      "name": "Respuesta clínica y reducción de lesiones en RM a los 14 días de terapia empírica anti-Toxoplasma",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "76272004",
+      "lr_pos": {
+        "low": 7.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "tx_resp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "narrative_phrases_es": [
+        "mejoria radiologica a los 14 dias confirma toxoplasmosis cerebral",
+        "respuesta terapeutica empírica anti toxoplasma"
+      ],
+      "clinical_pearl": "Confirmación práctica estándar sin necesidad de biopsia cerebral invasiva."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "toxo_hiv_cd4_lt_100_positive_igg_no_prophylaxis",
+      "toxo_focal_neuro_deficit_hemiparesis_aphasia_or_seizures"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "toxo_stat_contrast_mri_igg_start_tmpsmx_or_pyrimethamine_avoid_routine_steroids_and_14d_reimage",
+      "label": "STAT Toxoplasmosis Cerebral: RM cerebral con contraste + IgG Toxoplasma + iniciar TMP-SMX (o Pirimetamina+Sulfadiazina+Leucovorina) + evitar esteroides salvo herniación + RM control día 14 — El tratamiento empírico temprano resuelve el edema y evita herniación; reservar corticoides solo para efecto de masa amenazante.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "NIH_TOXO_2023"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "toxo_contrast_brain_mri_multiple_ring_enhancing_basal_ganglia",
+      "name": "RM Cerebral con Gadolinio (Estándar de Oro imagenológico: múltiples lesiones captantes en anillo con edema y 'signo de la diana excéntrica' en ganglios basales / unión corticomedular)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma patrón típico multifocal y cuantifica efecto de masa antes de decidir PL o biopsia.",
+      "expected_findings": "Múltiples lesiones en anillo con edema perilesional en ganglios basales y corteza.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 38.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "24590-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "turnaround_hours": 3.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "tx_mri",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NIH_TOXO_2023"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RM cerebral muestra múltiples lesiones en anillo en ganglios basales (Toxoplasmosis cerebral)",
+          "phrases": [
+            "rm cerebral multiples lesiones en anillo ganglios basales toxoplasmosis",
+            "signo de la diana excentrica neurotoxoplasmosis"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "RM cerebral normal sin lesiones en anillo (excluye toxoplasmosis)",
+          "phrases": [
+            "rm cerebral normal descarta toxoplasmosis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toxo_serum_igg_and_cd4_count",
+      "name": "Serología IgG Anti-Toxoplasma + Recuento CD4",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "IgG positiva + CD4 <100 sustenta fuertemente reactivación; IgG negativa orienta a linfoma/absceso.",
+      "expected_findings": "IgG anti-Toxoplasma positiva y CD4 <100/µL.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "22580-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "tx_igg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NIH_TOXO_2023"
+      ]
+    },
+    {
+      "id": "toxo_baseline_cbc_potassium_renal_and_14d_mri_response",
+      "name": "Hemograma, Potasio, Creatinina Basales + RM Control a los 14 Días (criterio de respuesta vs biopsia por linfoma SNC)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Monitoriza toxicidad hematológica/renal de TMP-SMX/Pirimetamina y verifica respuesta radiológica.",
+      "expected_findings": "Reducción ≥50% de lesiones a los 14 días confirma toxoplasmosis.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Rahdar_Toxo_HIV_2023",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "tx_mon",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NIH_TOXO_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "nih_cerebral_toxo_criteria",
+      "name": "Criterios Clínico-Radiológicos NIH de Toxoplasmosis Cerebral Presuntiva",
+      "source_guideline_ref": "NIH_TOXO_2023",
+      "criteria_type": "additive_score",
+      "summary": "CD4 <100 + IgG+ + focalidad/convulsiones + múltiples lesiones en anillo en RM + respuesta a 14 d.",
+      "items": [
+        {
+          "id": "tx_crit_host",
+          "label": "Inmunocompromiso grave (CD4 <100) + IgG anti-Toxoplasma positiva",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "tx_crit_mri",
+          "label": "Lesiones cerebrales captantes en anillo en RM y respuesta clínica/radiológica a 14 d",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CEREBRAL_TOXOPLASMOSIS_CONFIRMED",
+          "label": "Criterios cumplidos para Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "CEREBRAL_TOXOPLASMOSIS_SUSPECTED",
+          "label": "Sospecha parcial de Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "CEREBRAL_TOXOPLASMOSIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin tratamiento, progresa a edema cerebral, herniación transtentorial y muerte en semanas.",
+    "expected_course_treated": "Muy buena (>85% respuesta) con terapia precoz y adherencia a TAR.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 7–14",
+        "expected_markers": "Mejoría clínica clara (>85%) y reducción de lesiones en RM día 14 (si falla -> biopsia para linfoma SNC!).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semana 6 + TAR (a las 2 sem)",
+        "expected_markers": "Completar 6 semanas de inducción, iniciar TAR a las ~2 semanas y pasar a mantenimiento hasta CD4 >200 x ≥6 meses.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Herniación cerebral por edema vasogénico",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Herniación cerebral por edema vasogénico"
+      },
+      {
+        "name": "Hiperkalemia/LRA/rash por TMP-SMX o pancitopenia por Pirimetamina sin Leucovorina",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hiperkalemia/LRA/rash por TMP-SMX o pancitopenia por Pirimetamina sin Leucovorina"
+      },
+      {
+        "name": "Diagnóstico alternativo no detectado (linfoma primario del SNC)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Diagnóstico alternativo no detectado (linfoma primario del SNC)"
+      }
+    ],
+    "prognosis": "Muy buena (>85% respuesta) con terapia precoz y adherencia a TAR.",
+    "escalation_or_hospitalization_criteria": [
+      "RM día 14, hemograma/K+/Cr semanales, iniciar TAR a las 2 semanas y profilaxis secundaria hasta recuperación inmune."
+    ],
+    "follow_up_and_monitoring": "RM día 14, hemograma/K+/Cr semanales, iniciar TAR a las 2 semanas y profilaxis secundaria hasta recuperación inmune."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "toxo_1l_tmpsmx_or_pyrimethamine",
+      "scenario_label": "Terapia Anti-Toxoplasma 6 Semanas + Mantenimiento (NIH)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Toxoplasmosis Cerebral en Inmunocomprometidos (NIH)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "toxo_1l_tmpsmx_high_dose",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Global / Disponible IV y VO (equivalente en eficacia y mejor tolerado!): TMP-SMX 5 mg/kg TMP c/12 h IV/VO x 6 semanas",
+          "selection_criteria": "Indicación según guía NIH_TOXO_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NIH_TOXO_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Global / Disponible IV y VO (equivalente en eficacia y mejor tolerado!): TMP-SMX 5 mg/kg TMP c/12 h IV/VO x 6 semanas"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Trimetoprima-Sulfametoxazol (TMP-SMX) 1L Toxoplasmosis",
+              "inn_en": "sulfamethoxazole_trimethoprim",
+              "drug_class": "Antifolato sulfonamida",
+              "rxcui": "10831",
+              "atc": [
+                "J01EE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg/kg (componente TMP) IV o VO cada 12 h x 6 semanas -> luego profilaxis secundaria",
+                "route": "iv",
+                "frequency_label": "Cada 12 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 42,
+                  "label": "6 semanas inducción + mantenimiento"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30 mL/min",
+                  "hepatic": "Vigilar transaminasas",
+                  "elderly_frail": "Vigilar K+ (hiperkalemia!) y rash",
+                  "pregnancy_lactation": "Evaluar beneficio/riesgo; suplementar folatos"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Potasio",
+                  "Creatinina",
+                  "Hemograma",
+                  "RM día 14"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 700,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Toxoplasmosis cerebral 1L",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "toxo_2l_pyrimethamine_sulfadiazine_leucovorin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Clásico NIH: Pirimetamina (200 mg carga -> 50–75 mg/d) + Sulfadiazina (1–1.5 g c/6 h) + Leucovorina 10–25 mg/d x 6 sem",
+          "selection_criteria": "Indicación según guía NIH_TOXO_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NIH_TOXO_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Clásico NIH: Pirimetamina (200 mg carga -> 50–75 mg/d) + Sulfadiazina (1–1.5 g c/6 h) + Leucovorina 10–25 mg/d x 6 sem"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Pirimetamina + Sulfadiazina + Leucovorina VO",
+              "inn_en": "pyrimethamine",
+              "drug_class": "Antifolato antiparasitario (CON Leucovorina obligatoria!)",
+              "rxcui": "9068",
+              "atc": [
+                "P01BD01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "200 mg VO día 1",
+                "maintenance_dose": "50 mg/d (<60 kg) o 75 mg/d (≥60 kg) + Sulfadiazina 1–1.5 g c/6 h + Leucovorina 10–25 mg/d x 6 sem",
+                "route": "oral",
+                "frequency_label": "Cada 24 h (+ Sulfadiazina c/6 h)",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 42,
+                  "label": "6 semanas + mantenimiento"
+                },
+                "adjustments": {
+                  "renal": "Hidratación abundante para evitar cristaluria por Sulfadiazina",
+                  "hepatic": "Vigilar transaminasas",
+                  "elderly_frail": "Monitorizar hemograma 2x/semana",
+                  "pregnancy_lactation": "Evitar Pirimetamina en 1.º trimestre"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma",
+                  "Creatinina / cristaluria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 75,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Toxoplasmosis cerebral 1L clásico",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TOXO_SPIRONOLACTONE_PHENYTOIN_NSAIDS_HYPERK_TOXICITY_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "spironolactone",
+        "phenytoin",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "C03D",
+        "N03AB02",
+        "M01A"
+      ],
+      "message": "Toxoplasmosis Cerebral (NIH): TMP-SMX + Espironolactona/AINEs precipita hiperkalemia grave y LRA; Fenitoína sufre toxicidad severa con TMP-SMX/Sulfadiazina y reduce antirretrovirales (preferir Levetiracetam para convulsiones en VIH!).",
+      "guideline_ref": "NIH_TOXO_2023",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NIH_TOXO_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "35694771",
+      "note": "Rahdar_Toxo_HIV_2023"
+    },
+    {
+      "type": "ICD11",
+      "id": "1F57.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "499af456a9608671",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

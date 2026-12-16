@@ -1,0 +1,671 @@
+{
+  "id": "leptospirosis_weil",
+  "name_es": "Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)",
+  "name_en": "Leptospirosis / Weil Syndrome (Nat Rev 2025 / WHO)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1B91",
+      "title_es": "Leptospirosis (Síndrome de Weil)",
+      "title_en": "Leptospirosis (Weil syndrome)",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1222335267"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A27.0",
+        "A27.9"
+      ],
+      "snomed_ct": [
+        "77377001"
+      ],
+      "mondo": [
+        "MONDO:0005825"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D007922"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Leptospirosis",
+      "Síndrome de Weil",
+      "Enfermedad de Weil",
+      "Fiebre con sufusión conjuntival e ictericia"
+    ],
+    "synonyms_en": [
+      "Leptospirosis",
+      "Weil's disease"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Interna",
+      "Terapia Intensiva",
+      "Nefrología"
+    ],
+    "organ_systems": [
+      "hepatobiliary",
+      "renal",
+      "respiratory"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Zoonosis espiroquetal global (Leptospira spp.) transmitida por agua/barro contaminado con orina de roedores o inundaciones. La forma grave (Síndrome de Weil, 5–10%) cursa con tríada clásica de ictericia rubínica intensa (bilirrubina muy alta con transaminasas moderadas!), LRA no oligúrica con hipopotasemia y diátesis hemorrágica / síndrome de hemorragia pulmonar grave (mortalidad >50%!). Hallazgos guía: mialgias intensas en pantorrillas y SUFUSIÓN CONJUNTIVAL sin exudado purulento. Iniciar Doxiciclina (leve) o Ceftriaxona/Penicilina G IV (grave) SIN ESPERAR serología!",
+    "fisiopatologia_esencial": "Penetración cutáneo-mucosa de espiroquetas -> fase leptospirémica aguda -> vasculitis capilar sistémica, daño tubular renal (pérdida de K+!) y hemorragia alveolar difusa inmunomediada.",
+    "epidemiologia_clave": "Más de 1 millón de casos graves y ~60.000 muertes/año en el mundo; brotes masivos en Latinoamérica tras inundaciones y en trabajadores rurales/alcantarillado.",
+    "factores_de_riesgo": [
+      "Exposición a inundaciones, agua dulce estancada o barro",
+      "Contacto con roedores, ganado o trabajo en alcantarillado/agricultura",
+      "Deportes acuáticos en ríos/lagos tropicales"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "La combinación de fiebre + mialgias intensas en pantorrillas + SUFUSIÓN CONJUNTIVAL + ictericia con bilirrubina alta / AST-ALT bajas + LRA hipopotasémica grita Leptospirosis!",
+      "Iniciar Ceftriaxona IV o Doxiciclina de INMEDIATO ante sospecha clínica (la serología IgM/MAT suele ser negativa en los primeros 5–7 días!).",
+      "Vigilar hemoptisis o caída de SpO2 -> Síndrome de Hemorragia Pulmonar Severa (SPHS): ventilación protectora en UCI!"
+    ],
+    "trampas_diagnosticas": [
+      "Esperar IgM/MAT positiva en los días 1–5 para iniciar antibióticos (perdiendo la ventana que previene el Síndrome de Weil!).",
+      "Confundir con Dengue grave, Malaria o Hepatitis viral aguda sin preguntar exposición a inundaciones/agua."
+    ],
+    "diagnosticos_diferenciales": [
+      "Dengue grave / Fiebre amarilla / Hantavirus",
+      "Malaria grave (P. falciparum)",
+      "Sepsis biliar / Colangitis",
+      "Hepatitis viral aguda"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "lep_flood_water_rodent_exposure_fever_calf_myalgia",
+      "name": "Fiebre aguda con cefalea intensa, mialgias severas en pantorrillas/lumbares y exposición a inundaciones, barro o roedores",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003326",
+      "snomed_ct": "77377001",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "lep_myal",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "narrative_phrases_es": [
+        "fiebre mialgias en pantorrillas y exposicion a inundaciones leptospirosis",
+        "sindrome de weil leptospirosis",
+        "trabajador rural con fiebre ictericia y mialgias"
+      ],
+      "clinical_pearl": "Las mialgias en pantorrillas/paravertebrales con CK elevada son muy características."
+    },
+    {
+      "id": "lep_conjunctival_suffusion_without_exudate",
+      "name": "Sufusión conjuntival bilateral (hiperemia marcada SIN secreción purulenta)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030953",
+      "snomed_ct": "77377001",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "lep_conj",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "narrative_phrases_es": [
+        "sufusion conjuntival sin exudado con fiebre e ictericia leptospirosis",
+        "ojos rojos sin secrecion con fiebre y mialgias"
+      ],
+      "clinical_pearl": "Signo semiológico de altísimo valor que diferencia leptospirosis de dengue/malaria."
+    },
+    {
+      "id": "lep_weil_jaundice_aki_hypokalemia_thrombocytopenia",
+      "name": "Síndrome de Weil: ictericia marcada (bili alta, AST/ALT <200), LRA (a menudo no oligúrica con hipopotasemia!) y trombocitopenia",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000952",
+      "snomed_ct": "77377001",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "lep_weil",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "narrative_phrases_es": [
+        "ictericia marcada con lra hipopotasemica y plaquetas bajas sindrome de weil",
+        "fiebre ictericia e insuficiencia renal por leptospira"
+      ],
+      "clinical_pearl": "La LRA con K+ normal o BAJO (por daño del cotransportador NKCC2/Na-K) es pista clásica de Weil!"
+    },
+    {
+      "id": "lep_pulmonary_hemorrhage_hemoptysis_hypoxemia",
+      "name": "Hemoptisis, infiltrados alveolares bilaterales o hipoxemia rápida (Síndrome de Hemorragia Pulmonar Severa!)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002105",
+      "snomed_ct": "77377001",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "independence_group": "lep_sphs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "narrative_phrases_es": [
+        "hemoptisis y hemorragia pulmonar aguda por leptospirosis",
+        "distres respiratorio hemorragico en sindrome de weil"
+      ],
+      "clinical_pearl": "Principal causa actual de muerte en leptospirosis -> UCI inmediata!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.2,
+      "icu": 2.8,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "lep_flood_water_rodent_exposure_fever_calf_myalgia",
+      "lep_weil_jaundice_aki_hypokalemia_thrombocytopenia",
+      "lep_pulmonary_hemorrhage_hemoptysis_hypoxemia"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "lep_stat_empiric_iv_ceftriaxone_or_doxycycline_without_waiting_serology_monitor_lungs_and_k",
+      "label": "STAT Leptospirosis / Weil: iniciar Ceftriaxona IV (o Doxiciclina en leve) SIN esperar serología + vigilar SpO2/hemorragia pulmonar, LRA, K+ y reacción de Jarisch-Herxheimer — Los antibióticos tempranos acortan la enfermedad y previenen progresión a Weil y hemorragia pulmonar; la IgM tarda >5 días en positivar.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "NATREV_LEPTOSPIROSIS_2025"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "lep_blood_urine_pcr_or_mat_igm_serology",
+      "name": "PCR en Sangre (días 1–7) / Orina (>7 d) o Serología MAT (título ≥1:400 o seroconversión 4×) / IgM ELISA",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma etiología por Leptospira (PCR precoz en fase leptospirémica; MAT estándar de referencia en fase inmune).",
+      "expected_findings": "PCR positiva en sangre/LCR/orina o seroconversión MAT ≥4×.",
+      "lr_pos": {
+        "low": 24.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "41852-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "lep_pcr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NATREV_LEPTOSPIROSIS_2025"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.75,
+        "high": 0.92
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "PCR / MAT positiva confirma Leptospirosis",
+          "phrases": [
+            "pcr o mat positiva confirma leptospirosis",
+            "serologia positiva sindrome de weil"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "PCR precoz + serología pareada negativas (excluye leptospirosis)",
+          "phrases": [
+            "pcr y mat pareada negativas descarta leptospirosis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lep_renal_hepatic_ck_platelets_panel",
+      "name": "Panel Weil: Creatinina, K+, Bilirrubina, AST/ALT, CK y Hemograma (plaquetas)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Detecta patrón Weil clásico (bili alta + transaminasas moderadas + LRA hipopotasémica + CK elevada + trombocitopenia).",
+      "expected_findings": "Bilirrubina elevada, Cr aumentada con K+ normal/bajo, CK alta y trombocitopenia.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "lep_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NATREV_LEPTOSPIROSIS_2025"
+      ]
+    },
+    {
+      "id": "lep_chest_xray_hemorrhage_and_dengue_malaria_ruleout",
+      "name": "Radiografía de Tórax (descartar hemorragia alveolar) + Test Rápido Dengue/Malaria (diagnóstico diferencial tropical)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Detecta compromiso pulmonar hemorrágico temprano y descarta coinfección o imitadores febriles.",
+      "expected_findings": "Infiltrados alveolares parcheados bilaterales (SPHS) con Dengue/Malaria negativos.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "loinc_code": "36643-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Senaka_NatRev_Lepto_2025",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.003,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "lep_cxr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NATREV_LEPTOSPIROSIS_2025"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "who_faine_leptospirosis_criteria",
+      "name": "Criterios Clínico-Epidemiológicos OMS de Leptospirosis / Weil",
+      "source_guideline_ref": "NATREV_LEPTOSPIROSIS_2025",
+      "criteria_type": "additive_score",
+      "summary": "Exposición epidemiológica + fiebre/mialgias/sufusión conjuntival/Weil + confirmación PCR/MAT.",
+      "items": [
+        {
+          "id": "lep_crit_clin_epi",
+          "label": "Síndrome febril agudo con mialgias/sufusión/ictericia/LRA y exposición compatible",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "lep_crit_micro",
+          "label": "Confirmación por PCR sangre/orina o serología IgM/MAT",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "LEPTOSPIROSIS_WEIL_CONFIRMED",
+          "label": "Criterios cumplidos para Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "LEPTOSPIROSIS_WEIL_SUSPECTED",
+          "label": "Sospecha parcial de Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "LEPTOSPIROSIS_WEIL_UNLIKELY",
+          "label": "Criterios no cumplidos para Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La forma anictérica se autolimita; el Síndrome de Weil sin antibióticos ni soporte renal/respiratorio tiene mortalidad 15–50%.",
+    "expected_course_treated": "Mortalidad <5–10% con diagnóstico y soporte UCI temprano; >40% si hemorragia pulmonar masiva.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 h",
+        "expected_markers": "Descenso febril (vigilar reacción febril de Jarisch-Herxheimer en las primeras 4–6 h!) y estabilización de SpO2 y diuresis.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 7–14",
+        "expected_markers": "Recuperación completa de la función renal (la LRA de leptospirosis suele recuperar totalmente!) y descenso de bilirrubina.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome de hemorragia pulmonar severa (SPHS) / SDRA",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome de hemorragia pulmonar severa (SPHS) / SDRA"
+      },
+      {
+        "name": "LRA con requerimiento de hemodiálisis temporal",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "LRA con requerimiento de hemodiálisis temporal"
+      },
+      {
+        "name": "Miocarditis, meningitis aséptica y uveítis tardía",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Miocarditis, meningitis aséptica y uveítis tardía"
+      }
+    ],
+    "prognosis": "Mortalidad <5–10% con diagnóstico y soporte UCI temprano; >40% si hemorragia pulmonar masiva.",
+    "escalation_or_hospitalization_criteria": [
+      "Control de función renal, K+ y vigilancia oftalmológica ante uveítis autoinmune tardía."
+    ],
+    "follow_up_and_monitoring": "Control de función renal, K+ y vigilancia oftalmológica ante uveítis autoinmune tardía."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "lep_1l_ceftriaxone_doxycycline",
+      "scenario_label": "Antibioticoterapia Precoz: Ceftriaxona IV (Grave/Weil) vs Doxiciclina VO (Leve)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Leptospirosis / Síndrome de Weil (Nat Rev 2025 / OMS)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "lep_1l_ceftriaxone_iv_severe",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Grave / Síndrome de Weil / Embarazo: Ceftriaxona 1–2 g IV c/24 h x 7 días (o Penicilina G cristalina IV)",
+          "selection_criteria": "Indicación según guía NATREV_LEPTOSPIROSIS_2025.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NATREV_LEPTOSPIROSIS_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Grave / Síndrome de Weil / Embarazo: Ceftriaxona 1–2 g IV c/24 h x 7 días (o Penicilina G cristalina IV)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV (1L Weil / Hospitalizados)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "1–2 g IV cada 24 h x 7 días (sin ajuste renal y también cubre otros Gram-negativos empíricamente!)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Elección en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 / Rx tórax",
+                  "Creatinina y K+",
+                  "Reacción Jarisch-Herxheimer"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Leptospirosis grave / Weil",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "lep_2l_doxycycline_mild_outpatient",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Ambulatorio Leve (o profilaxis/alternativa): Doxiciclina 100 mg VO c/12 h x 7 días (separar de calcio/antiácidos!)",
+          "selection_criteria": "Indicación según guía NATREV_LEPTOSPIROSIS_2025.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NATREV_LEPTOSPIROSIS_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Ambulatorio Leve (o profilaxis/alternativa): Doxiciclina 100 mg VO c/12 h x 7 días (separar de calcio/antiácidos!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina VO (1L Leve / cubre también Rickettsia!)",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 h x 7 días (tomar con agua y separar ≥2 h de calcio/hierro!)",
+                "route": "oral",
+                "frequency_label": "Cada 12 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Precaución hepatopatía grave",
+                  "elderly_frail": "Esofagitis si se acuesta tras toma",
+                  "pregnancy_lactation": "Evitar embarazo salvo sin alternativa (usar Azitromicina/Amoxicilina)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica",
+                  "Creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Leptospirosis leve",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_LEP_NSAIDS_AND_CALCIUM_DOXY_CHELATION_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "calcium_carbonate",
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "B01AF"
+      ],
+      "message": "Leptospirosis / Síndrome de Weil (Nat Rev 2025): AINEs (ibuprofeno) están CONTRAINDICADOS por altísimo riesgo de LRA aguda y hemorragia pulmonar/digestiva con trombocitopenia; suspender anticoagulantes ante riesgo hemorrágico; separar Carbonato de Calcio ≥2 h de Doxiciclina (quelación).",
+      "guideline_ref": "NATREV_LEPTOSPIROSIS_2025",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NATREV_LEPTOSPIROSIS_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "40316520",
+      "note": "Senaka_NatRev_Lepto_2025"
+    },
+    {
+      "type": "ICD11",
+      "id": "1B91"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "454257bdc2565d0b",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

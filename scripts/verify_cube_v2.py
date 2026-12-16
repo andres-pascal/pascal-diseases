@@ -6711,6 +6711,67 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and misc_row["decision"] == "RULED_IN_TREAT"
           and any(sa["id"] == "misc_stat_echo_troponin_bnp_ivig_methylpred_aspirin_and_empiric_sepsis_cover" for sa in ex_misc["mandatory_stat_actions"]))
 
+    # A97: Ola 5B — Infecto Hospitalaria + Nefro-Urología (>=30% P0+P1) & Cap. 17 Salud Sexual live (176 -> 190 L4)
+    ex_cryp = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"cryp_hiv_cd4_lt_100_subacute_progressive_headache": "present", "cryp_raised_icp_diplopia_vision_loss_papilledema": "present"},
+        concept_tests={"cryp_csf_crag_lfa_and_opening_pressure_culture": "positive"},
+        baseline_drug_ids=["rifampin", "amiodarone"],
+    )
+    cryp_row = next(h for h in ex_cryp["active_hypotheses"] if h["disease_id"] == "cryptococcal_meningitis")
+    ex_tss = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"tss_acute_high_fever_hypotension_and_sunburn_erythroderma": "present", "tss_multiorgan_ge3_gi_aki_liver_coag_platelets_ck": "present"},
+        concept_tests={"tss_cdc_clinical_organ_panel_and_source_blood_cultures": "positive"},
+        baseline_drug_ids=["venlafaxine", "valproate"],
+    )
+    tss_row = next(h for h in ex_tss["active_hypotheses"] if h["disease_id"] == "toxic_shock_syndrome")
+    ex_ed = evaluate_explorer_pool(
+        cube, "outpatient",
+        concept_findings={"ed_persistent_difficulty_achieving_maintaining_erection_ge3m": "present", "ed_loss_of_morning_nocturnal_erections_organic": "present"},
+        concept_tests={"iief5_shim_erectile_score": 9.0},
+        baseline_drug_ids=["clarithromycin", "paroxetine"],
+    )
+    ed_row = next(h for h in ex_ed["active_hypotheses"] if h["disease_id"] == "erectile_dysfunction")
+    ex_priap = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"priap_painful_rigid_erection_gt_4h_soft_glans": "present", "priap_dark_deoxygenated_aspirated_cavernosal_blood": "present"},
+        concept_tests={"cavernosal_blood_gas_ph_priapism": 7.10},
+        baseline_drug_ids=["quetiapine"],
+    )
+    priap_row = next(h for h in ex_priap["active_hypotheses"] if h["disease_id"] == "priapism_ischemic")
+    ex_four = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"four_severe_disproportionate_perineal_scrotal_pain_rapid_spread": "present", "four_subcutaneous_crepitus_ecchymosis_bullae_or_dishwater_exudate": "present"},
+        concept_tests={"four_surgical_exploration_fascial_necrosis_or_ct_subcutaneous_gas": "positive"},
+        baseline_drug_ids=["valproate", "apixaban"],
+    )
+    four_row = next(h for h in ex_four["active_hypotheses"] if h["disease_id"] == "fournier_gangrene")
+    ex_rpgn = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"rpgn_rapidly_rising_creatinine_days_weeks_and_active_nephritic_sediment": "present", "rpgn_positive_anca_anti_gbm_or_low_complement": "present"},
+        concept_tests={"rpgn_renal_biopsy_crescents_if_and_urgent_serology_panel": "positive"},
+        baseline_drug_ids=["ibuprofen", "apixaban"],
+    )
+    rpgn_row = next(h for h in ex_rpgn["active_hypotheses"] if h["disease_id"] == "rapidly_progressive_gn")
+    check("A97", f"Ola 5B Infecto + Nefro-Uro>=30% + Cap.17 Salud Sexual (v5.2): {len(ds)} (>=190) L4, {len(v_run)} (>=570) vignettes, Cap.17 live (24/26 ch), Nefro {sc_by_id['nefro_urologia']['p0_p1_coverage_pct']}%, Crypto AMBITION, TSS Clinda/Linezolid, ED IIEF-5 9, Priapism pH 7.10 STAT, Fournier STAT & RPGN KDIGO",
+          len(ds) >= 190
+          and len(v_run) >= 570
+          and "17" in mf_v3["chapters"]
+          and sc_by_id["nefro_urologia"]["p0_p1_coverage_pct"] >= 30.0
+          and cryp_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_CRYP_RIFAMPIN_AMIODARONE_NSAIDS_QT_NEPHROTOX_CONTRAINDICATED" for a in cryp_row["rx_coupling"]["alerts"])
+          and tss_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_TSS_LINEZOLID_SEROTONIN_VALPROATE_MEROPENEM_NSAIDS_CONTRAINDICATED" for a in tss_row["rx_coupling"]["alerts"])
+          and ed_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_ED_NITRATES_CYP3A4_INH_AND_SSRI_MRA_IATROGENIC_CONTRAINDICATED" for a in ed_row["rx_coupling"]["alerts"])
+          and priap_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "priap_stat_dorsal_penile_block_cavernosal_abg_aspiration_and_phenylephrine_200mcg_q5m" for sa in ex_priap["mandatory_stat_actions"])
+          and four_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "four_stat_emergent_surgical_debridement_meropenem_vancomycin_clindamycin_without_delaying_for_ct" for sa in ex_four["mandatory_stat_actions"])
+          and rpgn_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_RPGN_NSAIDS_CONTRAST_ANTICOAG_BIOPSY_AND_LIVE_VACCINES_CONTRAINDICATED" for a in rpgn_row["rx_coupling"]["alerts"]))
+
     return passed, total
 
 

@@ -1,0 +1,717 @@
+{
+  "id": "fournier_gangrene",
+  "name_es": "Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)",
+  "name_en": "Fournier Gangrene (Perineal Necrotizing Fasciitis · WSES 2020)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1B71.1",
+      "title_es": "Fascitis necrotizante polimicrobiana (Gangrena de Fournier)",
+      "title_en": "Polymicrobial necrotizing fasciitis (Fournier gangrene)",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1701051261"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N49.3"
+      ],
+      "snomed_ct": [
+        "47272003"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D017284"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Gangrena de Fournier",
+      "Fascitis necrotizante perineal",
+      "Fascitis necrotizante escrotal"
+    ],
+    "synonyms_en": [
+      "Fournier gangrene",
+      "Perineal necrotizing fasciitis"
+    ],
+    "specialties": [
+      "Urología",
+      "Cirugía General",
+      "Infectología",
+      "Terapia Intensiva",
+      "Medicina de Urgencias"
+    ],
+    "organ_systems": [
+      "genitourinary",
+      "integumentary"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Fascitis necrotizante polimicrobiana (aerobios Gram-negativos, estreptococos, S. aureus y anaerobios) fulminante del periné, genitales externos y región perianal que progresa a lo largo de los planos fasciales (Colles -> Scarpa -> Dartos) a velocidad de centímetros por hora. Mortalidad 20–40%. REGLA ABSOLUTA WSES 2020: EL DIAGNÓSTICO ES CLÍNICO — JAMÁS RETRASAR EL DESBRIDAMIENTO QUIRÚRGICO RADICAL (<6–12 h) POR PEDIR UNA TC! Tratamiento STAT: cirugía inmediata + Meropenem + Vancomicina (o Linezolid) + Clindamicina IV (antitoxina!).",
+    "fisiopatologia_esencial": "Infección polimicrobiana sinérgica (desde absceso perianal, foco urológico o microtrauma cutáneo en diabéticos/inmunocomprometidos) -> endarteritis obliterante de vasos subcutáneos -> necrosis fascial rápida, gas tisular y shock séptico.",
+    "epidemiologia_clave": "Emergencia quirúrgica letal (mortalidad 20–40%, >60% si shock o retraso quirúrgico >24 h); diabetes mellitus presente en >50% (incluyendo alerta con inhibidores SGLT2!).",
+    "factores_de_riesgo": [
+      "Diabetes mellitus mal controlada (incl. alerta rara con iSGLT2!)",
+      "Absceso perianal, fístula, estrechez uretral o instrumentación urológica",
+      "Alcoholismo, cirrosis, obesidad, inmunosupresión o ERC"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "DOLOR PERINEAL/ESCROTAL DESPROPORCIONADO + edema tenso + eritema que se extiende rápido + crepitación/flictenas hemorrágicas = QUIRÓFANO STAT sin esperar TC!",
+      "Triple esquema empírico obligatorio WSES 2020: Meropenem + Vancomicina + Clindamicina IV (o Meropenem + Linezolid) + desbridamiento agresivo repetido ('second-look' a las 24–48 h!).",
+      "Los testículos casi siempre están preservados (irrigación independiente por arteria testicular desde la aorta -> no orquiectomizar salvo necrosis directa!)."
+    ],
+    "trampas_diagnosticas": [
+      "Retrasar el quirófano horas esperando una TC pélvica o confiar en un score LRINEC <6 para descartar Fournier (sensibilidad limitada!).",
+      "Usar solo antibióticos o hacer una pequeña incisión de drenaje superficial en lugar de desbridamiento fascial completo."
+    ],
+    "diagnosticos_diferenciales": [
+      "Celulitis escrotal / absceso perianal simple",
+      "Orquiepididimitis aguda / torsión testicular",
+      "Hernia inguinoescrotal estrangulada",
+      "Erisipela perineal"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "four_severe_disproportionate_perineal_scrotal_pain_rapid_spread",
+      "name": "Dolor perineal, escrotal o perianal severo DESPROPORCIONADO a la piel inicial con edema tenso y eritema de rápida expansión",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000988",
+      "snomed_ct": "47272003",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "independence_group": "fg_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "narrative_phrases_es": [
+        "dolor perineal escrotal desproporcionado con edema rapido gangrena de fournier",
+        "gangrena de fournier fascitis necrotizante perineal",
+        "necrosis y eritema escrotal en diabetico fournier"
+      ],
+      "clinical_pearl": "Marcar los bordes del eritema con rotulador -> progresión en 1–2 horas confirma fascitis!"
+    },
+    {
+      "id": "four_subcutaneous_crepitus_ecchymosis_bullae_or_dishwater_exudate",
+      "name": "Crepitación subcutánea (gas tisular!), placas violáceas/necróticas, flictenas hemorrágicas o exudado fétido 'en agua de lavado'",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001032",
+      "snomed_ct": "47272003",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "fg_crep",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "narrative_phrases_es": [
+        "crepitacion subcutanea perineal y placas necroticas gangrena de fournier",
+        "flictenas hemorragicas y gas en escroto fournier"
+      ],
+      "clinical_pearl": "Signo patognomónico tardío -> traslado inmediato a quirófano sin esperar imagen!"
+    },
+    {
+      "id": "four_septic_shock_fever_tachycardia_hyponatremia_lactate",
+      "name": "Sepsis rápida, hipotensión, taquicardia, fiebre alta, acidosis láctica o hiponatremia (<135 mEq/L)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100806",
+      "snomed_ct": "47272003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "fg_seps",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "narrative_phrases_es": [
+        "shock septico lactato alto y dolor perineal fournier",
+        "sepsis grave con hiponatremia por fascitis perineal"
+      ],
+      "clinical_pearl": "La toxicidad sistémica desproporcionada distingue Fournier de celulitis simple."
+    },
+    {
+      "id": "four_diabetes_sglt2_perianal_abscess_or_urologic_source",
+      "name": "Diabetes mellitus (incl. iSGLT2), absceso perianal, obesidad o instrumentación urológica reciente",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000819",
+      "snomed_ct": "47272003",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.2
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "fg_dm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "narrative_phrases_es": [
+        "diabetico con absceso perianal y necrosis escrotal fournier",
+        "paciente con isglt2 y fascitis perineal"
+      ],
+      "clinical_pearl": "Suspender inmediatamente iSGLT2 si el paciente lo recibía (riesgo añadido de CAD euglucémica!)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.05
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 98.0,
+      "icu": 99.0,
+      "ward": 94.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.5,
+      "icu": 5.0,
+      "ward": 3.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "four_severe_disproportionate_perineal_scrotal_pain_rapid_spread",
+      "four_subcutaneous_crepitus_ecchymosis_bullae_or_dishwater_exudate",
+      "four_septic_shock_fever_tachycardia_hyponatremia_lactate"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "four_stat_emergent_surgical_debridement_meropenem_vancomycin_clindamycin_without_delaying_for_ct",
+      "label": "STAT Gangrena de Fournier (WSES 2020): DESBRIDAMIENTO QUIRÚRGICO RADICAL INMEDIATO (no retrasar por TC!) + Meropenem + Vancomicina + Clindamicina IV + reanimación UCI — Cada hora de retraso hasta el desbridamiento quirúrgico multiplica la mortalidad y la extensión de la necrosis fascial.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "WSES_FOURNIER_2020"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "four_surgical_exploration_fascial_necrosis_or_ct_subcutaneous_gas",
+      "name": "Exploración Quirúrgica Inmediata (Estándar de Oro: fascia grisácea que despega fácilmente al dedo sin sangrado!) / TC Pélvica SOLO si estable y duda diagnóstica (gas fascial)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma necrosis fascial y ejecuta el desbridamiento curativo + toma de cultivos profundos.",
+      "expected_findings": "Fascia necrótica despegable ('finger test' positivo) o enfisema subcutáneo fascial en TC.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "turnaround_hours": 0.75,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "fg_surg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_FOURNIER_2020"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Cirugía / TC confirma necrosis fascial y gas subcutáneo perineal (Gangrena de Fournier)",
+          "phrases": [
+            "tc muestra gas subcutaneo perineal gangrena de fournier",
+            "exploracion quirurgica confirma fascitis necrotizante perineal"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Fascia íntegra sin necrosis ni gas (descarta Fournier)",
+          "phrases": [
+            "tc y exploracion descartan fascitis necrotizante perineal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four_lactate_cbc_na_cr_glucose_lrinec_fgsi",
+      "name": "Lactato, Hemograma, Sodio, Creatinina, Glucosa y Coagulación (FGSI — Índice de Gravedad de Gangrena de Fournier)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Cuantifica severidad (FGSI >9 predice mortalidad >50%) y corrige shock/hiperglucemia.",
+      "expected_findings": "Leucocitosis extrema, hiponatremia, LRA, lactato elevado e hiperglucemia.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "2524-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "fg_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_FOURNIER_2020"
+      ]
+    },
+    {
+      "id": "four_deep_tissue_and_blood_cultures",
+      "name": "Cultivos de Tejido Profundo Intraoperatorios + Hemocultivos (aerobios y anaerobios)",
+      "category": "microbiology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Permite desescalar la triple terapia empírica tras el control quirúrgico.",
+      "expected_findings": "Flora polimicrobiana (E. coli, Klebsiella, Streptococcus, S. aureus, Bacteroides).",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Sartelli_WJES_SSTI_2020",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "fg_cult",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_FOURNIER_2020"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wses_fournier_criteria_2020",
+      "name": "Criterios WSES 2020 de Gangrena de Fournier",
+      "source_guideline_ref": "WSES_FOURNIER_2020",
+      "criteria_type": "additive_score",
+      "summary": "Infección necrotizante rápida perineal/genital + toxicidad sistémica -> desbridamiento emergente + triple terapia IV.",
+      "items": [
+        {
+          "id": "fg_crit_clin",
+          "label": "Dolor perineal/escrotal desproporcionado, edema tenso, crepitación o sepsis rápida",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "fg_crit_surg",
+          "label": "Confirmación quirúrgica de necrosis fascial (o gas fascial en TC si paciente estable)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "FOURNIER_GANGRENE_CONFIRMED",
+          "label": "Criterios cumplidos para Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "FOURNIER_GANGRENE_SUSPECTED",
+          "label": "Sospecha parcial de Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "FOURNIER_GANGRENE_UNLIKELY",
+          "label": "Criterios no cumplidos para Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin desbridamiento radical inmediato, mortalidad cercana al 100% en 24–72 h.",
+    "expected_course_treated": "Mortalidad ~20% con cirugía <6–12 h; >50% con retraso >24 h o FGSI >9.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–48",
+        "expected_markers": "Desbridamiento radical inicial + revisión programada ('second-look') a las 24–48 h hasta tejido 100% viable y descenso de vasopresores/lactato.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 2–6",
+        "expected_markers": "Terapia de presión negativa (VAC), derivación fecal/urinaria temporal si requerida y reconstrucción plástica.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Shock séptico refractario y fallo multiorgánico (mortalidad 20–40%)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Shock séptico refractario y fallo multiorgánico (mortalidad 20–40%)"
+      },
+      {
+        "name": "Pérdida extensa de tejidos perineales/escrotales",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Pérdida extensa de tejidos perineales/escrotales"
+      },
+      {
+        "name": "Estenosis uretral o necesidad de colostomía derivativa temporal",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Estenosis uretral o necesidad de colostomía derivativa temporal"
+      }
+    ],
+    "prognosis": "Mortalidad ~20% con cirugía <6–12 h; >50% con retraso >24 h o FGSI >9.",
+    "escalation_or_hospitalization_criteria": [
+      "Curaciones en quirófano seriadas, control glucémico estricto (suspender iSGLT2!), nutrición hiperproteica y cirugía reconstructiva."
+    ],
+    "follow_up_and_monitoring": "Curaciones en quirófano seriadas, control glucémico estricto (suspender iSGLT2!), nutrición hiperproteica y cirugía reconstructiva."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "four_1l_triple_abx_debridement",
+      "scenario_label": "Triple Terapia Amplia + Antitoxina + Desbridamiento Radical STAT (WSES 2020)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Gangrena de Fournier (Fascitis Necrotizante Perineal · WSES 2020)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "four_1l_meropenem_vancomycin_clindamycin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L WSES 2020: Meropenem 1 g IV c/8 h + Vancomicina IV + Clindamicina 900 mg IV c/8 h + Desbridamiento STAT",
+          "selection_criteria": "Indicación según guía WSES_FOURNIER_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_FOURNIER_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L WSES 2020: Meropenem 1 g IV c/8 h + Vancomicina IV + Clindamicina 900 mg IV c/8 h + Desbridamiento STAT"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (Gram-negativos + anaerobios)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 h en infusión extendida (cubre Enterobacterales, Pseudomonas y Bacteroides)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 10,
+                  "max_days": 14,
+                  "label": "Hasta 48–72 h sin fiebre ni necesidad de desbridamiento"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Emergencia vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Revisión quirúrgica 24–48 h",
+                  "Lactato",
+                  "Cultivos profundos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Gangrena de Fournier 1L",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            },
+            {
+              "drug_name_es": "Clindamicina IV (antitoxina + anaerobios)",
+              "inn_en": "clindamycin",
+              "drug_class": "Lincosamida antitoxina",
+              "rxcui": "2582",
+              "atc": [
+                "J01FF01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "900 mg IV STAT",
+                "maintenance_dose": "900 mg IV cada 8 h (+ Vancomicina IV para SARM)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Hasta estabilización hemodinámica y cultivos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Precaución hepatopatía",
+                  "elderly_frail": "Vigilar C. difficile",
+                  "pregnancy_lactation": "Emergencia vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Progresión de bordes cutáneos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2700,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Fournier antitoxina",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "four_2l_meropenem_linezolid_aki",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Alternativa en LRA Grave (evita nefrotoxicidad de Vancomicina!): Meropenem IV + Linezolid 600 mg IV c/12 h (cubre SARM + antitoxina!)",
+          "selection_criteria": "Indicación según guía WSES_FOURNIER_2020.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_FOURNIER_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa en LRA Grave (evita nefrotoxicidad de Vancomicina!): Meropenem IV + Linezolid 600 mg IV c/12 h (cubre SARM + antitoxina!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Linezolid IV (SARM + antitoxina sin ajuste renal)",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "600 mg IV STAT",
+                "maintenance_dose": "600 mg IV cada 12 h (junto a Meropenem; evitar ISRS/IRSN!)",
+                "route": "iv",
+                "frequency_label": "Cada 12 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar plaquetas si >14 d",
+                  "pregnancy_lactation": "Emergencia vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas",
+                  "Interacciones MAO"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Fournier SARM+antitoxina",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_FOUR_VALPROATE_MEROPENEM_NSAIDS_AND_LINEZOLID_SSRI_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate",
+        "ibuprofen",
+        "venlafaxine",
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01",
+        "M01A",
+        "B01AF"
+      ],
+      "message": "Gangrena de Fournier (WSES 2020): Meropenem + Valproato está CONTRAINDICADO (convulsiones); AINEs enmascaran la fascitis y precipitan LRA; revertir Apixabán para cirugía emergente; con Linezolid evitar Venlafaxina/ISRS (síndrome serotoninérgico) y suspender iSGLT2 si diabético!",
+      "guideline_ref": "WSES_FOURNIER_2020",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_FOURNIER_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "32111144",
+      "note": "Sartelli_WJES_SSTI_2020"
+    },
+    {
+      "type": "ICD11",
+      "id": "1B71.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "5f61e9ea3e216e3b",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

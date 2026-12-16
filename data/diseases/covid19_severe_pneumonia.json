@@ -1,0 +1,684 @@
+{
+  "id": "covid19_severe_pneumonia",
+  "name_es": "COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)",
+  "name_en": "COVID-19 Severe Pneumonia & High-Risk Management (WHO Living Guideline)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "RA01.0",
+      "title_es": "COVID-19, virus identificado",
+      "title_en": "COVID-19, virus identified",
+      "chapter_code": "25",
+      "chapter_name_es": "Códigos para propósitos especiales",
+      "foundation_uri": "http://id.who.int/icd/entity/1913709749"
+    },
+    "cross_maps": {
+      "icd10": [
+        "U07.1"
+      ],
+      "snomed_ct": [
+        "840539006"
+      ],
+      "mondo": [
+        "MONDO:0100096"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000086382"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "COVID-19 grave",
+      "Neumonía por SARS-CoV-2",
+      "Neumonía COVID hipoxémica"
+    ],
+    "synonyms_en": [
+      "Severe COVID-19 pneumonia",
+      "SARS-CoV-2 pneumonia"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neumonología",
+      "Medicina Interna",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "respiratory"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección respiratoria por SARS-CoV-2. La guía viva de la OMS estratifica radicalmente el tratamiento según necesidad de oxígeno: (1) NO grave de alto riesgo (≥65 a, inmunocompromiso, comorbilidades, <5 d): Nirmatrelvir/Ritonavir (ATENCIÓN: Ritonavir es inhibidor CYP3A4 extremo -> revisar TODA medicación en Concomitant Pascal!) o Remdesivir; JAMÁS dar Dexametasona sin hipoxemia (aumenta mortalidad!). (2) GRAVE / CRÍTICO (SpO2 <90–94% o requerimiento de O2): Dexametasona 6 mg/d x hasta 10 d + tromboprofilaxis HBPM + Baricitinib o Tocilizumab si inflamación/deterioro rápido!",
+    "fisiopatologia_esencial": "Entrada viral vía receptor ACE2 en neumocitos tipo II -> fase replicativa viral (días 1–7) seguida en formas graves por fase hiperinflamatoria inmune (días 7–14), trombosis microvascular pulmonar y SDRA.",
+    "epidemiologia_clave": "La vacunación redujo drásticamente hospitalizaciones, pero sigue causando morbimortalidad importante en ancianos, inmunocomprometidos y pacientes con comorbilidades cardiopulmonares.",
+    "factores_de_riesgo": [
+      "Edad ≥65 años",
+      "Inmunosupresión / trasplante / neoplasias hematológicas",
+      "Obesidad (IMC ≥30), diabetes, EPOC, ERC o cardiopatía",
+      "Ausencia de vacunación actualizada"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE ORO OMS/RECOVERY: NO dar Dexametasona en pacientes SIN requerimiento de oxígeno suplementario (puede empeorar el pronóstico!).",
+      "ANTES de prescribir Nirmatrelvir/Ritonavir (Paxlovid) en ambulatorio de alto riesgo: auditar TODAS las interacciones CYP3A4 (Simvastatina, Amiodarona, Apixabán, Rifampicina, Fenitoína están CONTRAINDICADAS!).",
+      "Evaluar tromboembolismo pulmonar (TEP) ante empeoramiento hipoxémico desproporcionado y mantener profilaxis con HBPM en todo hospitalizado."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir antibióticos de rutina (azitromicina/ceftriaxona) en COVID-19 sin evidencia de sobreinfección bacteriana (la coinfección bacteriana inicial es <8%!).",
+      "Olvidar chequear interacciones del Ritonavir con Apixabán, Amiodarona o Estatinas (toxicidad hemorrágica/arrítmica/rabdomiólisis grave!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Influenza grave / VSR",
+      "Neumonía bacteriana adquirida en la comunidad",
+      "Tromboembolismo pulmonar agudo",
+      "Neumonía por Pneumocystis jirovecii (en inmunocomprometidos)"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cov_fever_cough_dyspnea_and_hypoxemia_spo2_lt_94",
+      "name": "Fiebre, tos seca/disnea progresiva y caída de saturación (SpO2 <94% o requerimiento de oxígeno suplementario) en días 5–12",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "840539006",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "cov_hyp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "WHO_BMJ_COVID19_Living",
+      "narrative_phrases_es": [
+        "covid 19 con disnea e hipoxemia spo2 menor 94 neumonia grave",
+        "neumonia grave por sars cov 2 con requerimiento de oxigeno",
+        "desaturacion en paciente con covid positivo"
+      ],
+      "clinical_pearl": "La 'hipoxemia silenciosa' (SpO2 <90% con poca disnea subjetiva) obliga a medir oximetría siempre!"
+    },
+    {
+      "id": "cov_bilateral_peripheral_ground_glass_infiltrates",
+      "name": "Infiltrados periféricos bilaterales en vidrio esmerilado / consolidación en Rx o TC de tórax",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002090",
+      "snomed_ct": "840539006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.2
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "cov_img",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "WHO_BMJ_COVID19_Living",
+      "narrative_phrases_es": [
+        "infiltrados bilaterales en vidrio esmerilado por covid 19",
+        "neumonia bilateral viral sars cov 2"
+      ],
+      "clinical_pearl": "Patrón radiológico típico de fase inflamatoria pulmonar."
+    },
+    {
+      "id": "cov_high_risk_elderly_immunocompromised_or_comorbid",
+      "name": "Paciente de alto riesgo de progresión (≥65 años, inmunocomprometido, obesidad, EPOC, ERC, cardiopatía)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "840539006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "independence_group": "cov_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "WHO_BMJ_COVID19_Living",
+      "narrative_phrases_es": [
+        "adulto mayor o inmunocomprometido con covid 19 positivo",
+        "factores de alto riesgo en covid 19"
+      ],
+      "clinical_pearl": "Define prioridad de antivirales tempranos (<5–7 d) o ingreso vigilado."
+    },
+    {
+      "id": "cov_marked_crp_ddimer_lymphopenia_or_rapid_o2_escalation",
+      "name": "Linfopenia, elevación marcada de PCR/ferritina/dímero-D o rápido escalado de requerimiento de O2 (CNAF/VNI)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001888",
+      "snomed_ct": "840539006",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "cov_infl",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "WHO_BMJ_COVID19_Living",
+      "narrative_phrases_es": [
+        "covid grave con pcr muy alta linfopenia y aumento de oxigeno",
+        "hiperinflamacion pulmonar por covid 19"
+      ],
+      "clinical_pearl": "Identifica candidatos a Baricitinib o Tocilizumab añadidos a Dexametasona."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "emergency": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "icu": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "outpatient": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 42.0,
+      "ward": 48.0,
+      "emergency": 48.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cov_sarscov2_rtpcr_or_antigen_positive",
+      "name": "RT-PCR o Test Rápido de Antígeno Nasofaríngeo Positivo para SARS-CoV-2",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma etiología por SARS-CoV-2 y activa decisiones de aislamiento y terapia antiviral/inmunomoduladora OMS.",
+      "expected_findings": "RT-PCR o antígeno positivo para SARS-CoV-2.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "94500-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "WHO_BMJ_COVID19_Living",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cov_pcr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WHO_COVID19_LIVING"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 1.0
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RT-PCR / Antígeno SARS-CoV-2 POSITIVO (COVID-19 confirmado)",
+          "phrases": [
+            "pcr positiva para sars cov 2 covid 19",
+            "antigeno covid positivo con neumonia"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "RT-PCR SARS-CoV-2 negativa",
+          "phrases": [
+            "pcr sars cov 2 negativa descarta covid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov_pulse_oximetry_chest_imaging_and_inflammatory_labs",
+      "name": "Oximetría de Pulso (umbral O2 -> Dexametasona!) + Imagen Torácica + Hemograma/PCR/Creatinina/Dímero-D",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Estratifica gravedad (hipoxemia define indicación de Dexametasona e inmunomodulación).",
+      "expected_findings": "SpO2 <94% + infiltrados bilaterales + linfopenia/PCR elevada.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "result_mode": "binary",
+      "loinc_code": "2708-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "WHO_BMJ_COVID19_Living",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cov_sev",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WHO_COVID19_LIVING"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "who_covid19_severity_criteria",
+      "name": "Criterios OMS de COVID-19 Grave / Crítico",
+      "source_guideline_ref": "WHO_COVID19_LIVING",
+      "criteria_type": "additive_score",
+      "summary": "SARS-CoV-2 confirmado + SpO2 <90–94%, FR >30 o signos de dificultad respiratoria grave.",
+      "items": [
+        {
+          "id": "cov_crit_test",
+          "label": "RT-PCR o antígeno positivo para SARS-CoV-2",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "cov_crit_hypox",
+          "label": "Hipoxemia (SpO2 <94% o necesidad de O2) o alto riesgo de progresión",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "COVID19_SEVERE_PNEUMONIA_CONFIRMED",
+          "label": "Criterios cumplidos para COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "COVID19_SEVERE_PNEUMONIA_SUSPECTED",
+          "label": "Sospecha parcial de COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "COVID19_SEVERE_PNEUMONIA_UNLIKELY",
+          "label": "Criterios no cumplidos para COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La mayoría son leves; en no vacunados/alto riesgo puede progresar al día 7–10 hacia neumonía hipoxémica, SDRA y trombosis.",
+    "expected_course_treated": "Dexametasona + Baricitinib/Tocilizumab reducen significativamente la mortalidad en pacientes hipoxémicos.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 2–5",
+        "expected_markers": "Estabilización de SpO2 y descenso de PCR/fiebre con Dexametasona (+ Baricitinib/Tocilizumab si escalada de O2).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Días 10–14",
+        "expected_markers": "Destete de oxígeno, suspensión de Dexametasona al alta o día 10 y vigilancia de secuelas post-COVID.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "SDRA y falla respiratoria hipoxémica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "SDRA y falla respiratoria hipoxémica"
+      },
+      {
+        "name": "Tromboembolismo pulmonar (TEP) y TVP",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Tromboembolismo pulmonar (TEP) y TVP"
+      },
+      {
+        "name": "Sobreinfección bacteriana/aspergilosis asociada a COVID (CAPA) en UCI",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Sobreinfección bacteriana/aspergilosis asociada a COVID (CAPA) en UCI"
+      }
+    ],
+    "prognosis": "Dexametasona + Baricitinib/Tocilizumab reducen significativamente la mortalidad en pacientes hipoxémicos.",
+    "escalation_or_hospitalization_criteria": [
+      "Oximetría seriada, evitar antibióticos innecesarios, vacunación de refuerzo tras recuperación."
+    ],
+    "follow_up_and_monitoring": "Oximetría seriada, evitar antibióticos innecesarios, vacunación de refuerzo tras recuperación."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cov_1l_dexa_remdesivir_baricitinib",
+      "scenario_label": "Terapia Estratificada OMS (Grave: Dexametasona + Remdesivir/Baricitinib; Ambulatorio Alto Riesgo: Antiviral)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con COVID-19 (Neumonía Grave y Alto Riesgo · Guía Viva OMS/BMJ)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cov_1l_dexamethasone_severe_hypoxemic",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Grave / Hipoxémico (requiere O2): Dexametasona 6 mg/d IV/VO x hasta 10 d + Remdesivir IV (o Baricitinib si deterioro rápido!) + HBPM",
+          "selection_criteria": "Indicación según guía WHO_COVID19_LIVING.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WHO_COVID19_LIVING",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Grave / Hipoxémico (requiere O2): Dexametasona 6 mg/d IV/VO x hasta 10 d + Remdesivir IV (o Baricitinib si deterioro rápido!) + HBPM"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dexametasona IV/VO (SOLO si requiere oxígeno!)",
+              "inn_en": "dexamethasone",
+              "drug_class": "Corticoide sistémico RECOVERY/OMS",
+              "rxcui": "3264",
+              "atc": [
+                "H02AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "6 mg IV o VO cada 24 h hasta 10 días (o hasta el alta; NO dar sin hipoxemia!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Hasta 10 días o alta"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar glucemia y delirium",
+                  "pregnancy_lactation": "Preferir Prednisolona/Hidrocortisona en embarazo si no se busca maduración pulmonar"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 / FiO2",
+                  "Glucemia",
+                  "Signos de sobreinfección"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "COVID-19 grave hipoxémico",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Remdesivir IV (antiviral temprano en hospitalizado/alto riesgo)",
+              "inn_en": "remdesivir",
+              "drug_class": "Antiviral análogo de nucleósido",
+              "rxcui": "2284718",
+              "atc": [
+                "J05AB16"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "200 mg IV día 1",
+                "maintenance_dose": "100 mg IV cada 24 h x 4 días (total 5 d en hospitalizados con O2 bajo flujo; 3 d en ambulatorio alto riesgo)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "3–5 días"
+                },
+                "adjustments": {
+                  "renal": "Aprobado incluso en ERC avanzada tras actualización FDA/OMS; vigilar TFG",
+                  "hepatic": "Suspender si ALT >10× LSN",
+                  "elderly_frail": "Vigilar bradicardia sinusal",
+                  "pregnancy_lactation": "Compatible en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ALT/AST",
+                  "FC (bradicardia)",
+                  "Creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "COVID-19 antiviral",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cov_2l_nirmatrelvir_ritonavir_outpatient_high_risk",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Ambulatorio Alto Riesgo (<5 días, SIN O2): Nirmatrelvir/Ritonavir (REVISAR INTERACCIONES CYP3A4 OBLIGATORIO!)",
+          "selection_criteria": "Indicación según guía WHO_COVID19_LIVING.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WHO_COVID19_LIVING",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Ambulatorio Alto Riesgo (<5 días, SIN O2): Nirmatrelvir/Ritonavir (REVISAR INTERACCIONES CYP3A4 OBLIGATORIO!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Nirmatrelvir / Ritonavir VO (Paxlovid — CYP3A4 EXTREMADAMENTE POTENTE!)",
+              "inn_en": "nirmatrelvir_ritonavir",
+              "drug_class": "Inhibidor de proteasa + potenciador CYP3A4",
+              "rxcui": "2587892",
+              "atc": [
+                "J05AE30"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "300/100 mg VO c/12 h x 5 días (reducir a 150/100 mg si TFG 30–59; CONTRAINDICADO si TFG <30 o fármacos CYP3A4 incompatibles!)",
+                "route": "oral",
+                "frequency_label": "Cada 12 h x 5 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 5,
+                  "label": "5 días"
+                },
+                "adjustments": {
+                  "renal": "150/100 mg si TFG 30–59; evitar si <30",
+                  "hepatic": "Evitar en Child C",
+                  "elderly_frail": "Revisar TODA la polifarmacia en Concomitant Pascal!",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Interacciones CYP3A4",
+                  "TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 600,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "COVID-19 ambulatorio alto riesgo",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_COV_PAXLOVID_RITONAVIR_CYP3A4_EXTREME_DDI_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "simvastatin",
+        "apixaban",
+        "rifampin",
+        "phenytoin",
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "C10AA01",
+        "B01AF",
+        "J04AB02",
+        "N03AB02"
+      ],
+      "message": "COVID-19 / Nirmatrelvir-Ritonavir (OMS): Ritonavir es un inhibidor CYP3A4/P-gp EXTREMO — CONTRAINDICADO con Amiodarona (arritmia fatal), Simvastatina (rabdomiólisis), Apixabán (hemorragia grave), Quetiapina (coma/QTc), Rifampicina y Fenitoína (anulan antiviral)! Usar Remdesivir IV 3 d como alternativa segura.",
+      "guideline_ref": "WHO_COVID19_LIVING",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WHO_COVID19_LIVING"
+    },
+    {
+      "type": "PMID",
+      "id": "32887691",
+      "note": "WHO_BMJ_COVID19_Living"
+    },
+    {
+      "type": "ICD11",
+      "id": "RA01.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "aa996899cb1a8a73",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

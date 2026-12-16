@@ -1,0 +1,683 @@
+{
+  "id": "tetanus_generalized",
+  "name_es": "Tétanos Generalizado (The Lancet 2026)",
+  "name_en": "Generalized Tetanus (The Lancet 2026)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1C13",
+      "title_es": "Tétanos (generalizado)",
+      "title_en": "Tetanus (generalized)",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1295492326"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A35"
+      ],
+      "snomed_ct": [
+        "76902006"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013742"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Tétanos generalizado",
+      "Trismo tetánico",
+      "Opistótonos",
+      "Risa sardónica"
+    ],
+    "synonyms_en": [
+      "Generalized tetanus",
+      "Lockjaw",
+      "Opisthotonus"
+    ],
+    "specialties": [
+      "Infectología",
+      "Terapia Intensiva",
+      "Medicina de Urgencias",
+      "Neurología"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Enfermedad neurotóxica grave causada por la tetanoespasmina de Clostridium tetani en heridas contaminadas en pacientes no vacunados o con refuerzo vencido (>10 años). Diagnóstico 100% CLÍNICO (nunca esperar cultivos!): trismo (mandíbula trabada), risa sardónica, rigidez de nuca/abdomen en tabla, opistótonos y espasmos reflejos dolorosos con conciencia CONSERVADA seguidos de tormenta disautonómica. Tratamiento UCI de 4 pilares: (1) Inmunoglobulina Antitetánica Humana (TIG) IM ANTES de desbridar la herida, (2) Metronidazol IV (preferido sobre Penicilina G!), (3) Benzodiacepinas dosis altas + Sulfato de Magnesio IV + vía aérea/traqueostomía precoz, y (4) vacunación completa (la enfermedad NO confiere inmunidad!).",
+    "fisiopatologia_esencial": "La tetanoespasmina viaja por transporte axonal retrógrado al SNC y escinde sinaptobrevina en interneuronas inhibitorias (GABA/glicina) -> desinhibición extrema de motoneuronas alfa y sistema simpático.",
+    "epidemiologia_clave": "Mortalidad 10–20% en UCI modernas y >50% sin ventilación mecánica; afecta sobre todo a adultos mayores sin refuerzo Td/Tdap en los últimos 10 años y zonas de baja cobertura.",
+    "factores_de_riesgo": [
+      "Ausencia de vacunación antitetánica o refuerzo >10 años",
+      "Herida punzante, contaminada con tierra, quemadura, úlcera crónica o fractura expuesta",
+      "Uso de drogas inyectables",
+      "Edad avanzada (caída de anticuerpos protectores)"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "El diagnóstico es CLÍNICO — la prueba de la espátula (mordida refleja de la espátula faríngea en vez de reflejo nauseoso) tiene sensibilidad 94% y especificidad 100%!",
+      "PREFERIR Metronidazol IV sobre Penicilina G (la penicilina es antagonista GABA y puede exacerbar los espasmos!).",
+      "Administrar TIG + Vacuna Tdap en sitios anatómicos DISTINTOS (la infección natural NO deja inmunidad -> debe completar esquema!)."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir trismo/rigidez con distonía aguda por metoclopramida/antipsicóticos, intoxicación por estricnina o meningitis (en tétanos la conciencia es inicialmente LÚCIDA!).",
+      "Desbridar la herida ANTES de inyectar la Inmunoglobulina Antitetánica (TIG) (liberación masiva de toxina no neutralizada!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Reacción distónica aguda por fármacos (revierte con biperideno/difenhidramina!)",
+      "Intoxicación por estricnina",
+      "Absceso periamigdalino / odontógeno (trismo localizado)",
+      "Síndrome neuroléptico maligno / hipocalcemia severa"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "tet_trismus_lockjaw_and_risus_sardonicus",
+      "name": "Trismo progresivo (incapacidad de abrir la boca) y risa sardónica (espasmo facial) con conciencia lúcida",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000211",
+      "snomed_ct": "76902006",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "tet_tri",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ergonul_Lancet_Tetanus_2026",
+      "narrative_phrases_es": [
+        "trismo mandibula trabada y risa sardonica tetanos",
+        "tetanos generalizado con trismo y conciencia lucida",
+        "rigidez mandibular y espasmos reflejos tetanos"
+      ],
+      "clinical_pearl": "Síntoma de presentación en >75% de los tétanos generalizados."
+    },
+    {
+      "id": "tet_reflex_generalized_spasms_opisthotonus_board_abdomen",
+      "name": "Espasmos musculares reflejos violentos (luz/ruido/tacto), opistótonos, rigidez nucal y abdomen en tabla",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002179",
+      "snomed_ct": "76902006",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "tet_spa",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ergonul_Lancet_Tetanus_2026",
+      "narrative_phrases_es": [
+        "opistotonos y espasmos musculares reflejos por luz o ruido tetanos",
+        "rigidez generalizada con abdomen en tabla tetanos"
+      ],
+      "clinical_pearl": "Los espasmos laríngeos pueden producir apnea súbita -> asegurar vía aérea precozmente en UCI!"
+    },
+    {
+      "id": "tet_contaminated_wound_and_unvaccinated_gt10y",
+      "name": "Herida contaminada/punzante/úlcera reciente (3–21 días) con vacunación ausente o refuerzo >10 años",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000211",
+      "snomed_ct": "76902006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "tet_wnd",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ergonul_Lancet_Tetanus_2026",
+      "narrative_phrases_es": [
+        "herida contaminada sin vacuna antitetanica y trismo",
+        "adulto mayor sin refuerzo tetanos con rigidez"
+      ],
+      "clinical_pearl": "Hasta en 20% de casos no se encuentra puerta de entrada evidente (microtrauma)."
+    },
+    {
+      "id": "tet_autonomic_storm_labile_bp_tachycardia_diaphoresis",
+      "name": "Inestabilidad autonómica (tormenta simpática): hipertensión extrema alternando con hipotensión, taquicardia >130, fiebre y diaforesis",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012332",
+      "snomed_ct": "76902006",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "tet_aut",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ergonul_Lancet_Tetanus_2026",
+      "narrative_phrases_es": [
+        "tormenta autonomica con taquicardia hipertension labil y espasmos tetanos",
+        "disautonomia severa por tetanos en uci"
+      ],
+      "clinical_pearl": "Principal causa de muerte en UCI ventiladas -> Sulfato de Magnesio IV continuo + labetalol/clonidina (evitar β-bloqueo puro por muerte súbita!)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Tétanos Generalizado (The Lancet 2026)."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 99.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "tet_trismus_lockjaw_and_risus_sardonicus",
+      "tet_reflex_generalized_spasms_opisthotonus_board_abdomen",
+      "tet_autonomic_storm_labile_bp_tachycardia_diaphoresis"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tet_stat_airway_dark_quiet_icu_tig_im_metronidazole_iv_high_dose_bzd_and_mgso4",
+      "label": "STAT Tétanos (Lancet 2026): UCI oscura/silenciosa + vía aérea precoz + TIG 500 UI IM (ANTES de desbridar!) + Metronidazol IV + Benzodiacepinas dosis altas + Sulfato de Magnesio IV + Tdap en otro sitio — Neutraliza la toxina libre antes de su fijación axonal irreversible y previene paro respiratorio por laringoespasmo y tormenta simpática.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "LANCET_TETANUS_2026"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "tet_clinical_diagnosis_and_spatula_test_exclude_dystonia_hypoca",
+      "name": "Diagnóstico Clínico + Prueba de la Espátula (mordida refleja) + Exclusión de Hipocalcemia/Distonía (Ca2+ iónico, CK, toxicología)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma diagnóstico clínico (sensibilidad 94%, especificidad 100%) y excluye hipocalcemia y distonía farmacológica.",
+      "expected_findings": "Prueba de la espátula positiva (espasmo maseterino reflejo), Ca2+ normal y ausencia de respuesta a anticolinérgicos.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 70.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "75325-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ergonul_Lancet_Tetanus_2026",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "tet_clin",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "LANCET_TETANUS_2026"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.95,
+        "high": 1.0
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Clínica clásica + prueba de la espátula positiva (Tétanos Generalizado confirmado)",
+          "phrases": [
+            "prueba de la espatula positiva confirma tetanos",
+            "diagnostico clinico confirmado de tetanos generalizado"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Calcio muy bajo o reversión inmediata con difenhidramina/biperideno (excluye tétanos)",
+          "phrases": [
+            "revierte con biperideno distonia descarta tetanos",
+            "hipocalcemia severa descarta tetanos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tet_ck_renal_abg_and_autonomic_icu_monitor",
+      "name": "CK Sérica (rabdomiólisis por espasmos), Creatinina, Gasometría y Monitorización Hemodinámica UCI",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detecta rabdomiólisis e insuficiencia respiratoria hipercápnica.",
+      "expected_findings": "CK elevada, acidosis respiratoria si fatiga/espasmo.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2157-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Ergonul_Lancet_Tetanus_2026",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "tet_ck",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "LANCET_TETANUS_2026"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "lancet_ablett_tetanus_criteria_2026",
+      "name": "Criterios Clínicos y Escala de Gravedad de Ablett (Tétanos)",
+      "source_guideline_ref": "LANCET_TETANUS_2026",
+      "criteria_type": "additive_score",
+      "summary": "Trismo + espasmos reflejos/opistótonos con conciencia conservada; Ablett III–IV exige UCI y ventilación.",
+      "items": [
+        {
+          "id": "tet_crit_trismus_spasms",
+          "label": "Trismo y rigidez/espasmos musculares reflejos con conciencia conservada",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "tet_crit_excl",
+          "label": "Exclusión de distonía aguda por fármacos, hipocalcemia y estricnina",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TETANUS_GENERALIZED_CONFIRMED",
+          "label": "Criterios cumplidos para Tétanos Generalizado (The Lancet 2026)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "TETANUS_GENERALIZED_SUSPECTED",
+          "label": "Sospecha parcial de Tétanos Generalizado (The Lancet 2026)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "TETANUS_GENERALIZED_UNLIKELY",
+          "label": "Criterios no cumplidos para Tétanos Generalizado (The Lancet 2026)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Los espasmos alcanzan su pico en 1–2 semanas y persisten 4–6 semanas hasta que brotan nuevas terminaciones nerviosas; mortal sin soporte ventilatorio.",
+    "expected_course_treated": "Recuperación neurológica completa en supervivientes (80–90% en UCI modernas) tras 4–6 semanas de soporte.",
+    "response_milestones": [
+      {
+        "timeframe": "Horas 0–24",
+        "expected_markers": "TIG administrada, herida desbridada, espasmos controlados con Benzodiacepinas + MgSO4 y vía aérea asegurada (traqueostomía temprana si ventilación prolongada).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 3–6",
+        "expected_markers": "Destete progresivo de sedación/ventilación, rehabilitación motora y completar 3 dosis de toxoide tetánico.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Tétanos Generalizado (The Lancet 2026)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Paro respiratorio por laringoespasmo o rigidez torácica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Paro respiratorio por laringoespasmo o rigidez torácica"
+      },
+      {
+        "name": "Tormenta autonómica con arritmias/paro cardíaco",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Tormenta autonómica con arritmias/paro cardíaco"
+      },
+      {
+        "name": "Rabdomiólisis, fracturas vertebrales por espasmos y neumonía asociada a ventilador",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Rabdomiólisis, fracturas vertebrales por espasmos y neumonía asociada a ventilador"
+      }
+    ],
+    "prognosis": "Recuperación neurológica completa en supervivientes (80–90% en UCI modernas) tras 4–6 semanas de soporte.",
+    "escalation_or_hospitalization_criteria": [
+      "Completar serie completa de vacunación antitetánica (0, 1 y 6 meses) y fisioterapia."
+    ],
+    "follow_up_and_monitoring": "Completar serie completa de vacunación antitetánica (0, 1 y 6 meses) y fisioterapia."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "tet_1l_tig_metronidazole_bzd_mgso4",
+      "scenario_label": "TIG + Metronidazol IV + Control Espasmos/Disautonomía (Lancet 2026)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Tétanos Generalizado (The Lancet 2026)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "tet_1l_tig_metronidazole_diazepam",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Universal: Inmunoglobulina Antitetánica Humana (TIG 500 UI IM) + Metronidazol 500 mg IV c/6–8 h x 7–10 d + Diazepam/Midazolam IV",
+          "selection_criteria": "Indicación según guía LANCET_TETANUS_2026.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "LANCET_TETANUS_2026",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Universal: Inmunoglobulina Antitetánica Humana (TIG 500 UI IM) + Metronidazol 500 mg IV c/6–8 h x 7–10 d + Diazepam/Midazolam IV"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Inmunoglobulina Antitetánica Humana (TIG)",
+              "inn_en": "tetanus_immune_globulin",
+              "drug_class": "Inmunoglobulina hiperinmune neutralizante",
+              "rxcui": "10396",
+              "atc": [
+                "J06BB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500 UI IM dosis única STAT (ANTES de desbridar la herida!)",
+                "maintenance_dose": "Dosis única (3.000–6.000 UI históricamente; 500 UI igual de eficaz según OMS/CDC)",
+                "route": "im",
+                "frequency_label": "Dosis única STAT",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Segura y obligatoria en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control de espasmos",
+                  "Administrar vacuna Tdap en extremidad contralateral"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 500,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Neutralización toxina tetánica",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV (1L erradicación C. tetani)",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol antianaerobio",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500 mg IV STAT",
+                "maintenance_dose": "500 mg IV cada 6–8 h x 7–10 días (preferido sobre Penicilina G porque no antagoniza GABA!)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 10,
+                  "label": "7–10 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Reducir 50% en cirrosis Child C",
+                  "elderly_frail": "Vigilar SNC",
+                  "pregnancy_lactation": "Emergencia vital"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Desbridamiento herida"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Erradicación C. tetani",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "tet_2l_mgso4_autonomic_and_bzd",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Control de Espasmos y Tormenta Simpática en UCI: Sulfato de Magnesio IV (carga 40 mg/kg -> 2 g/h) + Benzodiacepina IV continua",
+          "selection_criteria": "Indicación según guía LANCET_TETANUS_2026.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "LANCET_TETANUS_2026",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Control de Espasmos y Tormenta Simpática en UCI: Sulfato de Magnesio IV (carga 40 mg/kg -> 2 g/h) + Benzodiacepina IV continua"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Sulfato de Magnesio IV (control espasmos y disautonomía)",
+              "inn_en": "magnesium_sulfate",
+              "drug_class": "Antagonista cálcico / bloqueador catecolaminérgico",
+              "rxcui": "6585",
+              "atc": [
+                "B05XA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "40 mg/kg IV en 30 min",
+                "maintenance_dose": "Infusión 1–2 g/h titulada a mantener reflejo rotuliano o Mg 2–4 mmol/L (reduce necesidad de bloqueadores neuromusculares!)",
+                "route": "iv",
+                "frequency_label": "Infusión continua UCI",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 21,
+                  "label": "Durante fase de espasmos/disautonomía"
+                },
+                "adjustments": {
+                  "renal": "Reducir/evitar si TFG <30 (riesgo toxicidad Mg!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar Mg sérico y Ca2+",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Magnesio sérico",
+                  "Frecuencia respiratoria/ventilador",
+                  "TA/FC"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 24000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Tétanos disautonomía UCI",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TET_PENICILLIN_GABA_ANTAGONISM_AND_PROPRANOLOL_SUDDEN_DEATH_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "fentanyl",
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "J01CE",
+        "C07AA05",
+        "N05A"
+      ],
+      "message": "Tétanos (Lancet 2026): Evitar Penicilina G si hay Metronidazol (antagoniza GABA y agrava espasmos); evitar β-bloqueantes no selectivos aislados como propranolol en tormenta autonómica (riesgo de paro cardíaco súbito -> preferir MgSO4 + Labetalol/Clonidina); evitar antipsicóticos (empeoran rigidez/distonía y bajan umbral convulsivo).",
+      "guideline_ref": "LANCET_TETANUS_2026",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "LANCET_TETANUS_2026"
+    },
+    {
+      "type": "PMID",
+      "id": "41544646",
+      "note": "Ergonul_Lancet_Tetanus_2026"
+    },
+    {
+      "type": "ICD11",
+      "id": "1C13"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "21e190b25194b215",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

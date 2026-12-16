@@ -2915,4 +2915,53 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.equal(malrRow?.decision, "RULED_IN_TREAT");
     assert.ok(malrRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_MALR_CEFTRIAXONE_NEONATE_AND_ANTIEMETICS_MASKING_CONTRAINDICATED"));
   });
+
+  it("A97: Ola 5B Infecto + Nefro-Uro>=30% + Cap.17 Salud Sexual — >=190 L4, Cap.17 live, ED IIEF-5 9, Priapism pH 7.10 & Crypto AMBITION Zero-Code E2E", () => {
+    assert.ok(Object.keys(DS).length >= 190);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["17"], "Chapter 17 Sexual Health shard must be live");
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("nefro_urologia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+
+    const pEd = parseClinicalNarrative(
+      "Varon de 58 anos con dificultad persistente para lograr o mantener ereccion disfuncion erectil, perdida de erecciones matutinas disfuncion erectil organica y IIEF-5 de 9; toma claritromicina y paroxetina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pEd.concept_tests.iief5_shim_erectile_score, 9);
+    const exEd = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: pEd.concept_findings,
+      conceptTests: pEd.concept_tests,
+      baselineDrugIds: pEd.baseline_drug_ids,
+    });
+    const edRow = exEd.active_hypotheses.find((h) => h.disease_id === "erectile_dysfunction");
+    assert.equal(edRow?.decision, "RULED_IN_TREAT");
+    assert.ok(edRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_ED_NITRATES_CYP3A4_INH_AND_SSRI_MRA_IATROGENIC_CONTRAINDICATED"));
+
+    const pPriap = parseClinicalNarrative(
+      "Varon de 36 anos con ereccion dolorosa rigida mayor 4 horas priapismo isquemico, sangre oscura hipoxica en aspiracion cavernosa priapismo isquemico y pH cavernoso de 7.10; toma quetiapina.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pPriap.concept_tests.cavernosal_blood_gas_ph_priapism, 7.1);
+    const exPriap = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pPriap.concept_findings,
+      conceptTests: pPriap.concept_tests,
+      baselineDrugIds: pPriap.baseline_drug_ids,
+    });
+    const priapRow = exPriap.active_hypotheses.find((h) => h.disease_id === "priapism_ischemic");
+    assert.equal(priapRow?.decision, "RULED_IN_TREAT");
+    assert.ok(exPriap.mandatory_stat_actions.some((s) => s.id === "priap_stat_dorsal_penile_block_cavernosal_abg_aspiration_and_phenylephrine_200mcg_q5m"));
+
+    const pCryp = parseClinicalNarrative(
+      "Paciente con vih cd4 menor 100 con cefalea subaguda progresiva criptococo, cefalea con papiledema diplopia y presion apertura alta criptococo y crag en lcr positivo meningitis criptococica; toma rifampicina.",
+      DEFAULT_CUBE_V2,
+    );
+    const exCryp = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: pCryp.concept_findings,
+      conceptTests: pCryp.concept_tests,
+      baselineDrugIds: pCryp.baseline_drug_ids,
+    });
+    const crypRow = exCryp.active_hypotheses.find((h) => h.disease_id === "cryptococcal_meningitis");
+    assert.equal(crypRow?.decision, "RULED_IN_TREAT");
+    assert.ok(crypRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_CRYP_RIFAMPIN_AMIODARONE_NSAIDS_QT_NEPHROTOX_CONTRAINDICATED"));
+  });
 });

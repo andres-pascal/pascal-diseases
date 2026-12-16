@@ -1,0 +1,685 @@
+{
+  "id": "catheter_related_bloodstream_infection",
+  "name_es": "Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)",
+  "name_en": "Catheter-Related Bloodstream Infection (CRBSI · IDSA)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1G40",
+      "title_es": "Sepsis sin choque séptico (Bacteriemia relacionada a catéter)",
+      "title_en": "Sepsis without septic shock (CRBSI)",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1128588287"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T80.211"
+      ],
+      "snomed_ct": [
+        "428913007"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D016470"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Bacteriemia relacionada a catéter",
+      "BRC",
+      "CLABSI",
+      "Infección de catéter venoso central"
+    ],
+    "synonyms_en": [
+      "Catheter-related bloodstream infection",
+      "CRBSI",
+      "CLABSI"
+    ],
+    "specialties": [
+      "Infectología",
+      "Terapia Intensiva",
+      "Medicina Interna",
+      "Nefrología"
+    ],
+    "organ_systems": [
+      "hematologic",
+      "cardiovascular"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Bacteriemia o fungemia nosocomial originada en un catéter intravascular (CVC, PICC, port-a-cath, catéter de hemodiálisis). Diagnóstico de certeza (IDSA): hemocultivos pareados (periférico + catéter) con tiempo diferencial de positividad (DTP) ≥2 horas (el del catéter positiviza ≥2 h antes!) o cultivo de punta ≥15 UFC (Maki) con mismo microorganismo. Manejo: cobertura empírica IV inmediata (Vancomicina + antipseudomónico si UCI/neutropenia/femoral) + RETIRO OBLIGATORIO del catéter ante sepsis grave, infección del túnel, S. aureus, P. aeruginosa, Candida o bacteriemia persistente >72 h!",
+    "fisiopatologia_esencial": "Colonización extraluminal (piel -> punta en catéteres <14 d) o intraluminal (conexiones/hubs en catéteres de larga duración) con formación de biopelícula resistente a antibióticos.",
+    "epidemiologia_clave": "Principal causa prevenible de bacteriemia nosocomial en UCI; mortalidad atribuible 12–25%; los gérmenes más frecuentes son estafilococos coagulasa negativos, S. aureus, Enterococcus, Gram-negativos y Candida.",
+    "factores_de_riesgo": [
+      "Catéter venoso central femoral o yugular prolongado",
+      "Catéter de hemodiálisis o nutrición parenteral total",
+      "Neutropenia / quimioterapia",
+      "Manipulación frecuente sin protocolo de antisepsia con clorhexidina"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "Tomar SIEMPRE un par de hemocultivos simultáneos (1 por vena periférica + 1 por el catéter con igual volumen!) ANTES de iniciar antibióticos -> DTP ≥2 h confirma BRC!",
+      "RETIRO INMEDIATO OBLIGATORIO del CVC en: shock séptico, tromboflebitis supurativa, endocarditis, infección del túnel/bolsillo, S. aureus, P. aeruginosa, hongos/Candida o bacteriemia >72 h!",
+      "Si es catéter femoral en UCI o neutropénico/shock -> añadir cobertura antipseudomónica (Cefepime/Meropenem) ± equinocandina si alto riesgo de Candida."
+    ],
+    "trampas_diagnosticas": [
+      "Enviar la punta del catéter a cultivo sin hemocultivos pareados ni sospecha clínica de infección.",
+      "Intentar 'terapia de sellado' conservando un catéter infectado por S. aureus o Candida (altísimo fracaso y mortalidad!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Bacteriemia secundaria a otro foco (neumonía, ITU, abdomen)",
+      "Contaminación de hemocultivo único por S. epidermidis",
+      "Tromboflebitis séptica venosa central",
+      "Endocarditis infecciosa"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "crbsi_fever_chills_with_indwelling_cvc_no_other_source",
+      "name": "Fiebre con escalofríos o hipotensión en paciente con catéter venoso central / hemodiálisis sin otro foco evidente",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "428913007",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "crb_fev",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mermel_CID_CRBSI_2009",
+      "narrative_phrases_es": [
+        "fiebre con escalofrios en portador de cateter venoso central brc",
+        "bacteriemia relacionada a cateter venoso central",
+        "sepsis por cateter de hemodialisis o port a cath"
+      ],
+      "clinical_pearl": "La fiebre inmediatamente tras manipular o dializar por el catéter es altamente sugestiva."
+    },
+    {
+      "id": "crbsi_exit_site_erythema_purulence_or_tunnel_tenderness",
+      "name": "Eritema, induración, dolor o secreción purulenta en el sitio de inserción o túnel subcutáneo del catéter",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0010783",
+      "snomed_ct": "428913007",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "independence_group": "crb_site",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mermel_CID_CRBSI_2009",
+      "narrative_phrases_es": [
+        "pus y eritema en sitio de insercion de cateter venoso central",
+        "infeccion del tunel de cateter central con fiebre"
+      ],
+      "clinical_pearl": "La ausencia de inflamación local NO descarta BRC (ocurre en >70%), pero su presencia obliga a retiro inmediato!"
+    },
+    {
+      "id": "crbsi_sepsis_hypotension_or_fever_during_infusion_dialysis",
+      "name": "Shock séptico, hipotensión o tiritona brusca al iniciar infusión o sesión de hemodiálisis",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100806",
+      "snomed_ct": "428913007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "crb_shk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mermel_CID_CRBSI_2009",
+      "narrative_phrases_es": [
+        "escalofrios e hipotension al conectar hemodialisis cateter infectado",
+        "shock septico asociado a cateter central"
+      ],
+      "clinical_pearl": "Exige retiro inmediato del catéter + antibióticos IV en la 1.ª hora."
+    },
+    {
+      "id": "crbsi_femoral_cvc_tpn_or_prolonged_dwell_time",
+      "name": "Catéter femoral, nutrición parenteral, neutropenia o permanencia prolongada >7–14 días",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "428913007",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "crb_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mermel_CID_CRBSI_2009",
+      "narrative_phrases_es": [
+        "cateter femoral prolongado o nutricion parenteral con fiebre",
+        "neutropenico con cateter central febril"
+      ],
+      "clinical_pearl": "Orienta la cobertura empírica ampliada a Gram-negativos / Pseudomonas y Candida."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.2,
+      "icu": 2.8,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "crbsi_fever_chills_with_indwelling_cvc_no_other_source",
+      "crbsi_exit_site_erythema_purulence_or_tunnel_tenderness",
+      "crbsi_sepsis_hypotension_or_fever_during_infusion_dialysis"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "crbsi_stat_paired_blood_cultures_dtp_iv_vancomycin_gramneg_and_remove_cvc_if_septic_or_saureus",
+      "label": "STAT BRC (IDSA): hemocultivos pareados simultáneos (periférico + CVC para DTP ≥2 h) + Vancomicina + antipseudomónico IV + RETIRO de CVC si shock/túnel/S. aureus/Pseudomonas/Candida — El control del foco (retiro del catéter colonizado) junto a antibióticos precoces evita shock séptico refractario y endocarditis.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "IDSA_CRBSI_2009"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "crbsi_paired_blood_cultures_dtp_ge_2h_or_tip_maki_ge_15cfu",
+      "name": "Hemocultivos Pareados (Periférico + Catéter) con Tiempo Diferencial de Positividad (DTP) ≥2 horas o Cultivo de Punta de Catéter ≥15 UFC (Maki) con mismo germen",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro IDSA para confirmar que el catéter es la fuente de la bacteriemia.",
+      "expected_findings": "El hemocultivo del catéter positiviza ≥2 h antes que el periférico (o punta ≥15 UFC) con el mismo patógeno.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mermel_CID_CRBSI_2009",
+      "turnaround_hours": 18.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "crb_dtp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CRBSI_2009"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.85,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Hemocultivos pareados DTP ≥2 h / punta ≥15 UFC confirman BRC",
+          "phrases": [
+            "tiempo diferencial positividad mayor 2 horas confirma brc",
+            "cultivo de punta de cateter y hemocultivo positivos brc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Hemocultivos negativos (excluye BRC)",
+          "phrases": [
+            "hemocultivos pareados negativos descarta brc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crbsi_repeat_clearance_bc_72h_and_echo_if_persistent",
+      "name": "Hemocultivos de Aclaramiento a las 48–72 h (+ ETE/Eco Doppler venoso si bacteriemia persistente o S. aureus)",
+      "category": "microbiology",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Detecta tromboflebitis séptica o endocarditis que obligan a prolongar tratamiento a 4–6 semanas.",
+      "expected_findings": "Hemocultivos de control negativos confirman aclaramiento.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Mermel_CID_CRBSI_2009",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "ward"
+      ],
+      "independence_group": "crb_clr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CRBSI_2009"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_crbsi_criteria_2009",
+      "name": "Criterios Diagnósticos IDSA de Bacteriemia Relacionada a Catéter",
+      "source_guideline_ref": "IDSA_CRBSI_2009",
+      "criteria_type": "additive_score",
+      "summary": "Aislamiento del mismo patógeno en sangre periférica y catéter con DTP ≥2 h o punta ≥15 UFC sin otro foco.",
+      "items": [
+        {
+          "id": "crb_crit_dtp",
+          "label": "DTP ≥2 h en hemocultivos pareados o punta ≥15 UFC con mismo microorganismo",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "crb_crit_no_other",
+          "label": "Sin otra fuente infecciosa primaria evidente",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CATHETER_RELATED_BLOODSTREAM_INFECTION_CONFIRMED",
+          "label": "Criterios cumplidos para Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "CATHETER_RELATED_BLOODSTREAM_INFECTION_SUSPECTED",
+          "label": "Sospecha parcial de Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "CATHETER_RELATED_BLOODSTREAM_INFECTION_UNLIKELY",
+          "label": "Criterios no cumplidos para Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin retiro del catéter y antibióticos, progresa a shock séptico, tromboflebitis supurativa y endocarditis.",
+    "expected_course_treated": "Curación >85% con retiro temprano de CVC y desescalada dirigida.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 h",
+        "expected_markers": "Apirexia, desescalada según antibiograma y hemocultivos de control negativos.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Días 7–14 (o 4–6 sem si complicada)",
+        "expected_markers": "Curación completa tras retiro de catéter (5–7 d CoNS; 7–14 d Gram-negativos; ≥14 d S. aureus/Candida).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Tromboflebitis séptica de vena cava/yugular/subclavia",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Tromboflebitis séptica de vena cava/yugular/subclavia"
+      },
+      {
+        "name": "Endocarditis infecciosa y osteomielitis metastásica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Endocarditis infecciosa y osteomielitis metastásica"
+      },
+      {
+        "name": "Nefrotoxicidad por Vancomicina",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Nefrotoxicidad por Vancomicina"
+      }
+    ],
+    "prognosis": "Curación >85% con retiro temprano de CVC y desescalada dirigida.",
+    "escalation_or_hospitalization_criteria": [
+      "Retirar CVC innecesarios diariamente, seguimiento de cultivos 72 h y vigilar función renal/AUC Vancomicina."
+    ],
+    "follow_up_and_monitoring": "Retirar CVC innecesarios diariamente, seguimiento de cultivos 72 h y vigilar función renal/AUC Vancomicina."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "crbsi_1l_empiric_vanc_gramneg",
+      "scenario_label": "Empírico Amplio (Vancomicina + Antipseudomónico) + Retiro de CVC (IDSA)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Bacteriemia Relacionada a Catéter Venoso Central (BRC · IDSA)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "crbsi_1l_vancomycin_meropenem_or_cefepime",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Empírico UCI/Shock/Neutropenia: Vancomicina IV (AUC/MIC 400–600) + Meropenem (o Cefepime) IV + Retiro de CVC",
+          "selection_criteria": "Indicación según guía IDSA_CRBSI_2009.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CRBSI_2009",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Empírico UCI/Shock/Neutropenia: Vancomicina IV (AUC/MIC 400–600) + Meropenem (o Cefepime) IV + Retiro de CVC"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina IV (cobertura Gram-positivos / SARM)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido IV",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV dosis carga (máx 3 g)",
+                "maintenance_dose": "15–20 mg/kg IV c/8–12 h guiada por AUC/MIC 400–600 (desescalar a Cefazolina si SAMS!)",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 d según patógeno tras retiro CVC"
+                },
+                "adjustments": {
+                  "renal": "Ajuste estricto por TFG y AUC",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Alto riesgo nefrotoxicidad con AINEs/Pip-Tazo",
+                  "pregnancy_lactation": "Monitorizar niveles"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "AUC/MIC Vancomicina",
+                  "Creatinina diaria",
+                  "Hemocultivos 48 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "BRC cobertura Gram+",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Meropenem IV (o Cefepime, cobertura Gram-negativos/Pseudomonas)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 h (desescalar según antibiograma)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Compatible en sepsis"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "Hemocultivos pareados"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "BRC cobertura Gram-",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "crbsi_2l_daptomycin_vanc_intolerance",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2L (Alergia/nefrotoxicidad por Vancomicina o MIC ≥2): Daptomicina 6–10 mg/kg/d IV + Antipseudomónico",
+          "selection_criteria": "Indicación según guía IDSA_CRBSI_2009.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CRBSI_2009",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "2L (Alergia/nefrotoxicidad por Vancomicina o MIC ≥2): Daptomicina 6–10 mg/kg/d IV + Antipseudomónico"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Daptomicina IV",
+              "inn_en": "daptomycin",
+              "drug_class": "Lipopéptido anti-SARM",
+              "rxcui": "329206",
+              "atc": [
+                "J01XX09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "8–10 mg/kg IV c/24 h (excelente actividad en biopelícula; suspender estatinas!)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "14 días"
+                },
+                "adjustments": {
+                  "renal": "Cada 48 h si TFG <30",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar CK semanal",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CK semanal",
+                  "Hemocultivos 48 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 650,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "BRC SARM alternativa",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CRBSI_MEROPENEM_VALPROATE_AND_VANC_NSAIDS_AKI_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate",
+        "ibuprofen",
+        "simvastatin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01",
+        "M01A",
+        "C10AA"
+      ],
+      "message": "BRC (IDSA): Meropenem + Valproato está CONTRAINDICADO (desplome niveles anticonvulsivos -> estatus epiléptico!); AINEs + Vancomicina disparan LRA severa; suspender estatinas si se usa Daptomicina.",
+      "guideline_ref": "IDSA_CRBSI_2009",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_CRBSI_2009"
+    },
+    {
+      "type": "PMID",
+      "id": "19489710",
+      "note": "Mermel_CID_CRBSI_2009"
+    },
+    {
+      "type": "ICD11",
+      "id": "1G40"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "46ae9aaf377291d3",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

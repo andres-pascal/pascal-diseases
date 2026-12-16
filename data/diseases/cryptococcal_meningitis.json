@@ -1,0 +1,686 @@
+{
+  "id": "cryptococcal_meningitis",
+  "name_es": "Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)",
+  "name_en": "Cryptococcal Meningitis (WHO 2022 · AMBITION Trial)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F27.10",
+      "title_es": "Meningitis por Cryptococcus neoformans",
+      "title_en": "Meningitis due to Cryptococcus neoformans",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1733944120"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B45.1"
+      ],
+      "snomed_ct": [
+        "14232007"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D016919"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Meningitis criptocócica",
+      "Criptococosis meníngea",
+      "Neurocriptococosis"
+    ],
+    "synonyms_en": [
+      "Cryptococcal meningitis",
+      "CNS cryptococcosis"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neurología",
+      "Medicina Interna",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "neurologic"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Meningitis fúngica oportunista subaguda potencialmente mortal por Cryptococcus neoformans en VIH avanzado (CD4 <100/µL) o trasplantados. Presentación: cefalea progresiva intensa por hipertensión intracraneal (presión de apertura LCR >25 cmH2O!), diplopía (VI par), visión borrosa y alteración del sensorio (a menudo SIN rigidez nucal clásica!). Inducción 1L OMS 2022 / AMBITION: dosis única de Anfotericina B liposomal 10 mg/kg IV + Flucitosina + Fluconazol x 14 d + punciones lumbares evacuadoras repetidas + DIFERIR inicio de TAR 4–6 semanas (previene IRIS letal!).",
+    "fisiopatologia_esencial": "Inhalación de esporas -> diseminación hematógena al SNC -> obstrucción de granulaciones aracnoideas por cápsula polisacárida del hongo -> hipertensión intracraneal comunicante extrema sin gran pleocitosis.",
+    "epidemiologia_clave": "Responsable del ~15–20% de muertes relacionadas con SIDA a nivel mundial; el régimen AMBITION (1 dosis AmB liposomal 10 mg/kg) redujo nefrotoxicidad/anemia manteniendo igual eficacia.",
+    "factores_de_riesgo": [
+      "VIH avanzado con CD4 <100/µL",
+      "Trasplante de órgano sólido",
+      "Corticoides prolongados / inmunosupresión celular",
+      "Cirrosis avanzada"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "MEDIR SIEMPRE la presión de apertura en la punción lumbar! Si ≥25 cmH2O y síntomas -> drenar LCR hasta reducir 50% o <20 cmH2O (NO usar dexametasona ni acetazolamida de rutina -> aumentan mortalidad!).",
+      "DIFERIR el inicio del tratamiento antirretroviral (TAR) 4–6 semanas en VIH naive (iniciar precozmente dispara IRIS neurológico mortal!).",
+      "El antígeno criptocócico (CrAg LFA) en LCR y suero tiene sensibilidad y especificidad >98% en 10 minutos!"
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en un LCR con celularidad baja/normal para descartar criptococo (en CD4 <50 la pleocitosis puede ser mínima!).",
+      "Administrar Dexametasona adyuvante (ensayo CryptoDex demostró mayor mortalidad y discapacidad!) o iniciar TAR en la primera semana."
+    ],
+    "diagnosticos_diferenciales": [
+      "Meningitis tuberculosa",
+      "Toxoplasmosis cerebral",
+      "Linfoma primario del SNC",
+      "Meningitis bacteriana / neurosífilis"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cryp_hiv_cd4_lt_100_subacute_progressive_headache",
+      "name": "VIH con CD4 <100/µL (o trasplante) y cefalea subaguda intensa progresiva (1–2 semanas) con fiebre leve",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "14232007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "cr_hd",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jarvis_NEJM_AMBITION_2022",
+      "narrative_phrases_es": [
+        "vih cd4 menor 100 con cefalea subaguda progresiva criptococo",
+        "meningitis criptococica en paciente vih",
+        "neurocriptococosis cefalea intensa"
+      ],
+      "clinical_pearl": "Ausencia de rigidez nucal es común en criptococosis (~50%) -> no descartar sin CrAg!"
+    },
+    {
+      "id": "cryp_raised_icp_diplopia_vision_loss_papilledema",
+      "name": "Signos de hipertensión intracraneal: diplopía (parálisis VI par), pérdida visual, papiledema o vómitos",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001085",
+      "snomed_ct": "14232007",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "cr_icp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jarvis_NEJM_AMBITION_2022",
+      "narrative_phrases_es": [
+        "cefalea con papiledema diplopia y presion apertura alta criptococo",
+        "hipertension intracraneal por meningitis criptococica"
+      ],
+      "clinical_pearl": "La HIC no drenada es la causa principal de ceguera y muerte temprana."
+    },
+    {
+      "id": "cryp_altered_mental_status_seizures_or_lethargy",
+      "name": "Alteración del estado mental, letargia, confusión o crisis convulsivas",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "14232007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.2
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "cr_ams",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jarvis_NEJM_AMBITION_2022",
+      "narrative_phrases_es": [
+        "paciente vih con confusion letargia y cefalea criptococo",
+        "alteracion del sensorio en neurocriptococosis"
+      ],
+      "clinical_pearl": "Predictor independiente más fuerte de mortalidad -> manejo agresivo de presión intracraneal."
+    },
+    {
+      "id": "cryp_positive_serum_crag_or_umbilicated_skin_papules",
+      "name": "Tamizaje CrAg sérico positivo o pápulas cutáneas umbilicadas (tipo molusco contagioso diseminado)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000988",
+      "snomed_ct": "14232007",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "cr_skin",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jarvis_NEJM_AMBITION_2022",
+      "narrative_phrases_es": [
+        "crag serico positivo en vih con cefalea",
+        "papulas umbilicadas diseminadas y meningitis criptococica"
+      ],
+      "clinical_pearl": "Todo paciente VIH con CrAg sérico positivo debe someterse a PL para descartar meningitis!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.2,
+      "icu": 2.8,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "cryp_hiv_cd4_lt_100_subacute_progressive_headache",
+      "cryp_raised_icp_diplopia_vision_loss_papilledema",
+      "cryp_altered_mental_status_seizures_or_lethargy"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cryp_stat_lp_opening_pressure_crag_ambition_regimen_and_defer_art_4_to_6w",
+      "label": "STAT Meningitis Criptocócica (OMS 2022): PL con medición de presión de apertura + drenaje si ≥25 cmH2O + CrAg LCR + AmB Liposomal 10 mg/kg dosis única + Flucitosina + Fluconazol (DIFERIR TAR 4–6 sem!) — El control agresivo de la HIC y el régimen AMBITION reducen drásticamente mortalidad y toxicidad; diferir TAR evita IRIS mortal.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "WHO_CRYPTO_2022"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cryp_csf_crag_lfa_and_opening_pressure_culture",
+      "name": "LCR: Antígeno Criptocócico (CrAg LFA) + Presión de Apertura (>25 cmH2O) + Cultivo Fúngico / Tinta China",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro de altísima sensibilidad/especificidad (>98%) y guía terapéutica de HIC.",
+      "expected_findings": "CrAg LCR positivo, presión de apertura elevada (>25 cmH2O) y cultivo positivo para Cryptococcus.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "binary",
+      "loinc_code": "13965-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jarvis_NEJM_AMBITION_2022",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "cr_csf",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WHO_CRYPTO_2022"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.97,
+        "high": 0.999
+      },
+      "specificity": {
+        "low": 0.97,
+        "high": 0.999
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "CrAg en LCR POSITIVO + presión de apertura elevada (Meningitis Criptocócica confirmada)",
+          "phrases": [
+            "crag en lcr positivo meningitis criptococica",
+            "tinta china y antigeno criptococico positivo en lcr"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "CrAg en LCR negativo (excluye meningitis criptocócica)",
+          "phrases": [
+            "crag lcr negativo descarta criptococo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryp_head_ct_or_mri_before_lp_if_focal_and_electrolytes",
+      "name": "TC/RM Cerebral (previa a PL si focalidad/convulsión) + K+, Mg2+, Creatinina y Hemograma Basales",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluye lesión ocupante (toxoplasmosis/linfoma) antes de PL y monitoriza seguridad de AmB/Flucitosina.",
+      "expected_findings": "Ausencia de efecto de masa; K+/Mg2+/Hb basales.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "24725-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jarvis_NEJM_AMBITION_2022",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "cr_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WHO_CRYPTO_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "who_ambition_crypto_criteria_2022",
+      "name": "Criterios OMS 2022 de Meningitis Criptocócica",
+      "source_guideline_ref": "WHO_CRYPTO_2022",
+      "criteria_type": "additive_score",
+      "summary": "Confirmación por CrAg/cultivo en LCR + manejo activo de presión de apertura + inducción AMBITION + diferimiento TAR.",
+      "items": [
+        {
+          "id": "cr_crit_crag",
+          "label": "CrAg LFA o cultivo positivo para Cryptococcus en LCR",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "cr_crit_icp",
+          "label": "Medición de presión de apertura LCR y manejo de HIC",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CRYPTOCOCCAL_MENINGITIS_CONFIRMED",
+          "label": "Criterios cumplidos para Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "CRYPTOCOCCAL_MENINGITIS_SUSPECTED",
+          "label": "Sospecha parcial de Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "CRYPTOCOCCAL_MENINGITIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "100% mortal sin antifúngicos; alta mortalidad precoz si no se drena la HIC.",
+    "expected_course_treated": "Mortalidad a 10 semanas ~24% con régimen AMBITION y soporte adecuado (vs >50% con fluconazol solo).",
+    "response_milestones": [
+      {
+        "timeframe": "Semanas 1–2 (Inducción AMBITION)",
+        "expected_markers": "Alivio de cefalea con PL evacuadoras, estabilidad renal/K+ y esterilización del LCR.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 4–6 y Consolidación (8 sem)",
+        "expected_markers": "Iniciar TAR a las 4–6 semanas con LCR estéril + Fluconazol 800 mg/d (8 sem) -> mantenimiento 200 mg/d hasta CD4 >100–200.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Hipertensión intracraneal refractaria con ceguera o herniación",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hipertensión intracraneal refractaria con ceguera o herniación"
+      },
+      {
+        "name": "Síndrome inflamatorio de reconstitución inmune (IRIS) letal si TAR precoz",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome inflamatorio de reconstitución inmune (IRIS) letal si TAR precoz"
+      },
+      {
+        "name": "Hipopotasemia, hipomagnesemia, nefrotoxicidad (AmB) y citopenias (Flucitosina)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hipopotasemia, hipomagnesemia, nefrotoxicidad (AmB) y citopenias (Flucitosina)"
+      }
+    ],
+    "prognosis": "Mortalidad a 10 semanas ~24% con régimen AMBITION y soporte adecuado (vs >50% con fluconazol solo).",
+    "escalation_or_hospitalization_criteria": [
+      "PL terapéuticas diarias si presión >25 cmH2O, monitorizar K+/Mg2+/Cr/CBC, consolidación 8 semanas y mantenimiento con Fluconazol."
+    ],
+    "follow_up_and_monitoring": "PL terapéuticas diarias si presión >25 cmH2O, monitorizar K+/Mg2+/Cr/CBC, consolidación 8 semanas y mantenimiento con Fluconazol."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cryp_1l_ambition_who2022",
+      "scenario_label": "Inducción OMS 2022 / AMBITION -> Consolidación y Mantenimiento Fluconazol",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Meningitis Criptocócica (OMS 2022 · Ensayo AMBITION)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cryp_1l_lamb_single_flucytosine_fluconazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L OMS 2022 (AMBITION): Anfotericina B Liposomal 10 mg/kg IV DOSIS ÚNICA + Flucitosina 100 mg/kg/d + Fluconazol 1200 mg/d VO x 14 d (prehidratar SF + K+/Mg2+!)",
+          "selection_criteria": "Indicación según guía WHO_CRYPTO_2022.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WHO_CRYPTO_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L OMS 2022 (AMBITION): Anfotericina B Liposomal 10 mg/kg IV DOSIS ÚNICA + Flucitosina 100 mg/kg/d + Fluconazol 1200 mg/d VO x 14 d (prehidratar SF + K+/Mg2+!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Anfotericina B Liposomal IV (dosis única AMBITION)",
+              "inn_en": "amphotericin_b_liposomal",
+              "drug_class": "Polieno antifúngico liposomal",
+              "rxcui": "732",
+              "atc": [
+                "J02AA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg/kg IV dosis única día 1 (prehidratar 1 L SF + 20 mEq KCl!)",
+                "maintenance_dose": "Dosis única día 1 acompañada de Flucitosina + Fluconazol x 14 días",
+                "route": "iv",
+                "frequency_label": "Dosis única día 1",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 14,
+                  "label": "Inducción 14 días"
+                },
+                "adjustments": {
+                  "renal": "Menor nefrotoxicidad que deoxicolato; vigilar K+/Mg2+/Cr",
+                  "hepatic": "Vigilar perfil hepático",
+                  "elderly_frail": "Reponer K+ y Mg2+ preventivamente",
+                  "pregnancy_lactation": "Fármaco de elección en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Potasio y Magnesio diarios",
+                  "Creatinina",
+                  "Hemograma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 700,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Meningitis criptocócica AMBITION",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            },
+            {
+              "drug_name_es": "Fluconazol VO (inducción -> consolidación -> mantenimiento)",
+              "inn_en": "fluconazole",
+              "drug_class": "Triazol con alta penetración SNC",
+              "rxcui": "4450",
+              "atc": [
+                "J02AC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1200 mg/día VO x 14 d (inducción con AmB + 5-FC)",
+                "maintenance_dose": "800 mg/d VO x 8 semanas (consolidación), luego 200 mg/d mantenimiento hasta CD4 >100–200 (vigilar QTc y CYP!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 70,
+                  "max_days": 365,
+                  "label": "14 d inducción + 8 sem consolidación + mantenimiento"
+                },
+                "adjustments": {
+                  "renal": "Reducir 50% si TFG <50 mL/min",
+                  "hepatic": "Vigilar transaminasas",
+                  "elderly_frail": "Prolonga QTc; inhibidor CYP2C9/2C19/3A4",
+                  "pregnancy_lactation": "Evitar dosis altas en 1.º trimestre"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc",
+                  "Transaminasas",
+                  "CD4"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1200,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Meningitis criptocócica",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cryp_2l_lamb_daily_plus_flucytosine",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Alternativa Clásica (No-VIH / Trasplante): Anfotericina B Liposomal 3–4 mg/kg/d IV + Flucitosina 100 mg/kg/d x 14 d",
+          "selection_criteria": "Indicación según guía WHO_CRYPTO_2022.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WHO_CRYPTO_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa Clásica (No-VIH / Trasplante): Anfotericina B Liposomal 3–4 mg/kg/d IV + Flucitosina 100 mg/kg/d x 14 d"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Anfotericina B Liposomal IV diaria (trasplante / no-VIH)",
+              "inn_en": "amphotericin_b_liposomal",
+              "drug_class": "Polieno antifúngico",
+              "rxcui": "732",
+              "atc": [
+                "J02AA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "3–4 mg/kg/día IV x 14 días",
+                "maintenance_dose": "Seguido de Fluconazol consolidación 400–800 mg/d x 8 sem y mantenimiento 6–12 meses",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "14–28 días inducción"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar TFG/K+/Mg2+",
+                  "hepatic": "Vigilar transaminasas",
+                  "elderly_frail": "Prehidratar SF + K+",
+                  "pregnancy_lactation": "Elección en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina",
+                  "K+/Mg2+",
+                  "Hemograma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 280,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Criptococosis no-VIH",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CRYP_RIFAMPIN_AMIODARONE_NSAIDS_QT_NEPHROTOX_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "rifampin",
+        "amiodarone",
+        "ibuprofen",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "C01BD01",
+        "M01A"
+      ],
+      "message": "Meningitis Criptocócica (OMS 2022): Rifampicina reduce drásticamente Fluconazol (riesgo de recaída letal!); Amiodarona/Ondansetrón suman prolongación QTc con Fluconazol 1200 mg/d (Torsades, agravada por hipopotasemia de AmB!); AINEs potencian nefrotoxicidad de Anfotericina B!",
+      "guideline_ref": "WHO_CRYPTO_2022",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WHO_CRYPTO_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "35320644",
+      "note": "Jarvis_NEJM_AMBITION_2022"
+    },
+    {
+      "type": "ICD11",
+      "id": "1F27.10"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "608a938809d15ef7",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

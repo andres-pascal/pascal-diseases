@@ -1,0 +1,624 @@
+{
+  "id": "herpes_zoster_shingles",
+  "name_es": "Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)",
+  "name_en": "Herpes Zoster / Shingles & Herpes Zoster Ophthalmicus (NEJM)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1E91",
+      "title_es": "Herpes zóster",
+      "title_en": "Zoster",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1006832527"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B02.9",
+        "B02.3"
+      ],
+      "snomed_ct": [
+        "4740000"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006562"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Herpes zóster",
+      "Culebrilla",
+      "Zóster oftálmico",
+      "Signo de Hutchinson"
+    ],
+    "synonyms_en": [
+      "Herpes zoster",
+      "Shingles",
+      "Herpes zoster ophthalmicus"
+    ],
+    "specialties": [
+      "Infectología",
+      "Dermatología",
+      "Oftalmología",
+      "Medicina Familiar",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "integumentary",
+      "neurologic"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Reactivación del virus varicela-zóster (VVZ) latente en ganglios sensitivos -> dolor neuropático urente prodrómico seguido de vesículas agrupadas sobre base eritematosa en un único dermatoma SIN cruzar la línea media. Tratamiento 1L (iniciar preferiblemente ≤72 horas — o más allá de 72 h si siguen saliendo vesículas, inmunocompromiso o compromiso ocular!): Valaciclovir 1 g VO c/8 h x 7 días (ajustar por TFG!). ALERTA OFTALMOLÓGICA: vesículas en la punta/ala nasal (Signo de Hutchinson -> rama nasociliar V1) exigen oftalmología URGENTE; diseminado/inmunocomprometido grave exige Aciclovir IV!",
+    "fisiopatologia_esencial": "Declive de la inmunidad celular específica frente a VVZ (edad >50 a, inmunosupresión) -> reactivación ganglionar, neuritis aguda y necrosis epidérmica dermatómica; daño neuronal induce neuralgia postherpética.",
+    "epidemiologia_clave": "Riesgo a lo largo de la vida ~30%; incidencia y neuralgia postherpética (NPH) aumentan drásticamente desde los 50–60 años; la vacuna recombinante adyuvada (RZV) tiene >90% de eficacia preventiva.",
+    "factores_de_riesgo": [
+      "Edad ≥50 años",
+      "Inmunosupresión (VIH, trasplante, quimioterapia, inhibidores JAK, corticoides)",
+      "Estrés físico o enfermedad aguda grave"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "SIGNO DE HUTCHINSON (vesículas en la punta o lateral de la nariz -> nervio nasociliar V1): alto riesgo de queratitis/uveítis y ceguera -> valoración OFTALMOLÓGICA URGENTE el mismo día!",
+      "AJUSTAR SIEMPRE Valaciclovir y Aciclovir por función renal (TFG) en ancianos (sobredosis provoca neurotoxicidad aguda: confusión, alucinaciones, mioclonías!).",
+      "Zóster diseminado (>20 vesículas fuera del dermatoma primario) o síndrome de Ramsay Hunt (V/VII/VIII) -> Aciclovir IV y aislamiento aéreo+contacto!"
+    ],
+    "trampas_diagnosticas": [
+      "Administrar Valaciclovir 1 g c/8 h sin ajuste en un anciano con ERC TFG <30 (encefalopatía aguda por aciclovir y cristaluria renal!).",
+      "Usar corticoides tópicos oculares sin lámpara de hendidura previa (pueden agravar úlcera dendrítica!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Herpes simple zosteriforme (recurrente en mismo sitio)",
+      "Dermatitis de contacto alérgica aguda",
+      "Celulitis / impétigo ampolloso",
+      "Dolor anginoso o cólico biliar (en fase prodrómica antes del rash!)"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "zost_unilateral_dermatomal_grouped_vesicles_not_crossing_midline",
+      "name": "Vesículas agrupadas sobre base eritematosa restringidas a un dermatoma unilateral SIN cruzar la línea media",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000988",
+      "snomed_ct": "4740000",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "zo_ves",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Cohen_NEJM_Zoster_2013",
+      "narrative_phrases_es": [
+        "vesiculas agrupadas en un dermatoma unilateral sin cruzar linea media herpes zoster",
+        "herpes zoster culebrilla con dolor urente",
+        "erupcion vesicular dermatomica unilateral"
+      ],
+      "clinical_pearl": "Diagnóstico esencialmente clínico en inmunocompetentes."
+    },
+    {
+      "id": "zost_prodromal_burning_neuropathic_pain_allodynia",
+      "name": "Dolor neuropático urente/punzante y alodinia cutánea dermatómica que precede en 2–4 días al exantema",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012531",
+      "snomed_ct": "4740000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "zo_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Cohen_NEJM_Zoster_2013",
+      "narrative_phrases_es": [
+        "dolor urente dermatomico con alodinia previa a vesiculas zoster",
+        "dolor neuropatico unilateral por herpes zoster"
+      ],
+      "clinical_pearl": "El dolor prodrómico puede simular IAM, cólico renal o apendicitis hasta que brotan las vesículas."
+    },
+    {
+      "id": "zost_hutchinson_sign_v1_ophthalmic_or_ramsay_hunt",
+      "name": "Compromiso V1 oftálmico con Signo de Hutchinson (vesículas punta nasal / ojo rojo) o parálisis facial + vesículas en conducto auditivo (Ramsay Hunt)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000622",
+      "snomed_ct": "4740000",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "independence_group": "zo_oph",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Cohen_NEJM_Zoster_2013",
+      "narrative_phrases_es": [
+        "signo de hutchinson vesiculas en punta nasal zoster oftalmico",
+        "sindrome de ramsay hunt paralisis facial y vesiculas oido"
+      ],
+      "clinical_pearl": "URGENCIA OFTALMOLÓGICA / ORL -> iniciar antiviral de inmediato incluso >72 horas!"
+    },
+    {
+      "id": "zost_age_ge_50_or_immunocompromised_disseminated",
+      "name": "Edad ≥50 años, inmunosupresión o lesiones diseminadas (>20 vesículas extradermatómicas)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002721",
+      "snomed_ct": "4740000",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.52
+      },
+      "independence_group": "zo_imm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Cohen_NEJM_Zoster_2013",
+      "narrative_phrases_es": [
+        "herpes zoster diseminado en inmunocomprometido",
+        "adulto mayor de 60 anos con herpes zoster"
+      ],
+      "clinical_pearl": "Zóster diseminado exige Aciclovir 10 mg/kg IV c/8 h y aislamiento aéreo + contacto."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 34.0,
+      "ward": 40.0,
+      "emergency": 40.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "zost_clinical_dermatomal_exam_and_vzv_pcr_if_atypical",
+      "name": "Diagnóstico Clínico Dermatómico (y PCR de VVZ de fluido vesicular en casos atípicos, sin rash o inmunocomprometidos)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma VVZ en presentaciones atípicas/diseminadas y diferencia de VHS zosteriforme.",
+      "expected_findings": "Vesículas agrupadas dermatómicas unilaterales o PCR VVZ positiva.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "11483-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Cohen_NEJM_Zoster_2013",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "zo_clin",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_ZOSTER_2013"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Cuadro dermatómico clásico o PCR VVZ positiva (Herpes Zóster confirmado)",
+          "phrases": [
+            "pcr vvz positiva confirma herpes zoster",
+            "diagnostico clinico confirmado de herpes zoster"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "PCR VVZ negativa (considerar VHS o dermatitis de contacto)",
+          "phrases": [
+            "pcr vvz negativa descarta herpes zoster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zost_renal_function_and_slit_lamp_if_v1",
+      "name": "Creatinina/TFG Basal (ajuste obligatorio de Valaciclovir/Aciclovir!) + Lámpara de Hendidura si V1/Hutchinson",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Previene neurotoxicidad y cristaluria renal por antivirales y detecta queratitis/uveítis.",
+      "expected_findings": "TFG basal para ajuste posológico; descartar afectación corneal.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Cohen_NEJM_Zoster_2013",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "zo_ren",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NEJM_ZOSTER_2013"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "nejm_zoster_triage_criteria",
+      "name": "Criterios NEJM de Diagnóstico y Derivación Urgente en Herpes Zóster",
+      "source_guideline_ref": "NEJM_ZOSTER_2013",
+      "criteria_type": "additive_score",
+      "summary": "Exantema vesicular dermatómico unilateral + evaluación de V1/Hutchinson, inmunosupresión y TFG.",
+      "items": [
+        {
+          "id": "zo_crit_derm",
+          "label": "Vesículas agrupadas en un dermatoma unilateral (o PCR VVZ positiva)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "zo_crit_triage",
+          "label": "Evaluación de compromiso ocular (V1/Hutchinson), diseminación y función renal",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HERPES_ZOSTER_SHINGLES_CONFIRMED",
+          "label": "Criterios cumplidos para Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "HERPES_ZOSTER_SHINGLES_SUSPECTED",
+          "label": "Sospecha parcial de Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "HERPES_ZOSTER_SHINGLES_UNLIKELY",
+          "label": "Criterios no cumplidos para Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Las lesiones forman costras en 7–10 días y sanan en 2–4 semanas; 10–20% de los mayores de 60 años desarrollan neuralgia postherpética crónica.",
+    "expected_course_treated": "Excelente con antiviral precoz (≤72 h); prevención futura >90% con vacuna recombinante (RZV).",
+    "response_milestones": [
+      {
+        "timeframe": "Días 3–7",
+        "expected_markers": "Cese de nuevas vesículas, formación de costras y disminución del dolor agudo con Valaciclovir.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Mes 1–3",
+        "expected_markers": "Resolución cutánea; si persiste dolor >90 días (NPH) -> Gabapentina/Pregabalina/lidocaína tópica + indicar vacuna RZV tras episodio.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda de Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)",
+      "Fase de respuesta y mantenimiento"
+    ],
+    "complications": [
+      {
+        "name": "Neuralgia postherpética (NPH) incapacitante",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Neuralgia postherpética (NPH) incapacitante"
+      },
+      {
+        "name": "Queratitis, uveítis, necrosis retiniana aguda y pérdida visual (zóster oftálmico)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Queratitis, uveítis, necrosis retiniana aguda y pérdida visual (zóster oftálmico)"
+      },
+      {
+        "name": "Encefalitis, vasculopatía/ACV por VVZ o diseminación visceral en inmunocomprometidos",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Encefalitis, vasculopatía/ACV por VVZ o diseminación visceral en inmunocomprometidos"
+      }
+    ],
+    "prognosis": "Excelente con antiviral precoz (≤72 h); prevención futura >90% con vacuna recombinante (RZV).",
+    "escalation_or_hospitalization_criteria": [
+      "Hidratación oral abundante con antivirales, control oftalmológico si V1, manejo multimodal del dolor neuropático y vacunación RZV."
+    ],
+    "follow_up_and_monitoring": "Hidratación oral abundante con antivirales, control oftalmológico si V1, manejo multimodal del dolor neuropático y vacunación RZV."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "zost_1l_valacyclovir_or_iv_acyclovir",
+      "scenario_label": "Antiviral Precoz ≤72 h (Valaciclovir VO; Aciclovir IV si Inmunocomprometido/Diseminado · NEJM)",
+      "care_settings": [
+        "outpatient"
+      ],
+      "patient_population": "Pacientes con Herpes Zóster y Zóster Oftálmico (NEJM Clinical Practice)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "zost_1l_valacyclovir_po",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Ambulatorio / Zóster Oftálmico Inmunocompetente: Valaciclovir 1 g VO c/8 h x 7 días (AJUSTAR si TFG <50!) + hidratación",
+          "selection_criteria": "Indicación según guía NEJM_ZOSTER_2013.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_ZOSTER_2013",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Ambulatorio / Zóster Oftálmico Inmunocompetente: Valaciclovir 1 g VO c/8 h x 7 días (AJUSTAR si TFG <50!) + hidratación"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Valaciclovir VO (1L superior en biodisponibilidad/adherencia)",
+              "inn_en": "valacyclovir",
+              "drug_class": "Antiviral análogo nucleósido",
+              "rxcui": "39541",
+              "atc": [
+                "J05AB11"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1000 mg VO cada 8 h x 7 días (TFG 30–49: 1 g c/12 h; TFG 10–29: 1 g c/24 h; TFG <10: 500 mg c/24 h!)",
+                "route": "oral",
+                "frequency_label": "Cada 8 h x 7 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días"
+                },
+                "adjustments": {
+                  "renal": "AJUSTE OBLIGATORIO si TFG <50 (previene neurotoxicidad/LRA!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar hidratación y sensorio en ancianos",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina/TFG",
+                  "Estado neurológico si ERC"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Herpes zóster 1L",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "zost_2l_iv_acyclovir_disseminated",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Inmunocomprometido Grave / Diseminado / SNC: Aciclovir 10 mg/kg IV c/8 h x 7–10 d (con hidratación IV!)",
+          "selection_criteria": "Indicación según guía NEJM_ZOSTER_2013.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NEJM_ZOSTER_2013",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Inmunocomprometido Grave / Diseminado / SNC: Aciclovir 10 mg/kg IV c/8 h x 7–10 d (con hidratación IV!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Aciclovir IV (diseminado / inmunocomprometido / oftálmico grave)",
+              "inn_en": "acyclovir",
+              "drug_class": "Antiviral nucleósido IV",
+              "rxcui": "281",
+              "atc": [
+                "J05AB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "10 mg/kg IV (peso ideal en obesos!) cada 8 h en infusión de 1 h + hidratación IV x 7–10 días",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 10,
+                  "label": "7–10 días"
+                },
+                "adjustments": {
+                  "renal": "Ajuste estricto por TFG (evitar cristaluria tubular!)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Hidratar y monitorizar Cr/sensorio",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria",
+                  "Diuresis",
+                  "Sensorio"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2100,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Herpes zóster grave/diseminado",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ZOST_NSAIDS_ACYCLOVIR_CRYSTAL_AKI_AND_VALPROATE_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "message": "Herpes Zóster (NEJM): Evitar AINEs (ibuprofeno) junto a Valaciclovir/Aciclovir en ancianos o ERC — reducen el flujo renal y precipitan nefropatía por cristales de aciclovir y neurotoxicidad aguda (preferir paracetamol + gabapentina/pregabalina ajustada a TFG!).",
+      "guideline_ref": "NEJM_ZOSTER_2013",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NEJM_ZOSTER_2013"
+    },
+    {
+      "type": "PMID",
+      "id": "23863052",
+      "note": "Cohen_NEJM_Zoster_2013"
+    },
+    {
+      "type": "ICD11",
+      "id": "1E91"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "e6750c9c8781e7fd",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}
