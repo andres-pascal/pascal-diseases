@@ -6649,6 +6649,68 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and sc_by_id["oftalmo_orl"]["l4_verified"] >= 6
           and mf_v3["compression_ratio"] < 0.40)
 
+    # A96: Ola 5A — Gastro/Cirugía >=30% P0+P1 + Infecto Hospitalaria + Cap. 20 & Cap. 25 live (162 -> 176 L4)
+    ex_hrs = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"hrs_cirrhosis_with_ascites_and_rapid_aki_rise": "present", "hrs_oliguria_hyponatremia_and_low_urine_sodium": "present"},
+        concept_tests={"hrs_ica_easl_criteria_nonresponse_albumin_normal_us_bland_ua": "positive"},
+        baseline_drug_ids=["ibuprofen", "furosemide"],
+    )
+    hrs_row = next(h for h in ex_hrs["active_hypotheses"] if h["disease_id"] == "hepatorenal_syndrome")
+    ex_sah = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"sah_recent_heavy_alcohol_and_rapid_jaundice_bili_gt_3": "present", "sah_ast_alt_ratio_gt_1_5_both_lt_400_and_neutrophilia": "present"},
+        concept_tests={"maddrey_df_alcoholic_hepatitis": 48.0},
+        baseline_drug_ids=["acetaminophen", "valproate"],
+    )
+    sah_row = next(h for h in ex_sah["active_hypotheses"] if h["disease_id"] == "alcoholic_hepatitis_severe")
+    ex_tmeg = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"tmeg_bloody_diarrhea_ibd_or_cdiff_with_abdominal_distension": "present", "tmeg_jalan_systemic_toxicity_fever_tachy_leukocytosis": "present"},
+        concept_tests={"tmeg_ct_or_abdominal_xray_transverse_colon_ge_6cm": "positive"},
+        baseline_drug_ids=["fentanyl"],
+    )
+    tmeg_row = next(h for h in ex_tmeg["active_hypotheses"] if h["disease_id"] == "toxic_megacolon")
+    ex_pjp = evaluate_explorer_pool(
+        cube, "ward",
+        concept_findings={"pjp_hiv_cd4_lt_200_or_steroids_chemo_immunocompromised": "present", "pjp_subacute_dry_cough_exertional_desaturation_clear_lungs": "present"},
+        concept_tests={"pjp_bal_or_induced_sputum_pcr_dfa_and_hrct_ggo": "positive"},
+        baseline_drug_ids=["spironolactone"],
+    )
+    pjp_row = next(h for h in ex_pjp["active_hypotheses"] if h["disease_id"] == "pneumocystis_jirovecii_pneumonia")
+    ex_malr = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"malr_bilious_green_vomiting_neonate_or_infant": "present", "malr_inconsolable_crying_lethargy_or_shock_hypoperfusion": "present"},
+        concept_tests={"malr_upper_gi_series_corkscrew_duodenum_or_doppler_whirlpool": "positive"},
+        baseline_drug_ids=["ondansetron"],
+    )
+    malr_row = next(h for h in ex_malr["active_hypotheses"] if h["disease_id"] == "malrotation_midgut_volvulus")
+    ex_misc = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"misc_persistent_fever_and_recent_sarscov2_2_to_6w": "present", "misc_gi_abdominal_pain_mucocutaneous_kawasaki_like": "present", "misc_shock_myocardial_dysfunction_high_troponin_bnp": "present"},
+        concept_tests={"misc_echo_cardiac_biomarkers_and_sarscov2_serology_panel": "positive"},
+        baseline_drug_ids=["ibuprofen"],
+    )
+    misc_row = next(h for h in ex_misc["active_hypotheses"] if h["disease_id"] == "mis_c_pediatric_hyperinflammatory")
+    check("A96", f"Ola 5A Gastro>=30% + Infecto + Caps.20/25 (v5.1): {len(ds)} (>=176) L4, {len(v_run)} (>=528) vignettes, Caps.20/25 live, Gastro {sc_by_id['gastro_cirugia']['p0_p1_coverage_pct']}%, HRS NSAID/diuretic block, Maddrey 48 APAP block, Megacolon Opioid block, PJP TMP-SMX+MRA block, Malrotation Ladd STAT & MIS-C IGIV/AAS",
+          len(ds) >= 176
+          and len(v_run) >= 528
+          and "20" in mf_v3["chapters"]
+          and "25" in mf_v3["chapters"]
+          and sc_by_id["gastro_cirugia"]["p0_p1_coverage_pct"] >= 30.0
+          and hrs_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_HRS_NSAIDS_DIURETICS_ACEI_NEPHROTOXIC_CONTRAINDICATED" for a in hrs_row["rx_coupling"]["alerts"])
+          and sah_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_SAH_ACETAMINOPHEN_NSAIDS_VALPROATE_HEPATOTOXIC_CONTRAINDICATED" for a in sah_row["rx_coupling"]["alerts"])
+          and tmeg_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_TMEG_OPIOIDS_LOPERAMIDE_ANTICHOLINERGICS_NSAIDS_PERFORATION_CONTRAINDICATED" for a in tmeg_row["rx_coupling"]["alerts"])
+          and pjp_row["decision"] == "RULED_IN_TREAT"
+          and any(a["id"] == "DXGR_PJP_TMPSMX_SPIRONOLACTONE_WARFARIN_HYPERK_BLEED_CONTRAINDICATED" for a in pjp_row["rx_coupling"]["alerts"])
+          and malr_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "malr_stat_npo_og_tube_iv_resuscitation_urgent_ugi_and_ladd_procedure_surgery" for sa in ex_malr["mandatory_stat_actions"])
+          and misc_row["decision"] == "RULED_IN_TREAT"
+          and any(sa["id"] == "misc_stat_echo_troponin_bnp_ivig_methylpred_aspirin_and_empiric_sepsis_cover" for sa in ex_misc["mandatory_stat_actions"]))
+
     return passed, total
 
 

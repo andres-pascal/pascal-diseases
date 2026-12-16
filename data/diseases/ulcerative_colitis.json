@@ -1,0 +1,620 @@
+{
+  "id": "ulcerative_colitis",
+  "name_es": "Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)",
+  "name_en": "Ulcerative Colitis (Moderate-to-Severe Flare & Maintenance · AGA 2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DD71",
+      "title_es": "Colitis ulcerosa",
+      "title_en": "Ulcerative colitis",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1623857150"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K51.9"
+      ],
+      "snomed_ct": [
+        "64766004"
+      ],
+      "mondo": [
+        "MONDO:0005101"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003093"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Colitis ulcerosa",
+      "CUCI",
+      "Enfermedad inflamatoria intestinal colon",
+      "Brote Truelove-Witts"
+    ],
+    "synonyms_en": [
+      "Ulcerative colitis",
+      "UC flare"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "gastrointestinal"
+    ],
+    "etiology_category": "autoimmune",
+    "temporal_pattern": "chronic_relapsing",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Enfermedad inflamatoria intestinal crónica caracterizada por inflamación mucosa continua desde el recto en dirección proximal (diarrea sanguinolenta crónica, tenesmo, urgencia fecal). Leve-moderada: Mesalazina (5-ASA) oral + tópica; brote grave hospitalario (Truelove-Witts: ≥6 deposiciones con sangre + fiebre/FC >90/Hb <10.5/PCR >30): Hidrocortisona/Metilprednisolona IV + tromboprofilaxis HBPM + rescate con Infliximab o Ciclosporina al día 3 (criterios de Oxford) tras descartar C. difficile y CMV!",
+    "fisiopatologia_esencial": "Respuesta inmune mucosa desregulada frente a la microbiota intestinal en individuos genéticamente susceptibles -> criptitis, microabscesos crípticos, ulceración mucosa continua y pérdida de barrera epitelial.",
+    "epidemiologia_clave": "Prevalencia ~250–500/100.000 en países industrializados y en rápido ascenso en Latinoamérica; 15–25% presentan al menos un brote agudo grave hospitalario.",
+    "factores_de_riesgo": [
+      "Historia familiar de EII",
+      "No fumadores o abandono reciente del tabaco",
+      "Infecciones entéricas previas",
+      "Desencadenantes de brote: AINEs, antibióticos, C. difficile, CMV"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "En todo brote grave hospitalizado (Truelove-Witts): profilaxis con HBPM OBLIGATORIA incluso con rectorragia (riesgo tromboembólico 3–4× mayor!).",
+      "Descartar SIEMPRE C. difficile en heces y CMV en biopsia sigmoidea antes de escalar a Infliximab o colectomía.",
+      "Antes de iniciar anti-TNF (Infliximab) u otro biológico: tamizaje obligatorio de TB latente (IGRA/PPD + Rx) y VHB (HBsAg/anti-HBc)!"
+    ],
+    "trampas_diagnosticas": [
+      "Indicar AINEs o opioides/loperamida en un brote (precipitan brote grave y megacolon tóxico!).",
+      "Mantener corticoides crónicos en vez de escalar a 5-ASA optimizado o terapia biológica/avanzada ahorradora de esteroides (AGA 2024)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Colitis infecciosa (C. difficile, Shigella, Campylobacter, Entamoeba)",
+      "Enfermedad de Crohn colónica",
+      "Colitis isquémica",
+      "Colitis microscópica / por AINEs"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "uc_chronic_bloody_diarrhea_urgency_and_tenesmus",
+      "name": "Diarrea crónica con sangre y moco, urgencia fecal y tenesmo rectal (>4 semanas o brotes recurrentes)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0025085",
+      "snomed_ct": "64766004",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "uc_diar",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Singh_Gastro_AGA_UC_2024",
+      "narrative_phrases_es": [
+        "diarrea cronica con sangre moco y tenesmo colitis ulcerosa",
+        "rectorragia con urgencia fecal y brotes recurrentes",
+        "colitis ulcerosa en brote sanguinolento"
+      ],
+      "clinical_pearl": "La rectorragia con urgencia/tenesmo por inflamación rectal está presente en >90% de los casos."
+    },
+    {
+      "id": "uc_truelove_witts_severe_flare_ge6_stools_anemia_crp",
+      "name": "Brote grave (Truelove-Witts): ≥6 deposiciones sanguinolentas/día + fiebre >37.8 °C, FC >90, Hb <10.5 o PCR >30 mg/L",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002583",
+      "snomed_ct": "64766004",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "uc_sev",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Singh_Gastro_AGA_UC_2024",
+      "narrative_phrases_es": [
+        "mas de 6 deposiciones con sangre fiebre y pcr alta colitis grave",
+        "criterios truelove witts colitis ulcerosa grave"
+      ],
+      "clinical_pearl": "Requiere hospitalización inmediata, corticoides IV y profilaxis tromboembólica."
+    },
+    {
+      "id": "uc_fecal_calprotectin_elevated_and_iron_deficiency",
+      "name": "Calprotectina fecal muy elevada (>250 µg/g) y anemia ferropénica / hipoalbuminemia",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001891",
+      "snomed_ct": "64766004",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.2
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "uc_calp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Singh_Gastro_AGA_UC_2024",
+      "narrative_phrases_es": [
+        "calprotectina fecal muy alta con anemia ferropenica y diarrea con sangre",
+        "hipoalbuminemia por brote de colitis ulcerosa"
+      ],
+      "clinical_pearl": "La calprotectina fecal diferencia EII de SII con altísima sensibilidad."
+    },
+    {
+      "id": "uc_extraintestinal_arthritis_erythema_nodosum_psc",
+      "name": "Manifestaciones extraintestinales: artritis periférica, eritema nodoso, pioderma gangrenoso o colangitis esclerosante primaria (CEP)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001369",
+      "snomed_ct": "64766004",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "uc_eim",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Singh_Gastro_AGA_UC_2024",
+      "narrative_phrases_es": [
+        "colitis ulcerosa con artritis o eritema nodoso",
+        "colangitis esclerosante primaria y diarrea con sangre"
+      ],
+      "clinical_pearl": "La CEP asociada a CU exige vigilancia anual con colonoscopía por riesgo de cáncer colorrectal."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 38.0,
+      "ward": 42.0,
+      "emergency": 42.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "uc_ileocolonoscopy_continuous_mucosal_ulceration_and_biopsy",
+      "name": "Ileocolonoscopía (o Sigmoidoscopía Flexible si brote grave!) + Biopsias: inflamación mucosa continua desde recto (eritema, friabilidad, úlceras, Mayo 2–3) + distorsión críptica",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro diagnóstico, extensión (Montreal E1–E3), gravedad endoscópica (Mayo) y exclusión de CMV.",
+      "expected_findings": "Inflamación mucosa continua desde margen anal sin lesiones salteadas + plasmocitosis basal y abscesos crípticos.",
+      "lr_pos": {
+        "low": 20.0,
+        "high": 55.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "loinc_code": "18746-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Singh_Gastro_AGA_UC_2024",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "uc_endo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AGA_UC_2024"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.93,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Colonoscopía/Biopsia confirma inflamación continua desde recto con criptitis (CU)",
+          "phrases": [
+            "colonoscopia confirma colitis ulcerosa continua desde recto",
+            "biopsia con distorsion criptica y abscesos cripticos cu"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Mucosa colónica y biopsias normales (excluye CU)",
+          "phrases": [
+            "colonoscopia y biopsias normales descarta colitis ulcerosa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uc_stool_cdiff_calprotectin_and_tb_hbv_prebiologic",
+      "name": "Coprocultivo + Toxina C. difficile + Calprotectina Fecal (y IGRA/VHB antes de biológicos)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Excluye sobreinfección infecciosa antes de inmunosupresión y monitoriza actividad mucosa.",
+      "expected_findings": "C. diff negativo y calprotectina fecal >250 µg/g.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "loinc_code": "38445-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Singh_Gastro_AGA_UC_2024",
+      "turnaround_hours": 4.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "uc_stool",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AGA_UC_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aga_ecco_uc_criteria_2024",
+      "name": "Criterios Diagnósticos y de Gravedad AGA 2024 / Truelove-Witts",
+      "source_guideline_ref": "AGA_UC_2024",
+      "criteria_type": "additive_score",
+      "summary": "Diarrea sanguinolenta crónica + endoscopía/histología continua desde recto + exclusión infecciosa.",
+      "items": [
+        {
+          "id": "uc_crit_endo_histo",
+          "label": "Inflamación mucosa continua desde recto confirmada por endoscopía y biopsia",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "uc_crit_excl_inf",
+          "label": "Exclusión de colitis infecciosa / C. difficile como causa única",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ULCERATIVE_COLITIS_CONFIRMED",
+          "label": "Criterios cumplidos para Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "ULCERATIVE_COLITIS_SUSPECTED",
+          "label": "Sospecha parcial de Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "ULCERATIVE_COLITIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Curso crónico en brotes y remisiones; el objetivo moderno (STRIDE-II) es remisión clínica + curación mucosa endoscópica.",
+    "expected_course_treated": "Excelente calidad de vida con terapias avanzadas (anti-TNF, vedolizumab, anti-IL23, inhibidores JAK) libres de esteroides.",
+    "response_milestones": [
+      {
+        "timeframe": "Día 3 en brote grave (Oxford)",
+        "expected_markers": "Descenso a <8 deposiciones/día y PCR <45 mg/L con corticoides IV; si falla -> rescate con Infliximab IV.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 8–12",
+        "expected_markers": "Remisión clínica libre de corticoides, calprotectina fecal <150 µg/g y curación mucosa en seguimiento.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Megacolon tóxico y perforación",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Megacolon tóxico y perforación"
+      },
+      {
+        "name": "Tromboembolismo venoso (TVP/TEP)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Tromboembolismo venoso (TVP/TEP)"
+      },
+      {
+        "name": "Cáncer colorrectal (tras 8–10 años de colitis extensa -> colonoscopía de vigilancia)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Cáncer colorrectal (tras 8–10 años de colitis extensa -> colonoscopía de vigilancia)"
+      }
+    ],
+    "prognosis": "Excelente calidad de vida con terapias avanzadas (anti-TNF, vedolizumab, anti-IL23, inhibidores JAK) libres de esteroides.",
+    "escalation_or_hospitalization_criteria": [
+      "Calprotectina fecal cada 3–6 meses, vacunación antes de biológicos y vigilancia endoscópica de displasia a los 8 años."
+    ],
+    "follow_up_and_monitoring": "Calprotectina fecal cada 3–6 meses, vacunación antes de biológicos y vigilancia endoscópica de displasia a los 8 años."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "uc_1l_5asa_biologic",
+      "scenario_label": "Terapia Escalonada: 5-ASA (Leve-Mod) y Corticoide IV -> Infliximab (Mod-Grave · AGA 2024)",
+      "care_settings": [
+        "outpatient"
+      ],
+      "patient_population": "Pacientes con Colitis Ulcerosa (Brote Moderado-Grave y Mantenimiento · AGA 2024)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "uc_1l_mesalamine_oral_topical",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Leve-Moderada: Mesalazina (5-ASA) 4–4.8 g/d VO + Supositorio/Enema 1 g nocturno",
+          "selection_criteria": "Indicación según guía AGA_UC_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AGA_UC_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Leve-Moderada: Mesalazina (5-ASA) 4–4.8 g/d VO + Supositorio/Enema 1 g nocturno"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Mesalazina (5-ASA) VO + Tópica rectal",
+              "inn_en": "mesalamine",
+              "drug_class": "Aminosalicilato antiinflamatorio tópico colónico",
+              "rxcui": "52582",
+              "atc": [
+                "A07EC02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4–4.8 g/día VO + 1 g rectal",
+                "maintenance_dose": "2–2.4 g/día VO mantenimiento indefinido",
+                "route": "oral",
+                "frequency_label": "Cada 24 h (dosis única diaria mejora adherencia)",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Mantenimiento crónico"
+                },
+                "adjustments": {
+                  "renal": "Vigilar creatinina anual (nefritis intersticial rara)",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Segura en embarazo/lactancia"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina anual",
+                  "Calprotectina fecal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 4000,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "CU leve-moderada",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "uc_2l_infliximab_moderate_severe",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L Moderada-Grave / Rescate Brote Grave (AGA 2024): Infliximab 5 mg/kg IV (tras tamizaje TB/VHB!)",
+          "selection_criteria": "Indicación según guía AGA_UC_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AGA_UC_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Moderada-Grave / Rescate Brote Grave (AGA 2024): Infliximab 5 mg/kg IV (tras tamizaje TB/VHB!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Infliximab IV (anti-TNF)",
+              "inn_en": "infliximab",
+              "drug_class": "Anticuerpo monoclonal anti-TNF-alfa",
+              "rxcui": "191831",
+              "atc": [
+                "L04AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "5 mg/kg IV semanas 0, 2 y 6",
+                "maintenance_dose": "5 mg/kg IV cada 8 semanas (o 10 mg/kg en rescate grave; combinar con inmunomodulador)",
+                "route": "iv",
+                "frequency_label": "Semanas 0, 2, 6 y luego c/8 sem",
+                "dosing_interval_days": 56,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Terapia avanzada de mantenimiento"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Tamizaje VHB/TB obligatorio antes!",
+                  "elderly_frail": "Vigilar infecciones oportunistas",
+                  "pregnancy_lactation": "Compatible (evaluar 3.º trim)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "IGRA/PPD y VHB previos",
+                  "Calprotectina",
+                  "Niveles valle Infliximab"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 400,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "CU moderada-grave",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_UC_NSAIDS_OPIOIDS_LOPERAMIDE_FLARE_MEGACOLON_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "A07DA",
+        "N02A"
+      ],
+      "message": "Colitis Ulcerosa (AGA 2024): AINEs (ibuprofeno) desencadenan brotes y sangrado mucoso; opioides y loperamida están CONTRAINDICADOS en brotes agudos por riesgo de megacolon tóxico!",
+      "guideline_ref": "AGA_UC_2024",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AGA_UC_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39572132",
+      "note": "Singh_Gastro_AGA_UC_2024"
+    },
+    {
+      "type": "ICD11",
+      "id": "DD71"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6aa7b1ec15778792",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

@@ -1,0 +1,722 @@
+{
+  "id": "pneumocystis_jirovecii_pneumonia",
+  "name_es": "Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)",
+  "name_en": "Pneumocystis jirovecii Pneumonia (PJP / PCP · ECIL)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F2G.0",
+      "title_es": "Neumocistosis pulmonar (Neumonía por Pneumocystis jirovecii)",
+      "title_en": "Pulmonary pneumocystosis",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1493203384"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B59"
+      ],
+      "snomed_ct": [
+        "75549005"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D011020"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Neumonía por Pneumocystis",
+      "PJP",
+      "PCP",
+      "Neumocistosis pulmonar"
+    ],
+    "synonyms_en": [
+      "Pneumocystis jirovecii pneumonia",
+      "PJP",
+      "PCP"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neumonología",
+      "Hematología y Oncología",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "respiratory"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Neumonía fúngica oportunista grave en pacientes con VIH (CD4 <200/µL sin profilaxis) o inmunosupresión celular no-VIH (corticoides ≥20 mg/d prednisona >4 sem, rituximab, trasplante, hematooncología). Presentación clásica: disnea progresiva, tos seca, hipoxemia desproporcionada al esfuerzo (auscultación sorprendentemente normal!), LDH elevada e infiltrados en vidrio esmerilado bilaterales en TACAR. Tratamiento 1L: TMP-SMX dosis altas x 21 días + PREDNISONA ADYUVANTE OBLIGATORIA en VIH si PaO2 <70 mmHg o gradiente A-a ≥35 mmHg!",
+    "fisiopatologia_esencial": "Proliferación alveolar de trofozoítos de P. jirovecii -> exudado espumoso eosinofílico intraalveolar + inflamación neutrofílica severa -> bloqueo de difusión alvéolo-capilar e hipoxemia refractaria.",
+    "epidemiologia_clave": "Mortalidad 10–20% en VIH y 30–50% en inmunocomprometidos no-VIH (donde evoluciona de forma mucho más fulminante).",
+    "factores_de_riesgo": [
+      "VIH con CD4 <200/µL sin profilaxis TMP-SMX",
+      "Corticoides sistémicos prolongados (≥20 mg/d prednisona >1 mes)",
+      "Quimioterapia hematológica / trasplante de órgano sólido o médula",
+      "Terapias biológicas depletoras de linfocitos / inmunosupresores"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "La hipoxemia marcada con desaturación al caminar + auscultación pulmonar limpia + vidrio esmerilado perihiliar en inmunocomprometido grita PJP!",
+      "En VIH con PaO2 <70 mmHg o A-a ≥35 mmHg: iniciar Prednisona 40 mg c/12 h (x5 d -> 40 mg/d x5 d -> 20 mg/d x11 d) ANTES o junto a TMP-SMX (reduce mortalidad y fallo respiratorio 50%!).",
+      "NO retrasar TMP-SMX esperando la broncoscopía (la sensibilidad de PCR/inmunofluorescencia en LBA persiste alta varios días!)."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar PJP por una Rx de tórax normal (hasta 10–20% tienen Rx normal al inicio -> pedir TACAR + β-D-glucano!).",
+      "Olvidar los corticoides adyuvantes en PJP hipoxémica VIH (deterioro respiratorio paradójico a los días 3–5 por lisis fúngica!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Neumonía grave por COVID-19 / viral",
+      "Aspergilosis pulmonar invasiva",
+      "Tuberculosis pulmonar miliar",
+      "Neumonitis inducida por fármacos / edema pulmonar"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pjp_hiv_cd4_lt_200_or_steroids_chemo_immunocompromised",
+      "name": "VIH con CD4 <200/µL (sin profilaxis) o inmunosupresión no-VIH (corticoides crónicos, quimioterapia, trasplante)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002721",
+      "snomed_ct": "75549005",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "pjp_host",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "narrative_phrases_es": [
+        "vih cd4 menor 200 con disnea seca e hipoxemia pjp",
+        "inmunocomprometido por corticoides con neumonia por pneumocystis",
+        "neumonia por pneumocystis jirovecii pcp"
+      ],
+      "clinical_pearl": "Casi inexistente en inmunocompetentes; siempre verificar CD4/terapia inmunosupresora."
+    },
+    {
+      "id": "pjp_subacute_dry_cough_exertional_desaturation_clear_lungs",
+      "name": "Disnea progresiva, tos seca e hipoxemia/desaturación de esfuerzo desproporcionada a la auscultación pulmonar",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002094",
+      "snomed_ct": "75549005",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "pjp_hypox",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "narrative_phrases_es": [
+        "tos seca disnea progresiva y desaturacion de esfuerzo con pulmones limpios",
+        "hipoxemia desproporcionada con pao2 menor 70 en vih"
+      ],
+      "clinical_pearl": "La caída de SpO2 ≥3–5% al caminar es un hallazgo clásico de cabecera."
+    },
+    {
+      "id": "pjp_elevated_ldh_and_serum_beta_d_glucan",
+      "name": "LDH sérica marcadamente elevada y (1,3)-β-D-glucano sérico muy alto (>200–500 pg/mL)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0025435",
+      "snomed_ct": "75549005",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 8.8
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.24
+      },
+      "independence_group": "pjp_ldh",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "narrative_phrases_es": [
+        "ldh muy alta y beta d glucano positivo sospecha pjp",
+        "beta d glucano elevado con vidrio esmerilado en inmunocomprometido"
+      ],
+      "clinical_pearl": "Un β-D-glucano negativo tiene VPN >95% en VIH y ayuda mucho a descartar PJP!"
+    },
+    {
+      "id": "pjp_fever_oral_thrush_or_spontaneous_pneumothorax",
+      "name": "Fiebre subaguda, candidiasis orofaríngea (muguet) o neumotórax espontáneo por quistes subpleurales",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002107",
+      "snomed_ct": "75549005",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "pjp_ptx",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "narrative_phrases_es": [
+        "muguet oral fiebre e hipoxemia sospecha pneumocystis",
+        "neumotorax espontaneo en paciente vih con pjp"
+      ],
+      "clinical_pearl": "Los neumatoceles de PJP predisponen a neumotórax espontáneo difícil de reexpandir."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "emergency": {
+      "low": 0.02,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "pjp_hiv_cd4_lt_200_or_steroids_chemo_immunocompromised",
+      "pjp_subacute_dry_cough_exertional_desaturation_clear_lungs",
+      "pjp_fever_oral_thrush_or_spontaneous_pneumothorax"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "pjp_stat_high_dose_tmpsmx_plus_adjunctive_prednisone_if_pao2_lt70_or_aa_ge35",
+      "label": "STAT PJP: iniciar TMP-SMX dosis altas (15–20 mg/kg/d TMP) sin esperar LBA + Prednisona adyuvante si PaO2 <70 mmHg o gradiente A-a ≥35 mmHg — Los corticoides adyuvantes reducen a la mitad la intubación y mortalidad en PJP hipoxémica en VIH; el retraso terapéutico en no-VIH eleva mortalidad >40%.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "ECIL_PJP_2016"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pjp_bal_or_induced_sputum_pcr_dfa_and_hrct_ggo",
+      "name": "LBA / Esputo Inducido (Inmunofluorescencia DFA / qPCR cuantitativa P. jirovecii) + TACAR Tórax (vidrio esmerilado bilateral perihiliar con respeto subpleural)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma microbiológicamente P. jirovecii y descarta coinfecciones oportunistas (CMV, TB, Aspergillus).",
+      "expected_findings": "DFA/qPCR positiva para P. jirovecii + patrón difuso en vidrio esmerilado y quistes en TACAR.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "loinc_code": "51657-5",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "turnaround_hours": 6.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "ward",
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "pjp_bal",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ECIL_PJP_2016"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.92,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "LBA/Esputo PCR-DFA + TACAR vidrio esmerilado confirman PJP",
+          "phrases": [
+            "lba positivo para pneumocystis jirovecii pjp",
+            "tacar vidrio esmerilado y pcr positiva pneumocystis"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "LBA PCR/DFA negativo y TACAR normal (excluye PJP)",
+          "phrases": [
+            "lba negativo descarta pneumocystis jirovecii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pjp_abg_pao2_aa_gradient_and_beta_d_glucan",
+      "name": "Gasometría Arterial (PaO2 <70 mmHg / gradiente A-a ≥35 mmHg -> define indicación de Prednisona!) + (1,3)-β-D-Glucano",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Define indicación obligatoria de corticoides adyuvantes y aporta altísimo VPN con BDG.",
+      "expected_findings": "PaO2 <70 mmHg o A-a ≥35 mmHg + BDG sérico >80–200 pg/mL.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "2703-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "pjp_abg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ECIL_PJP_2016"
+      ]
+    },
+    {
+      "id": "pjp_baseline_cd4_g6pd_potassium_renal_safety",
+      "name": "Recuento CD4 + Actividad G6PD + Potasio/Creatinina Basales (seguridad TMP-SMX / Primaquina)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Previene hemólisis por Primaquina/Dapsona en déficit de G6PD e hiperkalemia por TMP-SMX.",
+      "expected_findings": "CD4 <200/µL, G6PD normal y K+/TFG basales.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "24467-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Maschmeyer_JAC_PJP_2016",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "ward",
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "pjp_safe",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ECIL_PJP_2016"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ecil_pjp_criteria_2016",
+      "name": "Criterios Diagnósticos y de Gravedad ECIL para PJP",
+      "source_guideline_ref": "ECIL_PJP_2016",
+      "criteria_type": "additive_score",
+      "summary": "Huésped inmunocomprometido + vidrio esmerilado/hipoxemia + confirmación LBA/esputo + gasometría para corticoides.",
+      "items": [
+        {
+          "id": "pjp_crit_host_ct",
+          "label": "Inmunocompromiso celular + hipoxemia/TACAR en vidrio esmerilado",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "pjp_crit_micro",
+          "label": "Confirmación por DFA/qPCR en LBA o esputo inducido (o BDG alto + clínica en empírico)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PNEUMOCYSTIS_JIROVECII_PNEUMONIA_CONFIRMED",
+          "label": "Criterios cumplidos para Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "PNEUMOCYSTIS_JIROVECII_PNEUMONIA_SUSPECTED",
+          "label": "Sospecha parcial de Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "PNEUMOCYSTIS_JIROVECII_PNEUMONIA_UNLIKELY",
+          "label": "Criterios no cumplidos para Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin terapia específica, progresa a SDRA hipoxémico refractario, neumotórax y muerte.",
+    "expected_course_treated": "Sobrevida 80–90% en VIH con diagnóstico y corticoides precoces; más grave en no-VIH.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 4–8",
+        "expected_markers": "Estabilización de SpO2/PaO2 y descenso de fiebre (no cambiar régimen antes del día 4–8 salvo deterioro claro!).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 21 + Profilaxis secundaria",
+        "expected_markers": "Completar 21 días y pasar a profilaxis secundaria con TMP-SMX (e iniciar TAR en VIH dentro de las 2 semanas).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Insuficiencia respiratoria aguda / SDRA y neumotórax espontáneo",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Insuficiencia respiratoria aguda / SDRA y neumotórax espontáneo"
+      },
+      {
+        "name": "Hiperkalemia grave, LRA, rash severo o mielotoxicidad por TMP-SMX dosis altas",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hiperkalemia grave, LRA, rash severo o mielotoxicidad por TMP-SMX dosis altas"
+      },
+      {
+        "name": "Síndrome de reconstitución inmune (IRIS) tras iniciar TAR",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome de reconstitución inmune (IRIS) tras iniciar TAR"
+      }
+    ],
+    "prognosis": "Sobrevida 80–90% en VIH con diagnóstico y corticoides precoces; más grave en no-VIH.",
+    "escalation_or_hospitalization_criteria": [
+      "Monitorizar K+, creatinina, hemograma cada 48–72 h durante TMP-SMX dosis altas y mantener profilaxis secundaria hasta CD4 >200 x ≥3 meses."
+    ],
+    "follow_up_and_monitoring": "Monitorizar K+, creatinina, hemograma cada 48–72 h durante TMP-SMX dosis altas y mantener profilaxis secundaria hasta CD4 >200 x ≥3 meses."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pjp_1l_tmpsmx_prednisone",
+      "scenario_label": "TMP-SMX Dosis Altas + Corticoide Adyuvante si Hipoxemia (ECIL)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Neumonía por Pneumocystis jirovecii (PJP / PCP · ECIL)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "pjp_1l_tmpsmx_plus_steroid",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Universal: TMP-SMX 15–20 mg/kg/día (componente TMP) IV/VO div c/6–8 h x 21 d + Prednisona si PaO2 <70 o A-a ≥35",
+          "selection_criteria": "Indicación según guía ECIL_PJP_2016.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ECIL_PJP_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Universal: TMP-SMX 15–20 mg/kg/día (componente TMP) IV/VO div c/6–8 h x 21 d + Prednisona si PaO2 <70 o A-a ≥35"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Trimetoprima-Sulfametoxazol (TMP-SMX) dosis altas",
+              "inn_en": "sulfamethoxazole_trimethoprim",
+              "drug_class": "Antifolato sulfonamida 1L PJP",
+              "rxcui": "10831",
+              "atc": [
+                "J01EE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "15–20 mg/kg/día de TMP IV o VO dividido cada 6–8 h x 21 días (vigilar K+ y creatinina!)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 21,
+                  "max_days": 21,
+                  "label": "21 días + profilaxis secundaria"
+                },
+                "adjustments": {
+                  "renal": "Reducir 50% si TFG 15–30 mL/min",
+                  "hepatic": "Vigilar perfil hepático",
+                  "elderly_frail": "Alto riesgo de hiperkalemia (bloqueo canal ENaC tipo amilorida!)",
+                  "pregnancy_lactation": "Suplementar ácido fólico; evitar a término si alternativa"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Potasio sérico c/48 h",
+                  "Creatinina",
+                  "Hemograma y rash"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1200,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Neumonía por P. jirovecii 1L",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            },
+            {
+              "drug_name_es": "Prednisona VO (adyuvante si PaO2 <70 o A-a ≥35)",
+              "inn_en": "prednisone",
+              "drug_class": "Corticoide sistémico adyuvante",
+              "rxcui": "8640",
+              "atc": [
+                "H02AB07"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "40 mg VO c/12 h días 1–5",
+                "maintenance_dose": "40 mg/d días 6–10, luego 20 mg/d días 11–21 (reduce mortalidad 50% en VIH hipoxémico!)",
+                "route": "oral",
+                "frequency_label": "Pauta descendente 21 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 21,
+                  "max_days": 21,
+                  "label": "21 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar glucemia",
+                  "pregnancy_lactation": "Segura en hipoxemia materna"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 / PaO2",
+                  "Glucemia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 80,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "PJP hipoxémica adyuvante",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pjp_2l_primaquine_clindamycin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2L (Alergia grave a sulfas / intolerancia): Primaquina 30 mg/d VO + Clindamicina 600 mg IV c/8 h (verificar G6PD!)",
+          "selection_criteria": "Indicación según guía ECIL_PJP_2016.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ECIL_PJP_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "2L (Alergia grave a sulfas / intolerancia): Primaquina 30 mg/d VO + Clindamicina 600 mg IV c/8 h (verificar G6PD!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Clindamicina IV + Primaquina VO (verificar G6PD!)",
+              "inn_en": "clindamycin",
+              "drug_class": "Lincosamida + 8-aminoquinolina",
+              "rxcui": "2582",
+              "atc": [
+                "J01FF01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Clindamicina 600 mg IV c/8 h + Primaquina 30 mg VO c/24 h x 21 d (DESCARTAR déficit G6PD antes de Primaquina!)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 21,
+                  "max_days": 21,
+                  "label": "21 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Vigilar en hepatopatía grave",
+                  "elderly_frail": "Vigilar C. difficile y metahemoglobinemia",
+                  "pregnancy_lactation": "Primaquina contraindicada en embarazo (usar Pentamidina/Atovacuona)"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Actividad G6PD",
+                  "Hemoglobina / hemólisis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1800,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "PJP 2L alergia sulfas",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PJP_TMPSMX_SPIRONOLACTONE_WARFARIN_HYPERK_BLEED_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "spironolactone",
+        "ibuprofen",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "C03D",
+        "C09A",
+        "C09C",
+        "B01AA",
+        "M01A",
+        "L01BA01"
+      ],
+      "message": "PJP con TMP-SMX dosis altas (ECIL): Espironolactona (y IECA/ARA-II/AINEs) + TMP-SMX provocan HIPERKALEMIA LETAL y LRA (efecto tipo amilorida en túbulo colector); TMP-SMX potencia brutalmente Warfarina/Fenitoína y está CONTRAINDICADO con Metotrexato (pancitopenia fatal!).",
+      "guideline_ref": "ECIL_PJP_2016",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ECIL_PJP_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "27179025",
+      "note": "Maschmeyer_JAC_PJP_2016"
+    },
+    {
+      "type": "ICD11",
+      "id": "1F2G.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "28ad7a62e96ad86d",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

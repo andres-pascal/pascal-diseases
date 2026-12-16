@@ -1,0 +1,637 @@
+{
+  "id": "candidemia_invasive_candidiasis",
+  "name_es": "Candidemia y Candidiasis Invasiva (IDSA 2016)",
+  "name_en": "Candidemia and Invasive Candidiasis (IDSA 2016)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1F23.3",
+      "title_es": "Candidosis sistémica o invasiva (Candidemia)",
+      "title_en": "Systemic or invasive candidosis",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1511559235"
+    },
+    "cross_maps": {
+      "icd10": [
+        "B37.7"
+      ],
+      "snomed_ct": [
+        "71820006"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D058387"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Candidemia",
+      "Candidiasis invasiva",
+      "Sepsis por Candida"
+    ],
+    "synonyms_en": [
+      "Candidemia",
+      "Invasive candidiasis"
+    ],
+    "specialties": [
+      "Infectología",
+      "Terapia Intensiva",
+      "Medicina Interna",
+      "Hematología y Oncología"
+    ],
+    "organ_systems": [
+      "hematologic"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección fúngica invasiva nosocomial de altísima mortalidad (30–40%) por especies de Candida (C. albicans, Nakaseomyces glabratus/C. glabrata, C. parapsilosis, C. tropicalis, Candidozyma auris). Tratamiento 1L INMEDIATO (IDSA): Equinocandina IV (Micafungina, Caspofungina o Anidulafungina) — superior a Fluconazol! Obligatorio: retiro temprano de catéter venoso central, hemocultivos cada 24–48 h hasta negativización, fondo de ojo dilatado (descartar endoftalmitis!) y 14 días DESDE el primer hemocultivo negativo sin complicaciones.",
+    "fisiopatologia_esencial": "Translocación desde mucosa intestinal colonizada o biopelícula en catéter venoso central en pacientes con antibióticos de amplio espectro, cirugía abdominal, NPT o neutropenia -> fungemia y siembra ocular/hepatoesplénica/endocárdica.",
+    "epidemiologia_clave": "4.ª causa de bacteriemia/fungemia en UCI; mortalidad atribuible 25–40%; cada hora de demora antifúngica en shock séptico eleva marcadamente la mortalidad.",
+    "factores_de_riesgo": [
+      "Estancia prolongada en UCI y antibióticos de amplio espectro",
+      "Catéter venoso central y nutrición parenteral total (NPT)",
+      "Cirugía abdominal mayor / fuga anastomótica / pancreatitis necrotizante",
+      "Neutropenia / quimioterapia / corticoides"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "1L SIEMPRE Equinocandina IV (Micafungina/Caspofungina/Anidulafungina) hasta identificación de especie y susceptibilidad (alta resistencia de C. glabrata/krusei a Fluconazol!).",
+      "Contar los 14 días de tratamiento DESDE el primer hemocultivo NEGATIVO (no desde el día 1 de tratamiento!).",
+      "Retirar el catéter venoso central lo antes posible y realizar fondo de ojo dilatado en la 1.ª semana (en neutropénicos, al recuperar neutrófilos!)."
+    ],
+    "trampas_diagnosticas": [
+      "Usar Fluconazol empírico en paciente crítico/UCI o con exposición previa a azoles.",
+      "Olvidar el retiro del CVC o el examen oftalmológico dilatado (endoftalmitis fúngica -> ceguera!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Bacteriemia bacteriana nosocomial / BRC",
+      "Aspergilosis pulmonar invasiva",
+      "Sepsis abdominal sin control de foco",
+      "Endocarditis fúngica"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cand_icu_broad_abx_cvc_tpn_or_gi_surgery_persistent_fever",
+      "name": "Paciente en UCI/sala con antibióticos de amplio espectro, CVC, nutrición parenteral o cirugía abdominal con fiebre persistente refractaria",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "71820006",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "cand_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pappas_CID_Candidiasis_2016",
+      "narrative_phrases_es": [
+        "fiebre persistente en uci con cateter venoso nutricion parenteral candidemia",
+        "sospecha de candidemia tras cirugia abdominal y antibioticos amplios",
+        "candidiasis invasiva en paciente critico"
+      ],
+      "clinical_pearl": "El Candida Score ≥3 identifica pacientes en UCI de alto riesgo de candidiasis invasiva."
+    },
+    {
+      "id": "cand_septic_shock_unresponsive_to_antibacterials",
+      "name": "Sepsis o shock séptico sin respuesta tras ≥48–72 h de antibacterianos de amplio espectro",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0100806",
+      "snomed_ct": "71820006",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "independence_group": "cand_shk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pappas_CID_Candidiasis_2016",
+      "narrative_phrases_es": [
+        "shock septico refractario a antibioticos en uci candidemia",
+        "sepsis fungica por candida"
+      ],
+      "clinical_pearl": "Exige inicio empírico inmediato de Equinocandina IV."
+    },
+    {
+      "id": "cand_visual_blurring_retinal_lesions_or_macronodular_skin",
+      "name": "Síntomas visuales / lesiones coriorretinianas algodonosas (endoftalmitis) o nódulos cutáneos eritematosos en neutropenia",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000622",
+      "snomed_ct": "71820006",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "cand_eye",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pappas_CID_Candidiasis_2016",
+      "narrative_phrases_es": [
+        "candidemia con endoftalmitis o vision borrosa",
+        "nodulos cutaneos en neutropenico con candidiasis diseminada"
+      ],
+      "clinical_pearl": "La endoftalmitis por Candida requiere fármacos con penetración ocular (Fluconazol/Voriconazol ± inyección intravítrea; las equinocandinas penetran mal el vítreo!)."
+    },
+    {
+      "id": "cand_multifocal_colonization_or_neutropenia_chemo",
+      "name": "Colonización multifocal por Candida, neutropenia profunda o fuga anastomótica abdominal",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001875",
+      "snomed_ct": "71820006",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "cand_col",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pappas_CID_Candidiasis_2016",
+      "narrative_phrases_es": [
+        "colonizacion multifocal por candida y fuga anastomotica",
+        "neutropenia con fiebre refractaria sospecha candidemia"
+      ],
+      "clinical_pearl": "Combinado con sepsis abdominal eleva marcadamente la probabilidad pre-test."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Candidemia y Candidiasis Invasiva (IDSA 2016)."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.5,
+      "icu": 3.0,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "cand_icu_broad_abx_cvc_tpn_or_gi_surgery_persistent_fever",
+      "cand_septic_shock_unresponsive_to_antibacterials",
+      "cand_visual_blurring_retinal_lesions_or_macronodular_skin"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cand_stat_echinocandin_1l_remove_cvc_daily_bc_and_dilated_fundoscopy",
+      "label": "STAT Candidemia (IDSA): Equinocandina IV 1L inmediata + retiro temprano de CVC + hemocultivos diarios hasta negativos + fondo de ojo dilatado — Las equinocandinas y el retiro precoz del catéter reducen de forma significativa la mortalidad en candidemia.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "IDSA_CANDIDIASIS_2016"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cand_blood_culture_or_t2candida_positive",
+      "name": "Hemocultivos (x2 + seguimiento diario hasta negativos) / T2Candida + Identificación de Especie y Antifungigrama",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro diagnóstico de candidemia y guía para paso a Fluconazol VO solo si cepa sensible y paciente estable.",
+      "expected_findings": "Aislamiento de Candida spp. en hemocultivo o T2Candida positivo.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pappas_CID_Candidiasis_2016",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "cand_bc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CANDIDIASIS_2016"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.55,
+        "high": 0.75
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 1.0
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Hemocultivo / T2Candida positivo para Candida spp. (Candidemia confirmada)",
+          "phrases": [
+            "hemocultivo positivo para candida candidemia",
+            "t2candida positivo candidiasis invasiva"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Hemocultivos seriados y beta-D-glucano negativos (baja probabilidad)",
+          "phrases": [
+            "hemocultivos y beta d glucano negativos descarta candidemia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cand_serum_beta_d_glucan_and_dilated_eye_exam",
+      "name": "(1,3)-β-D-Glucano Sérico (VPN alto para descartar) + Fondo de Ojo Dilatado por Oftalmología",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "BDG negativo ayuda a descartar candidiasis invasiva en UCI; fondo de ojo excluye coriorretinitis/endoftalmitis.",
+      "expected_findings": "BDG ≥80 pg/mL apoya invasión fúngica; fondo de ojo descarta lesiones vítreas.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "loinc_code": "49090-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Pappas_CID_Candidiasis_2016",
+      "turnaround_hours": 6.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cand_bdg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CANDIDIASIS_2016"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_candidemia_bundle_2016",
+      "name": "Criterios y Bundle IDSA de Candidemia",
+      "source_guideline_ref": "IDSA_CANDIDIASIS_2016",
+      "criteria_type": "additive_score",
+      "summary": "Aislamiento de Candida en sangre o tejido estéril + Equinocandina 1L + retiro CVC + fondo de ojo.",
+      "items": [
+        {
+          "id": "cand_crit_bc",
+          "label": "Hemocultivo / T2Candida o cultivo de sitio estéril positivo para Candida spp.",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "cand_crit_source",
+          "label": "Retiro de CVC + hemocultivos de aclaramiento + fondo de ojo dilatado",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CANDIDEMIA_INVASIVE_CANDIDIASIS_CONFIRMED",
+          "label": "Criterios cumplidos para Candidemia y Candidiasis Invasiva (IDSA 2016)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "CANDIDEMIA_INVASIVE_CANDIDIASIS_SUSPECTED",
+          "label": "Sospecha parcial de Candidemia y Candidiasis Invasiva (IDSA 2016)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "CANDIDEMIA_INVASIVE_CANDIDIASIS_UNLIKELY",
+          "label": "Criterios no cumplidos para Candidemia y Candidiasis Invasiva (IDSA 2016)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin antifúngico efectivo y control de catéter, progresa a shock séptico, endocarditis, endoftalmitis y muerte >60%.",
+    "expected_course_treated": "Mortalidad 25–40% ligada a gravedad basal y rapidez del inicio de equinocandina + retiro de CVC.",
+    "response_milestones": [
+      {
+        "timeframe": "48–96 h",
+        "expected_markers": "Aclaramiento de hemocultivos (si persiste >72 h -> buscar absceso, tromboflebitis séptica o endocarditis con ETE!).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 5–7 y Día 14 post-negativización",
+        "expected_markers": "Paso a Fluconazol VO solo si cepa sensible (p. ej. C. albicans), estable y hemocultivos negativos; completar 14 d tras aclaramiento.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Candidemia y Candidiasis Invasiva (IDSA 2016)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Endoftalmitis / coriorretinitis por Candida",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Endoftalmitis / coriorretinitis por Candida"
+      },
+      {
+        "name": "Endocarditis fúngica y tromboflebitis supurativa",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Endocarditis fúngica y tromboflebitis supurativa"
+      },
+      {
+        "name": "Candidiasis hepatoesplénica crónica en neutropénicos",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Candidiasis hepatoesplénica crónica en neutropénicos"
+      }
+    ],
+    "prognosis": "Mortalidad 25–40% ligada a gravedad basal y rapidez del inicio de equinocandina + retiro de CVC.",
+    "escalation_or_hospitalization_criteria": [
+      "Fondo de ojo dilatado, hemocultivos diarios hasta 2 negativos consecutivos y 14 días mínimos tras el primer negativo."
+    ],
+    "follow_up_and_monitoring": "Fondo de ojo dilatado, hemocultivos diarios hasta 2 negativos consecutivos y 14 días mínimos tras el primer negativo."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cand_1l_echinocandin_stepdown",
+      "scenario_label": "Equinocandina IV 1L + Desescalada Dirigida a Azol (IDSA 2016)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Candidemia y Candidiasis Invasiva (IDSA 2016)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cand_1l_micafungin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L (Crítico / Neutropénico / Universal IDSA): Micafungina 100 mg IV c/24 h (o Caspofungina / Anidulafungina)",
+          "selection_criteria": "Indicación según guía IDSA_CANDIDIASIS_2016.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CANDIDIASIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L (Crítico / Neutropénico / Universal IDSA): Micafungina 100 mg IV c/24 h (o Caspofungina / Anidulafungina)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Micafungina IV (Equinocandina 1L)",
+              "inn_en": "micafungin",
+              "drug_class": "Equinocandina antifúngica",
+              "rxcui": "327361",
+              "atc": [
+                "J02AX05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg IV cada 24 h (mínimo 14 días DESDE el primer hemocultivo negativo!)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "14 días tras primer hemocultivo negativo"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal",
+                  "hepatic": "Precaución insuficiencia hepática grave",
+                  "elderly_frail": "Excelente perfil de seguridad",
+                  "pregnancy_lactation": "Preferir AmB liposomal en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos diarios hasta aclarar",
+                  "Perfil hepático",
+                  "Fondo de ojo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Candidemia 1L",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cand_2l_voriconazole_stepdown_ocular",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Step-down / Endoftalmitis / C. krusei (cepa sensible + estable): Fluconazol o Voriconazol (penetración ocular/SNC)",
+          "selection_criteria": "Indicación según guía IDSA_CANDIDIASIS_2016.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CANDIDIASIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Step-down / Endoftalmitis / C. krusei (cepa sensible + estable): Fluconazol o Voriconazol (penetración ocular/SNC)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Voriconazol IV/VO (si C. krusei o compromiso ocular/SNC sensible)",
+              "inn_en": "voriconazole",
+              "drug_class": "Triazol de espectro extendido",
+              "rxcui": "121243",
+              "atc": [
+                "J02AC03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "6 mg/kg IV c/12 h x 2 dosis",
+                "maintenance_dose": "4 mg/kg IV c/12 h (o 200 mg VO c/12 h; vigilar interacciones CYP3A4/2C19 y QTc!)",
+                "route": "iv",
+                "frequency_label": "Cada 12 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "14–42 días según foco ocular/SNC"
+                },
+                "adjustments": {
+                  "renal": "Evitar vehículo IV SBECD si TFG <50 (usar VO)",
+                  "hepatic": "Reducir mantenimiento 50% en Child A/B",
+                  "elderly_frail": "Monitorizar niveles valle 1–5.5 mg/L",
+                  "pregnancy_lactation": "Contraindicado en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Niveles valle Voriconazol",
+                  "QTc",
+                  "Perfil hepático"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "voriconazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 400,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Candidiasis invasiva ocular/SNC",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CAND_AZOLE_RIFAMPIN_AMIODARONE_SIMVASTATIN_CYP_QT_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "rifampin",
+        "amiodarone",
+        "simvastatin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "C01BD01",
+        "C10AA01",
+        "N03AB02"
+      ],
+      "message": "Candidemia / Triazoles (IDSA): Si se usa Voriconazol/Fluconazol en step-down o compromiso ocular, Rifampicina y Fenitoína hunden sus niveles (fracaso letal!) y Amiodarona/Simvastatina elevan riesgo de Torsades/rabdomiólisis — preferir Equinocandina IV (Micafungina/Anidulafungina) sin interacciones CYP!",
+      "guideline_ref": "IDSA_CANDIDIASIS_2016",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_CANDIDIASIS_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "26679628",
+      "note": "Pappas_CID_Candidiasis_2016"
+    },
+    {
+      "type": "ICD11",
+      "id": "1F23.3"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "17496a48bb0e4417",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

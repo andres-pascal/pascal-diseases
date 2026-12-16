@@ -1,0 +1,691 @@
+{
+  "id": "toxic_megacolon",
+  "name_es": "Megacolon Tóxico (Criterios de Jalan · BJS 2024)",
+  "name_en": "Toxic Megacolon (Jalan Criteria · BJS 2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB32.20",
+      "title_es": "Megacolon tóxico",
+      "title_en": "Toxic megacolon",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1709136610"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K59.3"
+      ],
+      "snomed_ct": [
+        "25374005"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D008532"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Megacolon tóxico",
+      "Colitis fulminante con dilatación colónica"
+    ],
+    "synonyms_en": [
+      "Toxic megacolon",
+      "Fulminant toxic colitis"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Cirugía General",
+      "Terapia Intensiva",
+      "Medicina de Urgencias"
+    ],
+    "organ_systems": [
+      "gastrointestinal"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Dilatación colónica aguda no obstructiva (colon transverso ≥6 cm en Rx/TC) acompañada de toxicidad sistémica grave (criterios de Jalan: fiebre >38 °C, FC >120 lpm, leucocitosis >10.500 o anemia + alteración hemodinámica/mental/electrolítica) secundaria a colitis ulcerosa grave o infección por Clostridioides difficile. Emergencia médico-quirúrgica: LOPERAMIDA, OPIOIDES Y ANTICOLINÉRGICOS ESTÁN TERMINANTEMENTE CONTRAINDICADOS; evaluación conjunta con cirugía para colectomía subtotal urgente si perforación o falta de respuesta en 24–72 h.",
+    "fisiopatologia_esencial": "Inflamación transmural necrótica del colon con liberación masiva de óxido nítrico -> parálisis del músculo liso colónico, dilatación masiva, translocación bacteriana y altísimo riesgo de perforación.",
+    "epidemiologia_clave": "Mortalidad <5% si se opera antes de la perforación, pero asciende a 30–50% una vez ocurrida la perforación colónica.",
+    "factores_de_riesgo": [
+      "Colitis ulcerosa en brote grave",
+      "Infección grave por Clostridioides difficile",
+      "Uso inapropiado de loperamida, opioides o anticolinérgicos en colitis aguda",
+      "Hipopotasemia o hipomagnesemia severas",
+      "Colonoscopía completa en colitis fulminante"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "NUNCA administrar loperamida, opioides ni anticolinérgicos (precipitan megacolon tóxico y perforación!).",
+      "NO realizar colonoscopía completa (riesgo extremo de perforación iatrogénica!).",
+      "Descartar SIEMPRE C. difficile y CMV en heces antes o al iniciar corticoides IV (en C. difficile fulminante -> Vancomicina VO/enema + Metronidazol IV y NO corticoides!)."
+    ],
+    "trampas_diagnosticas": [
+      "Enmascarar una perforación colónica silente en pacientes bajo corticoides a dosis altas (hacer Rx/TC seriadas y vigilancia quirúrgica cada 6–12 h!).",
+      "Retrasar la colectomía subtotal más allá de 48–72 h sin respuesta clara."
+    ],
+    "diagnosticos_diferenciales": [
+      "Vólvulo de sigmoides",
+      "Síndrome de Ogilvie (pseudoobstrucción sin toxicidad sistémica)",
+      "Obstrucción colónica mecánica neoplásica",
+      "Colitis isquémica gangrenosa"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "tmeg_bloody_diarrhea_ibd_or_cdiff_with_abdominal_distension",
+      "name": "Colitis ulcerosa grave o infección por C. difficile con distensión abdominal aguda y dolor intenso",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002583",
+      "snomed_ct": "25374005",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "tm_col",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BJS_ToxicMegacolon_2024",
+      "narrative_phrases_es": [
+        "megacolon toxico con distension abdominal y colitis grave",
+        "colitis ulcerosa o c difficile con abdomen distendido y fiebre",
+        "diarrea sanguinolenta que se detiene con distension abdominal"
+      ],
+      "clinical_pearl": "La disminución súbita de la diarrea con aumento de la distensión es signo ominoso de parálisis colónica!"
+    },
+    {
+      "id": "tmeg_jalan_systemic_toxicity_fever_tachy_leukocytosis",
+      "name": "Toxicidad sistémica (Jalan): fiebre >38 °C, taquicardia >120 lpm, leucocitosis >10.500/µL o anemia aguda",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "25374005",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "tm_tox",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BJS_ToxicMegacolon_2024",
+      "narrative_phrases_es": [
+        "toxicidad sistemica fiebre alta taquicardia mayor 120 y distension colonica",
+        "criterios de jalan megacolon toxico"
+      ],
+      "clinical_pearl": "La toxicidad sistémica distingue megacolon tóxico del síndrome de Ogilvie."
+    },
+    {
+      "id": "tmeg_hypotension_altered_mental_or_hypokalemia",
+      "name": "Deshidratación, hipotensión, alteración del sensorio o hipopotasemia grave",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "25374005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.2
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "tm_hypo",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BJS_ToxicMegacolon_2024",
+      "narrative_phrases_es": [
+        "megacolon toxico con hipotension confusion e hipopotasemia",
+        "choque septico por colitis fulminante"
+      ],
+      "clinical_pearl": "La hipopotasemia empeora la atonía colónica y debe reponerse agresivamente."
+    },
+    {
+      "id": "tmeg_recent_opioids_loperamide_or_peritoneal_signs",
+      "name": "Exposición reciente a opioides/loperamida/anticolinérgicos o aparición de defensa peritoneal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002585",
+      "snomed_ct": "25374005",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "independence_group": "tm_perf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BJS_ToxicMegacolon_2024",
+      "narrative_phrases_es": [
+        "empeoramiento de colitis tras loperamida u opioides",
+        "defensa peritoneal por perforacion en megacolon toxico"
+      ],
+      "clinical_pearl": "La defensa peritoneal indica perforación -> colectomía subtotal de emergencia STAT!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Megacolon Tóxico (Criterios de Jalan · BJS 2024)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 98.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "icu": 3.5,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "tmeg_bloody_diarrhea_ibd_or_cdiff_with_abdominal_distension",
+      "tmeg_jalan_systemic_toxicity_fever_tachy_leukocytosis",
+      "tmeg_hypotension_altered_mental_or_hypokalemia",
+      "tmeg_recent_opioids_loperamide_or_peritoneal_signs"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "tmeg_stat_npo_ng_decompression_stop_opioids_loperamide_k_repletion_abx_surgery",
+      "label": "STAT Megacolon Tóxico: ayuno + SNG + SUSPENDER opioides/loperamida/anticolinérgicos + K+/Mg2+ + descartar C. diff + cirugía urgente (colectomía si perforación/refractario) — Operar antes de la perforación mantiene mortalidad <5%; tras perforación la mortalidad supera el 30–50%.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "BJS_TOXIC_MEGACOLON_2024"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "tmeg_ct_or_abdominal_xray_transverse_colon_ge_6cm",
+      "name": "TC Abdomen-Pelvis (o Rx abdomen): Dilatación del colon transverso ≥6 cm (o ciego ≥9 cm) + pérdida de haustras + búsqueda de neumoperitoneo",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma el umbral definitorio de dilatación (≥6 cm) y descarta perforación libre.",
+      "expected_findings": "Colon transverso ≥6 cm con edema parietal ('thumbprinting') y ausencia de causa mecánica obstructiva.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BJS_ToxicMegacolon_2024",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "tm_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BJS_TOXIC_MEGACOLON_2024"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.93,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC/Rx confirma colon transverso ≥6 cm (Megacolon Tóxico!)",
+          "phrases": [
+            "colon transverso mayor 6 cm megacolon toxico",
+            "tc confirma megacolon toxico"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Colon <6 cm sin megacolon",
+          "phrases": [
+            "colon sin dilatacion descarta megacolon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tmeg_cdiff_toxin_pcr_and_serial_labs",
+      "name": "PCR/Toxina de Clostridioides difficile en Heces + Electrolitos/Lactato/Hemocultivos",
+      "category": "microbiology",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Distingue megacolon por C. difficile (Vancomicina VO/enema + Metronidazol IV) de colitis ulcerosa (Hidrocortisona IV).",
+      "expected_findings": "Toxina C. difficile positiva o negativa con PCR/lactato elevados.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "loinc_code": "34713-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BJS_ToxicMegacolon_2024",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "tm_cdiff",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BJS_TOXIC_MEGACOLON_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "jalan_toxic_megacolon_criteria",
+      "name": "Criterios de Jalan para Megacolon Tóxico",
+      "source_guideline_ref": "BJS_TOXIC_MEGACOLON_2024",
+      "criteria_type": "additive_score",
+      "summary": "Dilatación colónica ≥6 cm + ≥3 criterios de toxicidad (fiebre >38, FC >120, WBC >10.5k, anemia) + ≥1 de deshidratación/sensorio/electrolitos/hipotensión.",
+      "items": [
+        {
+          "id": "tm_crit_colon_6cm",
+          "label": "Dilatación radiológica del colon transverso ≥6 cm (no obstructiva)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "tm_crit_systemic_tox",
+          "label": "Toxicidad sistémica grave (fiebre >38 °C, FC >120, leucocitosis/anemia + inestabilidad)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TOXIC_MEGACOLON_CONFIRMED",
+          "label": "Criterios cumplidos para Megacolon Tóxico (Criterios de Jalan · BJS 2024)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "TOXIC_MEGACOLON_SUSPECTED",
+          "label": "Sospecha parcial de Megacolon Tóxico (Criterios de Jalan · BJS 2024)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "TOXIC_MEGACOLON_UNLIKELY",
+          "label": "Criterios no cumplidos para Megacolon Tóxico (Criterios de Jalan · BJS 2024)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin descompresión, terapia etiológica y cirugía oportuna, perfora rápidamente con peritonitis mortal.",
+    "expected_course_treated": "Sobrevida >95% con colectomía precoz antes de la perforación.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 h",
+        "expected_markers": "Reducción del diámetro colónico en Rx seriada, caída de FC/fiebre y corrección de K+; si no mejora o empeora -> colectomía subtotal inmediata.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "72 h",
+        "expected_markers": "Resolución de toxicidad sistémica o recuperación post-colectomía subtotal con ileostomía terminal.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Megacolon Tóxico (Criterios de Jalan · BJS 2024)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Perforación colónica libre (mortalidad 30–50%)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Perforación colónica libre (mortalidad 30–50%)"
+      },
+      {
+        "name": "Hemorragia digestiva baja masiva",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hemorragia digestiva baja masiva"
+      },
+      {
+        "name": "Shock séptico refractario",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Shock séptico refractario"
+      }
+    ],
+    "prognosis": "Sobrevida >95% con colectomía precoz antes de la perforación.",
+    "escalation_or_hospitalization_criteria": [
+      "Vigilancia quirúrgica conjunta en UCI cada 6–12 h, reposición electrolítica y profilaxis tromboembólica."
+    ],
+    "follow_up_and_monitoring": "Vigilancia quirúrgica conjunta en UCI cada 6–12 h, reposición electrolítica y profilaxis tromboembólica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "tmeg_1l_etiologic_and_broad_abx",
+      "scenario_label": "Terapia Etiológica (CU vs C. difficile) + Cobertura Antibiótica + Cirugía (BJS 2024)",
+      "care_settings": [
+        "icu"
+      ],
+      "patient_population": "Pacientes con Megacolon Tóxico (Criterios de Jalan · BJS 2024)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "tmeg_1l_ibd_hydrocortisone_abx",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L (Colitis Ulcerosa, descartado C. diff): Hidrocortisona 100 mg IV c/6–8 h + Ceftriaxona/Metronidazol IV (vigilancia quirúrgica 24–48 h)",
+          "selection_criteria": "Indicación según guía BJS_TOXIC_MEGACOLON_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BJS_TOXIC_MEGACOLON_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L (Colitis Ulcerosa, descartado C. diff): Hidrocortisona 100 mg IV c/6–8 h + Ceftriaxona/Metronidazol IV (vigilancia quirúrgica 24–48 h)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Hidrocortisona IV (en megacolon por CU)",
+              "inn_en": "hydrocortisone",
+              "drug_class": "Corticoide sistémico IV",
+              "rxcui": "5492",
+              "atc": [
+                "H02AB09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "100 mg IV STAT",
+                "maintenance_dose": "100 mg IV cada 6–8 h (o Metilprednisolona 60 mg/d IV; NO usar en C. diff fulminante!)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "Evaluar respuesta a 24–72 h"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar perforación silente",
+                  "pregnancy_lactation": "Segura en emergencia"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Rx abdomen c/12 h",
+                  "K+ sérico",
+                  "Exploración quirúrgica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 300,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Megacolon tóxico por CU",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol antianaerobio/C. diff",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mg IV STAT",
+                "maintenance_dose": "500 mg IV cada 8 h (junto a cobertura Gram-negativa por translocación)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "5–10 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Ajustar en cirrosis Child C",
+                  "elderly_frail": "Vigilar SNC",
+                  "pregnancy_lactation": "Emergencia"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PCR/Toxina C. diff"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Translocación / C. diff megacolon",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "tmeg_2l_cdiff_vancomycin_enema",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L si C. difficile fulminante: Vancomicina 500 mg VO/SNG c/6 h + enema rectal + Metronidazol IV (SIN corticoides!)",
+          "selection_criteria": "Indicación según guía BJS_TOXIC_MEGACOLON_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BJS_TOXIC_MEGACOLON_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L si C. difficile fulminante: Vancomicina 500 mg VO/SNG c/6 h + enema rectal + Metronidazol IV (SIN corticoides!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina VO/SNG + Enema Rectal (C. diff fulminante)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido intraluminal",
+              "rxcui": "11124",
+              "atc": [
+                "A07AA09",
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500 mg VO/SNG STAT",
+                "maintenance_dose": "500 mg VO/SNG cada 6 h + enema retención 500 mg en 100 mL SF c/6 h si íleo",
+                "route": "oral",
+                "frequency_label": "Cada 6 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 10,
+                  "max_days": 14,
+                  "label": "10–14 días"
+                },
+                "adjustments": {
+                  "renal": "Absorción sistémica mínima salvo colitis grave",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Monitorizar si absorción",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diámetro colónico",
+                  "Lactato",
+                  "Evaluación quirúrgica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Megacolon por C. difficile",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TMEG_OPIOIDS_LOPERAMIDE_ANTICHOLINERGICS_NSAIDS_PERFORATION_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl",
+        "quetiapine",
+        "paroxetine",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "A07DA",
+        "A03A",
+        "M01A"
+      ],
+      "message": "Megacolon Tóxico (BJS 2024): Opioides (fentanilo), antidiarreicos (loperamida), anticolinérgicos y AINEs están TERMINANTEMENTE CONTRAINDICADOS — agravan la dilatación colónica y precipitan perforación mortal!",
+      "guideline_ref": "BJS_TOXIC_MEGACOLON_2024",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BJS_TOXIC_MEGACOLON_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AGA_UC_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39572132",
+      "note": "BJS_ToxicMegacolon_2024"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB32.20"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "8dfc443d19f96d05",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

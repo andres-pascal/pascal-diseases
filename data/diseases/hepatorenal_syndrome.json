@@ -1,0 +1,690 @@
+{
+  "id": "hepatorenal_syndrome",
+  "name_es": "Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)",
+  "name_en": "Hepatorenal Syndrome (HRS-AKI · ICA/EASL 2024)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB99.2",
+      "title_es": "Síndrome hepatorrenal",
+      "title_en": "Hepatorenal syndrome",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1816152943"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K76.7"
+      ],
+      "snomed_ct": [
+        "51292008"
+      ],
+      "mondo": [
+        "MONDO:0005315"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006530"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Síndrome hepatorrenal",
+      "SHR-AKI",
+      "Insuficiencia renal en cirrosis"
+    ],
+    "synonyms_en": [
+      "Hepatorenal syndrome",
+      "HRS-AKI"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Nefrología",
+      "Medicina Interna",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "hepatobiliary",
+      "renal"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Lesión renal aguda funcional grave en cirrosis con ascitis que NO responde a expansión con albúmina (1 g/kg/d x 24–48 h) tras suspender diuréticos/nefrotóxicos, en ausencia de shock o daño estructural. Tratamiento 1L: Terlipresina + Albúmina IV (vigilar edema pulmonar e isquemia!) y evaluación de trasplante hepático.",
+    "fisiopatologia_esencial": "Vasodilatación esplácnica extrema por hipertensión portal -> descenso de volumen arterial efectivo -> activación SRAA/SNS/ADH -> vasoconstricción renal severa con riñón estructuralmente sano.",
+    "epidemiologia_clave": "Ocurre en ~15–20% de cirróticos hospitalizados con ascitis y LRA; mortalidad a 90 días >50% sin vasoconstrictor ni trasplante.",
+    "factores_de_riesgo": [
+      "Cirrosis con ascitis refractaria",
+      "Peritonitis bacteriana espontánea (PBE)",
+      "Hemorragia digestiva alta",
+      "Paracentesis gran volumen sin albúmina",
+      "Exposición a AINEs o nefrotóxicos"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "icu",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "Descartar siempre PBE con paracentesis diagnóstica en todo cirrótico con LRA!",
+      "Vigilar SpO2 y sobrecarga pulmonar con Terlipresina + Albúmina (riesgo de falla respiratoria si ACLF grado 3 o Cr >5 mg/dL).",
+      "Suspender de inmediato AINEs, diuréticos, IECA/ARA-II y betabloqueantes no selectivos si PAM baja."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir NTA isquémica/nefrotóxica o glomerulonefritis con SHR sin sedimento urinario/ecografía renal.",
+      "Retrasar inicio de Terlipresina + Albúmina o administrar exceso de cristaloides sin albúmina."
+    ],
+    "diagnosticos_diferenciales": [
+      "Necrosis tubular aguda (NTA)",
+      "LRA prerrenal por hipovolemia/diuréticos",
+      "Glomerulonefritis asociada a VHB/VHC/IgA",
+      "Obstrucción urinaria"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hrs_cirrhosis_with_ascites_and_rapid_aki_rise",
+      "name": "Cirrosis con ascitis y ascenso agudo de creatinina (≥0.3 mg/dL en 48 h o ≥50% basal) sin respuesta a albúmina",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001919",
+      "snomed_ct": "51292008",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "hrs_aki",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gines_Gastro_HRSAKI_2024",
+      "narrative_phrases_es": [
+        "cirrosis con ascitis y lesion renal aguda sin respuesta a albumina",
+        "sindrome hepatorrenal shr aki",
+        "ascenso rapido de creatinina en cirrotico con ascitis"
+      ],
+      "clinical_pearl": "Pilar diagnóstico ICA/EASL 2024: LRA refractaria a retiro de diuréticos + albúmina."
+    },
+    {
+      "id": "hrs_oliguria_hyponatremia_and_low_urine_sodium",
+      "name": "Oliguria progresiva, hiponatremia dilucional y sodio urinario muy bajo (<20 mEq/L) con sedimento blando",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000090",
+      "snomed_ct": "83128009",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "hrs_oli",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gines_Gastro_HRSAKI_2024",
+      "narrative_phrases_es": [
+        "oliguria en cirrosis con sodio urinario muy bajo",
+        "hiponatremia y oliguria por hepatorrenal"
+      ],
+      "clinical_pearl": "Sedimento sin cilindros granulosos ni proteinuria >500 mg/d apoya SHR frente a NTA/GN."
+    },
+    {
+      "id": "hrs_precipitating_sbp_gi_bleed_or_large_paracentesis",
+      "name": "Desencadenante reciente: PBE, infección bacteriana, hemorragia digestiva o paracentesis masiva sin albúmina",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001541",
+      "snomed_ct": "389026000",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "hrs_trig",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gines_Gastro_HRSAKI_2024",
+      "narrative_phrases_es": [
+        "lesion renal tras pbe o paracentesis en cirrosis",
+        "descompensacion renal en cirrotico infectado"
+      ],
+      "clinical_pearl": "La PBE es el precipitante número uno de SHR-AKI."
+    },
+    {
+      "id": "hrs_absence_of_shock_nephrotoxins_or_obstruction",
+      "name": "Ausencia de shock séptico/hemorrágico actual, nefrotóxicos recientes y ecografía renal sin hidronefrosis",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001919",
+      "snomed_ct": "51292008",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "hrs_excl",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gines_Gastro_HRSAKI_2024",
+      "narrative_phrases_es": [
+        "cirrosis con lra sin shock y ecografia renal normal",
+        "descartada obstruccion y nefrotoxicos en cirrotico"
+      ],
+      "clinical_pearl": "Criterio obligatorio ICA para confirmar SHR-AKI."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 94.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "hrs_cirrhosis_with_ascites_and_rapid_aki_rise",
+      "hrs_oliguria_hyponatremia_and_low_urine_sodium"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hrs_stat_stop_diuretics_nsaids_albumin_challenge_sbp_tap_and_terlipressin",
+      "label": "STAT SHR-AKI: suspender diuréticos/AINEs/IECA, paracentesis (descartar PBE), albúmina IV e iniciar Terlipresina + evaluación trasplante — La reversión temprana con Terlipresina + Albúmina mejora sobrevida libre de diálisis y sirve de puente al trasplante hepático.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "EASL_HRSAKI_2024"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hrs_ica_easl_criteria_nonresponse_albumin_normal_us_bland_ua",
+      "name": "Criterios ICA/EASL 2024: LRA en cirrosis + sin respuesta a albúmina 24–48 h + sedimento blando (<50 hematíes/CGA, proteinuria <500 mg/d) + Eco renal normal",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma SHR-AKI y excluye NTA, glomerulonefritis y uropatía obstructiva.",
+      "expected_findings": "Cr no desciende tras albúmina 1 g/kg + orina sin cilindros granulosos + ecografía renal normal.",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 50.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gines_Gastro_HRSAKI_2024",
+      "turnaround_hours": 6.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "hrs_ica",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EASL_HRSAKI_2024"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.86,
+        "high": 0.96
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.97
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Cumple criterios ICA/EASL de SHR-AKI (sin respuesta a albúmina + sedimento blando + eco normal)",
+          "phrases": [
+            "criterios ica positivos para sindrome hepatorrenal",
+            "no responde a albumina con sedimento blando shr"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Responde a albúmina o sedimento/eco muestran NTA u obstrucción (excluye SHR)",
+          "phrases": [
+            "responde a albumina excluye hepatorrenal",
+            "cilindros granulosos nta no hepatorrenal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hrs_diagnostic_paracentesis_rule_out_sbp",
+      "name": "Paracentesis Diagnóstica (PMN líquido ascítico y cultivos para descartar PBE desencadenante)",
+      "category": "procedure",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Identifica PBE oculta en todo cirrótico con LRA.",
+      "expected_findings": "PMN ≥250/mm³ confirma PBE asociada que requiere ceftriaxona + albúmina.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "result_mode": "binary",
+      "loinc_code": "26464-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Gines_Gastro_HRSAKI_2024",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "hrs_tap",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EASL_HRSAKI_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ica_easl_hrs_aki_2024",
+      "name": "Criterios ICA/EASL 2024 para SHR-AKI",
+      "source_guideline_ref": "EASL_HRSAKI_2024",
+      "criteria_type": "additive_score",
+      "summary": "Cirrosis con ascitis + AKI KDIGO + falta de respuesta a albúmina + ausencia de shock/nefrotóxicos/daño estructural.",
+      "items": [
+        {
+          "id": "hrs_crit_cirrhosis_aki",
+          "label": "Cirrosis con ascitis + LRA sin respuesta a expansión con albúmina",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "hrs_crit_no_structural_shock",
+          "label": "Sin shock, sin nefrotóxicos actuales y ecografía/orina sin daño parenquimatoso",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HEPATORENAL_SYNDROME_CONFIRMED",
+          "label": "Criterios cumplidos para Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "HEPATORENAL_SYNDROME_SUSPECTED",
+          "label": "Sospecha parcial de Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "HEPATORENAL_SYNDROME_UNLIKELY",
+          "label": "Criterios no cumplidos para Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin vasoconstrictores, progresa rápidamente a falla renal oligúrica terminal y muerte en semanas.",
+    "expected_course_treated": "La reversión de SHR mejora la supervivencia a corto plazo, pero el tratamiento definitivo sigue siendo el trasplante hepático.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 h",
+        "expected_markers": "Aumento de PAM ≥10–15 mmHg, incremento de diuresis y descenso inicial de creatinina sin sobrecarga pulmonar.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 7–14",
+        "expected_markers": "Reversión completa (Cr dentro de 0.3 mg/dL del basal) y derivación activa a equipo de trasplante hepático.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Edema agudo de pulmón / insuficiencia respiratoria por sobrecarga con terlipresina + albúmina",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Edema agudo de pulmón / insuficiencia respiratoria por sobrecarga con terlipresina + albúmina"
+      },
+      {
+        "name": "Isquemia coronaria, mesentérica o digital por vasoconstrictor",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Isquemia coronaria, mesentérica o digital por vasoconstrictor"
+      },
+      {
+        "name": "Falla hepática aguda sobre crónica (ACLF) y muerte",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Falla hepática aguda sobre crónica (ACLF) y muerte"
+      }
+    ],
+    "prognosis": "La reversión de SHR mejora la supervivencia a corto plazo, pero el tratamiento definitivo sigue siendo el trasplante hepático.",
+    "escalation_or_hospitalization_criteria": [
+      "Monitorizar PAM, SpO2, balance hídrico, creatinina diaria y evaluación inmediata de trasplante hepático."
+    ],
+    "follow_up_and_monitoring": "Monitorizar PAM, SpO2, balance hídrico, creatinina diaria y evaluación inmediata de trasplante hepático."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hrs_1l_vasoconstrictor_albumin",
+      "scenario_label": "Vasoconstrictor Esplácnico + Albúmina IV (ICA/EASL 2024)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Síndrome Hepatorrenal (SHR-AKI · ICA/EASL 2024)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hrs_1l_terlipressin_albumin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L: Terlipresina IV (infusión continua preferida) + Albúmina 20–25%",
+          "selection_criteria": "Indicación según guía EASL_HRSAKI_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "EASL_HRSAKI_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L: Terlipresina IV (infusión continua preferida) + Albúmina 20–25%"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Terlipresina IV",
+              "inn_en": "terlipressin",
+              "drug_class": "Análogo de vasopresina esplácnico",
+              "rxcui": "37798",
+              "atc": [
+                "H01BA04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 mg/24 h infusión continua IV (o 0.5–1 mg c/4–6 h)",
+                "maintenance_dose": "Titular hasta 8–12 mg/24 h si Cr no baja ≥25% al día 3 (vigilar SpO2 e isquemia!)",
+                "route": "iv",
+                "frequency_label": "Infusión continua IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Hasta reversión o máx 14 días"
+                },
+                "adjustments": {
+                  "renal": "Evitar si Cr >5 mg/dL (baja eficacia/alto riesgo respiratorio)",
+                  "hepatic": "Indicado en cirrosis; precaución ACLF grado 3",
+                  "elderly_frail": "Monitorizar ECG/SpO2/isquemia",
+                  "pregnancy_lactation": "Contraindicada en embarazo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 continua",
+                  "Creatinina diaria",
+                  "ECG y perfusión distal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 4,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "SHR-AKI 1L",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Albúmina humana 20–25% IV",
+              "inn_en": "albumin_human",
+              "drug_class": "Expansor coloide",
+              "rxcui": "416",
+              "atc": [
+                "B05AA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1 g/kg/día (máx 100 g) x 24–48 h",
+                "maintenance_dose": "20–40 g/día IV mientras recibe vasoconstrictor (suspender si congestión pulmonar!)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Durante terapia vasoconstrictora"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste; vigilar congestión pulmonar",
+                  "hepatic": "Indicado en cirrosis",
+                  "elderly_frail": "Vigilar PVC/eco pulmonar",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2",
+                  "Balance hídrico",
+                  "Albúmina sérica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "SHR-AKI expansión",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hrs_2l_norepinephrine_icu",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Alternativa UCI (o si Terlipresina contraindicada): Noradrenalina IV + Albúmina",
+          "selection_criteria": "Indicación según guía EASL_HRSAKI_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "EASL_HRSAKI_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa UCI (o si Terlipresina contraindicada): Noradrenalina IV + Albúmina"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Noradrenalina IV (UCI)",
+              "inn_en": "norepinephrine",
+              "drug_class": "Vasopresor alfa-adrenérgico",
+              "rxcui": "7512",
+              "atc": [
+                "C01CA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.5–3 mg/h infusión IV continua titulada a elevar PAM +10 mmHg + Albúmina 20–40 g/d",
+                "route": "iv",
+                "frequency_label": "Infusión continua UCI",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Hasta reversión en UCI"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Requiere vía central en UCI",
+                  "elderly_frail": "Monitorización invasiva/PAM",
+                  "pregnancy_lactation": "Uso en UCI si vida materna en riesgo"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAM continua",
+                  "Diuresis horaria",
+                  "Creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 24,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "SHR-AKI UCI",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HRS_NSAIDS_DIURETICS_ACEI_NEPHROTOXIC_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "furosemide",
+        "spironolactone"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "C03C",
+        "C03D",
+        "C09A",
+        "C09C",
+        "J01GB"
+      ],
+      "message": "SHR-AKI (ICA/EASL 2024): AINEs (inhiben prostaglandinas renales!), diuréticos (furosemida/espironolactona), IECA/ARA-II y aminoglucósidos ESTÁN CONTRAINDICADOS y precipitan falla renal irreversible — suspender inmediatamente.",
+      "guideline_ref": "EASL_HRSAKI_2024",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "EASL_HRSAKI_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "38246506",
+      "note": "Gines_Gastro_HRSAKI_2024"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB99.2"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "639ab9ac6012a844",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

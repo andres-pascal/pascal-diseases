@@ -1,0 +1,737 @@
+{
+  "id": "alcoholic_hepatitis_severe",
+  "name_es": "Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)",
+  "name_en": "Severe Alcohol-Associated Hepatitis (ACG 2024 · Maddrey DF / MELD)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB94.1",
+      "title_es": "Hepatitis alcohólica",
+      "title_en": "Alcoholic hepatitis",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1099626582"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K70.1"
+      ],
+      "snomed_ct": [
+        "235881000"
+      ],
+      "mondo": [
+        "MONDO:0005044"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006519"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hepatitis alcohólica grave",
+      "Hepatitis asociada al alcohol",
+      "Maddrey mayor 32"
+    ],
+    "synonyms_en": [
+      "Severe alcoholic hepatitis",
+      "Alcohol-associated hepatitis"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Medicina Interna",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "hepatobiliary"
+    ],
+    "etiology_category": "toxic",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome ictérico inflamatorio agudo en consumo intenso y sostenido de alcohol (<60 días de abstinencia), con bilirrubina >3 mg/dL y AST/ALT >1.5–2 (ambas <400 U/L). La forma grave (Maddrey DF ≥32 o MELD >20) conlleva mortalidad a 28 días de 30–50%: descartar infección activa ANTES de iniciar Prednisolona 40 mg/d y evaluar respuesta con Score de Lille al día 4–7.",
+    "fisiopatologia_esencial": "Metabolismo hepático del etanol (ADH/CYP2E1) + translocación intestinal de LPS -> estrés oxidativo, infiltración neutrofílica masiva, esteatohepatitis necrotizante e hipertensión portal aguda.",
+    "epidemiologia_clave": "Mortalidad a 28 días de 30–50% en enfermedad grave (Maddrey ≥32 / MELD >20); principal causa de muerte: infecciones bacterianas/fúngicas e insuficiencia hepática.",
+    "factores_de_riesgo": [
+      "Consumo diario >40 g/d (mujer) o >60 g/d (varón) por >6 meses",
+      "Desnutrición calórico-proteica grave",
+      "Cirrosis subyacente",
+      "Infecciones bacterianas o PBE"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Descartar SIEMPRE infección (hemocultivos, urocultivo, Rx tórax, paracentesis si ascitis) y hemorragia digestiva ANTES de iniciar Prednisolona!",
+      "Calcular Score de Lille al día 4–7: si Lille ≥0.45, SUSPENDER Prednisolona (no respondedor -> evitar infecciones fúngicas/bacterianas mortales!).",
+      "Soporte nutricional intensivo (35–40 kcal/kg y 1.2–1.5 g/kg proteína) + Tiamina IV obligatoria!"
+    ],
+    "trampas_diagnosticas": [
+      "Administrar corticoides con sepsis activa, PBE no tratada o hemorragia digestiva activa.",
+      "Atribuir AST >500–1000 U/L solo a hepatitis alcohólica (descartar paracetamol/isquemia/hepatitis viral aguda!)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Toxicidad hepática por paracetamol / DILI",
+      "Hepatitis viral aguda (VHA/VHB)",
+      "Colangitis aguda obstructiva",
+      "Hepatitis isquémica"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sah_recent_heavy_alcohol_and_rapid_jaundice_bili_gt_3",
+      "name": "Consumo intenso reciente de alcohol (<60 d) con ictericia de rápida instauración (bilirrubina >3 mg/dL)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000952",
+      "snomed_ct": "235881000",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "sah_jaund",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "narrative_phrases_es": [
+        "ictericia rapida tras consumo intenso de alcohol",
+        "hepatitis alcoholica grave con bilirrubina alta",
+        "alcoholismo intenso con ictericia y hepatomegalia"
+      ],
+      "clinical_pearl": "Criterio NIAAA de hepatitis alcohólica probable: ictericia <8 semanas + consumo >6 meses + <60 d abstinencia."
+    },
+    {
+      "id": "sah_ast_alt_ratio_gt_1_5_both_lt_400_and_neutrophilia",
+      "name": "Patrón bioquímico clásico: AST >50 U/L, cociente AST/ALT >1.5–2 (ambas <400 U/L) y leucocitosis neutrofílica",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002910",
+      "snomed_ct": "235881000",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "sah_ast",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "narrative_phrases_es": [
+        "cociente ast alt mayor 2 menor 400 con neutrofilia",
+        "hepatomegalia dolorosa fiebre y neutrofilia por alcohol"
+      ],
+      "clinical_pearl": "Si AST/ALT >500 U/L, buscar toxicidad por paracetamol o hígado de shock!"
+    },
+    {
+      "id": "sah_fever_tender_hepatomegaly_ascites_or_encephalopathy",
+      "name": "Fiebre sin infección aparente, hepatomegalia dolorosa, ascitis de nueva aparición o encefalopatía hepática",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002240",
+      "snomed_ct": "80515008",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.2
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "sah_decomp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "narrative_phrases_es": [
+        "hepatitis alcoholica con ascitis y encefalopatia",
+        "fiebre e ictericia con hepatomegalia dolorosa"
+      ],
+      "clinical_pearl": "Encefalopatía o LRA marcan pronóstico catastrófico y urgencia UCI."
+    },
+    {
+      "id": "sah_coagulopathy_inr_elevated_and_malnutrition",
+      "name": "Coagulopatía progresiva (TP/INR prolongado) y desnutrición calórico-proteica grave",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003256",
+      "snomed_ct": "235881000",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.52
+      },
+      "independence_group": "sah_coag",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "narrative_phrases_es": [
+        "coagulopatia e inr prolongado en hepatitis alcoholica",
+        "desnutricion severa e ictericia alcoholica"
+      ],
+      "clinical_pearl": "El TP prolongado impulsa el Maddrey DF ≥32 y el MELD >20."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 88.0,
+      "icu": 92.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.5,
+      "icu": 2.0,
+      "ward": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "sah_recent_heavy_alcohol_and_rapid_jaundice_bili_gt_3",
+      "sah_fever_tender_hepatomegaly_ascites_or_encephalopathy",
+      "sah_coagulopathy_inr_elevated_and_malnutrition"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "sah_stat_infection_screen_thiamine_nutrition_meld_maddrey_before_steroids",
+      "label": "STAT Hepatitis Alcohólica Grave: tamizaje completo de infección (cultivos + paracentesis) + Tiamina IV + Maddrey/MELD ANTES de Prednisolona — Iniciar corticoides sin descartar infección activa o PBE multiplica la mortalidad séptica; la Tiamina IV previene encefalopatía de Wernicke.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "ACG_ALD_2024"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "maddrey_df_alcoholic_hepatitis",
+      "name": "Función Discriminante de Maddrey (DF = 4.6 × [TP paciente − TP control] + Bilirrubina mg/dL · ACG 2024: ≥32 = Grave!)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estratifica gravedad y define indicación de Prednisolona 40 mg/d (junto a MELD >20).",
+      "expected_findings": "DF ≥32 (o MELD >20) confirma hepatitis alcohólica grave con mortalidad 28d >30%.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "pts",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "maddrey_lt_32_mild_mod",
+          "numeric_min": 0.0,
+          "numeric_max": 32.0,
+          "label": "Maddrey DF <32 (Leve-moderada: abstinencia + nutrición, SIN corticoides)",
+          "sslr": {
+            "low": 0.1,
+            "high": 0.28
+          },
+          "p_given_disease": 0.161112,
+          "p_given_no_disease": 0.962825
+        },
+        {
+          "stratum_id": "maddrey_32_to_59_severe",
+          "numeric_min": 32.0,
+          "numeric_max": 60.0,
+          "label": "Maddrey DF 32–59 (GRAVE -> descartar infección + Prednisolona 40 mg/d + Lille día 4–7)",
+          "sslr": {
+            "low": 10.0,
+            "high": 28.0
+          },
+          "p_given_disease": 0.419444,
+          "p_given_no_disease": 0.025067
+        },
+        {
+          "stratum_id": "maddrey_ge_60_very_severe",
+          "numeric_min": 60.0,
+          "numeric_max": 300.0,
+          "label": "Maddrey DF ≥60 (CRÍTICA -> UCI + Prednisolona tras tamizaje infección + evaluar trasplante temprano)",
+          "sslr": {
+            "low": 20.0,
+            "high": 60.0
+          },
+          "p_given_disease": 0.419444,
+          "p_given_no_disease": 0.012108
+        }
+      ],
+      "loinc_code": "5902-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "sah_mdf",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_ALD_2024"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "prefix_re": "(?:score\\s+(?:de\\s+)?)?maddrey(?:\\s+df)?",
+          "label_es": "Maddrey DF",
+          "unit": " pts",
+          "min": 0,
+          "max": 300
+        }
+      ]
+    },
+    {
+      "id": "sah_infection_screen_and_abdominal_us_exclude_obstruction",
+      "name": "Tamizaje Infeccioso Completo (Cultivos + Paracentesis) + Ecografía Doppler Hepática (excluir obstrucción biliar)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Descarta colangitis/obstrucción biliar e infección oculta antes de inmunosupresión.",
+      "expected_findings": "Vía biliar no dilatada, hígado esteatósico/cirrótico y ausencia de sepsis/PBE.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "24558-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "turnaround_hours": 3.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "sah_us",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_ALD_2024"
+      ]
+    },
+    {
+      "id": "sah_meld_and_day4_day7_lille_score_monitor",
+      "name": "Score MELD (>20 = Grave) + Score de Lille Día 4–7 (<0.45 Respondedor vs ≥0.45 Suspender Prednisolona!)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Define inicio seguro y continuación vs suspensión temprana de esteroides.",
+      "expected_findings": "MELD >20 confirma gravedad; Lille <0.45 a los 4–7 d predice supervivencia.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "1975-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Jophlin_AJG_ALD_2024",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sah_lille",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_ALD_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "niaaa_acg_alcoholic_hepatitis_2024",
+      "name": "Criterios NIAAA / ACG 2024 de Hepatitis Alcohólica Probable",
+      "source_guideline_ref": "ACG_ALD_2024",
+      "criteria_type": "additive_score",
+      "summary": "Ictericia <8 sem + consumo >6 m (<60 d abstinencia) + AST >50, AST/ALT >1.5 (<400) + bili >3 mg/dL.",
+      "items": [
+        {
+          "id": "sah_crit_alcohol_jaundice",
+          "label": "Consumo crónico intenso + ictericia <8 sem (Bilirrubina >3 mg/dL)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "sah_crit_ast_alt_pattern",
+          "label": "AST >50 U/L, AST/ALT >1.5 y ambas <400 U/L sin obstrucción biliar",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ALCOHOLIC_HEPATITIS_SEVERE_CONFIRMED",
+          "label": "Criterios cumplidos para Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "ALCOHOLIC_HEPATITIS_SEVERE_SUSPECTED",
+          "label": "Sospecha parcial de Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "ALCOHOLIC_HEPATITIS_SEVERE_UNLIKELY",
+          "label": "Criterios no cumplidos para Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin abstinencia ni soporte, mortalidad 30–50% a 28 días; la supervivencia a 6 meses depende de abstinencia estricta.",
+    "expected_course_treated": "Prednisolona reduce mortalidad a 28 días en respondedores (Lille <0.45); evaluar trasplante hepático temprano en seleccionados no respondedores.",
+    "response_milestones": [
+      {
+        "timeframe": "Día 4–7",
+        "expected_markers": "Score de Lille <0.45 (descenso de bilirrubina): continuar Prednisolona 28 días. Si Lille ≥0.45: SUSPENDER corticoide.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Día 28 y 6 meses",
+        "expected_markers": "Resolución progresiva de ictericia, recuperación nutricional y programa estructurado de abstinencia alcohólica.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Sepsis bacteriana y aspergilosis invasiva (especialmente con corticoides)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Sepsis bacteriana y aspergilosis invasiva (especialmente con corticoides)"
+      },
+      {
+        "name": "Síndrome hepatorrenal (SHR-AKI)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome hepatorrenal (SHR-AKI)"
+      },
+      {
+        "name": "Hemorragia variceal y encefalopatía hepática",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hemorragia variceal y encefalopatía hepática"
+      }
+    ],
+    "prognosis": "Prednisolona reduce mortalidad a 28 días en respondedores (Lille <0.45); evaluar trasplante hepático temprano en seleccionados no respondedores.",
+    "escalation_or_hospitalization_criteria": [
+      "Score de Lille día 4–7, vigilancia activa de infecciones, nutrición enteral y manejo multidisciplinario de trastorno por consumo de alcohol."
+    ],
+    "follow_up_and_monitoring": "Score de Lille día 4–7, vigilancia activa de infecciones, nutrición enteral y manejo multidisciplinario de trastorno por consumo de alcohol."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "sah_1l_prednisolone_nutrition",
+      "scenario_label": "Prednisolona + Tiamina + Soporte Nutricional (ACG 2024)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Hepatitis Alcohólica Grave (ACG 2024 · Maddrey DF / MELD)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "sah_1l_prednisolone_40mg",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L (Maddrey ≥32 o MELD >20, SIN infección activa): Prednisolona 40 mg/d VO x 28 d (evaluar Lille día 4–7!)",
+          "selection_criteria": "Indicación según guía ACG_ALD_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_ALD_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L (Maddrey ≥32 o MELD >20, SIN infección activa): Prednisolona 40 mg/d VO x 28 d (evaluar Lille día 4–7!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Prednisolona VO (o Metilprednisolona 32 mg IV)",
+              "inn_en": "prednisolone",
+              "drug_class": "Corticoide sistémico activo (no requiere activación hepática)",
+              "rxcui": "8638",
+              "atc": [
+                "H02AB06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40 mg VO cada 24 h x 28 días (SUSPENDER al día 4–7 si Lille ≥0.45!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 28,
+                  "label": "28 días (o suspender día 4–7 si no responde)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Preferir Prednisolona sobre Prednisona por disfunción hepática",
+                  "elderly_frail": "Vigilar glucemia e infecciones",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Bilirrubina día 4–7 (Lille)",
+                  "Cultivos ante fiebre",
+                  "Glucemia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 40,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Hepatitis alcohólica grave",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Tiamina IV (prevención Wernicke)",
+              "inn_en": "thiamine",
+              "drug_class": "Vitamina B1",
+              "rxcui": "10491",
+              "atc": [
+                "A11DA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "200–500 mg IV cada 8 h x 3 días",
+                "maintenance_dose": "100 mg/día VO tras fase aguda",
+                "route": "iv",
+                "frequency_label": "Cada 8 h inicial",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Profilaxis/tratamiento Wernicke"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Esencial en alcoholismo",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estado mental y oculomotor"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 600,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Prevención Wernicke",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "sah_2l_nac_adjunct",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Coadyuvante (en consideración ACG 2024): N-Acetilcisteína IV x 5 días + Nutrición Enteral",
+          "selection_criteria": "Indicación según guía ACG_ALD_2024.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_ALD_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Coadyuvante (en consideración ACG 2024): N-Acetilcisteína IV x 5 días + Nutrición Enteral"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "N-Acetilcisteína IV (coadyuvante)",
+              "inn_en": "acetylcysteine",
+              "drug_class": "Antioxidante precursor de glutatión",
+              "rxcui": "197",
+              "atc": [
+                "V03AB23"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "150 mg/kg en 30 min, 50 mg/kg en 4 h, 100 mg/kg en 16 h",
+                "maintenance_dose": "100 mg/kg/día IV días 2 a 5",
+                "route": "iv",
+                "frequency_label": "Infusión IV 5 días",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 5,
+                  "label": "5 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Reduce infecciones y SHR a 1 mes en ensayo francés",
+                  "elderly_frail": "Vigilar reacción anafilactoide",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina",
+                  "Bilirrubina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 7000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Coadyuvante hepatitis alcohólica",
+                  "indication_criticality": 70,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SAH_ACETAMINOPHEN_NSAIDS_VALPROATE_HEPATOTOXIC_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "acetaminophen",
+        "ibuprofen",
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01",
+        "M01A",
+        "N03AG01"
+      ],
+      "message": "Hepatitis Alcohólica Grave (ACG 2024): Paracetamol (depleción de glutatión + inducción CYP2E1 -> falla hepática fulminante!), AINEs (precipitan SHR-AKI y hemorragia variceal) y Valproato (hepatotoxicidad severa) están CONTRAINDICADOS.",
+      "guideline_ref": "ACG_ALD_2024",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACG_ALD_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "38174913",
+      "note": "Jophlin_AJG_ALD_2024"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB94.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6edceeeeb5bb0779",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

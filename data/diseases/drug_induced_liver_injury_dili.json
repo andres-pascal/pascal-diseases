@@ -1,0 +1,653 @@
+{
+  "id": "drug_induced_liver_injury_dili",
+  "name_es": "Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)",
+  "name_en": "Drug- and Supplement-Induced Liver Injury (DILI · AASLD 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB95.Z",
+      "title_es": "Enfermedad hepática tóxica o inducida por fármacos",
+      "title_en": "Drug-induced or toxic liver disease",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1942373658"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K71.9"
+      ],
+      "snomed_ct": [
+        "197358007"
+      ],
+      "mondo": [
+        "MONDO:0005315"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D056486"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "DILI",
+      "Hepatotoxicidad por fármacos",
+      "Ley de Hy",
+      "Lesión hepática por suplementos herbales"
+    ],
+    "synonyms_en": [
+      "Drug-induced liver injury",
+      "DILI",
+      "Hy's Law"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Medicina Interna",
+      "Farmacología Clínica",
+      "Toxicología"
+    ],
+    "organ_systems": [
+      "hepatobiliary"
+    ],
+    "etiology_category": "toxic",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Lesión hepática aguda idiosincrática o intrínseca causada por medicamentos (amoxicilina-clavulánico, antituberculosos, valproato, AINEs, anticonvulsivos, estatinas, inhibidores de checkpoint) o suplementos herbales/dietéticos (té verde, cúrcuma, anabólicos). Diagnóstico de exclusión cuantificado por patrón R (hepatocelular ≥5, colestásico ≤2, mixto) y Score RUCAM. La Ley de Hy (ALT >3× LSN + Bilirrubina >2× LSN sin colestasis) predice mortalidad/trasplante ≥10%: SUSPENDER de inmediato el agente causal y jamás reexponer!",
+    "fisiopatologia_esencial": "Formación de metabolitos reactivos hepáticos (vía CYP450) con respuesta inmune adaptativa HLA-dependiente (idiosincrática) o necrosis dosis-dependiente directa (intrínseca, p. ej. paracetamol).",
+    "epidemiologia_clave": "Causa principal de insuficiencia hepática aguda en Europa y EE. UU.; ~20% de los casos actuales se deben a suplementos herbales y dietéticos no regulados.",
+    "factores_de_riesgo": [
+      "Amoxicilina-clavulánico (fármaco idiosincrático #1)",
+      "Isoniazida/Rifampicina/Pirazinamida",
+      "Valproato, Fenitoína, Carbamazepina",
+      "Suplementos herbales / quemagrasas / anabólicos",
+      "Inhibidores de puntos de control inmunitario (anti-PD1/CTLA-4)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "Calcular siempre el cociente R = (ALT/LSN) / (FA/LSN): R ≥5 hepatocelular, R ≤2 colestásico, 2–5 mixto.",
+      "LEY DE HY (ALT >3× LSN + Bilirrubina total >2× LSN en patrón hepatocelular, sin obstrucción biliar): mortalidad o necesidad de trasplante ≥10% -> hospitalización y contacto con centro de trasplante!",
+      "Interrogar SIEMPRE específicamente por tés, hierbas, proteínas, cúrcuma y suplementos 'naturales' (el paciente no los declara como medicamentos!)."
+    ],
+    "trampas_diagnosticas": [
+      "Continuar el fármaco sospechoso esperando que las transaminasas bajen solas ante ictericia o INR alto.",
+      "Olvidar descartar hepatitis virales (VHA, VHB, VHC, VHE!), hepatitis autoinmune y obstrucción biliar antes de atribuir todo a DILI."
+    ],
+    "diagnosticos_diferenciales": [
+      "Hepatitis viral aguda (VHA/VHB/VHC/VHE)",
+      "Hepatitis autoinmune",
+      "Coledocolitiasis / colangitis",
+      "Hepatitis isquémica / Síndrome de Budd-Chiari"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "dili_new_drug_or_herbal_exposure_5_to_90d_before_onset",
+      "name": "Exposición a fármaco hepatotóxico (amoxi-clav, antituberculosos, valproato, fenitoína) o suplemento herbal 5–90 días antes del cuadro",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002910",
+      "snomed_ct": "197358007",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 9.8
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "dili_exp",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fontana_Hepatol_DILI_2023",
+      "narrative_phrases_es": [
+        "lesion hepatica tras amoxicilina clavulanico valproato o suplementos herbales",
+        "hepatotoxicidad por farmacos dili",
+        "transaminasas altas tras iniciar farmaco o hierbas"
+      ],
+      "clinical_pearl": "Latencia típica 5–90 días (hasta semanas tras suspender amoxicilina-clavulánico!)."
+    },
+    {
+      "id": "dili_alt_ge_5x_or_alp_ge_2x_uln_liver_injury",
+      "name": "Elevación significativa de enzimas hepáticas (ALT ≥5× LSN o FA ≥2× LSN, o ALT ≥3× + Bilirrubina >2× LSN)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "subacute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002910",
+      "snomed_ct": "197358007",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "dili_enz",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fontana_Hepatol_DILI_2023",
+      "narrative_phrases_es": [
+        "alt mayor 5 veces limite normal por hepatotoxicidad",
+        "ley de hy alt alta y bilirrubina mayor 2 por farmacos"
+      ],
+      "clinical_pearl": "Umbral bioquímico internacional para definir DILI clínicamente significativa."
+    },
+    {
+      "id": "dili_jaundice_coagulopathy_hys_law_warning",
+      "name": "Ictericia (bilirrubina >2× LSN), coagulopatía (INR ≥1.5) o encefalopatía (Ley de Hy / riesgo de falla hepática aguda!)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000952",
+      "snomed_ct": "197358007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "dili_hy",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fontana_Hepatol_DILI_2023",
+      "narrative_phrases_es": [
+        "ictericia e inr elevado por hepatotoxicidad ley de hy",
+        "falla hepatica aguda por farmacos o suplementos"
+      ],
+      "clinical_pearl": "Si INR ≥1.5 + encefalopatía -> Falla Hepática Aguda -> UCI + NAC IV + centro de trasplante!"
+    },
+    {
+      "id": "dili_dechallenge_improvement_and_negative_viral_autoimmune",
+      "name": "Mejoría bioquímica tras suspender el agente (dechallenge) con panel viral/autoinmune y ecografía biliar negativos",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "subacute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002910",
+      "snomed_ct": "197358007",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.2
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "dili_dech",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fontana_Hepatol_DILI_2023",
+      "narrative_phrases_es": [
+        "mejoria de transaminasas al suspender farmaco con serologias virales negativas",
+        "descartada hepatitis viral y obstruccion biliar en dili"
+      ],
+      "clinical_pearl": "El descenso >50% de ALT en 8–30 días tras suspender refuerza fuertemente el score RUCAM."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 40.0,
+      "ward": 45.0,
+      "emergency": 45.0
+    },
+    "fn_catastrophic_k": 1.6,
+    "fp_catastrophic_k": 1.2,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "rucam_dili_causality_score",
+      "name": "Score de Causalidad RUCAM (Roussel Uclaf Causality Assessment Method · AASLD 2023: ≥6 Probable, ≥9 Altamente Probable)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estandariza probabilidad causal de DILI integrando latencia, dechallenge, factores de riesgo y exclusión de otras causas.",
+      "expected_findings": "RUCAM 6–8 = DILI probable; ≥9 = altamente probable; ≤0 = excluida.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.2
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "pts",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "rucam_le_2_unlikely",
+          "numeric_min": -5.0,
+          "numeric_max": 3.0,
+          "label": "RUCAM ≤2 (Excluida o improbable -> buscar otra etiología hepática)",
+          "sslr": {
+            "low": 0.05,
+            "high": 0.2
+          },
+          "p_given_disease": 0.081354,
+          "p_given_no_disease": 0.813536
+        },
+        {
+          "stratum_id": "rucam_3_to_5_possible",
+          "numeric_min": 3.0,
+          "numeric_max": 6.0,
+          "label": "RUCAM 3–5 (DILI posible -> suspender sospechoso y completar panel VHE/autoinmune)",
+          "sslr": {
+            "low": 1.8,
+            "high": 4.2
+          },
+          "p_given_disease": 0.459323,
+          "p_given_no_disease": 0.167054
+        },
+        {
+          "stratum_id": "rucam_ge_6_probable_definite",
+          "numeric_min": 6.0,
+          "numeric_max": 15.0,
+          "label": "RUCAM ≥6 (DILI PROBABLE / ALTAMENTE PROBABLE -> suspender definitivo, jamás reexponer y vigilar Ley de Hy!)",
+          "sslr": {
+            "low": 14.0,
+            "high": 40.0
+          },
+          "p_given_disease": 0.459323,
+          "p_given_no_disease": 0.01941
+        }
+      ],
+      "loinc_code": "1742-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fontana_Hepatol_DILI_2023",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "dili_ruc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_DILI_2023"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "prefix_re": "(?:score\\s+)?rucam",
+          "label_es": "Score RUCAM (DILI)",
+          "unit": " pts",
+          "min": -5,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "id": "dili_viral_autoimmune_panel_and_liver_us",
+      "name": "Panel de Exclusión (VHA IgM, HBsAg, anti-VHC/ARN, VHE IgM, ANA/ASMA/IgG) + Ecografía Doppler Hepática",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Descarta hepatitis virales (incluido VHE!), hepatitis autoinmune y patología biliar/vascular.",
+      "expected_findings": "Serologías virales y marcadores autoinmunes negativos + vía biliar/vasos hepáticos normales.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "24362-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fontana_Hepatol_DILI_2023",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "dili_excl",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AASLD_DILI_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aasld_dili_rucam_2023",
+      "name": "Criterios AASLD 2023 / RUCAM para DILI",
+      "source_guideline_ref": "AASLD_DILI_2023",
+      "criteria_type": "additive_score",
+      "summary": "ALT ≥5× o FA ≥2× LSN + relación temporal con fármaco/suplemento + exclusión de causas alternativas (RUCAM ≥6).",
+      "items": [
+        {
+          "id": "dili_crit_threshold",
+          "label": "Lesión hepática bioquímica (ALT ≥5× o FA ≥2× o Ley de Hy) con exposición compatible",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "dili_crit_exclusion",
+          "label": "Exclusión de hepatitis virales (incl. VHE), obstrucción biliar y otras causas (RUCAM ≥6)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "DRUG_INDUCED_LIVER_INJURY_DILI_CONFIRMED",
+          "label": "Criterios cumplidos para Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "DRUG_INDUCED_LIVER_INJURY_DILI_SUSPECTED",
+          "label": "Sospecha parcial de Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "DRUG_INDUCED_LIVER_INJURY_DILI_UNLIKELY",
+          "label": "Criterios no cumplidos para Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "80–90% se resuelven por completo tras suspender el fármaco; 10% en Ley de Hy evolucionan a falla hepática aguda o crónica.",
+    "expected_course_treated": "Favorable si se identifica y suspende a tiempo; crítica si aparece ictericia + coagulopatía.",
+    "response_milestones": [
+      {
+        "timeframe": "Días 7–14 post-suspensión",
+        "expected_markers": "Descenso sostenido de ALT/bilirrubina y estabilidad de INR sin encefalopatía.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Meses 3–6",
+        "expected_markers": "Normalización completa de bioquímica hepática y registro permanente de alergia/contraindicación en historia clínica.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Falla hepática aguda fulminante (Ley de Hy)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Falla hepática aguda fulminante (Ley de Hy)"
+      },
+      {
+        "name": "Síndrome de conductos biliares evanescentes (colestasis crónica)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Síndrome de conductos biliares evanescentes (colestasis crónica)"
+      },
+      {
+        "name": "Hepatitis autoinmune inducida por fármacos / checkpoint inhibitors",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hepatitis autoinmune inducida por fármacos / checkpoint inhibitors"
+      }
+    ],
+    "prognosis": "Favorable si se identifica y suspende a tiempo; crítica si aparece ictericia + coagulopatía.",
+    "escalation_or_hospitalization_criteria": [
+      "Perfil hepático e INR seriados hasta normalización completa, farmacovigilancia y prohibición estricta de reexposición."
+    ],
+    "follow_up_and_monitoring": "Perfil hepático e INR seriados hasta normalización completa, farmacovigilancia y prohibición estricta de reexposición."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "dili_1l_withdrawal_nac_steroids",
+      "scenario_label": "Suspensión Inmediata + Antídotos Dirigidos (NAC / Corticoides en ICI-DILI · AASLD 2023)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Lesión Hepática Inducida por Fármacos y Suplementos (DILI · AASLD 2023)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "dili_1l_nac_severe_alf",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L (Suspensión inmediata del causal + N-Acetilcisteína IV si DILI grave / Falla Hepática Aguda precoz)",
+          "selection_criteria": "Indicación según guía AASLD_DILI_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AASLD_DILI_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L (Suspensión inmediata del causal + N-Acetilcisteína IV si DILI grave / Falla Hepática Aguda precoz)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "N-Acetilcisteína IV (en DILI grave / ALF grado I–II)",
+              "inn_en": "acetylcysteine",
+              "drug_class": "Antioxidante hepatoprotector",
+              "rxcui": "197",
+              "atc": [
+                "V03AB23"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "150 mg/kg IV en 1 h, luego 12.5 mg/kg/h x 4 h",
+                "maintenance_dose": "6.25 mg/kg/h IV x 67 h (mejora sobrevida libre de trasplante en ALF no-APAP temprana!)",
+                "route": "iv",
+                "frequency_label": "Infusión continua 72 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "72 horas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Indicada en ALF precoz",
+                  "elderly_frail": "Vigilar reacción anafilactoide",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "INR diario",
+                  "Bilirrubina",
+                  "Estado mental"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "DILI grave / ALF",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "dili_2l_methylpred_ici_dress",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2L (DILI por Inhibidores Checkpoint / DRESS / Fenotipo Autoinmune): Metilprednisolona IV o Prednisona VO",
+          "selection_criteria": "Indicación según guía AASLD_DILI_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AASLD_DILI_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "2L (DILI por Inhibidores Checkpoint / DRESS / Fenotipo Autoinmune): Metilprednisolona IV o Prednisona VO"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Prednisona VO / Metilprednisolona IV (ICI-hepatitis / DRESS)",
+              "inn_en": "prednisone",
+              "drug_class": "Corticoide sistémico",
+              "rxcui": "8640",
+              "atc": [
+                "H02AB07"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1–2 mg/kg/día en hepatitis grado 3–4 por inmunoterapia",
+                "maintenance_dose": "Descenso lento en 4–6 semanas tras normalización de transaminasas",
+                "route": "oral",
+                "frequency_label": "Cada 24 h",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 56,
+                  "label": "4–6 semanas con descenso lento"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Evitar en DILI infecciosa/no inmune sin criterio",
+                  "elderly_frail": "Vigilar glucemia",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ALT/AST/Bili c/48–72 h",
+                  "INR"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 60,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Hepatitis inmuno-mediada / ICI-DILI",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DILI_CULPRIT_VALPROATE_PHENYTOIN_RIFAMPIN_APAP_REEXPOSURE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate",
+        "phenytoin",
+        "rifampin",
+        "acetaminophen",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01",
+        "N03AB02",
+        "J04AB02",
+        "N02BE01",
+        "M01A"
+      ],
+      "message": "DILI (AASLD 2023): Suspender DE INMEDIATO el fármaco o suplemento hepatotóxico causal (valproato, fenitoína, rifampicina, paracetamol, AINEs) y PROHIBIR reexposición (riesgo de falla hepática fulminante acelerada!).",
+      "guideline_ref": "AASLD_DILI_2023",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AASLD_DILI_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "35899384",
+      "note": "Fontana_Hepatol_DILI_2023"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB95.Z"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6e405632866dedd6",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

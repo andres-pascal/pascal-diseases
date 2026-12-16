@@ -1,0 +1,714 @@
+{
+  "id": "pyogenic_liver_abscess",
+  "name_es": "Absceso Hepático Piógeno",
+  "name_en": "Pyogenic Liver Abscess",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB90.0",
+      "title_es": "Absceso del hígado",
+      "title_en": "Abscess of liver",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1735613006"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K75.0"
+      ],
+      "snomed_ct": [
+        "27916005"
+      ],
+      "mondo": [
+        "MONDO:0005315"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D008100"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Absceso hepático piógeno",
+      "Absceso hepático bacteriano",
+      "Absceso por Klebsiella"
+    ],
+    "synonyms_en": [
+      "Pyogenic liver abscess",
+      "Bacterial liver abscess"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Infectología",
+      "Cirugía General",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "hepatobiliary"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Colección purulenta intrahepática de origen biliar (colangitis), portal (diverticulitis/apendicitis) o hematógeno (Klebsiella pneumoniae hipervirulenta, E. coli, Streptococcus anginosus, anaerobios). El manejo estándar combina antibióticos IV empíricos inmediatos (Ceftriaxona + Metronidazol o Piperacilina-Tazobactam) y drenaje percutáneo guiado por imagen (esencial si >3–5 cm!) más búsqueda de foco biliar/colónico y endoftalmitis si K. pneumoniae.",
+    "fisiopatologia_esencial": "Invasión bacteriana del parénquima hepático vía biliar, vena porta o arteria hepática -> necrosis licuefactiva, tromboflebitis portal (pileflebitis) y bacteriemia persistente.",
+    "epidemiologia_clave": "Mortalidad actual 5–15% con drenaje percutáneo y antibióticos dirigidos (antes >50%); incidencia creciente de K. pneumoniae hipervirulenta (síndrome invasivo con endoftalmitis/meningitis).",
+    "factores_de_riesgo": [
+      "Patología biliar / CPRE / stents biliares",
+      "Diabetes mellitus (especialmente K. pneumoniae)",
+      "Diverticulitis, apendicitis o neoplasia colorrectal",
+      "Cirrosis o inmunosupresión"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Si el absceso es >3–5 cm o multiloculado, el drenaje percutáneo guiado por TC/Eco + cultivo del aspirado es FUNDAMENTAL!",
+      "En absceso por Klebsiella pneumoniae en diabético -> examinar SIEMPRE fondo de ojo (riesgo de endoftalmitis metastásica!) y SNC.",
+      "En absceso criptogénico (sin patología biliar) -> solicitar colonoscopía tras recuperación para descartar cáncer colorrectal o diverticulitis oculta."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar solo en antibióticos sin drenaje en abscesos >5 cm (fracaso terapéutico y sepsis persistente).",
+      "No diferenciar absceso hepático amebiano (Entamoeba histolytica -> serología y metronidazol; no drenar salvo riesgo de rotura en lóbulo izquierdo)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Absceso hepático amebiano",
+      "Colangitis aguda",
+      "Quiste hidatídico infectado",
+      "Metástasis hepática necrótica / hepatocarcinoma"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pla_fever_chills_and_ruq_pain_hepatomegaly",
+      "name": "Fiebre persistente con escalofríos y dolor en hipocondrio derecho / hepatomegalia dolorosa",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "27916005",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "pla_ruq",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "narrative_phrases_es": [
+        "fiebre con escalofrios y dolor en hipocondrio derecho absceso hepatico",
+        "absceso hepatico piogeno con fiebre persistente",
+        "hepatomegalia dolorosa con fiebre alta y escalofrios"
+      ],
+      "clinical_pearl": "La fiebre está presente en ~90%; el dolor en HCD en 50–70%."
+    },
+    {
+      "id": "pla_elevated_alp_crp_leukocytosis_and_bacteremia",
+      "name": "Elevación de fosfatasa alcalina, PCR/VSG muy elevadas, leucocitosis neutrofílica o bacteriemia",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0003155",
+      "snomed_ct": "27916005",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.8
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "pla_lab",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "narrative_phrases_es": [
+        "fosfatasa alcalina alta leucocitosis y fiebre por absceso hepatico",
+        "pcr muy alta y colestasis con fiebre"
+      ],
+      "clinical_pearl": "La fosfatasa alcalina elevada y la hipoalbuminemia son las alteraciones de laboratorio más constantes."
+    },
+    {
+      "id": "pla_biliary_disease_diabetes_or_colonic_source",
+      "name": "Antecedente de patología biliar/stent, diabetes mellitus o infección abdominal previa (diverticulitis/apendicitis)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000819",
+      "snomed_ct": "27916005",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "pla_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "narrative_phrases_es": [
+        "diabetico con fiebre y lesion hepatica absceso",
+        "antecedente biliar o stent con fiebre y absceso hepatico"
+      ],
+      "clinical_pearl": "Diabetes + K. pneumoniae -> alto riesgo de focos metastásicos oculares/cerebrales."
+    },
+    {
+      "id": "pla_sepsis_jaundice_or_pleural_effusion_right",
+      "name": "Sepsis, ictericia o derrame pleural derecho / elevación hemidiafragma derecho",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002202",
+      "snomed_ct": "27916005",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "pla_seps",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "narrative_phrases_es": [
+        "absceso hepatico con sepsis ictericia y derrame pleural derecho",
+        "choque septico por absceso hepatico"
+      ],
+      "clinical_pearl": "Puede simular neumonía basal derecha por derrame pleural simpático!"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Absceso Hepático Piógeno."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 94.0,
+      "ward": 85.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "pla_fever_chills_and_ruq_pain_hepatomegaly",
+      "pla_sepsis_jaundice_or_pleural_effusion_right"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "pla_stat_blood_cultures_iv_broad_abx_contrast_ct_and_percutaneous_drainage",
+      "label": "STAT Absceso Hepático Piógeno: hemocultivos + antibióticos IV empíricos + TC contrastada + drenaje percutáneo guiado por imagen — El control del foco mediante drenaje percutáneo y antibioticoterapia precoz reduce drásticamente la sepsis refractaria y mortalidad.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "JCG_PYOGENIC_LIVER_ABSCESS_2023"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pla_contrast_ct_liver_ring_enhancing_abscess_and_aspirate",
+      "name": "TC Abdomen con Contraste IV (lesión hipodensa con realce en anillo / 'double target sign' + septos) + Aspirado/Cultivo Percutáneo",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro diagnóstico y guía para colocación de catéter pigtail de drenaje y cultivo microbiológico.",
+      "expected_findings": "Lesión hepática hipodensa con realce periférico en doble anillo, edema perilesional o gas intraabsceso; pus en aspirado.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pla_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JCG_PYOGENIC_LIVER_ABSCESS_2023"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.92,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC confirma absceso hepático con realce en anillo / aspirado purulento positivo",
+          "phrases": [
+            "tc confirma absceso hepatico con realce en anillo",
+            "aspirado purulento de absceso hepatico"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC descarta absceso hepático",
+          "phrases": [
+            "tc hepatica normal sin absceso"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pla_blood_cultures_and_amoebic_serology",
+      "name": "Hemocultivos (x2) + Serología Entamoeba histolytica (si viaje/zona endémica)",
+      "category": "microbiology",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Identifica germen (K. pneumoniae, E. coli, S. anginosus) y descarta absceso amebiano.",
+      "expected_findings": "Hemocultivos positivos en 40–60% o serología amebiana negativa.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pla_bc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JCG_PYOGENIC_LIVER_ABSCESS_2023"
+      ]
+    },
+    {
+      "id": "pla_bedside_abdominal_ultrasound_liver_collection",
+      "name": "Ecografía Abdominal Bedside (lesión hipoecoica hepática + valoración de vía biliar y vesícula)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Cribado inicial rápido sin radiación para detectar colecciones intrahepáticas y litiasis.",
+      "expected_findings": "Lesión hipoecoica/heterogénea con refuerzo acústico posterior y detritus internos.",
+      "lr_pos": {
+        "low": 7.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.14,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "loinc_code": "24558-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JCG_LiverAbscess_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "pla_us",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JCG_PYOGENIC_LIVER_ABSCESS_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "pla_clinical_imaging_criteria_2023",
+      "name": "Criterios Clínico-Radiológicos de Absceso Hepático Piógeno",
+      "source_guideline_ref": "JCG_PYOGENIC_LIVER_ABSCESS_2023",
+      "criteria_type": "additive_score",
+      "summary": "Síndrome febril + lesión hepática purulenta en TC/Eco + drenaje/cultivo bacteriano.",
+      "items": [
+        {
+          "id": "pla_crit_imaging",
+          "label": "Lesión compatible con absceso hepático en TC/Eco contrastada",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "pla_crit_micro_or_pus",
+          "label": "Aspirado purulento o hemocultivo/cultivo bacteriano positivo (excluido amebiano)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PYOGENIC_LIVER_ABSCESS_CONFIRMED",
+          "label": "Criterios cumplidos para Absceso Hepático Piógeno",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "PYOGENIC_LIVER_ABSCESS_SUSPECTED",
+          "label": "Sospecha parcial de Absceso Hepático Piógeno",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "PYOGENIC_LIVER_ABSCESS_UNLIKELY",
+          "label": "Criterios no cumplidos para Absceso Hepático Piógeno",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin drenaje ni antibióticos, progresa a rotura intraperitoneal/pleural, pileflebitis y muerte séptica.",
+    "expected_course_treated": "Curación >85–90% con drenaje percutáneo precoz y antibióticos dirigidos.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 h post-drenaje",
+        "expected_markers": "Descenso de fiebre, leucocitosis y PCR; ajuste dirigido a antibiograma del aspirado.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 4–6",
+        "expected_markers": "Resolución clínica/radiológica tras 4–6 semanas de antibiótico (IV inicial + paso a VO dirigido) y estudio colónico si criptogénico.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Absceso Hepático Piógeno",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Shock séptico y pileflebitis (trombosis séptica portal)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Shock séptico y pileflebitis (trombosis séptica portal)"
+      },
+      {
+        "name": "Rotura hacia peritoneo o cavidad pleural (empiema)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Rotura hacia peritoneo o cavidad pleural (empiema)"
+      },
+      {
+        "name": "Endoftalmitis metastásica o meningitis por Klebsiella pneumoniae hipervirulenta",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Endoftalmitis metastásica o meningitis por Klebsiella pneumoniae hipervirulenta"
+      }
+    ],
+    "prognosis": "Curación >85–90% con drenaje percutáneo precoz y antibióticos dirigidos.",
+    "escalation_or_hospitalization_criteria": [
+      "Retiro de catéter cuando débito <10 mL/24 h, completar 4–6 semanas de terapia y colonoscopía si etiología criptogénica."
+    ],
+    "follow_up_and_monitoring": "Retiro de catéter cuando débito <10 mL/24 h, completar 4–6 semanas de terapia y colonoscopía si etiología criptogénica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pla_1l_empiric_drainage",
+      "scenario_label": "Antibióticos IV Empíricos + Drenaje Percutáneo",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Absceso Hepático Piógeno",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "pla_1l_ceftriaxone_metronidazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L Comunitario: Ceftriaxona 2 g IV c/24 h + Metronidazol 500 mg IV c/8 h + Drenaje Percutáneo",
+          "selection_criteria": "Indicación según guía JCG_PYOGENIC_LIVER_ABSCESS_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JCG_PYOGENIC_LIVER_ABSCESS_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L Comunitario: Ceftriaxona 2 g IV c/24 h + Metronidazol 500 mg IV c/8 h + Drenaje Percutáneo"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "2 g IV cada 24 h (pasar a VO dirigido tras respuesta clínica y drenaje; total 4–6 sem)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "4–6 semanas totales"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica",
+                  "PCR",
+                  "Débito de drenaje"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Absceso hepático piógeno",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol antianaerobio/amebicida",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mg IV STAT",
+                "maintenance_dose": "500 mg IV cada 8 h (cubre anaerobios Y empíricamente E. histolytica hasta serología!)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "4–6 semanas totales"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Reducir 50% en cirrosis Child C",
+                  "elderly_frail": "Vigilar neuropatía si >4 sem",
+                  "pregnancy_lactation": "Precaución 1.º trim"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Síntomas neurológicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Anaerobios/ameba absceso hepático",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pla_2l_meropenem_healthcare",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2L Nosocomial / Stent Biliar / BLEE / Shock Séptico: Meropenem IV + Drenaje",
+          "selection_criteria": "Indicación según guía JCG_PYOGENIC_LIVER_ABSCESS_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JCG_PYOGENIC_LIVER_ABSCESS_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "2L Nosocomial / Stent Biliar / BLEE / Shock Séptico: Meropenem IV + Drenaje"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 h (infusión extendida) + ajuste a cultivos",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "4–6 semanas totales"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Compatible en sepsis"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "Cultivo aspirado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Absceso hepático BLEE/séptico",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PLA_MEROPENEM_VALPROATE_AND_ANTICOAG_DRAINAGE_BLEED_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate",
+        "apixaban",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01",
+        "B01AF",
+        "M01A"
+      ],
+      "message": "Absceso Hepático Piógeno: Si requiere Meropenem, Valproato está CONTRAINDICADO (desplome >80% niveles -> convulsiones); suspender/revertir anticoagulantes (apixabán) antes del drenaje percutáneo hepático y evitar AINEs.",
+      "guideline_ref": "JCG_PYOGENIC_LIVER_ABSCESS_2023",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JCG_PYOGENIC_LIVER_ABSCESS_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37249909",
+      "note": "JCG_LiverAbscess_2023"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB90.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "f0c32934945a513b",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

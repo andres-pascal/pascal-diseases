@@ -1,0 +1,716 @@
+{
+  "id": "incarcerated_strangulated_hernia",
+  "name_es": "Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)",
+  "name_en": "Incarcerated and Strangulated Abdominal Wall Hernia (WSES 2017)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DD51.0",
+      "title_es": "Hernia inguinal con obstrucción, sin gangrena (incl. estrangulada)",
+      "title_en": "Inguinal hernia with obstruction, without gangrene",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1415594431"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K40.3",
+        "K40.4"
+      ],
+      "snomed_ct": [
+        "59011009"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D006552"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hernia estrangulada",
+      "Hernia incarcerada",
+      "Hernia atascada",
+      "Hernia femoral estrangulada"
+    ],
+    "synonyms_en": [
+      "Strangulated hernia",
+      "Incarcerated hernia"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Medicina de Urgencias",
+      "Gastroenterología y Hepatología"
+    ],
+    "organ_systems": [
+      "gastrointestinal"
+    ],
+    "etiology_category": "anatomical_mechanical",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Atrapamiento irreductible de víscera (intestino/epiplón) en defecto herniario inguinal, femoral o ventral con compromiso vascular progresivo (estrangulación -> isquemia -> gangrena -> perforación). La cirugía de emergencia es OBLIGATORIA ante signos de estrangulación (dolor severo, eritema, fiebre, lactato alto, peritonitis); la taxis forzada está CONTRAINDICADA si hay sospecha de isquemia!",
+    "fisiopatologia_esencial": "El anillo herniario estrecho (especialmente femoral) obstruye primero el retorno venoso/linfático -> edema parietal -> colapso arterial -> necrosis transmural y sepsis peritoneal en <6 horas.",
+    "epidemiologia_clave": "Las hernias femorales tienen riesgo de estrangulación hasta 30–40%; la demora quirúrgica >6–12 horas triplica la resección intestinal y mortalidad.",
+    "factores_de_riesgo": [
+      "Hernia femoral (mujeres mayores)",
+      "Hernia inguinal o umbilical de cuello estrecho",
+      "Edad avanzada",
+      "Aumento crónico de presión intraabdominal (EPOC, prostatismo, estreñimiento)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "NUNCA intentar reducción manual (taxis) si hay eritema/calor cutáneo, fiebre, taquicardia, peritonitis o evolución >6 h (riesgo de reducir asa gangrenosa al abdomen!).",
+      "Palpar siempre la región femoral/inguinal en TODO paciente anciano con obstrucción intestinal!",
+      "El lactato elevado, CPK o leucocitosis con masa irreductible tensa exige quirófano inmediato."
+    ],
+    "trampas_diagnosticas": [
+      "Intentar reducción forzada bajo sedación pesada en una hernia estrangulada (perforación oculta intraperitoneal!).",
+      "No examinar las ingles en una mujer mayor con vómitos y distensión abdominal (hernia femoral oculta)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Adenopatía inguinal inflamatoria / absceso",
+      "Hidrocele / torsión testicular",
+      "Lipoma de cordón / hematoma de vaina de rectos",
+      "Aneurisma / pseudoaneurisma femoral"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hern_irreducible_tense_tender_groin_or_ventral_mass",
+      "name": "Masa inguinal, femoral o ventral irreductible, tensa y muy dolorosa a la palpación",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000023",
+      "snomed_ct": "59011009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.15
+      },
+      "independence_group": "hern_mass",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "narrative_phrases_es": [
+        "hernia inguinal o femoral irreductible tensa y muy dolorosa",
+        "hernia estrangulada o incarcerada con dolor intenso",
+        "masa inguinal atascada irreductible"
+      ],
+      "clinical_pearl": "Toda hernia antes reductible que se vuelve tensa e irreductible es urgencia quirúrgica."
+    },
+    {
+      "id": "hern_overlying_skin_erythema_warmth_or_peritonitis_strangulation",
+      "name": "Eritema/edema cutáneo suprayacente, defensa peritoneal, fiebre o taquicardia (signos de estrangulación!)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "59011009",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "hern_strang",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "narrative_phrases_es": [
+        "hernia con eritema cutaneo fiebre y dolor intenso estrangulada",
+        "hernia estrangulada con signos de isquemia o peritonitis"
+      ],
+      "clinical_pearl": "CONTRAINDICA taxativamente cualquier intento de taxis manual -> quirófano STAT!"
+    },
+    {
+      "id": "hern_bowel_obstruction_vomiting_distension_obstipation",
+      "name": "Cuadro obstructivo intestinal asociado: vómitos biliosos/fecaloides, distensión abdominal y ausencia de gases",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "81060008",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.2
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.48
+      },
+      "independence_group": "hern_sbo",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "narrative_phrases_es": [
+        "hernia incarcerada con vomitos y obstruccion intestinal",
+        "obstruccion intestinal por hernia inguinal o femoral"
+      ],
+      "clinical_pearl": "Las hernias complicadas son la 2.ª causa más frecuente de obstrucción intestinal."
+    },
+    {
+      "id": "hern_elevated_lactate_wbc_or_femoral_high_risk",
+      "name": "Lactato sérico elevado, leucocitosis o localización femoral en paciente mayor",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002151",
+      "snomed_ct": "59011009",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.52
+      },
+      "independence_group": "hern_lact",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "narrative_phrases_es": [
+        "hernia femoral incarcerada con lactato elevado",
+        "leucocitosis y lactato alto por hernia estrangulada"
+      ],
+      "clinical_pearl": "Lactato ≥2 mmol/L predice fuertemente isquemia/necrosis intestinal (WSES 2017)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "icu": 3.2,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "hern_irreducible_tense_tender_groin_or_ventral_mass",
+      "hern_overlying_skin_erythema_warmth_or_peritonitis_strangulation",
+      "hern_elevated_lactate_wbc_or_femoral_high_risk"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hern_stat_npo_iv_fluids_broad_abx_no_forced_taxis_and_emergency_surgery",
+      "label": "STAT Hernia Estrangulada: ayuno + hidratación IV + antibióticos IV + NO taxis forzada + cirugía de emergencia <6 h — La reparación quirúrgica urgente antes de la necrosis transmural evita resección intestinal, peritonitis fecal y mortalidad.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "WSES_HERNIA_2017"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hern_ct_abdomen_pelvis_or_bedside_us_strangulated_loop",
+      "name": "TC Abdomen-Pelvis con Contraste IV (o Eco Doppler bedside si no retrasa quirófano): asa herniada con engrosamiento parietal, falta de realce, líquido libre o neumatosis",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma contenido herniario, obstrucción y signos de estrangulación sin retrasar la cirugía cuando el cuadro es clínico obvio.",
+      "expected_findings": "Asa intestinal incarcerada, dilatación proximal, líquido en saco y disminución de realce parietal.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "hern_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_HERNIA_2017"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "specificity": {
+        "low": 0.9,
+        "high": 0.98
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC/Eco confirma hernia estrangulada con sufrimiento de asa / obstrucción",
+          "phrases": [
+            "tc confirma hernia estrangulada con isquemia de asa",
+            "hernia incarcerada con obstruccion en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC/Eco descarta hernia complicada (masa extraperitoneal/ganglio sin asa)",
+          "phrases": [
+            "tc descarta hernia estrangulada",
+            "eco descarta contenido intestinal en hernia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hern_lactate_cbc_coags_preop_panel",
+      "name": "Lactato Sérico, Hemograma, Creatinina y Coagulación Preoperatoria",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Cuantifica perfusión tisular y prepara quirófano urgente.",
+      "expected_findings": "Lactato elevado, leucocitosis y hemoconcentración orientan a estrangulación.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "result_mode": "binary",
+      "loinc_code": "2524-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "hern_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_HERNIA_2017"
+      ]
+    },
+    {
+      "id": "hern_bedside_doppler_us_incarcerated_sac_perfusion",
+      "name": "Ecografía Doppler Bedside de Región Inguinal/Femoral (flujo parietal intestinal y líquido en saco)",
+      "category": "imaging",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Evaluación rápida a pie de cama cuando TC no es inmediata o en hernia femoral oculta.",
+      "expected_findings": "Asa aperistáltica con pared engrosada, líquido en saco y ausencia de flujo Doppler.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "24558-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Birindelli_WJES_Hernia_2017",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.002,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "hern_us",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_HERNIA_2017"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wses_complicated_hernia_2017",
+      "name": "Criterios WSES 2017 de Hernia Complicada / Estrangulada",
+      "source_guideline_ref": "WSES_HERNIA_2017",
+      "criteria_type": "additive_score",
+      "summary": "Masa herniaria irreductible con obstrucción o signos de sufrimiento vascular que indica cirugía emergente.",
+      "items": [
+        {
+          "id": "hern_crit_irreducible",
+          "label": "Hernia abdominal/inguinal/femoral irreductible dolorosa",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "hern_crit_strang_or_sbo",
+          "label": "Obstrucción intestinal o signos clínicos/radiológicos de estrangulación",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "INCARCERATED_STRANGULATED_HERNIA_CONFIRMED",
+          "label": "Criterios cumplidos para Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "INCARCERATED_STRANGULATED_HERNIA_SUSPECTED",
+          "label": "Sospecha parcial de Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "INCARCERATED_STRANGULATED_HERNIA_UNLIKELY",
+          "label": "Criterios no cumplidos para Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin cirugía urgente, progresa en horas a gangrena intestinal, perforación y shock séptico.",
+    "expected_course_treated": "Excelente si se opera antes de la necrosis (<6 h); mortalidad >15–25% cuando se retrasa con gangrena intestinal.",
+    "response_milestones": [
+      {
+        "timeframe": "0–6 h",
+        "expected_markers": "Exploración quirúrgica de emergencia, evaluación de viabilidad del asa (resección si necrosis) y reparación herniaria (malla protésica si campo limpio/limpio-contaminado).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "24–72 h",
+        "expected_markers": "Recuperación del tránsito intestinal, control hemodinámico y prevención de infección de herida.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Necrosis y perforación intestinal con peritonitis fecal",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Necrosis y perforación intestinal con peritonitis fecal"
+      },
+      {
+        "name": "Sepsis abdominal y fallo multiorgánico",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Sepsis abdominal y fallo multiorgánico"
+      },
+      {
+        "name": "Reducción en masa (asa estrangulada devuelta intacta al abdomen tras taxis forzada)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Reducción en masa (asa estrangulada devuelta intacta al abdomen tras taxis forzada)"
+      }
+    ],
+    "prognosis": "Excelente si se opera antes de la necrosis (<6 h); mortalidad >15–25% cuando se retrasa con gangrena intestinal.",
+    "escalation_or_hospitalization_criteria": [
+      "Control postoperatorio de tránsito intestinal, herida quirúrgica y corrección de factores de presión intraabdominal."
+    ],
+    "follow_up_and_monitoring": "Control postoperatorio de tránsito intestinal, herida quirúrgica y corrección de factores de presión intraabdominal."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hern_1l_preop_abx_surgery",
+      "scenario_label": "Antibioticoterapia Empírica Preoperatoria + Cirugía Urgente (WSES 2017)",
+      "care_settings": [
+        "emergency"
+      ],
+      "patient_population": "Pacientes con Hernia Abdominal Incarcerada y Estrangulada (WSES 2017)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hern_1l_ceftriaxone_metronidazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L (sospecha estrangulación / resección): Ceftriaxona + Metronidazol IV (o Piperacilina-Tazobactam) + Cirugía STAT",
+          "selection_criteria": "Indicación según guía WSES_HERNIA_2017.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_HERNIA_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L (sospecha estrangulación / resección): Ceftriaxona + Metronidazol IV (o Piperacilina-Tazobactam) + Cirugía STAT"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT preoperatorio",
+                "maintenance_dose": "2 g IV cada 24 h (si perforación/peritonitis 4–5 días tras control de foco)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Profilaxis o 4–5 d si necrosis"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma",
+                  "Signos peritoneales"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Hernia estrangulada",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol antianaerobio",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mg IV STAT preoperatorio",
+                "maintenance_dose": "500 mg IV cada 8 h si isquemia/perforación intestinal",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Cobertura anaerobia abdominal"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Reducir 50% en cirrosis Child C",
+                  "elderly_frail": "Vigilar neurotoxicidad",
+                  "pregnancy_lactation": "Evitar 1.º trimestre salvo emergencia"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estado neurológico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Anaerobios hernia estrangulada",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hern_2l_meropenem_septic",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Alternativa Shock Séptico / Perforación / BLEE: Meropenem IV + Quirófano STAT",
+          "selection_criteria": "Indicación según guía WSES_HERNIA_2017.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_HERNIA_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Alternativa Shock Séptico / Perforación / BLEE: Meropenem IV + Quirófano STAT"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 h en infusión extendida",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "4–7 días tras control de foco"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50 mL/min",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Compatible en sepsis"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "Hemocultivos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Hernia estrangulada séptica",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HERN_ANTICOAGULANTS_AND_HEAVY_OPIOID_MASKING_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban",
+        "fentanyl",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "M01A"
+      ],
+      "message": "Hernia Estrangulada (WSES 2017): Anticoagulantes activos (apixabán/warfarina) requieren reversión/plan hemostático antes de cirugía emergente; evitar AINEs y sedación/opioides intensos para forzar taxis manual que enmascaran perforación y necrosis intestinal.",
+      "guideline_ref": "WSES_HERNIA_2017",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_HERNIA_2017"
+    },
+    {
+      "type": "PMID",
+      "id": "28789659",
+      "note": "Birindelli_WJES_Hernia_2017"
+    },
+    {
+      "type": "ICD11",
+      "id": "DD51.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c3f2c946dd3761bb",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

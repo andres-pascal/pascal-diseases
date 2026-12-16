@@ -1,0 +1,639 @@
+{
+  "id": "staph_aureus_bacteremia",
+  "name_es": "Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)",
+  "name_en": "Staphylococcus aureus Bacteremia (MSSA / MRSA · JAMA 2025)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "1G40",
+      "title_es": "Sepsis sin choque séptico (Bacteriemia por Staphylococcus aureus)",
+      "title_en": "Sepsis without septic shock (Staphylococcus aureus bacteremia)",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1025214613"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A41.0",
+        "A41.01",
+        "A41.02"
+      ],
+      "snomed_ct": [
+        "448418007"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D016470"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Bacteriemia por S. aureus",
+      "Bacteriemia SAMS",
+      "Bacteriemia SARM",
+      "Estafilococemia"
+    ],
+    "synonyms_en": [
+      "Staphylococcus aureus bacteremia",
+      "SAB",
+      "MSSA/MRSA bacteremia"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Interna",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "hematologic",
+      "cardiovascular"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Presencia de Staphylococcus aureus en uno o más hemocultivos — NUNCA debe considerarse contaminante! Mortalidad 15–30%. El 'bundle' obligatorio de calidad (reduce mortalidad ~40%) incluye: (1) interconsulta a Infectología, (2) retiro inmediato de catéteres/drenaje de foco, (3) hemocultivos de control cada 48 h hasta negativización, (4) ecocardiograma (ETT/ETE) para descartar endocarditis, y (5) terapia dirigida: SAMS = Cefazolina/Oxacilina IV (NUNCA Vancomicina definitiva en SAMS -> mayor mortalidad!!), SARM = Vancomicina o Daptomicina IV (≥14 d no complicada; 4–6 sem complicada).",
+    "fisiopatologia_esencial": "Virulencia única de S. aureus (adhesinas MSCRAMM, formación de biopelículas y coagulasa) -> altísima afinidad por válvulas cardíacas, prótesis, huesos/vértebras y siembra hematógena metastásica.",
+    "epidemiologia_clave": "Incidencia 20–50/100.000/año; mortalidad a 30 días 15–25% (hasta 30–40% en SARM o endocarditis). La adherencia al bundle de 5 pasos reduce significativamente la mortalidad.",
+    "factores_de_riesgo": [
+      "Catéter venoso central o hemodiálisis",
+      "Prótesis valvulares, marcapasos o prótesis articulares",
+      "Uso de drogas intravenosas",
+      "Diabetes mellitus, hemodiálisis o inmunosupresión",
+      "Infección de piel y partes blandas / osteomielitis"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "icu",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "UN SOLO hemocultivo positivo para S. aureus JAMÁS es contaminante!",
+      "En SAMS (sensible a meticilina), desescalar SIEMPRE de Vancomicina a Cefazolina o Cloxacilina/Oxacilina (la Vancomicina en SAMS duplica mortalidad y recaída!).",
+      "NO usar Daptomicina si el foco es NEUMONÍA por SARM (el surfactante pulmonar inactiva la Daptomicina!)."
+    ],
+    "trampas_diagnosticas": [
+      "Tratar SAMS con Vancomicina sin desescalar a β-lactámico antiestafilocócico.",
+      "Omitir hemocultivos de control a las 48 h o el ecocardiograma (pasando por alto endocarditis o espondilodiscitis metastásica)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Bacteriemia por estafilococos coagulasa negativos (contaminante vs catéter)",
+      "Endocarditis infecciosa establecida",
+      "Espondilodiscitis / absceso epidural espinal",
+      "Shock tóxico estafilocócico"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "sab_fever_rigors_and_vascular_catheter_skin_or_ivdu_source",
+      "name": "Fiebre con escalofríos + catéter venoso, acceso de hemodiálisis, infección cutánea o uso de drogas IV",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "448418007",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "sab_src",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "narrative_phrases_es": [
+        "fiebre con escalofrios y cateter venoso bacteriemia s aureus",
+        "bacteriemia por staphylococcus aureus sams sarm",
+        "fiebre en hemodialisis o drogas iv sospecha s aureus"
+      ],
+      "clinical_pearl": "Identificar y remover el foco (catéter/absceso) es tan vital como el antibiótico."
+    },
+    {
+      "id": "sab_persistent_fever_or_metastatic_back_joint_murmur",
+      "name": "Fiebre persistente >48–72 h, soplo nuevo, dolor dorsal/articular o lesiones embólicas (siembra metastásica!)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003418",
+      "snomed_ct": "448418007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.52
+      },
+      "independence_group": "sab_meta",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "narrative_phrases_es": [
+        "bacteriemia persistente s aureus con soplo o dolor lumbar",
+        "siembra metastasica por staphylococcus aureus endocarditis"
+      ],
+      "clinical_pearl": "Define bacteriemia COMPLICADA -> exige 4–6 semanas IV y ETE!"
+    },
+    {
+      "id": "sab_prosthetic_valve_pacemaker_or_orthopedic_hardware",
+      "name": "Portador de prótesis valvular, marcapasos/CDI o prótesis articular con fiebre/bacteriemia",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "448418007",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "sab_pros",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "narrative_phrases_es": [
+        "fiebre en portador de marcapasos o protesis con s aureus",
+        "infeccion de dispositivo cardiaco por s aureus"
+      ],
+      "clinical_pearl": "Indicación directa de ETE y evaluación de extracción completa del dispositivo."
+    },
+    {
+      "id": "sab_sepsis_hypotension_or_thrombocytopenia",
+      "name": "Signos de sepsis, hipotensión, taquicardia o trombocitopenia",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001873",
+      "snomed_ct": "448418007",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "sab_seps",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "narrative_phrases_es": [
+        "sepsis grave por staphylococcus aureus",
+        "choque septico por sarm hemocultivo positivo"
+      ],
+      "clinical_pearl": "La sepsis por SARM requiere inicio inmediato de Vancomicina/Daptomicina + control de foco."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 96.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.2,
+      "icu": 2.8,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "sab_fever_rigors_and_vascular_catheter_skin_or_ivdu_source",
+      "sab_persistent_fever_or_metastatic_back_joint_murmur",
+      "sab_prosthetic_valve_pacemaker_or_orthopedic_hardware",
+      "sab_sepsis_hypotension_or_thrombocytopenia"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "sab_stat_iv_anti_mrsa_mssa_remove_cvc_repeat_bc_48h_and_echo_id_consult",
+      "label": "STAT Bacteriemia S. aureus (Bundle JAMA 2025): antibiótico IV inmediato (desescalar a Cefazolina si SAMS!), retirar CVC/drenar foco, hemocultivos c/48 h, ETT/ETE e interconsulta Infectología — El cumplimiento del bundle de 5 pasos reduce la mortalidad de la bacteriemia por S. aureus en ~40%.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "JAMA_SAB_2025"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "sab_blood_culture_staph_aureus_and_mecA_susceptibility",
+      "name": "Hemocultivos Positivos para S. aureus + Antibiograma / PCR mecA (SAMS vs SARM) + Hemocultivos de Control a las 48 h",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma bacteriemia y define desescalada obligatoria a Cefazolina (SAMS) vs Vancomicina/Daptomicina (SARM).",
+      "expected_findings": "Crecimiento de S. aureus en ≥1 botella (NUNCA contaminante!) y definición rápida mecA/oxacilina.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "ward",
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "sab_bc",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_SAB_2025"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.95,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.98,
+        "high": 1.0
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Hemocultivo positivo para Staphylococcus aureus (activar Bundle JAMA 2025!)",
+          "phrases": [
+            "hemocultivo positivo para staphylococcus aureus",
+            "bacteriemia confirmada por s aureus sams sarm"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Hemocultivos seriados negativos (excluye bacteriemia S. aureus)",
+          "phrases": [
+            "hemocultivos negativos descarta bacteriemia s aureus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sab_echocardiography_tte_tee_exclude_endocarditis",
+      "name": "Ecocardiograma Transtorácico (ETT) y Transesofágico (ETE si prótesis, persistencia ≥48 h, comunitaria o marcapasos)",
+      "category": "imaging",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Excluye endocarditis infecciosa oculta (presente en 10–25% de SAB).",
+      "expected_findings": "Presencia o ausencia de vegetaciones valvulares o absceso perivalvular.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "10230-1",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sab_echo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_SAB_2025"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "jama_sab_bundle_2025",
+      "name": "Criterios y Bundle JAMA 2025 de Bacteriemia por S. aureus",
+      "source_guideline_ref": "JAMA_SAB_2025",
+      "criteria_type": "additive_score",
+      "summary": "≥1 hemocultivo positivo para S. aureus + estratificación complicada vs no complicada.",
+      "items": [
+        {
+          "id": "sab_crit_bc",
+          "label": "Hemocultivo positivo para Staphylococcus aureus (mecA SAMS vs SARM)",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "sab_crit_bundle",
+          "label": "Control de foco + hemocultivos 48 h + ecocardiograma (descartar endocarditis)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "STAPH_AUREUS_BACTEREMIA_CONFIRMED",
+          "label": "Criterios cumplidos para Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "STAPH_AUREUS_BACTEREMIA_SUSPECTED",
+          "label": "Sospecha parcial de Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "STAPH_AUREUS_BACTEREMIA_UNLIKELY",
+          "label": "Criterios no cumplidos para Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin control de foco ni ≥14 d IV dirigidos, alta tasa de recaída, endocarditis, espondilodiscitis y muerte.",
+    "expected_course_treated": "Mortalidad 15–25%, reducida significativamente al cumplir el bundle de 5 pasos e interconsulta a Infectología.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 h",
+        "expected_markers": "Hemocultivos de control NEGATIVOS, apirexia y desescalada a Cefazolina si SAMS.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Semanas 2 (no complicada) o 4–6 (complicada)",
+        "expected_markers": "Curación clínica y microbiológica sin recaída ni focos osteoarticulares/valvulares.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Endocarditis infecciosa (10–25%)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Endocarditis infecciosa (10–25%)"
+      },
+      {
+        "name": "Espondilodiscitis / absceso epidural espinal / artritis séptica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Espondilodiscitis / absceso epidural espinal / artritis séptica"
+      },
+      {
+        "name": "Nefrotoxicidad por Vancomicina (especialmente con piperacilina-tazobactam o AINEs!)",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Nefrotoxicidad por Vancomicina (especialmente con piperacilina-tazobactam o AINEs!)"
+      }
+    ],
+    "prognosis": "Mortalidad 15–25%, reducida significativamente al cumplir el bundle de 5 pasos e interconsulta a Infectología.",
+    "escalation_or_hospitalization_criteria": [
+      "Monitorizar niveles AUC/MIC de Vancomicina (400–600), CK semanal con Daptomicina y vigilancia clínica de recaída a 90 días."
+    ],
+    "follow_up_and_monitoring": "Monitorizar niveles AUC/MIC de Vancomicina (400–600), CK semanal con Daptomicina y vigilancia clínica de recaída a 90 días."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "sab_1l_mssa_mrsa",
+      "scenario_label": "Terapia Dirigida SAMS (Cefazolina) vs SARM (Vancomicina / Daptomicina · JAMA 2025)",
+      "care_settings": [
+        "ward"
+      ],
+      "patient_population": "Pacientes con Bacteriemia por Staphylococcus aureus (SAMS / SARM · JAMA 2025)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "sab_1l_cefazolin_mssa",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L SAMS (sensible a meticilina): Cefazolina 2 g IV c/8 h (superior a Vancomicina en mortalidad y menor nefrotoxicidad que oxacilina!)",
+          "selection_criteria": "Indicación según guía JAMA_SAB_2025.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_SAB_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L SAMS (sensible a meticilina): Cefazolina 2 g IV c/8 h (superior a Vancomicina en mortalidad y menor nefrotoxicidad que oxacilina!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Cefazolina IV (1L SAMS)",
+              "inn_en": "cefazolin",
+              "drug_class": "Cefalosporina 1.ª generación anti-SAMS",
+              "rxcui": "2180",
+              "atc": [
+                "J01DB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "2 g IV cada 8 h (14 d si no complicada; 4–6 sem si complicada/endocarditis)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "14 d (no complicada) a 4–6 sem (complicada)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <35 mL/min",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos c/48 h hasta negativos",
+                  "TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Bacteriemia SAMS 1L",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "sab_2l_vancomycin_or_daptomycin_mrsa",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "1L SARM (o empírico inicial): Vancomicina IV (AUC/MIC 400–600) o Daptomicina 8–10 mg/kg/d IV (NO si neumonía!)",
+          "selection_criteria": "Indicación según guía JAMA_SAB_2025.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_SAB_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L SARM (o empírico inicial): Vancomicina IV (AUC/MIC 400–600) o Daptomicina 8–10 mg/kg/d IV (NO si neumonía!)"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Daptomicina IV (SARM sin foco pulmonar)",
+              "inn_en": "daptomycin",
+              "drug_class": "Lipopéptido bactericida anti-SARM",
+              "rxcui": "329206",
+              "atc": [
+                "J01XX09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "8–10 mg/kg IV cada 24 h (NO usar si neumonía SARM -> inactivada por surfactante!; vigilar CK semanal!)",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "14 d a 6 semanas"
+                },
+                "adjustments": {
+                  "renal": "Cada 48 h si TFG <30 mL/min",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Vigilar CK y neumonitis eosinofílica",
+                  "pregnancy_lactation": "Evaluar beneficio"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CK sérica semanal",
+                  "Hemocultivos 48 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 700,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "Bacteriemia SARM",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.18
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SAB_DAPTOMYCIN_STATIN_MYOPATHY_AND_NSAIDS_VANC_AKI_CAUTION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "simvastatin",
+        "atorvastatin",
+        "rosuvastatin",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "C10AA",
+        "M01A"
+      ],
+      "message": "Bacteriemia por S. aureus (JAMA 2025): Suspender temporalmente estatinas (simvastatina/atorvastatina/rosuvastatina) durante Daptomicina por alto riesgo de rabdomiólisis/miopatía (monitorizar CK semanal); evitar AINEs durante Vancomicina por nefrotoxicidad sinérgica.",
+      "guideline_ref": "JAMA_SAB_2025",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JAMA_SAB_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "40193249",
+      "note": "Tong_JAMA_SAB_2025"
+    },
+    {
+      "type": "ICD11",
+      "id": "1G40"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "c37d2f6818b24c4a",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}

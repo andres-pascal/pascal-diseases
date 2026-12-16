@@ -2865,4 +2865,54 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok((bySpec.get("oftalmo_orl")?.l4_verified ?? 0) >= 6);
     assert.ok(mfRaw.compression_ratio < 0.4);
   });
+
+  it("A96: Ola 5A Gastro>=30% + Infecto + Caps.20/25 — >=176 L4, Caps.20/25 live, Maddrey 48, DILI RUCAM 9, Malrotation & MIS-C Zero-Code E2E", () => {
+    assert.ok(Object.keys(DS).length >= 176);
+    const mfRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "manifest_v3.json"), "utf-8"));
+    assert.ok(mfRaw.chapters["20"], "Chapter 20 Developmental Anomalies shard must be live");
+    assert.ok(mfRaw.chapters["25"], "Chapter 25 Special Purposes shard must be live");
+    const bySpec = new Map((mfRaw.specialty_catalog as Array<{ specialty_id: string; p0_p1_coverage_pct: number }>).map((s) => [s.specialty_id, s]));
+    assert.ok((bySpec.get("gastro_cirugia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+
+    const pSah = parseClinicalNarrative(
+      "Paciente con ictericia rapida tras consumo intenso de alcohol, cociente ast alt mayor 2 menor 400 con neutrofilia y Maddrey DF de 48; toma paracetamol y valproato.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pSah.concept_tests.maddrey_df_alcoholic_hepatitis, 48);
+    const exSah = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: pSah.concept_findings,
+      conceptTests: pSah.concept_tests,
+      baselineDrugIds: pSah.baseline_drug_ids,
+    });
+    const sahRow = exSah.active_hypotheses.find((h) => h.disease_id === "alcoholic_hepatitis_severe");
+    assert.equal(sahRow?.decision, "RULED_IN_TREAT");
+    assert.ok(sahRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_SAH_ACETAMINOPHEN_NSAIDS_VALPROATE_HEPATOTOXIC_CONTRAINDICATED"));
+
+    const pDili = parseClinicalNarrative(
+      "Paciente con lesion hepatica tras amoxicilina clavulanico valproato o suplementos herbales, alt mayor 5 veces limite normal por hepatotoxicidad y score RUCAM de 9; toma valproato.",
+      DEFAULT_CUBE_V2,
+    );
+    assert.equal(pDili.concept_tests.rucam_dili_causality_score, 9);
+    const exDili = evaluateExplorerPool(DEFAULT_CUBE_V2, "ward", {
+      conceptFindings: pDili.concept_findings,
+      conceptTests: pDili.concept_tests,
+      baselineDrugIds: pDili.baseline_drug_ids,
+    });
+    const diliRow = exDili.active_hypotheses.find((h) => h.disease_id === "drug_induced_liver_injury_dili");
+    assert.equal(diliRow?.decision, "RULED_IN_TREAT");
+    assert.ok(diliRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_DILI_CULPRIT_VALPROATE_PHENYTOIN_RIFAMPIN_APAP_REEXPOSURE_CONTRAINDICATED"));
+
+    const pMalr = parseClinicalNarrative(
+      "Neonato con vomito bilioso verde en recien nacido sospecha volvulo intestino medio, neonato con vomito bilioso letargia y shock volvulo y transito gi signo del sacacorchos malrotacion volvulo; recibio ondansetron.",
+      DEFAULT_CUBE_V2,
+    );
+    const exMalr = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: pMalr.concept_findings,
+      conceptTests: pMalr.concept_tests,
+      baselineDrugIds: pMalr.baseline_drug_ids,
+    });
+    const malrRow = exMalr.active_hypotheses.find((h) => h.disease_id === "malrotation_midgut_volvulus");
+    assert.equal(malrRow?.decision, "RULED_IN_TREAT");
+    assert.ok(malrRow?.rx_coupling.alerts.some((a) => a.id === "DXGR_MALR_CEFTRIAXONE_NEONATE_AND_ANTIEMETICS_MASKING_CONTRAINDICATED"));
+  });
 });

@@ -1,0 +1,715 @@
+{
+  "id": "sigmoid_volvulus",
+  "name_es": "Vólvulo de Sigmoides (WSES 2023)",
+  "name_en": "Sigmoid Volvulus (WSES 2023)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "DB30.1",
+      "title_es": "Vólvulo del intestino grueso (sigmoides)",
+      "title_en": "Volvulus of large intestine (sigmoid)",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1594883678"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K56.2"
+      ],
+      "snomed_ct": [
+        "76581006"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D007418"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Vólvulo de sigmoides",
+      "Signo del grano de café",
+      "Torsión sigmoidea"
+    ],
+    "synonyms_en": [
+      "Sigmoid volvulus",
+      "Coffee bean sign"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Gastroenterología y Hepatología",
+      "Medicina de Urgencias"
+    ],
+    "organ_systems": [
+      "gastrointestinal"
+    ],
+    "etiology_category": "anatomical_mechanical",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Torsión axial del colon sigmoides redundante sobre su mesenterio que genera obstrucción en asa cerrada, distensión abdominal masiva timpanizada e isquemia colónica progresiva. SIN peritonitis ni necrosis: descompresión endoscópica flexible urgente + sonda rectal y resección sigmoidea programada en el mismo ingreso (recurrencia >50% sin cirugía!). CON peritonitis/gangrena: laparotomía de emergencia (Hartmann) SIN endoscopía!",
+    "fisiopatologia_esencial": "Dolicomegacolon + mesenterio largo de base estrecha -> rotación ≥180–360° -> obstrucción en asa cerrada -> hipertensión intraluminal -> trombosis venosa mesentérica -> gangrena y perforación.",
+    "epidemiologia_clave": "Representa 3–5% de las obstrucciones colónicas en Occidente y hasta 20–50% en áreas andinas/África; predomina en ancianos, institucionalizados y enfermedad de Chagas/neuropsiquiátricos.",
+    "factores_de_riesgo": [
+      "Ancianos institucionalizados o encamados",
+      "Estreñimiento crónico y uso de anticolinérgicos/psicofármacos",
+      "Megacolon chagásico o dieta rica en fibra en altura",
+      "Episodios previos de vólvulo"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Si hay peritonitis, fiebre, shock, lactato alto o neumatosis/neumoperitoneo -> CONTRAINDICADA la colonoscopía descompresiva -> cirugía emergente directa!",
+      "Tras descompresión endoscópica exitosa, dejar sonda rectal 24–48 h y planificar resección sigmoidea (recurrencia 45–71% sin cirugía!).",
+      "El signo del remolino mesentérico ('whirl sign') y pico de pájaro en TC confirman el diagnóstico con >95% de precisión."
+    ],
+    "trampas_diagnosticas": [
+      "Intentar descompresión endoscópica en un paciente con abdomen en tabla o gas libre (perforación catastrófica!).",
+      "Dar de alta tras descompresión sin plan quirúrgico definitivo (altísima tasa de recurrencia mortal)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Pseudoobstrucción colónica aguda (Síndrome de Ogilvie)",
+      "Cáncer de colon izquierdo obstructivo",
+      "Vólvulo de ciego",
+      "Megacolon tóxico"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "svolv_massive_asymmetric_tympanic_abdominal_distension_obstipation",
+      "name": "Distensión abdominal masiva timpanizada, dolor cólico y cierre completo a gases/heces en anciano o megacolon",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003270",
+      "snomed_ct": "76581006",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "sv_dist",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "narrative_phrases_es": [
+        "distension abdominal masiva timpanizada y ausencia de gases volvulo",
+        "volvulo de sigmoides con obstipacion en anciano",
+        "abdomen muy distendido timpanico sin eliminacion de gases"
+      ],
+      "clinical_pearl": "Tríada clásica: distensión masiva + dolor abdominal + obstipación."
+    },
+    {
+      "id": "svolv_empty_rectal_ampulla_or_chronic_constipation_neuropsych",
+      "name": "Ampolla rectal vacía al tacto, antecedente de estreñimiento crónico severo, Chagas o psicofármacos",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002019",
+      "snomed_ct": "76581006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "sv_hist",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "narrative_phrases_es": [
+        "estreñimiento cronico institucionalizado con distension severa",
+        "ampolla rectal vacia y distension abdominal masiva"
+      ],
+      "clinical_pearl": "La institucionalización y los anticolinérgicos son factores de riesgo mayores."
+    },
+    {
+      "id": "svolv_peritonitis_fever_shock_or_bloody_stool_gangrene",
+      "name": "Signos de alarma de gangrena/perforación: defensa peritoneal, fiebre, shock, sangrado rectal o lactato alto",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "acute",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002585",
+      "snomed_ct": "76581006",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "sv_gang",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "narrative_phrases_es": [
+        "volvulo con defensa peritoneal fiebre y lactato elevado",
+        "signos de gangrena o perforacion en volvulo sigmoideo"
+      ],
+      "clinical_pearl": "Exige cirugía de emergencia directa SIN endoscopía descompresiva!"
+    },
+    {
+      "id": "svolv_nausea_late_vomiting_and_prior_volvulus",
+      "name": "Náuseas/vómitos tardíos y antecedente de episodio previo de vólvulo descomprimido",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "acute",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "76581006",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "sv_prev",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "narrative_phrases_es": [
+        "antecedente de volvulo sigmoideo previo con nueva distension",
+        "distension colónica con vomitos tardios"
+      ],
+      "clinical_pearl": "Los vómitos suelen ser tardíos por tratarse de obstrucción colónica distal."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Umbrales calibrados H-CCLR / CLU para Vólvulo de Sigmoides (WSES 2023)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 4.6,
+    "fp_catastrophic_k": 1.7,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.5,
+      "icu": 2.8,
+      "ward": 1.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "svolv_massive_asymmetric_tympanic_abdominal_distension_obstipation",
+      "svolv_peritonitis_fever_shock_or_bloody_stool_gangrene"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "svolv_stat_npo_iv_fluids_ct_whirl_sign_endoscopic_detorsion_or_emerg_hartmann",
+      "label": "STAT Vólvulo de Sigmoides: reanimación IV + TC abdomen -> descompresión endoscópica flexible urgente (o cirugía STAT si peritonitis/isquemia!) — La obstrucción en asa cerrada evoluciona a gangrena y perforación colónica si no se descomprime o reseca de urgencia.",
+      "timing": "Minuto 0–30",
+      "trigger_min_posterior": 0.12,
+      "guideline_ref": "WSES_SIGMOID_VOLVULUS_2023"
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "svolv_ct_abdomen_whirl_sign_or_xray_coffee_bean",
+      "name": "TC Abdomen-Pelvis con Contraste (Estándar WSES 2023: signo del remolino mesentérico + pico de pájaro + evaluación de isquemia) / Rx signo del grano de café",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma vólvulo de sigmoides y detecta isquemia/perforación para decidir endoscopía vs cirugía.",
+      "expected_findings": "Asa sigmoidea en U invertida ('grano de café'), remolino mesentérico ('whirl sign') y evaluación de realce parietal.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "loinc_code": "79103-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sv_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_SIGMOID_VOLVULUS_2023"
+      ],
+      "is_gold_standard": true,
+      "sensitivity": {
+        "low": 0.94,
+        "high": 0.99
+      },
+      "specificity": {
+        "low": 0.93,
+        "high": 0.99
+      },
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC/Rx confirma vólvulo de sigmoides (grano de café + signo del remolino)",
+          "phrases": [
+            "signo del grano de cafe y remolino mesenterico en tc",
+            "tc confirma volvulo de sigmoides"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC descarta vólvulo (Ogilvie sin punto de torsión o neoplasia)",
+          "phrases": [
+            "tc descarta volvulo de sigmoides",
+            "sin signo del remolino"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "svolv_flexible_sigmoidoscopy_viability_and_detorsion",
+      "name": "Sigmoidoscopía Flexible (solo SIN peritonitis/perforación): evalúa mucosa y descomprime el asa",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Visualiza viabilidad mucosa (si mucosa necrótica -> abortar y operar!) y logra detorsión en >75–90%.",
+      "expected_findings": "Punto de torsión en espiral con salida explosiva de gas/heces tras pasar la estenosis; mucosa rosada viable.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "18746-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "sv_endo",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_SIGMOID_VOLVULUS_2023"
+      ]
+    },
+    {
+      "id": "svolv_lactate_electrolytes_preop_ischemia_screen",
+      "name": "Lactato Sérico, Hemograma y Electrolitos (tamizaje rápido de isquemia colónica y corrección de K+)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Ayuda a detectar necrosis silente y prepara reanimación/quirófano.",
+      "expected_findings": "Lactato elevado y leucocitosis extrema alertan sobre gangrena transmural.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2524-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Tian_WJES_SigmoidVolvulus_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.005,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "sv_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_SIGMOID_VOLVULUS_2023"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wses_sigmoid_volvulus_2023",
+      "name": "Criterios Diagnóstico-Terapéuticos WSES 2023 de Vólvulo de Sigmoides",
+      "source_guideline_ref": "WSES_SIGMOID_VOLVULUS_2023",
+      "criteria_type": "additive_score",
+      "summary": "Confirmación por TC/Rx + estratificación inmediata de isquemia/peritonitis.",
+      "items": [
+        {
+          "id": "sv_crit_distension",
+          "label": "Obstrucción colónica aguda con distensión masiva y obstipación",
+          "group": "major",
+          "points": 2
+        },
+        {
+          "id": "sv_crit_imaging",
+          "label": "Confirmación radiológica (signo grano de café / whirl sign en TC)",
+          "group": "major",
+          "points": 3
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SIGMOID_VOLVULUS_CONFIRMED",
+          "label": "Criterios cumplidos para Vólvulo de Sigmoides (WSES 2023)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Confirmar diagnóstico e iniciar protocolo terapéutico de 1.ª línea."
+        },
+        {
+          "classification": "SIGMOID_VOLVULUS_SUSPECTED",
+          "label": "Sospecha parcial de Vólvulo de Sigmoides (WSES 2023)",
+          "min_score": 1,
+          "max_score": 3,
+          "clinical_action": "Completar estudios confirmatorios y vigilancia clínica."
+        },
+        {
+          "classification": "SIGMOID_VOLVULUS_UNLIKELY",
+          "label": "Criterios no cumplidos para Vólvulo de Sigmoides (WSES 2023)",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Evaluar diagnósticos diferenciales."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin descompresión, el asa cerrada progresa a isquemia transmural, gangrena y peritonitis fecal letal.",
+    "expected_course_treated": "Mortalidad <5–10% con descompresión precoz en intestino viable; 30–50% si ya existe gangrena/perforación.",
+    "response_milestones": [
+      {
+        "timeframe": "0–4 h",
+        "expected_markers": "Descompresión endoscópica exitosa con sonda rectal (si viable) o laparotomía/Hartmann inmediata (si isquemia/perforación).",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      },
+      {
+        "timeframe": "Mismo ingreso (días 3–7)",
+        "expected_markers": "Sigmoidectomía electiva temprana tras estabilización para evitar recurrencia >50%.",
+        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase aguda / presentación inicial de Vólvulo de Sigmoides (WSES 2023)",
+      "Fase de respuesta y seguimiento dirigido"
+    ],
+    "complications": [
+      {
+        "name": "Gangrena y perforación colónica",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Gangrena y perforación colónica"
+      },
+      {
+        "name": "Peritonitis fecal y shock séptico",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Peritonitis fecal y shock séptico"
+      },
+      {
+        "name": "Recurrencia temprana sin resección definitiva",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Recurrencia temprana sin resección definitiva"
+      }
+    ],
+    "prognosis": "Mortalidad <5–10% con descompresión precoz en intestino viable; 30–50% si ya existe gangrena/perforación.",
+    "escalation_or_hospitalization_criteria": [
+      "Cirugía resectiva programada en el mismo ingreso en candidatos quirúrgicos y corrección del estreñimiento crónico."
+    ],
+    "follow_up_and_monitoring": "Cirugía resectiva programada en el mismo ingreso en candidatos quirúrgicos y corrección del estreñimiento crónico."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "svolv_1l_detorsion_abx",
+      "scenario_label": "Descompresión Endoscópica / Cobertura Antibiótica Quirúrgica (WSES 2023)",
+      "care_settings": [
+        "emergency"
+      ],
+      "patient_population": "Pacientes con Vólvulo de Sigmoides (WSES 2023)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "svolv_1l_ceftriaxone_metro",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1L (sospecha translocación / prequirúrgico / gangrena): Ceftriaxona + Metronidazol IV + Detorsión o Hartmann",
+          "selection_criteria": "Indicación según guía WSES_SIGMOID_VOLVULUS_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_SIGMOID_VOLVULUS_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "1L (sospecha translocación / prequirúrgico / gangrena): Ceftriaxona + Metronidazol IV + Detorsión o Hartmann"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "2 g IV cada 24 h",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Según hallazgo quirúrgico/isquemia"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Segura",
+                  "pregnancy_lactation": "Segura"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Lactato",
+                  "Exploración abdominal seriada"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Vólvulo sigmoideo cobertura",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol antianaerobio",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500 mg IV STAT",
+                "maintenance_dose": "500 mg IV cada 8 h",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Cobertura anaerobia colónica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste",
+                  "hepatic": "Reducir 50% en cirrosis grave",
+                  "elderly_frail": "Vigilar SNC",
+                  "pregnancy_lactation": "Precaución 1.º trim"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos peritoneales"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Anaerobios vólvulo",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "svolv_2l_meropenem_perforated",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2L (perforación / shock séptico): Meropenem IV + Laparotomía STAT",
+          "selection_criteria": "Indicación según guía WSES_SIGMOID_VOLVULUS_2023.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_SIGMOID_VOLVULUS_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "2L (perforación / shock séptico): Meropenem IV + Laparotomía STAT"
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV STAT",
+                "maintenance_dose": "1 g IV cada 8 h",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 1,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "4–7 días tras control de foco"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50",
+                  "hepatic": "Sin ajuste",
+                  "elderly_frail": "Ajustar por TFG",
+                  "pregnancy_lactation": "Compatible en sepsis"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "Hemocultivos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "Vólvulo perforado séptico",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SVOLV_OPIOIDS_ANTICHOLINERGICS_PERFORATION_RISK_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl",
+        "quetiapine",
+        "paroxetine",
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "A07DA",
+        "A03A",
+        "M01A"
+      ],
+      "message": "Vólvulo de Sigmoides (WSES 2023): Opioides intensos, antidiarreicos (loperamida) y anticolinérgicos agravan la atonía/distensión colónica y enmascaran la perforación; evitar AINEs por riesgo de perforación y LRA.",
+      "guideline_ref": "WSES_SIGMOID_VOLVULUS_2023",
+      "trigger_rx_tags": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_SIGMOID_VOLVULUS_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37190013",
+      "note": "Tian_WJES_SigmoidVolvulus_2023"
+    },
+    {
+      "type": "ICD11",
+      "id": "DB30.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "seed_verified_pending_institutional_signoff",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "add5f39dd4cd17d5",
+    "last_verified_at": "2026-12-16",
+    "next_review_due": "2027-12-16",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ]
+  }
+}
