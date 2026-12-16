@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "6.0.0-ola5-hospital-26ch"
+CUBE_VERSION = "6.1.0-ola5-intellisense-nlp3"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -479,6 +479,15 @@ def validate_disease_entry_v2(
                             )
         for gref in t.get("guideline_refs", []):
             _check_guideline_ref(gref, f"{did}.test.{tid}")
+        for nr in t.get("narrative_numeric_prefixes", []) or []:
+            p_re = str(nr.get("prefix_re") or "")
+            if "(?<=" in p_re or "(?<!" in p_re:
+                errors.append(f"{did}.test.{tid}: V11 iOS Safari lookbehind banned in prefix_re '{p_re}'")
+            else:
+                try:
+                    re.compile(rf"\b(?:{p_re})\b", re.IGNORECASE)
+                except re.error:
+                    errors.append(f"{did}.test.{tid}: V11 invalid regex in prefix_re '{p_re}'")
 
     # V3: Subsumption DAG check (valid targets, superior_modality_supersedes targets, and DFS acyclicity)
     all_node_ids = finding_ids | test_ids
@@ -593,6 +602,32 @@ def validate_cube_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None =
             valid_ids = {f["id"] for f in d.get("signs_and_symptoms", [])} if sc["kind"] == "finding" else {t["id"] for t in d.get("hypothesis_validation_tests", [])}
             if target_id not in valid_ids:
                 errors.append(f"explorer_concepts.{sc['concept_id']}: unknown target '{did}:{target_id}'")
+        # V12: Coarse evidence targets calibration, non-red-flag & subsumption integrity gate
+        if sc.get("coarse_evidence_targets"):
+            if sc.get("is_red_flag"):
+                errors.append(f"explorer_concepts.{sc['concept_id']}: V12 coarse_evidence_targets concept must have is_red_flag=false")
+            for did, ct in sc["coarse_evidence_targets"].items():
+                if did not in diseases:
+                    errors.append(f"explorer_concepts.{sc['concept_id']}: V12 unknown coarse target disease '{did}'")
+                    continue
+                d = diseases[did]
+                _check_iv(ct["lr_pos"], f"explorer_concepts.{sc['concept_id']}.coarse.{did}.lr_pos", errors, strict_pos=True)
+                lo_c, hi_c = float(ct["lr_pos"]["low"]), float(ct["lr_pos"]["high"])
+                gm_c = math.sqrt(lo_c * hi_c)
+                if lo_c <= 1.0 or hi_c > 2.5 or gm_c > 2.1:
+                    errors.append(
+                        f"explorer_concepts.{sc['concept_id']}.coarse.{did}: V12 lr_pos [{lo_c}, {hi_c}] exceeds coarse calibration bounds (1.0 < low <= high <= 2.5, GM <= 2.1)"
+                    )
+                if ct.get("lr_neg"):
+                    _check_iv(ct["lr_neg"], f"explorer_concepts.{sc['concept_id']}.coarse.{did}.lr_neg", errors, strict_pos=True)
+                nf_list = d.get("signs_and_symptoms", [])
+                nf_ids = {f["id"] for f in nf_list}
+                nf_axes = {f.get("independence_group") for f in nf_list}
+                if ct.get("axis") not in nf_axes:
+                    errors.append(f"explorer_concepts.{sc['concept_id']}.coarse.{did}: V12 axis '{ct.get('axis')}' not aligned to any native independence_group")
+                for nf in ct.get("subsumed_by_native_findings", []) or []:
+                    if nf not in nf_ids:
+                        errors.append(f"explorer_concepts.{sc['concept_id']}.coarse.{did}: V12 unknown subsumed_by_native_finding '{nf}'")
     # V3: Concept relations implies DAG acyclicity
     implies_adj: dict[str, list[str]] = {}
     for edge in (ec.get("concept_relations") or {}).get("implies", []):
@@ -1710,6 +1745,29 @@ def evaluate_hypothesis_v2(
             decision = "TEST_TO_VALIDATE"
         reason_code = "AWAITING_DEFINITIONAL_CRITERION"
 
+    # Capa 0B: Coarse-Evidence & Weak Single-Vital Empiric-Red Specificity Gate (anti-alarm-fatigue)
+    if (
+        (not gold_confirmed)
+        and (not definitional_excluded)
+        and (not is_zero_evidence)
+        and decision == "EMPIRIC_TREAT_AND_TEST"
+        and len(active_red_flags) == 0
+        and (not abcde_critical)
+        and len(done_tests) == 0
+    ):
+        non_temporal_applied = [ae for ae in hc["applied_evidence"] if not str(ae["id"]).startswith("hpi_temporal_course:")]
+        all_coarse_only = len(non_temporal_applied) > 0 and all(str(ae["id"]).startswith("coarse_symptom:") for ae in non_temporal_applied)
+        weak_single_non_rf = False
+        if len(non_temporal_applied) == 1:
+            ae = non_temporal_applied[0]
+            finding_bf = math.exp(
+                float(ae["beta_skj"]) * float(ae["weight_euler"]) * 0.5 * (math.log(float(ae["lr_used"]["low"])) + math.log(float(ae["lr_used"]["high"])))
+            )
+            weak_single_non_rf = finding_bf < 2.0
+        if all_coarse_only or weak_single_non_rf:
+            decision = "TEST_TO_VALIDATE"
+            reason_code = "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR"
+
     treating_now = decision in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
 
     # Capa 3: Unified Blackwell Credal EVSI / ENBS (1-step + 2-step Bellman for tests, 1-step for signs)
@@ -1798,6 +1856,8 @@ def evaluate_hypothesis_v2(
 
     if reason_code == "ZERO_EVIDENCE_INITIAL_WORKUP":
         action_summary = f"Ingresá signos o estudios iniciales (próximo paso sugerido: {top_next or 'examen clínico'})."
+    elif reason_code == "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR":
+        action_summary = f"Evidencia clínica basal [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%]: caracterizar signos discriminadores o solicitar {top_next or 'evaluación clínica'} antes de escalar a empírico."
     elif reason_code == "AWAITING_DEFINITIONAL_CRITERION":
         extra_next = f" · Estudio sugerido: {top_next}" if top_next else ""
         action_summary = f"Alta sospecha [{p_lo_pct:.1f}%-{p_hi_pct:.1f}%], pero requiere confirmar criterio(s) definitorio(s): {'; '.join(missing_def_labels)}{extra_next}."
@@ -2173,31 +2233,51 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
 
     replaced_keys: set[str] = set()
     resolved_shared_targets: list[dict[str, str]] = []
-    for sc in shared_concepts:
+    f_id_to_sc: dict[str, list[int]] = {}
+    t_id_to_sc: dict[str, list[int]] = {}
+    f_canon_to_sc: dict[str, int] = {}
+    t_canon_to_sc: dict[str, int] = {}
+    for idx_sc, sc in enumerate(shared_concepts):
         cid = sc["concept_id"]
         targets = dict(sc.get("disease_targets") or {})
         for rk in sc.get("replaces_native_keys", []):
             replaced_keys.add(rk)
         for did, tid in targets.items():
             replaced_keys.add(f"{did}:{tid}")
-
-        match_native_f = set(sc.get("matches_native_finding_ids") or [])
-        match_native_t = set(sc.get("matches_native_test_ids") or [])
-        for did in sorted(diseases.keys()):
-            d = diseases[did]
-            if sc["kind"] == "finding":
-                for f in d.get("signs_and_symptoms", []):
-                    if f["id"] in match_native_f or f.get("canonical_concept_id") == cid:
-                        if did not in targets:
-                            targets[did] = f["id"]
-                        replaced_keys.add(f"{did}:{f['id']}")
-            else:
-                for t in d.get("hypothesis_validation_tests", []):
-                    if t["id"] in match_native_t or t.get("canonical_concept_id") == cid:
-                        if did not in targets:
-                            targets[did] = t["id"]
-                        replaced_keys.add(f"{did}:{t['id']}")
+        if sc["kind"] == "finding":
+            f_canon_to_sc[cid] = idx_sc
+            for nid in sc.get("matches_native_finding_ids") or []:
+                f_id_to_sc.setdefault(nid, []).append(idx_sc)
+        else:
+            t_canon_to_sc[cid] = idx_sc
+            for nid in sc.get("matches_native_test_ids") or []:
+                t_id_to_sc.setdefault(nid, []).append(idx_sc)
         resolved_shared_targets.append(targets)
+
+    for did in sorted(diseases.keys()):
+        d = diseases[did]
+        for f in d.get("signs_and_symptoms", []):
+            for sc_idx in f_id_to_sc.get(f["id"], ()):
+                if did not in resolved_shared_targets[sc_idx]:
+                    resolved_shared_targets[sc_idx][did] = f["id"]
+                replaced_keys.add(f"{did}:{f['id']}")
+            canon = f.get("canonical_concept_id")
+            if canon in f_canon_to_sc:
+                sc_idx = f_canon_to_sc[canon]
+                if did not in resolved_shared_targets[sc_idx]:
+                    resolved_shared_targets[sc_idx][did] = f["id"]
+                replaced_keys.add(f"{did}:{f['id']}")
+        for t in d.get("hypothesis_validation_tests", []):
+            for sc_idx in t_id_to_sc.get(t["id"], ()):
+                if did not in resolved_shared_targets[sc_idx]:
+                    resolved_shared_targets[sc_idx][did] = t["id"]
+                replaced_keys.add(f"{did}:{t['id']}")
+            canon = t.get("canonical_concept_id")
+            if canon in t_canon_to_sc:
+                sc_idx = t_canon_to_sc[canon]
+                if did not in resolved_shared_targets[sc_idx]:
+                    resolved_shared_targets[sc_idx][did] = t["id"]
+                replaced_keys.add(f"{did}:{t['id']}")
 
     finding_id_counts: dict[str, int] = {}
     test_id_counts: dict[str, int] = {}
@@ -2221,6 +2301,9 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
         targets = resolved_shared_targets[idx_sc]
         settings_union: set[str] = set()
         for did in targets.keys():
+            if did in diseases:
+                settings_union.update(diseases[did].get("pretest_priors_by_setting", {}).keys())
+        for did in (sc.get("coarse_evidence_targets") or {}).keys():
             if did in diseases:
                 settings_union.update(diseases[did].get("pretest_priors_by_setting", {}).keys())
         default_layer = "objective_physical_exam" if sc["kind"] == "finding" else "diagnostic_test"
@@ -2247,7 +2330,7 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                             "numeric_min": st.get("numeric_min"),
                             "numeric_max": st.get("numeric_max"),
                         })
-        catalog.append({
+        sc_entry: dict[str, Any] = {
             "concept_id": cid,
             "label_es": sc["label_es"],
             "kind": sc["kind"],
@@ -2269,7 +2352,12 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             "disease_targets": sorted_targets,
             "target_propagation": dict(sorted((sc.get("target_propagation") or {}).items())),
             "synonyms_es": list(syn_map.get(cid, [])),
-        })
+        }
+        if sc.get("granularity"):
+            sc_entry["granularity"] = sc["granularity"]
+        if sc.get("coarse_evidence_targets"):
+            sc_entry["coarse_evidence_targets"] = sc["coarse_evidence_targets"]
+        catalog.append(sc_entry)
 
     for did in sorted(diseases.keys()):
         d = diseases[did]
@@ -3523,8 +3611,8 @@ def compile_cube_index(cube: dict[str, Any]) -> dict[str, Any]:
     catalog = build_explorer_concept_catalog(cube)
     cat_by_id = {c["concept_id"]: c for c in catalog}
     aliases: dict[str, str] = dict(ec.get("concept_aliases") or {})
-    implies_edges: list[tuple[str, str]] = [
-        (e["from"], e["to"])
+    implies_edges: list[tuple[str, str, str]] = [
+        (e["from"], e["to"], "modus_ponens_only" if e.get("propagation") == "modus_ponens_only" else "bidirectional")
         for e in (ec.get("concept_relations") or {}).get("implies", [])
         if e.get("from") and e.get("to")
     ]
@@ -3784,7 +3872,7 @@ def evaluate_explorer_pool(
         cat_by_id = {c["concept_id"]: c for c in catalog}
         aliases = dict(ec.get("concept_aliases") or {})
         implies_edges = [
-            (e["from"], e["to"])
+            (e["from"], e["to"], "modus_ponens_only" if e.get("propagation") == "modus_ponens_only" else "bidirectional")
             for e in (ec.get("concept_relations") or {}).get("implies", [])
             if e.get("from") and e.get("to")
         ]
@@ -3831,17 +3919,17 @@ def evaluate_explorer_pool(
         if v not in ("unknown", None):
             c_findings[ck] = v
 
-    # 0B. Formal DAG concept_relations.implies expansion (Modus Ponens & Modus Tollens; asymmetric!)
+    # 0B. Formal DAG concept_relations.implies expansion (Modus Ponens & optional Modus Tollens; asymmetric!)
     if implies_edges:
         for _ in range(len(implies_edges) + 1):
             changed = False
-            for src, dst in implies_edges:
+            for src, dst, prop_mode in implies_edges:
                 s_val = c_findings.get(src)
                 d_val = c_findings.get(dst)
                 if s_val == "present" and d_val not in ("present", "absent"):
                     c_findings[dst] = "present"
                     changed = True
-                elif d_val == "absent" and s_val not in ("present", "absent"):
+                elif prop_mode != "modus_ponens_only" and d_val == "absent" and s_val not in ("present", "absent"):
                     c_findings[src] = "absent"
                     changed = True
             if not changed:
@@ -3854,6 +3942,7 @@ def evaluate_explorer_pool(
             c_tests[ck] = v
     pdf: dict[str, dict[str, str]] = {}
     pdt: dict[str, dict[str, Any]] = {}
+    coarse_by_did: dict[str, list[tuple[str, str, dict[str, Any]]]] = {}
 
     # 1. Fan-out findings: shared concepts first, then specific concepts
     for cid in sorted(c_findings.keys(), key=lambda k: (0 if len(cat_by_id.get(k, {}).get("disease_targets", {})) > 1 else 1, k)):
@@ -3868,6 +3957,13 @@ def evaluate_explorer_pool(
             if prop == "present_only" and val != "present":
                 continue
             pdf.setdefault(did, {})[native_id] = val
+        coarse_targets = cat_by_id[cid].get("coarse_evidence_targets") or {}
+        if coarse_targets:
+            for did in sorted(coarse_targets.keys()):
+                spec = coarse_targets[did]
+                if val == "absent" and not spec.get("lr_neg"):
+                    continue
+                coarse_by_did.setdefault(did, []).append((cid, val, spec))
 
     # 2. Fan-out tests
     for cid in sorted(c_tests.keys()):
@@ -3892,7 +3988,7 @@ def evaluate_explorer_pool(
 
     # 2B. Determine touched diseases & declarative criteria prefill
     if use_fast_index and idx is not None:
-        touched_ids: set[str] = set(pdf.keys()) | set(pdt.keys()) | set((per_disease_criteria or {}).keys())
+        touched_ids: set[str] = set(pdf.keys()) | set(pdt.keys()) | set(coarse_by_did.keys()) | set((per_disease_criteria or {}).keys())
         for mk, mv in eff_modifiers.items():
             if mv is not None and mv != "unknown":
                 touched_ids.update(idx["modifier_to_diseases"].get(mk, ()))
@@ -3955,6 +4051,28 @@ def evaluate_explorer_pool(
                     "eta": GRADE_EPIST_ETA["C"],
                     "e_spec": 0.0,
                 }]
+        d_coarse = coarse_by_did.get(did)
+        if d_coarse:
+            d_native_present = pdf.get(did, {})
+            for c_cid, c_val, c_spec in d_coarse:
+                if c_val == "present" and any(d_native_present.get(nf) == "present" for nf in (c_spec.get("subsumed_by_native_findings") or [])):
+                    continue
+                lr_raw = c_spec["lr_pos"] if c_val == "present" else c_spec.get("lr_neg")
+                if not lr_raw:
+                    continue
+                if extra_items is None:
+                    extra_items = []
+                extra_items.append({
+                    "id": f"coarse_symptom:{c_cid}",
+                    "source_kind": "finding",
+                    "state": c_val,
+                    "axis": c_spec["axis"],
+                    "r_g": float(c_spec.get("r_g", 0.0)),
+                    "lr_used": {"low": float(lr_raw["low"]), "high": float(lr_raw["high"])},
+                    "beta": SKJ_BETA_SEMIOLOGY,
+                    "eta": GRADE_EPIST_ETA[c_spec.get("evidence_grade", "B")],
+                    "e_spec": 0.0,
+                })
         extra_items_by_did[did] = extra_items
 
         if has_rx_inputs:
@@ -4656,6 +4774,37 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
             ),
         },
         "gv10_declarative_vignettes": run_declarative_vignettes_v2(cube),
+        "gv11_coarse_subsumption_and_empiric_cap": {
+            "er_80yo_coarse_multisystem": evaluate_explorer_pool(
+                cube,
+                "emergency",
+                concept_findings={
+                    "concept_dyspnea_progressive": "present",
+                    "concept_acute_worsening_dyspnea": "present",
+                    "concept_productive_cough": "present",
+                    "concept_fever": "present",
+                    "concept_bilateral_peripheral_edema": "present",
+                    "concept_gait_mobility_limitation": "present",
+                },
+                demographics={"age_years": 80},
+                onset_tempo="acute_on_chronic",
+            ),
+            "er_hfref_coarse_plus_fine_subsumption": evaluate_explorer_pool(
+                cube,
+                "emergency",
+                concept_findings={
+                    "concept_dyspnea_progressive": "present",
+                    "concept_orthopnea": "present",
+                    "concept_bilateral_peripheral_edema": "present",
+                    "concept_peripheral_edema": "present",
+                },
+            ),
+            "er_isolated_fever_cap_no_red": evaluate_explorer_pool(
+                cube,
+                "emergency",
+                concept_findings={"concept_fever": "present"},
+            ),
+        },
     }
 
 
@@ -6927,6 +7076,127 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
           and sc_by_id["infectologia"]["p0_p1_coverage_pct"] >= 28.0
           and mf_v3["compression_ratio"] < 0.40)
 
+    # A101: 80yo Coarse Multi-System Pool + Empiric-Red Specificity Gate (0 false Red/Blue alarms!)
+    ex_80 = evaluate_explorer_pool(
+        cube,
+        "emergency",
+        concept_findings={
+            "concept_dyspnea_progressive": "present",
+            "concept_acute_worsening_dyspnea": "present",
+            "concept_productive_cough": "present",
+            "concept_fever": "present",
+            "concept_bilateral_peripheral_edema": "present",
+            "concept_gait_mobility_limitation": "present",
+        },
+        demographics={"age_years": 80},
+        onset_tempo="acute_on_chronic",
+    )
+    act_80 = {h["disease_id"]: h for h in ex_80["active_hypotheses"]}
+    reds_80 = [h["disease_id"] for h in ex_80["active_hypotheses"] if h["decision"] == "EMPIRIC_TREAT_AND_TEST"]
+    blues_80 = [h["disease_id"] for h in ex_80["active_hypotheses"] if h["decision"] == "RULED_IN_TREAT"]
+    rfs_80 = sum(len(h["pascal_badge"]["active_red_flags"]) for h in ex_80["active_hypotheses"])
+    has_cap_hf_coex = any(
+        set(al["diseases"]) == {"community_acquired_pneumonia", "heart_failure_reduced_ef"}
+        for al in ex_80["coexistence_alerts"]
+    )
+    check(
+        "A101",
+        f"Coarse Multi-System 80yo Pool + Empiric-Red Cap: HFrEF({act_80.get('heart_failure_reduced_ef', {}).get('posterior_mid', 0)*100:.1f}%), CAP({act_80.get('community_acquired_pneumonia', {}).get('posterior_mid', 0)*100:.1f}%), AECOPD, Frailty, PE all active Amber, CAP+HFrEF coex, 0 Red/0 Blue/0 RF",
+        all(k in act_80 for k in ("heart_failure_reduced_ef", "heart_failure_preserved_ef", "community_acquired_pneumonia", "copd_acute_exacerbation", "geriatric_falls_frailty", "pulmonary_embolism"))
+        and act_80["heart_failure_reduced_ef"]["posterior_mid"] > act_80["geriatric_falls_frailty"]["posterior_mid"]
+        and act_80["community_acquired_pneumonia"]["posterior_mid"] > act_80["geriatric_falls_frailty"]["posterior_mid"]
+        and has_cap_hf_coex
+        and len(reds_80) == 0
+        and len(blues_80) == 0
+        and rfs_80 == 0,
+    )
+
+    # A102: Exact Zero Double-Counting Invariant across ALL (coarseConcept, did, fineFinding) pairs
+    shared_c = (cube.get("explorer_concepts") or {}).get("shared_concepts") or []
+    cat_v6 = build_explorer_concept_catalog(cube)
+    native_to_cid_v6: dict[str, str] = {}
+    for c_ent in cat_v6:
+        if c_ent["kind"] != "finding":
+            continue
+        for t_did, t_nid in (c_ent.get("disease_targets") or {}).items():
+            native_to_cid_v6[f"{t_did}:{t_nid}"] = c_ent["concept_id"]
+    subsumption_pairs_checked = 0
+    subsumption_ok = True
+    for sc in shared_c:
+        cet = sc.get("coarse_evidence_targets") or {}
+        cid = sc["concept_id"]
+        for did, spec in cet.items():
+            d_obj = ds[did]
+            setting_use = "emergency" if "emergency" in d_obj["pretest_priors_by_setting"] else next(iter(d_obj["pretest_priors_by_setting"]))
+            r_prior = evaluate_explorer_pool(cube, setting_use, concept_findings={})
+            r_coarse = evaluate_explorer_pool(cube, setting_use, concept_findings={cid: "present"})
+            p_prior = next(
+                h["posterior_mid"]
+                for h in (r_prior["active_hypotheses"] + r_prior["ruled_out_hypotheses"] + r_prior["background_hypotheses"])
+                if h["disease_id"] == did
+            )
+            p_coarse = next(
+                h["posterior_mid"]
+                for h in (r_coarse["active_hypotheses"] + r_coarse["ruled_out_hypotheses"] + r_coarse["background_hypotheses"])
+                if h["disease_id"] == did
+            )
+            for fine_fid in spec.get("subsumed_by_native_findings") or []:
+                subsumption_pairs_checked += 1
+                fine_cid = native_to_cid_v6.get(f"{did}:{fine_fid}", fine_fid)
+                r_fine = evaluate_explorer_pool(cube, setting_use, concept_findings={fine_cid: "present"})
+                r_both = evaluate_explorer_pool(cube, setting_use, concept_findings={cid: "present", fine_cid: "present"})
+                p_fine = next(
+                    h["posterior_mid"]
+                    for h in (r_fine["active_hypotheses"] + r_fine["ruled_out_hypotheses"] + r_fine["background_hypotheses"])
+                    if h["disease_id"] == did
+                )
+                p_both = next(
+                    h["posterior_mid"]
+                    for h in (r_both["active_hypotheses"] + r_both["ruled_out_hypotheses"] + r_both["background_hypotheses"])
+                    if h["disease_id"] == did
+                )
+                if not (abs(p_both - p_fine) < 1e-12 and p_prior < p_coarse and p_coarse <= p_fine + 1e-12):
+                    subsumption_ok = False
+    check(
+        "A102",
+        f"Exact Zero Double-Counting Invariant across all {subsumption_pairs_checked} coarse->fine pairs (|p(coarse+fine)-p(fine)|<1e-12 & p_prior<p_coarse<=p_fine)",
+        subsumption_pairs_checked >= 20 and subsumption_ok,
+    )
+
+    # A103: Engine Core v3 prior_spectrum_overrides parity (IPA immunocompetent -> RULED_OUT_EXCLUDE) + V11 lookbehind ban
+    ec_v3 = build_engine_core_v3(cube)
+    ex_ipa_full = evaluate_explorer_pool(
+        cube, "icu",
+        concept_findings={"nonproductive_cough": "present", "concept_hypoxemia": "present"},
+        patient_modifiers={"host_immune_status": "immunocompetent"},
+    )
+    ex_ipa_core = evaluate_explorer_pool(
+        ec_v3, "icu",
+        concept_findings={"nonproductive_cough": "present", "concept_hypoxemia": "present"},
+        patient_modifiers={"host_immune_status": "immunocompetent"},
+    )
+    ipa_full_row = next(
+        h for h in (ex_ipa_full["active_hypotheses"] + ex_ipa_full["ruled_out_hypotheses"])
+        if h["disease_id"] == "invasive_pulmonary_aspergillosis"
+    )
+    ipa_core_row = next(
+        h for h in (ex_ipa_core["active_hypotheses"] + ex_ipa_core["ruled_out_hypotheses"])
+        if h["disease_id"] == "invasive_pulmonary_aspergillosis"
+    )
+    bad_lb_disease = copy.deepcopy(ds["community_acquired_pneumonia"])
+    bad_lb_disease["hypothesis_validation_tests"][0]["narrative_numeric_prefixes"] = [
+        {"label_es": "Bad", "unit": "", "prefix_re": "(?<!no )badtest", "min": 0, "max": 10}
+    ]
+    lb_errs = validate_disease_entry_v2(bad_lb_disease, gmap, pascal_rx_kb)
+    check(
+        "A103",
+        f"Engine Core v3 preserves prior_spectrum_overrides (IPA immunocompetent={ipa_core_row['decision']}, SHA parity) & V11 rejects lookbehind ({len(lb_errs)} err)",
+        ipa_full_row["decision"] == "RULED_OUT_EXCLUDE"
+        and ipa_core_row["decision"] == "RULED_OUT_EXCLUDE"
+        and ex_ipa_full["audit_envelope"]["output_sha256_prefix"] == ex_ipa_core["audit_envelope"]["output_sha256_prefix"]
+        and any("lookbehind" in e.lower() for e in lb_errs),
+    )
+
     return passed, total
 
 
@@ -7028,6 +7298,8 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
     }
     if "prior_spectrum_overrides" in d and d["prior_spectrum_overrides"]:
         out["prior_spectrum_overrides"] = d["prior_spectrum_overrides"]
+    if "onset_tempo_overrides" in d and d["onset_tempo_overrides"]:
+        out["onset_tempo_overrides"] = d["onset_tempo_overrides"]
     if "definitional_gate" in d and d["definitional_gate"]:
         out["definitional_gate"] = d["definitional_gate"]
     if "mandatory_stat_actions" in d and d["mandatory_stat_actions"]:

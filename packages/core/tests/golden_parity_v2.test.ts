@@ -383,4 +383,33 @@ describe("@pascal-dx/core v2.2.0 — Exact Python <-> TypeScript Golden & SHA-25
     }
     assertDeepParity(tsGv10, GOLDEN.gv10_declarative_vignettes, "gv10");
   });
+
+  it("gv11_coarse_subsumption_and_empiric_cap: exact <1e-9 & SHA-256 parity on coarse targets, subsumption & Empiric-Red Cap", () => {
+    const tsGv11 = {
+      er_80yo_coarse_multisystem: evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+        conceptFindings: {
+          concept_dyspnea_progressive: "present",
+          concept_acute_worsening_dyspnea: "present",
+          concept_productive_cough: "present",
+          concept_fever: "present",
+          concept_bilateral_peripheral_edema: "present",
+          concept_gait_mobility_limitation: "present",
+        },
+        demographics: { age_years: 80 },
+        onsetTempo: "acute_on_chronic",
+      }),
+      er_hfref_coarse_plus_fine_subsumption: evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+        conceptFindings: {
+          concept_dyspnea_progressive: "present",
+          concept_orthopnea: "present",
+          concept_bilateral_peripheral_edema: "present",
+          concept_peripheral_edema: "present",
+        },
+      }),
+      er_isolated_fever_cap_no_red: evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+        conceptFindings: { concept_fever: "present" },
+      }),
+    };
+    assertDeepParity(tsGv11, GOLDEN.gv11_coarse_subsumption_and_empiric_cap, "gv11");
+  });
 });

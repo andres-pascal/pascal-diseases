@@ -1,5 +1,5 @@
 {
-  "cube_version": "6.0.0-ola5-hospital-26ch",
+  "cube_version": "6.1.0-ola5-intellisense-nlp3",
   "schema_version": "2.0.0",
   "pascal_rx_contract_version": "2.1.0",
   "last_reviewed_at": "2026-12-15",
@@ -177634,8 +177634,8 @@
     }
   },
   "explorer_concepts": {
-    "concepts_version": "5.0.0-ola4-complete",
-    "last_updated": "2026-12-15",
+    "concepts_version": "2.5.0-intellisense-coarse-v3",
+    "last_updated": "2026-12-16",
     "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
     "chief_complaints": [
       {
@@ -178788,6 +178788,509 @@
           "subarachnoid_hemorrhage": "bidirectional",
           "intracerebral_hemorrhage": "bidirectional"
         }
+      },
+      {
+        "concept_id": "concept_dyspnea_progressive",
+        "label_es": "Disnea progresiva o de esfuerzo (síntoma basal)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "respiratorio",
+        "is_red_flag": false,
+        "hpo_id": "HP:0002094",
+        "snomed_ct": "267036007",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "disnea progresiva",
+          "disnea de esfuerzo",
+          "disnea de pequenos esfuerzos",
+          "disnea de medianos esfuerzos",
+          "dificultad respiratoria",
+          "dificultad para respirar",
+          "falta de aire",
+          "ahogo progresivo",
+          "sed de aire",
+          "disnea"
+        ],
+        "coarse_evidence_targets": {
+          "heart_failure_reduced_ef": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.65
+            },
+            "lr_neg": {
+              "low": 0.45,
+              "high": 0.72
+            },
+            "axis": "pulmonary_congestion",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "orthopnea",
+              "paroxysmal_nocturnal_dyspnea",
+              "pulmonary_crackles",
+              "acute_hypoxemia_spo2_lt_90"
+            ]
+          },
+          "heart_failure_preserved_ef": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.65
+            },
+            "lr_neg": {
+              "low": 0.45,
+              "high": 0.72
+            },
+            "axis": "pulmonary_congestion",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "orthopnea",
+              "paroxysmal_nocturnal_dyspnea",
+              "pulmonary_crackles",
+              "acute_hypoxemia_spo2_lt_90"
+            ]
+          },
+          "copd_acute_exacerbation": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.65
+            },
+            "lr_neg": {
+              "low": 0.48,
+              "high": 0.75
+            },
+            "axis": "airway_exacerbation_symptoms",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "worsening_dyspnea_and_sputum_purulence"
+            ]
+          },
+          "community_acquired_pneumonia": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.45
+            },
+            "axis": "respiratory_symptoms",
+            "r_g": 0.35,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "tachypnea_ge_30",
+              "hypoxemia_spo2_lt_92"
+            ]
+          },
+          "pulmonary_embolism": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.45
+            },
+            "axis": "pulmonary_vascular",
+            "r_g": 0.35,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "sudden_unexplained_dyspnea"
+            ]
+          },
+          "chronic_copd_stable": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.8
+            },
+            "axis": "copd_dysp",
+            "r_g": 0.0,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "copd_chronic_progressive_exertional_dyspnea"
+            ]
+          }
+        }
+      },
+      {
+        "concept_id": "concept_acute_worsening_dyspnea",
+        "label_es": "Empeoramiento súbito / agudización respiratoria (basal)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "respiratorio",
+        "is_red_flag": false,
+        "hpo_id": "HP:0002094",
+        "snomed_ct": "267036007",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "empeoramiento subito de la disnea",
+          "empeoramiento brusco de la disnea",
+          "agudizacion subita de la disnea",
+          "descompensacion respiratoria aguda"
+        ],
+        "coarse_evidence_targets": {
+          "pulmonary_embolism": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.7
+            },
+            "axis": "pulmonary_vascular",
+            "r_g": 0.35,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "sudden_unexplained_dyspnea"
+            ]
+          },
+          "copd_acute_exacerbation": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.7
+            },
+            "axis": "airway_exacerbation_symptoms",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "worsening_dyspnea_and_sputum_purulence"
+            ]
+          },
+          "heart_failure_reduced_ef": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.5
+            },
+            "axis": "pulmonary_congestion",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "orthopnea",
+              "paroxysmal_nocturnal_dyspnea",
+              "acute_hypoxemia_spo2_lt_90"
+            ]
+          },
+          "heart_failure_preserved_ef": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.5
+            },
+            "axis": "pulmonary_congestion",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "orthopnea",
+              "paroxysmal_nocturnal_dyspnea",
+              "acute_hypoxemia_spo2_lt_90"
+            ]
+          }
+        }
+      },
+      {
+        "concept_id": "concept_cough_unspecified",
+        "label_es": "Tos inespecífica (síntoma basal)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "respiratorio",
+        "is_red_flag": false,
+        "hpo_id": "HP:0012735",
+        "snomed_ct": "49727002",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "tos persistente",
+          "acceso de tos",
+          "tos leve",
+          "tos"
+        ],
+        "coarse_evidence_targets": {
+          "community_acquired_pneumonia": {
+            "lr_pos": {
+              "low": 1.1,
+              "high": 1.35
+            },
+            "axis": "respiratory_symptoms",
+            "r_g": 0.35,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "productive_cough_dyspnea"
+            ]
+          },
+          "copd_acute_exacerbation": {
+            "lr_pos": {
+              "low": 1.1,
+              "high": 1.35
+            },
+            "axis": "airway_exacerbation_symptoms",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "worsening_dyspnea_and_sputum_purulence"
+            ]
+          }
+        }
+      },
+      {
+        "concept_id": "concept_productive_cough",
+        "label_es": "Tos productiva / expectoración (esputo / flema — síntoma basal)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "respiratorio",
+        "is_red_flag": false,
+        "hpo_id": "HP:0031245",
+        "snomed_ct": "28743005",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "tos esputo",
+          "tos y esputo",
+          "tos y flema",
+          "tos con desgarro",
+          "expectoracion mucosa",
+          "esputo",
+          "flema"
+        ],
+        "coarse_evidence_targets": {
+          "community_acquired_pneumonia": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.8
+            },
+            "lr_neg": {
+              "low": 0.55,
+              "high": 0.82
+            },
+            "axis": "respiratory_symptoms",
+            "r_g": 0.35,
+            "evidence_grade": "A",
+            "subsumed_by_native_findings": [
+              "productive_cough_dyspnea"
+            ]
+          },
+          "copd_acute_exacerbation": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.85
+            },
+            "lr_neg": {
+              "low": 0.55,
+              "high": 0.85
+            },
+            "axis": "airway_exacerbation_symptoms",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "worsening_dyspnea_and_sputum_purulence"
+            ]
+          }
+        }
+      },
+      {
+        "concept_id": "concept_bilateral_peripheral_edema",
+        "label_es": "Edema bilateral en pies / tobillos / MMII (síntoma basal)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "perfusion_abdomen_skin",
+        "exam_technique": "inspection",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0000969",
+        "snomed_ct": "271809000",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "edema en ambos pies",
+          "edema bilateral en pies",
+          "edema bilateral en miembros inferiores",
+          "edema bilateral de mmii",
+          "edema en pies",
+          "pies hinchados",
+          "edema bilateral de tobillos",
+          "edema en ambos tobillos",
+          "edema en ambas piernas",
+          "edema maleolar bilateral",
+          "edema periferico",
+          "edema en mmii"
+        ],
+        "coarse_evidence_targets": {
+          "heart_failure_reduced_ef": {
+            "lr_pos": {
+              "low": 1.5,
+              "high": 2.2
+            },
+            "axis": "right_congestion_exam",
+            "r_g": 0.55,
+            "evidence_grade": "A",
+            "subsumed_by_native_findings": [
+              "peripheral_edema_weight_gain"
+            ]
+          },
+          "heart_failure_preserved_ef": {
+            "lr_pos": {
+              "low": 1.5,
+              "high": 2.2
+            },
+            "axis": "right_congestion_exam",
+            "r_g": 0.55,
+            "evidence_grade": "A",
+            "subsumed_by_native_findings": [
+              "peripheral_edema_weight_gain"
+            ]
+          },
+          "chronic_kidney_disease": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.55
+            },
+            "axis": "ckd_sys",
+            "r_g": 0.0,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "ckd_nocturia_edema_uncontrolled_htn_anemia"
+            ]
+          },
+          "decompensated_cirrhosis_ascites": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.55
+            },
+            "axis": "cirr_sys",
+            "r_g": 0.0,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "cirr_peripheral_edema_sarcopenia_bruising"
+            ]
+          }
+        }
+      },
+      {
+        "concept_id": "concept_gait_mobility_limitation",
+        "label_es": "Limitación para la marcha / movilidad (síntoma basal)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "neurological",
+        "exam_technique": "inspection",
+        "domain": "geriatria",
+        "is_red_flag": false,
+        "hpo_id": "HP:0001288",
+        "snomed_ct": "22325002",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "limitacion para la marcha",
+          "limitacion de la marcha",
+          "dificultad para la marcha",
+          "dificultad para caminar",
+          "dificultad para deambular",
+          "alteracion de la marcha",
+          "trastorno de la marcha",
+          "inestabilidad para caminar",
+          "no puede caminar bien",
+          "marcha inestable",
+          "marcha lenta"
+        ],
+        "coarse_evidence_targets": {
+          "geriatric_falls_frailty": {
+            "lr_pos": {
+              "low": 1.55,
+              "high": 2.4
+            },
+            "axis": "falls_gait",
+            "r_g": 0.0,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "falls_gait_balance_impairment_sarcopenia_frailty"
+            ]
+          }
+        }
+      },
+      {
+        "concept_id": "concept_chest_pain_unspecified",
+        "label_es": "Dolor torácico inespecífico (motivo basal — caracterizar)",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "history",
+        "exam_technique": "interview",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0100749",
+        "snomed_ct": "29857009",
+        "loinc_code": null,
+        "matches_native_finding_ids": [],
+        "replaces_native_keys": [],
+        "disease_targets": {},
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "dolor toracico",
+          "dolor de pecho",
+          "dolor en el pecho",
+          "molestia toracica"
+        ],
+        "coarse_evidence_targets": {
+          "acute_coronary_syndrome": {
+            "lr_pos": {
+              "low": 1.1,
+              "high": 1.25
+            },
+            "axis": "ischemic_pain",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "substernal_pressure_chest_pain",
+              "radiating_chest_pain_both_arms",
+              "exertional_angina_or_crescendo"
+            ]
+          },
+          "pulmonary_embolism": {
+            "lr_pos": {
+              "low": 1.1,
+              "high": 1.25
+            },
+            "axis": "pulmonary_infarction",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "pleuritic_chest_pain"
+            ]
+          },
+          "acute_pericarditis_tamponade": {
+            "lr_pos": {
+              "low": 1.1,
+              "high": 1.25
+            },
+            "axis": "pericardial_pain_semiology",
+            "r_g": 0.0,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "positional_pleuritic_chest_pain"
+            ]
+          }
+        }
       }
     ],
     "concept_aliases": {
@@ -178820,6 +179323,24 @@
           "from": "concept_fever_refractory",
           "to": "concept_fever",
           "rationale": "Fiebre refractaria implica fiebre presente; ausencia de fiebre (contrapositiva) implica ausencia de fiebre refractaria; ausencia de fiebre refractaria NO implica ausencia de fiebre."
+        },
+        {
+          "from": "concept_orthopnea",
+          "to": "concept_dyspnea_progressive",
+          "propagation": "modus_ponens_only",
+          "rationale": "Ortopnea implica disnea presente (pero ausencia de disnea usa LR- único sin multiplicar hijos)."
+        },
+        {
+          "from": "concept_paroxysmal_nocturnal_dyspnea",
+          "to": "concept_dyspnea_progressive",
+          "propagation": "modus_ponens_only",
+          "rationale": "DPN implica disnea presente (Modus Ponens solamente)."
+        },
+        {
+          "from": "concept_peripheral_edema",
+          "to": "concept_bilateral_peripheral_edema",
+          "propagation": "modus_ponens_only",
+          "rationale": "Edema con fóvea + aumento de peso implica edema bilateral periférico (subsumido sin doble conteo)."
         }
       ],
       "mutually_exclusive": [
@@ -179901,11 +180422,9 @@
       ],
       "concept_thunderclap_headache": [
         "cefalea en trueno",
+        "peor dolor de cabeza de su vida",
         "cefalea explosiva",
-        "peor dolor de cabeza",
-        "hsa",
-        "hemorragia subaracnoidea",
-        "hemorragia cerebral"
+        "cefalea ictal"
       ],
       "htn_repeated_office_bp_ge_140_90": [
         "hipertension esencial",
@@ -180477,6 +180996,93 @@
         "vertigo posicional",
         "dix hallpike",
         "epley"
+      ],
+      "concept_dyspnea_progressive": [
+        "disnea",
+        "falta de aire",
+        "ahogo",
+        "dificultad respiratoria",
+        "disnea progresiva",
+        "disnea de esfuerzo",
+        "sofocacion",
+        "sed de aire"
+      ],
+      "concept_acute_worsening_dyspnea": [
+        "empeoramiento subito",
+        "agudizacion respiratoria",
+        "descompensacion aguda",
+        "empeoramiento brusco"
+      ],
+      "concept_cough_unspecified": [
+        "tos",
+        "tosiendo",
+        "acceso de tos"
+      ],
+      "concept_productive_cough": [
+        "tos productiva",
+        "tos con flema",
+        "tos con esputo",
+        "tos esputo",
+        "esputo",
+        "flema",
+        "desgarro",
+        "expectoracion"
+      ],
+      "concept_bilateral_peripheral_edema": [
+        "edema en ambos pies",
+        "pies hinchados",
+        "tobillos hinchados",
+        "edema bilateral",
+        "edema de mmii",
+        "edema maleolar",
+        "hinchazon de piernas"
+      ],
+      "concept_gait_mobility_limitation": [
+        "limitacion para la marcha",
+        "dificultad para caminar",
+        "marcha inestable",
+        "trastorno de la marcha",
+        "dificultad para deambular",
+        "fragilidad motora"
+      ],
+      "concept_chest_pain_unspecified": [
+        "dolor toracico",
+        "dolor de pecho",
+        "dolor en el pecho",
+        "precordialgia",
+        "molestia toracica"
+      ],
+      "concept_peripheral_edema": [
+        "edema bimaleolar con fovea",
+        "edema con godet",
+        "aumento de peso rapido",
+        "retencion hidrica",
+        "anasarca",
+        "edema en miembros inferiores"
+      ],
+      "concept_orthopnea": [
+        "ortopnea",
+        "disnea en decubito",
+        "duerme con varias almohadas",
+        "no tolera el decubito"
+      ],
+      "concept_paroxysmal_nocturnal_dyspnea": [
+        "dpn",
+        "disnea paroxistica nocturna",
+        "se despierta ahogado de noche"
+      ],
+      "concept_elevated_jvp": [
+        "pvy",
+        "iy",
+        "ingurgitacion yugular",
+        "reflujo hepatoyugular",
+        "presion venosa yugular elevada"
+      ],
+      "concept_pulmonary_crackles": [
+        "crepitantes bilaterales",
+        "rales bibasales",
+        "estertores crepitantes",
+        "congestión pulmonar"
       ]
     },
     "modality_bundles": [

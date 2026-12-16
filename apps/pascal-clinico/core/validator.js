@@ -182,6 +182,18 @@ export function validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb, citat
         for (const gref of t.guideline_refs ?? []){
             checkGuidelineRef(gref, `${did}.test.${t.id}`);
         }
+        for (const nr of t.narrative_numeric_prefixes ?? []){
+            const pRe = nr.prefix_re ?? "";
+            if (/\(\?<[=!]/.test(pRe)) {
+                errors.push(`${did}.test.${t.id}: V11 iOS Safari lookbehind banned in prefix_re '${pRe}'`);
+            } else {
+                try {
+                    new RegExp(`\\b(?:${pRe})\\b`, "i");
+                } catch  {
+                    errors.push(`${did}.test.${t.id}: V11 invalid regex in prefix_re '${pRe}'`);
+                }
+            }
+        }
     }
     const allNodes = new Set([
         ...findingIds,
@@ -303,6 +315,41 @@ export function validateCubeV2(cube, pascalRxKb) {
                 const validIds = new Set(sc.kind === "finding" ? (d.signs_and_symptoms ?? []).map((f)=>f.id) : (d.hypothesis_validation_tests ?? []).map((t)=>t.id));
                 if (!validIds.has(targetId)) {
                     errors.push(`explorer_concepts.${sc.concept_id}: unknown target '${did}:${targetId}'`);
+                }
+            }
+            if (sc.coarse_evidence_targets) {
+                if (sc.is_red_flag) {
+                    errors.push(`explorer_concepts.${sc.concept_id}: V12 coarse_evidence_targets concept must have is_red_flag=false`);
+                }
+                for (const [did, ct] of Object.entries(sc.coarse_evidence_targets)){
+                    const d = diseases[did];
+                    if (!d) {
+                        errors.push(`explorer_concepts.${sc.concept_id}: V12 unknown coarse target disease '${did}'`);
+                        continue;
+                    }
+                    checkIv(ct.lr_pos, `explorer_concepts.${sc.concept_id}.coarse.${did}.lr_pos`, errors, {
+                        strictPos: true
+                    });
+                    const gmPos = Math.sqrt(ct.lr_pos.low * ct.lr_pos.high);
+                    if (ct.lr_pos.low <= 1.0 || ct.lr_pos.high > 2.5 || gmPos > 2.1) {
+                        errors.push(`explorer_concepts.${sc.concept_id}.coarse.${did}: V12 lr_pos [${ct.lr_pos.low}, ${ct.lr_pos.high}] exceeds coarse calibration bounds (1.0 < low <= high <= 2.5, GM <= 2.1)`);
+                    }
+                    if (ct.lr_neg) {
+                        checkIv(ct.lr_neg, `explorer_concepts.${sc.concept_id}.coarse.${did}.lr_neg`, errors, {
+                            strictPos: true
+                        });
+                    }
+                    const nativeFindings = d.signs_and_symptoms ?? [];
+                    const nativeIds = new Set(nativeFindings.map((f)=>f.id));
+                    const nativeAxes = new Set(nativeFindings.map((f)=>f.independence_group));
+                    if (!nativeAxes.has(ct.axis)) {
+                        errors.push(`explorer_concepts.${sc.concept_id}.coarse.${did}: V12 axis '${ct.axis}' not aligned to any native independence_group`);
+                    }
+                    for (const nf of ct.subsumed_by_native_findings ?? []){
+                        if (!nativeIds.has(nf)) {
+                            errors.push(`explorer_concepts.${sc.concept_id}.coarse.${did}: V12 unknown subsumed_by_native_finding '${nf}'`);
+                        }
+                    }
                 }
             }
         }

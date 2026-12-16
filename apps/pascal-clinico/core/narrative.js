@@ -1,18 +1,878 @@
 import { PASCAL_RX_DRUG_CATALOG } from "./constants.js";
-import { buildExplorerConceptCatalog } from "./explorer.js";
+import { getOrCompileCubeIndex } from "./explorer.js";
+const LATIN1_FOLD = new Uint8Array(256);
+for(let i = 0; i < 256; i++){
+    LATIN1_FOLD[i] = i;
+}
+for(let c = 65; c <= 90; c++){
+    LATIN1_FOLD[c] = c + 32;
+}
+for (const c of [
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+])LATIN1_FOLD[c] = 97;
+for (const c of [
+    200,
+    201,
+    202,
+    203,
+    232,
+    233,
+    234,
+    235
+])LATIN1_FOLD[c] = 101;
+for (const c of [
+    204,
+    205,
+    206,
+    207,
+    236,
+    237,
+    238,
+    239
+])LATIN1_FOLD[c] = 105;
+for (const c of [
+    210,
+    211,
+    212,
+    213,
+    214,
+    242,
+    243,
+    244,
+    245,
+    246
+])LATIN1_FOLD[c] = 111;
+for (const c of [
+    217,
+    218,
+    219,
+    220,
+    249,
+    250,
+    251,
+    252
+])LATIN1_FOLD[c] = 117;
+for (const c of [
+    209,
+    241
+])LATIN1_FOLD[c] = 110;
+for (const c of [
+    199,
+    231
+])LATIN1_FOLD[c] = 99;
+function isWordCharCode(code) {
+    return code >= 97 && code <= 122 || code >= 48 && code <= 57;
+}
+function isDigitCode(code) {
+    return code >= 48 && code <= 57;
+}
+function isClauseBreakAt(norm, i) {
+    const ch = norm.charCodeAt(i);
+    if (ch === 59 || ch === 58 || ch === 10 || ch === 33 || ch === 63) return true;
+    if (ch === 46) {
+        const prev = i > 0 ? norm.charCodeAt(i - 1) : 0;
+        const next = i + 1 < norm.length ? norm.charCodeAt(i + 1) : 0;
+        return !(isDigitCode(prev) && isDigitCode(next));
+    }
+    return false;
+}
+export function normalizeWithSpanMap(raw) {
+    const len = raw.length;
+    if (len === 0) return {
+        norm: "",
+        normToRawStart: null,
+        normToRawEnd: null
+    };
+    let hasHighCode = false;
+    let needsFold = false;
+    for(let i = 0; i < len; i++){
+        const c = raw.charCodeAt(i);
+        if (c >= 256) {
+            hasHighCode = true;
+            break;
+        }
+        if (LATIN1_FOLD[c] !== c) needsFold = true;
+    }
+    if (!hasHighCode) {
+        if (!needsFold) {
+            return {
+                norm: raw,
+                normToRawStart: null,
+                normToRawEnd: null
+            };
+        }
+        const out = new Array(len);
+        for(let i = 0; i < len; i++){
+            out[i] = LATIN1_FOLD[raw.charCodeAt(i)];
+        }
+        if (len <= 4096) {
+            return {
+                norm: String.fromCharCode(...out),
+                normToRawStart: null,
+                normToRawEnd: null
+            };
+        }
+        let s = "";
+        for(let i = 0; i < len; i += 4096){
+            s += String.fromCharCode(...out.slice(i, i + 4096));
+        }
+        return {
+            norm: s,
+            normToRawStart: null,
+            normToRawEnd: null
+        };
+    }
+    let norm = "";
+    const starts = [];
+    const ends = [];
+    for(let i = 0; i < len; i++){
+        const code = raw.charCodeAt(i);
+        if (code >= 0x0300 && code <= 0x036f) {
+            if (ends.length > 0) {
+                ends[ends.length - 1] = i + 1;
+            }
+            continue;
+        }
+        if (code < 256) {
+            norm += String.fromCharCode(LATIN1_FOLD[code]);
+            starts.push(i);
+            ends.push(i + 1);
+            continue;
+        }
+        if (code === 0x03b2 || code === 0x0392) {
+            norm += "beta";
+            for(let k = 0; k < 4; k++){
+                starts.push(i);
+                ends.push(i + 1);
+            }
+            continue;
+        }
+        if (code === 0x2265) {
+            norm += ">=";
+            starts.push(i, i);
+            ends.push(i + 1, i + 1);
+            continue;
+        }
+        if (code === 0x2264) {
+            norm += "<=";
+            starts.push(i, i);
+            ends.push(i + 1, i + 1);
+            continue;
+        }
+        const folded = raw[i].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        for(let k = 0; k < folded.length; k++){
+            norm += folded[k];
+            starts.push(i);
+            ends.push(i + 1);
+        }
+    }
+    return {
+        norm,
+        normToRawStart: Int32Array.from(starts),
+        normToRawEnd: Int32Array.from(ends)
+    };
+}
 export function normalizeNarrativeEs(raw) {
-    return raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return normalizeWithSpanMap(String(raw ?? "")).norm;
 }
-function escapeRegex(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const CLINICAL_LEMMA_MAP = {
+    tosiendo: "tos",
+    tosio: "tos",
+    tose: "tos",
+    expectorando: "expectoracion",
+    expectora: "expectoracion",
+    desaturando: "desaturacion",
+    desatura: "desaturacion",
+    empeorando: "empeoramiento",
+    empeoro: "empeoramiento",
+    empeora: "empeoramiento",
+    descompensado: "descompensacion",
+    descompensada: "descompensacion",
+    caminando: "caminar",
+    camina: "caminar",
+    deambulando: "deambular",
+    deambulacion: "deambular",
+    vomitando: "vomito",
+    vomitos: "vomito",
+    vomita: "vomito",
+    convulsionando: "convulsion",
+    convulsiones: "convulsion",
+    hinchados: "hinchado",
+    hinchadas: "hinchado",
+    hinchada: "hinchado",
+    hinchazon: "hinchado",
+    inflamados: "inflamado",
+    inflamadas: "inflamado",
+    inflamada: "inflamado",
+    edemas: "edema",
+    edematoso: "edema",
+    edematosa: "edema",
+    edematosos: "edema",
+    edematosas: "edema",
+    pies: "pie",
+    tobillos: "tobillo",
+    piernas: "pierna",
+    pantorrillas: "pantorrilla",
+    gemelos: "gemelo",
+    ambas: "ambos",
+    bilaterales: "bilateral",
+    unilaterales: "unilateral",
+    asimetrica: "asimetrico",
+    asimetricos: "asimetrico",
+    simetrica: "simetrico",
+    simetricos: "simetrico",
+    progresiva: "progresivo",
+    progresivos: "progresivo",
+    progresivas: "progresivo",
+    subita: "subito",
+    subitos: "subito",
+    subitas: "subito",
+    brusca: "brusco",
+    bruscos: "brusco",
+    repentina: "repentino",
+    aguda: "agudo",
+    agudos: "agudo",
+    cronica: "cronico",
+    cronicos: "cronico",
+    purulenta: "purulento",
+    purulentas: "purulento",
+    purulentos: "purulento",
+    mucopurulenta: "mucopurulento",
+    verdosas: "verdoso",
+    verdosa: "verdoso",
+    verdes: "verde",
+    amarillenta: "amarillento",
+    amarilla: "amarillo",
+    perifericos: "periferico",
+    periferica: "periferico",
+    perifericas: "periferico",
+    febriles: "febril",
+    sibilancia: "sibilancias",
+    crepitante: "crepitantes",
+    derecha: "derecho",
+    izquierda: "izquierdo",
+    alivia: "mejora",
+    calma: "mejora",
+    cede: "mejora",
+    inferiores: "inferior",
+    extremidades: "miembros",
+    disneico: "disnea",
+    disneica: "disnea"
+};
+const STEM_PROTECTED_TOKENS = new Set([
+    "sepsis",
+    "epoc",
+    "sida",
+    "dosis",
+    "crisis",
+    "ptosis",
+    "hemoptisis",
+    "hematemesis",
+    "diuresis",
+    "acidosis",
+    "alcalosis",
+    "cirrosis",
+    "fibrosis",
+    "necrosis",
+    "trombosis",
+    "estenosis",
+    "psicosis",
+    "paralisis",
+    "midriasis",
+    "miosis",
+    "diaforesis",
+    "cianosis",
+    "asterixis",
+    "equimosis",
+    "anisocoria",
+    "aplasia",
+    "afasia",
+    "ataxia",
+    "anuria",
+    "disuria",
+    "poliuria",
+    "oliguria",
+    "melena",
+    "disnea",
+    "apnea",
+    "ortopnea",
+    "taquipnea",
+    "polipnea",
+    "cefalea",
+    "ictericia",
+    "ascitis",
+    "meningitis",
+    "pericarditis",
+    "pancreatitis",
+    "apendicitis",
+    "colecistitis",
+    "celulitis",
+    "artritis",
+    "hepatitis",
+    "nefritis",
+    "pielonefritis",
+    "endocarditis",
+    "miocarditis",
+    "colangitis",
+    "peritonitis",
+    "sinusitis",
+    "faringitis",
+    "bronquitis",
+    "epiglotitis",
+    "dermatitis",
+    "vasculitis",
+    "hipotension",
+    "hipertension",
+    "hipoglucemia",
+    "hiperglucemia",
+    "hipokalemia",
+    "hiperkalemia",
+    "hiponatremia",
+    "hipernatremia",
+    "hipocalcemia",
+    "hipercalcemia",
+    "hipotermia",
+    "hipertermia",
+    "bradicardia",
+    "taquicardia"
+]);
+function stemClinicalEs(tok) {
+    const mapped = CLINICAL_LEMMA_MAP[tok];
+    if (mapped !== undefined) return mapped;
+    if (tok.length < 6 || STEM_PROTECTED_TOKENS.has(tok)) return tok;
+    const last = tok.charCodeAt(tok.length - 1);
+    if (last === 115) {
+        const prev = tok.charCodeAt(tok.length - 2);
+        if (prev !== 105 && prev !== 117) {
+            if (tok.endsWith("ces") && tok.length >= 6) return tok.slice(0, -3) + "z";
+            if (tok.endsWith("es") && tok.length >= 7 && (tok.endsWith("ales") || tok.endsWith("ores") || tok.endsWith("ares"))) {
+                return tok.slice(0, -2);
+            }
+            return tok.slice(0, -1);
+        }
+    }
+    return tok;
 }
-function isWordChar(ch) {
-    return ch !== undefined && /[a-z0-9]/.test(ch);
+function tokenizeClinicalEs(norm) {
+    const tokens = [];
+    const clauses = [];
+    const digitTokenIndices = [];
+    const len = norm.length;
+    let clauseIdx = 0;
+    let clauseStart = 0;
+    let clauseTokStart = 0;
+    let i = 0;
+    while(i < len){
+        const ch = norm.charCodeAt(i);
+        if (isClauseBreakAt(norm, i)) {
+            clauses.push({
+                start: clauseStart,
+                end: i,
+                tokenStart: clauseTokStart,
+                tokenEnd: tokens.length
+            });
+            clauseIdx++;
+            clauseStart = i + 1;
+            clauseTokStart = tokens.length;
+            i++;
+            continue;
+        }
+        const isComparisonNum = (ch === 62 || ch === 60) && i + 1 < len && isDigitCode(norm.charCodeAt(i + 1));
+        if (isWordCharCode(ch) || isComparisonNum) {
+            const start = i;
+            let hasDigit = isDigitCode(ch);
+            if (isComparisonNum) {
+                i++;
+                hasDigit = true;
+            }
+            let out = "";
+            if (isComparisonNum) out += norm[start];
+            while(i < len){
+                const c = norm.charCodeAt(i);
+                if (isWordCharCode(c)) {
+                    if (isDigitCode(c)) hasDigit = true;
+                    out += norm[i];
+                    i++;
+                } else if ((c === 46 || c === 44) && i > start && isDigitCode(norm.charCodeAt(i - 1)) && i + 1 < len && isDigitCode(norm.charCodeAt(i + 1))) {
+                    out += ".";
+                    i++;
+                } else if (c === 43 && i > start && isDigitCode(norm.charCodeAt(i - 1))) {
+                    out += "+";
+                    i++;
+                    break;
+                } else {
+                    break;
+                }
+            }
+            const end = i;
+            if (hasDigit) digitTokenIndices.push(tokens.length);
+            tokens.push({
+                text: out,
+                stem: hasDigit ? out : stemClinicalEs(out),
+                start,
+                end,
+                clauseIdx,
+                hasDigit
+            });
+        } else {
+            i++;
+        }
+    }
+    clauses.push({
+        start: clauseStart,
+        end: len,
+        tokenStart: clauseTokStart,
+        tokenEnd: tokens.length
+    });
+    return {
+        tokens,
+        clauses,
+        digitTokenIndices
+    };
 }
-const PRE_NEGATION_RE = /\b(?:sin(?:\s+antecedentes?\s+de|\s+evidencia\s+de|\s+signos?\s+de|\s+historia\s+de)?|niega|negando|suspendio|no\s+(?:presenta|refiere|tiene|muestra|evidencia|se\s+evidencia|se\s+observa|impresiona|reporta|registra|cursa\s+con|hay|toma|recibe|usa|consume)|ausencia\s+de|libre\s+de|negativ[oa]\s+para|descarta(?:do|da)?|excluid[oa]|ni)\b/g;
-const NEGATION_TERMINATOR_RE = /\b(?:pero|aunque|sin\s+embargo|no\s+obstante|salvo|excepto|mientras\s+que|con\s+(?:presencia\s+de|hallazgo\s+de)?|presenta|refiere|evidencia|muestra|asociad[oa]\s+a|acompanad[oa]\s+de|ademas|cursa\s+con|toma|recibe|usa|en\s+tratamiento\s+con)\b/g;
+function tokenizePhraseStrings(normPhrase) {
+    const out = [];
+    const len = normPhrase.length;
+    let i = 0;
+    while(i < len){
+        const ch = normPhrase.charCodeAt(i);
+        const isCmp = (ch === 62 || ch === 60) && i + 1 < len && isDigitCode(normPhrase.charCodeAt(i + 1));
+        if (isWordCharCode(ch) || isCmp) {
+            const start = i;
+            if (isCmp) i++;
+            let hasCommaDec = false;
+            while(i < len){
+                const c = normPhrase.charCodeAt(i);
+                if (isWordCharCode(c)) {
+                    i++;
+                } else if ((c === 46 || c === 44) && i > start && isDigitCode(normPhrase.charCodeAt(i - 1)) && i + 1 < len && isDigitCode(normPhrase.charCodeAt(i + 1))) {
+                    if (c === 44) hasCommaDec = true;
+                    i++;
+                } else if (c === 43 && i > start && isDigitCode(normPhrase.charCodeAt(i - 1))) {
+                    i++;
+                    break;
+                } else {
+                    break;
+                }
+            }
+            const tok = normPhrase.slice(start, i);
+            out.push(hasCommaDec ? tok.replace(",", ".") : tok);
+        } else {
+            i++;
+        }
+    }
+    return out;
+}
+const LOOKBEHIND_DETECT_RE = /\(\?<[=!]/;
+const PSEUDO_NEGATION_RE = /\b(?:no\s+sol[oa](?:mente)?|sin\s+(?:mejoria|alivio|cambios?|respuesta|resolucion|causa\s+clara|explicacion)|no\s+(?:cede|calma|mejora|responde|descarta|se\s+descarta|excluye|se\s+excluye))\b/g;
+const HYPOTHETICAL_SCOPE_RE = /\b(?:a\s+descartar|para\s+descartar|descartar|sospecha\s+de|probable|posible|d\/c|r\/o|diagnostico\s+diferencial\s+de)\b/g;
+const FAMILY_HISTORY_SCOPE_RE = /\b(?:antecedentes?\s+(?:heredo)?familiares?\s+de|historia\s+familiar\s+de|madre\s+con|padre\s+con|herman[oa]\s+con|abuel[oa]\s+con|ahf)\b/g;
+const REMOTE_PAST_SCOPE_RE = /\b(?:hace\s+\d+\s+anos?|en\s+(?:19|20)\d{2}|antecedente\s+remoto\s+de|secuela\s+de)\b/g;
+const PATIENT_RETURN_RE = /\b(?:consulta\s+por|paciente\s+(?:presenta|refiere|con)|actualmente|hoy\s+(?:presenta|refiere|con)|pero\s+(?:presenta|refiere))\b/g;
+const PRE_NEGATION_RE = /\b(?:sin(?:\s+antecedentes?\s+de|\s+evidencia\s+de|\s+historia\s+de)?|niega|negando|suspendio|no\s+(?:presenta|refiere|tiene|muestra|evidencia|se\s+evidencia|se\s+observa|impresiona|reporta|registra|cursa\s+con|hay|toma|recibe|usa|consume)|ausencia\s+de|carece\s+de|libre\s+de|negativ[oa]\s+para|descartad[oa]|excluid[oa]|ni|no)\b/g;
+const NEGATION_TERMINATOR_RE = /(?:,\s*con\b|\b(?:pero|aunque|sin\s+embargo|no\s+obstante|salvo|excepto|mientras\s+que|con\s+(?:presencia|hallazgo|evidencia)\s+de|presenta|refiere|evidencia|muestra|asociad[oa]\s+a|acompanad[oa]\s+de|ademas|cursa\s+con|consulta\s+por|toma|recibe|usa|en\s+tratamiento\s+con)\b)/g;
 const POST_NEGATION_RE = /^\s*(?:es\s+|esta\s+|son\s+)?(?:ausente|ausentes|negativ[oa]s?|descartad[oa]s?|normal|normales|no\s+presente|no\s+evidenciad[oa])\b/;
-const CLAUSE_BREAK_RE = /[.;:\n!?]/;
+const TELEGRAPHIC_NO_POSITIVE_VERB_RE = /^\s*(?:puede|logra|necesita|disfruta|despierta|responde|cede|calma|mejora|se\s+descarta|descarta|excluye|sol[oa])\b/;
+const NUMERIC_VITAL_FOLLOW_RE = /^\s*(?:de\s+)?\d/;
+const AGE_RE = /\b(?:de\s+)?(\d{1,3})\s*(?:anos|a\b|yo\b)/g;
+const FEM_RE = /\b(?:mujer|femenin[oa]|paciente\s+femenina|senora|embarazada|gestante)\b/g;
+const MALE_RE = /\b(?:varon|hombre|masculin[oa]|paciente\s+masculino|senor)\b/g;
+const WT_RE = /\b(?:peso\s*(?:de|:)?\s*)?(\d{2,3}(?:[.,]\d)?)\s*kg\b/g;
+const HT_RE = /\b(?:talla\s*(?:de|:)?\s*)?(1\d{2}|2[0-3]\d)\s*cm\b/g;
+const TEMP_RE = /\b(?:temp(?:eratura)?|t[°º]?|fiebre\s+de)\s*(?:de|:|=)?\s*(3[2-9]|4[0-3])(?:[.,](\d))?\s*(?:°?\s*c\b)?/g;
+const SPO2_RE = /\b(?:spo2|sat(?:uracion)?(?:\s*o2)?)\s*(?:de|:|=|en)?\s*(\d{2,3})\s*%?/g;
+const RR_RE = /\b(?:(?:fr|frecuencia\s+respiratoria)\s*(?:de|:|=)?\s*(\d{1,2})\s*(?:rpm)?|(\d{1,2})\s*rpm)\b/g;
+const HR_RE = /\b(?:(?:fc|frecuencia\s+cardiaca|pulso)\s*(?:de|:|=)?\s*(\d{2,3})\s*(?:lpm)?|(\d{2,3})\s*lpm)\b/g;
+const BP_RE = /\b(?:ta|pa|tension\s+arterial|presion\s+arterial|hta)\s*(?:de|:|=)?\s*(\d{2,3})\s*\/\s*(\d{2,3})\b/g;
+const SBP_ONLY_RE = /\b(?:pas|sistolica)\s*(?:de|:|=)?\s*(\d{2,3})\b/g;
+const GCS_RE = /\b(?:gcs|glasgow)\s*(?:de|:|=)?\s*(\d{1,2})(?:\s*\/\s*15)?\b/g;
+const GLU_RE = /\b(?:glucemia|glicemia|hgt|glucosa\s+capilar|glucemia\s+capilar)\s*(?:de|:|=|en)?\s*(\d{2,4})\s*(?:mg\/?dl)?\b/g;
+const LVEF_RE = /\bfevi\s*(?:de|:|=|en)?\s*(\d{2})\s*%?/i;
+const ABG_PH_RE = /\bph\s*(?:de|:|=)?\s*(6[.,]\d{1,2}|7[.,]\d{1,2})\b/i;
+const ABG_PACO2_RE = /\bpaco2\s*(?:de|:|=)?\s*(\d{2,3})\b/i;
+const TEMPO_EXPLICIT_AOC_RE = /\b(?:reagudizad[oa]|descompensad[oa]|exacerbacion|empeoramiento\s+agudo\s+de\s+su|sobre\s+su\s+(?:epoc|ic|insuficiencia)\s+basal)\b/i;
+const TEMPO_BASELINE_PROGRESSIVE_RE = /\b(?:progresiv[oa]s?|gradual|paulatino|evolucion\s+cronica|de\s+larga\s+data|basal|hace\s+[1-8]\s*semanas?|hace\s+(?:[3-9]|\d{2})\s*meses)\b/i;
+const TEMPO_ACUTE_INFLECTION_RE = /\b(?:empeoramiento\s+(?:subit[oa]|brusc[oa]|agud[oa]|repentin[oa]|rapido)|empeoro\s+(?:subitamente|bruscamente|hoy|ayer)|deterioro\s+(?:subit[oa]|brusc[oa]|agud[oa])|agudizacion(?:\s+subita|\s+brusca|\s+aguda)?)\b/i;
+const TEMPO_PATTERNS = [
+    {
+        tempoId: "acute_on_chronic",
+        labelEs: "Crónico reagudizado",
+        re: TEMPO_EXPLICIT_AOC_RE
+    },
+    {
+        tempoId: "hyperacute_min",
+        labelEs: "Hiperagudo (minutos)",
+        re: /\b(?:inicio\s+subito|instalacion\s+subita|subitamente|bruscamente|de\s+golpe|hace\s+\d+\s*(?:min|minutos?|segundos?)|hace\s+[1234]\s*horas?)\b/i
+    },
+    {
+        tempoId: "acute_hours_days",
+        labelEs: "Agudo (horas a <7 días)",
+        re: /\b(?:hace\s+[1-6]\s*dias?|desde\s+ayer|48\s*horas?|72\s*horas?|cuadro\s+agudo|evolucion\s+aguda)\b/i
+    },
+    {
+        tempoId: "subacute_weeks",
+        labelEs: "Subagudo (1–8 semanas)",
+        re: /\b(?:hace\s+[1-8]\s*semanas?|desde\s+hace\s+(?:un|1|dos|2)\s*mes(?:es)?|evolucion\s+subaguda|hace\s+varias\s+semanas)\b/i
+    },
+    {
+        tempoId: "chronic_months",
+        labelEs: "Crónico (>2–3 meses)",
+        re: /\b(?:hace\s+(?:[3-9]|\d{2})\s*meses|de\s+larga\s+data|evolucion\s+cronica)\b/i
+    }
+];
+const MODIFIER_CHECKS = [
+    {
+        key: "obesity_bmi_ge_30",
+        val: true,
+        label: "Obesidad (IMC ≥30)",
+        insertText: "obeso",
+        aliases: [
+            "obeso",
+            "obesa",
+            "obesidad",
+            "imc 35"
+        ],
+        re: /\b(?:obes[oa]|obesidad|imc\s*(?:de|:|=|>=|>)?\s*(?:3\d|4\d|5\d))\b/i
+    },
+    {
+        key: "pregnancy",
+        val: true,
+        label: "Embarazo",
+        insertText: "embarazada",
+        aliases: [
+            "embarazada",
+            "embarazo",
+            "gestante",
+            "gestacion"
+        ],
+        re: /\b(?:embarazada|embarazo|gestante|gestacion)\b/i
+    },
+    {
+        key: "ckd_gfr_lt_30",
+        val: true,
+        label: "ERC avanzada (TFG <30)",
+        insertText: "ERC avanzada",
+        aliases: [
+            "erc avanzada",
+            "insuficiencia renal cronica",
+            "hemodialisis",
+            "dialisis",
+            "tfg <30"
+        ],
+        re: /\b(?:erc\s+avanzada|insuficiencia\s+renal\s+cronica|en\s+dialisis|hemodialisis|tfg\s*<\s*30)\b/i
+    },
+    {
+        key: "atrial_fibrillation",
+        val: true,
+        label: "Fibrilación auricular",
+        insertText: "fibrilación auricular",
+        aliases: [
+            "fibrilacion auricular",
+            "fa cronica",
+            "fa paroxistica",
+            "fa persistente"
+        ],
+        re: /\b(?:fibrilacion\s+auricular|fa\s+cronica|fa\s+paroxistica|fa\s+persistente)\b/i
+    },
+    {
+        key: "prior_antimicrobial_or_antifungal",
+        val: true,
+        label: "Antimicrobiano previo",
+        insertText: "antibiótico previo",
+        aliases: [
+            "antibiotico previo",
+            "antibioticos previos",
+            "antimicrobiano previo"
+        ],
+        re: /\b(?:antibiotico\s+previo|antibioticos\s+previos|recibio\s+antibiotico|tratamiento\s+antibiotico\s+previo)\b/i
+    },
+    {
+        key: "host_immune_status",
+        val: "severe_neutropenia_hsct",
+        label: "Neutropenia / HSCT",
+        insertText: "neutropenia febril tras quimioterapia",
+        aliases: [
+            "neutropenia",
+            "neutropenico",
+            "hsct",
+            "trasplante medula",
+            "quimioterapia intensiva"
+        ],
+        re: /\b(?:neutropenia|neutropenic[oa]|trasplante\s+de\s+medula|hsct|leucemia\s+aguda|quimioterapia\s+intensiva)\b/i
+    },
+    {
+        key: "host_immune_status",
+        val: "non_neutropenic_ic",
+        label: "Inmunocomprometido",
+        insertText: "inmunocomprometido",
+        aliases: [
+            "inmunocomprometido",
+            "inmunodeprimido",
+            "trasplantado renal",
+            "corticoides cronicos"
+        ],
+        re: /\b(?:inmunocomprometid[oa]|inmunodeprimid[oa]|trasplantad[oa]\s+renal|corticoides\s+cronicos)\b/i
+    },
+    {
+        key: "host_immune_status",
+        val: "immunocompetent",
+        label: "Inmunocompetente",
+        insertText: "inmunocompetente",
+        aliases: [
+            "inmunocompetente"
+        ],
+        re: /\b(?:inmunocompetente)\b/i
+    }
+];
+const BUILTIN_NUM_TESTS = [
+    {
+        testId: "nt_probnp",
+        labelPrefix: "NT-proBNP",
+        unit: " pg/mL",
+        prefixRe: "nt[\\s-]?pro[\\s-]?bnp|probnp",
+        anchors: [
+            "nt",
+            "probnp",
+            "bnp"
+        ],
+        min: 1,
+        max: 100000
+    },
+    {
+        testId: "serum_lactate_mmol",
+        labelPrefix: "Lactato",
+        unit: " mmol/L",
+        prefixRe: "lactato|acido\\s+lactico",
+        anchors: [
+            "lactato",
+            "lactico"
+        ],
+        min: 0.2,
+        max: 35
+    },
+    {
+        testId: "ddimer_age_adjusted",
+        labelPrefix: "Dímero-D",
+        unit: " ng/mL",
+        prefixRe: "dimero[\\s-]?d|d[\\s-]?dimer",
+        anchors: [
+            "dimero",
+            "dimer"
+        ],
+        min: 10,
+        max: 50000
+    },
+    {
+        testId: "phq9_screen",
+        labelPrefix: "PHQ-9",
+        unit: " pts",
+        prefixRe: "phq[\\s-]?9",
+        anchors: [
+            "phq",
+            "phq9"
+        ],
+        min: 0,
+        max: 27
+    },
+    {
+        testId: "capillary_beta_hydroxybutyrate",
+        labelPrefix: "β-hidroxibutirato",
+        unit: " mmol/L",
+        prefixRe: "beta[\\s-]?hidroxibutirato|beta[\\s-]?ohb|cetonemia",
+        anchors: [
+            "hidroxibutirato",
+            "ohb",
+            "cetonemia",
+            "beta"
+        ],
+        min: 0,
+        max: 20
+    },
+    {
+        testId: "crp_or_procalcitonin",
+        labelPrefix: "PCR",
+        unit: " mg/L",
+        prefixRe: "pcr|proteina\\s+c\\s+reactiva",
+        anchors: [
+            "pcr",
+            "reactiva"
+        ],
+        min: 0,
+        max: 1000
+    }
+];
+const BUILTIN_QUAL_TEST_REGEXES = [
+    {
+        testId: "ecg_12lead_ischemic_st_t",
+        value: "st_elevation_or_new_lbbb",
+        label: "ECG: Supradesnivel ST / BRIHH nuevo",
+        re: /\b(?:supradesnivel\s+(?:del\s+)?st|elevacion\s+(?:del\s+)?st|iamcest|scacest)\b/i
+    },
+    {
+        testId: "ecg_12lead_ischemic_st_t",
+        value: "st_depression_or_t_inversion",
+        label: "ECG: Infradesnivel ST / T invertida",
+        re: /\b(?:infradesnivel\s+(?:del\s+)?st|depresion\s+(?:del\s+)?st|inversion\s+(?:de\s+)?(?:onda\s+)?t)\b/i
+    },
+    {
+        testId: "ct_head_noncontrast_ich",
+        value: "positive",
+        label: "TC craneal: Hemorragia parenquimatosa",
+        re: /\b(?:tc\s+(?:muestra|con)\s+(?:hemorragia|hematoma|sangrado)|hematoma\s+intraparenquimatoso|hemorragia\s+intraparenquimatosa|sangrado\s+intraparenquimatoso)\b/i,
+        alsoSet: [
+            [
+                "ct_head_noncontrast_stroke",
+                "intracerebral_hemorrhage_detected"
+            ]
+        ]
+    },
+    {
+        testId: "ct_head_noncontrast_stroke",
+        value: "hyperdense_mca_or_early_ischemia",
+        label: "TC craneal: Sin sangrado + signo ACM hiperdensa",
+        re: /\b(?:acm\s+hiperdensa|arteria\s+cerebral\s+media\s+hiperdensa)\b/i,
+        alsoSet: [
+            [
+                "ct_head_noncontrast_ich",
+                "negative"
+            ]
+        ]
+    },
+    {
+        testId: "ct_head_noncontrast_stroke",
+        value: "normal_early_or_hypodense_no_bleed",
+        label: "TC craneal: Sin hemorragia aguda",
+        re: /\b(?:tc\s+(?:craneal\s+|cerebral\s+)?sin\s+(?:hemorragia|sangrado|sangre)|tac\s+sin\s+(?:hemorragia|sangrado|sangre)|descarta\s+hemorragia\s+en\s+tc)\b/i,
+        alsoSet: [
+            [
+                "ct_head_noncontrast_ich",
+                "negative"
+            ]
+        ]
+    },
+    {
+        testId: "lung_ultrasound_b_lines",
+        value: "positive",
+        label: "Eco pulmonar: Líneas B bilaterales",
+        re: /\b(?:lineas\s+b\s+bilaterales|patron\s+intersticial\s+bilateral)\b/i,
+        alsoSet: [
+            [
+                "lung_ultrasound_b_lines_hfpef",
+                "positive"
+            ]
+        ]
+    },
+    {
+        testId: "lung_ultrasound_consolidation",
+        value: "positive",
+        label: "Eco pulmonar: Consolidación",
+        re: /\b(?:consolidacion\s+en\s+eco|hepatizacion\s+pulmonar|broncograma\s+aereo\s+dinamico)\b/i
+    },
+    {
+        testId: "chest_xray_pa_lat",
+        value: "positive",
+        label: "Rx tórax: Consolidación / infiltrado",
+        re: /\b(?:rx\s+(?:de\s+)?torax\s+con\s+(?:infiltrado|consolidacion)|infiltrado\s+alveolar|consolidacion\s+lobar)\b/i
+    },
+    {
+        testId: "mdq_bipolar_screen",
+        value: "positive_ge_7_concurrent_impairment",
+        label: "MDQ bipolar positivo",
+        re: /\b(?:mdq\s+positivo|tamizaje\s+bipolar\s+positivo)\b/i
+    },
+    {
+        testId: "ctpa_pulmonary_angiography",
+        value: "positive",
+        label: "Angio-TC pulmonar: Positiva para TEP",
+        re: /\b(?:angio[\s-]?tc\s+(?:pulmonar\s+)?positiva|defecto\s+de\s+relleno\s+en\s+arteria\s+pulmonar)\b/i
+    }
+];
+const VITAL_SUGGESTION_TEMPLATES = [
+    {
+        id: "spo2_pct",
+        label_es: "SpO2 (%) — Saturación O2",
+        insert_text_es: "SpO2 ",
+        aliases: [
+            "spo2",
+            "saturacion",
+            "saturacion o2",
+            "sat"
+        ]
+    },
+    {
+        id: "sbp_mmhg",
+        label_es: "TA (mmHg) — Tensión arterial",
+        insert_text_es: "TA ",
+        aliases: [
+            "ta",
+            "pa",
+            "tension arterial",
+            "presion arterial",
+            "pas"
+        ]
+    },
+    {
+        id: "temp_c",
+        label_es: "Temp (°C) — Temperatura corporal",
+        insert_text_es: "Temp ",
+        aliases: [
+            "temp",
+            "temperatura"
+        ]
+    },
+    {
+        id: "rr_bpm",
+        label_es: "FR (rpm) — Frecuencia respiratoria",
+        insert_text_es: "FR ",
+        aliases: [
+            "fr",
+            "frecuencia respiratoria",
+            "rpm"
+        ]
+    },
+    {
+        id: "hr_bpm",
+        label_es: "FC (lpm) — Frecuencia cardíaca",
+        insert_text_es: "FC ",
+        aliases: [
+            "fc",
+            "frecuencia cardiaca",
+            "pulso",
+            "lpm"
+        ]
+    },
+    {
+        id: "gcs_total",
+        label_es: "GCS (/15) — Escala de Glasgow",
+        insert_text_es: "GCS ",
+        aliases: [
+            "gcs",
+            "glasgow"
+        ]
+    },
+    {
+        id: "capillary_glucose_mg_dl",
+        label_es: "Glucemia capilar (mg/dL)",
+        insert_text_es: "glucemia ",
+        aliases: [
+            "glucemia",
+            "glicemia",
+            "hgt",
+            "glucosa capilar"
+        ]
+    }
+];
 const NARRATIVE_FINDING_RULES = [
     {
         conceptId: "concept_fever",
@@ -96,7 +956,8 @@ const NARRATIVE_FINDING_RULES = [
             "febril",
             "hipertermia",
             "chuchos de frio",
-            "escalofrios febriles"
+            "escalofrios febriles",
+            "calentura"
         ]
     },
     {
@@ -223,14 +1084,20 @@ const NARRATIVE_FINDING_RULES = [
         ]
     },
     {
-        conceptId: "productive_cough_dyspnea",
+        conceptId: "concept_productive_cough",
         phrases: [
             "tos productiva",
             "tos con flema",
             "tos con esputo",
             "tos con moco",
+            "tos esputo",
+            "tos y esputo",
+            "tos y flema",
+            "tos con desgarro",
             "expectoracion mucopurulenta",
-            "catarro purulento"
+            "catarro purulento",
+            "esputo",
+            "flema"
         ]
     },
     {
@@ -267,6 +1134,7 @@ const NARRATIVE_FINDING_RULES = [
             "flema purulenta",
             "aumento de esputo",
             "aumento de la disnea basal",
+            "aumento de disnea basal",
             "epoc exacerbado",
             "epoc reagudizado",
             "exacerbacion de epoc"
@@ -346,6 +1214,7 @@ const NARRATIVE_FINDING_RULES = [
             "edema en miembros inferiores",
             "edemas perifericos",
             "edema con fovea",
+            "edema con godet",
             "tobillos hinchados",
             "piernas hinchadas",
             "aumento de peso rapido",
@@ -372,10 +1241,17 @@ const NARRATIVE_FINDING_RULES = [
             "opresion en el pecho",
             "dolor retroesternal",
             "dolor precordial",
-            "dolor toracico",
-            "dolor de pecho",
             "angina de pecho",
             "angina"
+        ]
+    },
+    {
+        conceptId: "positional_pleuritic_chest_pain",
+        phrases: [
+            "dolor toracico que alivia al inclinarse hacia adelante",
+            "dolor toracico que mejora al inclinarse hacia adelante",
+            "dolor que alivia al inclinarse hacia adelante",
+            "dolor que mejora al inclinarse hacia adelante"
         ]
     },
     {
@@ -443,6 +1319,15 @@ const NARRATIVE_FINDING_RULES = [
             "desmayo brusco",
             "perdida transitoria de conciencia",
             "colapso hemodinamico"
+        ]
+    },
+    {
+        conceptId: "active_cancer_immobilization_or_prior_vte",
+        phrases: [
+            "cirugia de rodilla",
+            "cirugia de cadera",
+            "cirugia ortopedica",
+            "postoperatorio reciente"
         ]
     },
     {
@@ -775,33 +1660,6 @@ const NARRATIVE_FINDING_RULES = [
         ]
     }
 ];
-const TEMPO_PATTERNS = [
-    {
-        tempoId: "acute_on_chronic",
-        labelEs: "Crónico reagudizado",
-        re: /\b(?:reagudizad[oa]|descompensad[oa]|exacerbacion|empeoramiento\s+agudo\s+de\s+su|sobre\s+su\s+(?:epoc|ic|insuficiencia)\s+basal)\b/i
-    },
-    {
-        tempoId: "hyperacute_min",
-        labelEs: "Hiperagudo (minutos)",
-        re: /\b(?:inicio\s+subito|instalacion\s+subita|subitamente|bruscamente|de\s+golpe|hace\s+\d+\s*(?:min|minutos?|segundos?)|hace\s+[1234]\s*horas?)\b/i
-    },
-    {
-        tempoId: "acute_hours_days",
-        labelEs: "Agudo (horas a <7 días)",
-        re: /\b(?:hace\s+[1-6]\s*dias?|desde\s+ayer|48\s*horas?|72\s*horas?|cuadro\s+agudo|evolucion\s+aguda)\b/i
-    },
-    {
-        tempoId: "subacute_weeks",
-        labelEs: "Subagudo (1–8 semanas)",
-        re: /\b(?:hace\s+[1-8]\s*semanas?|desde\s+hace\s+(?:un|1|dos|2)\s*mes(?:es)?|evolucion\s+subaguda|hace\s+varias\s+semanas)\b/i
-    },
-    {
-        tempoId: "chronic_months",
-        labelEs: "Crónico (>2–3 meses)",
-        re: /\b(?:hace\s+(?:[3-9]|\d{2})\s*meses|hace\s+\d+\s*anos?|de\s+larga\s+data|evolucion\s+cronica)\b/i
-    }
-];
 function buildDrugLexicon() {
     const extraSpanishAliases = {
         acetaminophen: [
@@ -924,200 +1782,941 @@ function buildDrugLexicon() {
     });
 }
 const DRUG_LEXICON = buildDrugLexicon();
-function isSpanNegated(normText, start, end) {
-    let clauseStart = 0;
-    for(let i = start - 1; i >= 0; i--){
-        if (CLAUSE_BREAK_RE.test(normText[i])) {
-            clauseStart = i + 1;
-            break;
+const G_DYSPNEA = new Set([
+    "disnea",
+    "ahogo",
+    "sofoco",
+    "sofocacion",
+    "asfixia"
+]);
+const G_COUGH = new Set([
+    "tos"
+]);
+const G_SPUTUM = new Set([
+    "esputo",
+    "flema",
+    "expectoracion",
+    "desgarro",
+    "catarro",
+    "secreciones",
+    "moco"
+]);
+const G_EDEMA = new Set([
+    "edema",
+    "hinchado",
+    "inflamado",
+    "godet",
+    "fovea",
+    "tumefaccion",
+    "anasarca"
+]);
+const G_LOWER_LIMB = new Set([
+    "pie",
+    "tobillo",
+    "maleolo",
+    "maleolar",
+    "bimaleolar",
+    "pierna",
+    "pantorrilla",
+    "gemelo",
+    "pretibial",
+    "mmii",
+    "eeii",
+    "podal",
+    "pedio"
+]);
+const G_PLURAL_LOWER_LIMB_RAW = new Set([
+    "pies",
+    "tobillos",
+    "piernas",
+    "pantorrillas",
+    "mmii",
+    "eeii",
+    "bimaleolar"
+]);
+const G_BILATERAL = new Set([
+    "ambos",
+    "bilateral",
+    "bimaleolar",
+    "simetrico",
+    "periferico",
+    "declive",
+    "bilat"
+]);
+const G_UNILATERAL = new Set([
+    "unilateral",
+    "asimetrico",
+    "derecho",
+    "izquierdo",
+    "mid",
+    "mii"
+]);
+const G_LIMITATION = new Set([
+    "limitacion",
+    "dificultad",
+    "alteracion",
+    "trastorno",
+    "incapacidad",
+    "imposibilidad",
+    "inestabilidad",
+    "torpeza",
+    "lentitud",
+    "perdida"
+]);
+const G_GAIT = new Set([
+    "marcha",
+    "caminar",
+    "deambular",
+    "bipedestacion",
+    "equilibrio"
+]);
+const G_WORSENING = new Set([
+    "empeoramiento",
+    "deterioro",
+    "agravamiento",
+    "agudizacion",
+    "reagudizacion",
+    "descompensacion",
+    "exacerbacion",
+    "recrudecimiento"
+]);
+const G_SUDDEN = new Set([
+    "subito",
+    "brusco",
+    "repentino",
+    "abrupto"
+]);
+const CONCEPT_TO_CC_HINT = {
+    concept_chest_pain_unspecified: "cc_chest_pain",
+    substernal_pressure_chest_pain: "cc_chest_pain",
+    concept_pleuritic_chest_pain: "cc_chest_pain",
+    positional_pleuritic_chest_pain: "cc_chest_pain",
+    abrupt_tearing_chest_back_pain: "cc_chest_pain",
+    concept_dyspnea_progressive: "cc_dyspnea_respiratory",
+    concept_acute_worsening_dyspnea: "cc_dyspnea_respiratory",
+    concept_productive_cough: "cc_dyspnea_respiratory",
+    concept_cough_unspecified: "cc_dyspnea_respiratory",
+    concept_orthopnea: "cc_dyspnea_respiratory",
+    concept_paroxysmal_nocturnal_dyspnea: "cc_dyspnea_respiratory",
+    concept_wheezing_bronchospasm: "cc_dyspnea_respiratory",
+    sudden_unexplained_dyspnea: "cc_dyspnea_respiratory",
+    concept_bilateral_peripheral_edema: "cc_edema_congestion",
+    concept_peripheral_edema: "cc_edema_congestion",
+    concept_elevated_jvp: "cc_edema_congestion",
+    concept_fever: "cc_fever_infection",
+    concept_fever_refractory: "cc_fever_infection",
+    concept_focal_neuro_weakness: "cc_focal_neuro_headache",
+    concept_facial_droop: "cc_focal_neuro_headache",
+    concept_speech_deficit: "cc_focal_neuro_headache",
+    concept_thunderclap_headache: "cc_focal_neuro_headache",
+    continuous_gtc_ge_5min: "cc_seizure_altered_mental",
+    concept_acute_confusion: "cc_seizure_altered_mental",
+    concept_depressed_mood: "cc_mood_suicidal",
+    concept_suicidal_ideation: "cc_mood_suicidal"
+};
+function insertPhraseIntoTrie(root, tokens, payload) {
+    if (tokens.length === 0) return 0;
+    let node = root;
+    for(let i = 0; i < tokens.length; i++){
+        const t = tokens[i];
+        if (!node.exact) node.exact = new Map();
+        let child = node.exact.get(t);
+        if (!child) {
+            child = {};
+            node.exact.set(t, child);
+        }
+        node = child;
+    }
+    if (!node.payloads) node.payloads = [];
+    if (!node.payloads.some((p)=>p.kind === payload.kind && p.id === payload.id && p.value === payload.value && p.intrinsicPolarity === payload.intrinsicPolarity)) {
+        node.payloads.push(payload);
+    }
+    if (payload.kind !== "drug") {
+        let anyDiff = false;
+        const stemmed = new Array(tokens.length);
+        for(let i = 0; i < tokens.length; i++){
+            const s = stemClinicalEs(tokens[i]);
+            stemmed[i] = s;
+            if (s !== tokens[i]) anyDiff = true;
+        }
+        if (anyDiff) {
+            let sNode = root;
+            for(let i = 0; i < stemmed.length; i++){
+                const st = stemmed[i];
+                if (!sNode.stem) sNode.stem = new Map();
+                let child = sNode.stem.get(st);
+                if (!child) {
+                    child = {};
+                    sNode.stem.set(st, child);
+                }
+                sNode = child;
+            }
+            if (!sNode.payloads) sNode.payloads = [];
+            const stemPayload = {
+                ...payload,
+                matchTier: 1
+            };
+            if (!sNode.payloads.some((p)=>p.kind === stemPayload.kind && p.id === stemPayload.id && p.value === stemPayload.value)) {
+                sNode.payloads.push(stemPayload);
+            }
         }
     }
-    const before = normText.slice(clauseStart, start);
-    let lastNegIdx = -1;
-    PRE_NEGATION_RE.lastIndex = 0;
-    let m;
-    while((m = PRE_NEGATION_RE.exec(before)) !== null){
-        lastNegIdx = m.index + m[0].length;
-    }
-    let lastTermIdx = -1;
-    NEGATION_TERMINATOR_RE.lastIndex = 0;
-    while((m = NEGATION_TERMINATOR_RE.exec(before)) !== null){
-        const token = m[0];
-        if ((token === "toma" || token === "recibe" || token === "usa") && m.index >= 3 && before.slice(m.index - 3, m.index) === "no ") {
+    return tokens.length;
+}
+function splitTopLevelAlternation(pattern) {
+    const parts = [];
+    let depth = 0;
+    let escaped = false;
+    let inClass = false;
+    let start = 0;
+    for(let i = 0; i < pattern.length; i++){
+        const ch = pattern[i];
+        if (escaped) {
+            escaped = false;
             continue;
         }
-        lastTermIdx = m.index + token.length;
-    }
-    if (lastNegIdx > lastTermIdx && start - (clauseStart + lastNegIdx) <= 75) {
-        return true;
-    }
-    let clauseEnd = normText.length;
-    for(let i = end; i < normText.length; i++){
-        if (CLAUSE_BREAK_RE.test(normText[i])) {
-            clauseEnd = i;
-            break;
+        if (ch === "\\") {
+            escaped = true;
+            continue;
+        }
+        if (ch === "[") {
+            inClass = true;
+            continue;
+        }
+        if (ch === "]") {
+            inClass = false;
+            continue;
+        }
+        if (inClass) continue;
+        if (ch === "(") depth++;
+        else if (ch === ")") depth = Math.max(0, depth - 1);
+        else if (ch === "|" && depth === 0) {
+            parts.push(pattern.slice(start, i));
+            start = i + 1;
         }
     }
-    const after = normText.slice(end, Math.min(clauseEnd, end + 28));
-    if (POST_NEGATION_RE.test(after)) {
-        return true;
+    parts.push(pattern.slice(start));
+    return parts;
+}
+function extractNumericAnchors(prefixRe) {
+    const branches = splitTopLevelAlternation(prefixRe.trim());
+    const anchors = new Set();
+    const extractFromBranch = (branch)=>{
+        let s = branch.trim();
+        if (s.startsWith("(?:") && s.endsWith(")")) {
+            let depth = 0;
+            let wrapsWhole = true;
+            for(let i = 0; i < s.length; i++){
+                if (s[i] === "\\" && i + 1 < s.length) {
+                    i++;
+                    continue;
+                }
+                if (s[i] === "(") depth++;
+                else if (s[i] === ")") {
+                    depth--;
+                    if (depth === 0 && i < s.length - 1) {
+                        wrapsWhole = false;
+                        break;
+                    }
+                }
+            }
+            if (wrapsWhole) {
+                const inner = s.slice(3, -1);
+                const subBranches = splitTopLevelAlternation(inner);
+                if (subBranches.length > 1) {
+                    const allSub = [];
+                    for (const sb of subBranches){
+                        const subRes = extractFromBranch(sb);
+                        if (!subRes) return null;
+                        allSub.push(...subRes);
+                    }
+                    return allSub;
+                }
+                s = inner;
+            }
+        }
+        let prev = "";
+        while(prev !== s){
+            prev = s;
+            s = s.replace(/\(\?:[^()]*\)\?/g, " ");
+        }
+        const outsideNoGroups = s.replace(/\([^()]*\)[?*+]?/g, " ");
+        const cleanOutside = outsideNoGroups.replace(/\\[sbdwSBDW][+*?]*/g, " ").replace(/\\(.)/g, "$1").replace(/\[[^\]]*\][+*?]?/g, " ");
+        const literalMatches = [];
+        let cur = "";
+        for(let i = 0; i < cleanOutside.length; i++){
+            const ch = cleanOutside[i];
+            const next = cleanOutside[i + 1];
+            const code = ch.toLowerCase().charCodeAt(0);
+            if (isWordCharCode(code)) {
+                if (next === "?" || next === "*") {
+                    if (cur.length >= 2) literalMatches.push(cur.toLowerCase());
+                    cur = "";
+                    i++;
+                    continue;
+                }
+                cur += ch.toLowerCase();
+            } else {
+                if (cur.length >= 2) literalMatches.push(cur.toLowerCase());
+                cur = "";
+            }
+        }
+        if (cur.length >= 2) literalMatches.push(cur.toLowerCase());
+        if (literalMatches.length > 0) {
+            literalMatches.sort((a, b)=>b.length - a.length);
+            return [
+                literalMatches[0]
+            ];
+        }
+        const grpM = /\(\?:([^()]+)\)(?![?*])/.exec(s);
+        if (grpM) {
+            const subs = splitTopLevelAlternation(grpM[1]);
+            const subAnchors = [];
+            for (const sb of subs){
+                const res = extractFromBranch(sb);
+                if (!res) return null;
+                subAnchors.push(...res);
+            }
+            return subAnchors.length > 0 ? subAnchors : null;
+        }
+        return null;
+    };
+    for (const b of branches){
+        const res = extractFromBranch(b);
+        if (!res || res.length === 0) return null;
+        for (const a of res)anchors.add(a);
     }
-    return false;
+    return anchors.size > 0 ? Array.from(anchors) : null;
+}
+const SETTING_BIT = {
+    outpatient: 1,
+    emergency: 2,
+    ward: 4,
+    icu: 8
+};
+function settingToBit(s) {
+    return s ? SETTING_BIT[s] ?? 15 : 15;
+}
+function buildSettingMaskForConcept(c, diseases) {
+    let mask = 0;
+    const targets = [
+        ...Object.keys(c.disease_targets ?? {}),
+        ...Object.keys(c.coarse_evidence_targets ?? {})
+    ];
+    if (targets.length === 0) return 15;
+    for (const did of targets){
+        const d = diseases[did];
+        if (!d) continue;
+        for (const s of Object.keys(d.pretest_priors_by_setting ?? {})){
+            if (s === "outpatient") mask |= 1;
+            else if (s === "emergency") mask |= 2;
+            else if (s === "ward") mask |= 4;
+            else if (s === "icu") mask |= 8;
+        }
+    }
+    return mask || 15;
+}
+function cmpStr(a, b) {
+    return a < b ? -1 : a > b ? 1 : 0;
+}
+function chooseCleanInsertText(kind, conceptId, labelEs, preferredPhrases, numericPrefixHint) {
+    if (kind === "test" && numericPrefixHint) {
+        return `${numericPrefixHint} `;
+    }
+    let best = null;
+    let bestPen = 1e9;
+    for(let i = 0; i < preferredPhrases.length; i++){
+        const p = preferredPhrases[i].trim();
+        if (p.length < 3 || p.length > 52) continue;
+        const pen = p.length < 6 ? 40 : p.length > 34 ? p.length : p.length * 0.4;
+        if (pen < bestPen || pen === bestPen && best !== null && p < best) {
+            bestPen = pen;
+            best = p;
+        }
+    }
+    if (best !== null) return best;
+    const stripped = labelEs.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+    return stripped || conceptId.replace(/_/g, " ");
 }
 function parseLocaleFloat(s) {
     return Number(s.replace(",", "."));
 }
-const NARRATIVE_LEXICON_CACHE = new WeakMap();
-const AMBIGUOUS_OMNIBOX_TOKENS = new Set([
-    "temperatura",
-    "spo2",
-    "frio",
-    "cuello",
-    "hombro",
-    "mandibula",
-    "presion",
-    "dolor toracico",
-    "dolor pecho",
-    "infarto",
-    "stroke",
-    "cincinnati",
-    "epoc",
-    "mania",
-    "bipolar",
-    "coma",
-    "shock"
+const BARE_DISEASE_NAME_AUTO_BLOCKLIST = new Set([
+    "malaria",
+    "paludismo",
+    "migrana",
+    "pericarditis",
+    "diseccion",
+    "neumotorax",
+    "urticaria",
+    "dolor lumbar",
+    "epilepsia",
+    "neumonia",
+    "meningitis",
+    "apendicitis",
+    "pancreatitis",
+    "anafilaxia",
+    "cirrosis"
 ]);
-function compileNarrativeLexicon(cube, catalog) {
+const NARRATIVE_INDEX_CACHE = new WeakMap();
+function isCompiledCubeIndex(obj) {
+    return Boolean(obj && typeof obj === "object" && "catalog" in obj && "catById" in obj && "diseasesBySetting" in obj);
+}
+function countKeysFast(obj) {
+    let n = 0;
+    for(const _ in obj)n++;
+    return n;
+}
+export function compileNarrativeIndex(cube, opts) {
     const diseases = cube.diseases ?? {};
-    const dCount = Object.keys(diseases).length;
-    const cached = NARRATIVE_LEXICON_CACHE.get(cube);
-    if (cached && cached.diseaseCount === dCount) return cached;
+    const dCount = countKeysFast(diseases);
+    const cubeVersion = String(cube.cube_version ?? "unknown");
+    const cached = NARRATIVE_INDEX_CACHE.get(cube);
+    if (cached && cached.disease_count === dCount && cached.cube_version === cubeVersion) {
+        return cached;
+    }
+    const providedCubeIdx = isCompiledCubeIndex(opts) ? opts : opts?.compiledCubeIndex ?? null;
+    const compiledCubeIdx = getOrCompileCubeIndex(cube, providedCubeIdx);
+    const catalog = compiledCubeIdx.catalog;
     const nativeFindingToCid = new Map();
     const nativeTestToCid = new Map();
+    const coarseConceptIds = new Set();
     for (const c of catalog){
+        if (c.granularity === "coarse_symptom") coarseConceptIds.add(c.concept_id);
         for (const [did, nid] of Object.entries(c.disease_targets)){
             if (c.kind === "finding") nativeFindingToCid.set(`${did}:${nid}`, c.concept_id);
             else nativeTestToCid.set(`${did}:${nid}`, c.concept_id);
         }
     }
-    const extraPresentByCid = new Map();
-    const extraAbsentByCid = new Map();
-    const addPhrase = (map, cid, rawPhrase)=>{
-        const p = normalizeNarrativeEs(rawPhrase).trim();
-        if (p.length < 4) return;
-        let s = map.get(cid);
-        if (!s) {
-            s = new Set();
-            map.set(cid, s);
+    const rawPhrasesByCid = new Map();
+    const testNumLabelHintByCid = new Map();
+    const addRawHint = (cid, rawPhrase)=>{
+        const p = rawPhrase.trim();
+        if (p.length < 3) return;
+        let arr = rawPhrasesByCid.get(cid);
+        if (!arr) {
+            arr = [];
+            rawPhrasesByCid.set(cid, arr);
         }
-        s.add(p);
+        if (arr.length < 16) arr.push(p);
     };
+    const phraseTrie = {};
+    let maxPhraseTokens = 1;
+    let phraseCount = 0;
+    let ruleOrderSeq = 0;
+    const pushTrie = (rawPhrase, payload)=>{
+        const normP = normalizeNarrativeEs(rawPhrase).trim();
+        if (normP.length < 2) return;
+        const toks = tokenizePhraseStrings(normP);
+        if (toks.length === 0) return;
+        const depth = insertPhraseIntoTrie(phraseTrie, toks, payload);
+        if (depth > maxPhraseTokens) maxPhraseTokens = depth;
+        phraseCount++;
+    };
+    for (const rule of NARRATIVE_FINDING_RULES){
+        if (!compiledCubeIdx.catById.has(rule.conceptId)) continue;
+        const cat = compiledCubeIdx.catById.get(rule.conceptId);
+        const payload = {
+            kind: "finding",
+            id: rule.conceptId,
+            labelEs: cat?.label_es ?? rule.conceptId,
+            value: rule.intrinsicPolarity ?? "present",
+            intrinsicPolarity: rule.intrinsicPolarity ?? "present",
+            allowNegation: rule.allowNegation !== false,
+            matchTier: 2,
+            ruleOrder: ruleOrderSeq++
+        };
+        for (const p of rule.phrases){
+            if (rule.intrinsicPolarity !== "absent") addRawHint(rule.conceptId, p);
+            pushTrie(p, payload);
+        }
+    }
     const ec = cube.explorer_concepts;
     for (const sc of ec?.shared_concepts ?? []){
-        for (const p of sc.narrative_phrases_es ?? [])addPhrase(extraPresentByCid, sc.concept_id, p);
-        for (const p of sc.narrative_intrinsic_absent_es ?? [])addPhrase(extraAbsentByCid, sc.concept_id, p);
+        const cat = compiledCubeIdx.catById.get(sc.concept_id);
+        if (!cat) continue;
+        const scOrder = ruleOrderSeq++;
+        for (const p of sc.narrative_phrases_es ?? []){
+            const normP = normalizeNarrativeEs(p).trim();
+            if (normP.length < 3) continue;
+            addRawHint(sc.concept_id, p);
+            pushTrie(p, {
+                kind: "finding",
+                id: sc.concept_id,
+                labelEs: cat.label_es,
+                value: "present",
+                intrinsicPolarity: "present",
+                allowNegation: true,
+                matchTier: 2,
+                ruleOrder: scOrder
+            });
+        }
+        const scAbsOrder = ruleOrderSeq++;
+        for (const p of sc.narrative_intrinsic_absent_es ?? []){
+            const normP = normalizeNarrativeEs(p).trim();
+            if (normP.length < 3) continue;
+            pushTrie(p, {
+                kind: "finding",
+                id: sc.concept_id,
+                labelEs: cat.label_es,
+                value: "absent",
+                intrinsicPolarity: "absent",
+                allowNegation: false,
+                matchTier: 2,
+                ruleOrder: scAbsOrder
+            });
+        }
     }
-    const dynamicNumTests = [];
-    const dynamicQualTests = [];
-    for (const did of Object.keys(diseases).sort()){
+    const numTestsByAnchor = new Map();
+    const unanchoredNumTests = [];
+    let numTestUid = 0;
+    const registerNumTest = (testId, labelPrefix, unit, prefixRe, min, max, explicitAnchors)=>{
+        if (!compiledCubeIdx.catById.has(testId)) return;
+        if (LOOKBEHIND_DETECT_RE.test(prefixRe)) return;
+        const numCapture = min < 0 ? "(-?\\d+(?:[.,]\\d+)?)" : "(\\d+(?:[.,]\\d+)?)";
+        let compiledRe;
+        try {
+            compiledRe = new RegExp(`\\b(?:${prefixRe})\\s*(?:de|:|=|en)?\\s*${numCapture}\\b`, "i");
+        } catch  {
+            return;
+        }
+        const item = {
+            testId,
+            labelPrefix,
+            unit,
+            re: compiledRe,
+            min,
+            max,
+            uid: numTestUid++
+        };
+        if (!testNumLabelHintByCid.has(testId)) {
+            testNumLabelHintByCid.set(testId, labelPrefix);
+        }
+        const anchors = explicitAnchors ? Array.from(explicitAnchors) : extractNumericAnchors(prefixRe);
+        if (anchors && anchors.length > 0) {
+            for (const a of anchors){
+                const normA = normalizeNarrativeEs(a);
+                let bucket = numTestsByAnchor.get(normA);
+                if (!bucket) {
+                    bucket = [];
+                    numTestsByAnchor.set(normA, bucket);
+                }
+                bucket.push(item);
+            }
+        } else {
+            unanchoredNumTests.push(item);
+        }
+    };
+    for (const bt of BUILTIN_NUM_TESTS){
+        registerNumTest(bt.testId, bt.labelPrefix, bt.unit, bt.prefixRe, bt.min, bt.max, bt.anchors);
+    }
+    const sortedDiseaseIds = Object.keys(diseases).sort();
+    for (const did of sortedDiseaseIds){
         const d = diseases[did];
         for (const f of d.signs_and_symptoms ?? []){
             const cid = nativeFindingToCid.get(`${did}:${f.id}`) ?? f.id;
-            for (const p of f.narrative_phrases_es ?? [])addPhrase(extraPresentByCid, cid, p);
-            for (const p of f.narrative_intrinsic_absent_es ?? [])addPhrase(extraAbsentByCid, cid, p);
+            const cat = compiledCubeIdx.catById.get(cid);
+            if (!cat) continue;
+            const fOrder = ruleOrderSeq++;
+            for (const p of f.narrative_phrases_es ?? []){
+                const normP = normalizeNarrativeEs(p).trim();
+                if (normP.length < 4 || BARE_DISEASE_NAME_AUTO_BLOCKLIST.has(normP)) continue;
+                addRawHint(cid, p);
+                pushTrie(p, {
+                    kind: "finding",
+                    id: cid,
+                    labelEs: cat.label_es,
+                    value: "present",
+                    intrinsicPolarity: "present",
+                    allowNegation: true,
+                    matchTier: 2,
+                    ruleOrder: fOrder
+                });
+            }
+            const fAbsOrder = ruleOrderSeq++;
+            for (const p of f.narrative_intrinsic_absent_es ?? []){
+                if (normalizeNarrativeEs(p).trim().length < 4) continue;
+                pushTrie(p, {
+                    kind: "finding",
+                    id: cid,
+                    labelEs: cat.label_es,
+                    value: "absent",
+                    intrinsicPolarity: "absent",
+                    allowNegation: false,
+                    matchTier: 2,
+                    ruleOrder: fAbsOrder
+                });
+            }
         }
         for (const t of d.hypothesis_validation_tests ?? []){
             const cid = nativeTestToCid.get(`${did}:${t.id}`) ?? t.id;
             for (const nr of t.narrative_numeric_prefixes ?? []){
-                try {
-                    dynamicNumTests.push({
-                        testId: cid,
-                        labelPrefix: nr.label_es,
-                        unit: nr.unit ?? "",
-                        re: new RegExp(`\\b(?:${nr.prefix_re})\\s*(?:de|:|=|en)?\\s*(\\d+(?:[.,]\\d+)?)\\b`, "i"),
-                        min: nr.min,
-                        max: nr.max
-                    });
-                } catch  {}
+                registerNumTest(cid, nr.label_es, nr.unit ?? "", nr.prefix_re, nr.min, nr.max);
             }
             for (const qr of t.narrative_qualitative_rules ?? []){
-                const cleanPhrases = (qr.phrases ?? []).map((p)=>normalizeNarrativeEs(p).trim()).filter((p)=>p.length >= 4);
-                if (cleanPhrases.length > 0) {
-                    dynamicQualTests.push({
-                        testId: cid,
+                const qOrder = ruleOrderSeq++;
+                for (const p of qr.phrases ?? []){
+                    if (normalizeNarrativeEs(p).trim().length < 4) continue;
+                    addRawHint(cid, p);
+                    pushTrie(p, {
+                        kind: "qual_test",
+                        id: cid,
+                        labelEs: qr.label_es,
                         value: qr.value,
-                        label: qr.label_es,
-                        re: new RegExp(`\\b(?:${cleanPhrases.map(escapeRegex).join("|")})\\b`, "i")
+                        intrinsicPolarity: "present",
+                        allowNegation: false,
+                        matchTier: 2,
+                        ruleOrder: qOrder
                     });
                 }
             }
         }
     }
-    const baseCoveredCids = new Set(NARRATIVE_FINDING_RULES.map((r)=>r.conceptId));
+    for (const drug of DRUG_LEXICON){
+        const payload = {
+            kind: "drug",
+            id: drug.drugId,
+            labelEs: `Rx basal: ${drug.nameEs}`,
+            value: drug.drugId,
+            intrinsicPolarity: "present",
+            allowNegation: true,
+            matchTier: 2,
+            ruleOrder: ruleOrderSeq++
+        };
+        for (const term of drug.terms){
+            pushTrie(term, payload);
+        }
+    }
+    const diseaseIdToIdx = new Map();
+    sortedDiseaseIds.forEach((did, idx)=>diseaseIdToIdx.set(did, idx));
+    const entries = [];
+    const entryByKindId = new Map();
+    const addEntry = (spec)=>{
+        const key = `${spec.kind}:${spec.id}`;
+        if (entryByKindId.has(key)) return;
+        const entry = {
+            ...spec,
+            entryId: entries.length
+        };
+        entries.push(entry);
+        entryByKindId.set(key, entry);
+    };
     for (const c of catalog){
-        if (c.kind !== "finding" || baseCoveredCids.has(c.concept_id)) continue;
+        const targetIds = new Set([
+            ...Object.keys(c.disease_targets ?? {}),
+            ...Object.keys(c.coarse_evidence_targets ?? {})
+        ]);
+        const targetIdxArr = [];
+        for (const did of targetIds){
+            const idx = diseaseIdToIdx.get(did);
+            if (idx !== undefined) targetIdxArr.push(idx);
+        }
+        const aliasesRawSet = new Set();
+        aliasesRawSet.add(c.label_es);
         for (const syn of c.synonyms_es ?? []){
-            const p = normalizeNarrativeEs(syn).trim();
-            if (p.length >= 6 && !AMBIGUOUS_OMNIBOX_TOKENS.has(p)) {
-                addPhrase(extraPresentByCid, c.concept_id, p);
+            if (syn.trim().length >= 2) aliasesRawSet.add(syn.trim());
+        }
+        for (const p of rawPhrasesByCid.get(c.concept_id) ?? []){
+            aliasesRawSet.add(p);
+        }
+        const aliasesRaw = Array.from(aliasesRawSet);
+        const aliasesNorm = aliasesRaw.map((a)=>normalizeNarrativeEs(a).trim());
+        const normPrimary = aliasesNorm[0] ?? normalizeNarrativeEs(c.concept_id);
+        const insertText = chooseCleanInsertText(c.kind, c.concept_id, c.label_es, rawPhrasesByCid.get(c.concept_id) ?? [], testNumLabelHintByCid.get(c.concept_id) ?? null);
+        addEntry({
+            kind: c.kind,
+            id: c.concept_id,
+            label_es: c.label_es,
+            insert_text_es: insertText,
+            semiology_layer: c.semiology_layer,
+            domain: c.domain,
+            granularity: c.granularity ?? "atomic",
+            is_red_flag: Boolean(c.is_red_flag),
+            care_settings_mask: buildSettingMaskForConcept(c, diseases),
+            targetDiseaseIndices: new Uint16Array(targetIdxArr),
+            normPrimary,
+            primaryTokens: tokenizePhraseStrings(normPrimary),
+            aliasesNorm,
+            aliasesRaw
+        });
+    }
+    for (const d of DRUG_LEXICON){
+        const aliasesRaw = [
+            d.nameEs,
+            ...d.terms
+        ];
+        const aliasesNorm = aliasesRaw.map((a)=>normalizeNarrativeEs(a).trim());
+        addEntry({
+            kind: "drug",
+            id: d.drugId,
+            label_es: `Medicación basal: ${d.nameEs}`,
+            insert_text_es: `toma ${d.nameEs.toLowerCase()}`,
+            domain: "farmacologia",
+            granularity: "atomic",
+            is_red_flag: false,
+            care_settings_mask: 15,
+            targetDiseaseIndices: new Uint16Array(0),
+            normPrimary: aliasesNorm[0],
+            primaryTokens: tokenizePhraseStrings(aliasesNorm[0]),
+            aliasesNorm,
+            aliasesRaw
+        });
+    }
+    for (const vt of VITAL_SUGGESTION_TEMPLATES){
+        const aliasesRaw = [
+            vt.label_es,
+            ...vt.aliases
+        ];
+        const aliasesNorm = aliasesRaw.map((a)=>normalizeNarrativeEs(a).trim());
+        addEntry({
+            kind: "vital",
+            id: vt.id,
+            label_es: vt.label_es,
+            insert_text_es: vt.insert_text_es,
+            semiology_layer: "objective_vitals",
+            domain: "vitales",
+            granularity: "atomic",
+            is_red_flag: false,
+            care_settings_mask: 15,
+            targetDiseaseIndices: new Uint16Array(0),
+            normPrimary: aliasesNorm[0],
+            primaryTokens: tokenizePhraseStrings(aliasesNorm[0]),
+            aliasesNorm,
+            aliasesRaw
+        });
+    }
+    for (const mc of MODIFIER_CHECKS){
+        const modId = mc.key === "host_immune_status" ? `${mc.key}:${String(mc.val)}` : mc.key;
+        const aliasesRaw = [
+            mc.label,
+            ...mc.aliases
+        ];
+        const aliasesNorm = aliasesRaw.map((a)=>normalizeNarrativeEs(a).trim());
+        addEntry({
+            kind: "modifier",
+            id: modId,
+            label_es: `Antecedente: ${mc.label}`,
+            insert_text_es: mc.insertText,
+            semiology_layer: "subjective_anamnesis",
+            domain: "antecedentes",
+            granularity: "atomic",
+            is_red_flag: false,
+            care_settings_mask: 15,
+            targetDiseaseIndices: new Uint16Array(0),
+            normPrimary: aliasesNorm[0],
+            primaryTokens: tokenizePhraseStrings(aliasesNorm[0]),
+            aliasesNorm,
+            aliasesRaw
+        });
+    }
+    const vocabPostings = new Map();
+    const M = entries.length;
+    const tokBestForEntry = new Map();
+    for(let ei = 0; ei < M; ei++){
+        const e = entries[ei];
+        tokBestForEntry.clear();
+        const aliases = e.aliasesNorm;
+        for(let aIdx = 0; aIdx < aliases.length; aIdx++){
+            const toks = tokenizePhraseStrings(aliases[aIdx]);
+            const isPrimary = aIdx === 0;
+            for(let tIdx = 0; tIdx < toks.length; tIdx++){
+                const tok = toks[tIdx];
+                if (tok.length < 2) continue;
+                const tier = isPrimary ? tIdx === 0 ? 4 : 3 : tIdx === 0 ? 2 : 1;
+                const prev = tokBestForEntry.get(tok);
+                if (prev === undefined || tier > prev) tokBestForEntry.set(tok, tier);
+                const st = stemClinicalEs(tok);
+                if (st !== tok && st.length >= 2) {
+                    const stTier = tier > 1 ? tier - 1 : 1;
+                    const prevSt = tokBestForEntry.get(st);
+                    if (prevSt === undefined || stTier > prevSt) tokBestForEntry.set(st, stTier);
+                }
+            }
+        }
+        for (const [tok, tier] of tokBestForEntry.entries()){
+            let arr = vocabPostings.get(tok);
+            if (!arr) {
+                arr = [];
+                vocabPostings.set(tok, arr);
+            }
+            arr.push(ei << 3 | tier & 7);
+        }
+    }
+    const sortedVocab = Array.from(vocabPostings.keys()).sort();
+    const V = sortedVocab.length;
+    const postingOffsets = new Uint32Array(V + 1);
+    let totalPostings = 0;
+    for(let vi = 0; vi < V; vi++){
+        postingOffsets[vi] = totalPostings;
+        totalPostings += vocabPostings.get(sortedVocab[vi]).length;
+    }
+    postingOffsets[V] = totalPostings;
+    const postingData = new Uint32Array(totalPostings);
+    let cursor = 0;
+    for(let vi = 0; vi < V; vi++){
+        const arr = vocabPostings.get(sortedVocab[vi]);
+        for(let k = 0; k < arr.length; k++){
+            postingData[cursor++] = arr[k];
+        }
+    }
+    const compiled = {
+        cube_version: cubeVersion,
+        disease_count: dCount,
+        concept_count: catalog.length,
+        phrase_count: phraseCount,
+        vocab_size: V,
+        compiled_cube_index: compiledCubeIdx,
+        _phraseTrie: phraseTrie,
+        _maxPhraseTokens: Math.min(18, maxPhraseTokens),
+        _numTestsByAnchor: numTestsByAnchor,
+        _unanchoredNumTests: unanchoredNumTests,
+        _numTestCount: numTestUid,
+        _coarseConceptIds: coarseConceptIds,
+        _entries: entries,
+        _entryByKindId: entryByKindId,
+        _diseaseIdToIdx: diseaseIdToIdx,
+        _sortedVocab: sortedVocab,
+        _postingOffsets: postingOffsets,
+        _postingData: postingData,
+        _trigramToVocab: null,
+        _scratchEpoch: new Uint32Array(M),
+        _scratchScore: new Float32Array(M),
+        _scratchMatchKind: new Uint8Array(M),
+        _scratchAliasIdx: new Int16Array(M),
+        _scratchTokenMask: new Uint8Array(M),
+        _activeDiseaseEpoch: new Uint32Array(dCount),
+        _ccDiseaseEpoch: new Uint32Array(dCount),
+        _epochCounter: 0,
+        _diseaseEpochCounter: 0
+    };
+    NARRATIVE_INDEX_CACHE.set(cube, compiled);
+    return compiled;
+}
+function collectCues(re, text) {
+    const out = [];
+    re.lastIndex = 0;
+    let m;
+    while((m = re.exec(text)) !== null){
+        out.push({
+            start: m.index,
+            end: m.index + m[0].length,
+            text: m[0]
+        });
+        if (m[0].length === 0) re.lastIndex++;
+    }
+    return out;
+}
+function buildClauseContext(norm, clause) {
+    const clauseText = norm.slice(clause.start, clause.end);
+    const pseudoNegs = collectCues(PSEUDO_NEGATION_RE, clauseText);
+    const rawPreNegs = collectCues(PRE_NEGATION_RE, clauseText);
+    const preNegs = rawPreNegs.filter((pn)=>{
+        for (const ps of pseudoNegs){
+            if (pn.start >= ps.start && pn.start < ps.end) return false;
+        }
+        return true;
+    });
+    const rawTerms = collectCues(NEGATION_TERMINATOR_RE, clauseText);
+    const terms = rawTerms.filter((tm)=>{
+        const tok = tm.text;
+        if ((tok === "toma" || tok === "recibe" || tok === "usa") && tm.start >= 3 && clauseText.slice(tm.start - 3, tm.start) === "no ") {
+            return false;
+        }
+        return true;
+    });
+    return {
+        clauseStart: clause.start,
+        clauseEnd: clause.end,
+        clauseText,
+        pseudoNegs,
+        preNegs,
+        terms,
+        hypotheticals: collectCues(HYPOTHETICAL_SCOPE_RE, clauseText),
+        familyCues: collectCues(FAMILY_HISTORY_SCOPE_RE, clauseText),
+        remotePastCues: collectCues(REMOTE_PAST_SCOPE_RE, clauseText),
+        patientReturns: collectCues(PATIENT_RETURN_RE, clauseText)
+    };
+}
+function evaluateSpanContext(ctx, absStart, absEnd, conceptId) {
+    const relStart = absStart - ctx.clauseStart;
+    const relEnd = absEnd - ctx.clauseStart;
+    const clauseText = ctx.clauseText;
+    for(let i = ctx.hypotheticals.length - 1; i >= 0; i--){
+        const hc = ctx.hypotheticals[i];
+        if (hc.end <= relStart && relStart - hc.end <= 70) {
+            const reset = ctx.patientReturns.some((pr)=>pr.start >= hc.end && pr.end <= relStart);
+            const hardTerm = ctx.terms.some((tm)=>tm.start >= hc.end && tm.end <= relStart && !tm.text.startsWith(","));
+            if (!reset && !hardTerm) return "hypothetical";
+        }
+    }
+    for(let i = ctx.familyCues.length - 1; i >= 0; i--){
+        const fc = ctx.familyCues[i];
+        if (fc.end <= relStart && relStart - fc.end <= 70) {
+            const reset = ctx.patientReturns.some((pr)=>pr.start >= fc.end && pr.end <= relStart);
+            const commaSep = clauseText.slice(fc.end, relStart).includes(",");
+            if (!reset && !commaSep) return "family";
+        }
+    }
+    const isHistoricalConcept = conceptId !== undefined && (conceptId.startsWith("known_") || conceptId.startsWith("prior_") || conceptId.includes("_prior_"));
+    if (!isHistoricalConcept && ctx.remotePastCues.length > 0) {
+        let subStart = clauseText.lastIndexOf(",", relStart - 1);
+        subStart = subStart === -1 ? 0 : subStart + 1;
+        let subEnd = clauseText.indexOf(",", relEnd);
+        if (subEnd === -1) subEnd = clauseText.length;
+        for (const rp of ctx.remotePastCues){
+            if (rp.start >= subStart && rp.end <= subEnd) {
+                const returnedBefore = ctx.patientReturns.some((pr)=>pr.start >= rp.end && pr.end <= relStart);
+                if (!returnedBefore) return "remote_past";
             }
         }
     }
-    const mergedRules = [
-        ...NARRATIVE_FINDING_RULES.map((r)=>({
-                ...r,
-                phrases: r.phrases.map((p)=>normalizeNarrativeEs(p).trim()).filter(Boolean)
-            }))
-    ];
-    for (const [cid, pset] of extraPresentByCid.entries()){
-        mergedRules.push({
-            conceptId: cid,
-            phrases: Array.from(pset)
-        });
+    let lastNeg = null;
+    for(let i = 0; i < ctx.preNegs.length; i++){
+        const pn = ctx.preNegs[i];
+        if (pn.end <= relStart) {
+            if (pn.text === "no") {
+                const afterNo = clauseText.slice(pn.end);
+                if (TELEGRAPHIC_NO_POSITIVE_VERB_RE.test(afterNo)) continue;
+            }
+            lastNeg = pn;
+        } else {
+            break;
+        }
     }
-    for (const [cid, aset] of extraAbsentByCid.entries()){
-        mergedRules.push({
-            conceptId: cid,
-            phrases: Array.from(aset),
-            intrinsicPolarity: "absent",
-            allowNegation: false
-        });
+    let lastTermEnd = -1;
+    for(let i = 0; i < ctx.terms.length; i++){
+        const tm = ctx.terms[i];
+        if (tm.end <= relStart) lastTermEnd = tm.end;
+        else break;
     }
-    const compiled = {
-        diseaseCount: dCount,
-        findingRules: mergedRules,
-        dynamicNumTests,
-        dynamicQualTests
-    };
-    NARRATIVE_LEXICON_CACHE.set(cube, compiled);
-    return compiled;
+    if (lastNeg && lastNeg.end > lastTermEnd) {
+        const gap = relStart - lastNeg.end;
+        const between = clauseText.slice(lastNeg.end, relStart);
+        const hasCommaBetween = between.includes(",");
+        if (lastNeg.text === "no") {
+            if (!hasCommaBetween && gap <= 28) return "negated";
+        } else if (gap <= 75) {
+            if (!hasCommaBetween) {
+                return "negated";
+            }
+            const afterSpan = clauseText.slice(relEnd);
+            const isFollowedByNumeric = NUMERIC_VITAL_FOLLOW_RE.test(afterSpan);
+            const afterCommaWindow = clauseText.slice(relStart, Math.min(clauseText.length, relEnd + 24));
+            const hasNiNearby = /\bni\b/.test(between) || /\bni\b/.test(afterCommaWindow);
+            if (hasNiNearby && !isFollowedByNumeric) {
+                return "negated";
+            }
+        }
+    }
+    const after = clauseText.slice(relEnd, Math.min(clauseText.length, relEnd + 28));
+    if (POST_NEGATION_RE.test(after)) {
+        return "negated";
+    }
+    return "asserted";
 }
-export function parseClinicalNarrative(rawText, cube, compiledIndex) {
+export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
     const text = String(rawText ?? "");
-    const norm = normalizeNarrativeEs(text);
-    const catalog = compiledIndex ? compiledIndex.catalog : buildExplorerConceptCatalog(cube);
-    const catById = compiledIndex ? compiledIndex.catById : new Map(catalog.map((c)=>[
-            c.concept_id,
-            c
-        ]));
-    const lexicon = compileNarrativeLexicon(cube, catalog);
-    const conceptFindings = {};
-    const conceptTests = {};
-    const bedsideVitals = {};
-    const demographics = {};
-    const patientModifiers = {};
-    const baselineDrugIds = [];
-    let onsetTempo = null;
-    const matches = [];
-    const occupied = [];
-    const overlaps = (s, e)=>occupied.some(([os, oe])=>s < oe && e > os);
-    const markSpan = (s, e)=>{
-        occupied.push([
-            s,
-            e
-        ]);
-    };
-    if (norm.trim().length < 2) {
+    if (text.trim().length < 2) {
         return {
             raw_text: text,
             concept_findings: {},
@@ -1127,472 +2726,324 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
             patient_modifiers: {},
             baseline_drug_ids: [],
             onset_tempo: null,
+            suggested_chief_complaint_ids: [],
             matches: []
         };
     }
-    const ageRe = /\b(?:de\s+)?(\d{1,3})\s*(?:anos|a\b|yo\b)/g;
+    let providedCubeIdx = null;
+    let providedNarIdx = null;
+    let enableCompositional = true;
+    let enableStemFallback = true;
+    if (optsOrCompiledIndex) {
+        if (isCompiledCubeIndex(optsOrCompiledIndex)) {
+            providedCubeIdx = optsOrCompiledIndex;
+        } else {
+            providedCubeIdx = optsOrCompiledIndex.compiledIndex ?? null;
+            providedNarIdx = optsOrCompiledIndex.narrativeIndex ?? null;
+            if (optsOrCompiledIndex.enableCompositional === false) enableCompositional = false;
+            if (optsOrCompiledIndex.enableStemFallback === false) enableStemFallback = false;
+        }
+    }
+    const narIndex = providedNarIdx ?? compileNarrativeIndex(cube, {
+        compiledCubeIndex: providedCubeIdx
+    });
+    const catById = narIndex.compiled_cube_index.catById;
+    const { norm, normToRawStart, normToRawEnd } = normalizeWithSpanMap(text);
+    const { tokens, clauses, digitTokenIndices } = tokenizeClinicalEs(norm);
+    const hasDigits = digitTokenIndices.length > 0;
+    const toRawSpan = (s, e)=>{
+        if (!normToRawStart || !normToRawEnd) return [
+            s,
+            e
+        ];
+        const rs = s < normToRawStart.length ? normToRawStart[s] : text.length;
+        const re = e > 0 && e - 1 < normToRawEnd.length ? normToRawEnd[e - 1] : rs;
+        return [
+            rs,
+            re
+        ];
+    };
+    const clauseCtxCache = new Map();
+    const getClauseCtxForPos = (pos)=>{
+        for(let ci = 0; ci < clauses.length; ci++){
+            const c = clauses[ci];
+            if (pos >= c.start && pos <= c.end) {
+                let cached = clauseCtxCache.get(ci);
+                if (!cached) {
+                    cached = buildClauseContext(norm, c);
+                    clauseCtxCache.set(ci, cached);
+                }
+                return cached;
+            }
+        }
+        const lastIdx = clauses.length - 1;
+        let cached = clauseCtxCache.get(lastIdx);
+        if (!cached) {
+            cached = buildClauseContext(norm, clauses[lastIdx]);
+            clauseCtxCache.set(lastIdx, cached);
+        }
+        return cached;
+    };
+    const conceptFindings = {};
+    const conceptTests = {};
+    const bedsideVitals = {};
+    const demographics = {};
+    const patientModifiers = {};
+    const baselineDrugIds = [];
+    let onsetTempo = null;
+    const matches = [];
+    const occupiedMask = new Uint8Array(norm.length);
+    const overlaps = (s, e)=>{
+        for(let i = s; i < e; i++){
+            if (occupiedMask[i]) return true;
+        }
+        return false;
+    };
+    const markSpan = (s, e)=>{
+        for(let i = s; i < e; i++)occupiedMask[i] = 1;
+    };
+    const pushMatch = (kind, id, label_es, value, normStart, normEnd, extra)=>{
+        const [rs, re] = toRawSpan(normStart, normEnd);
+        matches.push({
+            kind,
+            id,
+            label_es,
+            value,
+            ...extra?.polarity ? {
+                polarity: extra.polarity
+            } : {},
+            ...extra?.granularity ? {
+                granularity: extra.granularity
+            } : {},
+            source: "narrative_auto",
+            matched_text: extra?.matchedOverride ?? text.slice(rs, re),
+            start: rs,
+            end: re
+        });
+    };
     let m;
-    if ((m = ageRe.exec(norm)) !== null) {
-        const age = Number(m[1]);
-        if (age >= 1 && age <= 120) {
-            demographics.age_years = age;
-            matches.push({
-                kind: "demographic",
-                id: "age_years",
-                label_es: `Edad: ${age} años`,
-                value: age,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
+    if (hasDigits) {
+        AGE_RE.lastIndex = 0;
+        if ((m = AGE_RE.exec(norm)) !== null) {
+            const age = Number(m[1]);
+            if (age >= 1 && age <= 120) {
+                demographics.age_years = age;
+                pushMatch("demographic", "age_years", `Edad: ${age} años`, age, m.index, m.index + m[0].length);
+            }
+        }
+        WT_RE.lastIndex = 0;
+        if ((m = WT_RE.exec(norm)) !== null) {
+            const kg = parseLocaleFloat(m[1]);
+            if (kg >= 20 && kg <= 260) {
+                demographics.weight_kg = kg;
+                pushMatch("demographic", "weight_kg", `Peso: ${kg} kg`, kg, m.index, m.index + m[0].length);
+            }
+        }
+        HT_RE.lastIndex = 0;
+        if ((m = HT_RE.exec(norm)) !== null) {
+            const cm = Number(m[1]);
+            if (cm >= 100 && cm <= 240) {
+                demographics.height_cm = cm;
+                pushMatch("demographic", "height_cm", `Talla: ${cm} cm`, cm, m.index, m.index + m[0].length);
+            }
         }
     }
-    const femRe = /\b(?:mujer|femenin[oa]|paciente\s+femenina|senora|embarazada|gestante)\b/g;
-    const maleRe = /\b(?:varon|hombre|masculin[oa]|paciente\s+masculino|senor)\b/g;
-    if ((m = femRe.exec(norm)) !== null) {
+    FEM_RE.lastIndex = 0;
+    MALE_RE.lastIndex = 0;
+    if ((m = FEM_RE.exec(norm)) !== null) {
         demographics.sex = "female";
-        matches.push({
-            kind: "demographic",
-            id: "sex",
-            label_es: "Sexo: Femenino",
-            value: "female",
-            matched_text: text.slice(m.index, m.index + m[0].length),
-            start: m.index,
-            end: m.index + m[0].length
-        });
-    } else if ((m = maleRe.exec(norm)) !== null) {
+        pushMatch("demographic", "sex", "Sexo: Femenino", "female", m.index, m.index + m[0].length);
+    } else if ((m = MALE_RE.exec(norm)) !== null) {
         demographics.sex = "male";
-        matches.push({
-            kind: "demographic",
-            id: "sex",
-            label_es: "Sexo: Masculino",
-            value: "male",
-            matched_text: text.slice(m.index, m.index + m[0].length),
-            start: m.index,
-            end: m.index + m[0].length
-        });
+        pushMatch("demographic", "sex", "Sexo: Masculino", "male", m.index, m.index + m[0].length);
     }
-    const wtRe = /\b(?:peso\s*(?:de|:)?\s*)?(\d{2,3}(?:[.,]\d)?)\s*kg\b/g;
-    if ((m = wtRe.exec(norm)) !== null) {
-        const kg = parseLocaleFloat(m[1]);
-        if (kg >= 20 && kg <= 260) {
-            demographics.weight_kg = kg;
-            matches.push({
-                kind: "demographic",
-                id: "weight_kg",
-                label_es: `Peso: ${kg} kg`,
-                value: kg,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    const htRe = /\b(?:talla\s*(?:de|:)?\s*)?(1\d{2}|2[0-3]\d)\s*cm\b/g;
-    if ((m = htRe.exec(norm)) !== null) {
-        const cm = Number(m[1]);
-        if (cm >= 100 && cm <= 240) {
-            demographics.height_cm = cm;
-            matches.push({
-                kind: "demographic",
-                id: "height_cm",
-                label_es: `Talla: ${cm} cm`,
-                value: cm,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    const tempRe = /\b(?:temp(?:eratura)?|t[°º]?|fiebre\s+de)\s*(?:de|:|=)?\s*(3[2-9]|4[0-3])(?:[.,](\d))?\s*(?:°?\s*c\b)?/g;
-    if ((m = tempRe.exec(norm)) !== null) {
-        const val = Number(`${m[1]}.${m[2] ?? "0"}`);
-        if (val >= 32.0 && val <= 43.0) {
-            bedsideVitals.temp_c = val;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "temp_c",
-                label_es: `Temp: ${val} °C`,
-                value: val,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    const spo2Re = /\b(?:spo2|sat(?:uracion)?(?:\s*o2)?)\s*(?:de|:|=|en)?\s*(\d{2,3})\s*%?/g;
-    if ((m = spo2Re.exec(norm)) !== null) {
-        const val = Number(m[1]);
-        if (val >= 40 && val <= 100) {
-            bedsideVitals.spo2_pct = val;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "spo2_pct",
-                label_es: `SpO2: ${val}%`,
-                value: val,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    const rrRe = /\b(?:(?:fr|frecuencia\s+respiratoria)\s*(?:de|:|=)?\s*(\d{1,2})\s*(?:rpm)?|(\d{1,2})\s*rpm)\b/g;
-    if ((m = rrRe.exec(norm)) !== null) {
-        const val = Number(m[1] ?? m[2]);
-        if (val >= 4 && val <= 70) {
-            bedsideVitals.rr_bpm = val;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "rr_bpm",
-                label_es: `FR: ${val} rpm`,
-                value: val,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    const hrRe = /\b(?:(?:fc|frecuencia\s+cardiaca|pulso)\s*(?:de|:|=)?\s*(\d{2,3})\s*(?:lpm)?|(\d{2,3})\s*lpm)\b/g;
-    if ((m = hrRe.exec(norm)) !== null) {
-        const val = Number(m[1] ?? m[2]);
-        if (val >= 25 && val <= 250) {
-            bedsideVitals.hr_bpm = val;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "hr_bpm",
-                label_es: `FC: ${val} lpm`,
-                value: val,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    const bpRe = /\b(?:ta|pa|tension\s+arterial|presion\s+arterial|hta)\s*(?:de|:|=)?\s*(\d{2,3})\s*\/\s*(\d{2,3})\b/g;
-    const sbpOnlyRe = /\b(?:pas|sistolica)\s*(?:de|:|=)?\s*(\d{2,3})\b/g;
-    if ((m = bpRe.exec(norm)) !== null) {
-        const sbp = Number(m[1]);
-        const dbp = Number(m[2]);
-        if (sbp >= 45 && sbp <= 290 && dbp >= 20 && dbp <= 180) {
-            bedsideVitals.sbp_mmhg = sbp;
-            bedsideVitals.dbp_mmhg = dbp;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "sbp_mmhg",
-                label_es: `TA: ${sbp}/${dbp} mmHg`,
-                value: `${sbp}/${dbp}`,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-            if (sbp >= 220 && catById.has("severe_hypertension_sbp_gt_220")) {
-                conceptFindings.severe_hypertension_sbp_gt_220 = "present";
+    if (hasDigits) {
+        TEMP_RE.lastIndex = 0;
+        if ((m = TEMP_RE.exec(norm)) !== null) {
+            const val = Number(`${m[1]}.${m[2] ?? "0"}`);
+            if (val >= 32.0 && val <= 43.0) {
+                bedsideVitals.temp_c = val;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "temp_c", `Temp: ${val} °C`, val, m.index, m.index + m[0].length);
             }
         }
-    } else if ((m = sbpOnlyRe.exec(norm)) !== null) {
-        const sbp = Number(m[1]);
-        if (sbp >= 45 && sbp <= 290) {
-            bedsideVitals.sbp_mmhg = sbp;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "sbp_mmhg",
-                label_es: `PAS: ${sbp} mmHg`,
-                value: sbp,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-            if (sbp >= 220 && catById.has("severe_hypertension_sbp_gt_220")) {
-                conceptFindings.severe_hypertension_sbp_gt_220 = "present";
+        SPO2_RE.lastIndex = 0;
+        if ((m = SPO2_RE.exec(norm)) !== null) {
+            const val = Number(m[1]);
+            if (val >= 40 && val <= 100) {
+                bedsideVitals.spo2_pct = val;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "spo2_pct", `SpO2: ${val}%`, val, m.index, m.index + m[0].length);
+            }
+        }
+        RR_RE.lastIndex = 0;
+        if ((m = RR_RE.exec(norm)) !== null) {
+            const val = Number(m[1] ?? m[2]);
+            if (val >= 4 && val <= 70) {
+                bedsideVitals.rr_bpm = val;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "rr_bpm", `FR: ${val} rpm`, val, m.index, m.index + m[0].length);
+            }
+        }
+        HR_RE.lastIndex = 0;
+        if ((m = HR_RE.exec(norm)) !== null) {
+            const val = Number(m[1] ?? m[2]);
+            if (val >= 25 && val <= 250) {
+                bedsideVitals.hr_bpm = val;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "hr_bpm", `FC: ${val} lpm`, val, m.index, m.index + m[0].length);
+            }
+        }
+        BP_RE.lastIndex = 0;
+        SBP_ONLY_RE.lastIndex = 0;
+        if ((m = BP_RE.exec(norm)) !== null) {
+            const sbp = Number(m[1]);
+            const dbp = Number(m[2]);
+            if (sbp >= 45 && sbp <= 290 && dbp >= 20 && dbp <= 180) {
+                bedsideVitals.sbp_mmhg = sbp;
+                bedsideVitals.dbp_mmhg = dbp;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "sbp_mmhg", `TA: ${sbp}/${dbp} mmHg`, `${sbp}/${dbp}`, m.index, m.index + m[0].length);
+                if (sbp >= 220 && catById.has("severe_hypertension_sbp_gt_220")) {
+                    conceptFindings.severe_hypertension_sbp_gt_220 = "present";
+                }
+            }
+        } else if ((m = SBP_ONLY_RE.exec(norm)) !== null) {
+            const sbp = Number(m[1]);
+            if (sbp >= 45 && sbp <= 290) {
+                bedsideVitals.sbp_mmhg = sbp;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "sbp_mmhg", `PAS: ${sbp} mmHg`, sbp, m.index, m.index + m[0].length);
+                if (sbp >= 220 && catById.has("severe_hypertension_sbp_gt_220")) {
+                    conceptFindings.severe_hypertension_sbp_gt_220 = "present";
+                }
+            }
+        }
+        GCS_RE.lastIndex = 0;
+        if ((m = GCS_RE.exec(norm)) !== null) {
+            const val = Number(m[1]);
+            if (val >= 3 && val <= 15) {
+                bedsideVitals.gcs_total = val;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "gcs_total", `GCS: ${val}/15`, val, m.index, m.index + m[0].length);
+            }
+        }
+        GLU_RE.lastIndex = 0;
+        if ((m = GLU_RE.exec(norm)) !== null) {
+            const val = Number(m[1]);
+            if (val >= 15 && val <= 1500) {
+                bedsideVitals.capillary_glucose_mg_dl = val;
+                markSpan(m.index, m.index + m[0].length);
+                pushMatch("vital", "capillary_glucose_mg_dl", `Glucemia: ${val} mg/dL`, val, m.index, m.index + m[0].length);
             }
         }
     }
-    const gcsRe = /\b(?:gcs|glasgow)\s*(?:de|:|=)?\s*(\d{1,2})(?:\s*\/\s*15)?\b/g;
-    if ((m = gcsRe.exec(norm)) !== null) {
-        const val = Number(m[1]);
-        if (val >= 3 && val <= 15) {
-            bedsideVitals.gcs_total = val;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "gcs_total",
-                label_es: `GCS: ${val}/15`,
-                value: val,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
+    const explicitAoc = TEMPO_EXPLICIT_AOC_RE.exec(norm);
+    if (explicitAoc) {
+        onsetTempo = "acute_on_chronic";
+        pushMatch("tempo", "acute_on_chronic", "Curso: Crónico reagudizado", "acute_on_chronic", explicitAoc.index, explicitAoc.index + explicitAoc[0].length);
+    } else {
+        const baseProg = TEMPO_BASELINE_PROGRESSIVE_RE.exec(norm);
+        const acuteInfl = TEMPO_ACUTE_INFLECTION_RE.exec(norm);
+        if (baseProg && acuteInfl) {
+            onsetTempo = "acute_on_chronic";
+            pushMatch("tempo", "acute_on_chronic", "Curso: Crónico reagudizado", "acute_on_chronic", acuteInfl.index, acuteInfl.index + acuteInfl[0].length);
+        } else {
+            for(let i = 1; i < TEMPO_PATTERNS.length; i++){
+                const tp = TEMPO_PATTERNS[i];
+                const tm = tp.re.exec(norm);
+                if (tm) {
+                    onsetTempo = tp.tempoId;
+                    pushMatch("tempo", tp.tempoId, `Curso: ${tp.labelEs}`, tp.tempoId, tm.index, tm.index + tm[0].length);
+                    break;
+                }
+            }
         }
     }
-    const gluRe = /\b(?:glucemia|glicemia|hgt|glucosa\s+capilar|glucemia\s+capilar)\s*(?:de|:|=|en)?\s*(\d{2,4})\s*(?:mg\/?dl)?\b/g;
-    if ((m = gluRe.exec(norm)) !== null) {
-        const val = Number(m[1]);
-        if (val >= 15 && val <= 1500) {
-            bedsideVitals.capillary_glucose_mg_dl = val;
-            markSpan(m.index, m.index + m[0].length);
-            matches.push({
-                kind: "vital",
-                id: "capillary_glucose_mg_dl",
-                label_es: `Glucemia: ${val} mg/dL`,
-                value: val,
-                matched_text: text.slice(m.index, m.index + m[0].length),
-                start: m.index,
-                end: m.index + m[0].length
-            });
-        }
-    }
-    for (const tp of TEMPO_PATTERNS){
-        const tm = tp.re.exec(norm);
-        if (tm) {
-            onsetTempo = tp.tempoId;
-            matches.push({
-                kind: "tempo",
-                id: tp.tempoId,
-                label_es: `Curso: ${tp.labelEs}`,
-                value: tp.tempoId,
-                matched_text: text.slice(tm.index, tm.index + tm[0].length),
-                start: tm.index,
-                end: tm.index + tm[0].length
-            });
-            break;
-        }
-    }
-    const modChecks = [
-        {
-            key: "obesity_bmi_ge_30",
-            val: true,
-            label: "Obesidad (IMC ≥30)",
-            re: /\b(?:obes[oa]|obesidad|imc\s*(?:de|:|=|>=|>)?\s*(?:3\d|4\d|5\d))\b/i
-        },
-        {
-            key: "pregnancy",
-            val: true,
-            label: "Embarazo",
-            re: /\b(?:embarazada|embarazo|gestante|gestacion)\b/i
-        },
-        {
-            key: "ckd_gfr_lt_30",
-            val: true,
-            label: "ERC avanzada (TFG <30)",
-            re: /\b(?:erc\s+avanzada|insuficiencia\s+renal\s+cronica|en\s+dialisis|hemodialisis|tfg\s*<\s*30)\b/i
-        },
-        {
-            key: "atrial_fibrillation",
-            val: true,
-            label: "Fibrilación auricular",
-            re: /\b(?:fibrilacion\s+auricular|fa\s+cronica|fa\s+paroxistica|fa\s+persistente)\b/i
-        },
-        {
-            key: "prior_antimicrobial_or_antifungal",
-            val: true,
-            label: "Antimicrobiano previo",
-            re: /\b(?:antibiotico\s+previo|antibioticos\s+previos|recibio\s+antibiotico|tratamiento\s+antibiotico\s+previo)\b/i
-        },
-        {
-            key: "host_immune_status",
-            val: "severe_neutropenia_hsct",
-            label: "Neutropenia / HSCT",
-            re: /\b(?:neutropenia|neutropenic[oa]|trasplante\s+de\s+medula|hsct|leucemia\s+aguda|quimioterapia\s+intensiva)\b/i
-        },
-        {
-            key: "host_immune_status",
-            val: "non_neutropenic_ic",
-            label: "Inmunocomprometido",
-            re: /\b(?:inmunocomprometid[oa]|inmunodeprimid[oa]|trasplantad[oa]\s+renal|corticoides\s+cronicos)\b/i
-        },
-        {
-            key: "host_immune_status",
-            val: "immunocompetent",
-            label: "Inmunocompetente",
-            re: /\b(?:inmunocompetente)\b/i
-        }
-    ];
-    for (const mc of modChecks){
+    for (const mc of MODIFIER_CHECKS){
         const mm = mc.re.exec(norm);
-        if (mm && !isSpanNegated(norm, mm.index, mm.index + mm[0].length)) {
-            if (!(mc.key in patientModifiers)) {
+        if (mm) {
+            const verdict = evaluateSpanContext(getClauseCtxForPos(mm.index), mm.index, mm.index + mm[0].length);
+            if (verdict === "asserted" && !(mc.key in patientModifiers)) {
                 patientModifiers[mc.key] = mc.val;
-                matches.push({
-                    kind: "modifier",
-                    id: mc.key,
-                    label_es: mc.label,
-                    value: mc.val,
-                    matched_text: text.slice(mm.index, mm.index + mm[0].length),
-                    start: mm.index,
-                    end: mm.index + mm[0].length
+                pushMatch("modifier", mc.key, mc.label, mc.val, mm.index, mm.index + mm[0].length);
+            }
+        }
+    }
+    if (hasDigits) {
+        const testedUids = new Set();
+        const candidateNumTests = [];
+        for(let di = 0; di < digitTokenIndices.length; di++){
+            const dTokIdx = digitTokenIndices[di];
+            const dClause = tokens[dTokIdx].clauseIdx;
+            const lookStart = Math.max(0, dTokIdx - 8);
+            for(let k = lookStart; k <= dTokIdx; k++){
+                const tok = tokens[k];
+                if (tok.clauseIdx !== dClause) continue;
+                const hits = narIndex._numTestsByAnchor.get(tok.text);
+                if (hits) {
+                    for(let h = 0; h < hits.length; h++){
+                        const nt = hits[h];
+                        if (!testedUids.has(nt.uid)) {
+                            testedUids.add(nt.uid);
+                            candidateNumTests.push(nt);
+                        }
+                    }
+                }
+            }
+        }
+        for(let u = 0; u < narIndex._unanchoredNumTests.length; u++){
+            candidateNumTests.push(narIndex._unanchoredNumTests[u]);
+        }
+        candidateNumTests.sort((a, b)=>a.uid - b.uid);
+        for(let i = 0; i < candidateNumTests.length; i++){
+            const nt = candidateNumTests[i];
+            if (!catById.has(nt.testId) || nt.testId in conceptTests) continue;
+            const nm = nt.re.exec(norm);
+            if (nm) {
+                const val = parseLocaleFloat(nm[1]);
+                if (Number.isFinite(val) && val >= nt.min && val <= nt.max) {
+                    conceptTests[nt.testId] = val;
+                    markSpan(nm.index, nm.index + nm[0].length);
+                    pushMatch("test", nt.testId, `${nt.labelPrefix}: ${val}${nt.unit}`, val, nm.index, nm.index + nm[0].length);
+                }
+            }
+        }
+        const lvefM = LVEF_RE.exec(norm);
+        if (lvefM) {
+            const ef = Number(lvefM[1]);
+            if (ef >= 10 && ef <= 40 && catById.has("transthoracic_echocardiogram")) {
+                conceptTests.transthoracic_echocardiogram = "positive";
+                markSpan(lvefM.index, lvefM.index + lvefM[0].length);
+                pushMatch("test", "transthoracic_echocardiogram", `Ecocardiograma: FEVI ${ef}% (≤40%)`, "positive", lvefM.index, lvefM.index + lvefM[0].length);
+            } else if (ef >= 50 && ef <= 85 && catById.has("transthoracic_echocardiogram_hfpef")) {
+                conceptTests.transthoracic_echocardiogram_hfpef = "positive";
+                markSpan(lvefM.index, lvefM.index + lvefM[0].length);
+                pushMatch("test", "transthoracic_echocardiogram_hfpef", `Ecocardiograma: FEVI ${ef}% (≥50%)`, "positive", lvefM.index, lvefM.index + lvefM[0].length);
+            }
+        }
+        const phM = ABG_PH_RE.exec(norm);
+        const paco2M = ABG_PACO2_RE.exec(norm);
+        if (phM && paco2M && catById.has("abg_hypercapnia_respiratory_acidosis")) {
+            const ph = parseLocaleFloat(phM[1]);
+            const pco2 = Number(paco2M[1]);
+            const sMin = Math.min(phM.index, paco2M.index);
+            const eMax = Math.max(phM.index + phM[0].length, paco2M.index + paco2M[0].length);
+            if (ph <= 7.35 && pco2 >= 45) {
+                conceptTests.abg_hypercapnia_respiratory_acidosis = "acute_respiratory_acidosis_ph_le_7_35";
+                pushMatch("test", "abg_hypercapnia_respiratory_acidosis", `EAG: Acidosis hipercápnica (pH ${ph}, PaCO2 ${pco2})`, "acute_respiratory_acidosis_ph_le_7_35", sMin, eMax, {
+                    matchedOverride: `${phM[0]} / ${paco2M[0]}`
+                });
+            } else if (ph > 7.35 && pco2 > 45) {
+                conceptTests.abg_hypercapnia_respiratory_acidosis = "compensated_hypercapnia_gt_45";
+                pushMatch("test", "abg_hypercapnia_respiratory_acidosis", `EAG: Hipercapnia compensada (pH ${ph}, PaCO2 ${pco2})`, "compensated_hypercapnia_gt_45", sMin, eMax, {
+                    matchedOverride: `${phM[0]} / ${paco2M[0]}`
                 });
             }
         }
     }
-    const numTestExtractors = [
-        {
-            testId: "nt_probnp",
-            labelPrefix: "NT-proBNP",
-            unit: " pg/mL",
-            re: /\b(?:nt[\s-]?pro[\s-]?bnp|probnp)\s*(?:de|:|=|en)?\s*(\d+(?:[.,]\d+)?)\b/i,
-            min: 1,
-            max: 100000
-        },
-        {
-            testId: "serum_lactate_mmol",
-            labelPrefix: "Lactato",
-            unit: " mmol/L",
-            re: /\b(?:lactato|acido\s+lactico)\s*(?:de|:|=|en)?\s*(\d+(?:[.,]\d+)?)\b/i,
-            min: 0.2,
-            max: 35
-        },
-        {
-            testId: "ddimer_age_adjusted",
-            labelPrefix: "Dímero-D",
-            unit: " ng/mL",
-            re: /\b(?:dimero[\s-]?d|d[\s-]?dimer)\s*(?:de|:|=|en)?\s*(\d+(?:[.,]\d+)?)\b/i,
-            min: 10,
-            max: 50000
-        },
-        {
-            testId: "phq9_screen",
-            labelPrefix: "PHQ-9",
-            unit: " pts",
-            re: /\bphq[\s-]?9\s*(?:de|:|=|en)?\s*(\d{1,2})\b/i,
-            min: 0,
-            max: 27
-        },
-        {
-            testId: "capillary_beta_hydroxybutyrate",
-            labelPrefix: "β-hidroxibutirato",
-            unit: " mmol/L",
-            re: /\b(?:beta[\s-]?hidroxibutirato|beta[\s-]?ohb|cetonemia)\s*(?:de|:|=|en)?\s*(\d+(?:[.,]\d+)?)\b/i,
-            min: 0,
-            max: 20
-        },
-        {
-            testId: "crp_or_procalcitonin",
-            labelPrefix: "PCR",
-            unit: " mg/L",
-            re: /\b(?:pcr|proteina\s+c\s+reactiva)\s*(?:de|:|=|en)?\s*(\d+(?:[.,]\d+)?)\b/i,
-            min: 0,
-            max: 1000
-        }
-    ];
-    for (const nt of [
-        ...numTestExtractors,
-        ...lexicon.dynamicNumTests
-    ]){
-        if (!catById.has(nt.testId) || nt.testId in conceptTests) continue;
-        const nm = nt.re.exec(norm);
-        if (nm) {
-            const val = parseLocaleFloat(nm[1]);
-            if (Number.isFinite(val) && val >= nt.min && val <= nt.max) {
-                conceptTests[nt.testId] = val;
-                markSpan(nm.index, nm.index + nm[0].length);
-                matches.push({
-                    kind: "test",
-                    id: nt.testId,
-                    label_es: `${nt.labelPrefix}: ${val}${nt.unit}`,
-                    value: val,
-                    matched_text: text.slice(nm.index, nm.index + nm[0].length),
-                    start: nm.index,
-                    end: nm.index + nm[0].length
-                });
-            }
-        }
-    }
-    const qualTestRules = [
-        {
-            testId: "ecg_12lead_ischemic_st_t",
-            value: "st_elevation_or_new_lbbb",
-            label: "ECG: Supradesnivel ST / BRIHH nuevo",
-            re: /\b(?:supradesnivel\s+(?:del\s+)?st|elevacion\s+(?:del\s+)?st|iamcest|scacest)\b/i
-        },
-        {
-            testId: "ecg_12lead_ischemic_st_t",
-            value: "st_depression_or_t_inversion",
-            label: "ECG: Infradesnivel ST / T invertida",
-            re: /\b(?:infradesnivel\s+(?:del\s+)?st|depresion\s+(?:del\s+)?st|inversion\s+(?:de\s+)?(?:onda\s+)?t)\b/i
-        },
-        {
-            testId: "ct_head_noncontrast_ich",
-            value: "positive",
-            label: "TC craneal: Hemorragia parenquimatosa",
-            re: /\b(?:tc\s+(?:muestra|con)\s+(?:hemorragia|hematoma|sangrado)|hematoma\s+intraparenquimatoso|hemorragia\s+intraparenquimatosa|sangrado\s+intraparenquimatoso)\b/i,
-            alsoSet: [
-                [
-                    "ct_head_noncontrast_stroke",
-                    "intracerebral_hemorrhage_detected"
-                ]
-            ]
-        },
-        {
-            testId: "ct_head_noncontrast_stroke",
-            value: "hyperdense_mca_or_early_ischemia",
-            label: "TC craneal: Sin sangrado + signo ACM hiperdensa",
-            re: /\b(?:acm\s+hiperdensa|arteria\s+cerebral\s+media\s+hiperdensa)\b/i,
-            alsoSet: [
-                [
-                    "ct_head_noncontrast_ich",
-                    "negative"
-                ]
-            ]
-        },
-        {
-            testId: "ct_head_noncontrast_stroke",
-            value: "normal_early_or_hypodense_no_bleed",
-            label: "TC craneal: Sin hemorragia aguda",
-            re: /\b(?:tc\s+(?:craneal\s+|cerebral\s+)?sin\s+(?:hemorragia|sangrado|sangre)|tac\s+sin\s+(?:hemorragia|sangrado|sangre)|descarta\s+hemorragia\s+en\s+tc)\b/i,
-            alsoSet: [
-                [
-                    "ct_head_noncontrast_ich",
-                    "negative"
-                ]
-            ]
-        },
-        {
-            testId: "lung_ultrasound_b_lines",
-            value: "positive",
-            label: "Eco pulmonar: Líneas B bilaterales",
-            re: /\b(?:lineas\s+b\s+bilaterales|patron\s+intersticial\s+bilateral)\b/i,
-            alsoSet: [
-                [
-                    "lung_ultrasound_b_lines_hfpef",
-                    "positive"
-                ]
-            ]
-        },
-        {
-            testId: "lung_ultrasound_consolidation",
-            value: "positive",
-            label: "Eco pulmonar: Consolidación",
-            re: /\b(?:consolidacion\s+en\s+eco|hepatizacion\s+pulmonar|broncograma\s+aereo\s+dinamico)\b/i
-        },
-        {
-            testId: "chest_xray_pa_lat",
-            value: "positive",
-            label: "Rx tórax: Consolidación / infiltrado",
-            re: /\b(?:rx\s+(?:de\s+)?torax\s+con\s+(?:infiltrado|consolidacion)|infiltrado\s+alveolar|consolidacion\s+lobar)\b/i
-        },
-        {
-            testId: "mdq_bipolar_screen",
-            value: "positive_ge_7_concurrent_impairment",
-            label: "MDQ bipolar positivo",
-            re: /\b(?:mdq\s+positivo|tamizaje\s+bipolar\s+positivo)\b/i
-        },
-        {
-            testId: "ctpa_pulmonary_angiography",
-            value: "positive",
-            label: "Angio-TC pulmonar: Positiva para TEP",
-            re: /\b(?:angio[\s-]?tc\s+(?:pulmonar\s+)?positiva|defecto\s+de\s+relleno\s+en\s+arteria\s+pulmonar)\b/i
-        }
-    ];
-    for (const qt of [
-        ...qualTestRules,
-        ...lexicon.dynamicQualTests
-    ]){
+    for(let i = 0; i < BUILTIN_QUAL_TEST_REGEXES.length; i++){
+        const qt = BUILTIN_QUAL_TEST_REGEXES[i];
         if (!catById.has(qt.testId) || qt.testId in conceptTests) continue;
         const qm = qt.re.exec(norm);
         if (qm) {
@@ -1601,103 +3052,246 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
                 if (catById.has(k) && !(k in conceptTests)) conceptTests[k] = v;
             }
             markSpan(qm.index, qm.index + qm[0].length);
-            matches.push({
-                kind: "test",
-                id: qt.testId,
-                label_es: qt.label,
-                value: qt.value,
-                matched_text: text.slice(qm.index, qm.index + qm[0].length),
-                start: qm.index,
-                end: qm.index + qm[0].length
-            });
+            pushMatch("test", qt.testId, qt.label, qt.value, qm.index, qm.index + qm[0].length);
         }
     }
-    const lvefRe = /\bfevi\s*(?:de|:|=|en)?\s*(\d{2})\s*%?/i;
-    const lvefM = lvefRe.exec(norm);
-    if (lvefM) {
-        const ef = Number(lvefM[1]);
-        if (ef >= 10 && ef <= 40 && catById.has("transthoracic_echocardiogram")) {
-            conceptTests.transthoracic_echocardiogram = "positive";
-            markSpan(lvefM.index, lvefM.index + lvefM[0].length);
-            matches.push({
-                kind: "test",
-                id: "transthoracic_echocardiogram",
-                label_es: `Ecocardiograma: FEVI ${ef}% (≤40%)`,
-                value: "positive",
-                matched_text: text.slice(lvefM.index, lvefM.index + lvefM[0].length),
-                start: lvefM.index,
-                end: lvefM.index + lvefM[0].length
-            });
-        } else if (ef >= 50 && ef <= 85 && catById.has("transthoracic_echocardiogram_hfpef")) {
-            conceptTests.transthoracic_echocardiogram_hfpef = "positive";
-            markSpan(lvefM.index, lvefM.index + lvefM[0].length);
-            matches.push({
-                kind: "test",
-                id: "transthoracic_echocardiogram_hfpef",
-                label_es: `Ecocardiograma: FEVI ${ef}% (≥50%)`,
-                value: "positive",
-                matched_text: text.slice(lvefM.index, lvefM.index + lvefM[0].length),
-                start: lvefM.index,
-                end: lvefM.index + lvefM[0].length
-            });
-        }
-    }
-    const phM = /\bph\s*(?:de|:|=)?\s*(6\.\d{1,2}|7\.\d{1,2})\b/i.exec(norm);
-    const paco2M = /\bpaco2\s*(?:de|:|=)?\s*(\d{2,3})\b/i.exec(norm);
-    if (phM && paco2M && catById.has("abg_hypercapnia_respiratory_acidosis")) {
-        const ph = parseLocaleFloat(phM[1]);
-        const pco2 = Number(paco2M[1]);
-        if (ph <= 7.35 && pco2 >= 45) {
-            conceptTests.abg_hypercapnia_respiratory_acidosis = "acute_respiratory_acidosis_ph_le_7_35";
-            matches.push({
-                kind: "test",
-                id: "abg_hypercapnia_respiratory_acidosis",
-                label_es: `EAG: Acidosis hipercápnica (pH ${ph}, PaCO2 ${pco2})`,
-                value: "acute_respiratory_acidosis_ph_le_7_35",
-                matched_text: `${phM[0]} / ${paco2M[0]}`,
-                start: Math.min(phM.index, paco2M.index),
-                end: Math.max(phM.index + phM[0].length, paco2M.index + paco2M[0].length)
-            });
-        } else if (ph > 7.35 && pco2 > 45) {
-            conceptTests.abg_hypercapnia_respiratory_acidosis = "compensated_hypercapnia_gt_45";
-            matches.push({
-                kind: "test",
-                id: "abg_hypercapnia_respiratory_acidosis",
-                label_es: `EAG: Hipercapnia compensada (pH ${ph}, PaCO2 ${pco2})`,
-                value: "compensated_hypercapnia_gt_45",
-                matched_text: `${phM[0]} / ${paco2M[0]}`,
-                start: Math.min(phM.index, paco2M.index),
-                end: Math.max(phM.index + phM[0].length, paco2M.index + paco2M[0].length)
-            });
-        }
-    }
-    const candidates = [];
-    for (const rule of lexicon.findingRules){
-        if (!catById.has(rule.conceptId)) continue;
-        for (const pNorm of rule.phrases){
-            if (!pNorm) continue;
-            let pos = 0;
-            while((pos = norm.indexOf(pNorm, pos)) !== -1){
-                const s = pos;
-                const e = s + pNorm.length;
-                pos = s + 1;
-                if (isWordChar(norm[s - 1]) || isWordChar(norm[e])) continue;
-                if (overlaps(s, e)) continue;
-                let polarity = rule.intrinsicPolarity ?? "present";
-                if (rule.allowNegation !== false && isSpanNegated(norm, s, e)) {
-                    polarity = polarity === "present" ? "absent" : "present";
+    const findingCandidates = [];
+    const qualCandidates = [];
+    const drugCandidates = [];
+    const trieRoot = narIndex._phraseTrie;
+    const maxSteps = narIndex._maxPhraseTokens;
+    const W = tokens.length;
+    for(let i = 0; i < W; i++){
+        const startTok = tokens[i];
+        const startClause = startTok.clauseIdx;
+        let exactNode = trieRoot;
+        let stemNode = enableStemFallback ? trieRoot : undefined;
+        for(let step = 0; step < maxSteps && i + step < W; step++){
+            const tok = tokens[i + step];
+            if (tok.clauseIdx !== startClause) break;
+            if (exactNode) {
+                exactNode = exactNode.exact?.get(tok.text);
+                if (exactNode?.payloads) {
+                    const s = startTok.start;
+                    const e = tok.end;
+                    for(let p = 0; p < exactNode.payloads.length; p++){
+                        const pl = exactNode.payloads[p];
+                        if (pl.kind === "finding") {
+                            findingCandidates.push({
+                                conceptId: pl.id,
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: pl.matchTier,
+                                ruleOrder: pl.ruleOrder,
+                                intrinsicPolarity: pl.intrinsicPolarity,
+                                allowNegation: pl.allowNegation
+                            });
+                        } else if (pl.kind === "qual_test") {
+                            qualCandidates.push({
+                                testId: pl.id,
+                                value: pl.value,
+                                labelEs: pl.labelEs,
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: pl.matchTier
+                            });
+                        } else if (pl.kind === "drug") {
+                            drugCandidates.push({
+                                drugId: pl.id,
+                                labelEs: pl.labelEs,
+                                start: s,
+                                end: e,
+                                length: e - s
+                            });
+                        }
+                    }
                 }
-                candidates.push({
-                    conceptId: rule.conceptId,
-                    start: s,
-                    end: e,
-                    length: e - s,
-                    polarity
-                });
+            }
+            if (stemNode) {
+                stemNode = stemNode.stem?.get(tok.stem);
+                if (stemNode?.payloads) {
+                    const s = startTok.start;
+                    const e = tok.end;
+                    for(let p = 0; p < stemNode.payloads.length; p++){
+                        const pl = stemNode.payloads[p];
+                        if (pl.kind === "finding") {
+                            findingCandidates.push({
+                                conceptId: pl.id,
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: 1,
+                                ruleOrder: pl.ruleOrder,
+                                intrinsicPolarity: pl.intrinsicPolarity,
+                                allowNegation: pl.allowNegation
+                            });
+                        } else if (pl.kind === "qual_test") {
+                            qualCandidates.push({
+                                testId: pl.id,
+                                value: pl.value,
+                                labelEs: pl.labelEs,
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: 1
+                            });
+                        }
+                    }
+                }
+            }
+            if (!exactNode && !stemNode) break;
+        }
+    }
+    qualCandidates.sort((a, b)=>b.length - a.length || b.matchTier - a.matchTier || a.start - b.start || cmpStr(a.testId, b.testId));
+    for(let i = 0; i < qualCandidates.length; i++){
+        const qc = qualCandidates[i];
+        if (!catById.has(qc.testId) || qc.testId in conceptTests) continue;
+        if (overlaps(qc.start, qc.end)) continue;
+        const verdict = evaluateSpanContext(getClauseCtxForPos(qc.start), qc.start, qc.end);
+        if (verdict === "hypothetical" || verdict === "family") continue;
+        conceptTests[qc.testId] = qc.value;
+        markSpan(qc.start, qc.end);
+        pushMatch("test", qc.testId, qc.labelEs, qc.value, qc.start, qc.end);
+    }
+    if (enableCompositional) {
+        const narrativeHasDyspnea = tokens.some((t)=>G_DYSPNEA.has(t.stem));
+        for(let ci = 0; ci < clauses.length; ci++){
+            const cl = clauses[ci];
+            const tStart = cl.tokenStart;
+            const tEnd = cl.tokenEnd;
+            const edemaIdx = [];
+            const lowerLimbIdx = [];
+            const bilatIdx = [];
+            const unilatIdx = [];
+            const coughIdx = [];
+            const sputumIdx = [];
+            const limitIdx = [];
+            const gaitIdx = [];
+            const worsenIdx = [];
+            const suddenIdx = [];
+            for(let ti = tStart; ti < tEnd; ti++){
+                const tok = tokens[ti];
+                const st = tok.stem;
+                if (G_EDEMA.has(st)) edemaIdx.push(ti);
+                if (G_LOWER_LIMB.has(st)) lowerLimbIdx.push(ti);
+                if (st === "miembros" && ti + 1 < tEnd && tokens[ti + 1].stem === "inferior") lowerLimbIdx.push(ti);
+                if (G_BILATERAL.has(st)) bilatIdx.push(ti);
+                if (G_UNILATERAL.has(st)) unilatIdx.push(ti);
+                if (G_COUGH.has(st)) coughIdx.push(ti);
+                if (G_SPUTUM.has(st)) sputumIdx.push(ti);
+                if (G_LIMITATION.has(st)) limitIdx.push(ti);
+                if (G_GAIT.has(st)) gaitIdx.push(ti);
+                if (G_WORSENING.has(st)) worsenIdx.push(ti);
+                if (G_SUDDEN.has(st)) suddenIdx.push(ti);
+            }
+            for (const ei of edemaIdx){
+                let bestLimb = -1;
+                let bestDist = 7;
+                for (const li of lowerLimbIdx){
+                    const d = Math.abs(li - ei);
+                    if (d <= 6 && d < bestDist) {
+                        bestDist = d;
+                        bestLimb = li;
+                    }
+                }
+                if (bestLimb !== -1) {
+                    const wMin = Math.min(ei, bestLimb);
+                    const wMax = Math.max(ei, bestLimb);
+                    const hasBilat = bilatIdx.some((bi)=>bi >= wMin - 3 && bi <= wMax + 3);
+                    const hasUnilat = unilatIdx.some((ui)=>ui >= wMin - 3 && ui <= wMax + 3);
+                    const isPluralRaw = G_PLURAL_LOWER_LIMB_RAW.has(tokens[bestLimb].text);
+                    const spanStart = tokens[wMin].start;
+                    const spanEnd = tokens[wMax].end;
+                    if (hasUnilat && !hasBilat && catById.has("concept_unilateral_leg_swelling")) {
+                        findingCandidates.push({
+                            conceptId: "concept_unilateral_leg_swelling",
+                            start: spanStart,
+                            end: spanEnd,
+                            length: spanEnd - spanStart,
+                            matchTier: 0,
+                            ruleOrder: 900001,
+                            intrinsicPolarity: "present",
+                            allowNegation: true
+                        });
+                    } else if ((hasBilat || isPluralRaw) && catById.has("concept_bilateral_peripheral_edema")) {
+                        findingCandidates.push({
+                            conceptId: "concept_bilateral_peripheral_edema",
+                            start: spanStart,
+                            end: spanEnd,
+                            length: spanEnd - spanStart,
+                            matchTier: 0,
+                            ruleOrder: 900002,
+                            intrinsicPolarity: "present",
+                            allowNegation: true
+                        });
+                    }
+                }
+            }
+            if (catById.has("concept_productive_cough")) {
+                for (const ci2 of coughIdx){
+                    for (const si of sputumIdx){
+                        if (Math.abs(si - ci2) <= 4) {
+                            const s = tokens[Math.min(ci2, si)].start;
+                            const e = tokens[Math.max(ci2, si)].end;
+                            findingCandidates.push({
+                                conceptId: "concept_productive_cough",
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: 0,
+                                ruleOrder: 900003,
+                                intrinsicPolarity: "present",
+                                allowNegation: true
+                            });
+                        }
+                    }
+                }
+            }
+            if (catById.has("concept_gait_mobility_limitation")) {
+                for (const lmi of limitIdx){
+                    for (const gi of gaitIdx){
+                        if (Math.abs(gi - lmi) <= 5) {
+                            const s = tokens[Math.min(lmi, gi)].start;
+                            const e = tokens[Math.max(lmi, gi)].end;
+                            findingCandidates.push({
+                                conceptId: "concept_gait_mobility_limitation",
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: 0,
+                                ruleOrder: 900004,
+                                intrinsicPolarity: "present",
+                                allowNegation: true
+                            });
+                        }
+                    }
+                }
+            }
+            if (narrativeHasDyspnea && catById.has("concept_acute_worsening_dyspnea")) {
+                for (const wi of worsenIdx){
+                    for (const sui of suddenIdx){
+                        if (Math.abs(sui - wi) <= 4) {
+                            const s = tokens[Math.min(wi, sui)].start;
+                            const e = tokens[Math.max(wi, sui)].end;
+                            findingCandidates.push({
+                                conceptId: "concept_acute_worsening_dyspnea",
+                                start: s,
+                                end: e,
+                                length: e - s,
+                                matchTier: 0,
+                                ruleOrder: 900005,
+                                intrinsicPolarity: "present",
+                                allowNegation: true
+                            });
+                        }
+                    }
+                }
             }
         }
     }
-    candidates.sort((a, b)=>b.length - a.length || a.start - b.start);
+    findingCandidates.sort((a, b)=>b.length - a.length || b.matchTier - a.matchTier || a.start - b.start || a.ruleOrder - b.ruleOrder || cmpStr(a.conceptId, b.conceptId));
     const vitalLockedConcept = new Set();
     if (bedsideVitals.temp_c !== undefined) {
         vitalLockedConcept.add("concept_fever");
@@ -1708,53 +3302,50 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
     if (bedsideVitals.hr_bpm !== undefined) vitalLockedConcept.add("concept_tachycardia");
     if (bedsideVitals.sbp_mmhg !== undefined) vitalLockedConcept.add("concept_hypotension");
     if (bedsideVitals.capillary_glucose_mg_dl !== undefined) vitalLockedConcept.add("concept_hyperglycemia_ge_200");
-    for (const c of candidates){
-        if (overlaps(c.start, c.end)) continue;
+    for(let i = 0; i < findingCandidates.length; i++){
+        const c = findingCandidates[i];
+        if (!catById.has(c.conceptId)) continue;
         if (vitalLockedConcept.has(c.conceptId)) continue;
         if (c.conceptId in conceptFindings) continue;
+        if (overlaps(c.start, c.end)) continue;
+        const verdict = evaluateSpanContext(getClauseCtxForPos(c.start), c.start, c.end, c.conceptId);
+        if (verdict === "hypothetical" || verdict === "family" || verdict === "remote_past") {
+            markSpan(c.start, c.end);
+            continue;
+        }
+        let polarity = c.intrinsicPolarity;
+        if (c.allowNegation && verdict === "negated") {
+            polarity = polarity === "present" ? "absent" : "present";
+        }
         markSpan(c.start, c.end);
-        conceptFindings[c.conceptId] = c.polarity;
+        conceptFindings[c.conceptId] = polarity;
         const catEntry = catById.get(c.conceptId);
-        matches.push({
-            kind: "finding",
-            id: c.conceptId,
-            label_es: catEntry?.label_es ?? c.conceptId,
-            value: c.polarity,
-            polarity: c.polarity === "absent" ? "absent" : "present",
-            matched_text: text.slice(c.start, c.end),
-            start: c.start,
-            end: c.end
+        pushMatch("finding", c.conceptId, catEntry?.label_es ?? c.conceptId, polarity, c.start, c.end, {
+            polarity: polarity === "absent" ? "absent" : "present",
+            granularity: narIndex._coarseConceptIds.has(c.conceptId) ? "coarse_symptom" : "atomic"
         });
     }
     const seenDrugs = new Set();
-    for (const entry of DRUG_LEXICON){
-        for (const term of entry.terms){
-            const re = new RegExp(escapeRegex(term), "g");
-            let dm;
-            while((dm = re.exec(norm)) !== null){
-                const s = dm.index;
-                const e = s + dm[0].length;
-                if (isWordChar(norm[s - 1]) || isWordChar(norm[e])) continue;
-                if (isSpanNegated(norm, s, e)) continue;
-                if (seenDrugs.has(entry.drugId)) continue;
-                seenDrugs.add(entry.drugId);
-                baselineDrugIds.push(entry.drugId);
-                matches.push({
-                    kind: "drug",
-                    id: entry.drugId,
-                    label_es: `Rx basal: ${entry.nameEs}`,
-                    value: entry.drugId,
-                    matched_text: text.slice(s, e),
-                    start: s,
-                    end: e
-                });
-                break;
-            }
-            if (seenDrugs.has(entry.drugId)) break;
-        }
+    drugCandidates.sort((a, b)=>b.length - a.length || a.start - b.start || cmpStr(a.drugId, b.drugId));
+    for(let i = 0; i < drugCandidates.length; i++){
+        const dc = drugCandidates[i];
+        if (seenDrugs.has(dc.drugId)) continue;
+        const verdict = evaluateSpanContext(getClauseCtxForPos(dc.start), dc.start, dc.end);
+        if (verdict !== "asserted") continue;
+        seenDrugs.add(dc.drugId);
+        baselineDrugIds.push(dc.drugId);
+        pushMatch("drug", dc.drugId, dc.labelEs, dc.drugId, dc.start, dc.end);
     }
     baselineDrugIds.sort();
-    matches.sort((a, b)=>a.start - b.start);
+    const validCcIds = new Set((cube.explorer_concepts?.chief_complaints ?? []).map((cc)=>cc.complaint_id));
+    const ccSet = new Set();
+    for (const [cid, state] of Object.entries(conceptFindings)){
+        if (state !== "present") continue;
+        const ccId = CONCEPT_TO_CC_HINT[cid];
+        if (ccId && validCcIds.has(ccId)) ccSet.add(ccId);
+    }
+    const suggestedChiefComplaintIds = Array.from(ccSet);
+    matches.sort((a, b)=>a.start - b.start || cmpStr(a.id, b.id));
     return {
         raw_text: text,
         concept_findings: conceptFindings,
@@ -1764,7 +3355,507 @@ export function parseClinicalNarrative(rawText, cube, compiledIndex) {
         patient_modifiers: patientModifiers,
         baseline_drug_ids: baselineDrugIds,
         onset_tempo: onsetTempo,
+        suggested_chief_complaint_ids: suggestedChiefComplaintIds,
         matches
+    };
+}
+const DL_MAX_LEN = 48;
+const DL_PREV2 = new Int32Array(DL_MAX_LEN + 1);
+const DL_PREV1 = new Int32Array(DL_MAX_LEN + 1);
+const DL_CURR = new Int32Array(DL_MAX_LEN + 1);
+function hasDangerousPolarityFlip(a, b) {
+    if (a.startsWith("hipo") && b.startsWith("hiper") || a.startsWith("hiper") && b.startsWith("hipo") || a.startsWith("bradi") && b.startsWith("taqui") || a.startsWith("taqui") && b.startsWith("bradi")) {
+        return true;
+    }
+    return false;
+}
+function boundedDamerauLevenshtein(a, b, maxDist) {
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+    if (la > DL_MAX_LEN || lb > DL_MAX_LEN) return maxDist + 1;
+    if (hasDangerousPolarityFlip(a, b)) return maxDist + 1;
+    for(let j = 0; j <= lb; j++)DL_PREV1[j] = j;
+    for(let i = 1; i <= la; i++){
+        DL_CURR[0] = i;
+        let rowMin = i;
+        const ca = a.charCodeAt(i - 1);
+        for(let j = 1; j <= lb; j++){
+            const cb = b.charCodeAt(j - 1);
+            const cost = ca === cb ? 0 : 1;
+            let val = DL_PREV1[j] + 1;
+            const ins = DL_CURR[j - 1] + 1;
+            if (ins < val) val = ins;
+            const sub = DL_PREV1[j - 1] + cost;
+            if (sub < val) val = sub;
+            if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === cb) {
+                const trans = DL_PREV2[j - 2] + 1;
+                if (trans < val) val = trans;
+            }
+            DL_CURR[j] = val;
+            if (val < rowMin) rowMin = val;
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+        for(let j = 0; j <= lb; j++){
+            DL_PREV2[j] = DL_PREV1[j];
+            DL_PREV1[j] = DL_CURR[j];
+        }
+    }
+    return DL_PREV1[lb];
+}
+function lowerBoundVocab(vocab, target) {
+    let lo = 0;
+    let hi = vocab.length;
+    while(lo < hi){
+        const mid = lo + hi >>> 1;
+        if (vocab[mid] < target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+const CURSOR_CLAUSE_DELIM_RE = /[.;:,\n!?]/;
+const ACTIVE_NEG_TAIL_RE = /(?:^|[\s,;:.])(?:sin(?:\s+antecedentes?\s+de|\s+evidencia\s+de)?|niega|negando|no\s+(?:presenta|refiere|tiene|muestra|hay)|ausencia\s+de|ni|no)\s*$/i;
+const ACTIVE_NEG_WITH_WORD_RE = /(?:^|[\s,;:.])(?:sin(?:\s+antecedentes?\s+de|\s+evidencia\s+de)?|niega|negando|no\s+(?:presenta|refiere|tiene|muestra|hay)|ausencia\s+de|ni|no)\s+[a-z0-9\u00c0-\u017f\s]{1,36}$/i;
+const SPANISH_STOPWORDS = new Set([
+    "de",
+    "del",
+    "la",
+    "el",
+    "los",
+    "las",
+    "en",
+    "con",
+    "por",
+    "para",
+    "y",
+    "e",
+    "o",
+    "u",
+    "un",
+    "una",
+    "al",
+    "se",
+    "su",
+    "que",
+    "quien",
+    "paciente"
+]);
+export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
+    const text = String(rawText ?? "");
+    const safeCursor = Math.max(0, Math.min(text.length, Number.isFinite(cursorPos) ? Math.floor(cursorPos) : text.length));
+    const maxResults = Math.max(1, Math.min(20, context?.maxResults ?? 8));
+    const includeProactive = context?.includeZeroQueryProactive !== false;
+    const idx = context?.narrativeIndex ?? compileNarrativeIndex(cube, {
+        compiledCubeIndex: context?.compiledIndex ?? null
+    });
+    let segStart = Math.max(0, safeCursor - 56);
+    for(let i = safeCursor - 1; i >= segStart; i--){
+        if (CURSOR_CLAUSE_DELIM_RE.test(text[i])) {
+            segStart = i + 1;
+            break;
+        }
+    }
+    const segRaw = text.slice(segStart, safeCursor);
+    const segNorm = normalizeNarrativeEs(segRaw);
+    const inNegationScope = ACTIVE_NEG_TAIL_RE.test(segNorm) || ACTIVE_NEG_WITH_WORD_RE.test(segNorm);
+    const wordSpans = [];
+    let p = 0;
+    while(p < segRaw.length){
+        const chNorm = normalizeNarrativeEs(segRaw[p]);
+        if (chNorm.length > 0 && isWordCharCode(chNorm.charCodeAt(0))) {
+            const ws = p;
+            p++;
+            while(p < segRaw.length){
+                const cn = normalizeNarrativeEs(segRaw[p]);
+                if (cn.length > 0 && isWordCharCode(cn.charCodeAt(0))) p++;
+                else break;
+            }
+            wordSpans.push({
+                rawStart: segStart + ws,
+                rawEnd: segStart + p,
+                normText: normalizeNarrativeEs(segRaw.slice(ws, p))
+            });
+        } else {
+            p++;
+        }
+    }
+    const trailingWhitespace = segRaw.length === 0 || /\s$/.test(segRaw);
+    const enbsMap = new Map();
+    for (const r of context?.recommendedFindings ?? []){
+        enbsMap.set(r.concept_id, Math.max(enbsMap.get(r.concept_id) ?? 0, r.joint_enbs_clu));
+    }
+    for (const r of context?.recommendedTests ?? []){
+        enbsMap.set(r.concept_id, Math.max(enbsMap.get(r.concept_id) ?? 0, r.joint_enbs_clu));
+    }
+    const enteredSet = context?.alreadyEnteredIds instanceof Set ? context.alreadyEnteredIds : new Set(context?.alreadyEnteredIds ?? []);
+    const isNegationCueOnly = wordSpans.length > 0 && trailingWhitespace && ACTIVE_NEG_TAIL_RE.test(segNorm);
+    if (wordSpans.length === 0 || trailingWhitespace && (isNegationCueOnly || segRaw.trim().length === 0)) {
+        if (!includeProactive || enbsMap.size === 0) {
+            return {
+                query: "",
+                replace_start: safeCursor,
+                replace_end: safeCursor,
+                in_negation_scope: inNegationScope,
+                suggestions: []
+            };
+        }
+        const proactive = [];
+        for (const [cid, enbs] of enbsMap.entries()){
+            if (enteredSet.has(cid)) continue;
+            const e = idx._entryByKindId.get(`finding:${cid}`) ?? idx._entryByKindId.get(`test:${cid}`);
+            if (!e) continue;
+            const score = 100 + Math.min(45, 18 * Math.log1p(Math.max(0, enbs))) + (e.is_red_flag ? 6 : 0);
+            proactive.push({
+                kind: e.kind,
+                id: e.id,
+                label_es: e.label_es,
+                insert_text_es: e.insert_text_es,
+                matched_alias: e.label_es,
+                match_kind: "proactive_enbs",
+                semiology_layer: e.semiology_layer,
+                domain: e.domain,
+                granularity: e.granularity,
+                is_red_flag: e.is_red_flag,
+                score: Math.round(score * 100) / 100,
+                joint_enbs_clu: Math.round(enbs * 100) / 100,
+                informs_active_hypotheses: true,
+                already_entered: false
+            });
+        }
+        proactive.sort((a, b)=>b.score - a.score || cmpStr(a.id, b.id));
+        return {
+            query: "",
+            replace_start: safeCursor,
+            replace_end: safeCursor,
+            in_negation_scope: inNegationScope,
+            suggestions: proactive.slice(0, maxResults)
+        };
+    }
+    const negCueWords = new Set([
+        "sin",
+        "niega",
+        "negando",
+        "no",
+        "ni",
+        "ausencia",
+        "presenta",
+        "refiere",
+        "tiene",
+        "con",
+        "y",
+        "e",
+        "o"
+    ]);
+    let activeSpans = wordSpans.slice(-3);
+    while(activeSpans.length > 1 && (negCueWords.has(activeSpans[0].normText) || SPANISH_STOPWORDS.has(activeSpans[0].normText))){
+        activeSpans = activeSpans.slice(1);
+    }
+    if (activeSpans.length === 1 && (negCueWords.has(activeSpans[0].normText) || activeSpans[0].normText.length < 2)) {
+        return {
+            query: "",
+            replace_start: safeCursor,
+            replace_end: safeCursor,
+            in_negation_scope: inNegationScope,
+            suggestions: []
+        };
+    }
+    const lastSpan = activeSpans[activeSpans.length - 1];
+    if (trailingWhitespace && activeSpans.length === 1 && lastSpan.normText.length < 3) {
+        return {
+            query: "",
+            replace_start: safeCursor,
+            replace_end: safeCursor,
+            in_negation_scope: inNegationScope,
+            suggestions: []
+        };
+    }
+    const queryTokens = activeSpans.map((w)=>w.normText);
+    const queryStr = queryTokens.join(" ");
+    let replaceStart = activeSpans[0].rawStart;
+    const replaceEnd = safeCursor;
+    idx._epochCounter = idx._epochCounter + 1 >>> 0;
+    if (idx._epochCounter === 0) {
+        idx._scratchEpoch.fill(0);
+        idx._epochCounter = 1;
+    }
+    const epoch = idx._epochCounter;
+    const touched = [];
+    const touchEntry = (entryId, addScore, matchKindCode, tokenBit)=>{
+        if (idx._scratchEpoch[entryId] !== epoch) {
+            idx._scratchEpoch[entryId] = epoch;
+            idx._scratchScore[entryId] = addScore;
+            idx._scratchMatchKind[entryId] = matchKindCode;
+            idx._scratchTokenMask[entryId] = tokenBit;
+            touched.push(entryId);
+        } else {
+            if (addScore > idx._scratchScore[entryId] && idx._scratchTokenMask[entryId] & tokenBit) {
+                idx._scratchScore[entryId] = addScore;
+            } else if (!(idx._scratchTokenMask[entryId] & tokenBit)) {
+                idx._scratchScore[entryId] += addScore;
+            }
+            if (matchKindCode < idx._scratchMatchKind[entryId]) {
+                idx._scratchMatchKind[entryId] = matchKindCode;
+            }
+            idx._scratchTokenMask[entryId] |= tokenBit;
+        }
+    };
+    const vocab = idx._sortedVocab;
+    const offsets = idx._postingOffsets;
+    const postings = idx._postingData;
+    const V = vocab.length;
+    const scorePrefixToken = (tok, tokIdx, maxVocabScan)=>{
+        const bit = 1 << tokIdx;
+        const startVi = lowerBoundVocab(vocab, tok);
+        let scanned = 0;
+        for(let vi = startVi; vi < V && scanned < maxVocabScan; vi++, scanned++){
+            const vw = vocab[vi];
+            if (!vw.startsWith(tok)) break;
+            const isExact = vw.length === tok.length;
+            const pStart = offsets[vi];
+            const pEnd = offsets[vi + 1];
+            for(let pi = pStart; pi < pEnd; pi++){
+                const packed = postings[pi];
+                const entryId = packed >>> 3;
+                const tier = packed & 7;
+                let pts = 0;
+                let mk = 2;
+                if (isExact) {
+                    pts = tier >= 3 ? 110 : 85;
+                    mk = 1;
+                } else {
+                    pts = tier >= 3 ? 78 : 62;
+                    mk = 2;
+                }
+                touchEntry(entryId, pts, mk, bit);
+            }
+        }
+    };
+    const qCount = queryTokens.length;
+    for(let ti = 0; ti < qCount; ti++){
+        scorePrefixToken(queryTokens[ti], ti, ti === qCount - 1 ? 64 : 24);
+    }
+    const lastBit = 1 << qCount - 1;
+    let effectiveQueryTokens = queryTokens;
+    let effectiveFullMask = (1 << qCount) - 1;
+    if (qCount > 1) {
+        let anyMultiMatch = false;
+        for(let i = 0; i < touched.length; i++){
+            const eid = touched[i];
+            if ((idx._scratchTokenMask[eid] & effectiveFullMask) === effectiveFullMask) {
+                anyMultiMatch = true;
+                break;
+            }
+        }
+        if (!anyMultiMatch) {
+            const lastTwoMask = qCount === 3 ? 1 << 1 | 1 << 2 : lastBit;
+            let anyLastTwo = false;
+            if (qCount === 3) {
+                for(let i = 0; i < touched.length; i++){
+                    if ((idx._scratchTokenMask[touched[i]] & lastTwoMask) === lastTwoMask) {
+                        anyLastTwo = true;
+                        break;
+                    }
+                }
+            }
+            if (qCount === 3 && anyLastTwo) {
+                replaceStart = activeSpans[1].rawStart;
+                effectiveQueryTokens = queryTokens.slice(1);
+                effectiveFullMask = lastTwoMask;
+            } else {
+                replaceStart = lastSpan.rawStart;
+                effectiveQueryTokens = [
+                    lastSpan.normText
+                ];
+                effectiveFullMask = lastBit;
+            }
+        }
+    }
+    const lastTok = lastSpan.normText;
+    let lastTokHits = 0;
+    for(let i = 0; i < touched.length; i++){
+        if (idx._scratchTokenMask[touched[i]] & lastBit) lastTokHits++;
+    }
+    if (lastTokHits < maxResults && lastTok.length >= 4) {
+        if (!idx._trigramToVocab) {
+            const triTmp = new Map();
+            for(let vi = 0; vi < V; vi++){
+                const word = vocab[vi];
+                if (word.length < 4) continue;
+                for(let j = 0; j <= word.length - 3; j++){
+                    const tri = word.slice(j, j + 3);
+                    let list = triTmp.get(tri);
+                    if (!list) {
+                        list = [
+                            vi
+                        ];
+                        triTmp.set(tri, list);
+                    } else if (list[list.length - 1] !== vi) {
+                        list.push(vi);
+                    }
+                }
+            }
+            const triMap = new Map();
+            for (const [tri, list] of triTmp.entries()){
+                triMap.set(tri, new Uint32Array(list));
+            }
+            idx._trigramToVocab = triMap;
+        }
+        const maxDist = lastTok.length >= 7 ? 2 : 1;
+        const vocabTriHits = new Map();
+        for(let j = 0; j <= lastTok.length - 3; j++){
+            const tri = lastTok.slice(j, j + 3);
+            const list = idx._trigramToVocab.get(tri);
+            if (!list) continue;
+            for(let k = 0; k < list.length; k++){
+                const vi = list[k];
+                vocabTriHits.set(vi, (vocabTriHits.get(vi) ?? 0) + 1);
+            }
+        }
+        const topVocab = Array.from(vocabTriHits.entries()).sort((a, b)=>b[1] - a[1] || a[0] - b[0]).slice(0, 18);
+        const first2 = lastTok.slice(0, 2);
+        const p2Start = lowerBoundVocab(vocab, first2);
+        const seenVi = new Set(topVocab.map(([vi])=>vi));
+        for(let vi = p2Start; vi < V && vocab[vi].startsWith(first2); vi++){
+            if (!seenVi.has(vi) && vocab[vi].length >= lastTok.length - 1 && vocab[vi].length <= lastTok.length + 6) {
+                topVocab.push([
+                    vi,
+                    1
+                ]);
+                seenVi.add(vi);
+                if (topVocab.length >= 48) break;
+            }
+        }
+        for(let ti = 0; ti < topVocab.length; ti++){
+            const vi = topVocab[ti][0];
+            const vw = vocab[vi];
+            let dist = boundedDamerauLevenshtein(lastTok, vw, maxDist);
+            if (dist > maxDist && vw.length > lastTok.length) {
+                const prefDist = boundedDamerauLevenshtein(lastTok, vw.slice(0, lastTok.length), 1);
+                if (prefDist <= 1) dist = prefDist;
+                else if (vw.length >= lastTok.length + 1) {
+                    const prefDistPlus = boundedDamerauLevenshtein(lastTok, vw.slice(0, lastTok.length + 1), 1);
+                    if (prefDistPlus <= 1) dist = prefDistPlus;
+                }
+            }
+            if (dist <= maxDist) {
+                const pts = dist === 1 ? 34 : 18;
+                const pStart = offsets[vi];
+                const pEnd = offsets[vi + 1];
+                for(let pi = pStart; pi < pEnd; pi++){
+                    const entryId = postings[pi] >>> 3;
+                    touchEntry(entryId, pts, 4, lastBit);
+                }
+            }
+        }
+    }
+    idx._diseaseEpochCounter = idx._diseaseEpochCounter + 1 >>> 0;
+    if (idx._diseaseEpochCounter === 0) {
+        idx._activeDiseaseEpoch.fill(0);
+        idx._ccDiseaseEpoch.fill(0);
+        idx._diseaseEpochCounter = 1;
+    }
+    const dEpoch = idx._diseaseEpochCounter;
+    const activeDiseaseIds = context?.activeDiseaseIds ?? [];
+    for(let i = 0; i < activeDiseaseIds.length; i++){
+        const di = idx._diseaseIdToIdx.get(activeDiseaseIds[i]);
+        if (di !== undefined) idx._activeDiseaseEpoch[di] = dEpoch;
+    }
+    const ccDiseaseIds = context?.chiefComplaintDiseaseIds ?? [];
+    for(let i = 0; i < ccDiseaseIds.length; i++){
+        const di = idx._diseaseIdToIdx.get(ccDiseaseIds[i]);
+        if (di !== undefined) idx._ccDiseaseEpoch[di] = dEpoch;
+    }
+    const curSettingBit = settingToBit(context?.setting);
+    const effQueryStr = effectiveQueryTokens.join(" ");
+    const effTokenCount = effectiveQueryTokens.length;
+    const scored = [];
+    for(let i = 0; i < touched.length; i++){
+        const eid = touched[i];
+        const mask = idx._scratchTokenMask[eid];
+        if (!(mask & lastBit)) continue;
+        const e = idx._entries[eid];
+        let score = idx._scratchScore[eid];
+        const mkCode = idx._scratchMatchKind[eid];
+        let matchedCount = 0;
+        for(let b = 0; b < qCount; b++){
+            if (effectiveFullMask & 1 << b && mask & 1 << b) matchedCount++;
+        }
+        if (effTokenCount > 1) {
+            score += 60 * (matchedCount / effTokenCount);
+        }
+        let matchedAlias = e.label_es;
+        let matchKind = mkCode === 1 ? "exact" : mkCode === 2 ? "prefix" : "fuzzy";
+        if (effTokenCount > 1 && matchedCount === effTokenCount && mkCode <= 2) {
+            matchKind = "multi_token";
+        }
+        if (e.normPrimary === effQueryStr) {
+            score += 120;
+            matchKind = "exact";
+        } else if (e.normPrimary.startsWith(effQueryStr)) {
+            score += 55;
+        } else {
+            for(let ai = 1; ai < e.aliasesNorm.length; ai++){
+                const an = e.aliasesNorm[ai];
+                if (an === effQueryStr) {
+                    score += 95;
+                    matchedAlias = e.aliasesRaw[ai];
+                    matchKind = "exact";
+                    break;
+                } else if (an.startsWith(effQueryStr)) {
+                    score += 38;
+                    matchedAlias = e.aliasesRaw[ai];
+                    break;
+                } else if (an.includes(lastTok)) {
+                    matchedAlias = e.aliasesRaw[ai];
+                }
+            }
+        }
+        const enbsVal = enbsMap.get(e.id);
+        if (enbsVal !== undefined && enbsVal > 0) {
+            score += Math.min(45, 18 * Math.log1p(enbsVal));
+        }
+        let informsActive = false;
+        let informsCc = false;
+        const targets = e.targetDiseaseIndices;
+        for(let ti = 0; ti < targets.length; ti++){
+            const dIdx = targets[ti];
+            if (idx._activeDiseaseEpoch[dIdx] === dEpoch) informsActive = true;
+            if (idx._ccDiseaseEpoch[dIdx] === dEpoch) informsCc = true;
+            if (informsActive && informsCc) break;
+        }
+        if (informsActive) score += 22;
+        if (informsCc) score += 10;
+        if (context?.setting) {
+            if (e.care_settings_mask & curSettingBit) score += 8;
+            else score -= 15;
+        }
+        if (e.is_red_flag) score += 6;
+        const alreadyEntered = enteredSet.has(e.id);
+        if (alreadyEntered) score -= 50;
+        scored.push({
+            kind: e.kind,
+            id: e.id,
+            label_es: e.label_es,
+            insert_text_es: e.insert_text_es,
+            matched_alias: matchedAlias,
+            match_kind: matchKind,
+            semiology_layer: e.semiology_layer,
+            domain: e.domain,
+            granularity: e.granularity,
+            is_red_flag: e.is_red_flag,
+            score: Math.round(score * 100) / 100,
+            joint_enbs_clu: enbsVal !== undefined ? Math.round(enbsVal * 100) / 100 : null,
+            informs_active_hypotheses: informsActive,
+            already_entered: alreadyEntered
+        });
+    }
+    scored.sort((a, b)=>b.score - a.score || cmpStr(a.id, b.id));
+    return {
+        query: effQueryStr,
+        replace_start: replaceStart,
+        replace_end: replaceEnd,
+        in_negation_scope: inNegationScope,
+        suggestions: scored.slice(0, maxResults)
     };
 }
 

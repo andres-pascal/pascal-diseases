@@ -9,6 +9,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { performance } from "node:perf_hooks";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +20,7 @@ import {
   buildEngineCoreFromCube,
   buildExplorerConceptCatalog,
   compileCubeIndex,
+  compileNarrativeIndex,
   compileTreatmentLineForPascalRx,
   createShardedCubeStore,
   deriveCriteriaPrefillForDisease,
@@ -36,6 +38,7 @@ import {
   queryCube,
   runHcclr,
   screenPascalRxHardGuardrails,
+  suggestClinicalTerms,
   validateCubeV2,
   validateDiseaseEntryV2,
 } from "../src/index.ts";
@@ -1513,7 +1516,7 @@ describe("@pascal-dx/core v2.5.0 — Offline Spanish Clinical Narrative Parser (
 
   it("Spanish NegEx handles pre-negation, coordinated 'ni', post-negation, and intrinsic negative words cleanly", () => {
     const p = parseClinicalNarrative(
-      "Paciente afebril, sin rigidez de nuca ni hemoptisis; ortopnea ausente. Niega dolor torácico pero presenta sibilancias espiratorias.",
+      "Paciente afebril, sin rigidez de nuca ni hemoptisis; ortopnea ausente. Niega dolor torácico opresivo pero presenta sibilancias espiratorias.",
       DEFAULT_CUBE_V2,
       IDX,
     );
@@ -3081,5 +3084,516 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     assert.ok((bySpec.get("neurologia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
     assert.ok((bySpec.get("nefro_urologia")?.p0_p1_coverage_pct ?? 0) >= 40.0);
     assert.ok((bySpec.get("gineco_obstetricia")?.p0_p1_coverage_pct ?? 0) >= 30.0);
+  });
+
+  // ---------------------------------------------------------------------------
+  // A101–A107: Clinical IntelliSense + Compositional Spanish NLP v3 + Coarse Subsumption + N=1,211 Scale Gate
+  // ---------------------------------------------------------------------------
+  it("A101: Real 80yo Clinician Vignette E2E — extracts all 7 entities, acute_on_chronic tempo, HFrEF/CAP>Frailty, CAP+HFrEF coex, Lung US+BNP & 0 Red/Blue/RF", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    const raw =
+      "paciente de 80 años de edad con disnea progresiva tos esputo y fiebre limitacion para la marcha quien refiere empeoramiento subito y edema en ambos pies";
+    const p = parseClinicalNarrative(raw, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+
+    assert.equal(p.demographics.age_years, 80);
+    assert.equal(p.onset_tempo, "acute_on_chronic");
+    assert.equal(p.concept_findings.concept_dyspnea_progressive, "present");
+    assert.equal(p.concept_findings.concept_productive_cough, "present");
+    assert.equal(p.concept_findings.concept_fever, "present");
+    assert.equal(p.concept_findings.concept_gait_mobility_limitation, "present");
+    assert.equal(p.concept_findings.concept_acute_worsening_dyspnea, "present");
+    assert.equal(p.concept_findings.concept_bilateral_peripheral_edema, "present");
+    assert.equal(p.concept_findings.concept_unilateral_leg_swelling, undefined);
+    assert.ok(p.suggested_chief_complaint_ids.includes("cc_dyspnea_respiratory"));
+    assert.ok(p.suggested_chief_complaint_ids.includes("cc_edema_congestion"));
+
+    const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: p.concept_findings,
+      conceptTests: p.concept_tests,
+      bedsideVitals: p.bedside_vitals,
+      demographics: p.demographics,
+      patientModifiers: p.patient_modifiers,
+      onsetTempo: p.onset_tempo ?? "unknown",
+      baselineDrugIds: p.baseline_drug_ids,
+      compiledIndex: ni.compiled_cube_index,
+    });
+    const byId = new Map(ex.active_hypotheses.map((h) => [h.disease_id, h]));
+    for (const did of [
+      "heart_failure_reduced_ef",
+      "heart_failure_preserved_ef",
+      "community_acquired_pneumonia",
+      "copd_acute_exacerbation",
+      "geriatric_falls_frailty",
+      "pulmonary_embolism",
+    ]) {
+      assert.ok(byId.has(did), `Expected ${did} active in 80yo differential`);
+    }
+    assert.ok(byId.get("heart_failure_reduced_ef")!.posterior_mid > byId.get("geriatric_falls_frailty")!.posterior_mid);
+    assert.ok(byId.get("community_acquired_pneumonia")!.posterior_mid > byId.get("geriatric_falls_frailty")!.posterior_mid);
+    assert.ok(
+      ex.coexistence_alerts.some(
+        (al) => al.diseases.includes("community_acquired_pneumonia") && al.diseases.includes("heart_failure_reduced_ef"),
+      ),
+      "Expected CAP + HFrEF coexistence alert",
+    );
+    const recTestIds = new Set(ex.recommended_pool_tests.map((t) => t.concept_id));
+    assert.ok(recTestIds.has("bundle_bedside_lung_ultrasound"));
+    assert.ok(recTestIds.has("nt_probnp"));
+
+    // Zero false Crimson Red, zero premature Blue, zero false Red Flags across all 218 diseases!
+    assert.deepEqual(
+      ex.active_hypotheses.filter((h) => h.decision === "EMPIRIC_TREAT_AND_TEST").map((h) => h.disease_id),
+      [],
+    );
+    assert.deepEqual(
+      ex.active_hypotheses.filter((h) => h.decision === "RULED_IN_TREAT").map((h) => h.disease_id),
+      [],
+    );
+    const totalRf = ex.active_hypotheses.reduce((acc, h) => acc + h.pascal_badge.active_red_flags.length, 0);
+    assert.equal(totalRf, 0);
+  });
+
+  it("A102: Outpatient & ER Anti-Alarm-Fatigue Guards + colloquial_synonyms_es Zero-Leakage (discoverable in IntelliSense, never auto-asserted)", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+
+    const runCase = (txt: string, setting: "outpatient" | "emergency") => {
+      const p = parseClinicalNarrative(txt, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+      const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, setting, {
+        conceptFindings: p.concept_findings,
+        conceptTests: p.concept_tests,
+        bedsideVitals: p.bedside_vitals,
+        demographics: p.demographics,
+        patientModifiers: p.patient_modifiers,
+        onsetTempo: p.onset_tempo ?? "unknown",
+        baselineDrugIds: p.baseline_drug_ids,
+        compiledIndex: ni.compiled_cube_index,
+      });
+      return { p, ex };
+    };
+
+    // 1. 34yo cough + fever (both outpatient and ER) -> 0 Red/Blue
+    for (const st of ["outpatient", "emergency"] as const) {
+      const { ex } = runCase("Paciente de 34 años con tos y fiebre hace 2 días", st);
+      assert.equal(ex.active_hypotheses.filter((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT").length, 0);
+    }
+
+    // 2. 65yo bilateral foot edema -> HF Amber (<40% outpatient), DVT & AKI NOT active, 0 Red/Blue
+    const edOp = runCase("Mujer de 65 años con edema en ambos pies", "outpatient");
+    const hfOp = edOp.ex.active_hypotheses.find((h) => h.disease_id === "heart_failure_reduced_ef");
+    assert.ok(hfOp && hfOp.posterior_mid < 0.40);
+    assert.equal(edOp.ex.active_hypotheses.some((h) => h.disease_id === "deep_vein_thrombosis"), false);
+    assert.equal(edOp.ex.active_hypotheses.some((h) => h.disease_id === "acute_kidney_injury"), false);
+    assert.equal(edOp.ex.active_hypotheses.filter((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT").length, 0);
+
+    // 3. 52yo bare "dolor torácico" -> cc_chest_pain + coarse concept, NOT substernal ACS, 0 Red/Blue
+    const cpEr = runCase("Varón de 52 años con dolor torácico", "emergency");
+    assert.equal(cpEr.p.concept_findings.concept_chest_pain_unspecified, "present");
+    assert.equal(cpEr.p.concept_findings.substernal_pressure_chest_pain, undefined);
+    assert.ok(cpEr.p.suggested_chief_complaint_ids.includes("cc_chest_pain"));
+    assert.equal(cpEr.ex.active_hypotheses.filter((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT").length, 0);
+
+    // 4. Bare "dolor lumbar" & "urticaria leve" -> 0 Pyelo / 0 Anaphylaxis Red
+    const lumb = runCase("Mujer de 40 años con dolor lumbar", "outpatient");
+    assert.equal(lumb.ex.active_hypotheses.some((h) => h.disease_id === "acute_pyelonephritis"), false);
+    const urt = runCase("Varón de 29 años con urticaria leve en brazos", "emergency");
+    assert.equal(urt.ex.active_hypotheses.some((h) => h.disease_id === "anaphylaxis_acute"), false);
+
+    // 5. colloquial_synonyms_es & bare disease names Zero-Leakage in parseClinicalNarrative vs discovery in suggestClinicalTerms!
+    const leak = parseClinicalNarrative(
+      "malaria, pericarditis, diseccion, neumotorax, urticaria, dolor lumbar, migrana, epilepsia",
+      DEFAULT_CUBE_V2,
+      { narrativeIndex: ni },
+    );
+    assert.deepEqual(leak.concept_findings, {});
+
+    // Yet IntelliSense STILL discovers them on clinician query without mutating state!
+    const sPeri = suggestClinicalTerms("pericard", 8, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.ok(sPeri.suggestions.some((s) => s.id === "pericardial_friction_rub"));
+    const sNeumo = suggestClinicalTerms("neumotor", 8, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.ok(sNeumo.suggestions.length >= 1);
+  });
+
+  it("A103: Exact Zero Double-Counting Invariant across ALL coarse->fine subsumption pairs (|p(coarse+fine)-p(fine)|<1e-12 & p_prior<p_coarse<=p_fine)", () => {
+    const idx = compileCubeIndex(DEFAULT_CUBE_V2);
+    const nativeToCid = new Map<string, string>();
+    for (const c of idx.catalog) {
+      if (c.kind !== "finding") continue;
+      for (const [tDid, tNid] of Object.entries(c.disease_targets)) {
+        nativeToCid.set(`${tDid}:${tNid}`, c.concept_id);
+      }
+    }
+    const shared = DEFAULT_CUBE_V2.explorer_concepts?.shared_concepts ?? [];
+    let pairsChecked = 0;
+
+    for (const sc of shared) {
+      const cet = sc.coarse_evidence_targets;
+      if (!cet) continue;
+      for (const [did, spec] of Object.entries(cet)) {
+        const dObj = DS[did];
+        const setting = "emergency" in dObj.pretest_priors_by_setting
+          ? "emergency"
+          : (Object.keys(dObj.pretest_priors_by_setting)[0] as "outpatient" | "emergency" | "ward" | "icu");
+        const findPosterior = (res: ReturnType<typeof evaluateExplorerPool>) => {
+          const all = [...res.active_hypotheses, ...res.ruled_out_hypotheses, ...res.background_hypotheses];
+          return all.find((h) => h.disease_id === did)!.posterior_mid;
+        };
+        const pPrior = findPosterior(evaluateExplorerPool(DEFAULT_CUBE_V2, setting, { compiledIndex: idx }));
+        const pCoarse = findPosterior(
+          evaluateExplorerPool(DEFAULT_CUBE_V2, setting, {
+            conceptFindings: { [sc.concept_id]: "present" },
+            compiledIndex: idx,
+          }),
+        );
+        for (const fineNativeId of spec.subsumed_by_native_findings) {
+          pairsChecked++;
+          const fineCid = nativeToCid.get(`${did}:${fineNativeId}`) ?? fineNativeId;
+          const pFine = findPosterior(
+            evaluateExplorerPool(DEFAULT_CUBE_V2, setting, {
+              conceptFindings: { [fineCid]: "present" },
+              compiledIndex: idx,
+            }),
+          );
+          const pBoth = findPosterior(
+            evaluateExplorerPool(DEFAULT_CUBE_V2, setting, {
+              conceptFindings: { [sc.concept_id]: "present", [fineCid]: "present" },
+              compiledIndex: idx,
+            }),
+          );
+          assert.ok(
+            Math.abs(pBoth - pFine) < 1e-12,
+            `Double-counting detected for ${sc.concept_id} + ${fineCid} on ${did}: pBoth=${pBoth} vs pFine=${pFine}`,
+          );
+          assert.ok(
+            pPrior < pCoarse && pCoarse <= pFine + 1e-12,
+            `Monotonicity failed for ${sc.concept_id} -> ${fineCid} on ${did}: prior=${pPrior}, coarse=${pCoarse}, fine=${pFine}`,
+          );
+        }
+      }
+    }
+    assert.ok(pairsChecked >= 20, `Expected >=20 coarse->fine pairs checked, got ${pairsChecked}`);
+  });
+
+  it("A104: Spanish ConText 4-Flag Scoping — intact 'sin tos con esputo', telegraphic 'no', pseudo-negation, comma-bleed, hypothetical, family & remote past", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+
+    // 1. Intact negation across "con" inside NP + coordinated "ni"
+    const p1 = parseClinicalNarrative("Sin tos con esputo ni fiebre.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(p1.concept_findings.concept_productive_cough, "absent");
+    assert.equal(p1.concept_findings.concept_fever, "absent");
+
+    // 2. Telegraphic Spanish "no <symptom>"
+    const p2 = parseClinicalNarrative("no fiebre, no disnea, no hemoptisis", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(p2.concept_findings.concept_fever, "absent");
+    assert.equal(p2.concept_findings.concept_dyspnea_progressive, "absent");
+    assert.equal(p2.concept_findings.concept_hemoptysis, "absent");
+
+    // 3. Pseudo-negation shield ("sin mejoria de la disnea" stays PRESENT!)
+    const p3 = parseClinicalNarrative("Sin mejoría de la disnea progresiva tras broncodilatador.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(p3.concept_findings.concept_dyspnea_progressive, "present");
+
+    // 4. Comma-bleed guard ("niega alergias, fiebre de 39" -> temp_c extracted, NOT negated!)
+    const p4 = parseClinicalNarrative("Niega alergias, fiebre de 39 °C y crepitantes en base derecha.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(p4.bedside_vitals.temp_c, 39);
+    assert.equal(p4.concept_findings.focal_crackles_or_consolidation, "present");
+
+    // 5. Hypothetical / rule-out + family history -> emit NOTHING (unknown, neither present nor absent)
+    const p5 = parseClinicalNarrative("A descartar TEP y disección aórtica; padre con angina de pecho.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.deepEqual(p5.concept_findings, {});
+
+    // 6. Remote past shields acute finding while preserving current reason for visit
+    const p6 = parseClinicalNarrative("Antecedente de pericarditis hace 5 años, consulta por tos leve.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(p6.concept_findings.pericardial_friction_rub, undefined);
+    assert.equal(p6.concept_findings.concept_cough_unspecified, "present");
+
+    // 7. "Sin disnea" does NOT multiply multiple child LR- terms inside HFrEF (modus_ponens_only!)
+    const exNoDysp = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_dyspnea_progressive: "absent" },
+      compiledIndex: ni.compiled_cube_index,
+    });
+    const hfRow = [...exNoDysp.active_hypotheses, ...exNoDysp.ruled_out_hypotheses, ...exNoDysp.background_hypotheses]
+      .find((h) => h.disease_id === "heart_failure_reduced_ef")!;
+    // Should apply at most 1 coarse lr_neg (NOT orthopnea + PND double-counted!)
+    assert.equal(hfRow.applied_evidence.length, 1);
+  });
+
+  it("A105: 10-Vignette Naturalistic Spanish Clinical Calibration Stress Suite (mild/coarse Amber vs true emergencies Red/STAT)", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    const evalText = (txt: string, setting: "outpatient" | "emergency") => {
+      const p = parseClinicalNarrative(txt, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+      const ex = evaluateExplorerPool(DEFAULT_CUBE_V2, setting, {
+        conceptFindings: p.concept_findings,
+        conceptTests: p.concept_tests,
+        bedsideVitals: p.bedside_vitals,
+        demographics: p.demographics,
+        patientModifiers: p.patient_modifiers,
+        onsetTempo: p.onset_tempo ?? "unknown",
+        baselineDrugIds: p.baseline_drug_ids,
+        compiledIndex: ni.compiled_cube_index,
+      });
+      return { p, ex };
+    };
+
+    // V1: 80yo multi-system ER -> HFrEF #1 Amber, 0 Red/Blue
+    const v1 = evalText("paciente de 80 años de edad con disnea progresiva tos esputo y fiebre limitacion para la marcha quien refiere empeoramiento subito y edema en ambos pies", "emergency");
+    assert.equal(v1.ex.active_hypotheses[0]?.disease_id, "heart_failure_reduced_ef");
+    assert.equal(v1.ex.active_hypotheses.some((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT"), false);
+
+    // V2: 34yo outpatient CAP -> CAP #1 Amber, 0 Red/Blue
+    const v2 = evalText("Paciente de 34 años con tos con flema y fiebre hace 3 días", "outpatient");
+    assert.equal(v2.ex.active_hypotheses[0]?.disease_id, "community_acquired_pneumonia");
+    assert.equal(v2.ex.active_hypotheses.some((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT"), false);
+
+    // V3: 68yo AECOPD ER -> AECOPD #1 Red (true emergency!)
+    const v3 = evalText("Varón de 68 años con EPOC conocido, aumento de disnea basal y flema verde, sibilancias, SpO2 87%, FR 28", "emergency");
+    assert.equal(v3.ex.active_hypotheses[0]?.disease_id, "copd_acute_exacerbation");
+    assert.equal(v3.ex.active_hypotheses[0]?.decision, "EMPIRIC_TREAT_AND_TEST");
+
+    // V4: 72yo ACS ER -> ACS #1 Red
+    const v4 = evalText("Varón de 72 años con dolor torácico opresivo irradiado a ambos brazos con sudoración fría", "emergency");
+    assert.equal(v4.ex.active_hypotheses[0]?.disease_id, "acute_coronary_syndrome");
+    assert.equal(v4.ex.active_hypotheses[0]?.decision, "EMPIRIC_TREAT_AND_TEST");
+
+    // V5: 61yo Aortic Dissection ER -> Dissection #1 Red
+    const v5 = evalText("Varón de 61 años con dolor torácico desgarrante súbito interescapular y asimetría de pulsos", "emergency");
+    assert.equal(v5.ex.active_hypotheses[0]?.disease_id, "acute_aortic_dissection");
+    assert.equal(v5.ex.active_hypotheses[0]?.decision, "EMPIRIC_TREAT_AND_TEST");
+
+    // V6: 58yo DVT + PE ER -> PE & DVT top 2, HF NOT triggered
+    const v6 = evalText("Mujer de 58 años con pierna izquierda hinchada tras cirugía de rodilla, hoy disnea súbita y FC 118", "emergency");
+    const v6Top2 = v6.ex.active_hypotheses.slice(0, 2).map((h) => h.disease_id);
+    assert.ok(v6Top2.includes("pulmonary_embolism") && v6Top2.includes("deep_vein_thrombosis"));
+    assert.equal(v6.p.concept_findings.concept_bilateral_peripheral_edema, undefined);
+
+    // V7: 79yo Sepsis shock ER -> Sepsis #1 Red (proves true emergencies NEVER blunted!)
+    const v7 = evalText("Varón de 79 años con fiebre 39.1, TA 82/50, confuso y piel moteada", "emergency");
+    assert.equal(v7.ex.active_hypotheses[0]?.disease_id, "sepsis_septic_shock");
+    assert.equal(v7.ex.active_hypotheses[0]?.decision, "EMPIRIC_TREAT_AND_TEST");
+
+    // V8: 45yo Pericarditis ER -> Pericarditis #1
+    const v8 = evalText("Varón de 45 años con dolor torácico que alivia al inclinarse hacia adelante y frote pericárdico", "emergency");
+    assert.equal(v8.ex.active_hypotheses[0]?.disease_id, "acute_pericarditis_tamponade");
+
+    // V9: 65yo Amlodipine foot edema outpatient -> HF damped (<30%), 0 DVT/AKI/Red/Blue
+    const v9 = evalText("Mujer de 65 años con edema en ambos pies hace 2 semanas, toma amlodipino, sin disnea ni ortopnea", "outpatient");
+    assert.ok(v9.p.baseline_drug_ids.includes("amlodipine"));
+    const v9Hf = v9.ex.active_hypotheses.find((h) => h.disease_id === "heart_failure_reduced_ef");
+    assert.ok(!v9Hf || v9Hf.posterior_mid < 0.30);
+    assert.equal(v9.ex.active_hypotheses.some((h) => h.disease_id === "deep_vein_thrombosis" || h.disease_id === "acute_kidney_injury"), false);
+    assert.equal(v9.ex.active_hypotheses.some((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT"), false);
+
+    // V10: 76yo remote pericarditis + rule-out pneumonia/PE -> 0 pericarditis, 0 PE, 0 Red/Blue
+    const v10 = evalText("Varón de 76 años con antecedente de pericarditis hace 3 años, tos seca, a descartar neumonía y TEP", "outpatient");
+    assert.equal(v10.ex.active_hypotheses.some((h) => h.disease_id === "acute_pericarditis_tamponade" || h.disease_id === "pulmonary_embolism"), false);
+    assert.equal(v10.ex.active_hypotheses.some((h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT"), false);
+  });
+
+  it("A106: iOS Safari Zero-Lookbehind Gate + NFD Dictation Span Parity + Negative Score + IPA Engine-Core Fix + Synthetic N=1,211 (<2 ms parse, <1 ms suggest)", () => {
+    const isCi = Boolean(process.env.CI);
+
+    // 1. Static zero-lookbehind gate across packages/core/src/ & apps/pascal-clinico/ + all 218 prefix_re
+    for (const dirRel of ["packages/core/src", "apps/pascal-clinico"]) {
+      const absDir = path.join(ROOT, dirRel);
+      for (const f of fs.readdirSync(absDir)) {
+        if (!/\.(ts|js)$/.test(f)) continue;
+        const raw = fs.readFileSync(path.join(absDir, f), "utf-8");
+        const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+        assert.equal(/\(\?<[=!]/.test(stripped), false, `ES2018 lookbehind found in ${dirRel}/${f}`);
+      }
+    }
+    for (const [did, d] of Object.entries(DS)) {
+      for (const t of d.hypothesis_validation_tests ?? []) {
+        for (const nr of t.narrative_numeric_prefixes ?? []) {
+          assert.equal(/\(\?<[=!]/.test(nr.prefix_re), false, `Lookbehind in ${did}:${t.id}`);
+          assert.doesNotThrow(() => new RegExp(nr.prefix_re, "i"));
+        }
+      }
+    }
+    const badLb = structuredClone(DS.community_acquired_pneumonia) as unknown as {
+      hypothesis_validation_tests: Array<{ narrative_numeric_prefixes?: unknown[] }>;
+    };
+    badLb.hypothesis_validation_tests[0].narrative_numeric_prefixes = [
+      { label_es: "Bad", unit: "", prefix_re: "(?<!no )test", min: 0, max: 10 },
+    ];
+    assert.ok(validateDiseaseEntryV2(badLb as unknown as DiseaseEntry, GMAP, PASCAL_RX_KB).some((e) => e.toLowerCase().includes("lookbehind")));
+
+    // 2. NFD-decomposed iOS dictation span exactness + negative score (-2)
+    const nfdInput = "Varo\u0301n con fiebre y disnea su\u0301bita; RegiSCAR -2.";
+    const pNfd = parseClinicalNarrative(nfdInput, DEFAULT_CUBE_V2);
+    assert.equal(pNfd.concept_tests.regiscar_dress_validation_score, -2);
+    assert.ok(pNfd.matches.length >= 4);
+    for (const mt of pNfd.matches) {
+      assert.equal(nfdInput.slice(mt.start, mt.end), mt.matched_text, `NFD span drift on ${mt.id}`);
+    }
+
+    // 3. Engine Core v3 prior_spectrum_overrides regression fix (IPA immunocompetent ICU -> RULED_OUT_EXCLUDE)
+    const ecV3 = buildEngineCoreFromCube(DEFAULT_CUBE_V2);
+    const exFullIpa = evaluateExplorerPool(DEFAULT_CUBE_V2, "icu", {
+      conceptFindings: { nonproductive_cough: "present", concept_hypoxemia: "present" },
+      patientModifiers: { host_immune_status: "immunocompetent" },
+    });
+    const exCoreIpa = evaluateExplorerPool(ecV3, "icu", {
+      conceptFindings: { nonproductive_cough: "present", concept_hypoxemia: "present" },
+      patientModifiers: { host_immune_status: "immunocompetent" },
+    });
+    const ipaRow = [...exCoreIpa.active_hypotheses, ...exCoreIpa.ruled_out_hypotheses].find(
+      (h) => h.disease_id === "invasive_pulmonary_aspergillosis",
+    );
+    assert.equal(ipaRow?.decision, "RULED_OUT_EXCLUDE");
+    assert.equal(exCoreIpa.audit_envelope.output_sha256_prefix, exFullIpa.audit_envelope.output_sha256_prefix);
+
+    // 4. Synthetic N=1,211 Scale Benchmark (<2.0 ms parse, <1.0 ms suggest, typo/negation/ENBS/determinism)
+    const clone = structuredClone(DEFAULT_CUBE_V2) as unknown as { diseases: Record<string, Record<string, unknown>> };
+    const baseIds = Object.keys(clone.diseases);
+    let seq = 0;
+    while (Object.keys(clone.diseases).length < 1211) {
+      const src = clone.diseases[baseIds[seq % baseIds.length]];
+      const id = `synth_dx_${String(seq).padStart(4, "0")}`;
+      const copy = structuredClone(src);
+      copy.id = id;
+      copy.name_es = `${String(src.name_es)} Variante ${seq}`;
+      const srcF = (copy.signs_and_symptoms as Array<Record<string, unknown>>) ?? [];
+      copy.signs_and_symptoms = srcF.slice(0, 4).map((f, fi) => ({
+        ...f,
+        id: `${id}_f${fi}`,
+        name: `Signo sintetico ${seq} tipo ${fi}`,
+        narrative_phrases_es: [
+          `hallazgo clinico sintetico ${seq} variante ${fi}`,
+          `signo propedeutico ${seq} eje ${fi}`,
+          `semiologia especifica ${seq} grado ${fi}`,
+          `manifestacion clinica ${seq} forma ${fi}`,
+        ],
+      }));
+      const srcT = (copy.hypothesis_validation_tests as Array<Record<string, unknown>>) ?? [];
+      copy.hypothesis_validation_tests = srcT.slice(0, 1).map((t, ti) => ({
+        ...t,
+        id: `${id}_t${ti}`,
+        name: `Biomarcador ${seq}`,
+        narrative_numeric_prefixes: [{ label_es: `Bio${seq}`, unit: " U/L", prefix_re: `biomarcador\\s*${seq}|bio${seq}`, min: 0, max: 1000 }],
+        narrative_qualitative_rules: [{ value: "positive", label_es: `Test ${seq} positivo`, phrases: [`prueba cualitativa sintetica ${seq} positiva`] }],
+      }));
+      clone.diseases[id] = copy;
+      seq++;
+    }
+    const cube1211 = clone as unknown as DiseaseCubeV2;
+    const ni1211 = compileNarrativeIndex(cube1211);
+    const tCache0 = performance.now();
+    const ni1211Again = compileNarrativeIndex(cube1211);
+    const tCacheMs = performance.now() - tCache0;
+    assert.equal(ni1211, ni1211Again);
+    assert.ok(tCacheMs < (isCi ? 2.0 : 0.5), `WeakMap cache hit took ${tCacheMs.toFixed(3)} ms`);
+
+    const hpi450 =
+      "Paciente masculino de 80 años de edad con antecedente de fibrilación auricular y EPOC conocido en tratamiento con apixabán y furosemida. Consulta por disnea progresiva de 3 semanas con empeoramiento súbito en las últimas horas, tos con esputo verdoso, fiebre 38.7 °C, limitación para la marcha y edema en ambos pies; SpO2 88%, FR 28 rpm, FC 112 lpm, TA 110/68, NT-proBNP 2450, sin hemoptisis ni rigidez de nuca. A descartar TEP y disección aórtica.";
+    const hpiNoDig =
+      "Paciente masculino con antecedente de fibrilación auricular y EPOC conocido en tratamiento con apixabán y furosemida. Consulta por disnea progresiva con empeoramiento súbito, tos con esputo verdoso, fiebre alta, limitación para la marcha y edema en ambos pies, crepitantes bibasales, ortopnea e ingurgitación yugular, sin hemoptisis ni rigidez de nuca. A descartar TEP y disección aórtica.";
+
+    for (let i = 0; i < 5; i++) {
+      parseClinicalNarrative(hpi450, cube1211, { narrativeIndex: ni1211 });
+      suggestClinicalTerms("Paciente con fiebre 38.9, crepitantes y ortop", 45, cube1211, { narrativeIndex: ni1211 });
+    }
+
+    const pTimes: number[] = [];
+    for (let i = 0; i < 25; i++) {
+      const t0 = performance.now();
+      parseClinicalNarrative(hpi450, cube1211, { narrativeIndex: ni1211 });
+      pTimes.push(performance.now() - t0);
+    }
+    pTimes.sort((a, b) => a - b);
+    assert.ok(pTimes[12] < (isCi ? 6.0 : 2.0), `N=1,211 parse median ${pTimes[12].toFixed(3)} ms exceeded SLA`);
+
+    const ndTimes: number[] = [];
+    for (let i = 0; i < 25; i++) {
+      const t0 = performance.now();
+      parseClinicalNarrative(hpiNoDig, cube1211, { narrativeIndex: ni1211 });
+      ndTimes.push(performance.now() - t0);
+    }
+    ndTimes.sort((a, b) => a - b);
+    assert.ok(ndTimes[12] < (isCi ? 3.0 : 1.0), `N=1,211 zero-digit parse median ${ndTimes[12].toFixed(3)} ms exceeded SLA`);
+
+    const sTimes: number[] = [];
+    let sRef: ReturnType<typeof suggestClinicalTerms> | null = null;
+    for (let i = 0; i < 50; i++) {
+      const t0 = performance.now();
+      const sr = suggestClinicalTerms("Paciente con fiebre 38.9, crepitantes y ortop", 45, cube1211, { narrativeIndex: ni1211 });
+      sTimes.push(performance.now() - t0);
+      if (i === 0) sRef = sr;
+      else assert.deepEqual(sr.suggestions, sRef!.suggestions);
+    }
+    sTimes.sort((a, b) => a - b);
+    assert.equal(sRef!.suggestions[0]?.id, "concept_orthopnea");
+    assert.ok(sTimes[25] < (isCi ? 3.0 : 1.0), `N=1,211 suggest median ${sTimes[25].toFixed(3)} ms exceeded SLA`);
+
+    // Typo tolerance, negation scope, ENBS boost & already-entered demotion at N=1,211
+    const sFuzzy = suggestClinicalTerms("Paciente con hempot", 19, cube1211, { narrativeIndex: ni1211 });
+    assert.ok(sFuzzy.suggestions.slice(0, 3).some((x) => x.id === "concept_hemoptysis"));
+
+    const sNeg = suggestClinicalTerms("Paciente sin rig", 16, cube1211, { narrativeIndex: ni1211 });
+    assert.equal(sNeg.in_negation_scope, true);
+    assert.ok(sNeg.suggestions.slice(0, 3).some((x) => x.id === "nuchal_rigidity_meningismus"));
+
+    const sEnbs = suggestClinicalTerms("cre", 3, cube1211, {
+      narrativeIndex: ni1211,
+      recommendedFindings: [{ concept_id: "concept_pulmonary_crackles", joint_enbs_clu: 6.5 }],
+    });
+    const sDemoted = suggestClinicalTerms("cre", 3, cube1211, {
+      narrativeIndex: ni1211,
+      recommendedFindings: [{ concept_id: "concept_pulmonary_crackles", joint_enbs_clu: 6.5 }],
+      alreadyEnteredIds: new Set(["concept_pulmonary_crackles"]),
+    });
+    const rankEnbs = sEnbs.suggestions.findIndex((x) => x.id === "concept_pulmonary_crackles");
+    const rankDemoted = sDemoted.suggestions.findIndex((x) => x.id === "concept_pulmonary_crackles");
+    assert.ok(rankEnbs >= 0 && (rankDemoted === -1 || rankDemoted > rankEnbs));
+  });
+
+  it("A107: Exact Python <-> TypeScript <1e-9 & SHA-256 Parity on Coarse Evidence, Subsumption & Empiric-Red Cap (Full Cube & ENGINE_CORE_V3)", () => {
+    const gv = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "golden_vectors_v2.json"), "utf-8")) as {
+      gv11_coarse_subsumption_and_empiric_cap: Record<
+        string,
+        { audit_envelope: { output_sha256_prefix: string }; active_hypotheses: Array<{ disease_id: string; posterior_mid: number; decision: string; reason_code: string }> }
+      >;
+    };
+    const ecV3 = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "engine_core_v3.json"), "utf-8")) as DiseaseCubeV2;
+
+    const r80Full = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: {
+        concept_dyspnea_progressive: "present",
+        concept_acute_worsening_dyspnea: "present",
+        concept_productive_cough: "present",
+        concept_fever: "present",
+        concept_bilateral_peripheral_edema: "present",
+        concept_gait_mobility_limitation: "present",
+      },
+      demographics: { age_years: 80 },
+      onsetTempo: "acute_on_chronic",
+    });
+    const r80Core = evaluateExplorerPool(ecV3, "emergency", {
+      conceptFindings: {
+        concept_dyspnea_progressive: "present",
+        concept_acute_worsening_dyspnea: "present",
+        concept_productive_cough: "present",
+        concept_fever: "present",
+        concept_bilateral_peripheral_edema: "present",
+        concept_gait_mobility_limitation: "present",
+      },
+      demographics: { age_years: 80 },
+      onsetTempo: "acute_on_chronic",
+    });
+
+    const py80 = gv.gv11_coarse_subsumption_and_empiric_cap.er_80yo_coarse_multisystem;
+    assert.equal(r80Full.audit_envelope.output_sha256_prefix, py80.audit_envelope.output_sha256_prefix);
+    assert.equal(r80Core.audit_envelope.output_sha256_prefix, py80.audit_envelope.output_sha256_prefix);
+    assert.equal(r80Full.active_hypotheses.length, py80.active_hypotheses.length);
+    for (let i = 0; i < py80.active_hypotheses.length; i++) {
+      assert.equal(r80Full.active_hypotheses[i].disease_id, py80.active_hypotheses[i].disease_id);
+      assert.equal(r80Full.active_hypotheses[i].decision, py80.active_hypotheses[i].decision);
+      assert.ok(Math.abs(r80Full.active_hypotheses[i].posterior_mid - py80.active_hypotheses[i].posterior_mid) < 1e-9);
+    }
+
+    const rFev = evaluateExplorerPool(ecV3, "emergency", { conceptFindings: { concept_fever: "present" } });
+    const pyFev = gv.gv11_coarse_subsumption_and_empiric_cap.er_isolated_fever_cap_no_red;
+    assert.equal(rFev.audit_envelope.output_sha256_prefix, pyFev.audit_envelope.output_sha256_prefix);
+    const sepRow = rFev.active_hypotheses.find((h) => h.disease_id === "sepsis_septic_shock");
+    assert.equal(sepRow?.decision, "TEST_TO_VALIDATE");
+    assert.equal(sepRow?.reason_code, "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR");
   });
 });

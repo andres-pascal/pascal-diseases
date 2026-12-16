@@ -1027,30 +1027,477 @@ summary {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   margin-bottom: 8px;
 }
 
-.narrative-textarea {
-  width: 100%;
-  min-height: 76px;
-  resize: vertical;
-  padding: 10px 12px;
+.examples-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.examples-more {
+  display: inline-block;
+}
+
+.examples-more > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.examples-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.examples-more[open] > summary {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #f0fdfa;
+}
+
+.examples-more-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+/* Persistent Clinical IntelliSense Editor Frame */
+.narrative-editor-frame {
+  position: relative;
   border: 1.5px solid #cbd5e1;
   border-radius: var(--radius-md);
-  font-family: inherit;
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: var(--text);
   background: #ffffff;
-  outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.narrative-textarea:focus {
+.narrative-editor-frame:focus-within {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.narrative-editor-stack {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-md) - 2px);
+}
+
+.narrative-backdrop {
+  display: none;
+}
+
+.narrative-textarea {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: none;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: transparent;
+  outline: none;
+  scroll-margin-bottom: 86px;
+}
+
+/* Desktop fine-pointer: subtle inline underlines inside synced backdrop */
+@media (min-width: 920px) and (pointer: fine) {
+  .narrative-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow: hidden;
+    color: transparent;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .nhl {
+    border-radius: 3px;
+    color: transparent;
+  }
+  .nhl-present { background: rgba(16, 185, 129, 0.12); box-shadow: inset 0 -2px 0 #0d9488; }
+  .nhl-coarse { background: rgba(245, 158, 11, 0.11); box-shadow: inset 0 -2px 0 #d97706; }
+  .nhl-absent { background: rgba(148, 163, 184, 0.14); border-bottom: 2px dashed #64748b; }
+  .nhl-vital { background: rgba(251, 191, 36, 0.14); box-shadow: inset 0 -2px 0 #d97706; }
+  .nhl-test { background: rgba(59, 130, 246, 0.11); box-shadow: inset 0 -2px 0 #2563eb; }
+  .nhl-drug { background: rgba(239, 68, 68, 0.10); box-shadow: inset 0 -2px 0 #dc2626; }
+  .nhl-meta { background: rgba(20, 184, 166, 0.10); box-shadow: inset 0 -2px 0 #0f766e; }
+}
+
+/* Desktop VS Code-Style Clinical IntelliSense Command Popover */
+.intellisense-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 70;
+  background: #ffffff;
+  border: 1.5px solid #0f766e;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+.intellisense-popover.flip-above {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+
+.is-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #f0fdfa;
+  border-bottom: 1px solid #ccfbf1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #115e59;
+}
+
+.is-list {
+  max-height: 268px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.is-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.is-row:hover,
+.is-row.active {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.is-row.entered {
+  opacity: 0.62;
+}
+
+.is-row-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.is-kind-pill {
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.is-kind-subj { background: #e0f2fe; color: #075985; }
+.is-kind-obj { background: #fef3c7; color: #92400e; }
+.is-kind-vital { background: #ffedd5; color: #9a3412; }
+.is-kind-test { background: #e0e7ff; color: #3730a3; }
+.is-kind-drug { background: #fee2e2; color: #991b1b; }
+.is-kind-mod { background: #f1f5f9; color: #334155; }
+
+.is-label-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.is-label-main {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.is-label-main mark {
+  background: #ccfbf1;
+  color: #0f766e;
+  border-radius: 3px;
+  padding: 0 1px;
+  font-weight: 800;
+}
+
+.is-label-sub {
+  font-size: 0.71rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.is-row-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.is-rf-badge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.is-coarse-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.is-neg-badge {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.is-enbs-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #6ee7b7;
+}
+
+.is-kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.is-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.69rem;
+  color: #64748b;
+}
+
+/* Mobile In-Flow Docked Touch Ribbon (Zero visualViewport lag, 120fps native scroll!) */
+.intellisense-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 5px 8px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 0 0 calc(var(--radius-md) - 2px) calc(var(--radius-md) - 2px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.is-neg-toggle {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.is-neg-toggle.active {
+  background: #334155;
+  border-color: #1e293b;
+  color: #ffffff;
+}
+
+.is-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid #99f6e4;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.is-pill.rf {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.is-pill.neg {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* Progressive ENBS Semiology Refinement Strip inside feedback tray */
+.enbs-refine-strip {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid #ccfbf1;
+  background: #f0fdfa;
+}
+
+.enbs-refine-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #115e59;
+}
+
+.enbs-refine-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+}
+
+.enbs-refine-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.enbs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 5px 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #99f6e4;
+  background: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.enbs-chip-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+.enbs-chip-btn.yes:hover {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+.enbs-chip-btn.no:hover {
+  background: #f1f5f9;
+  border-color: #64748b;
+  color: #1e293b;
+}
+
+.nchip-coarse { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+
+/* Mobile iOS Safari Anti-Zoom (16px minimum) & Keyboard Chrome Hygiene */
+@media (max-width: 919px), (pointer: coarse) {
+  .narrative-textarea,
+  .search-input,
+  .vital-field input {
+    font-size: 16px;
+  }
+
+  body.narrative-focused .mobile-nav {
+    display: none;
+  }
+
+  body.narrative-focused .sticky-pulse-bar {
+    padding: 5px 10px;
+  }
 }
 
 .narrative-chips-wrap {

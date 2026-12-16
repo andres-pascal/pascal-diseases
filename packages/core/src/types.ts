@@ -136,6 +136,7 @@ export type DiagnosticReasonCodeV2 =
   | "CLU_MIN_PASCALIAN_LOSS"
   | "CLU_AMBIGUITY_VOI_TIE_VALIDATE"
   | "ZERO_EVIDENCE_INITIAL_WORKUP"
+  | "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR"
   | "AWAITING_DEFINITIONAL_CRITERION"
   | "DEFINITIONAL_EXCLUSION"
   | "DEFINITIONAL_GOLD_STANDARD_CONFIRMED";
@@ -893,10 +894,20 @@ export interface ChiefComplaintSpec {
   readonly focus_domains: readonly string[];
 }
 
+export interface CoarseEvidenceTargetSpec {
+  readonly lr_pos: Interval;
+  readonly lr_neg?: Interval;
+  readonly axis: string;
+  readonly r_g: number;
+  readonly evidence_grade?: EvidenceGrade;
+  readonly subsumed_by_native_findings?: readonly string[];
+}
+
 export interface SharedExplorerConceptSpec {
   readonly concept_id: string;
   readonly label_es: string;
   readonly kind: "finding" | "test";
+  readonly granularity?: "coarse_symptom" | "atomic_finding";
   readonly semiology_layer?: SemiologyLayer;
   readonly exam_system?: ExamSystem;
   readonly exam_technique?: ExamTechnique;
@@ -910,12 +921,18 @@ export interface SharedExplorerConceptSpec {
   readonly replaces_native_keys?: readonly string[];
   readonly disease_targets: Readonly<Record<string, string>>;
   readonly target_propagation?: Readonly<Record<string, "bidirectional" | "present_only">>;
+  readonly coarse_evidence_targets?: Readonly<Record<string, CoarseEvidenceTargetSpec>>;
   readonly narrative_phrases_es?: readonly string[];
   readonly narrative_intrinsic_absent_es?: readonly string[];
 }
 
 export interface ConceptRelationsSpec {
-  readonly implies?: readonly { readonly from: string; readonly to: string; readonly rationale?: string }[];
+  readonly implies?: readonly {
+    readonly from: string;
+    readonly to: string;
+    readonly propagation?: "bidirectional" | "modus_ponens_only";
+    readonly rationale?: string;
+  }[];
   readonly mutually_exclusive?: readonly (readonly string[])[];
 }
 
@@ -954,6 +971,7 @@ export interface ExplorerConceptCatalogEntry {
   readonly concept_id: string;
   readonly label_es: string;
   readonly kind: "finding" | "test";
+  readonly granularity?: "coarse_symptom" | "atomic_finding";
   readonly semiology_layer: SemiologyLayer;
   readonly exam_system: ExamSystem;
   readonly exam_technique: ExamTechnique;
@@ -971,6 +989,7 @@ export interface ExplorerConceptCatalogEntry {
   readonly care_settings: readonly CareSettingDx[];
   readonly disease_targets: Readonly<Record<string, string>>;
   readonly target_propagation: Readonly<Record<string, "bidirectional" | "present_only">>;
+  readonly coarse_evidence_targets?: Readonly<Record<string, CoarseEvidenceTargetSpec>>;
   readonly synonyms_es: readonly string[];
 }
 

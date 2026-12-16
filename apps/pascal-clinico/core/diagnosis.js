@@ -1146,6 +1146,20 @@ export function evaluateHypothesisV2(disease, setting, testResults, options = {}
         }
         reasonCode = "AWAITING_DEFINITIONAL_CRITERION";
     }
+    if (!goldConfirmed && !definitionalExcluded && !isZeroEvidence && decision === "EMPIRIC_TREAT_AND_TEST" && activeRedFlags.length === 0 && !options.abcdeCritical && doneTests.size === 0) {
+        const nonTemporalApplied = hc.applied_evidence.filter((ae)=>!ae.id.startsWith("hpi_temporal_course:"));
+        const allCoarseOnly = nonTemporalApplied.length > 0 && nonTemporalApplied.every((ae)=>ae.id.startsWith("coarse_symptom:"));
+        let weakSingleNonRedFlag = false;
+        if (nonTemporalApplied.length === 1) {
+            const ae = nonTemporalApplied[0];
+            const findingBf = Math.exp(ae.beta_skj * ae.weight_euler * 0.5 * (Math.log(ae.lr_used.low) + Math.log(ae.lr_used.high)));
+            weakSingleNonRedFlag = findingBf < 2.0;
+        }
+        if (allCoarseOnly || weakSingleNonRedFlag) {
+            decision = "TEST_TO_VALIDATE";
+            reasonCode = "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR";
+        }
+    }
     const treatingNow = decision === "RULED_IN_TREAT" || decision === "EMPIRIC_TREAT_AND_TEST";
     const nextTestsRaw = [];
     const nextFindingsRaw = [];
@@ -1235,6 +1249,8 @@ export function evaluateHypothesisV2(disease, setting, testResults, options = {}
     let actionSummary;
     if (reasonCode === "ZERO_EVIDENCE_INITIAL_WORKUP") {
         actionSummary = `Ingresá signos o estudios iniciales (próximo paso sugerido: ${topNext ?? "examen clínico"}).`;
+    } else if (reasonCode === "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR") {
+        actionSummary = `Evidencia clínica basal [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%]: caracterizar signos discriminadores o solicitar ${topNext ?? "evaluación clínica"} antes de escalar a empírico.`;
     } else if (reasonCode === "AWAITING_DEFINITIONAL_CRITERION") {
         const extraNext = topNext ? ` · Estudio sugerido: ${topNext}` : "";
         actionSummary = `Alta sospecha [${pLoPct.toFixed(1)}%-${pHiPct.toFixed(1)}%], pero requiere confirmar criterio(s) definitorio(s): ${missingDefLabels.join("; ")}${extraNext}.`;

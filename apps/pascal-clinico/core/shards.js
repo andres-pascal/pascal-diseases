@@ -88,6 +88,7 @@ export function stripDiseaseForEngineCore(d) {
         drug_disease_guardrails: d.drug_disease_guardrails ?? []
     };
     if (d.prior_spectrum_overrides) out.prior_spectrum_overrides = d.prior_spectrum_overrides;
+    if (d.onset_tempo_overrides) out.onset_tempo_overrides = d.onset_tempo_overrides;
     if (d.definitional_gate) out.definitional_gate = d.definitional_gate;
     if (d.mandatory_stat_actions) out.mandatory_stat_actions = d.mandatory_stat_actions;
     return out;

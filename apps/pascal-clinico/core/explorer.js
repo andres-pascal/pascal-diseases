@@ -81,34 +81,75 @@ export function buildExplorerConceptCatalog(cube) {
     const sortedDids = Object.keys(diseases).sort(cmpAscii);
     const replacedKeys = new Set();
     const resolvedSharedTargets = [];
-    for (const sc of sharedConcepts){
+    const findingIdToScIndices = new Map();
+    const testIdToScIndices = new Map();
+    const findingCanonToScIdx = new Map();
+    const testCanonToScIdx = new Map();
+    for(let i = 0; i < sharedConcepts.length; i++){
+        const sc = sharedConcepts[i];
         const cid = sc.concept_id;
         const targets = {
             ...sc.disease_targets
         };
         for (const rk of sc.replaces_native_keys ?? [])replacedKeys.add(rk);
         for (const [did, tid] of Object.entries(targets))replacedKeys.add(`${did}:${tid}`);
-        const matchNativeF = new Set(sc.matches_native_finding_ids ?? []);
-        const matchNativeT = new Set(sc.matches_native_test_ids ?? []);
-        for (const did of sortedDids){
-            const d = diseases[did];
-            if (sc.kind === "finding") {
-                for (const f of d.signs_and_symptoms ?? []){
-                    if (matchNativeF.has(f.id) || f.canonical_concept_id === cid) {
-                        if (!(did in targets)) targets[did] = f.id;
-                        replacedKeys.add(`${did}:${f.id}`);
-                    }
+        if (sc.kind === "finding") {
+            findingCanonToScIdx.set(cid, i);
+            for (const nid of sc.matches_native_finding_ids ?? []){
+                let arr = findingIdToScIndices.get(nid);
+                if (!arr) {
+                    arr = [];
+                    findingIdToScIndices.set(nid, arr);
                 }
-            } else {
-                for (const t of d.hypothesis_validation_tests ?? []){
-                    if (matchNativeT.has(t.id) || t.canonical_concept_id === cid) {
-                        if (!(did in targets)) targets[did] = t.id;
-                        replacedKeys.add(`${did}:${t.id}`);
-                    }
+                arr.push(i);
+            }
+        } else {
+            testCanonToScIdx.set(cid, i);
+            for (const nid of sc.matches_native_test_ids ?? []){
+                let arr = testIdToScIndices.get(nid);
+                if (!arr) {
+                    arr = [];
+                    testIdToScIndices.set(nid, arr);
                 }
+                arr.push(i);
             }
         }
         resolvedSharedTargets.push(targets);
+    }
+    for (const did of sortedDids){
+        const d = diseases[did];
+        for (const f of d.signs_and_symptoms ?? []){
+            const matched = findingIdToScIndices.get(f.id);
+            if (matched) {
+                for (const scIdx of matched){
+                    if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = f.id;
+                    replacedKeys.add(`${did}:${f.id}`);
+                }
+            }
+            if (f.canonical_concept_id !== undefined) {
+                const scIdx = findingCanonToScIdx.get(f.canonical_concept_id);
+                if (scIdx !== undefined) {
+                    if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = f.id;
+                    replacedKeys.add(`${did}:${f.id}`);
+                }
+            }
+        }
+        for (const t of d.hypothesis_validation_tests ?? []){
+            const matched = testIdToScIndices.get(t.id);
+            if (matched) {
+                for (const scIdx of matched){
+                    if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = t.id;
+                    replacedKeys.add(`${did}:${t.id}`);
+                }
+            }
+            if (t.canonical_concept_id !== undefined) {
+                const scIdx = testCanonToScIdx.get(t.canonical_concept_id);
+                if (scIdx !== undefined) {
+                    if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = t.id;
+                    replacedKeys.add(`${did}:${t.id}`);
+                }
+            }
+        }
     }
     const findingIdCounts = new Map();
     const testIdCounts = new Map();
@@ -133,6 +174,14 @@ export function buildExplorerConceptCatalog(cube) {
         const sortedTargets = {};
         for (const did of Object.keys(targets).sort(cmpAscii)){
             sortedTargets[did] = targets[did];
+            const d = diseases[did];
+            if (d?.pretest_priors_by_setting) {
+                for (const s of Object.keys(d.pretest_priors_by_setting)){
+                    settingsUnion.add(s);
+                }
+            }
+        }
+        for (const did of Object.keys(sc.coarse_evidence_targets ?? {}).sort(cmpAscii)){
             const d = diseases[did];
             if (d?.pretest_priors_by_setting) {
                 for (const s of Object.keys(d.pretest_priors_by_setting)){
@@ -174,6 +223,9 @@ export function buildExplorerConceptCatalog(cube) {
             concept_id: cid,
             label_es: sc.label_es,
             kind: sc.kind,
+            ...sc.granularity ? {
+                granularity: sc.granularity
+            } : {},
             semiology_layer: layer,
             exam_system: sc.exam_system ?? sysOverrides[cid] ?? defaultExamSystem(sc.domain, layer),
             exam_technique: sc.exam_technique ?? techOverrides[cid] ?? defaultExamTechnique(layer),
@@ -191,6 +243,9 @@ export function buildExplorerConceptCatalog(cube) {
             care_settings: Array.from(settingsUnion).sort(cmpAscii),
             disease_targets: sortedTargets,
             target_propagation: sortedProp,
+            ...sc.coarse_evidence_targets ? {
+                coarse_evidence_targets: sc.coarse_evidence_targets
+            } : {},
             synonyms_es: [
                 ...synMap[cid] ?? []
             ]
@@ -971,7 +1026,8 @@ export function compileCubeIndex(cube) {
     };
     const impliesEdges = (ec?.concept_relations?.implies ?? []).filter((e)=>Boolean(e.from && e.to)).map((e)=>[
             e.from,
-            e.to
+            e.to,
+            e.propagation === "modus_ponens_only" ? "modus_ponens_only" : "bidirectional"
         ]);
     const ccMap = new Map((ec?.chief_complaints ?? []).map((cc)=>[
             cc.complaint_id,
@@ -1066,7 +1122,7 @@ export function compileCubeIndex(cube) {
         zeroBaselineBySetting: {}
     };
 }
-function getOrCompileCubeIndex(cube, provided) {
+export function getOrCompileCubeIndex(cube, provided) {
     if (provided) return provided;
     const cached = CUBE_INDEX_WEAK_CACHE.get(cube);
     if (cached && cached.disease_count === Object.keys(cube.diseases).length) return cached;
@@ -1285,13 +1341,13 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
     if (impliesEdges.length > 0) {
         for(let iter = 0; iter <= impliesEdges.length; iter++){
             let changed = false;
-            for (const [src, dst] of impliesEdges){
+            for (const [src, dst, propMode] of impliesEdges){
                 const sVal = cFindings[src];
                 const dVal = cFindings[dst];
                 if (sVal === "present" && dVal !== "present" && dVal !== "absent") {
                     cFindings[dst] = "present";
                     changed = true;
-                } else if (dVal === "absent" && sVal !== "present" && sVal !== "absent") {
+                } else if (propMode !== "modus_ponens_only" && dVal === "absent" && sVal !== "present" && sVal !== "absent") {
                     cFindings[src] = "absent";
                     changed = true;
                 }
@@ -1308,6 +1364,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
     }
     const pdf = {};
     const pdt = {};
+    const coarseByDid = {};
     const findingKeys = Object.keys(cFindings).sort((a, b)=>{
         const sa = Object.keys(catById.get(a)?.disease_targets ?? {}).length > 1 ? 0 : 1;
         const sb = Object.keys(catById.get(b)?.disease_targets ?? {}).length > 1 ? 0 : 1;
@@ -1327,6 +1384,18 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
             if (prop === "present_only" && val !== "present") continue;
             pdf[did] = pdf[did] ?? {};
             pdf[did][nativeId] = val;
+        }
+        if (entry.coarse_evidence_targets) {
+            for (const did of Object.keys(entry.coarse_evidence_targets).sort(cmpAscii)){
+                const spec = entry.coarse_evidence_targets[did];
+                if (val === "absent" && !spec.lr_neg) continue;
+                coarseByDid[did] = coarseByDid[did] ?? [];
+                coarseByDid[did].push({
+                    cid,
+                    val,
+                    spec
+                });
+            }
         }
     }
     for (const cid of Object.keys(cTests).sort(cmpAscii)){
@@ -1354,6 +1423,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         touchedIds = new Set([
             ...Object.keys(pdf),
             ...Object.keys(pdt),
+            ...Object.keys(coarseByDid),
             ...Object.keys(options.perDiseaseCriteria ?? {})
         ]);
         for (const [mk, mv] of Object.entries(effModifiers)){
@@ -1425,6 +1495,32 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
                         e_spec: 0.0
                     }
                 ];
+            }
+        }
+        const dCoarse = coarseByDid[did];
+        if (dCoarse && dCoarse.length > 0) {
+            const dNativePresent = pdf[did] ?? {};
+            for (const cItem of dCoarse){
+                if (cItem.val === "present" && (cItem.spec.subsumed_by_native_findings ?? []).some((nf)=>dNativePresent[nf] === "present")) {
+                    continue;
+                }
+                const lrRaw = cItem.val === "present" ? cItem.spec.lr_pos : cItem.spec.lr_neg;
+                if (!lrRaw) continue;
+                extraItems = extraItems ?? [];
+                extraItems.push({
+                    id: `coarse_symptom:${cItem.cid}`,
+                    source_kind: "finding",
+                    state: cItem.val,
+                    axis: cItem.spec.axis,
+                    r_g: Number(cItem.spec.r_g ?? 0.0),
+                    lr_used: {
+                        low: Number(lrRaw.low),
+                        high: Number(lrRaw.high)
+                    },
+                    beta: SKJ_BETA_SEMIOLOGY,
+                    eta: GRADE_EPIST_ETA[cItem.spec.evidence_grade ?? "B"],
+                    e_spec: 0.0
+                });
             }
         }
         extraItemsByDid.set(did, extraItems);
