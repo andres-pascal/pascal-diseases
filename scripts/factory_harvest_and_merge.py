@@ -187,7 +187,11 @@ def cmd_merge_and_seal(args: argparse.Namespace) -> int:
     touched_dids: list[str] = []
 
     for shard_file in sorted(in_dir.glob("*.json")):
+        if shard_file.name.startswith("dossier_"):
+            continue
         payload = json.loads(shard_file.read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            continue
         for gid, gent in (payload.get("guidelines") or {}).items():
             if gid not in gmap:
                 if not gent.get("url_or_doi"):
@@ -208,6 +212,14 @@ def cmd_merge_and_seal(args: argparse.Namespace) -> int:
                 added_c += 1
         for d in payload.get("diseases") or []:
             did = d["id"]
+            # Normalize guardrail required arrays so TS/Py never see null/missing arrays
+            for gr in d.get("drug_disease_guardrails") or []:
+                if not isinstance(gr.get("trigger_drug_ids"), list):
+                    gr["trigger_drug_ids"] = []
+                if not isinstance(gr.get("trigger_atc_prefixes"), list):
+                    gr["trigger_atc_prefixes"] = []
+                if not isinstance(gr.get("trigger_rx_tags"), list):
+                    gr["trigger_rx_tags"] = []
             # Auto-seal editorial governance SHA-256
             eg = d.setdefault("editorial_governance", {})
             eg.setdefault("status", "verified_l4")
@@ -218,10 +230,17 @@ def cmd_merge_and_seal(args: argparse.Namespace) -> int:
             touched_dids.append(did)
             added_d += 1
         for v in payload.get("vignettes") or []:
-            if v["vignette_id"] not in existing_vids:
-                vigs.append(v)
-                existing_vids.add(v["vignette_id"])
-                added_v += 1
+            vid = v["vignette_id"]
+            if vid in existing_vids:
+                vid = f"{vid}_{v.get('disease_id', 'dup')}"
+                idx_s = 2
+                while vid in existing_vids:
+                    vid = f"{v['vignette_id']}_{v.get('disease_id', 'dup')}_{idx_s}"
+                    idx_s += 1
+                v = {**v, "vignette_id": vid}
+            vigs.append(v)
+            existing_vids.add(vid)
+            added_v += 1
 
     # Also auto-seal any directly written disease files passed via --seal-ids
     if args.seal_all:

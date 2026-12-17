@@ -1,0 +1,968 @@
+{
+  "id": "cervical_spine_trauma",
+  "name_es": "Traumatismo Raquimedular Cervical y Toracolumbar",
+  "name_en": "Cervical and Thoracolumbar Spine / Spinal Cord Trauma",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NA31",
+      "title_es": "Traumatismo de la médula espinal y fractura/luxación vertebral cervical y toracolumbar",
+      "title_en": "Injury of spinal cord and vertebral column at neck and thoracolumbar level",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1597149744"
+    },
+    "cross_maps": {
+      "icd10": [
+        "S14.1",
+        "S12.9",
+        "S24.1",
+        "S32.0"
+      ],
+      "snomed_ct": [
+        "90584004",
+        "262574004",
+        "426970003"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D013119",
+        "D013120"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Traumatismo raquimedular (TRM)",
+      "Lesión medular traumática aguda cervical / toracolumbar",
+      "Fractura vertebral cervical inestable",
+      "Shock neurogénico traumático"
+    ],
+    "synonyms_en": [
+      "Traumatic spinal cord injury (TSCI)",
+      "Cervical spine fracture-dislocation",
+      "Thoracolumbar spine trauma"
+    ],
+    "specialties": [
+      "Emergentología",
+      "Neurocirugía",
+      "Traumatología de Columna",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central / Médula Espinal / Musculoesquelético"
+    ],
+    "etiology_category": "traumatic_mechanical",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Lesión osteoligamentaria de la columna cervical o toracolumbar con o sin compresión/sección de la médula espinal. Una movilización inadecuada, la hipoxia o la hipotensión secundaria pueden convertir una fractura vertebral estable o una lesión medular incompleta en tetraplejía/paraplejía permanente o paro respiratorio (lesión C3–C5 con parálisis frénica). Las Guías multidisciplinarias DAS/RCEM 2024 recomiendan restricción de movimiento espinal racional (evitando collarines excesivamente compresivos que eleven la PIC), videolaringoscopia con estabilización manual en línea (MILS) si se requiere intubar, evaluación clínica estructurada mediante NEXUS / Canadian C-Spine Rule para descartar o indicar TC multicorte de columna (y RM urgente para médula/ligamentos), mantenimiento hemodinámico estricto de la perfusión medular (PAM 85–90 mmHg en lesión medular aguda, reconociendo el shock neurogénico con hipotensión + bradicardia), descompresión quirúrgica precoz (<24 h) y NO administrar megadosis rutinarias de metilprednisolona por exceso de complicaciones infecciosas y hemorrágicas.",
+    "fisiopatologia_esencial": "La compresión ósea/discal o dislocación genera contusión medular primaria seguida en horas por isquemia microvascular, edema medular progresivo y muerte neuronal secundaria. Las lesiones en nivel >=T6 interrumpen las eferencias simpáticas toracolumbares dejando tono vagal sin oposición -> vasodilatación profunda + bradicardia extrema (shock neurogénico).",
+    "epidemiologia_clave": "Pico bimodal: varones jóvenes por colisiones vehiculares/zambullidas/caídas de altura, y adultos mayores (>65 años) con estenosis cervical degenerativa o espondilitis anquilosante tras caídas de propia altura (síndrome medular central por hiperextensión).",
+    "factores_de_riesgo": [
+      "Mecanismo de alta energía (colisión >100 km/h, eyección, vuelco, zambullida en agua poco profunda, caída >1 m)",
+      "Edad >=65 años, osteoporosis, espondilitis anquilosante o DISH (fracturas inestables con trauma mínimo)",
+      "TCE moderado-grave o trauma facial severo concomitante (5–10% asocian lesión cervical oculta)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Diferencia vital: el SHOCK NEUROGÉNICO es hemodinámico (hipotensión + bradicardia + piel tibia en lesión >=T6), mientras que el SHOCK MEDULAR (spinal shock) es neurológico (arreflexia y flacidez transitoria debajo de la lesión, cuyo fin marca el retorno del reflejo bulbocavernoso).",
+      "Guía DAS/RCEM 2024: al intubar a un paciente con sospecha de lesión cervical, abrir la parte anterior del collarín rígido y mantener estabilización manual en línea (MILS) utilizando videolaringoscopio para minimizar el movimiento cervical y maximizar el éxito al primer intento.",
+      "En lesiones cervicales altas (C3–C5) monitorizar capacidad vital forzada (CVF) y fuerza inspiratoria: el agotamiento diafragmático puede requerir intubación precoz electiva antes del paro respiratorio."
+    ],
+    "trampas_diagnosticas": [
+      "Atribuir hipotensión en un politraumatizado al 'shock neurogénico' sin haber descartado primero hemorragia activa (eFAST, tórax, pelvis): el shock neurogénico es siempre un diagnóstico de exclusión en politrauma.",
+      "Descartar lesión de columna cervical solo con radiografías simples: la Rx tiene baja sensibilidad en charnela cervicotorácica (C7-T1) y odontoides; ante NEXUS/CCR positivo solicitar TC helicoidal de columna cervical.",
+      "Administrar betabloqueantes o bloqueadores cálcicos no-DHP en lesión cervical alta: desencadenan bradicardia severa y asistolia sobre un tono vagal ya desinhibido."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "hemorrhagic_trauma_shock",
+        "icd11_code": "NF0A.4",
+        "name_es": "Shock hemorrágico traumático (descartar SIEMPRE antes de asumir shock neurogénico)",
+        "distinguishing_clue": "Taquicardia, vasoconstricción fría y sangrado en eFAST/pelvis/tórax (vs bradicardia y piel tibia en shock neurogénico)."
+      },
+      {
+        "disease_id": "traumatic_brain_injury",
+        "icd11_code": "NA07",
+        "name_es": "Traumatismo craneoencefálico grave (coexiste con frecuencia)",
+        "distinguishing_clue": "Alteración de conciencia y asimetría pupilar/hemiparesia facial-braquiocrural (vs nivel sensitivo-motor espinal bilateral y respeto de pares craneales)."
+      },
+      {
+        "disease_id": "drowning_submersion",
+        "icd11_code": "NF07",
+        "name_es": "Ahogamiento tras zambullida (causa clásica de lesión cervical C5–C6 inadvertida)",
+        "distinguishing_clue": "Inmovilizar columna cervical solo si hubo zambullida/trauma asociado, sin retrasar nunca las ventilaciones de rescate."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cspine_motor_sensory_cord_deficit",
+      "name": "Déficit motor (tetraparesia/paraparesia, debilidad distal de manos en síndrome medular central), nivel sensitivo en tronco/extremidades, priapismo o pérdida del tono esfinteriano",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "90584004",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.52
+      },
+      "independence_group": "cspine_neuro_cord_deficit",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "tetraparesia tras caida o zambullida",
+        "paraplejia postraumatica con nivel sensitivo",
+        "parestesias bilaterales en manos tras trauma cervical",
+        "sindrome medular central"
+      ],
+      "clinical_pearl": "Cualquier déficit motor o sensitivo bilateral tras trauma exige TC + RM urgente de columna, PAM 85–90 mmHg y aviso inmediato a Neurocirugía/Columna.",
+      "narrative_intrinsic_absent_es": [
+        "fuerza y sensibilidad conservadas en las cuatro extremidades"
+      ],
+      "canonical_concept_id": "concept_focal_neuro_weakness"
+    },
+    {
+      "id": "cspine_midline_bony_tenderness",
+      "name": "Dolor exquisito a la palpación de apófisis espinosas en línea media cervical o toracolumbar (criterio NEXUS / Canadian C-Spine Rule)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003419",
+      "snomed_ct": "81680005",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "cspine_midline_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "dolor en linea media cervical",
+        "dolor a la palpacion de apofisis espinosas",
+        "cervicalgia traumatica intensa"
+      ],
+      "clinical_pearl": "Impide retirar la inmovilización clínicamente y obliga a realizar TC de columna cervical/toracolumbar.",
+      "narrative_intrinsic_absent_es": [
+        "sin dolor en linea media cervical ni dorsal"
+      ]
+    },
+    {
+      "id": "cspine_neurogenic_shock_hypotension",
+      "name": "Shock neurogénico: hipotensión (PAS <90 mmHg) acompañada de BRADICARDIA paradójica (FC <60 lpm) y extremidades tibias vasodilatadas (lesión >=T6)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "cspine_autonomic_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "shock neurogenico hipotension con bradicardia",
+        "hipotension y bradicardia en trauma cervical"
+      ],
+      "clinical_pearl": "Tras excluir hemorragia, tratar con volumen cauteloso + noradrenalina IV (alfa + beta-1) y atropina si bradicardia sintomática.",
+      "canonical_concept_id": "concept_hypotension"
+    },
+    {
+      "id": "cspine_respiratory_diaphragmatic_failure",
+      "name": "Insuficiencia respiratoria por parálisis diafragmática/intercostal (lesión cervical alta C3–C5): respiración abdominal paradójica, tos débil o hipoxemia",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.68,
+        "high": 0.9
+      },
+      "independence_group": "cspine_phrenic_respiration",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "paralisis diafragmatica por lesion cervical alta",
+        "falla respiratoria en trauma cervical c4"
+      ],
+      "clinical_pearl": "Preparar intubación precoz con videolaringoscopia y estabilización manual en línea (DAS/RCEM 2024) antes del agotamiento ventilatorio.",
+      "canonical_concept_id": "concept_hypoxemia"
+    },
+    {
+      "id": "cspine_altered_consciousness_distracting",
+      "name": "Alteración del nivel de conciencia, intoxicación, lesión dolorosa distractora o mecanismo de alto riesgo (caída >1 m, carga axial, edad >=65 años)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "cspine_nexus_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "mecanismo de alta energia con trauma cervical",
+        "caida en anciano mayor de 65 con trauma de cuello",
+        "carga axial zambullida"
+      ],
+      "clinical_pearl": "Impide la depuración clínica segura de la columna cervical por NEXUS/CCR -> mantener restricción de movimiento y realizar TC cervical.",
+      "canonical_concept_id": "concept_acute_confusion"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "La protección de columna, optimización de perfusión medular (PAM 85–90 mmHg) y manejo seguro de vía aérea se aplican empíricamente ante cualquier sospecha clínica hasta exclusión tomográfica o por RM."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 97.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 20.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 2.8,
+      "ward": 1.4
+    },
+    "acute_instability_delay_rate_per_hour": 9.0,
+    "acute_instability_red_flag_ids": [
+      "cspine_motor_sensory_cord_deficit",
+      "cspine_neurogenic_shock_hypotension",
+      "cspine_respiratory_diaphragmatic_failure"
+    ],
+    "l_anchor_full_clu": 14.0,
+    "l_anchor_emp_clu": 5.5,
+    "default_tx_harm_full_clu": 4.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.09
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cspine_stat_mils_map85_ct_spine",
+      "name": "Protocolo STAT Traumatismo Raquimedular (DAS/RCEM 2024): Restricción de movimiento espinal + Videolaringoscopia con MILS si vía aérea comprometida + Descartar hemorragia y sostener PAM 85–90 mmHg (noradrenalina si shock neurogénico) + TC columna completa y RM urgente si déficit neurológico",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "cspine_motor_sensory_cord_deficit",
+        "cspine_neurogenic_shock_hypotension",
+        "cspine_respiratory_diaphragmatic_failure"
+      ],
+      "reason_es": "Previene lesión medular secundaria por movimiento mecánico, hipoxia o hipoperfusión espinal y acelera la descompresión quirúrgica (<24 h).",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm",
+        "potassium_meq_l",
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cspine_ct_multidetector",
+      "name": "TC multicorte de columna cervical (y toracolumbar si dolor/trauma mayor) con reconstrucción sagital y coronal",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro óseo (sensibilidad >98% para fracturas y luxaciones vertebrales; superior a radiografías simples que omiten hasta 30–50% de fracturas cervicales).",
+      "expected_findings": "Fractura de odontoides/Jefferson/Hangman, estallido vertebral con retropulsión al canal, subluxación facetaria o ensanchamiento interespinoso.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.45,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.25,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cspine_bone_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DAS_RCEM_CSPINE_AIRWAY_2024"
+      ],
+      "source_ref": "DAS_RCEM_CSPINE_AIRWAY_2024",
+      "is_gold_standard": true,
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC columna: Fractura vertebral inestable / luxación / invasión del canal confirmada",
+          "phrases": [
+            "fractura cervical inestable en tc",
+            "luxacion facetaria cervical en tc",
+            "fractura por estallido toracolumbar"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC columna sin fractura ni desalineación ósea (no descarta lesión ligamentaria/medular pura si déficit)",
+          "phrases": [
+            "tc cervical normal sin fractura"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cspine_mri_spinal_cord",
+      "name": "Resonancia Magnética (RM) de columna urgente (estándar de oro de médula espinal, ligamentos, disco herniado y hematoma epidural)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Indispensable en todo paciente con déficit neurológico (incluso con TC ósea normal: SCIWORA / síndrome medular central) o dolor cervical persistente con sospecha ligamentaria para guiar descompresión quirúrgica.",
+      "expected_findings": "Hiperintensidad T2 intramedular (edema/contusión/hemorragia medular), compresión discal/hematoma epidural o rotura del complejo ligamentario posterior.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.3,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cspine_cord_mri",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DAS_RCEM_CSPINE_AIRWAY_2024"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "RM columna: Compresión / contusión medular aguda o lesión ligamentaria inestable",
+          "phrases": [
+            "contusion medular cervical en rm",
+            "compresion medular traumatica en rm",
+            "hematoma epidural espinal traumatico"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "RM columna sin compresión medular ni lesión ligamentaria",
+          "phrases": [
+            "rm cervical normal sin lesion medular"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cspine_asia_isncsci_exam",
+      "name": "Evaluación neurológica estandarizada ASIA / ISNCSCI (grados A–E: miotomas, dermatomas y preservación sacra)",
+      "category": "clinical_exam",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Clasifica la lesión medular como completa (ASIA A) vs incompleta (ASIA B–D) vs intacta (ASIA E), estableciendo pronóstico neurológico basal y monitorizando deterioro.",
+      "expected_findings": "Pérdida motora/sensitiva por debajo del nivel lesional con o sin preservación sensitiva/motora sacra S4–S5.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "ordinal_strata",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cspine_neuro_cord_deficit",
+      "axis_correlation_tier": "same_pathophysiology",
+      "guideline_refs": [
+        "DAS_RCEM_CSPINE_AIRWAY_2024"
+      ],
+      "strata": [
+        {
+          "stratum_id": "asia_e_intact",
+          "label": "ASIA E (Examen motor y sensitivo intacto — no descarta fractura ósea inestable sin TC)",
+          "sslr": {
+            "low": 0.18,
+            "high": 0.45
+          },
+          "p_given_disease": 0.25,
+          "p_given_no_disease": 0.85
+        },
+        {
+          "stratum_id": "asia_b_d_incomplete",
+          "label": "ASIA B–D (Lesión medular INCOMPLETA — máxima prioridad de perfusión PAM 85–90 y descompresión <24 h)",
+          "sslr": {
+            "low": 2.8,
+            "high": 6.5
+          },
+          "p_given_disease": 0.4,
+          "p_given_no_disease": 0.1
+        },
+        {
+          "stratum_id": "asia_a_complete",
+          "label": "ASIA A (Lesión medular completa sin preservación sacra — alto riesgo de shock neurogénico y falla respiratoria)",
+          "sslr": {
+            "low": 4.5,
+            "high": 11.0
+          },
+          "p_given_disease": 0.35,
+          "p_given_no_disease": 0.05
+        }
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "nexus_cervical_spine_criteria",
+      "name": "Criterios NEXUS para Indicación de Imagen Cervical en Trauma",
+      "source_guideline_ref": "DAS_RCEM_CSPINE_AIRWAY_2024",
+      "criteria_type": "point_score",
+      "summary": "Solo si los 5 ítems están ausentes (0 pts) puede descartarse lesión cervical clínicamente; >=1 ítem positivo obliga a mantener protección y solicitar TC cervical.",
+      "items": [
+        {
+          "id": "nexus_midline_tenderness",
+          "label": "Dolor a la palpación en línea media cervical posterior (+1)",
+          "group": "nexus",
+          "points": 1
+        },
+        {
+          "id": "nexus_neuro_deficit",
+          "label": "Déficit neurológico focal (+1)",
+          "group": "nexus",
+          "points": 1
+        },
+        {
+          "id": "nexus_altered_alertness",
+          "label": "Alteración del estado de alerta (GCS <15) o intoxicación (+1)",
+          "group": "nexus",
+          "points": 1
+        },
+        {
+          "id": "nexus_distracting_injury",
+          "label": "Lesión dolorosa distractora grave (ej. fractura de hueso largo, trauma visceral) (+1)",
+          "group": "nexus",
+          "points": 1
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "NEXUS_IMAGING_REQUIRED",
+          "label": "NEXUS Positivo (>=1 pt): Mantener restricción de movimiento espinal y solicitar TC cervical",
+          "min_score": 1,
+          "max_score": 4,
+          "clinical_action": "Mantener alineación neutra, ejecutar TC cervical y añadir RM + consulta de columna si déficit."
+        },
+        {
+          "classification": "NEXUS_CLINICAL_CLEARANCE",
+          "label": "NEXUS Negativo (0 pts en paciente de bajo riesgo con rotación activa 45° indolora): Depuración clínica segura",
+          "min_score": 0,
+          "max_score": 0,
+          "clinical_action": "Retirar collarín cervical tras confirmar ausencia de factores de alto riesgo (edad >=65 o mecanismo peligroso)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La inestabilidad vertebral no inmovilizada o la hipotensión/hipoxia persistentes agravan el edema e isquemia medular en las primeras 24–72 h, ascendiendo el nivel neurológico (con riesgo de parálisis diafragmática) y provocando discapacidad permanente o muerte por bradicardia/insuficiencia respiratoria.",
+    "expected_course_treated": "La descompresión quirúrgica temprana (<24 h), el mantenimiento estricto de PAM 85–90 mmHg por 5–7 días y la rehabilitación especializada mejoran significativamente la recuperación motora en lesiones incompletas.",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Columna alineada/protegida, vía aérea y ventilación aseguradas, PAM sostenida 85–90 mmHg y descompresión quirúrgica precoz ejecutada si compresión medular.",
+        "action_if_no_response": "Deterioro del nivel neurológico -> repetir RM/TC de urgencia para descartar hematoma epidural espinal compresivo o subluxación progresiva."
+      },
+      {
+        "timeframe": "2–7 días (UCI)",
+        "expected_markers": "Estabilidad hemodinámica sin bradicardias extremas, profilaxis tromboembólica (HBPM + compresión neumática) instaurada y cuidado de piel/vejiga.",
+        "action_if_no_response": "Bradicardia severa recurrente o episodios de disreflexia autonómica -> evaluar atropina/aminofilina o marcapasos transitorio y descartar retención urinaria/fecaloma."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fractura vertebral inestable sin déficit neurológico (ASIA E — prioridad absoluta evitar lesión iatrogénica)",
+      "Lesión medular incompleta (síndrome medular central, anterior o Brown-Séquard — máximo potencial de rescate)",
+      "Lesión medular completa (ASIA A) con shock neurogénico y/o dependencia ventilatoria (C3–C5)"
+    ],
+    "complications": [
+      {
+        "name": "Parálisis diafragmática e insuficiencia respiratoria aguda / neumonía por aspiración",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Descenso de capacidad vital <15 mL/kg, respiración paradójica abdominal y fatiga respiratoria en lesiones C3–C6."
+      },
+      {
+        "name": "Shock neurogénico con asistolia vagal refleja (durante aspiración traqueal) y tromboembolismo venoso masivo",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Bradicardia extrema al aspirar secreciones traqueales; alto riesgo de TVP/TEP en los primeros días de parálisis."
+      }
+    ],
+    "prognosis": "Determinado por el grado ASIA inicial post-reanimación y el tiempo hasta descompresión quirúrgica; las lesiones incompletas tienen sustancial capacidad de recuperación funcional.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda lesión medular aguda o fractura vertebral inestable -> UCI neurocrítica / centro de trauma con Cirugía de Columna 24 h",
+      "Toda lesión cervical C1–C5 -> monitoreo respiratorio continuo en UCI incluso si ventila espontáneamente al ingreso"
+    ],
+    "follow_up_and_monitoring": "Rehabilitación neuro-motora intensiva precoz, manejo de vejiga e intestino neurogénico, prevención de úlceras por presión y vigilancia de disreflexia autonómica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cspine_acute_cord_management",
+      "scenario_label": "Traumatismo Raquimedular Agudo — Perfusión Medular, Vía Aérea Segura y Soporte Neurocrítico (DAS/RCEM 2024)",
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos con fractura vertebral inestable y/o lesión medular traumática aguda",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cspine_1L_norepi_crystalloid_fentanyl",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Noradrenalina IV (meta PAM 85–90 mmHg en lesión medular / shock neurogénico) + Cristaloides Isotónicos IV + Fentanilo IV titulado",
+          "selection_criteria": "Lesión medular aguda (ASIA A–D) para optimizar perfusión espinal durante 5–7 días y corregir shock neurogénico tras excluir hemorragia.",
+          "non_pharmacological_measures": [
+            "Restricción de movimiento espinal en bloque (log-roll); para intubación emplear videolaringoscopio + MILS abriendo parte anterior del collarín (DAS/RCEM 2024)",
+            "Descompresión y estabilización quirúrgica espinal precoz (<24 horas) ante compresión medular o inestabilidad vertebral",
+            "NO administrar megadosis rutinarias de metilprednisolona; iniciar tromboprofilaxis mecánica inmediata y farmacológica a las 24–72 h tras estabilización hemostática"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "DAS_RCEM_CSPINE_AIRWAY_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Protección mecánica espinal con videolaringoscopia + MILS, prevención estricta de hipoxia e hipotensión y soporte hemodinámico en lesión cervical."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Noradrenalina IV (vasopresor de elección en shock neurogénico y perfusión medular — efecto alfa + beta-1)",
+              "inn_en": "norepinephrine",
+              "drug_class": "Vasopresor catecolaminérgico alfa/beta-1 IV",
+              "rxcui": "7512",
+              "atc": [
+                "C01CA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.02–0.5 µg/kg/min IV titulando PAM 85–90 mmHg durante 5–7 días en lesión medular aguda",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días de soporte de perfusión medular en UCI"
+                },
+                "adjustments": {
+                  "renal": "Preferida sobre fenilefrina en lesiones >=T6 porque su actividad beta-1 evita agravar la bradicardia refleja.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Monitorizar arritmias e isquemia periférica.",
+                  "pregnancy_lactation": "Mantener PAM adecuada para perfusión medular y placentaria."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA invasiva continua (meta PAM 85–90 mmHg)",
+                  "FC, diuresis y examen motor ASIA diario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_spinal_cord_perfusion_and_neurogenic_shock",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Cristaloides Isotónicos Balanceados IV (expansión cautelosa sin sobrecarga pulmonar)",
+              "inn_en": "balanced crystalloid",
+              "drug_class": "Solución electrolítica isotónica balanceada IV",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "Bolos iniciales de 500–1000 mL IV tras excluir hemorragia (pasar pronto a vasopresor si vasoplejía)",
+                "maintenance_dose": "Mantenimiento euvolemicamente balanceado evitando edema medular/pulmonar",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Fase inicial de estabilización"
+                },
+                "adjustments": {
+                  "renal": "Evitar sobrecarga hídrica que empeore hipoxemia en parálisis intercostal.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Bolos fraccionados en ancianos.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Balance hídrico, SpO2 y PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cspine_neurogenic_shock_volume",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            },
+            {
+              "drug_name_es": "Fentanilo IV (analgesia titulable con mínimo impacto hemodinámico)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide sintético IV",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "25–50 µg IV en bolo lento",
+                "maintenance_dose": "25–50 µg IV PRN dolor cervical/dorsal (vigilando estrictamente mecánica ventilatoria en lesión cervical)",
+                "route": "iv",
+                "frequency_label": "Bolos IV titulados",
+                "dosing_interval_days": 0.08,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Fase aguda y postoperatoria"
+                },
+                "adjustments": {
+                  "renal": "Seguro en IRA.",
+                  "hepatic": "Titular en insuficiencia hepática.",
+                  "elderly_frail": "Dosis mínima (12.5–25 µg) en pacientes no intubados con lesión cervical.",
+                  "pregnancy_lactation": "Dosis mínima efectiva."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Capacidad vital / FR y SpO2",
+                  "Escala de dolor y PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.4,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cervical_spine_trauma_analgesia",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cspine_2L_atropine_omeprazole",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Rescate de Bradicardia y Gastroprotección: Atropina IV (bradicardia vagal sintomática) + Omeprazol IV (profilaxis úlcera de estrés en lesión medular)",
+          "selection_criteria": "Bradicardia severa (<45–50 lpm) con hipotensión o pausa sinusal al aspirar vía aérea en lesión cervical alta, y gastroprotección en UCI.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "DAS_RCEM_CSPINE_AIRWAY_2024",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "C",
+              "section_or_note": "Disponer de atropina IV en cabecera durante manipulación de vía aérea en lesión medular cervical alta por riesgo de bradicardia vagal severa."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Atropina IV (rescate de bradicardia neurogénica severa / reflejo vagal)",
+              "inn_en": "atropine",
+              "drug_class": "Anticolinérgico cronótropo IV",
+              "rxcui": "1223",
+              "atc": [
+                "A03BA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.5–1 mg IV en bolo rápido ante bradicardia sintomática o pre-aspiración si bradicardia extrema",
+                "maintenance_dose": "Repetir cada 3–5 min según respuesta (máx 3 mg)",
+                "route": "iv",
+                "frequency_label": "Bolos IV de rescate",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Rescate agudo de bradicardia vagal"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar delirio anticolinérgico o retención urinaria.",
+                  "pregnancy_lactation": "Usar en emergencia vital por bradicardia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Telemetría ECG continua y FC",
+                  "Presión arterial"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.5,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "neurogenic_shock_bradycardia_rescue",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Omeprazol IV (profilaxis de hemorragia digestiva por estrés en lesión medular aguda en UCI)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de la bomba de protones IV",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "40 mg IV inicial",
+                "maintenance_dose": "40 mg IV cada 24 horas durante fase aguda crítica en UCI",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Fase aguda de UCI neurocrítica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Máx 20 mg/día en cirrosis avanzada.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Apto en embarazo crítico."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos de sangrado digestivo",
+                  "Tolerancia enteral"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "spinal_cord_injury_stress_ulcer_prophylaxis",
+                  "indication_criticality": 76,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CSPINE_HIGH_DOSE_STEROID_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "SYSTEMIC_CORTICOSTEROID",
+        "CORTICOSTEROID_SYSTEMIC"
+      ],
+      "message": "Evitar megadosis rutinarias de corticosteroides sistémicos (metilprednisolona protocolo NASCIS) en traumatismo raquimedular agudo: aumentan significativamente sepsis, neumonía, hemorragia digestiva e hiperglucemia sin beneficio neurológico neto consistente.",
+      "guideline_ref": "DAS_RCEM_CSPINE_AIRWAY_2024"
+    },
+    {
+      "id": "DXGR_CSPINE_BRADYCARDIC_NEUROGENIC_SHOCK",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "C07A",
+        "C08DA",
+        "C08DB"
+      ],
+      "trigger_rx_tags": [
+        "BETA_BLOCKER",
+        "NON_DHP_CCB",
+        "BRADYCARDIC_AV_BLOCK"
+      ],
+      "message": "CONTRAINDICACIÓN en lesión medular cervical/torácica alta (>=T6): la denervación simpática deja tono vagal sin oposición; los betabloqueantes, verapamilo/diltiazem y cronótropos negativos precipitan bradicardia extrema y asistolia.",
+      "guideline_ref": "DAS_RCEM_CSPINE_AIRWAY_2024"
+    },
+    {
+      "id": "DXGR_CSPINE_ANTICOAG_EPIDURAL_HEMATOMA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB",
+        "B01AD"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "VITAMIN_K_ANTAGONIST",
+        "THROMBOLYTIC"
+      ],
+      "message": "CONTRAINDICACIÓN en fractura vertebral inestable o lesión medular aguda pre-descompresión: suspender y revertir anticoagulantes (apixabán, warfarina, heparinas) por riesgo catastrófico de hematoma epidural espinal compresivo.",
+      "guideline_ref": "EURO_TRAUMA_BLEEDING_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "DAS_RCEM_CSPINE_AIRWAY_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "EURO_TRAUMA_BLEEDING_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "38699880",
+      "note": "Wiles MD et al. DAS/AoA/RCEM Guidelines Anaesthesia 2024"
+    },
+    {
+      "type": "PMID",
+      "id": "36859355",
+      "note": "Rossaint R et al. European Trauma Guideline 2023"
+    },
+    {
+      "type": "ICD11",
+      "id": "NA31"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicology_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "2b2be86956466f66"
+  }
+}

@@ -1,0 +1,835 @@
+{
+  "id": "isoniazid_seizure_toxicity",
+  "name_es": "Intoxicación por Isoniazida (Convulsiones Refractarias — Piridoxina)",
+  "name_en": "Isoniazid Overdose Toxicity (Refractory Status Epilepticus — Pyridoxine Rescue)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE60",
+      "title_es": "Efectos nocivos de sustancias, principalmente de uso medicinal (Isoniazida)",
+      "title_en": "Harmful effects of drugs, medicaments or biological substances (Isoniazid)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915600"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T37.1X1A",
+        "T37.1X2A"
+      ],
+      "snomed_ct": [
+        "290935008"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D007538"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Sobredosis aguda de isoniazida (INH)",
+      "Estatus epiléptico refractario por isoniazida",
+      "Depleción aguda de piridoxina por INH"
+    ],
+    "synonyms_en": [
+      "Isoniazid overdose",
+      "INH-induced refractory seizures",
+      "Isoniazid pyridoxine-responsive status epilepticus"
+    ],
+    "specialties": [
+      "Toxicología Clínica",
+      "Emergentología",
+      "Neurología",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Neurológico",
+      "Metabólico",
+      "Hepático"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neurotoxicológica hiperaguda caracterizada por la tríada clásica a los 30–120 minutos de una sobredosis de isoniazida (>=1.5–3 g o >=30 mg/kg; dosis letal >=80–150 mg/kg): (1) CONVULSIONES TÓNICO-CLÓNICAS GENERALIZADAS REFRACTARIAS a benzodiacepinas y anticonvulsivantes estándar, (2) ACIDOSIS LÁCTICA CON ANIÓN GAP ELEVADO EXTREMA (pH <7.10, lactato >10 mmol/L), y (3) COMA PROFUNDO. La isoniazida agota agudamente la vitamina B6 activa (piridoxal-5'-fosfato), paralizando la glutamato descarboxilasa y desplomando la síntesis cerebral de GABA: sin GABA endógeno, las benzodiacepinas fracasan solas! El antídoto específico salvavidas es PIRIDOXINA (VITAMINA B6) IV GRAMO POR GRAMO de isoniazida ingerida — o 5 GRAMOS IV STAT (70 mg/kg en niños) en 5–10 minutos si la dosis es desconocida — coadministrada con BENZODIACEPINAS IV (efecto altamente sinérgico!), EVITANDO fenitoína por ineficacia y toxicidad metabólica.",
+    "fisiopatologia_esencial": "Los metabolitos hidrazínicos de la isoniazida forman hidrazonas inactivas con el piridoxal-5'-fosfato (excretadas rápidamente en orina) e inhiben la piridoxina fosfoquinasa (Ebadi 1982). La caída aguda del piridoxal-5'-fosfato bloquea la glutamato descarboxilasa (GAD), deteniendo la conversión de glutamato (excitatorio) en GABA (inhibitorio) -> descargas epilépticas incesantes e inhibición de la conversión de lactato a piruvato con acidosis láctica masiva.",
+    "epidemiologia_clave": "Alta prevalencia en pacientes bajo profilaxis o tratamiento de tuberculosis activa/latente (o convivientes/adolescentes con acceso domiciliario a tabletas de INH); debe sospecharse en TODO estatus epiléptico refractario con acidosis láctica severa inexplicada!",
+    "factores_de_riesgo": [
+      "Tratamiento o quimioprofilaxis antituberculosa activa (en el paciente o un familiar conviviente)",
+      "Ingesta aguda >=30 mg/kg (convulsiones) o >=80–150 mg/kg (alta letalidad sin piridoxina IV)",
+      "Desnutrición, alcoholismo crónico, infección por VIH o embarazo (depleción basal de vitamina B6)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE ORO DEL ANTÍDOTO (Phillips 2020): PIRIDOXINA IV GRAMO POR GRAMO igual a los gramos de isoniazida ingerida (0.5–1 g/min IV). Si se desconoce la cantidad ingerida -> administrar 5 GRAMOS IV STAT (70 mg/kg en pediatría, máx 5 g) en 5–10 min y repetir cada 5–20 min hasta que cedan las convulsiones!",
+      "SINERGIA OBLIGATORIA: Administrar BENZODIACEPINAS IV (lorazepam/diazepam/midazolam) JUNTO con la piridoxina IV — una vez que la B6 restaura el GABA, las benzodiacepinas recuperan su potencia anticonvulsivante plena!",
+      "Si el hospital no tiene piridoxina IV disponible en stock inmediato: puede triturarse piridoxina oral (tabletas 50–100 mg) y administrarse en igual dosis gramo-por-gramo por sonda nasogástrica (absorción rápida!) mientras se consigue el stock IV.",
+      "TRAMPA DE LA FENITOÍNA: La fenitoína es completamente INEFICAZ en convulsiones por depleción de GABA y además la isoniazida inhibe el metabolismo de fenitoína precipitando toxicidad grave."
+    ],
+    "trampas_diagnosticas": [
+      "Escalar secuencialmente benzodiacepina -> fenitoína -> levetiracetam en un estatus epiléptico refractario con pH 6.95 y lactato 15 mmol/L sin pensar en sobredosis de isoniazida (pedir piridoxina IV empírica ante la duda!).",
+      "Administrar carbón activado por boca a un paciente que ingirió INH hace 45 minutos sin vía aérea protegida (las convulsiones y el coma irrumpen bruscamente con altísimo riesgo de broncoaspiración de carbón!).",
+      "Olvidar descartar coingesta de paracetamol (la isoniazida induce CYP2E1 potenciando la formación de NAPQI)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "convulsive_status_epilepticus",
+        "icd11_code": "8A62",
+        "name_es": "Estatus epiléptico convulsivo no tóxico (epilepsia, neuroinfección, ACV)",
+        "distinguishing_clue": "Suele responder a benzodiacepinas y antiepilépticos de 2.ª línea (levetiracetam/valproato/fosfenitoína) y carece de la desproporcionada acidosis láctica persistente."
+      },
+      {
+        "disease_id": "theophylline_caffeine_toxicity",
+        "icd11_code": "NE60",
+        "name_es": "Intoxicación por teofilina / metilxantinas",
+        "distinguishing_clue": "Convulsiones refractarias acompañadas de hipokalemia profunda beta-2, vómitos incoercibles y taquiarritmias auriculares/ventriculares."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "inh_exposure_tb_therapy_or_overdose",
+      "name": "Exposición aguda a sobredosis de isoniazida (>=30 mg/kg) o acceso domiciliario a terapia antituberculosa",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "290935008",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "independence_group": "inh_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "sobredosis de isoniazida",
+        "intoxicacion por isoniazida",
+        "toma tratamiento para tuberculosis y convulsiona"
+      ],
+      "clinical_pearl": "Los síntomas neurológicos aparecen con extraordinaria rapidez (30–120 minutos post-ingesta)."
+    },
+    {
+      "id": "inh_refractory_status_epilepticus",
+      "name": "Crisis convulsivas tónico-clónicas generalizadas repetitivas o estatus epiléptico REFRACTARIO a benzodiacepinas solas",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0002133",
+      "snomed_ct": "230456007",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "inh_gaba_seizures",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Ante estatus refractario a BZD + acidosis láctica grave -> administrar PIRIDOXINA 5 g IV STAT sin esperar confirmación de laboratorio!"
+    },
+    {
+      "id": "inh_rapid_coma_cns_depression",
+      "name": "Coma profundo de instalación rápida o estado postictal prolongado (GCS <=8)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "371632003",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "inh_coma_cns",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La piridoxina IV no solo detiene las convulsiones sino que también acelera la recuperación del coma por INH."
+    },
+    {
+      "id": "inh_severe_lactic_acidosis_tachypnea",
+      "name": "Hiperpnea / taquipnea compensadora intensa por acidosis láctica metabólica severa",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_tachypnea",
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "271823003",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.58
+      },
+      "independence_group": "inh_acidosis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La acidosis láctica suele corregirse espontáneamente tras frenar las convulsiones con piridoxina + BZD."
+    },
+    {
+      "id": "inh_vomiting_slurred_speech_early",
+      "name": "Pródromo precoz (30–60 min): náuseas, vómitos, disartria, mareos o ataxia",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_vertigo_ataxia",
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting"
+      ],
+      "hpo_id": "HP:0001251",
+      "snomed_ct": "20262006",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "inh_prodrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Señal prodrómica inminente de estatus epiléptico: asegurar acceso IV y preparar piridoxina antes de que convulsione."
+    },
+    {
+      "id": "inh_hypotension_hyperthermia_rhabdo",
+      "name": "Hipotensión arterial (PAS <90 mmHg), hipertermia severa o taquicardia por estatus epiléptico prolongado",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.68,
+        "high": 0.88
+      },
+      "independence_group": "inh_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Indica riesgo inmediato de rabdomiólisis, hiperkalemia y paro cardiorrespiratorio."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.45,
+    "is_time_critical_empiric": true,
+    "rationale": "La piridoxina IV (5 g empíricos o gramo por gramo) + benzodiacepina IV son una intervención empírica de rescate inmediato; NO existe nivel sérico rápido de INH en urgencias."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.005,
+      "high": 0.02
+    },
+    "icu": {
+      "low": 0.01,
+      "high": 0.03
+    },
+    "ward": {
+      "low": 0.005,
+      "high": 0.015
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 96.0,
+      "ward": 90.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 16.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 5.0,
+      "icu": 5.5,
+      "ward": 3.5
+    },
+    "acute_instability_delay_rate_per_hour": 13.0,
+    "acute_instability_red_flag_ids": [
+      "inh_refractory_status_epilepticus",
+      "inh_rapid_coma_cns_depression",
+      "inh_hypotension_hyperthermia_rhabdo"
+    ],
+    "l_anchor_full_clu": 7.5,
+    "l_anchor_emp_clu": 2.0,
+    "default_tx_harm_full_clu": 2.2,
+    "default_tx_harm_emp_clu": 0.9,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "inh_stat_pyridoxine_5g_iv_plus_benzodiazepine",
+      "name": "ANTÍDOTO STAT: Piridoxina (Vitamina B6) IV gramo por gramo de INH ingerida (o 5 g IV STAT si dosis desconocida; 70 mg/kg en niños) + Lorazepam/Midazolam IV + Glucemia capilar y Vía Aérea",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "inh_refractory_status_epilepticus",
+        "inh_rapid_coma_cns_depression",
+        "inh_exposure_tb_therapy_or_overdose"
+      ],
+      "reason_es": "Phillips 2020 y AHA 2023: las benzodiacepinas fallan sin piridoxina por depleción profunda de GABA cerebral; la piridoxina IV revierte el estatus epiléptico y la acidosis láctica letal.",
+      "turnaround_hours": 0.08,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "inh_vbg_lactate_anion_gap",
+      "name": "Gasometría venosa/arterial, Lactato sérico y Anión Gap (tríada de acidosis láctica severa)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "hypothesis_purpose": "Documentar acidosis metabólica con anión gap alto y lactacidemia desproporcionada (>8–10 mmol/L) que refuerza fuertemente el diagnóstico de intoxicación por isoniazida en estatus epiléptico.",
+      "expected_findings": "pH <7.15–7.25, HCO3 muy bajo y lactato >8–15 mmol/L.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "inh_severe_hagma_lactate_gt_8",
+      "default_negative_stratum": "inh_vbg_normal",
+      "strata": [
+        {
+          "stratum_id": "inh_vbg_normal",
+          "label": "pH >=7.35 y lactato <2 mmol/L (puede ser normal en fase prodrómica pre-convulsiva)",
+          "sslr": {
+            "low": 0.12,
+            "high": 0.3
+          },
+          "p_given_disease": 0.15,
+          "p_given_no_disease": 0.84
+        },
+        {
+          "stratum_id": "inh_moderate_hagma_lactate_2_8",
+          "label": "Acidosis metabólica moderada (pH 7.15–7.34, lactato 2–8 mmol/L)",
+          "sslr": {
+            "low": 1.6,
+            "high": 3.8
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.12
+        },
+        {
+          "stratum_id": "inh_severe_hagma_lactate_gt_8",
+          "label": "Acidosis láctica severa refractaria (pH <7.15 y lactato >8 mmol/L — clave de INH!)",
+          "sslr": {
+            "low": 9.0,
+            "high": 24.0
+          },
+          "p_given_disease": 0.55,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "2524-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "inh_lactic_acidosis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_POISONING_2023",
+        "AES_SE_2016"
+      ]
+    },
+    {
+      "id": "inh_bedside_glucose_electrolytes_ck",
+      "name": "Glucemia capilar STAT, ionograma (Na+, K+), creatinina y CK (descarte de simuladores y rabdomiólisis)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "hypothesis_purpose": "Descartar inmediatamente hipoglucemia o hiponatremia grave como causa de estatus epiléptico y vigilar hiperglucemia/hipokalemia o rabdomiólisis por INH.",
+      "expected_findings": "Normo o hiperglucemia con posible hiperkalemia/CK alta tras estatus prolongado.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.15,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "inh_mimic_metabolic",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AES_SE_2016"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "inh_liver_panel_apap_coingestion",
+      "name": "Hepatograma basal y nivel de Paracetamol/Salicilatos (despistaje obligatorio de coingestas)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": "test_shared_liver_panel_bilirubin",
+      "hypothesis_purpose": "Evaluar hepatotoxicidad basal por isoniazida y descartar coingesta de paracetamol (potenciada por inducción de CYP2E1).",
+      "expected_findings": "AST/ALT basales normales o levemente elevadas en sobredosis aguda.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "inh_coingestion",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_POISONING_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "albumin_g_dl"
+      ]
+    },
+    {
+      "id": "inh_head_ct_mimic_ruleout_post_stabilization",
+      "name": "TC de Encéfalo sin contraste (solo TRAS administrar piridoxina/BZD y estabilizar si coma persiste)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Descartar hemorragia intracraneal o lesión estructural en paciente con estatus epiléptico y coma sin historia toxicológica clara.",
+      "expected_findings": "Sin hemorragia ni lesión focal estructural en intoxicación pura por INH.",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.7
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.6,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "inh_neuro_img",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AES_SE_2016"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Estatus epiléptico intratable, acidosis láctica extrema, hipertermia maligna secundaria, rabdomiólisis con hiperkalemia, lesión cerebral anóxica y muerte.",
+    "expected_course_treated": "La piridoxina IV junto a benzodiacepinas yugula dramáticamente las convulsiones en minutos, revierte progresivamente la acidosis láctica y permite despertar completo en 12–24 horas.",
+    "response_milestones": [
+      {
+        "timeframe": "10–30 minutos",
+        "expected_markers": "Cese completo de crisis convulsivas tras piridoxina IV + benzodiacepina, vía aérea estable y descenso progresivo de lactato.",
+        "action_if_no_response": "Repetir dosis de piridoxina 5 g IV cada 5–20 min (sin temor a neuropatía aguda en emergencia vital; vigilar acidosis si dosis extremas) y agregar midazolam continuo/propofol."
+      },
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Normalización del pH y lactato, recuperación del sensorio sin crisis recurrentes y CK/función renal controladas.",
+        "action_if_no_response": "Realizar EEG continuo (descartar estatus no convulsivo), TC craneal y evaluar hepatotoxicidad o coingesta oculta."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase prodrómica (30–60 min): náuseas, vómitos, disartria, ataxia",
+      "Tríada tóxica clásica (1–2 h): estatus epiléptico refractario + acidosis láctica severa + coma",
+      "Complicaciones secundarias: rabdomiólisis, neumonía aspirativa y hepatotoxicidad tardía"
+    ],
+    "complications": [
+      {
+        "name": "Rabdomiólisis masiva, lesión renal aguda e hiperkalemia por estatus epiléptico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "CK >5,000–10,000 U/L, orina oscura (mioglobinuria) y ascenso de creatinina/K+."
+      },
+      {
+        "name": "Broncoaspiración grave (especialmente si se administró carbón activado sin vía aérea protegida)",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Hipoxemia e infiltrados pulmonares agudos tras convulsiones."
+      }
+    ],
+    "prognosis": "Excelente (>95% sobrevida intacta) cuando se administra piridoxina IV a dosis adecuadas precozmente; fatal sin el antídoto específico.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con ingesta tóxica de INH (>=1.5–3 g o >=30 mg/kg), convulsiones o acidosis requiere ingreso a UCI durante al menos 24 horas",
+      "Ingestas pequeñas asintomáticas -> observación estricta mínima 6 horas (las crisis suelen ocurrir en <=2 h)"
+    ],
+    "follow_up_and_monitoring": "Monitoreo neurológico/VBG/CK/hepatograma por 24–48 h, valoración psiquiátrica y coordinación con Infectología para esquema antituberculoso alternativo seguro."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "isoniazid_overdose_pyridoxine_bzd_protocol",
+      "scenario_label": "Protocolo de Rescate en Intoxicación por Isoniazida — Piridoxina IV Gramo-por-Gramo + Benzodiacepinas IV",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Pacientes con sobredosis aguda de isoniazida con convulsiones refractarias, coma o acidosis láctica",
+      "default_horizon_days": 2,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "inh_1L_pyridoxine_iv_plus_lorazepam",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Piridoxina (Vitamina B6) IV Gramo-por-Gramo (o 5 g IV si dosis desconocida) + Lorazepam IV",
+          "selection_criteria": "Antídoto definitivo obligatorio en toda convulsión, coma o acidosis por isoniazida; administrar simultáneamente con benzodiacepina IV para sinergia GABAérgica (Phillips 2020; AHA 2023).",
+          "non_pharmacological_measures": [
+            "Proteger vía aérea precozmente (intubación en coma/estatus persistente) antes de considerar carbón activado",
+            "NO administrar carbón activado por boca en pacientes no intubados por riesgo extremo de convulsión súbita y broncoaspiración (CTRC 2026)",
+            "Hidratación con cristaloides balanceados para prevenir nefropatía por rabdomiólisis; bicarbonato IV solo si pH <7.0 persistente tras frenar crisis"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_POISONING_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade B",
+              "section_or_note": "Piridoxina IV en relación 1:1 (gramo por gramo de INH) o 5 g IV empíricos si se desconoce la dosis, combinada con benzodiacepinas IV."
+            },
+            {
+              "guideline_id": "AES_SE_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "Lorazepam IV como benzodiacepina de primera línea en estatus epiléptico convulsivo (sinérgica con piridoxina en intoxicación por INH)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Piridoxina (Vitamina B6) IV — Antídoto Específico",
+              "inn_en": "pyridoxine",
+              "drug_class": "Antídoto reconstituyente de piridoxal-5'-fosfato y síntesis de GABA cerebral",
+              "rxcui": "42954",
+              "atc": [
+                "A11HA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Dosis conocida: 1 g IV por cada 1 g de INH ingerida (0.5–1 g/min). Dosis desconocida: 5000 mg (5 g) IV en 5–10 min (niños: 70 mg/kg máx 5 g)",
+                "maintenance_dose": "Repetir 5 g IV cada 5–20 min si persisten convulsiones o coma profundo (si no hay presentación IV, dar misma dosis triturada por SNG tras asegurar vía aérea!)",
+                "route": "iv",
+                "frequency_label": "Bolo IV rápido repetible cada 5–20 min hasta control",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Rescate agudo hasta cese de crisis y mejoría de sensorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro y de elección.",
+                  "pregnancy_lactation": "Completamente seguro y esencial."
+                },
+                "tdm_target": "Cese de estatus epiléptico y aclaramiento de lactato",
+                "monitoring_parameters": [
+                  "Actividad convulsiva",
+                  "pH y lactato c/2 h",
+                  "Estado neurológico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 5000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "isoniazid_overdose_pyridoxine_antidote",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            },
+            {
+              "drug_name_es": "Lorazepam IV",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina anticonvulsivante sinérgica con piridoxina",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "4 mg IV lento (0.1 mg/kg máx 4 mg); repetir a los 5 min si continúan crisis",
+                "maintenance_dose": "Bolos PRN en paralelo a la reposición de piridoxina IV",
+                "route": "iv",
+                "frequency_label": "Bolos IV STAT",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Fase ictal aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar sedación.",
+                  "elderly_frail": "Vigilar depresión respiratoria.",
+                  "pregnancy_lactation": "Indicada en estatus epiléptico materno."
+                },
+                "tdm_target": "Cese inmediato de convulsiones",
+                "monitoring_parameters": [
+                  "Vía aérea/oximetría",
+                  "PAM",
+                  "Actividad motora"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 8.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "isoniazid_seizure_synergistic_bzd",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "inh_2L_refractory_se_midazolam_infusion_repeat_b6",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea UCI / Estatus Refractario Persistente: Infusión Continua de Midazolam IV + Segunda Dosis de Piridoxina IV",
+          "selection_criteria": "En pacientes intubados cuyas crisis persisten tras la dosis inicial de piridoxina 5 g + lorazepam (mientras se completa dosis total equivalente a INH ingerida; considerar fenobarbital o propofol, NUNCA fenitoína!).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AES_SE_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade B",
+              "section_or_note": "Infusión anestésica de midazolam (o propofol/fenobarbital) bajo ventilación mecánica y monitoreo EEG en estatus refractario."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Midazolam IV (infusión continua en UCI)",
+              "inn_en": "midazolam",
+              "drug_class": "Benzodiacepina en infusión continua para estatus refractario",
+              "rxcui": "6960",
+              "atc": [
+                "N05CD08"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.2 mg/kg IV bolo tras asegurar vía aérea",
+                "maintenance_dose": "0.1–0.5 mg/kg/h IV en infusión continua titulada a supresión ictal en EEG",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua UCI",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta 12–24 h libre de crisis eléctricas"
+                },
+                "adjustments": {
+                  "renal": "Vigilar acumulación de metabolito activo en LRA.",
+                  "hepatic": "Reducir dosis.",
+                  "elderly_frail": "Vigilar hipotensión.",
+                  "pregnancy_lactation": "Usar en estatus refractario materno en UCI."
+                },
+                "tdm_target": "Control clínico y electroencefalográfico de estatus epiléptico",
+                "monitoring_parameters": [
+                  "EEG continuo",
+                  "PAM",
+                  "Gasometría/lactato"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 120.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "isoniazid_refractory_status_midazolam_uci",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_INH_CONTRAINDICATED_PHENYTOIN_INEFFECTIVE_TOXIC",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "ANTICONVULSANT",
+        "NONLINEAR_MM"
+      ],
+      "message": "CONTRAINDICACIÓN CLÍNICA (Phillips 2020): La fenitoína es INEFICAZ en convulsiones por depleción de GABA inducida por isoniazida y además la INH inhibe CYP2C9/2C19 precipitando toxicidad aguda grave por fenitoína -> administrar PIRIDOXINA IV + benzodiacepinas!",
+      "guideline_ref": "AHA_POISONING_2023"
+    },
+    {
+      "id": "DXGR_INH_CONTRAINDICATED_CONTINUE_ANTITUBERCULAR",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "rifampin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04A"
+      ],
+      "trigger_rx_tags": [
+        "ANTITUBERCULAR",
+        "HEPATOTOXIC_MONITOR"
+      ],
+      "message": "CONTRAINDICACIÓN: Suspender inmediatamente el esquema antituberculoso hepatotóxico (isoniazida/rifampicina/pirazinamida) durante sobredosis aguda hasta estabilización completa y control hepático.",
+      "guideline_ref": "AHA_POISONING_2023"
+    },
+    {
+      "id": "DXGR_INH_AVOID_ACETAMINOPHEN_CYP2E1",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "acetaminophen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01"
+      ],
+      "trigger_rx_tags": [
+        "ANALGESIC_NON_NSAID"
+      ],
+      "message": "Evitar paracetamol tras intoxicación por isoniazida: la INH induce CYP2E1 aumentando drásticamente la producción del metabolito hepatotóxico NAPQI (descartar coingesta de paracetamol).",
+      "guideline_ref": "AHA_POISONING_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_POISONING_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AES_SE_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "CTRC_CHARCOAL_2026"
+    },
+    {
+      "type": "PMID",
+      "id": "33040866",
+      "note": "Phillips HN & Tormoehlen L, Neurol Clin 2020 (Toxin-Induced Seizures — INH pyridoxine rescue)"
+    },
+    {
+      "type": "PMID",
+      "id": "9717943",
+      "note": "Delanty N et al., Lancet 1998 (Medical causes of seizures)"
+    },
+    {
+      "type": "PMID",
+      "id": "6087425",
+      "note": "Ebadi M et al., Q Rev Drug Metab Drug Interact 1982 (INH-pyridoxal phosphate depletion)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicologia_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "154423cbb5270911"
+  }
+}

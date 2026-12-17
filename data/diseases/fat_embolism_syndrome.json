@@ -1,0 +1,907 @@
+{
+  "id": "fat_embolism_syndrome",
+  "name_es": "Síndrome de Embolia Grasa",
+  "name_en": "Fat Embolism Syndrome (FES)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NF0A.0",
+      "title_es": "Embolia grasa traumática",
+      "title_en": "Traumatic fat embolism",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1480736888"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T79.1XXA"
+      ],
+      "snomed_ct": [
+        "4305003"
+      ],
+      "mondo": [
+        "MONDO:0005348"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D004620"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Embolia grasa traumática",
+      "SEG",
+      "Síndrome de embolización grasa postfractura"
+    ],
+    "synonyms_en": [
+      "Fat embolism syndrome",
+      "FES",
+      "Traumatic fat embolism"
+    ],
+    "specialties": [
+      "Terapia Intensiva",
+      "Traumatología y Ortopedia",
+      "Emergentología",
+      "Neumonología"
+    ],
+    "organ_systems": [
+      "Respiratorio",
+      "Neurológico",
+      "Hematológico",
+      "Cutáneo"
+    ],
+    "etiology_category": "traumatic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome multiorgánico potencialmente fatal que aparece característicamente entre 24 y 72 horas después de fracturas de huesos largos (fémur/tibia), pelvis, enclavado intramedular, artroplastia o liposucción extensa. Se define clásicamente por la tríada clínica (criterios de Gurd y Wilson / Schonfeld): (1) insuficiencia respiratoria hipoxémica progresiva hasta SDRA, (2) disfunción neurológica aguda (confusión, agitación, focalidad o coma con patrón 'cielo estrellado' en RM cerebral DWI), y (3) exantema petequial en axilas, cuello anterior, conjuntivas y mucosa oral (altamente específico, presente en 20–50%). Es un diagnóstico de exclusión que exige descartar TEP y hematoma intracraneal; su tratamiento se basa en soporte respiratorio protector (SDRA), estabilidad hemodinámica y fijación quirúrgica temprana de las fracturas, evitando anticoagulación terapéutica dirigida a la grasa.",
+    "fisiopatologia_esencial": "Combina teoría mecánica (glóbulos grasos medulares ingresan a sinusoides venosos rotos y obstruyen capilares pulmonares y sistémicos vía shunt/FOP) y teoría bioquímica (la lipasa pulmonar hidroliza los triglicéridos neutros en ácidos grasos libres altamente tóxicos que provocan lesión endotelial difusa, neumonitis química/SDRA, trombocitopenia por consumo y microhemorragias cerebrales).",
+    "epidemiologia_clave": "Ocurre clínicamente en 1–10% de las fracturas de fémur/pelvis (mayor en fracturas bilaterales o no inmovilizadas); la fijación quirúrgica precoz (<24 h) reduce significativamente su incidencia. Mortalidad contemporánea ~5–15% en UCI.",
+    "factores_de_riesgo": [
+      "Fracturas cerradas de diáfisis femoral, tibial o anillo pélvico (especialmente bilaterales o con retraso en inmovilización/fijación)",
+      "Instrumentación intramedular, artroplastia bilateral de rodilla/cadera o liposucción de gran volumen",
+      "Hipovolemia prolongada (disminuye presión venosa facilitando entrada de médula grasa) y foramen oval permeable"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "VENTANA TEMPORAL CLAVE (24–72 HORAS): Un paciente joven con fractura de fémur inicialmente estable que a las 36 horas desarrolla hipoxemia súbita + confusión -> examinar INMEDIATAMENTE conjuntivas, axilas, pliegues supraclaviculares y paladar buscando petequias!",
+      "La RM cerebral (DWI/SWI) muestra el clásico patrón 'starfield' (múltiples microinfartos/microhemorragias en sustancia blanca profunda y cuerpo calloso) aun cuando la TC de encéfalo inicial es completamente NORMAL.",
+      "NO existe tratamiento específico que disuelva émbolos grasos: la HEPARINA está contraindicada como terapia del SEG porque activa la lipoproteína lipasa aumentando los ácidos grasos libres tóxicos y agrava el sangrado fracturario/cerebral.",
+      "La mejor medida preventiva y controladora es la estabilización ortopédica temprana (<24 h) combinada con ventilación protectora (GLOBAL_ARDS_2024)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en una TC de cráneo normal para descartar embolia grasa cerebral (la TC suele ser anodina; la RM DWI es la modalidad sensible).",
+      "Anticoagular empíricamente a dosis plenas asumiendo TEP sin confirmar defecto de relleno en Angio-TC pulmonar (riesgo hemorrágico severo en el foco fracturario y microhemorragias cerebrales).",
+      "Atribuir la taquicardia, fiebre y descenso de hemoglobina/plaquetas únicamente a sangrado oculto o sepsis sin buscar petequias axilares/conjuntivales."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pulmonary_embolism",
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo pulmonar agudo (TEP)",
+        "distinguishing_clue": "Defecto de relleno trombótico en Angio-TC pulmonar; carece de petequias axilares/conjuntivales y de patrón 'starfield' cerebral."
+      },
+      {
+        "disease_id": "ards_acute_respiratory_distress",
+        "icd11_code": "CB00",
+        "name_es": "SDRA traumático por contusión pulmonar o transfusión (TRALI)",
+        "distinguishing_clue": "Inicio más precoz (<6 h tras transfusión en TRALI o inmediato en contusión torácica) sin encefalopatía focal ni petequias."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "fes_long_bone_pelvic_fracture_24_72h",
+      "name": "Antecedente reciente (24–72 h) de fractura de hueso largo (fémur/tibia), pelvis, cirugía ortopédica o liposucción",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002659",
+      "snomed_ct": "125605004",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "fes_trauma_trigger",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "MOJ_FES_REVIEW_2021",
+      "narrative_phrases_es": [
+        "fractura de femur hace 48 horas",
+        "enclavado endomedular reciente",
+        "postoperatorio de liposuccion",
+        "embolia grasa postfractura"
+      ],
+      "clinical_pearl": "Más del 90% de los casos aparecen entre las 24 y 72 horas posteriores al trauma óseo (o de forma fulminante intraoperatoria durante fresado intramedular)."
+    },
+    {
+      "id": "fes_acute_hypoxemia_tachypnea",
+      "name": "Insuficiencia respiratoria hipoxémica aguda (SpO2 <90%, PaO2 <60 mmHg) y taquipnea progresiva",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "coarse_parent_ids": [
+        "concept_acute_worsening_dyspnea"
+      ],
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "fes_respiratory_major",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Criterio mayor de Gurd más frecuente (~90–95%): suele ser el primer signo antes de las manifestaciones neurológicas y cutáneas."
+    },
+    {
+      "id": "fes_acute_neuro_encephalopathy_focal",
+      "name": "Disfunción neurológica aguda no explicada por TCE (confusión, agitación, estupor, coma o focalidad motora)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "fes_neuro_major",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Criterio mayor de Gurd (~80%): suele ser reversible con soporte adecuado aunque inicialmente impresione como coma profundo."
+    },
+    {
+      "id": "fes_petechial_rash_axilla_conjunctiva",
+      "name": "Exantema petequial en axilas, región anterior del cuello, tórax superior, conjuntivas o mucosa oral",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_purpura_petechiae_bleeding",
+      "coarse_parent_ids": [
+        "concept_rash_exanthem"
+      ],
+      "hpo_id": "HP:0000967",
+      "snomed_ct": "271813007",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "fes_petechiae_major",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "petequias en axilas y conjuntivas",
+        "exantema petequial en torax superior",
+        "petequias subconjuntivales tras fractura"
+      ],
+      "clinical_pearl": "Signo patognomónico (criterio mayor de Gurd y 5 puntos en Schonfeld), fugaz (aparece 24–72 h y desaparece en pocos días): su ausencia NO descarta SEG."
+    },
+    {
+      "id": "fes_tachycardia_gt_110",
+      "name": "Taquicardia sinusal persistente (FC >110 lpm)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "fes_minor_systemic",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Criterio menor de Gurd y Wilson (>110–120 lpm)."
+    },
+    {
+      "id": "fes_unexplained_fever_gt_385",
+      "name": "Fiebre inexplicable (>38.5 °C) sin infección documentada",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.6
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "fes_minor_systemic",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Criterio menor de Gurd por respuesta inflamatoria sistémica a ácidos grasos libres."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Iniciar oxigenoterapia/soporte ventilatorio protector e inmovilización ósea de inmediato mientras Angio-TC descarta TEP y RM confirma patrón cerebral."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.008,
+      "high": 0.025
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.045
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 88.0,
+      "icu": 92.0,
+      "ward": 85.0
+    },
+    "fn_catastrophic_k": 80.0,
+    "fp_catastrophic_k": 20.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "icu": 2.5,
+      "ward": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 6.5,
+    "acute_instability_red_flag_ids": [
+      "fes_acute_hypoxemia_tachypnea",
+      "fes_acute_neuro_encephalopathy_focal",
+      "fes_petechial_rash_axilla_conjunctiva"
+    ],
+    "l_anchor_full_clu": 9.5,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.12
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "fes_stat_oxygen_abg_ctpa_ruleout_pe",
+      "name": "Oxigenoterapia de alto flujo / Soporte ventilatorio protector + Gasometría arterial + Angio-TC pulmonar (descartar TEP antes de anticoagular) + Inmovilización ósea",
+      "category": "mimic_ruleout",
+      "trigger_red_flag_ids": [
+        "fes_acute_hypoxemia_tachypnea",
+        "fes_acute_neuro_encephalopathy_focal",
+        "fes_petechial_rash_axilla_conjunctiva"
+      ],
+      "reason_es": "La hipoxemia postfractura exige oxigenación inmediata y descarte urgente de TEP mediante Angio-TC antes de administrar anticoagulación terapéutica perjudicial en el SEG.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "fes_abg_pao2_fio2_ratio",
+      "name": "Gasometría arterial (PaO2/FiO2 y gradiente A-a)",
+      "category": "laboratory",
+      "role": "severity_staging",
+      "hypothesis_purpose": "Cuantificar insuficiencia respiratoria hipoxémica y criterios de SDRA (GLOBAL_ARDS_2024) que guían necesidad de ventilación mecánica protectora.",
+      "expected_findings": "PaO2 <60 mmHg con FiO2 ambiental o PaO2/FiO2 <200–300 mmHg.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.28
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "fes_pf_lt_200_ards",
+      "default_negative_stratum": "fes_pf_gt_300_normal",
+      "strata": [
+        {
+          "stratum_id": "fes_pf_gt_300_normal",
+          "label": "PaO2/FiO2 >300 mmHg sin hipoxemia significativa",
+          "sslr": {
+            "low": 0.1,
+            "high": 0.28
+          },
+          "p_given_disease": 0.12,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "fes_pf_200_to_300",
+          "label": "Hipoxemia moderada (PaO2/FiO2 200–300 mmHg)",
+          "sslr": {
+            "low": 1.4,
+            "high": 3.2
+          },
+          "p_given_disease": 0.36,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "fes_pf_lt_200_ards",
+          "label": "Hipoxemia severa rango SDRA (PaO2/FiO2 <200 mmHg)",
+          "sslr": {
+            "low": 5.5,
+            "high": 14.0
+          },
+          "p_given_disease": 0.52,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "loinc_code": "50984-4",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "fes_gas_exchange",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "MOJ_FES_REVIEW_2021",
+        "GLOBAL_ARDS_2024"
+      ]
+    },
+    {
+      "id": "fes_brain_mri_dwi_starfield",
+      "name": "Resonancia Magnética Cerebral (DWI / SWI — Patrón 'Starfield / Cielo Estrellado')",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Modalidad de mayor sensibilidad y especificidad para confirmar embolia grasa cerebral cuando la TC craneal excluyó hemorragia.",
+      "expected_findings": "Múltiples lesiones puntiformes hiperintensas bilaterales en DWI (sustancia blanca profunda, cuerpo calloso y ganglios basales — 'starfield') con microhemorragias en SWI.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 2.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "fes_neuro_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "MOJ_FES_REVIEW_2021"
+      ]
+    },
+    {
+      "id": "fes_ctpa_chest_ruleout_pe_snowstorm",
+      "name": "Angio-TC de Tórax (descarte de TEP + opacidades bilaterales en vidrio esmerilado / 'tormenta de nieve')",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Descartar tromboembolismo pulmonar agudo (principal simulador tratable con anticoagulación) y documentar neumonitis difusa por embolia grasa.",
+      "expected_findings": "Ausencia de trombo en arterias pulmonares con vidrio esmerilado difuso bilateral y nódulos centrolobulillares.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.12,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "fes_chest_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "MOJ_FES_REVIEW_2021",
+        "GLOBAL_ARDS_2024"
+      ]
+    },
+    {
+      "id": "fes_cbc_drop_hb_platelets_coag",
+      "name": "Hemograma seriado (caída súbita de Hb >20% y trombocitopenia >50%) y coagulograma",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "hypothesis_purpose": "Evaluar criterios menores hematológicos de Gurd y Wilson (anemia inexplicable y trombocitopenia por consumo) y descartar CID.",
+      "expected_findings": "Descenso agudo de plaquetas <150k y hemoglobina sin hemorragia activa evidente.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.75
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "fes_hematologic_minor",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "MOJ_FES_REVIEW_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "gurd_wilson_fes_criteria",
+      "name": "Criterios Diagnósticos de Gurd y Wilson para Síndrome de Embolia Grasa",
+      "source_guideline_ref": "MOJ_FES_REVIEW_2021",
+      "criteria_type": "categorical_rules",
+      "summary": "Requiere al menos 2 criterios mayores (insuficiencia respiratoria hipoxémica, disfunción cerebral, exantema petequial) O 1 criterio mayor + >=4 criterios menores (taquicardia >110, fiebre >38.5 °C, caída de Hb/plaquetas, cambios retinianos, oligoanuria, grasa en orina/esputo).",
+      "items": [
+        {
+          "id": "fes_gurd_major_resp",
+          "label": "Mayor 1: Insuficiencia respiratoria hipoxémica aguda (PaO2 <60 mmHg / infiltrados difusos)",
+          "group": "gurd_major",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "fes_acute_hypoxemia_tachypnea",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "fes_gurd_major_neuro",
+          "label": "Mayor 2: Disfunción neurológica aguda no atribuible a TCE",
+          "group": "gurd_major",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "fes_acute_neuro_encephalopathy_focal",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "fes_gurd_major_petechiae",
+          "label": "Mayor 3: Exantema petequial axilar, cervical anterior, torácico superior o conjuntival",
+          "group": "gurd_major",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "fes_petechial_rash_axilla_conjunctiva",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "fes_gurd_minor_cluster",
+          "label": "Criterios menores (taquicardia >110, fiebre >38.5 °C, descenso súbito de Hb y plaquetas)",
+          "group": "gurd_minor",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "all_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "fes_tachycardia_gt_110",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "fes_unexplained_fever_gt_385",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "FES_GURD_PROBABLE_CONFIRMED",
+          "label": "Síndrome de Embolia Grasa (Tríada / >=2 Criterios Mayores de Gurd)",
+          "required_item_ids": [
+            "fes_gurd_major_resp",
+            "fes_gurd_major_neuro"
+          ],
+          "clinical_action": "Ingresar a UCI, soporte ventilatorio protector SDRA, descartar TEP con Angio-TC y coordinar estabilización ortopédica temprana."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión rápida hacia SDRA refractario, hipoxemia severa, hipertensión pulmonar con falla ventricular derecha aguda, coma prolongado y muerte.",
+    "expected_course_treated": "Curso autolimitado con soporte intensivo de alta calidad: la función pulmonar suele recuperarse en 3–7 días y el déficit neurológico revierte en la gran mayoría de los sobrevivientes en días a semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Estabilización de PaO2/FiO2 con estrategia protectora (Vt 6 mL/kg, PEEP titulada), exclusión de TEP y control de estabilidad ósea.",
+        "action_if_no_response": "Escalar a ventilación mecánica invasiva protectora, decúbito prono si PaO2/FiO2 <150 mmHg y evaluar ECMO venovenoso en SDRA refractario."
+      },
+      {
+        "timeframe": "3–7 días",
+        "expected_markers": "Destete progresivo de oxígeno/ventilador, recuperación de plaquetas y mejoría paulatina del sensorio.",
+        "action_if_no_response": "Repetir neuroimagen para descartar infartos territoriales/hemorragia y reevaluar complicaciones infecciosas nosocomiales."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "SEG clásico subagudo (24–72 h postfractura con tríada respiratoria, neurológica y petequial)",
+      "SEG fulminante (<12 h o intraoperatorio con cor pulmonale agudo y shock obstructivo)",
+      "SEG incompleto / respiratorio puro sin petequias"
+    ],
+    "complications": [
+      {
+        "name": "SDRA grave e insuficiencia ventricular derecha aguda",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "PaO2/FiO2 <150 mmHg refractaria e incremento de presión arterial pulmonar en ecocardiograma."
+      },
+      {
+        "name": "Déficits neurológicos focales o secuelas cognitivas residuales",
+        "timing": "subacute",
+        "severity": "moderate",
+        "clinical_clue": "Coma prolongado con lesiones confluentes extensas en sustancia blanca/cuerpo calloso en RM."
+      }
+    ],
+    "prognosis": "Supervivencia ~85–95% con soporte moderno en UCI y fijación precoz; la mayoría de los déficits neurológicos se recuperan completamente.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con sospecha de SEG debe ingresar a UCI para monitorización respiratoria y neurológica continua",
+      "PaO2/FiO2 <150 mmHg o GCS <=8 -> intubación y ventilación mecánica protectora"
+    ],
+    "follow_up_and_monitoring": "Gasometría seriada, hemograma/plaquetas diarios, seguimiento neurológico y programación de fijación definitiva (control de daños ortopédico si inestable)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "fes_icu_supportive_ards_protocol",
+      "scenario_label": "Manejo Intensivo del Síndrome de Embolia Grasa — Soporte Respiratorio Protector, Estabilización Ósea y Analgosedación",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con síndrome de embolia grasa confirmado o altamente probable",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "fes_1L_oxygen_crystalloids_fentanyl_fixation",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea UCI: Oxigenoterapia Alto Flujo / VM Protectora SDRA + Cristaloides Balanceados + Fentanilo IV + Fijación Ósea Temprana",
+          "selection_criteria": "Pilar terapéutico de elección: soporte ventilatorio protector (GLOBAL_ARDS_2024), mantenimiento de euvolemia evitando hipoperfusión/sobrecarga pulmonar, analgosedación y estabilización precoz de fracturas.",
+          "non_pharmacological_measures": [
+            "Inmovilización inmediata y fijación quirúrgica temprana (<24 h o control de daños con fijador externo si SDRA/inestabilidad) para detener la embolización medular continua",
+            "Ventilación mecánica protectora (Vt 6 mL/kg peso predicho, presión meseta <=30 cmH2O, PEEP titulada) si hipoxemia progresiva",
+            "NO administrar heparina ni alcohol IV para 'disolver' grasa (ineficaces y peligrosos)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "MOJ_FES_REVIEW_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade B",
+              "section_or_note": "El soporte respiratorio/hemodinámico intensivo y la estabilización temprana de fracturas constituyen el estándar de oro; evitar anticoagulación no indicada."
+            },
+            {
+              "guideline_id": "GLOBAL_ARDS_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "Ventilación protectora pulmonar y oxigenación guiada por PaO2/FiO2 en SDRA secundario a trauma/embolia grasa."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Oxígeno Medicinal (Alto Flujo / Ventilación Protectora)",
+              "inn_en": "oxygen",
+              "drug_class": "Gas medicinal esencial (soporte de hipoxemia/SDRA)",
+              "rxcui": "7806",
+              "atc": [
+                "V03AN01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "FiO2 titulada (0.6–1.0 inicial) para meta SpO2 92–96% (PaO2 >=60–70 mmHg)",
+                "maintenance_dose": "Titular FiO2 mínima que mantenga SpO2 92–96% evitando hiperoxia prolongada",
+                "route": "inhaled",
+                "frequency_label": "Continuo inhalado / VM",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Hasta resolución de hipoxemia"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar retención de CO2 si EPOC basal.",
+                  "pregnancy_lactation": "Meta SpO2 >=95% para oxigenación fetal."
+                },
+                "tdm_target": "SpO2 92–96% y PaO2/FiO2 en ascenso",
+                "monitoring_parameters": [
+                  "SpO2 continua",
+                  "Gasometría arterial c/4–6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "inhaled",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "fes_hypoxemia_ards_oxygen_therapy",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Fentanilo IV (analgosedación para dolor fracturario y sincronía ventilatoria)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide IV de acción corta",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "25–50 µg IV lento (en vía aérea monitorizada/protegida)",
+                "maintenance_dose": "0.5–1.5 µg/kg/h en infusión IV continua solo en pacientes ventilados en UCI",
+                "route": "iv",
+                "frequency_label": "Infusión IV o bolos titulados en UCI",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Durante soporte ventilatorio / dolor agudo"
+                },
+                "adjustments": {
+                  "renal": "Sin metabolitos activos nefrotóxicos.",
+                  "hepatic": "Vigilar acumulación en infusión prolongada.",
+                  "elderly_frail": "Iniciar al 50% de dosis.",
+                  "pregnancy_lactation": "Usar solo bajo monitorización UCI."
+                },
+                "tdm_target": "Sincronía ventilatoria y RASS -1 a 0 (pausas de sedación para evaluar estado neurológico)",
+                "monitoring_parameters": [
+                  "Escala RASS / GCS diario",
+                  "PAM",
+                  "FR si no intubado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 1.2,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "fes_icu_analgosedation_fracture",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "fes_2L_refractory_ards_methylprednisolone_conditional",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Adyuvante Condicional en SDRA Inflamatorio Refractario: Metilprednisolona IV (uso selectivo UCI)",
+          "selection_criteria": "Evidencia controvertida (no recomendado de rutina); puede considerarse curso breve en UCI ante SDRA hiperinflamatorio refractario tras excluir infección activa.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "MOJ_FES_REVIEW_2021",
+              "recommendation_class": "Conditional / Controversial",
+              "evidence_level": "Grade C",
+              "section_or_note": "Corticoides no son estándar rutinario en SEG establecido; valorar solo en neumonitis inflamatoria fulminante refractaria balanceando riesgo infeccioso."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metilprednisolona IV (adyuvante condicional en SDRA refractario)",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Corticosteroide sistémico antiinflamatorio",
+              "rxcui": "6902",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "1 mg/kg IV bolo",
+                "maintenance_dose": "1 mg/kg/día IV durante 3–5 días si SDRA inflamatorio refractario sin sepsis",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV (curso breve condicional)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "Curso breve 3–5 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar glucemia.",
+                  "elderly_frail": "Vigilar delirium, glucemia y sangrado digestivo.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio en SDRA grave."
+                },
+                "tdm_target": "Mejoría de PaO2/FiO2 y distensibilidad pulmonar",
+                "monitoring_parameters": [
+                  "Glucemia",
+                  "Vigilancia estricta de neumonía asociada a VM",
+                  "PaO2/FiO2"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 70.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "fes_refractory_ards_steroid_adjunct",
+                  "indication_criticality": 65,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_FES_AVOID_THERAPEUTIC_ANTICOAGULATION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "HEPARIN_OR_LMWH",
+        "VKA_WARFARIN"
+      ],
+      "message": "NO administrar anticoagulación terapéutica para tratar el síndrome de embolia grasa: la heparina libera ácidos grasos libres tóxicos vía lipoproteína lipasa y los anticoagulantes elevan el riesgo de hemorragia cerebral/fracturaria (descartar TEP con Angio-TC primero).",
+      "guideline_ref": "MOJ_FES_REVIEW_2021"
+    },
+    {
+      "id": "DXGR_FES_AVOID_NSAIDS_THROMBOCYTOPENIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs sistémicos en el síndrome de embolia grasa: agravan hemorragias en presencia de trombocitopenia por consumo y precipitan lesión renal aguda en el paciente traumatizado.",
+      "guideline_ref": "MOJ_FES_REVIEW_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "MOJ_FES_REVIEW_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "GLOBAL_ARDS_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "33880141",
+      "note": "Timon C et al., Malays Orthop J 2021 (Fat Embolism Syndrome qualitative review)"
+    },
+    {
+      "type": "PMID",
+      "id": "42645559",
+      "note": "Lassola S et al., Intensive Care Med 2026 (ARDS management in trauma patients)"
+    },
+    {
+      "type": "PMID",
+      "id": "11252101",
+      "note": "de Jong RH et al., Plast Reconstr Surg 2001 (Liposuction fat embolism)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NF0A.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicologia_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "ab6ca325b77acc81"
+  }
+}

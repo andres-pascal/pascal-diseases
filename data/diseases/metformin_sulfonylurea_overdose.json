@@ -1,0 +1,987 @@
+{
+  "id": "metformin_sulfonylurea_overdose",
+  "name_es": "Intoxicación por Sulfonilureas (Hipoglucemia Recurrente — Octreótide)",
+  "name_en": "Sulfonylurea Poisoning and Recurrent Hypoglycemia (Octreotide Rescue)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE60",
+      "title_es": "Efectos nocivos de drogas, medicamentos o sustancias biológicas (sulfonilureas / hipoglucemiantes orales)",
+      "title_en": "Harmful effects of drugs, medicaments or biological substances (sulfonylureas / oral hypoglycemics)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1444061547"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T38.3X1A",
+        "T38.3X2A"
+      ],
+      "snomed_ct": [
+        "290289008"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D013453"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Intoxicación por sulfonilureas",
+      "Sobredosis de glibenclamida / glimepirida",
+      "Hipoglucemia recurrente por secretagogos",
+      "Sobredosis de sulfonilurea y metformina"
+    ],
+    "synonyms_en": [
+      "Sulfonylurea overdose",
+      "Sulfonylurea-induced recurrent hypoglycemia",
+      "Oral hypoglycemic poisoning"
+    ],
+    "specialties": [
+      "Toxicología Clínica",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Endocrinología"
+    ],
+    "organ_systems": [
+      "Endocrino-Metabólico",
+      "Neurológico",
+      "Renal"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia toxicológica crítica caracterizada por hipoglucemia profunda, prolongada y recurrente causada por secretagogos pancreáticos (glibenclamida/gliburida, glimepirida, glipizida, clorpropamida). A diferencia de otras hipoglucemias, administrar bolos repetidos de dextrosa IV SIN antídoto dispara un círculo vicioso de hiperinsulinemia endógena de rebote con recaídas neurológicas graves durante 12–72 horas. El manejo salvavidas combina Dextrosa IV inicial + OCTREÓTIDE (50–100 µg SC/IV cada 6–8 h en adultos; 1–2 µg/kg en niños) para bloquear la exocitosis de insulina beta-pancreática, observación hospitalaria obligatoria >=24 h tras suspender dextrosa/octreótide y pesquisa de acidosis láctica (MALA) ante coingesta con metformina.",
+    "fisiopatologia_esencial": "Las sulfonilureas bloquean la subunidad SUR1 de los canales de potasio sensibles a ATP (KATP) en la célula beta pancreática, induciendo despolarización sostenida, entrada de calcio y secreción autónoma de insulina endógena (con péptido C elevado) aun en hipoglucemia. La glucosa exógena amplifica la liberación de insulina de rebote; el octreótide activa receptores SSTR2, cierra canales de Ca2+ y frena la exocitosis insulínica. En LRA se acumulan metabolitos activos de glibenclamida prolongando el cuadro.",
+    "epidemiologia_clave": "Causa mayor de hospitalización toxicológica grave en adultos mayores con deterioro renal agudo o interacciones farmacológicas (fluoroquinolonas, inhibidores CYP2C9), intentos autolíticos y toxicidad pediátrica exploratoria (un solo comprimido puede causar hipoglucemia letal diferida hasta 16–24 h).",
+    "factores_de_riesgo": [
+      "Ingesta intencional o accidental de glibenclamida, glimepirida, glipizida o formulaciones combinadas con metformina",
+      "Lesión renal aguda o ERC avanzada (acumulación de metabolitos activos de glibenclamida/clorpropamida)",
+      "Coadministración de fluoroquinolonas (levofloxacino/ciprofloxacino), cotrimoxazol o inhibidores CYP2C9 (voriconazol, amiodarona, fluconazol)",
+      "Ayuno prolongado, hepatopatía, edad >=75 años o uso de betabloqueantes que enmascaran síntomas adrenérgicos"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "PARADOJA DE LA DEXTROSA EN SULFONILUREAS: cada bolo de D50% eleva la glucemia transitoriamente pero re-estimula la célula beta -> recaída hipoglucémica más severa en 1–3 h. Indicar OCTREÓTIDE 50–100 µg SC/IV c/6–8 h ante cualquier recurrencia o ingesta intencional/pediátrica.",
+      "REGLA DE OBSERVACIÓN OBLIGATORIA: JAMÁS dar el alta tras normalizar la glucemia con un bolo inicial; la hipoglucemia puede debutar o reaparecer hasta 18–24 h después de suspender la dextrosa y el octreótide.",
+      "PERFIL DE COINGESTA CON METFORMINA: en comprimidos combinados (glibenclamida/metformina), solicitar siempre lactato sérico, gasometría venosa y creatinina para descartar MALA (criterios EXTRIP de hemodiálisis si lactato >20 mmol/L o pH <=7.0).",
+      "Las fluoroquinolonas (ciprofloxacino/levofloxacino) bloquean directamente el canal KATP beta-pancreático y precipitan hipoglucemia catastrófica combinadas con sulfonilureas."
+    ],
+    "trampas_diagnosticas": [
+      "Dar el alta a un paciente con sobredosis de sulfonilurea (o niño que ingirió 1 comprimido) tras 4–6 h de euglucemia con alimentación oral: la recurrencia nocturna puede causar coma o muerte súbita.",
+      "Usar glucagón repetidamente como terapia de mantenimiento: además de agotar el glucógeno hepático, el glucagón estimula la secreción pancreática de insulina y empeora el rebote (reservar solo como puente sin vía IV).",
+      "No reconocer la coingesta de metformina en tabletas combinadas o atribuir una focalidad neurológica hipoglucémica a ACV isquémico."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "insulin_overdose_factitious",
+        "icd11_code": "NE60",
+        "name_es": "Intoxicación Grave por Insulina Exógena",
+        "distinguishing_clue": "Insulina exógena cursa con péptido C SUPRIMIDO (<0.6 ng/mL) y no responde a octreótide; las sulfonilureas elevan tanto insulina como péptido C y responden a octreótide."
+      },
+      {
+        "disease_id": "lactic_acidosis_metformin_mela",
+        "icd11_code": "5C73",
+        "name_es": "Acidosis Láctica Asociada a Metformina (MALA — posible coingesta)",
+        "distinguishing_clue": "Acidosis metabólica grave con anión gap alto y lactato >5–15 mmol/L en contexto de LRA; puede coexistir con hipoglucemia por comprimidos combinados."
+      },
+      {
+        "disease_id": "severe_hypoglycemia",
+        "icd11_code": "5A21",
+        "name_es": "Hipoglucemia Grave por otras causas (ayuno, sepsis, falla hepática)",
+        "distinguishing_clue": "En sepsis/falla hepática/alcoholismo el péptido C y la insulina están apropiadamente suprimidos durante la hipoglucemia."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "su_recurrent_rebound_hypoglycemia",
+      "name": "Hipoglucemia recurrente o de rebote (<70 mg/dL en >=2 episodios en <24 h) tras bolos iniciales de dextrosa IV",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001943",
+      "snomed_ct": "302866003",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "su_rebound_pattern",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "hipoglucemia recurrente por sulfonilurea",
+        "recaida de glucemia tras dextrosa",
+        "hipoglucemia refractaria por glibenclamida"
+      ],
+      "clinical_pearl": "Indicación inmediata de iniciar Octreótide 50–100 µg SC/IV c/6–8 h y suspender bolos repetidos aislados de D50%."
+    },
+    {
+      "id": "su_neuroglycopenia_confusion_seizure",
+      "name": "Neuroglucopenia aguda: confusión, letargo, coma, déficit neurológico focal tipo ACV o convulsiones",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "loinc_code": "9269-2",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "su_neuroglycopenia",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Exige glucemia capilar minuto 0 y Dextrosa IV inmediata antes de neuroimagen."
+    },
+    {
+      "id": "su_sulfonylurea_exposure_or_aki",
+      "name": "Antecedente de ingesta/sobredosis de sulfonilurea (glibenclamida/glimepirida/glipizida) o dosis habitual con LRA o fármaco potenciante",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001943",
+      "snomed_ct": "290289008",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "su_exposure_history",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Preguntar explícitamente por fármacos combinados con metformina y por medicamentos de familiares en el hogar."
+    },
+    {
+      "id": "su_adrenergic_diaphoresis_tremor",
+      "name": "Síntomas autonómicos: diaforesis fría profusa, temblor, ansiedad y sensación de hambre (atenuados en ancianos o betabloqueados)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000975",
+      "snomed_ct": "415690000",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "su_autonomic",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "spectrum_overrides": [
+        {
+          "modifier_key": "age_ge_75_or_frail",
+          "modifier_value": true,
+          "override_lr_neg": {
+            "low": 0.78,
+            "high": 0.98
+          },
+          "rationale": "En adultos mayores frágiles o con neuropatía autonómica/betabloqueantes la ausencia de temblor o diaforesis NO descarta intoxicación por sulfonilureas."
+        }
+      ],
+      "clinical_pearl": "Los betabloqueantes borran el temblor/taquicardia pero suelen conservar la diaforesis colinérgica."
+    },
+    {
+      "id": "su_tachycardia_autonomic",
+      "name": "Taquicardia sinusal reactiva (FC >100 lpm) secundaria a descarga catecolaminérgica",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "loinc_code": "8867-4",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.6
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "independence_group": "su_autonomic",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La descarga adrenérgica junto a hipokalemia inducida por insulina puede prolongar el QTc."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.55,
+    "is_time_critical_empiric": true,
+    "rationale": "La neuroglucopenia sostenida produce daño neuronal irreversible; rescatar con dextrosa IV minuto 0 e iniciar octreótide precozmente ante recurrencia o ingesta confirmada."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.035
+    },
+    "icu": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.5,
+      "icu": 4.0,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "su_recurrent_rebound_hypoglycemia",
+      "su_neuroglycopenia_confusion_seizure"
+    ],
+    "l_anchor_full_clu": 7.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 2.2,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.05
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "su_stat_dextrose_octreotide_and_admission",
+      "name": "Protocolo STAT Sulfonilurea: Dextrosa 10% 150–250 mL IV (o D50% 25–50 mL IV) + OCTREÓTIDE 50–100 µg SC/IV c/6–8 h ante recurrencia/sobredosis + Internación >=24 h",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "su_recurrent_rebound_hypoglycemia",
+        "su_neuroglycopenia_confusion_seizure"
+      ],
+      "reason_es": "Spiller 1998 / Endocrine Society 2023: la dextrosa sola induce liberación insulínica de rebote; el octreótide corta la secreción endógena y evita coma hipoglucémico tardío.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "gfr_ml_min",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "su_serial_capillary_venous_glucose",
+      "name": "Glucemia capilar / venosa seriada horaria (mg/dL — <54 mg/dL crítico; vigilar rebote durante >=24 h)",
+      "category": "bedside_exam_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Documenta la hipoglucemia aguda y detecta el patrón de caída recurrente típico de sulfonilureas.",
+      "expected_findings": "Glucemia <54 mg/dL (Nivel 2/3) o 54–69 mg/dL (Nivel 1) con recaída en 1–4 h tras bolo inicial.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "mg/dL",
+      "default_positive_stratum": "lt_54_critical",
+      "default_negative_stratum": "ge_70_euglycemic",
+      "strata": [
+        {
+          "stratum_id": "lt_54_critical",
+          "label": "Hipoglucemia crítica Nivel 2/3 (<54 mg/dL)",
+          "numeric_min": 0.0,
+          "numeric_max": 54.0,
+          "sslr": {
+            "low": 12.0,
+            "high": 28.0
+          },
+          "p_given_disease": 0.72,
+          "p_given_no_disease": 0.04
+        },
+        {
+          "stratum_id": "54_to_69_alert",
+          "label": "Hipoglucemia de alerta Nivel 1 (54–69 mg/dL)",
+          "numeric_min": 54.0,
+          "numeric_max": 70.0,
+          "sslr": {
+            "low": 2.0,
+            "high": 4.8
+          },
+          "p_given_disease": 0.24,
+          "p_given_no_disease": 0.08
+        },
+        {
+          "stratum_id": "ge_70_euglycemic",
+          "label": "Normoglucemia (>=70 mg/dL — recordar riesgo tardío hasta 24 h!)",
+          "numeric_min": 70.0,
+          "numeric_max": null,
+          "sslr": {
+            "low": 0.02,
+            "high": 0.08
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.88
+        }
+      ],
+      "loinc_code": "2339-0",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ENDOCRINE_HYPOGLYCEMIA_2023",
+      "turnaround_hours": 0.03,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "su_glycemic_measurement",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ENDOCRINE_HYPOGLYCEMIA_2023",
+        "SPILLER_ANTIDIABETIC_OVERDOSE_1998"
+      ]
+    },
+    {
+      "id": "su_insulin_cpeptide_endogenous_profile",
+      "name": "Muestra crítica (en hipoglucemia): Insulina + Péptido C elevados (>=0.6 ng/mL) + tamizaje toxicológico de sulfonilureas",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Diferencia con certeza hipoglucemia endógena por sulfonilurea (péptido C elevado + tamizaje positivo) frente a insulina exógena (péptido C suprimido).",
+      "expected_findings": "Insulina >=3 µU/mL y péptido C >=0.6 ng/mL durante glucemia <55 mg/dL + detección de sulfonilurea.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 40.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "1986-9",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Klonoff_DiabetesCare_1995",
+      "turnaround_hours": 18.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "su_cpeptide_tox_confirm",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "KLONOFF_FACTITIOUS_HYPOGLYCEMIA_1995",
+        "ENDOCRINE_HYPOGLYCEMIA_2023"
+      ]
+    },
+    {
+      "id": "su_vbg_lactate_coingestion_screen",
+      "name": "Gasometría venosa y lactato sérico (pesquisa de acidosis láctica MALA por coingesta de metformina)",
+      "category": "laboratory",
+      "role": "risk_stratification",
+      "hypothesis_purpose": "Descarta coingesta potencialmente mortal de metformina (MALA) en tabletas combinadas o intentos autolíticos.",
+      "expected_findings": "Lactato >2–5 mmol/L o pH <7.30 obliga a activar protocolo EXTRIP de metformina/hemodiálisis.",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.9
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "loinc_code": "2524-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "su_coingestion_acid_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EXTRIP_METFORMIN_2015",
+        "SPILLER_ANTIDIABETIC_OVERDOSE_1998"
+      ]
+    },
+    {
+      "id": "su_renal_electrolytes_ecg_baseline",
+      "name": "Creatinina/TFG, potasio sérico y ECG basal (evalúa acumulación renal de metabolitos activos y QTc)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantifica deterioro renal (predictor de hipoglucemia prolongada 48–72 h), hipokalemia por hiperinsulinemia y QTc.",
+      "expected_findings": "TFG reducida explica toxicidad a dosis terapéuticas; K+ puede descender durante infusión de dextrosa + hiperinsulinemia.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "SPILLER_ANTIDIABETIC_OVERDOSE_1998",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "su_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SPILLER_ANTIDIABETIC_OVERDOSE_1998"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "su_octreotide_indication_criteria",
+      "name": "Criterios de Intoxicación por Sulfonilureas e Indicación de Octreótide (Spiller / Endocrine Society)",
+      "source_guideline_ref": "SPILLER_ANTIDIABETIC_OVERDOSE_1998",
+      "criteria_type": "categorical_rules",
+      "summary": "Hipoglucemia documentada (<70 mg/dL) con exposición a sulfonilurea o perfil endógeno hiperinsulinémico; la recurrencia o sobredosis intencional/pediátrica indica Octreótide + observación >=24 h.",
+      "items": [
+        {
+          "id": "su_c_hypo_documented",
+          "label": "Glucemia capilar o venosa documentada <70 mg/dL (crítica <54 mg/dL)",
+          "group": "core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_stratum",
+              "id": "su_serial_capillary_venous_glucose",
+              "strata": [
+                "lt_54_critical",
+                "54_to_69_alert"
+              ]
+            },
+            "false_when": {
+              "op": "test_stratum",
+              "id": "su_serial_capillary_venous_glucose",
+              "strata": [
+                "ge_70_euglycemic"
+              ]
+            }
+          }
+        },
+        {
+          "id": "su_c_exposure_or_cpeptide",
+          "label": "Exposición confirmada a sulfonilurea O péptido C elevado + tamizaje positivo",
+          "group": "core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "su_sulfonylurea_exposure_or_aki",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "su_insulin_cpeptide_endogenous_profile",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "su_c_rebound_or_overdose",
+          "label": "Hipoglucemia recurrente tras dextrosa inicial o ingesta intencional/pediátrica (indica Octreótide)",
+          "group": "severity",
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "su_recurrent_rebound_hypoglycemia",
+              "state": "present"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SU_TOXICITY_OCTREOTIDE_MANDATORY",
+          "label": "Intoxicación por Sulfonilurea con Indicación de Octreótide + Internación >=24 h",
+          "required_item_ids": [
+            "su_c_hypo_documented",
+            "su_c_exposure_or_cpeptide",
+            "su_c_rebound_or_overdose"
+          ],
+          "clinical_action": "Administrar Dextrosa IV inicial + Octreótide 50–100 µg SC/IV cada 6–8 h y observar >=24 h tras última dosis."
+        },
+        {
+          "classification": "SU_TOXICITY_CONFIRMED",
+          "label": "Hipoglucemia por Sulfonilurea — Rescate con Dextrosa IV y Vigilancia >=24 h",
+          "required_item_ids": [
+            "su_c_hypo_documented",
+            "su_c_exposure_or_cpeptide"
+          ],
+          "clinical_action": "Rescatar con Dextrosa 10% IV, iniciar Octreótide ante primera recurrencia y monitorizar glucemia horaria + función renal."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Hipoglucemia recurrente severa con convulsiones refractarias, edema cerebral, arritmias por prolongación QTc/hipokalemia, estado vegetativo persistente y muerte.",
+    "expected_course_treated": "Con Dextrosa IV y Octreótide SC/IV cada 6–8 h se estabiliza la glucemia en 30–60 min con drástica reducción de recaídas; la resolución completa demora 24–72 h según vida media y función renal.",
+    "response_milestones": [
+      {
+        "timeframe": "15–60 minutos (Rescate inicial + Bloqueo beta-pancreático)",
+        "expected_markers": "Glucemia >100 mg/dL con recuperación neurológica completa y primera dosis de Octreótide administrada.",
+        "action_if_no_response": "Si persiste alteración mental pese a glucemia >100 mg/dL, descartar ACV, hemorragia intracraneal, coingesta tóxica o acidosis láctica por metformina."
+      },
+      {
+        "timeframe": "24–48 horas (Prueba de euglucemia sin soporte)",
+        "expected_markers": "Mantenimiento de glucemia >=70–100 mg/dL durante >=24 h consecutivas DESPUÉS de suspender dextrosa IV y última dosis de octreótide, con ingesta oral normal.",
+        "action_if_no_response": "Prolongar esquema de octreótide c/6–8 h (especialmente en LRA o clorpropamida/glibenclamida masiva) y vigilar K+ sérico."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Sobredosis aguda intencional o pediátrica exploratoria (riesgo de debut diferido hasta 16–24 h)",
+      "Toxicidad terapéutica en adulto mayor con LRA o interacción CYP2C9 / fluoroquinolona",
+      "Coingesta combinada Sulfonilurea + Metformina (riesgo dual de hipoglucemia + MALA)"
+    ],
+    "complications": [
+      {
+        "name": "Recaída hipoglucémica nocturna tardía con estatus epiléptico o muerte neuronal",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Descenso brusco de glucemia 2–6 h tras suspender dextrosa u octreótide en paciente dado de alta prematuramente."
+      },
+      {
+        "name": "Acidosis láctica severa por coingesta con metformina (MALA)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Taquipnea persistente, hipotensión, lactato >5–15 mmol/L y pH <7.20 -> hemodiálisis urgente."
+      },
+      {
+        "name": "Hipokalemia y prolongación del QTc con arritmias ventriculares",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Hiperinsulinemia sostenida desplaza K+ al intracelular; vigilar K+ cada 4–6 h."
+      }
+    ],
+    "prognosis": "Excelente (>98% sobrevida sin secuelas) con rescate precoz, octreótide y observación >=24 h; secuelas neurológicas permanentes si la neuroglucopenia supera horas sin corrección.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda intoxicación o sobredosis por sulfonilurea (incluidos niños con 1 solo comprimido) requiere internación mínima de 24 h con control horario/bihorario de glucemia",
+      "UCI ante coma persistente, convulsiones, requerimiento continuo de D10%–D20% o coingesta con metformina (lactato >5 mmol/L)"
+    ],
+    "follow_up_and_monitoring": "Glucemia capilar horaria durante 6–8 h y luego c/2 h hasta cumplir 24 h sin dextrosa ni octreótide; ajustar esquema antidiabético al alta y valoración psiquiátrica si autoagresión."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "su_overdose_acute_protocol",
+      "scenario_label": "Intoxicación por Sulfonilureas — Dextrosa IV + Octreótide (Spiller / Endocrine Society)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos y pacientes en guardia/UCI con hipoglucemia recurrente o sobredosis por sulfonilureas",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "su_1L_dextrose_plus_octreotide",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Dextrosa 10% IV (rescate inicial) + Octreótide 50–100 µg SC/IV cada 6–8 h (antídoto antirrebotes)",
+          "selection_criteria": "Esquema de elección en toda hipoglucemia recurrente por sulfonilureas, sobredosis intencional o acumulación en LRA; evita el ciclo de hiperinsulinemia de rebote inducido por bolos repetidos de D50%.",
+          "non_pharmacological_measures": [
+            "Carbón activado oral (1 g/kg, máx 50 g) SOLO si ingesta masiva <1–2 h con vía aérea íntegra y paciente alerta",
+            "Alimentación oral con carbohidratos complejos tan pronto el paciente recupere el sensorio",
+            "Observación hospitalaria obligatoria >=24 h tras suspender dextrosa y última dosis de octreótide"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SPILLER_ANTIDIABETIC_OVERDOSE_1998",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Moderate",
+              "section_or_note": "Rescate inicial con dextrosa IV seguido de bloqueo de la secreción beta-pancreática con octreótide y vigilancia >=24 h."
+            },
+            {
+              "guideline_id": "ENDOCRINE_HYPOGLYCEMIA_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Rescate inmediato de hipoglucemia Nivel 3 con Dextrosa 10% IV evitando hiperglucemia excesiva de rebote."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Dextrosa 10% IV (o 50% en rescate extremo)",
+              "inn_en": "dextrose_iv",
+              "drug_class": "Carbohidrato de rescate hipoglucémico IV",
+              "rxcui": "4850",
+              "atc": [
+                "B05BA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Dextrosa 10% 150–250 mL IV en 10 min (15–25 g glucosa; o D50% 25–50 mL IV si coma/convulsión)",
+                "maintenance_dose": "Solo infusión D5%–D10% mínima si glucemia <70 mg/dL mientras hace efecto el octreótide (evitar hiperglucemia >180 mg/dL que dispare rebote!)",
+                "route": "iv",
+                "frequency_label": "Bolo inicial + titulación mínima según glucemia",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta euglucemia sostenida bajo octreótide"
+                },
+                "adjustments": {
+                  "renal": "Vigilar balance hídrico si LRA/oliguria.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Preferir D10% para evitar sobrecarga osmótica y flebitis.",
+                  "pregnancy_lactation": "Seguro y de elección."
+                },
+                "tdm_target": "Glucemia capilar 100–150 mg/dL (evitar picos >200 mg/dL)",
+                "monitoring_parameters": [
+                  "Glucemia capilar c/15–30 min inicialmente, luego c/1 h",
+                  "K+ sérico c/4–6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "sulfonylurea_hypoglycemia_dextrose_rescue",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.25
+                }
+              }
+            },
+            {
+              "drug_name_es": "Octreótide SC/IV (Antídoto específico bloqueador SSTR2)",
+              "inn_en": "octreotide",
+              "drug_class": "Análogo de somatostatina (inhibidor de exocitosis insulínica)",
+              "rxcui": "7617",
+              "atc": [
+                "H01CB02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "50–100 µg SC (o IV lento en 10–15 min en shock/vasoconstricción)",
+                "maintenance_dose": "50–100 µg SC o IV cada 6–8 horas (niños: 1–2 µg/kg c/6–8 h, máx 50 µg/dosis) durante 24–48 h",
+                "route": "sc",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "24–48 h (vigilar 24 h adicionales tras la última dosis!)"
+                },
+                "adjustments": {
+                  "renal": "En LRA grave puede requerirse prolongar el intervalo total de cobertura 48–72 h por retención de sulfonilurea.",
+                  "hepatic": "Sin ajuste agudo.",
+                  "elderly_frail": "Vigilar bradicardia y QTc basal.",
+                  "pregnancy_lactation": "Usar si hipoglucemia recurrente potencialmente letal (beneficio supera riesgo)."
+                },
+                "tdm_target": "Ausencia de recaídas hipoglucémicas (<70 mg/dL) sin bolos de dextrosa",
+                "monitoring_parameters": [
+                  "Glucemia horaria",
+                  "Frecuencia cardíaca y QTc en ECG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.3,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "sulfonylurea_antidote_octreotide",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.18
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (H01CB -> QT_CONDITIONAL): vigilar QTc si el paciente recibe fármacos QT_KNOWN e hipokalemia."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "su_2L_glucagon_bridge_and_thiamine",
+          "line_kind": "adjunctive",
+          "line_rank": 2,
+          "line_label": "Puente sin Vía IV / Adyuvante Metabólico: Glucagón IM (solo rescate temporal sin acceso IV) + Tiamina IV",
+          "selection_criteria": "Glucagón 1 mg IM SOLO mientras se logra acceso venoso (nunca en dosis repetidas porque estimula secreción de insulina en sulfonilureas); Tiamina 100 mg IV en alcoholismo o desnutrición para prevenir encefalopatía de Wernicke.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ENDOCRINE_HYPOGLYCEMIA_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Glucagón parenteral/intranasal cuando no se dispone de acceso venoso inmediato."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Glucagón IM (solo puente prehospitalario/sin vía IV)",
+              "inn_en": "glucagon",
+              "drug_class": "Hormona contrarreguladora de rescate temporal",
+              "rxcui": "4832",
+              "atc": [
+                "H04AA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "1 mg IM dosis única de puente mientras se canaliza vía IV",
+                "maintenance_dose": "No repetir de rutina en sulfonilureas: pasar inmediatamente a Dextrosa IV + Octreótide",
+                "route": "im",
+                "frequency_label": "Dosis única de rescate",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Puente único"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Ineficaz en cirrosis/alcoholismo con depleción de glucógeno hepático.",
+                  "elderly_frail": "Vigilar náuseas/vómitos (proteger vía aérea).",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "Elevación transitoria de glucemia para lograr vía IV",
+                "monitoring_parameters": [
+                  "Glucemia a los 15 min",
+                  "Riesgo de emesis/aspiración"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "sulfonylurea_no_iv_bridge",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Tiamina IV (Vitamina B1)",
+              "inn_en": "thiamine",
+              "drug_class": "Cofactor metabólico protector de Wernicke",
+              "rxcui": "10491",
+              "atc": [
+                "A11DA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "100 mg IV lento en alcoholismo, desnutrición o hiperémesis",
+                "maintenance_dose": "100 mg IV cada 24 h por 3 días si factores de riesgo de Wernicke",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "1–3 días si riesgo nutricional"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Indicación prioritaria en hepatopatía alcohólica.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estado neurológico y oculomotricidad"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "wernicke_prophylaxis_hypoglycemia",
+                  "indication_criticality": 70,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SU_CIPROFLOXACIN_LEVOFLOXACIN_DISGLYCEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE"
+      ],
+      "message": "ALERTA DE DISGLUCEMIA GRAVE (FDA): las fluoroquinolonas (ciprofloxacino/levofloxacino) bloquean canales KATP beta-pancreáticos y precipitan hipoglucemia profunda refractaria en pacientes expuestos a sulfonilureas. Suspender y rotar antibiótico.",
+      "guideline_ref": "ENDOCRINE_HYPOGLYCEMIA_2023"
+    },
+    {
+      "id": "DXGR_SU_BETA_BLOCKERS_MASK_HYPOGLYCEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07A"
+      ],
+      "trigger_rx_tags": [
+        "BETA_BLOCKER",
+        "NONSELECTIVE_BETA_BLOCKER"
+      ],
+      "message": "Betabloqueantes en intoxicación por sulfonilureas: enmascaran taquicardia y temblor de alerta e inhiben la glucogenólisis hepática contrarreguladora, agravando recaídas silentes.",
+      "guideline_ref": "ENDOCRINE_HYPOGLYCEMIA_2023"
+    },
+    {
+      "id": "DXGR_SU_CYP2C9_INHIBITOR_PROLONGS_SU",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "voriconazole",
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "J01EE01",
+        "J01XD01"
+      ],
+      "trigger_rx_tags": [
+        "CYP2C9_INH"
+      ],
+      "message": "Inhibidor CYP2C9 (voriconazol, amiodarona, TMP-SMX, metronidazol): reduce el aclaramiento hepático de glibenclamida/glimepirida/glipizida prolongando el riesgo de hipoglucemia recurrente >48 h.",
+      "guideline_ref": "SPILLER_ANTIDIABETIC_OVERDOSE_1998"
+    },
+    {
+      "id": "DXGR_SU_METFORMIN_AKI_MALA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "A10BA02"
+      ],
+      "trigger_rx_tags": [
+        "METFORMIN"
+      ],
+      "message": "Suspender metformina de inmediato en sobredosis antidiabética/LRA y descartar acidosis láctica asociada a metformina (MALA) mediante lactato y gasometría venosa.",
+      "guideline_ref": "EXTRIP_METFORMIN_2015"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SPILLER_ANTIDIABETIC_OVERDOSE_1998"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ENDOCRINE_HYPOGLYCEMIA_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "EXTRIP_METFORMIN_2015"
+    },
+    {
+      "type": "PMID",
+      "id": "9825953",
+      "note": "Spiller HA. Drug Safety 1998 — Management of antidiabetic medications in overdose"
+    },
+    {
+      "type": "PMID",
+      "id": "11935618",
+      "note": "Bates N. Emergency Nurse 2001 — Sulphonylureas and metformin overdose"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "3f672b55e2ab094d"
+  }
+}

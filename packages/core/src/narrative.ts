@@ -3195,9 +3195,16 @@ export function suggestClinicalTerms(
     };
   }
 
-  // Select trailing 1..3 non-negation-cue query tokens
-  const negCueWords = new Set(["sin", "niega", "negando", "no", "ni", "ausencia", "presenta", "refiere", "tiene", "con", "y", "e", "o"]);
+  // Select trailing 1..3 non-negation-cue query tokens, resetting at clause connectors ("y", "e", "o", "ni", "sin", "con", "niega", "pero")
+  const negCueWords = new Set(["sin", "niega", "negando", "no", "ni", "ausencia", "presenta", "refiere", "tiene", "con", "y", "e", "o", "pero"]);
+  const termBoundaryWords = new Set(["y", "e", "o", "ni", "sin", "con", "niega", "negando", "presenta", "refiere", "tiene", "pero"]);
   let activeSpans = wordSpans.slice(-3);
+  for (let bi = activeSpans.length - 2; bi >= 0; bi--) {
+    if (termBoundaryWords.has(activeSpans[bi].normText)) {
+      activeSpans = activeSpans.slice(bi + 1);
+      break;
+    }
+  }
   // Trim leading negation/connector cue words so "sin rig" queries ["rig"] and replaces ONLY "rig"!
   while (activeSpans.length > 1 && (negCueWords.has(activeSpans[0].normText) || SPANISH_STOPWORDS.has(activeSpans[0].normText))) {
     activeSpans = activeSpans.slice(1);
@@ -3394,7 +3401,7 @@ export function suggestClinicalTerms(
       if (!seenVi.has(vi) && vocab[vi].length >= lastTok.length - 1 && vocab[vi].length <= lastTok.length + 6) {
         topVocab.push([vi, 1]);
         seenVi.add(vi);
-        if (topVocab.length >= 48) break;
+        if (topVocab.length >= 200) break;
       }
     }
 
@@ -3520,6 +3527,7 @@ export function suggestClinicalTerms(
       else score -= 15;
     }
     if (e.is_red_flag) score += 6;
+    if (targets.length >= 2) score += 10;
 
     const alreadyEntered = enteredSet.has(e.id);
     if (alreadyEntered) score -= 50;

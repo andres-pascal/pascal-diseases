@@ -1,0 +1,959 @@
+{
+  "id": "mediastinitis_acute",
+  "name_es": "Mediastinitis Aguda Descendente Necrotizante y Postoperatoria",
+  "name_en": "Acute Descending Necrotizing and Postoperative Mediastinitis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "CB22.Y",
+      "title_es": "Otras enfermedades especificadas del mediastino (Mediastinitis aguda)",
+      "title_en": "Other specified diseases of mediastinum (Acute mediastinitis)",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J98.51"
+      ],
+      "snomed_ct": [
+        "301756000",
+        "25667009"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D008477"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Mediastinitis aguda descendente necrotizante (MDN)",
+      "Mediastinitis postesternotomía",
+      "Infección esternal profunda",
+      "Mediastinitis por perforación esofágica"
+    ],
+    "synonyms_en": [
+      "Acute mediastinitis",
+      "Descending necrotizing mediastinitis",
+      "Post-sternotomy mediastinitis",
+      "Deep sternal wound infection"
+    ],
+    "specialties": [
+      "Cirugía Torácica",
+      "Cirugía Cardiovascular",
+      "Neumonología",
+      "Medicina Intensiva",
+      "Infectología"
+    ],
+    "organ_systems": [
+      "Respiratorio",
+      "Mediastino",
+      "Cardiovascular"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección purulenta y necrotizante fulminante del tejido conectivo mediastínico con mortalidad global de 20–40% pese a terapia intensiva moderna. Se origina en tres escenarios mayores: (1) Mediastinitis Descendente Necrotizante (MDN) por diseminación gravitatoria y por presión intratorácica negativa desde una infección cervical profunda/odontogénica (clasificación de Endo tipos I, IIA y IIB), (2) Perforación esofágica espontánea (Boerhaave) o iatrogénica endoscópica y (3) Mediastinitis postesternotomía / infección profunda de herida esternal (5–21 días tras cirugía cardíaca, dominada por S. aureus/SARM y bacilos gramnegativos). Cursa con dolor retroesternal intenso, fiebre, sepsis/shock séptico rápido, enfisema subcutáneo/crujido de Hamman o inestabilidad y supuración esternal. El estándar de oro diagnóstico es la TC cervicotorácica con contraste IV que dicta el desbridamiento quirúrgico emergente (cervicotomía + toracotomía/VATS o desbridamiento esternal + terapia de presión negativa) acompañado de antibióticos IV empíricos <1 h (WSES 2019; Sheikh 2023; SSC 2021).",
+    "fisiopatologia_esencial": "La ausencia de barreras anatómicas entre las fascias cervicales profundas ('danger space', espacio pretraqueal y retrofaríngeo) y la presión pleural negativa durante la inspiración aspiran exudado purulento polimicrobiano hacia el mediastino, provocando necrosis grasa, taponamiento pericárdico, empiema bilateral y shock séptico distributivo.",
+    "epidemiologia_clave": "Incidencia postesternotomía ~1–3% con mortalidad 15–30%; en mediastinitis descendente necrotizante o perforación esofágica con retraso >24 h en drenaje quirúrgico la mortalidad supera el 40–50% (WSES 2019; Sheikh 2023).",
+    "factores_de_riesgo": [
+      "Infección cervical profunda / angina de Ludwig o absceso retrofaríngeo-odontogénico reciente",
+      "Esternotomía mediana reciente (especialmente en diabéticos, obesos, EPOC o uso bilateral de arteria mamaria interna)",
+      "Perforación esofágica tras vómitos incoercibles (Boerhaave), dilatación endoscópica o ingestión de cuerpo extraño"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Todo paciente con infección cervical profunda que desarrolla dolor torácico, disnea, derrame pleural nuevo o sepsis progresiva tiene mediastinitis descendente hasta que una TC torácica con contraste demuestre lo contrario.",
+      "En postoperatorio de cirugía cardíaca, el 'clic esternal' (inestabilidad del esternón) con fiebre o exudado seropurulento es diagnóstico operacional de mediastinitis postesternotomía y exige revisión quirúrgica inmediata.",
+      "La antibioticoterapia sola SIN desbridamiento y drenaje quirúrgico del mediastino fracasa en >80% de los casos: activar Cirugía Torácica/Cardiovascular en la hora cero."
+    ],
+    "trampas_diagnosticas": [
+      "Una radiografía de tórax normal o con discreto derrame pleural izquierdo NO descarta mediastinitis temprana ni neumomediastino fino.",
+      "En mediastinitis por perforación esofágica olvidar la cobertura antifúngica empírica (equinocandina) en shock séptico o UCI favorece candidiasis mediastínica refractaria.",
+      "Administrar contraste oral con bario ante sospecha de perforación esofágica provoca mediastinitis química granulomatosa severa: usar ÚNICAMENTE contraste hidrosoluble."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "boerhaave_esophageal_perforation",
+        "icd11_code": "DA20.30",
+        "name_es": "Perforación esofágica espontánea (Síndrome de Boerhaave)",
+        "distinguishing_clue": "Causa primaria directa tras vómitos violentos con extravasación esofágica en TC con contraste hidrosoluble; comparte urgencia quirúrgica inmediata."
+      },
+      {
+        "disease_id": "deep_neck_space_infection",
+        "icd11_code": "CA0K.0",
+        "name_es": "Infección profunda de cuello confinada arriba del estrecho torácico",
+        "distinguishing_clue": "Precursor anatómico inmediato de la MDN; la TC torácica define si ya cruzó debajo de la carina/manubrio esternal."
+      },
+      {
+        "disease_id": "acute_aortic_dissection",
+        "icd11_code": "BD50",
+        "name_es": "Disección aórtica aguda",
+        "distinguishing_clue": "Dolor torácico desgarrante hiperagudo con diferencial de pulsos y flap intimal en Angio-TC sin fiebre ni gas mediastínico."
+      },
+      {
+        "disease_id": "empyema_thoracis_complex",
+        "icd11_code": "CA44",
+        "name_es": "Empiema pleural loculado aislado",
+        "distinguishing_clue": "Infección confinada a la cavidad pleural sin colecciones ni borramiento inflamatorio del compartimento mediastínico (aunque puede coexistir en MDN tipo IIB)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mediastinitis_retrosternal_pain_dyspnea",
+      "name": "Dolor torácico retroesternal intenso, pleurítico o dorsal en contexto de infección cervical, instrumentación esofágica o esternotomía reciente",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 3.2,
+        "high": 6.8
+      },
+      "lr_neg": {
+        "low": 0.16,
+        "high": 0.36
+      },
+      "independence_group": "mediastinitis_chest_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "dolor retroesternal intenso con fiebre",
+        "dolor toracico post esternotomia",
+        "dolor retroesternal tras infeccion cervical"
+      ],
+      "clinical_pearl": "Síntoma pivote que obliga a extender inmediatamente el estudio tomográfico al tórax.",
+      "canonical_concept_id": "concept_pleuritic_chest_pain",
+      "coarse_parent_ids": [
+        "concept_chest_pain_unspecified"
+      ]
+    },
+    {
+      "id": "mediastinitis_subcutaneous_emphysema_hamman",
+      "name": "Enfisema subcutáneo cervical/supraclavicular o signo de Hamman (crujido mediastínico sincrónico con el latido cardíaco)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 7.5,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "mediastinitis_gas_crepitus",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "enfisema subcutaneo cervical",
+        "signo de hamman",
+        "crepitacion supraclavicular"
+      ],
+      "clinical_pearl": "Hallazgo de altísima especificidad para neumomediastino por perforación esofágica o infección necrotizante productora de gas."
+    },
+    {
+      "id": "mediastinitis_sternal_instability_pus",
+      "name": "Inestabilidad esternal ('clic esternal'), dehiscencia o débito purulento por herida de esternotomía reciente",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 10.0,
+        "high": 26.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "mediastinitis_sternal_wound",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "inestabilidad esternal",
+        "clic esternal",
+        "pus por herida de esternotomia",
+        "dehiscencia esternal febril"
+      ],
+      "clinical_pearl": "En pacientes post-cirugía cardíaca confirma sospecha de mediastinitis postesternotomía y motiva exploración quirúrgica urgente."
+    },
+    {
+      "id": "mediastinitis_septic_shock_hypotension",
+      "name": "Hipotensión arterial (PAS <90 mmHg) o shock séptico de instalación rápida",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.68
+      },
+      "independence_group": "mediastinitis_sepsis_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "shock septico con dolor retroesternal",
+        "hipotension por mediastinitis"
+      ],
+      "clinical_pearl": "Predictor principal de mortalidad: exige antibióticos IV <1 h, vasopresores y control quirúrgico sin demora (SSC 2021).",
+      "canonical_concept_id": "concept_hypotension"
+    },
+    {
+      "id": "mediastinitis_fever",
+      "name": "Fiebre alta (>=38.0 °C) con escalofríos persistentes",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "independence_group": "mediastinitis_infection_systemic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "fiebre alta post cirugia cardiaca",
+        "fiebre y dolor retroesternal"
+      ],
+      "clinical_pearl": "Presente en >80% de casos agudos; la hipotermia en ancianos indica sepsis grave.",
+      "canonical_concept_id": "concept_fever"
+    },
+    {
+      "id": "mediastinitis_tachycardia_tachypnea",
+      "name": "Taquipnea severa (>=30 rpm) y taquicardia sostenida por compromiso pleuropulmonar y sepsis",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.9,
+        "high": 3.6
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.52
+      },
+      "independence_group": "mediastinitis_sepsis_hemodynamics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "taquipnea severa con sepsis",
+        "insuficiencia respiratoria por mediastinitis"
+      ],
+      "clinical_pearl": "Suele acompañarse de derrame pleural exudativo/empiema reactivo bilateral.",
+      "canonical_concept_id": "concept_tachypnea"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": true,
+    "rationale": "Catástrofe séptica intratorácica: iniciar paquete de sepsis y antibióticos IV <1 h mientras se obtiene TC cervicotorácica y se activa quirófano."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 97.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 90.0,
+    "fp_catastrophic_k": 25.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 2.8,
+      "ward": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 8.8,
+    "acute_instability_red_flag_ids": [
+      "mediastinitis_subcutaneous_emphysema_hamman",
+      "mediastinitis_sternal_instability_pus",
+      "mediastinitis_septic_shock_hypotension"
+    ],
+    "l_anchor_full_clu": 17.0,
+    "l_anchor_emp_clu": 7.5,
+    "default_tx_harm_full_clu": 5.5,
+    "default_tx_harm_emp_clu": 2.4,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "mediastinitis_stat_sepsis_abx_ct_thoracic_surgery",
+      "name": "Protocolo STAT Mediastinitis Aguda: Paquete Sepsis <1 h (hemocultivos, lactato, Meropenem + Linezolid IV, añadir equinocandina si origen esofágico) + TC cervicotorácica con contraste + Activación emergente Cirugía Torácica/Cardiovascular",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "mediastinitis_retrosternal_pain_dyspnea",
+        "mediastinitis_subcutaneous_emphysema_hamman",
+        "mediastinitis_sternal_instability_pus",
+        "mediastinitis_septic_shock_hypotension"
+      ],
+      "reason_es": "Cada hora de retraso en antibióticos y desbridamiento mediastínico dispara la mortalidad por shock séptico, taponamiento pericárdico y erosión de grandes vasos (WSES 2019; SSC 2021).",
+      "turnaround_hours": 0.35,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_chest_neck_contrast_mediastinitis",
+      "name": "TC cervicotorácica con contraste IV (y contraste oral hidrosoluble si sospecha esofágica — Estándar de Oro diagnóstico y clasificación de Endo)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma infiltración inflamatoria de la grasa mediastínica, colecciones líquidas/abscesos, neumomediastino, derrame pleural/pericárdico y planifica el abordaje quirúrgico (cervicotomía sola vs toracotomía/VATS/esternotomía).",
+      "expected_findings": "Colecciones mediastínicas con realce periférico, burbujas de gas/neumomediastino, borramiento difuso de planos grasos mediastínicos, dehiscencia esternal o extravasación esofágica.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 58.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.45,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "mediastinitis_thoracic_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_BOERHAAVE_2019",
+        "SHEIKH_DNSI_2023"
+      ],
+      "source_ref": "WSES_BOERHAAVE_2019",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "cxr_pneumomediastinum_widening"
+      ],
+      "superior_modality_supersedes": [
+        "cxr_pneumomediastinum_widening"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC tórax: Colecciones y gas mediastínico (Mediastinitis confirmada)",
+          "phrases": [
+            "coleccion mediastinica en tc",
+            "neumomediastino con colecciones",
+            "mediastinitis descendente en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC tórax: Mediastino sin colecciones ni inflamación",
+          "phrases": [
+            "mediastino normal en tc",
+            "sin signos de mediastinitis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cxr_pneumomediastinum_widening",
+      "name": "Radiografía de tórax (ensanchamiento mediastínico, neumomediastino o derrame pleural — baja sensibilidad precoz)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Estudio inicial rápido en cabecera que puede mostrar aire mediastínico, ensanchamiento o desplazamiento de alambres esternales, pero nunca descarta mediastinitis si es normal.",
+      "expected_findings": "Ensanchamiento del mediastino superior, líneas aéreas paraaórticas/paratraqueales, signo de la V de Naclerio o derrame pleural.",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.7
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.3,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "mediastinitis_thoracic_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "WSES_BOERHAAVE_2019"
+      ]
+    },
+    {
+      "id": "serum_lactate_mediastinitis",
+      "name": "Lactato sérico/arterial (mmol/L — estratificación de hipoperfusión y sepsis necrotizante)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Evalúa gravedad de hipoperfusión tisular y necrosis mediastínica; valores >=4.0 mmol/L se asocian a shock séptico y urgencia quirúrgica inmediata.",
+      "expected_findings": "Elevación progresiva de lactato (>=2.0–4.0 mmol/L) junto a acidosis metabólica.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.42
+      },
+      "result_mode": "continuous_cutoffs",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.35,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "mediastinitis_perfusion_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SSC_SEPSIS_2021"
+      ],
+      "strata": [
+        {
+          "stratum_id": "lt_2_normal",
+          "label": "<2.0 mmol/L (Lactato normal)",
+          "numeric_min": 0.0,
+          "numeric_max": 2.0,
+          "sslr": {
+            "low": 0.18,
+            "high": 0.42
+          },
+          "p_given_disease": 0.18,
+          "p_given_no_disease": 0.65
+        },
+        {
+          "stratum_id": "2_to_3_9_elevated",
+          "label": "2.0–3.9 mmol/L (Hiperlactatemia moderada — alerta sepsis)",
+          "numeric_min": 2.0,
+          "numeric_max": 4.0,
+          "sslr": {
+            "low": 1.1,
+            "high": 1.9
+          },
+          "p_given_disease": 0.37,
+          "p_given_no_disease": 0.26
+        },
+        {
+          "stratum_id": "ge_4_severe_hyperlactatemia",
+          "label": ">=4.0 mmol/L (Hiperlactatemia severa — shock/necrosis tisular)",
+          "numeric_min": 4.0,
+          "numeric_max": 30.0,
+          "sslr": {
+            "low": 3.5,
+            "high": 7.5
+          },
+          "p_given_disease": 0.45,
+          "p_given_no_disease": 0.09
+        }
+      ],
+      "unit": "mmol/L",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Lactato",
+          "unit": " mmol/L",
+          "prefix_re": "lactato(?:\\s+(?:serico|arterial))?",
+          "min": 0.3,
+          "max": 30.0
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Mortalidad cercana al 80–100% sin desbridamiento quirúrgico por shock séptico fulminante, empiema bilateral, pericarditis purulenta con taponamiento y erosión de grandes vasos.",
+    "expected_course_treated": "Con desbridamiento quirúrgico temprano (<24 h), drenaje de colecciones cervicales/mediastínicas/pleurales, terapia de presión negativa (en postesternotomía) y antibióticos IV guiados por cultivo, la sobrevida alcanza 65–85%.",
+    "response_milestones": [
+      {
+        "timeframe": "0–6 horas",
+        "expected_markers": "Resucitación hemodinámica (PAM >=65 mmHg), antimicrobianos IV administrados <1 h, TC cervicotorácica completa y traslado a quirófano para desbridamiento y drenaje.",
+        "action_if_no_response": "Shock refractario o taponamiento -> descompresión quirúrgica emergente, noradrenalina + vasopresina e hidrocortisona IV en UCI."
+      },
+      {
+        "timeframe": "48–72 horas postoperatorias",
+        "expected_markers": "Aclaramiento de lactato, descenso de vasopresores, cultivos mediastínicos disponibles para ajuste antibiótico dirigido y TC de control sin colecciones residuales.",
+        "action_if_no_response": "Persistencia de fiebre/sepsis o drenaje purulento -> reintervención quirúrgica programada para relavado y ampliación de drenajes (frecuente en MDN tipo IIB)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "MDN Endo Tipo I (localizada al mediastino superior por encima de la carina — cervicotomía +/- drenaje transcervical)",
+      "MDN Endo Tipo IIA/IIB (extensión a mediastino anterior/posterior inferior debajo de la carina — requiere drenaje transtorácico VATS/toracotomía)",
+      "Mediastinitis postesternotomía / DSWI (desbridamiento esternal + terapia de cierre asistido por vacío VAC + colgajo pectoral/epiplón)"
+    ],
+    "complications": [
+      {
+        "name": "Shock séptico refractario, fallo multiorgánico y SDRA",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Lactato en ascenso, oliguria, requerimientos crecientes de vasopresores e hipoxemia severa."
+      },
+      {
+        "name": "Pericarditis purulenta, taponamiento cardíaco o rotura infecciosa de aorta/tronco braquiocefálico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión refractaria con ingurgitación yugular, derrame pericárdico en ecocardiograma o hemorragia catastrófica por drenajes."
+      }
+    ],
+    "prognosis": "Depende críticamente del tiempo hasta el control quirúrgico del foco y la edad/comorbilidades; requiere estancia prolongada en UCI y 4–6 semanas de antimicrobianos en osteomielitis esternal.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con mediastinitis aguda requiere ingreso inmediato a UCI quirúrgica y activación de Cirugía Torácica o Cardiovascular",
+      "Toda colección mediastínica confirmada exige drenaje quirúrgico (la antibioticoterapia aislada es insuficiente)"
+    ],
+    "follow_up_and_monitoring": "TC torácica seriada cada 48–72 h hasta erradicar colecciones, cultivos de tejidos profundos, nutrición enteral/parenteral intensiva y reconstrucción diferida de pared esternal si aplica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mediastinitis_acute_empiric_sepsis_surgery",
+      "scenario_label": "Mediastinitis Aguda — Antibioticoterapia Empírica Amplia IV + Control Quirúrgico Emergente (WSES 2019 / SSC 2021)",
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos críticos con mediastinitis descendente necrotizante, perforación esofágica o mediastinitis postesternotomía",
+      "default_horizon_days": 21,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mediastinitis_1L_meropenem_linezolid",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Meropenem IV (gramnegativos, estreptococos y anaerobios estrictos) + Linezolid IV (SARM con alta penetración mediastínica/esternal)",
+          "selection_criteria": "Esquema empírico de elección en shock séptico, MDN o mediastinitis postesternotomía; añadir equinocandina IV (caspofungina/micafungina) si origen por perforación esofágica o UCI prolongada.",
+          "non_pharmacological_measures": [
+            "Desbridamiento y drenaje quirúrgico mediastínico emergente (<12–24 h): cervicotomía + toracotomía/VATS (MDN) o desbridamiento esternal + VAC (postesternotomía)",
+            "Resucitación hemodinámica (cristaloides balanceados, noradrenalina para PAM >=65 mmHg) y ayuno absoluto + sonda nasogástrica bajo visión si origen esofágico",
+            "Toma intraoperatoria de tejidos profundos para cultivo aerobio, anaerobio y hongos antes de desescalar"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_BOERHAAVE_2019",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Antibioticoterapia IV empírica inmediata de amplio espectro (aerobios, anaerobios y SARM +/- antifúngico en perforación esofágica) combinada con control quirúrgico del foco."
+            },
+            {
+              "guideline_id": "SSC_SEPSIS_2021",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Inicio de antimicrobianos IV dentro de la primera hora y drenaje quirúrgico emergente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico IV de amplio espectro aerobio-anaerobio",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV en 30 min",
+                "maintenance_dose": "1000 mg IV cada 8 horas (infusión extendida 3 h)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas (infusión extendida)",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "2–3 semanas en MDN; 4–6 semanas si osteomielitis esternal"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50 mL/min.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Monitorizar función renal y estado neurológico.",
+                  "pregnancy_lactation": "Compatible en sepsis vital gestacional."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG diaria",
+                  "Lactato y PCR",
+                  "Conciliación estricta contra ácido valproico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_mediastinitis_broad_empiric",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.15
+                }
+              },
+              "rxcui": "29561"
+            },
+            {
+              "drug_name_es": "Linezolid IV",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona anti-SARM de alta penetración en tejidos profundos y hueso esternal",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV cada 12 horas",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "Desescalar según cultivos; vigilar plaquetas si >14 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste en hepatopatía leve-moderada.",
+                  "elderly_frail": "Vigilar trombocitopenia y neuropatía si curso >14 días.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas y hemograma c/48–72 h",
+                  "Conciliación contra ISRS/IRSN"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_mediastinitis_mrsa_sternal_penetration",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.12
+                }
+              },
+              "rxcui": "190376"
+            }
+          ]
+        },
+        {
+          "line_id": "mediastinitis_2L_piptazo_vanco_micafungin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Alternativa (o Perforación Esofágica): Piperacilina-tazobactam IV + Vancomicina IV + Micafungina IV",
+          "selection_criteria": "Alternativa cuando el paciente recibe valproato o ISRS/IRSN (impidiendo meropenem o linezolid), incorporando equinocandina cuando existe perforación esofágica o shock séptico.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_BOERHAAVE_2019",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "B",
+              "section_or_note": "Añadir cobertura antifúngica con equinocandina en perforación esofágica complicada con mediastinitis o shock séptico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Piperacilina-tazobactam IV",
+              "inn_en": "piperacillin-tazobactam",
+              "drug_class": "Penicilina antipseudomónica + inhibidor de betalactamasas",
+              "atc": [
+                "J01CR05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4500 mg IV",
+                "maintenance_dose": "4500 mg IV cada 6 horas",
+                "route": "iv",
+                "frequency_label": "Cada 6 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "14–28 días según cultivos"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <40 mL/min.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar LRA por coadministración con vancomicina.",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria",
+                  "Cultivos mediastínicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 18000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_mediastinitis_piptazo_alt",
+                  "indication_criticality": 97,
+                  "relapse_daily_hazard": 0.13
+                }
+              },
+              "rxcui": "40254"
+            },
+            {
+              "drug_name_es": "Vancomicina IV",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-SARM",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV carga",
+                "maintenance_dose": "15–20 mg/kg IV c/8–12 h según AUC/MIC",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "Según cultivos y osteomielitis esternal"
+                },
+                "adjustments": {
+                  "renal": "Ajuste estricto por TFG y monitoreo AUC.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Control diario de función renal.",
+                  "pregnancy_lactation": "Usar si SARM."
+                },
+                "tdm_target": "AUC/MIC 400–600 mg·h/L",
+                "monitoring_parameters": [
+                  "AUC/MIC 400–600",
+                  "Creatinina diaria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_mediastinitis_mrsa_vanco",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.11
+                }
+              },
+              "rxcui": "11124"
+            },
+            {
+              "drug_name_es": "Micafungina IV",
+              "inn_en": "micafungin",
+              "drug_class": "Equinocandina antifúngica IV (Candida spp. en perforación esofágica)",
+              "atc": [
+                "J02AX05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg IV cada 24 horas",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 21,
+                  "label": "14 días tras control quirúrgico si Candida positiva"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste en disfunción renal.",
+                  "hepatic": "Precaución en hepatopatía severa (vigilar transaminasas).",
+                  "elderly_frail": "Excelente tolerancia hemodinámica en UCI.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hepatograma",
+                  "Hemocultivos y cultivo mediastínico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_mediastinitis_esophageal_candida_cover",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.08
+                }
+              },
+              "rxcui": "327361"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MEDIASTINITIS_MEROPENEM_VALPROATE",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "CONTRAINDICACIÓN PK MAYOR: Meropenem desploma niveles plasmáticos de valproato >60–90% precipitando estatus epiléptico — seleccionar 2.ª línea sin carbapenémico.",
+      "guideline_ref": "SSC_SEPSIS_2021"
+    },
+    {
+      "id": "DXGR_MEDIASTINITIS_LINEZOLID_SSRI",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "linezolid"
+      ],
+      "trigger_drug_ids": [
+        "paroxetine",
+        "venlafaxine"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX16"
+      ],
+      "trigger_rx_tags": [
+        "SSRI",
+        "SNRI",
+        "SEROTONERGIC"
+      ],
+      "message": "CONTRAINDICACIÓN MAYOR: Linezolid asociado a ISRS/IRSN (paroxetina, venlafaxina) produce síndrome serotoninérgico grave — cambiar a vancomicina IV.",
+      "guideline_ref": "IDSA_SSTI_2014"
+    },
+    {
+      "id": "DXGR_MEDIASTINITIS_ANTICOAGULANT_SURGERY",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VITAMIN_K_ANTAGONIST"
+      ],
+      "message": "Pausar y coordinar reversión urgente de anticoagulantes orales (apixabán, warfarina) ante requerimiento inminente de toracotomía/desbridamiento esternal emergente.",
+      "guideline_ref": "WSES_BOERHAAVE_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_BOERHAAVE_2019"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "SHEIKH_DNSI_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "SSC_SEPSIS_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "37147934",
+      "note": "Sheikh Z, Clin Otolaryngol 2023 — Deep neck space infections and descending mediastinitis"
+    },
+    {
+      "type": "PMID",
+      "id": "18603196",
+      "note": "Osborn TM, Oral Maxillofac Surg Clin North Am 2008 — Surgical management of deep neck / mediastinal spread"
+    },
+    {
+      "type": "ICD11",
+      "id": "CB22.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_neumonologia",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "d11b567cf75c7144"
+  }
+}

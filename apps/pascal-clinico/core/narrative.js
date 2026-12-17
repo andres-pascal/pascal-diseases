@@ -3586,9 +3586,30 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
         "con",
         "y",
         "e",
-        "o"
+        "o",
+        "pero"
+    ]);
+    const termBoundaryWords = new Set([
+        "y",
+        "e",
+        "o",
+        "ni",
+        "sin",
+        "con",
+        "niega",
+        "negando",
+        "presenta",
+        "refiere",
+        "tiene",
+        "pero"
     ]);
     let activeSpans = wordSpans.slice(-3);
+    for(let bi = activeSpans.length - 2; bi >= 0; bi--){
+        if (termBoundaryWords.has(activeSpans[bi].normText)) {
+            activeSpans = activeSpans.slice(bi + 1);
+            break;
+        }
+    }
     while(activeSpans.length > 1 && (negCueWords.has(activeSpans[0].normText) || SPANISH_STOPWORDS.has(activeSpans[0].normText))){
         activeSpans = activeSpans.slice(1);
     }
@@ -3764,7 +3785,7 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
                     1
                 ]);
                 seenVi.add(vi);
-                if (topVocab.length >= 48) break;
+                if (topVocab.length >= 200) break;
             }
         }
         for(let ti = 0; ti < topVocab.length; ti++){
@@ -3872,6 +3893,7 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
             else score -= 15;
         }
         if (e.is_red_flag) score += 6;
+        if (targets.length >= 2) score += 10;
         const alreadyEntered = enteredSet.has(e.id);
         if (alreadyEntered) score -= 50;
         scored.push({

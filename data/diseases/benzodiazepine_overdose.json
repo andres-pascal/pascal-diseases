@@ -1,0 +1,920 @@
+{
+  "id": "benzodiazepine_overdose",
+  "name_es": "Sobredosis de Benzodiacepinas",
+  "name_en": "Benzodiazepine Overdose (Sedative-Hypnotic Toxicity)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE60",
+      "title_es": "Efectos nocivos de sustancias principalmente de uso medicinal (Benzodiacepinas)",
+      "title_en": "Harmful effects of drugs, medicaments or biological substances (Benzodiazepines)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T42.4X1A",
+        "T42.4X2A"
+      ],
+      "snomed_ct": [
+        "290202003"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D001569"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Sobredosis de benzodiacepinas",
+      "Intoxicación aguda por benzodiacepinas (clonazepam, alprazolam, lorazepam, diazepam)",
+      "Toxídrome sedativo-hipnótico por benzodiacepinas"
+    ],
+    "synonyms_en": [
+      "Benzodiazepine overdose",
+      "Benzodiazepine poisoning",
+      "Sedative-hypnotic overdose"
+    ],
+    "specialties": [
+      "Toxicología Clínica",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Psiquiatría"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central",
+      "Respiratorio"
+    ],
+    "etiology_category": "toxic_drug",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Toxídrome sedativo-hipnótico clásico por modulación alostérica positiva de receptores GABA-A (clonazepam, alprazolam, lorazepam, diazepam, midazolam), caracterizado por disartria, ataxia, somnolencia progresiva hasta coma con pupilas habitualmente intermedias y signos vitales preservados en la sobredosis oral aislada. PELIGRO LETAL EN URGENCIAS (AHA 2023 Poisoning Focused Update — Lavonas 2023): la COINGESTA con OPIOIDES, etanol u otros depresores del SNC produce depresión respiratoria profunda, hipercapnia y paro cardiorrespiratorio hipóxico! El pilar del manejo es el SOPORTE DE VÍA AÉREA Y VENTILACIÓN, glucemia capilar inmediata y administración empírica de NALOXONA ante cualquier sospecha de coingesta opioide (AHA 2023 Class 1). REGLA CRÍTICA SOBRE FLUMAZENIL (AHA 2023 Class 3 — Daño): el flumazenil está CONTRAINDICADO en sobredosis indiferenciada, dependencia crónica a benzodiacepinas, epilepsia o coingesta de antidepresivos tricíclicos/proconvulsivantes (QRS >=100 ms), porque desencadena estatus epiléptico refractario y arritmias ventriculares letales; reservarlo exclusivamente para sobresedación iatrogénica o ingesta pediátrica accidental verificada de bajo riesgo con ECG normal.",
+    "fisiopatologia_esencial": "Las benzodiacepinas incrementan la frecuencia de apertura del canal de cloro del receptor GABA-A en presencia de GABA endógeno, produciendo hiperpolarización neuronal y depresión del SNC. Dado que requieren GABA endógeno, tienen techo de toxicidad respiratoria aislada, pero presentan sinergia supra-aditiva fatal con opioides (mu-agonistas) y etanol sobre los centros respiratorios troncoencefálicos.",
+    "epidemiologia_clave": "Una de las causas más frecuentes de consulta toxicológica en urgencias y sobredosis mixtas con opioides (presente en >15–30% de muertes por opioides; CDC/AHA 2023).",
+    "factores_de_riesgo": [
+      "Coingesta con opioides (fentanilo, morfina, tramadol, metadona) o etanol — principal causa de apnea y muerte",
+      "Uso en adultos mayores o pacientes con EPOC/SAOS (mayor sensibilidad a hipoventilación e hipercapnia)",
+      "Benzodiacepinas de vida media ultralarga o metabolitos activos (diazepam, clonazepam) y benzodiacepinas de diseño no reguladas",
+      "Administración rápida IV en sedación procedimental"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "AHA 2023 Class 1: en coma con depresión respiratoria por sospecha de sobredosis combinada benzodiacepina + opioide, administrar NALOXONA primero antes de considerar ningún otro antídoto y sostener la ventilación.",
+      "AHA 2023 Class 3 (Harm): NUNCA usar flumazenil como 'prueba diagnóstica del coma' ni en sobredosis intencionales mixtas -> riesgo de convulsiones refractarias a benzodiacepinas (el receptor GABA-A queda bloqueado!) y TV por ATC oculto.",
+      "TRAMPA DEL LABORATORIO URINARIO: los inmunoensayos rápidos de orina dan FALSOS NEGATIVOS frecuentes para clonazepam, lorazepam y alprazolam (detectan metabolitos tipo oxazepam) y falsos positivos prolongados días después de uso terapéutico.",
+      "Exigir SIEMPRE ECG de 12 derivaciones (QRS <100 ms), glucemia capilar y dosaje de paracetamol/salicilatos en toda autointoxicación con benzodiacepinas."
+    ],
+    "trampas_diagnosticas": [
+      "Administrar flumazenil a un paciente en coma con polifarmacia psiquiátrica -> desencadena estatus epiléptico refractario por abstinencia aguda o desenmascara bloqueo de Na+ por tricíclicos.",
+      "Confiar en un test urinario negativo para benzodiacepinas para descartar sobredosis por clonazepam o lorazepam.",
+      "Asumir que un paciente somnoliento que 'despierta' tras flumazenil está curado y darle el alta precoz: la vida media del flumazenil (40–60 min) es mucho más corta que la de las benzodiacepinas -> resedación y apnea tardía."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "opioid_overdose_acute",
+        "icd11_code": "NE60",
+        "name_es": "Sobredosis Aguda de Opioides (frecuente coingesta letal)",
+        "distinguishing_clue": "Miosis puntiforme, bradipnea severa (<8–10 rpm) y respuesta rápida a naloxona IV/IN."
+      },
+      {
+        "disease_id": "severe_hypoglycemia",
+        "icd11_code": "5A41",
+        "name_es": "Hipoglucemia Severa",
+        "distinguishing_clue": "Coma súbito con glucemia capilar <54–70 mg/dL que revierte inmediatamente con dextrosa IV; obligatorio excluir en minuto 0."
+      },
+      {
+        "disease_id": "tricyclic_antidepressant_overdose",
+        "icd11_code": "NE60",
+        "name_es": "Intoxicación por Antidepresivos Tricíclicos (coingesta crítica)",
+        "distinguishing_clue": "Taquicardia, midriasis, piel seca y QRS >=100 ms en ECG (contraindica absolutamente flumazenil!)."
+      },
+      {
+        "disease_id": "acute_ischemic_stroke",
+        "icd11_code": "8B11",
+        "name_es": "ACV Troncoencefálico / Hemorragia Intracraneal",
+        "distinguishing_clue": "Déficits focales asimétricos, anisocoria o signos de hipertensión intracraneal; realizar TC craneal si trauma o focalidad."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "bzd_ingestion_or_iatrogenic_sedation_exposure",
+      "name": "Exposición confirmada o sospechada a benzodiacepinas (sobreingesta oral, polimedicación sedante o sedación procedimental IV)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "290202003",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "bzd_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Lavonas_Circ_AHA_Poisoning_2023",
+      "narrative_phrases_es": [
+        "sobredosis de clonazepam",
+        "sobredosis de alprazolam",
+        "intoxicacion por benzodiacepinas",
+        "sobresedacion con midazolam"
+      ],
+      "clinical_pearl": "Indagar SIEMPRE uso crónico previo de benzodiacepinas (contraindica flumazenil) y coingesta de opioides/alcohol/antidepresivos."
+    },
+    {
+      "id": "bzd_sedative_hypnotic_ataxia_dysarthria_somnolence",
+      "name": "Toxídrome sedativo-hipnótico: disartria (habla arrastrada), ataxia, somnolencia y pupilas intermedias con vitales relativamente conservados",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_vertigo_ataxia",
+      "hpo_id": "HP:0001251",
+      "snomed_ct": "20262006",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.14,
+        "high": 0.35
+      },
+      "independence_group": "bzd_sedative_syndrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Hoffman_ADC_Toxidromes_2025",
+      "clinical_pearl": "En sobredosis oral aislada el paciente suele responder a estímulos verbales/dolorosos y mantener buena oxigenación con observación."
+    },
+    {
+      "id": "bzd_coma_airway_compromise_gcs_lt_9",
+      "name": "Estupor profundo o coma (GCS <=8) con pérdida de reflejos protectores de vía aérea y riesgo de broncoaspiración",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "371632003",
+      "loinc_code": "9269-2",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.7
+      },
+      "independence_group": "bzd_coma",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Lavonas_Circ_AHA_Poisoning_2023",
+      "clinical_pearl": "Exige manejo inmediato de vía aérea, glucemia capilar, naloxona si sospecha opioide y exclusión de patología intracraneal si hay focalidad."
+    },
+    {
+      "id": "bzd_respiratory_depression_hypoxemia_coingestion",
+      "name": "Hipoventilación, bradipnea (<12 rpm) o hipoxemia (SpO2 <90% — alerta de coingesta opioide/etanol o bolo IV rápido)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "loinc_code": "59408-5",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "bzd_respiratory",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Lavonas_Circ_AHA_Poisoning_2023",
+      "clinical_pearl": "AHA 2023: la depresión respiratoria severa obliga a ventilación asistida y naloxona empírica por alta frecuencia de coingesta de opioides."
+    },
+    {
+      "id": "bzd_hypotension_or_hypothermia",
+      "name": "Hipotensión leve-moderada (PAS <90 mmHg) o hipotermia por exposición prolongada en coma",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "bzd_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Lavonas_Circ_AHA_Poisoning_2023",
+      "clinical_pearl": "Si existe hipotensión profunda persistente, descartar coingesta cardiovascular (CCB/BB/ATC) o sepsis aspirativa."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.62,
+    "is_time_critical_empiric": true,
+    "rationale": "AHA 2023: asegurar vía aérea, oximetría/capnografía, glucemia y naloxona inmediata si hipoventilación; reservar flumazenil solo a bajo riesgo verificado."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.07
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.05
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "icu": 90.0,
+      "ward": 80.0
+    },
+    "fn_catastrophic_k": 80.0,
+    "fp_catastrophic_k": 24.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.4,
+      "icu": 3.0,
+      "ward": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 8.5,
+    "acute_instability_red_flag_ids": [
+      "bzd_coma_airway_compromise_gcs_lt_9",
+      "bzd_respiratory_depression_hypoxemia_coingestion",
+      "bzd_hypotension_or_hypothermia"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "bzd_stat_airway_glucose_naloxone_and_ecg_before_flumazenil",
+      "name": "Protocolo STAT Benzodiacepinas (AHA 2023): Vía aérea/O2/Capnografía + Glucemia capilar STAT + Naloxona IV/IN si depresión respiratoria + ECG 12 derivaciones (QRS <100 ms OBLIGATORIO antes de valorar flumazenil; NO dar flumazenil en uso crónico o sobredosis mixta!)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "bzd_ingestion_or_iatrogenic_sedation_exposure",
+        "bzd_coma_airway_compromise_gcs_lt_9",
+        "bzd_respiratory_depression_hypoxemia_coingestion"
+      ],
+      "reason_es": "AHA 2023: el soporte ventilatorio + naloxona salva vidas en sobredosis combinadas, mientras el flumazenil inapropiado dispara estatus epiléptico y arritmias letales.",
+      "turnaround_hours": 0.1,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bzd_capillary_glucose_and_oximetry_capnography",
+      "name": "Capnografía (EtCO2) / Gasometría venosa (PCO2) + Glucemia capilar (descarta hipoglucemia y cuantifica hipoventilación)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantificar gravedad de la depresión respiratoria hipercápnica y guiar necesidad de ventilación asistida/naloxona.",
+      "expected_findings": "Normocapnia en sobredosis leve; EtCO2/PCO2 >55 mmHg o pH <7.25 señala hipoventilación grave (sospechar coingesta opioide/etanol).",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "severe_hypercapnia_etco2_gt_55",
+      "default_negative_stratum": "normocapnia_awake_normal",
+      "strata": [
+        {
+          "stratum_id": "normocapnia_awake_normal",
+          "label": "Normocapnia (EtCO2/PCO2 <=45 mmHg) y ventilación preservada",
+          "sslr": {
+            "low": 0.22,
+            "high": 0.55
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "mild_hypoventilation_46_to_55",
+          "label": "Hipoventilación leve-moderada (EtCO2/PCO2 46–55 mmHg)",
+          "sslr": {
+            "low": 1.6,
+            "high": 3.8
+          },
+          "p_given_disease": 0.38,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "severe_hypercapnia_etco2_gt_55",
+          "label": "Hipoventilación grave / hipercapnia (EtCO2/PCO2 >55 mmHg o acidemia respiratoria -> vía aérea + naloxona STAT)",
+          "sslr": {
+            "low": 3.5,
+            "high": 9.5
+          },
+          "p_given_disease": 0.32,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "loinc_code": "19889-5",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_POISONING_2023",
+      "turnaround_hours": 0.12,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bzd_ventilation_capno",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_POISONING_2023"
+      ]
+    },
+    {
+      "id": "bzd_ecg_12lead_qrs_tca_coingestion_ruleout",
+      "name": "ECG de 12 derivaciones (descarte obligatorio de coingesta proconvulsivante / QRS >=100 ms por ATC antes de flumazenil)",
+      "category": "electrocardiography",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Regla de seguridad absoluta AHA 2023: QRS >=100 ms o QTc prolongado contraindican flumazenil por riesgo de estatus epiléptico y TV por coingesta de tricíclicos/antipsicóticos.",
+      "expected_findings": "ECG normal con QRS <100 ms en sobredosis pura por benzodiacepinas.",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.78
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_ecg_12lead",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_POISONING_2023",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bzd_ecg_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_POISONING_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm"
+      ]
+    },
+    {
+      "id": "bzd_urine_immunoassay_and_coingestion_panel",
+      "name": "Cribado toxicológico urinario de benzodiacepinas (recordar FALSOS NEGATIVOS para clonazepam/lorazepam/alprazolam)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Apoyo cualitativo secundario (NUNCA descarta clonazepam/lorazepam/alprazolam ni explica coma sin excluir coingestas graves).",
+      "expected_findings": "Positivo en diazepam/temazepam/oxazepam; frecuentemente negativo en clonazepam/lorazepam.",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.72
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Hoffman_ADC_Toxidromes_2025",
+      "turnaround_hours": 0.6,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bzd_uds",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_POISONING_2023"
+      ]
+    },
+    {
+      "id": "bzd_electrolytes_ethanol_apap_salicylate",
+      "name": "Panel de coingestas ocultas (paracetamol 4 h, salicilatos, etanol sérico) e ionograma",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar coingestas letales tratables (paracetamol, salicilatos, etanol) en toda sobredosis intencional.",
+      "expected_findings": "Descarta hepatotoxicidad oculta o alcoholes concomitantes.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AHA_POISONING_2023",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bzd_coingestion_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AHA_POISONING_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bzd_overdose_aha_2023_safety_gate",
+      "name": "Criterios Clínicos y de Seguridad Terapéutica en Sobredosis por Benzodiacepinas (AHA 2023)",
+      "source_guideline_ref": "AHA_POISONING_2023",
+      "criteria_type": "additive_score",
+      "summary": "Exposición + toxídrome sedativo-hipnótico o hipoventilación orientan manejo de soporte + naloxona si sospecha opioide; flumazenil contraindicado en sobredosis mixta o uso crónico.",
+      "items": [
+        {
+          "id": "bzd_c_exposure",
+          "label": "Exposición a benzodiacepinas + ataxia/disartria/somnolencia (+2 pts)",
+          "group": "bzd",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "all_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "bzd_ingestion_or_iatrogenic_sedation_exposure",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "bzd_sedative_hypnotic_ataxia_dysarthria_somnolence",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "bzd_ingestion_or_iatrogenic_sedation_exposure",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "bzd_c_resp_coma",
+          "label": "Coma (GCS <=8) o hipoventilación hipercápnica (+2 pts)",
+          "group": "bzd",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "bzd_coma_airway_compromise_gcs_lt_9",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "bzd_capillary_glucose_and_oximetry_capnography",
+                  "values": [
+                    "severe_hypercapnia_etco2_gt_55"
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "bzd_capillary_glucose_and_oximetry_capnography",
+              "values": [
+                "normocapnia_awake_normal"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BZD_SEVERE_AIRWAY_NALOXONE",
+          "label": "Sobredosis Grave por Benzodiacepinas / Mixta (4 pts) — Soporte de Vía Aérea + Naloxona Empírica",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Asegurar vía aérea/ventilación, administrar naloxona si sospecha coingesta opioide y evitar flumazenil salvo bajo riesgo verificado."
+        },
+        {
+          "classification": "BZD_OBSERVATION_SUPPORTIVE",
+          "label": "Sobredosis Leve-Moderada (2–3 pts) — Observación Monitorizada",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Oximetría/capnografía continua, posición lateral de seguridad y vigilancia hasta deambulación estable."
+        },
+        {
+          "classification": "BZD_UNLIKELY",
+          "label": "Sobredosis de Benzodiacepinas Improbable (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Investigar otras causas de alteración del sensorio."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "En sobredosis oral aislada suele autolimitarse en 12–36 horas si la vía aérea permanece permeable; en coingesta con opioides/etanol o vómitos en decúbito produce hipoxemia severa, broncoaspiración, rabdomiólisis posicional y paro respiratorio.",
+    "expected_course_treated": "Excelente pronóstico (>99% sobrevida) con soporte de vía aérea/ventilación y reversión de coingesta opioide con naloxona cuando corresponde, sin necesidad de flumazenil en la gran mayoría de las sobredosis intencionales.",
+    "response_milestones": [
+      {
+        "timeframe": "15–60 minutos",
+        "expected_markers": "SpO2 >=94%, EtCO2 normalizado (<45 mmHg), vía aérea segura y respuesta inmediata si existía coingesta opioide tras naloxona.",
+        "action_if_no_response": "Intubación orotraqueal para protección de vía aérea y ventilación mecánica; TC craneal y toxicología ampliada si coma desproporcionado."
+      },
+      {
+        "timeframe": "6–24 horas",
+        "expected_markers": "Despertar progresivo con marcha estable, sin resedación ni hipoxemia (vigilar >=2 h tras flumazenil si se utilizó en caso seleccionado).",
+        "action_if_no_response": "Sospechar neumonía aspirativa, benzodiacepina de vida media ultralarga o patología neurológica estructural."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Sobredosis oral aislada leve-moderada (ataxia/somnolencia — soporte conservador)",
+      "Sobredosis mixta BZD + Opioide/Etanol (depresión respiratoria severa — vía aérea + naloxona STAT)",
+      "Sobresedación iatrogénica procedimental o pediátrica accidental pura (candidata seleccionada a flumazenil titulado)"
+    ],
+    "complications": [
+      {
+        "name": "Estatus epiléptico refractario y arritmias ventriculares por administración inapropiada de flumazenil",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Convulsiones inmediatas tras flumazenil en usuario crónico de benzodiacepinas o coingesta de ATC/venlafaxina (tratar con dosis altas de BZD / propofol / fenobarbital)."
+      },
+      {
+        "name": "Neumonitis aspirativa, paro respiratorio hipóxico y resedación tardía post-flumazenil",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Desaturación o fiebre/infiltrados pulmonares tras coma sin protección aérea."
+      }
+    ],
+    "prognosis": "Excelente con cuidados de soporte adecuados; la mortalidad se concentra en sobredosis combinadas con opioides y en complicaciones por flumazenil inapropiado.",
+    "escalation_or_hospitalization_criteria": [
+      "GCS <=8, hipoventilación/hipercapnia, hipoxemia o coingesta cardiotóxica -> UCI / ventilación mecánica.",
+      "Evaluación psiquiátrica obligatoria antes del alta tras sobredosis intencional."
+    ],
+    "follow_up_and_monitoring": "Oximetría, capnografía y vigilancia neurológica continua hasta lucidez y marcha estable; revisión de deprescripción de benzodiacepinas/opioides (CDC/AHA 2023)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "bzd_overdose_aha_2023_supportive_and_reversal",
+      "scenario_label": "Sobredosis de Benzodiacepinas — Soporte de Vía Aérea, Naloxona en Coingesta y Uso Restrictivo de Flumazenil (AHA 2023)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con sobredosis aguda aislada o combinada de benzodiacepinas",
+      "default_horizon_days": 1,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "bzd_1L_airway_oxygen_and_naloxone_coingestion",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (AHA 2023 Class 1): Soporte de Vía Aérea + Oxigenoterapia + Naloxona IV/IN empírica ante depresión respiratoria (descarta/revierte coingesta opioide)",
+          "selection_criteria": "Manejo estándar universal en urgencias para sobredosis indiferenciada o combinada de benzodiacepinas; evita completamente el riesgo convulsivo del flumazenil.",
+          "non_pharmacological_measures": [
+            "Posición lateral de seguridad, ventilación bolsa-mascarilla o intubación orotraqueal si pérdida de reflejos protectores o hipercapnia progresiva",
+            "NO administrar carbón activado en pacientes somnolientos sin vía aérea intubada (alto riesgo de neumonitis aspirativa)",
+            "Confirmar glucemia capilar >=70 mg/dL y ECG con QRS <100 ms"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_POISONING_2023",
+              "recommendation_class": "Class 1 (Strong)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Soporte de vía aérea/ventilación como pilar y naloxona primero en sospecha de coingesta opioide; flumazenil contraindicado (Class 3: Harm) en sobredosis indiferenciada o uso crónico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Oxígeno Medicinal Suplementario",
+              "inn_en": "medical_oxygen",
+              "drug_class": "Soporte respiratorio de emergencia",
+              "rxcui": "7806",
+              "atc": [
+                "V03AN01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Titular FiO2 para SpO2 >=94% (ventilación asistida si bradipnea/hipercapnia)",
+                "maintenance_dose": "Destetar progresivamente al recuperar vigilia y ventilación espontánea eficaz",
+                "route": "inhaled",
+                "frequency_label": "Continuo según oximetría/capnografía",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Durante fase de depresión respiratoria"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "En EPOC titular SpO2 88–92% monitorizando PCO2.",
+                  "pregnancy_lactation": "Priorizar SpO2 >=95%."
+                },
+                "tdm_target": "SpO2 >=94% y EtCO2 <45 mmHg",
+                "monitoring_parameters": [
+                  "Oximetría continua",
+                  "Capnografía EtCO2",
+                  "Nivel de conciencia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "inhaled",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "bzd_overdose_oxygen_support",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Naloxona IV (Reversión de Coingesta Opioide en Depresión Respiratoria)",
+              "inn_en": "naloxone",
+              "drug_class": "Antagonista opioide competitivo (AHA 2023 Class 1 en sobredosis combinada)",
+              "rxcui": "7242",
+              "atc": [
+                "V03AB15"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "0.04–0.4 mg IV titulado (o 2–4 mg IN/IM) ante depresión respiratoria con sospecha de coingesta opioide",
+                "maintenance_dose": "Repetir cada 2–3 min hasta recuperar ventilación espontánea adecuada (vigilar resedación)",
+                "route": "iv",
+                "frequency_label": "Bolos IV titulados PRN",
+                "dosing_interval_days": 0.1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Reversión aguda con observación >=2–4 h"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Titular dosis bajas (0.04–0.1 mg) para evitar abstinencia adrenérgica brusca.",
+                  "pregnancy_lactation": "Indicado ante hipoxia materna."
+                },
+                "tdm_target": "Frecuencia respiratoria >=12 rpm y SpO2 >=94%",
+                "monitoring_parameters": [
+                  "Frecuencia respiratoria",
+                  "EtCO2",
+                  "Signos de abstinencia opioide"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.6,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "bzd_mixed_overdose_opioid_reversal",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "bzd_2L_flumazenil_strict_low_risk_selected",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea MUY RESTRICTIVA (AHA 2023 Class 2a solo bajo riesgo): Flumazenil IV titulado (0.2 mg IV lento) EXCLUSIVAMENTE en sobresedación procedimental o ingesta pura verificada SIN uso crónico ni coingesta y ECG normal",
+          "selection_criteria": "SOLO tras confirmar ausencia total de uso crónico de BZD, ausencia de epilepsia, ausencia de coingesta proconvulsivante/ATC y ECG con QRS <100 ms; CONTRAINDICADO en sobredosis indiferenciada!",
+          "non_pharmacological_measures": [
+            "Observar mínimo 2 horas tras la última dosis de flumazenil por alto riesgo de resedación al agotarse su efecto (vida media 40–60 min)",
+            "Disponer de vía aérea y propofol/barbitúrico ante riesgo de crisis convulsiva paradójica"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AHA_POISONING_2023",
+              "recommendation_class": "Class 2a (Selected Low-Risk) / Class 3 Harm (Undifferentiated)",
+              "evidence_level": "Moderate",
+              "section_or_note": "Flumazenil razonable SOLO en pacientes seleccionados sin contraindicaciones (sobresedación iatrogénica / ingesta pura accidental); DAÑINO en sobredosis indiferenciada o uso crónico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Flumazenil IV (Antagonista Competitivo GABA-A — Uso Restrictivo)",
+              "inn_en": "flumazenil",
+              "drug_class": "Antídoto antagonista benzodiacepínico (alto riesgo convulsivo si mal indicado)",
+              "rxcui": "4457",
+              "atc": [
+                "V03AB25"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.2 mg IV en 30 segundos (SOLO en bajo riesgo verificado con ECG QRS <100 ms)",
+                "maintenance_dose": "Puede repetirse 0.2 mg cada 1 min hasta máximo 1–3 mg si es necesario",
+                "route": "iv",
+                "frequency_label": "Bolos IV lentos titulados",
+                "dosing_interval_days": 0.1,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Reversión puntual con vigilancia >=2 h por resedación"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Aclaramiento reducido en cirrosis (menor necesidad de repetición).",
+                  "elderly_frail": "Verificar estrictamente que no consuma BZD crónicamente para insomnio/ansiedad.",
+                  "pregnancy_lactation": "Usar solo si claramente seguro y necesario."
+                },
+                "tdm_target": "Recuperación de ventilación espontánea segura",
+                "monitoring_parameters": [
+                  "ECG continuo",
+                  "Actividad convulsiva",
+                  "Resedación por >=2 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.6,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "bzd_low_risk_selected_flumazenil",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BZD_OPIOID_FENTANYL_SYNERGISTIC_APNEA_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A",
+        "N01AH"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID",
+        "CNS_RESP_DEPRESSANT"
+      ],
+      "message": "CONTRAINDICACIÓN CRÍTICA (AHA 2023 / FDA Boxed Warning): opioides (fentanilo) + sobredosis de benzodiacepinas producen sinergia letal de apnea y paro respiratorio; suspender opioides y administrar naloxona ante hipoventilación.",
+      "guideline_ref": "AHA_POISONING_2023"
+    },
+    {
+      "id": "DXGR_BZD_ADDITIONAL_SEDATIVES_QUETIAPINE_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N05CD",
+        "N05AH"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "SEDATIVE_FRID"
+      ],
+      "message": "Evitar cualquier sedante adicional o antipsicótico sedativo (quetiapina) durante sobredosis aguda de benzodiacepinas: profundizan el coma, la hipotensión y el riesgo de broncoaspiración.",
+      "guideline_ref": "AHA_POISONING_2023"
+    },
+    {
+      "id": "DXGR_BZD_TCA_COINGESTION_FLUMAZENIL_SEIZURE_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "venlafaxine"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AA",
+        "N06AX16"
+      ],
+      "trigger_rx_tags": [
+        "TCA",
+        "ANTIDEPRESSANT"
+      ],
+      "message": "ALERTA CRÍTICA AHA 2023: ante exposición/coingesta de antidepresivos proconvulsivantes (ATC, venlafaxina, bupropión), el FLUMAZENIL está ABSOLUTAMENTE CONTRAINDICADO porque desenmascara estatus epiléptico refractario y arritmias ventriculares fatales.",
+      "guideline_ref": "AHA_POISONING_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_POISONING_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_SPECIAL_RESUSCITATION_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "37721023",
+      "note": "Lavonas EJ et al. 2023 AHA Focused Update on Poisoning (Benzodiazepine Poisoning & Flumazenil). Circulation. 2023; doi:10.1161/CIR.0000000000001161"
+    },
+    {
+      "type": "PMID",
+      "id": "41122889",
+      "note": "Cao D et al. Part 10 Special Circumstances of Resuscitation: 2025 AHA Guidelines. Circulation. 2025; doi:10.1161/CIR.0000000000001380"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE60",
+      "note": "WHO ICD-11 Cap.22 Efectos nocivos de sustancias medicinales (Benzodiacepinas)"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "77ffe26c53045417",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicologia_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

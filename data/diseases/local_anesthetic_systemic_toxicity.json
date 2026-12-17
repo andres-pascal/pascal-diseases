@@ -1,0 +1,861 @@
+{
+  "id": "local_anesthetic_systemic_toxicity",
+  "name_es": "Toxicidad Sistémica por Anestésicos Locales (LAST)",
+  "name_en": "Local Anesthetic Systemic Toxicity (LAST)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE60",
+      "title_es": "Efectos nocivos de sustancias, principalmente de uso medicinal (Anestésicos locales)",
+      "title_en": "Harmful effects of drugs, medicaments or biological substances (Local anesthetics)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915600"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T41.3X1A",
+        "T41.3X5A"
+      ],
+      "snomed_ct": [
+        "291012008"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D000779"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "LAST",
+      "Intoxicación sistémica por bupivacaína",
+      "Toxicidad sistémica por lidocaína o ropivacaína",
+      "Colapso cardiovascular por bloqueo regional"
+    ],
+    "synonyms_en": [
+      "LAST",
+      "Local anesthetic systemic toxicity",
+      "Bupivacaine cardiotoxicity"
+    ],
+    "specialties": [
+      "Anestesiología",
+      "Emergentología",
+      "Toxicología Clínica",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Cardiovascular",
+      "Neurológico"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Catástrofe iatrogénica hiperaguda desencadenada tras inyección intravascular inadvertida o absorción sistémica excesiva de anestésicos locales (especialmente bupivacaína, levobupivacaína, ropivacaína o lidocaína tumescente). Clásicamente evoluciona desde excitación del SNC (entumecimiento perioral, gusto metálico, acúfenos, agitación) y convulsiones generalizadas hacia depresión respiratoria y colapso cardiovascular refractario (bradicardia, ensanchamiento del QRS, TV/FV o asistolia), aunque hasta ~20–40% de casos con bupivacaína presentan toxicidad cardíaca directa sin pródromo neurológico. La Guía ASRA 2018 y AHA 2025 establecen cuatro pilares inmediatos: (1) suspender inyección y asegurar vía aérea/O2 100% evitando hipoxia y acidosis, (2) Emulsión Lipídica IV al 20% STAT, (3) benzodiacepinas IV para convulsiones (NUNCA propofol en inestabilidad), y (4) RCP modificada con adrenalina reducida <=1 µg/kg y alerta precoz para ECMO venoarterial.",
+    "fisiopatologia_esencial": "Los anestésicos locales lipofílicos bloquean los canales de sodio dependientes de voltaje (Nav1.5) en el miocardio y las vías inhibitorias corticales GABAérgicas, e inhiben la carnitina-acilcarnitina translocasa mitocondrial reduciendo el ATP cardíaco. La hipoxia y la acidosis aumentan la fracción ionizada atrapada en el canal de sodio, agravando dramáticamente la cardiotoxicidad de la bupivacaína.",
+    "epidemiologia_clave": "Incidencia ~0.03–0.2% en bloqueos nerviosos periféricos guiados por ecografía; mayor riesgo en extremos de la vida, embarazo, cardiopatía isquémica/insuficiencia cardíaca, hipoalbuminemia y bloqueos muy vascularizados (intercostal, paravertebral, planos fasciales, infiltración tumescente).",
+    "factores_de_riesgo": [
+      "Bloqueo regional o infiltración tumescente en sitios de alta absorción vascular (intercostal, epidural, plexo braquial, liposucción)",
+      "Uso de bupivacaína (máxima afinidad y disociación lenta del canal Nav1.5 miocárdico)",
+      "Edades extremas, embarazo, baja masa muscular, cardiopatía estructural, hepatopatía o acidosis/hipoxemia concomitante"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA ASRA 2018 / AHA 2025: Iniciar Emulsión Lipídica IV al 20% al PRIMER signo de LAST grave (no esperar al paro cardíaco!): >=70 kg: bolo 100 mL en 2–3 min + infusión 200–250 mL en 15–20 min; <70 kg: bolo 1.5 mL/kg + infusión 0.25 mL/kg/min (máx 12 mL/kg).",
+      "MODIFICACIÓN CRÍTICA DE ACLS: Reducir los bolos de adrenalina a <=1 µg/kg (dosis estándar de 1 mg empeora la acidosis láctica y sabotea la eficacia de la emulsión lipídica!).",
+      "PROHIBIDO usar lidocaína, procainamida, flecainida o fenitoína (son bloqueadores Nav adicionales!), betabloqueantes, calcioantagonistas, vasopresina o propofol (depresor miocárdico con muy baja concentración lipídica).",
+      "Para arritmias ventriculares refractarias usar AMIODARONA IV y activar tempranamente equipo de circulación extracorpórea / VA-ECMO (la RCP prolongada >60 min con lípidos logra recuperación neurológica intacta)."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar LAST porque han pasado 30–60 minutos desde el bloqueo fascial o infiltración tumescente (la absorción tisular pico produce LAST tardío!).",
+      "Administrar propofol pensando que su vehículo lipídico al 10% sustituye a la emulsión lipídica al 20%: el propofol precipita colapso cardiovascular mortal.",
+      "Dar de alta precozmente tras la recuperación inicial: LAST puede recurrir por redistribución tisular -> vigilar al menos 4–6 horas tras evento cardiovascular (o >=2 h tras evento puramente neurológico)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "anaphylaxis_acute",
+        "icd11_code": "4A84",
+        "name_es": "Anafilaxia aguda perioperatoria (clorhexidina, antibióticos, látex)",
+        "distinguishing_clue": "Cursa con urticaria/angioedema, broncoespasmo intenso y vasodilatación que responde a adrenalina sin pródromo de gusto metálico/acúfenos ni ensanchamiento marcado del QRS."
+      },
+      {
+        "disease_id": "air_embolism_venous_arterial",
+        "icd11_code": "NF0A.1",
+        "name_es": "Embolia aérea venosa o arterial iatrogénica",
+        "distinguishing_clue": "Caída abrupta del EtCO2 y burbujas en ecocardiograma tras manipulación venosa central o cirugía, sin relación con dosis de anestésico local."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "last_recent_local_anesthetic_block_exposure",
+      "name": "Administración reciente (segundos a 60 min) de anestésico local (bloqueo regional, epidural, infiltración tumescente o tópica extensa)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "291012008",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "independence_group": "last_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASRA_LAST_2018",
+      "narrative_phrases_es": [
+        "bloqueo regional con bupivacaina",
+        "infiltracion con lidocaina",
+        "anestesia epidural reciente",
+        "toxicidad por anestesico local"
+      ],
+      "clinical_pearl": "Suspender INMEDIATAMENTE la inyección/infusión del anestésico local y pedir ayuda + kit de emulsión lipídica 20%."
+    },
+    {
+      "id": "last_prodrome_perioral_tinnitus_metallic_taste",
+      "name": "Pródromo neurotóxico clásico: entumecimiento perioral/lingual, sabor metálico, acúfenos, visión borrosa o agitación súbita",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000360",
+      "snomed_ct": "60862001",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "last_cns_excitation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "entumecimiento perioral",
+        "sabor metalico y acufenos",
+        "parestesias peribucales tras bloqueo"
+      ],
+      "clinical_pearl": "Señal de alarma temprana: hasta 40% de los casos (especialmente con bupivacaína o sedación previa) carecen de pródromo y debutan con convulsión o arritmia."
+    },
+    {
+      "id": "last_generalized_seizures",
+      "name": "Crisis convulsivas tónico-clónicas generalizadas o fasciculaciones musculares súbitas",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0002069",
+      "snomed_ct": "91175000",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "last_cns_excitation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Tratar inmediatamente con benzodiacepinas IV (midazolam/lorazepam) + O2 100%; la acidosis láctica postictal dispara el paro cardíaco por bupivacaína."
+    },
+    {
+      "id": "last_cns_depression_apnea",
+      "name": "Depresión rápida del sensorio, coma o apnea central",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.75
+      },
+      "independence_group": "last_cns_depression",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Prioridad número 1 ASRA 2018: oxigenar y ventilar con O2 al 100% para evitar hipoxemia y acidosis respiratoria."
+    },
+    {
+      "id": "last_arrhythmia_bradycardia_qrs_widening",
+      "name": "Bradicardia súbita, bloqueo AV, ensanchamiento del QRS o taquiarritmia ventricular (TV/FV)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_palpitations"
+      ],
+      "hpo_id": "HP:0011675",
+      "snomed_ct": "698247007",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "last_cardiotoxicity",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Iniciar emulsión lipídica 20% inmediata y preferir amiodarona (NUNCA lidocaína) para arritmias ventriculares."
+    },
+    {
+      "id": "last_refractory_hypotension_cardiac_arrest",
+      "name": "Hipotensión severa refractaria (PAS <90 mmHg), colapso circulatorio o paro cardíaco (asistolia/AESP/FV)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.85
+      },
+      "independence_group": "last_cardiotoxicity",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Activar equipo de ECMO venoarterial tempranamente y usar dosis reducidas de adrenalina (<=1 µg/kg)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.45,
+    "is_time_critical_empiric": true,
+    "rationale": "Diagnóstico eminentemente clínico de acción en segundos: la emulsión lipídica 20% y el control de vía aérea NO esperan ningún estudio de laboratorio."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.005,
+      "high": 0.02
+    },
+    "icu": {
+      "low": 0.01,
+      "high": 0.03
+    },
+    "ward": {
+      "low": 0.005,
+      "high": 0.02
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 96.0,
+      "icu": 98.0,
+      "ward": 94.0
+    },
+    "fn_catastrophic_k": 90.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 6.0,
+      "icu": 6.5,
+      "ward": 5.5
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "last_generalized_seizures",
+      "last_arrhythmia_bradycardia_qrs_widening",
+      "last_refractory_hypotension_cardiac_arrest"
+    ],
+    "l_anchor_full_clu": 7.0,
+    "l_anchor_emp_clu": 2.0,
+    "default_tx_harm_full_clu": 2.5,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.05
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "last_stat_lipid_emulsion_airway_asra",
+      "name": "PROTOCOLO STAT ASRA 2018 / AHA 2025: Suspender anestésico local + O2 100% / Vía aérea + Emulsión Lipídica 20% IV STAT + Midazolam IV (si convulsiones) + Adrenalina <=1 µg/kg + Alerta VA-ECMO",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "last_prodrome_perioral_tinnitus_metallic_taste",
+        "last_generalized_seizures",
+        "last_arrhythmia_bradycardia_qrs_widening",
+        "last_refractory_hypotension_cardiac_arrest"
+      ],
+      "reason_es": "ASRA 2018 y AHA 2025: la administración precoz de emulsión lipídica al 20% y la prevención de hipoxia/acidosis revierten el bloqueo de canales Nav1.5 miocárdicos y salvan vidas.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "last_ecg_12lead_continuous_monitor",
+      "name": "Monitorización ECG continua y ECG 12 derivaciones (PR, QRS, QTc y arritmias ventriculares)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "canonical_concept_id": "test_shared_ecg_12lead",
+      "hypothesis_purpose": "Detectar bloqueo de canales de sodio miocárdicos (prolongación PR, ensanchamiento QRS >120 ms, bradicardia severa, TV/FV o asistolia) y guiar reanimación.",
+      "expected_findings": "Ensanchamiento progresivo del QRS, bloqueos de rama/AV, bradicardia o taquiarritmias ventriculares polimórficas.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "last_ecg_malignant_vt_vf_asystole",
+      "default_negative_stratum": "last_ecg_normal",
+      "strata": [
+        {
+          "stratum_id": "last_ecg_normal",
+          "label": "Sin alteraciones agudas de conducción (NO excluye LAST neurológico puro)",
+          "sslr": {
+            "low": 0.25,
+            "high": 0.55
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.85
+        },
+        {
+          "stratum_id": "last_ecg_bradycardia_qrs_wide",
+          "label": "Bradicardia, prolongación PR o ensanchamiento QRS (>100–120 ms)",
+          "sslr": {
+            "low": 2.5,
+            "high": 6.0
+          },
+          "p_given_disease": 0.4,
+          "p_given_no_disease": 0.12
+        },
+        {
+          "stratum_id": "last_ecg_malignant_vt_vf_asystole",
+          "label": "Arritmia ventricular maligna (TV/FV) o asistolia/AESP refractaria",
+          "sslr": {
+            "low": 7.0,
+            "high": 18.0
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "loinc_code": "11524-6",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASRA_LAST_2018",
+      "turnaround_hours": 0.05,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "last_ecg_conduction",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASRA_LAST_2018",
+        "AHA_RESUSC_SPECIAL_2025"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm"
+      ]
+    },
+    {
+      "id": "last_abg_lactate_acidosis",
+      "name": "Gasometría arterial/venosa y lactato sérico (detección de hipoxemia y acidosis que potencian cardiotoxicidad)",
+      "category": "laboratory",
+      "role": "severity_staging",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "hypothesis_purpose": "Identificar hipoxemia, hipercapnia y acidosis láctica metabólica/postictal que incrementan la fracción libre ionizada del anestésico local.",
+      "expected_findings": "Acidosis mixta/láctica severa (pH <7.25) tras convulsiones o bajo gasto.",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "last_acid_base",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASRA_LAST_2018"
+      ]
+    },
+    {
+      "id": "last_electrolytes_potassium_magnesium",
+      "name": "Ionograma (K+, Mg2+, Ca2+) y triptasa sérica (diagnóstico diferencial de anafilaxia)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "hypothesis_purpose": "Corregir trastornos electrolíticos arritmogénicos y diferenciar retrospectivamente LAST frente a anafilaxia perioperatoria.",
+      "expected_findings": "Triptasa normal en LAST; vigilar hiperkalemia o hipomagnesemia.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "last_electrolytes",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASRA_LAST_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión fulminante desde convulsiones e hipoxia hacia bloqueo cardíaco completo, fibrilación ventricular refractaria o asistolia con muerte cerebral en minutos.",
+    "expected_course_treated": "Con oxigenación inmediata, emulsión lipídica IV al 20%, control de convulsiones y RCP modificada (o VA-ECMO si refractario), el secuestro lipídico redistribuye el anestésico fuera del miocardio y cerebro con alta tasa de recuperación neurológica completa.",
+    "response_milestones": [
+      {
+        "timeframe": "5–15 minutos",
+        "expected_markers": "Cese de convulsiones, estrechamiento del QRS, retorno de circulación espontánea (ROSC) y estabilización de PAM >=65 mmHg.",
+        "action_if_no_response": "Repetir bolo de emulsión lipídica 20% (1–2 veces) y duplicar infusión a 0.5 mL/kg/min (máx 12 mL/kg) + activar VA-ECMO / bypass cardiopulmonar."
+      },
+      {
+        "timeframe": "4–6 horas (observación obligatoria post-estabilización)",
+        "expected_markers": "Ausencia de recurrencia de arritmias, QRS normal, sensorio íntegro y lipasa/triglicéridos sin complicaciones agudas.",
+        "action_if_no_response": "Readministrar infusión lipídica si reaparecen signos de toxicidad por absorción continua desde el sitio de depósito regional (continuar monitorización 24 h)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "LAST hiperagudo por inyección intravascular directa (<1–5 min)",
+      "LAST tardío por absorción tisular desde bloqueo fascial o infiltración tumescente (15–60+ min)",
+      "LAST cardiotóxico puro sin pródromo neurológico (típico de bupivacaína)"
+    ],
+    "complications": [
+      {
+        "name": "Paro cardíaco refractario y recaída tardía por redistribución desde depósito tisular",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Recurrencia de ensanchamiento QRS, bradicardia o hipotensión 1–4 horas después de suspender la infusión lipídica."
+      },
+      {
+        "name": "Hiperlipidemia transitoria / pancreatitis aguda o interferencia analítica de laboratorio tras dosis altas de emulsión lipídica",
+        "timing": "acute",
+        "severity": "moderate",
+        "clinical_clue": "Suero lipémico que altera lecturas de laboratorio; respetar tope de seguridad ASRA de 12 mL/kg."
+      }
+    ],
+    "prognosis": "Muy buena supervivencia con función neurológica intacta cuando se dispone inmediatamente de emulsión lipídica al 20% y RCP modificada prolongada / VA-ECMO.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con LAST cardiovascular requiere monitorización en UCI al menos 4–6 horas tras estabilización completa (mínimo 2 horas si afectación neurológica aislada)",
+      "Falta de respuesta a 2 bolos lipídicos y RCP modificada -> activación inmediata de VA-ECMO"
+    ],
+    "follow_up_and_monitoring": "Notificar el evento en registros de seguridad anestésica, revisar técnica ecoguiada y dosis máxima por peso magro, y vigilar signos de pancreatitis/lipemia tras dosis elevadas de emulsión lipídica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "last_asra_2018_aha_2025_rescue",
+      "scenario_label": "Protocolo de Rescate LAST — Emulsión Lipídica 20% + Control Convulsiones + ACLS Modificado (ASRA 2018 / AHA 2025)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Pacientes con toxicidad sistémica neurológica grave o cardiovascular por anestésicos locales",
+      "default_horizon_days": 1,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "last_1L_lipid_emulsion_20_midazolam",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Emulsión Lipídica IV 20% + Midazolam IV (control de convulsiones) + Oxigenoterapia 100%",
+          "selection_criteria": "Indicación inmediata al primer signo de neurotoxicidad severa (convulsiones/coma) o cardiotoxicidad por anestésicos locales (ASRA 2018 / AHA 2025).",
+          "non_pharmacological_measures": [
+            "Detener INMEDIATAMENTE la inyección o infusión del anestésico local",
+            "Ventilación con O2 al 100% y control precoz de vía aérea (evitar hipercapnia y acidosis metabólica)",
+            "Alertar tempranamente al equipo de VA-ECMO / circulación extracorpórea ante cualquier inestabilidad hemodinámica"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASRA_LAST_2018",
+              "recommendation_class": "Class I (Strong)",
+              "evidence_level": "Grade B",
+              "section_or_note": "Emulsión lipídica 20% IV inmediata (100 mL en 2–3 min si >=70 kg o 1.5 mL/kg si <70 kg, seguida de infusión 200–250 mL en 15–20 min; máx 12 mL/kg) y benzodiacepinas para convulsiones (evitar propofol)."
+            },
+            {
+              "guideline_id": "AHA_RESUSC_SPECIAL_2025",
+              "recommendation_class": "Class I",
+              "evidence_level": "Grade B",
+              "section_or_note": "Respaldo a emulsión lipídica 20%, manejo agresivo de vía aérea y ECPR precoz en colapso por LAST."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Emulsión Lipídica Intravenosa al 20% (Intralipid)",
+              "inn_en": "fat_emulsions",
+              "drug_class": "Antídoto lipofílico secuestrador y soporte energético miocárdico (lipid shuttle)",
+              "rxcui": "4316",
+              "atc": [
+                "B05BA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": ">=70 kg: bolo 100 mL IV en 2–3 min (<70 kg: 1.5 mL/kg IV en 2–3 min); repetible 1–2 veces si inestabilidad persiste",
+                "maintenance_dose": ">=70 kg: infusión 200–250 mL en 15–20 min (<70 kg: 0.25 mL/kg/min); continuar >=10–15 min tras estabilidad (tope 12 mL/kg)",
+                "route": "iv",
+                "frequency_label": "Bolo + infusión IV rápida (máximo acumulado 12 mL/kg)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Hasta 15 min post-estabilidad hemodinámica (máx 12 mL/kg)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste en emergencia vital.",
+                  "elderly_frail": "Dosificar por peso corporal magro; vigilar sobrecarga.",
+                  "pregnancy_lactation": "Seguro y de elección en LAST obstétrico."
+                },
+                "tdm_target": "Estabilidad hemodinámica sostenida y normalización del QRS",
+                "monitoring_parameters": [
+                  "ECG continuo",
+                  "PAM",
+                  "Vigilar límite máximo 12 mL/kg"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "last_20pct_lipid_emulsion_rescue",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            },
+            {
+              "drug_name_es": "Midazolam IV (control de convulsiones por LAST)",
+              "inn_en": "midazolam",
+              "drug_class": "Benzodiacepina IV de acción rápida (preferida sobre propofol)",
+              "rxcui": "6960",
+              "atc": [
+                "N05CD08"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "2–5 mg IV lento (0.05–0.1 mg/kg); repetir cada 3–5 min si persisten crisis",
+                "maintenance_dose": "Titular dosis mínima eficaz para yugular convulsiones sin comprometer hemodinamia",
+                "route": "iv",
+                "frequency_label": "Bolos IV titulados",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Fase ictal aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste en bolo único.",
+                  "hepatic": "Reducir dosis repetidas.",
+                  "elderly_frail": "Iniciar con 1–2 mg IV.",
+                  "pregnancy_lactation": "Indicada en crisis convulsiva materna."
+                },
+                "tdm_target": "Cese inmediato de actividad convulsiva",
+                "monitoring_parameters": [
+                  "Vía aérea/oximetría",
+                  "Presión arterial",
+                  "Actividad ictal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "last_seizure_control_benzodiazepine",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "last_2L_modified_acls_amiodarone_lowdose_epi",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Paro o Arritmia Ventricular Refractaria: Amiodarona IV + Adrenalina Dosis Reducida (<=1 µg/kg) + VA-ECMO",
+          "selection_criteria": "En TV/FV refractaria o paro cardíaco por LAST: amiodarona es el antiarrítmico de elección (JAMÁS lidocaína) junto a adrenalina en microbolos <=1 µg/kg y activación precoz de VA-ECMO.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASRA_LAST_2018",
+              "recommendation_class": "Class I",
+              "evidence_level": "Grade B",
+              "section_or_note": "Amiodarona preferida para arritmias ventriculares; reducir adrenalina a <=1 µg/kg; evitar vasopresina, lidocaína, betabloqueantes y calcioantagonistas."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amiodarona IV (antiarrítmico preferido en TV/FV por LAST)",
+              "inn_en": "amiodarone",
+              "drug_class": "Antiarrítmico Clase III (sin bloqueo potente adicional de canales Nav como lidocaína)",
+              "rxcui": "703",
+              "atc": [
+                "C01BD01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "300 mg IV en bolo en FV/TV sin pulso (o 150 mg IV en 10 min si TV con pulso)",
+                "maintenance_dose": "Segunda dosis 150 mg IV si FV/TV refractaria; luego infusión 1 mg/min x 6 h si ROSC con arritmia recurrente",
+                "route": "iv",
+                "frequency_label": "Bolo ACLS + infusión post-ROSC si precisa",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Durante estabilización arrítmica aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilar transaminasas si infusión prolongada.",
+                  "elderly_frail": "Vigilar hipotensión/bradicardia en infusión.",
+                  "pregnancy_lactation": "Usar solo en arritmia potencialmente mortal refractaria."
+                },
+                "tdm_target": "Ritmo sinusal estable y control de TV/FV",
+                "monitoring_parameters": [
+                  "ECG continuo/QTc",
+                  "PAM",
+                  "Potasio y magnesio séricos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amiodarone",
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "last_ventricular_arrhythmia_amiodarone",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Adrenalina (Epinefrina) IV — Dosis Reducida Modificada (<=1 µg/kg)",
+              "inn_en": "epinephrine",
+              "drug_class": "Vasopresor catecolaminérgico (microdosis modificada ASRA)",
+              "rxcui": "3992",
+              "atc": [
+                "C01CA24"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "<=1 µg/kg IV (p. ej., 50–70 µg en adulto de 70 kg — NO administrar bolos estándar de 1 mg!)",
+                "maintenance_dose": "Repetir microbolos según respuesta hemodinámica evitando sobrecarga adrenérgica",
+                "route": "iv",
+                "frequency_label": "Microbolos IV titulados",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Durante reanimación activa"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Titular con extrema cautela.",
+                  "pregnancy_lactation": "Mantener perfusión materna."
+                },
+                "tdm_target": "PAM >=65 mmHg sin comprometer resucitación lipídica",
+                "monitoring_parameters": [
+                  "PAM",
+                  "Lactato",
+                  "Ritmo ECG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.2,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "last_modified_acls_lowdose_epinephrine",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_LAST_CONTRAINDICATED_NA_CHANNEL_BLOCKERS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BC",
+        "C01BB",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "ANTIARRHYTHMIC_IC",
+        "CLASS_IC_ANTIARRHYTHMIC"
+      ],
+      "message": "CONTRAINDICACIÓN ASRA 2018: Prohibidos bloqueadores de canales de sodio (lidocaína, flecainida, propafenona, fenitoína) en LAST — potencian fatalmente el bloqueo Nav1.5 miocárdico! Usar benzodiacepinas para crisis y amiodarona para TV/FV.",
+      "guideline_ref": "ASRA_LAST_2018"
+    },
+    {
+      "id": "DXGR_LAST_CONTRAINDICATED_BB_AND_NON_DHP_CCB",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07A",
+        "C08DA",
+        "C08DB"
+      ],
+      "trigger_rx_tags": [
+        "BETA_BLOCKER",
+        "NON_DHP_CCB",
+        "NEGATIVE_INOTROPE"
+      ],
+      "message": "CONTRAINDICACIÓN ASRA 2018: Betabloqueantes y calcioantagonistas (verapamilo/diltiazem) causan depresión miocárdica sinérgica y asistolia refractaria en LAST.",
+      "guideline_ref": "ASRA_LAST_2018"
+    },
+    {
+      "id": "DXGR_LAST_AVOID_VASODILATOR_CCB",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amlodipine"
+      ],
+      "trigger_atc_prefixes": [
+        "C08CA",
+        "C01DA"
+      ],
+      "trigger_rx_tags": [
+        "CCB_DHP",
+        "NITRATE_VASODILATOR"
+      ],
+      "message": "Evitar calcioantagonistas dihidropiridínicos y vasodilatadores durante toxicidad sistémica por anestésicos locales por riesgo de colapso vasodilatador refractario.",
+      "guideline_ref": "ASRA_LAST_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ASRA_LAST_2018"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_RESUSC_SPECIAL_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "29356773",
+      "note": "Neal JM et al., Reg Anesth Pain Med 2018 (Third ASRA Practice Advisory on LAST)"
+    },
+    {
+      "type": "PMID",
+      "id": "41122889",
+      "note": "Cao D et al., Circulation 2025 (2025 AHA Part 10 Special Circumstances of Resuscitation)"
+    },
+    {
+      "type": "PMID",
+      "id": "31461049",
+      "note": "Gitman M et al., Plast Reconstr Surg 2019 (LAST clinical update)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicologia_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "2b183bf8bc59bf44"
+  }
+}

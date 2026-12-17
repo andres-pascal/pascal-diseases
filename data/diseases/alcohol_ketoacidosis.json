@@ -1,0 +1,943 @@
+{
+  "id": "alcohol_ketoacidosis",
+  "name_es": "Cetoacidosis Alcohólica (CAA)",
+  "name_en": "Alcoholic Ketoacidosis (AKA)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "5C73.2",
+      "title_es": "Acidosis metabólica con brecha aniónica (Cetoacidosis alcohólica)",
+      "title_en": "Anion gap metabolic acidosis (Alcoholic ketoacidosis)",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1451460011"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E87.2",
+        "F10.188"
+      ],
+      "snomed_ct": [
+        "237819002"
+      ],
+      "mondo": [
+        "MONDO:0005152"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D007662"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "CAA",
+      "Cetoacidosis alcohólica",
+      "Cetoacidosis por etanol y ayuno"
+    ],
+    "synonyms_en": [
+      "AKA",
+      "Alcoholic ketoacidosis"
+    ],
+    "specialties": [
+      "Emergentología",
+      "Medicina Interna",
+      "Endocrinología",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Endocrino-Metabólico",
+      "Digestivo",
+      "Neurológico"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia metabólica aguda en personas con consumo crónico/intenso de alcohol que sufren un episodio de atracón seguido de 1–3 días de interrupción abrupta del etanol, ayuno y vómitos profusos (Long et al. J Emerg Med 2021). Presenta acidosis metabólica severa con brecha aniónica elevada, glucemia normal o BAJA (a veces hipoglucemia grave), depleción profunda de volumen/K+/Mg2+/fosfato y predominio extremo de ácido beta-hidroxibutírico (relación beta-OHB:acetoacetato 7:1 a 10:1) que vuelve FALSAMENTE NEGATIVA O TRAZAS la tira urinaria de nitroprusiato. TRATAMIENTO SALVAVIDAS: 1) TIAMINA 200–500 mg IV ANTES de dextrosa (previene encefalopatía de Wernicke); 2) DEXTROSA 5% en SF 0.9% IV (estimula insulina endógena fisiológica, frena lipólisis y revierte la cetogénesis en 12–24 h); 3) Reposición de K+, Mg2+ y fosfato; 4) NO administrar insulina exógena (riesgo de hipoglucemia mortal por agotamiento total de glucógeno hepático!).",
+    "fisiopatologia_esencial": "La oxidación hepática del etanol eleva masivamente el cociente NADH/NAD+, bloqueando la gluconeogénesis y desviando el acetoacetato hacia beta-hidroxibutirato. Al cesar la ingesta por gastritis/vómitos, el ayuno depleta el glucógeno hepático, caen la insulina y el volumen intravascular, y aumentan glucagón, catecolaminas y cortisol disparando lipólisis y cetogénesis masiva.",
+    "epidemiologia_clave": "Causa frecuente y subdiagnosticada de acidosis metabólica grave en Urgencias (frecuentemente confundida con CAD o intoxicación por alcoholes tóxicos); puede coexistir con pancreatitis aguda, hemorragia digestiva alta, abstinencia alcohólica o encefalopatía de Wernicke.",
+    "factores_de_riesgo": [
+      "Trastorno por uso crónico de alcohol con episodio reciente de consumo intenso seguido de ayuno y vómitos",
+      "Desnutrición proteico-calórica con depleción de glucógeno hepático, tiamina, magnesio y fosfato",
+      "Gastritis alcohólica, pancreatitis aguda o gastroenteritis precipitante de intolerancia oral"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "ORDEN INVIOLABLE (Flannery CCM 2016 / Long JEM 2021): TIAMINA 200–500 mg IV PRIMERO -> luego DEXTROSA 5% en SF 0.9% IV -> jamás usar solo el 'banana bag' clásico con 100 mg en 1 L lento.",
+      "NO ADMINISTRAR INSULINA EXÓGENA en CAA no diabética: la simple infusión de dextrosa IV + volumen normaliza la secreción fisiológica de insulina endógena y corrige la acidosis rápidamente sin provocar hipoglucemia fatal.",
+      "FENÓMENO PARADÓJICO DE CETONURIA: al tratar la CAA y caer el cociente NADH/NAD+, el beta-hidroxibutirato se oxida a acetoacetato y la tira de cetonas urinarias parece 'EMPEORAR' justo cuando el paciente está mejorando — monitorear SIEMPRE con beta-OHB sérico/capilar y cierre del anión gap.",
+      "El trastorno ácido-base suele ser MIXTO (acidosis metabólica con AG alto + alcalosis metabólica por vómitos + alcalosis respiratoria por dolor/abstinencia): el pH puede parecer falsamente casi normal pese a un anión gap de 28 mEq/L!"
+    ],
+    "trampas_diagnosticas": [
+      "Descartar CAA porque la tira urinaria de cetonas (nitroprusiato) dio negativa o 1+: solo detecta acetoacetato y no beta-hidroxibutirato.",
+      "Pasar por alto una intoxicación por metanol o etilenglicol (que también dan HAGMA en paciente alcohólico): calcular SIEMPRE la brecha osmolar (si >15–20 mOsm/kg inexplicada por etanol sérico, tratar como alcohol tóxico!).",
+      "Infundir insulina regular creyendo que es una CAD euglucémica -> colapso hipoglucémico neurogénico mortal."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "diabetic_gastroparesis_keto_euglycemic",
+        "icd11_code": "5A22.0",
+        "name_es": "CAD Euglucémica por iSGLT2",
+        "distinguishing_clue": "Antecedente de diabetes/iSGLT2 y requerimiento obligatorio de insulina IV + dextrosa (a diferencia de CAA donde basta dextrosa + tiamina)."
+      },
+      {
+        "disease_id": "acute_pancreatitis",
+        "icd11_code": "DC31",
+        "name_es": "Pancreatitis Aguda Alcohólica (¡coexiste frecuentemente como desencadenante!)",
+        "distinguishing_clue": "Dolor epigástrico en cinturón con lipasa >=3× LSN; medir lipasa sistemáticamente en toda CAA."
+      },
+      {
+        "disease_id": "alcohol_withdrawal_delirium_tremens",
+        "icd11_code": "6C40.4",
+        "name_es": "Síndrome de Abstinencia Alcohólica / Delirium Tremens (coexiste al cesar etanol)",
+        "distinguishing_clue": "Temblor, diaforesis, hiperactividad autonómica y alucinaciones; tratar en paralelo con benzodiacepinas IV (ASAM 2020)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "aka_binge_followed_by_starvation_vomiting",
+      "name": "Consumo intenso/crónico de alcohol seguido de 1–3 días de ayuno, intolerancia oral y vómitos profusos",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting"
+      ],
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "237819002",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "aka_alcohol_fasting_trigger",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "clinical_pearl": "El cuadro suele presentarse cuando la alcoholemia ya es baja o cero (24–72 h tras la última ingesta)."
+    },
+    {
+      "id": "aka_diffuse_abdominal_pain_tenderness",
+      "name": "Dolor abdominal difuso agudo (por gastritis, cetosis o pancreatitis alcohólica asociada)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "21522001",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.0
+      },
+      "lr_neg": {
+        "low": 0.38,
+        "high": 0.65
+      },
+      "independence_group": "aka_gi_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "clinical_pearl": "Evaluar siempre lipasa sérica y signos de sangrado digestivo o peritonismo."
+    },
+    {
+      "id": "aka_kussmaul_tachypnea",
+      "name": "Taquipnea compensatoria / respiración profunda de Kussmaul (FR >=30 rpm)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_tachypnea",
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "271823003",
+      "loinc_code": "9279-1",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "aka_acidosis_ventilation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "clinical_pearl": "Compensación ventilatoria de acidosis metabólica con brecha aniónica muy elevada."
+    },
+    {
+      "id": "aka_tachycardia_volume_depletion",
+      "name": "Taquicardia sinusal (FC >100 lpm) y signos clínicos de deshidratación severa",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "loinc_code": "8867-4",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "aka_hemodynamics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "clinical_pearl": "Refleja hipovolemia marcada y frecuente síndrome de abstinencia alcohólica coexistente."
+    },
+    {
+      "id": "aka_hypotension_severe_dehydration",
+      "name": "Hipotensión ortostática o arterial franca (PAS <90 mmHg) por vómitos y depleción de volumen",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.6
+      },
+      "lr_neg": {
+        "low": 0.68,
+        "high": 0.88
+      },
+      "independence_group": "aka_hemodynamics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "clinical_pearl": "Exige expansión isotónica rápida y descartar hemorragia digestiva alta oculta o pancreatitis necrotizante."
+    },
+    {
+      "id": "aka_agitation_withdrawal_or_encephalopathy",
+      "name": "Agitación por abstinencia, confusión aguda o signos neurológicos de déficit de tiamina (Wernicke)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "loinc_code": "9269-2",
+      "lr_pos": {
+        "low": 2.1,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.84
+      },
+      "independence_group": "aka_cns_wernicke",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Flannery_CCM_BananaBag_2016",
+      "clinical_pearl": "En CAA pura sin otra causa el paciente suele estar lúcido: cualquier confusión obliga a descartar hipoglucemia, Wernicke, alcoholes tóxicos o hematoma subdural."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Tiamina IV + Dextrosa 5% en SF 0.9% tienen perfil de seguridad excelente y frenan rápidamente la cetogénesis y el riesgo de Wernicke mientras se descartan alcoholes tóxicos."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.045
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    },
+    "icu": {
+      "low": 0.025,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 84.0,
+      "ward": 80.0,
+      "icu": 88.0
+    },
+    "fn_catastrophic_k": 77.5,
+    "fp_catastrophic_k": 16.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.5,
+      "ward": 1.0,
+      "icu": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 6.5,
+    "acute_instability_red_flag_ids": [
+      "aka_kussmaul_tachypnea",
+      "aka_hypotension_severe_dehydration",
+      "aka_agitation_withdrawal_or_encephalopathy"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 1.8,
+    "default_tx_harm_full_clu": 2.5,
+    "default_tx_harm_emp_clu": 0.7,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "aka_stat_thiamine_before_dextrose_and_fluids",
+      "name": "Tiamina 200–500 mg IV STAT ANTES de Dextrosa 5% en SF 0.9% + reposición de K+/Mg2+/P (NO administrar insulina)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "aka_binge_followed_by_starvation_vomiting",
+        "aka_kussmaul_tachypnea",
+        "aka_hypotension_severe_dehydration",
+        "aka_agitation_withdrawal_or_encephalopathy"
+      ],
+      "reason_es": "Previene encefalopatía de Wernicke aguda y detiene rápidamente la lipólisis/cetogénesis al estimular secreción fisiológica de insulina endógena sin riesgo de hipoglucemia mortal.",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "aka_stat_toxic_alcohol_and_hypoglycemia_ruleout",
+      "name": "Glucemia capilar STAT + beta-hidroxibutirato + gasometría + lactato + brecha osmolar (descartar alcoholes tóxicos y pancreatitis)",
+      "category": "mimic_ruleout",
+      "trigger_red_flag_ids": [
+        "aka_kussmaul_tachypnea",
+        "aka_agitation_withdrawal_or_encephalopathy"
+      ],
+      "reason_es": "La hipoglucemia exige dextrosa inmediata y una brecha osmolar inexplicada (>15–20 mOsm/kg) obliga a descartar intoxicación por metanol o etilenglicol.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": []
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "aka_serum_beta_hydroxybutyrate_and_hagma",
+      "name": "Beta-hidroxibutirato capilar/sérico + gasometría venosa con brecha aniónica corregida y glucemia",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar cetoacidosis con brecha aniónica elevada dominada por beta-OHB en presencia de glucemia normal/baja (superando falsos negativos de tira urinaria).",
+      "expected_findings": "Beta-OHB marcadamente elevado (>=3.0 mmol/L), brecha aniónica alta (>16 mEq/L) y glucemia <200 mg/dL (con frecuencia <100 mg/dL).",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 26.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.09
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "marked_beta_ohb_hagma_euglycemic",
+      "default_negative_stratum": "low_ketones_no_hagma",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "low_ketones_no_hagma",
+          "label": "Beta-OHB <1.5 mmol/L sin brecha aniónica elevada",
+          "sslr": {
+            "low": 0.02,
+            "high": 0.09
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.84
+        },
+        {
+          "stratum_id": "moderate_ketosis_hagma",
+          "label": "Cetosis moderada (beta-OHB 1.5–2.9 mmol/L) con HAGMA",
+          "sslr": {
+            "low": 1.6,
+            "high": 4.0
+          },
+          "p_given_disease": 0.31,
+          "p_given_no_disease": 0.12
+        },
+        {
+          "stratum_id": "marked_beta_ohb_hagma_euglycemic",
+          "label": "Beta-OHB >=3.0 mmol/L + HAGMA con glucemia normal/baja en paciente alcohólico",
+          "sslr": {
+            "low": 10.0,
+            "high": 26.0
+          },
+          "p_given_disease": 0.65,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "53061-8",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JEM_ALCOHOLIC_KETOACIDOSIS_2021",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "aka_ketonemia_acidosis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+      ]
+    },
+    {
+      "id": "aka_osmolar_gap_and_lactate_ruleout",
+      "name": "Lactato sérico, alcoholemia y brecha osmolar (exclusión de metanol/etilenglicol y acidosis láctica severa)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descartar alcoholes tóxicos (brecha osmolar >15–20 mOsm/kg no explicada por etanol) y evaluar componente láctico concomitante.",
+      "expected_findings": "Lactato normal o levemente elevado (<3–4 mmol/L) y brecha osmolar concordante con alcoholemia/acetona.",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "loinc_code": "2524-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "aka_toxic_mimics",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+      ]
+    },
+    {
+      "id": "aka_comprehensive_electrolytes_mg_phos_ecg",
+      "name": "Ionograma completo (Na+, K+, Mg2+, fósforo) + ECG de 12 derivaciones",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantificar depleción profunda de K+, Mg2+ y fósforo (riesgo de caída adicional al iniciar dextrosa) y medir QTc basal.",
+      "expected_findings": "Hipokalemia, hipomagnesemia e hipofosfatemia frecuentes con riesgo de QTc prolongado.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "loinc_code": "24326-1",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Flannery_CCM_BananaBag_2016",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "aka_baseline_electrolytes",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l",
+        "qtc_ms"
+      ]
+    },
+    {
+      "id": "aka_liver_lipase_baseline",
+      "name": "Hepatograma, albúmina y lipasa sérica (pesquisa de pancreatitis o hepatopatía alcohólica)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar pancreatitis aguda alcohólica o hepatitis alcohólica coexistente y corregir brecha aniónica por albúmina.",
+      "expected_findings": "AST>ALT frecuente; lipasa >=3× LSN confirma pancreatitis concomitante.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_liver_panel_bilirubin",
+      "loinc_code": "24325-3",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_JEM_AKA_2021",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "aka_hepatic_pancreatic",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "albumin_g_dl",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Acidosis metabólica progresiva severa, hipoglucemia neurogénica, arritmias por hipokalemia/hipomagnesemia, encefalopatía de Wernicke, shock hipovolémico y muerte súbita.",
+    "expected_course_treated": "Respuesta espectacular y rápida: con tiamina IV, Dextrosa 5% en SF 0.9% y electrolitos, la brecha aniónica y la cetonemia suelen normalizarse en 12–24 horas sin necesidad de insulina ni bicarbonato.",
+    "response_milestones": [
+      {
+        "timeframe": "4–8 horas",
+        "expected_markers": "Descenso rápido de beta-OHB sérico, reducción de la brecha aniónica, estabilidad hemodinámica y control de náuseas/vómitos.",
+        "action_if_no_response": "Reevaluar obligatoriamente intoxicación por alcoholes tóxicos (metanol/etilenglicol), pancreatitis grave, sepsis o hemorragia digestiva oculta."
+      },
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Cierre de brecha aniónica (<12 mEq/L), HCO3 >=20 mEq/L, tolerancia oral y vigilancia activa de abstinencia alcohólica (escala CIWA-Ar).",
+        "action_if_no_response": "Descartar acidosis piroglutámica, acidosis láctica o nefropatía subyacente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "CAA no complicada con hipovolemia y brecha aniónica elevada (respuesta rápida a D5% en SF + tiamina)",
+      "CAA con hipoglucemia severa asociada (agotamiento de glucógeno hepático — rescate inmediato con D50%/D10% tras tiamina)",
+      "CAA complicada con abstinencia alcohólica, pancreatitis aguda o síndrome de realimentación (UCI)"
+    ],
+    "complications": [
+      {
+        "name": "Encefalopatía de Wernicke precipitada por glucosa sin tiamina previa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Confusión, nistagmo, oftalmoplejía o ataxia tras infundir dextrosa sin tiamina IV en dosis altas."
+      },
+      {
+        "name": "Hipokalemia, hipomagnesemia e hipofosfatemia severas (con arritmias ventriculares) durante la rehidratación con dextrosa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "El estímulo insulínico endógeno por dextrosa introduce K+ y fósforo a la célula; vigilar QTc y reponer activamente."
+      }
+    ],
+    "prognosis": "Excelente (>95% recuperación rápida) si se evita insulina inapropiada, se administra tiamina antes de glucosa y se tratan las comorbilidades (abstinencia, pancreatitis).",
+    "escalation_or_hospitalization_criteria": [
+      "pH <7.10, hipoglucemia persistente, inestabilidad hemodinámica, signos de Wernicke o abstinencia severa (CIWA-Ar >=15) -> UCI",
+      "Toda CAA requiere observación hospitalaria >=24 h con monitoreo electrolítico y protocolo de abstinencia alcohólica"
+    ],
+    "follow_up_and_monitoring": "VBG, brecha aniónica, K+, Mg2+, fósforo y glucemia cada 2–4 h hasta resolución; escala CIWA-Ar seriada; consejería y derivación a programa de trastorno por uso de alcohol al alta."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "aka_acute_emergency_protocol",
+      "scenario_label": "Protocolo de Urgencias para Cetoacidosis Alcohólica (Long JEM 2021 / Flannery CCM 2016)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con Cetoacidosis Alcohólica aguda",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "aka_1L_thiamine_d5ns_magnesium_kcl",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Salvavidas: Tiamina IV Alta Dosis PRIMERO + Dextrosa 5% en SF 0.9% IV + Sulfato de Magnesio y Potasio IV (SIN Insulina)",
+          "selection_criteria": "Tratamiento etiológico definitivo en toda CAA: la dextrosa IV tras tiamina suprime la cetogénesis vía insulina endógena fisiológica.",
+          "non_pharmacological_measures": [
+            "NO administrar insulina exógena (salvo diabetes tipo 1/2 confirmada con hiperglucemia franca) ni bicarbonato de rutina (solo si pH <6.9 refractario)",
+            "Reevaluar CIWA-Ar seriadamente y descartar pancreatitis aguda, hemorragia digestiva o alcoholes tóxicos",
+            "Controlar fósforo, K+ y Mg2+ cada 2–4 h al iniciar dextrosa (riesgo de síndrome de realimentación)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JEM_ALCOHOLIC_KETOACIDOSIS_2021",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "Tiamina IV antes de dextrosa, expansión con Dextrosa 5% en SF 0.9% y reposición dirigida de K+, Mg2+ y fósforo; evitar insulina."
+            },
+            {
+              "guideline_id": "EFNS_WERNICKE_2010",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Dosis altas de tiamina IV (200–500 mg c/8 h si sospecha de Wernicke) en lugar de pautas bajas orales."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tiamina clorhidrato IV (alta dosis)",
+              "inn_en": "thiamine",
+              "drug_class": "Vitamina B1 parenteral (profilaxis/rescate Wernicke)",
+              "rxcui": "10491",
+              "atc": [
+                "A11DA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "200–500 mg IV en 30 min ANTES de iniciar Dextrosa IV",
+                "maintenance_dose": "200 mg IV cada 8–12 h (500 mg IV c/8 h si sospecha de Wernicke) x 3 días",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas IV",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "3–5 días parenterales antes de pasar a VO"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Esencial y segura.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Segura."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Examen neurológico y oculomotor"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "aka_thiamine_before_dextrose",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Dextrosa 5% en NaCl 0.9% IV",
+              "inn_en": "dextrose_in_normal_saline",
+              "drug_class": "Cristaloide con dextrosa IV (supresión fisiológica de cetogénesis)",
+              "rxcui": "309778",
+              "atc": [
+                "B05BA03",
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mL en la primera hora tras tiamina IV (si hipoglucemia <70 mg/dL añadir bolo D50% 25 g IV)",
+                "maintenance_dose": "200–250 mL/h hasta cerrar brecha aniónica y lograr tolerancia oral",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "12–24 horas hasta resolución de cetosis"
+                },
+                "adjustments": {
+                  "renal": "Ajustar tasa si sobrecarga o ERC.",
+                  "hepatic": "Vigilar ascitis/edemas.",
+                  "elderly_frail": "Monitorizar balance hídrico.",
+                  "pregnancy_lactation": "Segura."
+                },
+                "tdm_target": "Cierre de brecha aniónica (<12 mEq/L) y euglucemia estable",
+                "monitoring_parameters": [
+                  "Glucemia, VBG, K+, Mg2+ y fósforo cada 2–4 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aka_dextrose_saline_resuscitation",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Sulfato de magnesio IV",
+              "inn_en": "magnesium_sulfate",
+              "drug_class": "Electrolito IV (cofactor de tiamina y estabilidad eléctrica)",
+              "rxcui": "6585",
+              "atc": [
+                "B05XA05"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "2 g IV en 1–2 horas",
+                "maintenance_dose": "1–2 g IV según magnesemia (meta >=2.0 mg/dL)",
+                "route": "iv",
+                "frequency_label": "Cada 12–24 h según Mg2+",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta normalización sostenida de Mg2+"
+                },
+                "adjustments": {
+                  "renal": "Reducir 50% si TFG <30 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Infundir lento.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "Mg2+ >=2.0 mg/dL",
+                "monitoring_parameters": [
+                  "Mg2+ y K+ cada 4–6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aka_hypomagnesemia_correction",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "aka_2L_adj_ondansetron_and_withdrawal_support",
+          "line_kind": "adjunctive",
+          "line_rank": 2,
+          "line_label": "Adyuvante: Ondansetrón IV para Emesis Refractaria (tras verificar K+/Mg2+/QTc) + Benzodiacepina IV si Abstinencia Alcohólica",
+          "selection_criteria": "Control sintomático de vómitos incoercibles y prevención de crisis convulsivas/delirium tremens si coexiste abstinencia (ASAM 2020).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JEM_ALCOHOLIC_KETOACIDOSIS_2021",
+              "recommendation_class": "Conditional Adjunct",
+              "evidence_level": "Grade C",
+              "section_or_note": "Antiemético IV prudente solo tras comprobar QTc y electrolitos; vigilancia estrecha de síndrome de abstinencia."
+            },
+            {
+              "guideline_id": "ASAM_ALCOHOL_WITHDRAWAL_2020",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Benzodiacepinas tituladas por síntomas (CIWA-Ar) si coexiste abstinencia alcohólica."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ondansetrón IV",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3 (QT_KNOWN)",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "4 mg IV lento cada 8 horas PRN (máximo 8 mg/día si hepatopatía Child-Pugh C)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas PRN IV",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Solo durante fase aguda de vómitos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máximo 8 mg/día en insuficiencia hepática grave.",
+                  "elderly_frail": "Vigilar QTc, K+ y Mg2+.",
+                  "pregnancy_lactation": "Usar solo si vómitos refractarios."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc <470 ms",
+                  "K+ >=4.0 y Mg2+ >=2.0"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "aka_refractory_vomiting",
+                  "indication_criticality": 40,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AKA_EXOGENOUS_INSULIN_HYPOGLYCEMIA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "A10A"
+      ],
+      "trigger_rx_tags": [
+        "INSULIN",
+        "HYPOGLYCEMIC"
+      ],
+      "message": "CONTRAINDICADO en Cetoacidosis Alcohólica sin diabetes confirmada: la insulina exógena precipita hipoglucemia grave/letal por agotamiento total del glucógeno hepático; usar tiamina IV + Dextrosa 5% en SF 0.9%.",
+      "guideline_ref": "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+    },
+    {
+      "id": "DXGR_AKA_NSAID_AKI_GIB",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "BLEED_GI"
+      ],
+      "message": "Evitar AINEs (ibuprofeno) en Cetoacidosis Alcohólica: riesgo elevado de hemorragia digestiva alta (gastritis erosiva/Mallory-Weiss) y lesión renal aguda en paciente hipovolémico.",
+      "guideline_ref": "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+    },
+    {
+      "id": "DXGR_AKA_LOOP_DIURETIC_HYPOKALEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC",
+        "K_DEPLETING"
+      ],
+      "message": "Evitar furosemida en CAA: profundiza hipovolemia, hipokalemia e hipomagnesemia severas aumentando el riesgo de arritmias ventriculares.",
+      "guideline_ref": "EFNS_WERNICKE_2010"
+    },
+    {
+      "id": "DXGR_AKA_QT_STACK_HYPOMAGNESEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA",
+        "J01MA"
+      ],
+      "requires_proposed_drug_ids": [
+        "ondansetron"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "Riesgo alto de Torsades de Pointes: ondansetrón IV + prolongador del QT (QT_KNOWN) en contexto de hipomagnesemia e hipokalemia por alcoholismo crónico.",
+      "guideline_ref": "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JEM_ALCOHOLIC_KETOACIDOSIS_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "EFNS_WERNICKE_2010"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ASAM_ALCOHOL_WITHDRAWAL_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "34711442",
+      "note": "Long et al. J Emerg Med 2021 (Alcoholic Ketoacidosis: Etiologies, Evaluation, and Management)"
+    },
+    {
+      "type": "PMID",
+      "id": "27002274",
+      "note": "Flannery et al. Crit Care Med 2016 (Evidence-Based Recommendations for Alcohol-Associated Vitamin & Electrolyte Deficiencies)"
+    },
+    {
+      "type": "PMID",
+      "id": "33626481",
+      "note": "Long et al. Am J Emerg Med 2021 (Euglycemic & Alcoholic Ketoacidosis Differential)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5C73.2"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "30fe30b9eccd5fde",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_endocrinology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

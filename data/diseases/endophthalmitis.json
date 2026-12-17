@@ -1,0 +1,947 @@
+{
+  "id": "endophthalmitis",
+  "name_es": "Endoftalmitis Aguda",
+  "name_en": "Acute Endophthalmitis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "9C21",
+      "title_es": "Endoftalmitis",
+      "title_en": "Endophthalmitis",
+      "chapter_code": "09",
+      "chapter_name_es": "Enfermedades del sistema visual",
+      "foundation_uri": "http://id.who.int/icd/entity/1593152100"
+    },
+    "cross_maps": {
+      "icd10": [
+        "H44.00",
+        "H44.01"
+      ],
+      "snomed_ct": [
+        "29445007"
+      ],
+      "mondo": [
+        "MONDO:0005196"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D004714"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Endoftalmitis bacteriana aguda",
+      "Endoftalmitis postoperatoria",
+      "Endoftalmitis endógena",
+      "Endoftalmitis postraumática"
+    ],
+    "synonyms_en": [
+      "Acute endophthalmitis",
+      "Postoperative endophthalmitis",
+      "Endogenous endophthalmitis"
+    ],
+    "specialties": [
+      "Oftalmología",
+      "Emergentología",
+      "Infectología"
+    ],
+    "organ_systems": [
+      "Visual / Oftalmológico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección purulenta intraocular devastadora que compromete el humor vítreo y acuoso, con altísimo riesgo de ceguera irreversible y pérdida anatómica del globo (evisceración/panoftalmitis) en horas. Se clasifica en exógena aguda (post-cirugía de catarata, inyección intravítrea anti-VEGF o trauma ocular penetrante: Staphylococcus epidermidis, S. aureus, Streptococcus spp., Bacillus cereus fulminante en trauma) y endógena (diseminación hematógena en bacteriemia por S. aureus/K. pneumoniae o candidemia en usuarios de drogas IV, catéteres centrales o absceso hepático). El cuadro cardinal combina dolor ocular profundo rápidamente progresivo, caída abrupta de visión, hipopión y vitritis con pérdida del reflejo rojo. Es una emergencia absoluta: exige punción vítrea/acuosa + inyección intravítrea empírica STAT (vancomicina + ceftazidima), vitrectomía pars plana urgente si agudeza visual <= percepción de luz y terapia sistémica obligatoria en formas endógenas, fúngicas o postraumáticas.",
+    "fisiopatologia_esencial": "La inoculación directa (cirugía/inyección/trauma) o siembra hematógena coroidea permite proliferación microbiana rápida en un espacio inmunoprivilegiado con barrera hematorretiniana; las toxinas bacterianas y la respuesta inflamatoria piógena masiva provocan necrosis fotorreceptora retiniana irreversible en <24–48 horas.",
+    "epidemiologia_clave": "Ocurre en ~0.04–0.1% de cirugías de catarata y ~0.02–0.05% de inyecciones intravítreas (pico días 2–7 post-procedimiento), 3–10% de traumas oculares abiertos (hasta 30% con CEIO metálico/orgánico) y 1–3% de candidemias o bacteriemias complicadas por S. aureus.",
+    "factores_de_riesgo": [
+      "Cirugía intraocular reciente (<6 semanas: catarata, trabeculectomía con ampolla filtrante) o inyección intravítrea",
+      "Trauma ocular penetrante / cuerpo extraño intraocular (riesgo fulminante por Bacillus cereus)",
+      "Bacteriemia por S. aureus / K. pneumoniae, candidemia, catéter venoso central o endocarditis",
+      "Diabetes mellitus, inmunosupresión, absceso hepático o uso de drogas intravenosas"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "TODO paciente con empeoramiento del dolor ocular, ojo rojo y caída visual dentro de los 1–14 días posteriores a cirugía de catarata o inyección intravítrea es ENDOFTALMITIS hasta demostrar lo contrario -> derivación oftalmológica INMEDIATA para tap-and-inject.",
+      "NUNCA esperar resultados de cultivo vítreo ni ecografía para inyectar antibióticos intravítreos (vancomicina 1 mg + ceftazidima 2.25 mg) si hay vitritis e hipopión clínicos.",
+      "En candidemia o bacteriemia por S. aureus (IDSA Candidiasis 2016 / JAMA SAB 2025), la endoftalmitis endógena requiere SIEMPRE terapia antifúngica/antibacteriana sistémica con penetración vítrea (voriconazol/fluconazol o vancomicina + ceftazidima/levofloxacino) además del abordaje intravítreo/vitrectomía.",
+      "En trauma ocular penetrante contaminado con tierra o materia orgánica, Bacillus cereus puede destruir el globo en <24 horas (Blanch 2024)."
+    ],
+    "trampas_diagnosticas": [
+      "Diagnosticar erróneamente 'inflamación postoperatoria esperada' (TASS) y tratar solo con corticoides tópicos -> condena el ojo a ceguera y panoftalmitis.",
+      "Tratar una endoftalmitis endógena únicamente con colirios tópicos (penetración vítrea nula) o sin investigar el foco bacteriémico/fúngico sistémico (endocarditis, absceso hepático, catéter).",
+      "Administrar voriconazol sistémico en endoftalmitis fúngica sin revisar inductores CYP3A4 (rifampicina/fenitoína) o acumulación QT_KNOWN."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "microbial_keratitis_corneal_ulcer",
+        "icd11_code": "9A76",
+        "name_es": "Queratitis Microbiana con Hipopión",
+        "distinguishing_clue": "Infiltrado corneal focal ulcerado con segmento posterior conservado (sin vitritis densa en ecografía modo B)."
+      },
+      {
+        "disease_id": "orbital_cellulitis",
+        "icd11_code": "9A21",
+        "name_es": "Celulitis Orbitaria Post-Septal",
+        "distinguishing_clue": "Proptosis marcada y oftalmoplejía dolorosa secundaria a etmoiditis; polo posterior y vítreo inicialmente respetados."
+      },
+      {
+        "disease_id": "acute_angle_closure_glaucoma",
+        "icd11_code": "9C61",
+        "name_es": "Glaucoma Agudo de Ángulo Cerrado",
+        "distinguishing_clue": "PIO >40 mmHg, pupila midriática fija y córnea edematosa sin hipopión ni vitritis."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "endo_rapid_visual_loss_deep_ocular_pain",
+      "name": "Disminución rápida y severa de la agudeza visual asociada a dolor ocular profundo progresivo y ojo rojo",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_visual_loss_red_eye",
+      "hpo_id": "HP:0000505",
+      "snomed_ct": "29445007",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "endo_vision_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Cronau_AFP_2010",
+      "clinical_pearl": "La caída visual súbita/progresiva con dolor en postoperatorio reciente es el síntoma centinela principal."
+    },
+    {
+      "id": "endo_hypopyon_vitritis_loss_red_reflex",
+      "name": "Hipopión en cámara anterior y vitritis densa con pérdida del reflejo rojo (imposibilidad de visualizar detalles retinianos)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012380",
+      "snomed_ct": "29445007",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 42.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "independence_group": "endo_vitritis_hypopyon",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Cronau_AFP_2010",
+      "clinical_pearl": "La combinación de hipopión + vitritis con abolición del reflejo rojo obliga a intervención intravítrea inmediata."
+    },
+    {
+      "id": "endo_recent_intraocular_procedure_trauma_or_bacteremia",
+      "name": "Antecedente reciente (<6 semanas) de cirugía intraocular, inyección intravítrea, trauma penetrante o bacteriemia/candidemia",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000478",
+      "snomed_ct": "29445007",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "endo_exposure_source",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Blanch_Eye_2024",
+      "clinical_pearl": "Siempre interrogar procedimientos oculares en los últimos 30 días, ampollas filtrantes de glaucoma y focos bacteriémicos."
+    },
+    {
+      "id": "endo_eyelid_edema_chemosis_ciliary_injection",
+      "name": "Edema palpebral marcado, quemosis conjuntival intensa e inyección ciliar perilímbica",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0100539",
+      "snomed_ct": "29445007",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "endo_anterior_inflamm",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Cronau_AFP_2010",
+      "clinical_pearl": "Si se suma proptosis y oftalmoplejía, sospechar progresión a panoftalmitis / compromiso orbitario."
+    },
+    {
+      "id": "endo_systemic_fever_sepsis_endogenous",
+      "name": "Fiebre (>=38.0 °C) o foco infeccioso sistémico activo (sugestivo de endoftalmitis endógena hematógena)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "loinc_code": "8310-5",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.72,
+        "high": 0.9
+      },
+      "independence_group": "endo_systemic_sepsis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Tong_JAMA_SAB_2025",
+      "clinical_pearl": "Ausente en la mayoría de endoftalmitis exógenas postoperatorias, pero clave para identificar diseminación hematógena endógena."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "La necrosis retiniana avanza en horas: ante sospecha clínica sólida (postoperatorio/trauma + dolor + pérdida visual + hipopión/vitritis), ejecutar punción vítrea e inyección intravítrea empírica STAT."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.05
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 92.0,
+      "icu": 95.0
+    },
+    "fn_catastrophic_k": 90.0,
+    "fp_catastrophic_k": 22.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.2,
+      "ward": 2.8,
+      "icu": 3.5
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "endo_hypopyon_vitritis_loss_red_reflex",
+      "endo_rapid_visual_loss_deep_ocular_pain",
+      "endo_systemic_fever_sepsis_endogenous"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 4.0,
+    "default_tx_harm_full_clu": 4.5,
+    "default_tx_harm_emp_clu": 2.2,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "endo_stat_vitreous_tap_and_intravitreal_antibiotics",
+      "name": "Protocolo STAT Endoftalmitis: 1) Interconsulta Oftalmología/Retina INMEDIATA (<1 h) para punción vítrea + inyección intravítrea empírica (Vancomicina + Ceftazidima) -> 2) Vitrectomía si visión <= percepción de luz -> 3) ATB/Antifúngico IV + hemocultivos si endógena o trauma abierto",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "endo_hypopyon_vitritis_loss_red_reflex",
+        "endo_rapid_visual_loss_deep_ocular_pain",
+        "endo_recent_intraocular_procedure_trauma_or_bacteremia"
+      ],
+      "reason_es": "Cada hora sin antimicrobianos intravítreos aumenta la necrosis fotorreceptora irreversible y el riesgo de evisceración ocular.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "endo_slit_lamp_fundoscopy_vitritis",
+      "name": "Biomicroscopía con lámpara de hendidura y oftalmoscopia (grado de vitritis, reflejo rojo e hipopión)",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Establecer compromiso inflamatorio purulento del segmento posterior y agudeza visual basal (define indicación de vitrectomía pars plana inmediata).",
+      "expected_findings": "Reacción intensa en cámara anterior con fibrina/hipopión, opacidad vítrea que oscurece papila/vasos retinianos o abolición total del reflejo rojo.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "dense_vitritis_hypopyon",
+      "default_negative_stratum": "clear_vitreous_normal_fundus",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "clear_vitreous_normal_fundus",
+          "label": "Vítreo claro con buena visualización retiniana y sin hipopión",
+          "sslr": {
+            "low": 0.02,
+            "high": 0.1
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.86
+        },
+        {
+          "stratum_id": "anterior_chamber_cells_mild_haze",
+          "label": "Células en cámara anterior / leve turbidez vítrea (sospecha precoz o TASS)",
+          "sslr": {
+            "low": 1.6,
+            "high": 4.2
+          },
+          "p_given_disease": 0.24,
+          "p_given_no_disease": 0.11
+        },
+        {
+          "stratum_id": "dense_vitritis_hypopyon",
+          "label": "Vitritis densa con pérdida del reflejo rojo y/o hipopión franco (emergencia intravítrea)",
+          "sslr": {
+            "low": 16.0,
+            "high": 40.0
+          },
+          "p_given_disease": 0.72,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "loinc_code": "79893-4",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Cronau_AFP_2010",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "endo_slit_lamp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BLANCH_OPEN_GLOBE_EYE_2024",
+        "IDSA_CANDIDIASIS_2016"
+      ]
+    },
+    {
+      "id": "endo_b_scan_ocular_ultrasound",
+      "name": "Ecografía ocular modo B (B-scan — solo si globo íntegro; evaluar densidad vítrea y desprendimiento de retina)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar vitritis densa, membranas vítreas, desprendimiento retiniano o cuerpo extraño intraocular cuando la opacidad impide ver el fondo de ojo (EVITAR compresión si sospecha de globo abierto).",
+      "expected_findings": "Ecos móviles difusos en cavidad vítrea, engrosamiento coriorretiniano y eventual desprendimiento retiniano traccional.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.28
+      },
+      "result_mode": "binary",
+      "loinc_code": "24628-0",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Blanch_Eye_2024",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "endo_bscan",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BLANCH_OPEN_GLOBE_EYE_2024"
+      ]
+    },
+    {
+      "id": "endo_vitreous_tap_gram_culture_pcr",
+      "name": "Punción vítrea / acuosa para Gram, cultivo bacteriano-fúngico y PCR (simultánea a la inyección intravítrea)",
+      "category": "microbiology",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Confirmar agente etiológico (estafilococos, estreptococos, Bacillus, Candida/Aspergillus) y sensibilidad antimicrobiana sin retrasar jamás la 1.ª dosis intravítrea.",
+      "expected_findings": "Aislamiento microbiológico positivo (~60–75% en punción vítrea; superior a punción acuosa).",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.48
+      },
+      "result_mode": "binary",
+      "loinc_code": "664-3",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "IDSA_CANDIDIASIS_2016",
+      "turnaround_hours": 1.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.25,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "endo_vitreous_micro",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CANDIDIASIS_2016",
+        "IDSA_ASPERGILLOSIS_2016"
+      ]
+    },
+    {
+      "id": "endo_blood_cultures_renal_ecg_baseline",
+      "name": "Hemocultivos (2 sets), hemograma, creatinina/TFG y ECG (QTc basal para terapia sistémica/endógena)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar bacteriemia/candidemia en endoftalmitis endógena y establecer TFG y QTc basales antes de vancomicina, levofloxacino o voriconazol IV.",
+      "expected_findings": "Hemocultivos positivos en foco endógeno; TFG y QTc documentados.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "loinc_code": "600-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "JAMA_SAB_2025",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "endo_baseline_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_SAB_2025",
+        "IDSA_CANDIDIASIS_2016"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "qtc_ms",
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "endo_clinical_emergency_criteria",
+      "name": "Criterios Clínicos de Urgencia de Endoftalmitis Aguda",
+      "source_guideline_ref": "BLANCH_OPEN_GLOBE_EYE_2024",
+      "criteria_type": "additive_score",
+      "summary": "Contexto predisponente (cirugía/inyección/trauma/sepsis) + vitritis/hipopión -> punción vítrea e inyección intravítrea STAT sin esperar cultivo.",
+      "items": [
+        {
+          "id": "endo_crit_vitritis",
+          "label": "Vitritis densa con pérdida del reflejo rojo y/o hipopión en lámpara de hendidura (+2 pts)",
+          "group": "endo",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "endo_slit_lamp_fundoscopy_vitritis",
+              "values": [
+                "dense_vitritis_hypopyon",
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "endo_slit_lamp_fundoscopy_vitritis",
+              "values": [
+                "clear_vitreous_normal_fundus",
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "endo_crit_exposure",
+          "label": "Cirugía intraocular reciente, inyección intravítrea, trauma abierto o bacteriemia/candidemia (+2 pts)",
+          "group": "endo",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "endo_recent_intraocular_procedure_trauma_or_bacteremia",
+              "state": "present"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ENDOPHTHALMITIS_CONFIRMED_EMERGENCY",
+          "label": "Endoftalmitis Aguda (4 pts) — Tap-and-Inject Intravítreo STAT + Evaluar Vitrectomía",
+          "min_score": 4,
+          "max_score": 4,
+          "clinical_action": "Ejecutar punción vítrea + vancomicina/ceftazidima intravítreas de inmediato y terapia IV si endógena o postraumática."
+        },
+        {
+          "classification": "ENDOPHTHALMITIS_HIGH_SUSPICION",
+          "label": "Alta Sospecha (2–3 pts) — Biomicroscopía y Ecografía Modo B Urgente",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "No indicar corticoides solos; evaluación retiniana urgente."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Destrucción retiniana purulenta irreversible en 24–72 h, panoftalmitis orbitaria, ptisis bulbi y pérdida anatómica del globo (evisceración/enucleación); en formas endógenas, sepsis fatal.",
+    "expected_course_treated": "Con antibióticos intravítreos precoces (y vitrectomía si visión <= percepción de luz), control de la infección y reducción del dolor/hipopión en 24–72 h; la recuperación visual depende del patógeno (mejor en S. epidermidis, grave en Streptococcus/Bacillus).",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Descenso del dolor ocular, estabilización o reducción del hipopión y ausencia de progresión de quemosis/edema palpebral.",
+        "action_if_no_response": "Repetir inyección intravítrea dirigida a las 48 h, escalar a vitrectomía pars plana y reevaluar cobertura fúngica (voriconazol/anfotericina intravítreos)."
+      },
+      {
+        "timeframe": "7–14 días",
+        "expected_markers": "Aclaramiento progresivo de medios vítreos, control de foco bacteriémico en formas endógenas y vigilancia de retina aplicada.",
+        "action_if_no_response": "Descartar desprendimiento de retina secundario o infección fúngica/micobacteriana indolente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Endoftalmitis exógena postoperatoria aguda (<6 semanas post-catarata/anti-VEGF)",
+      "Endoftalmitis postraumática (alto riesgo de Bacillus cereus fulminante)",
+      "Endoftalmitis endógena bacteriana (S. aureus, K. pneumoniae) o fúngica (Candida, Aspergillus)"
+    ],
+    "complications": [
+      {
+        "name": "Ceguera irreversible y desprendimiento de retina regmatógeno/traccional",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Pérdida de percepción luminosa o membrana retiniana en ecografía B-scan."
+      },
+      {
+        "name": "Panoftalmitis, perforación escleral y sepsis diseminada",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Proptosis, oftalmoplejía, necrosis corneal e inestabilidad hemodinámica."
+      }
+    ],
+    "prognosis": "Reservado y estrictamente dependiente del tiempo hasta inyección intravítrea y virulencia del patógeno; los casos tratados en <6 h preservan significativamente más visión útil.",
+    "escalation_or_hospitalization_criteria": [
+      "Hospitalización obligatoria en toda endoftalmitis endógena, postraumática, fúngica, ojo único o indicación de vitrectomía pars plana",
+      "Control oftalmológico cada 12–24 h en las primeras 48–72 horas"
+    ],
+    "follow_up_and_monitoring": "Agudeza visual diaria, presión intraocular, ecografía modo B seriada si medios opacos y ecocardiografía/búsqueda de foco sistémico en endoftalmitis endógena."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "endo_acute_empiric_intravitreal_and_systemic",
+      "scenario_label": "Endoftalmitis Aguda — Punción/Inyección Intravítrea STAT + Cobertura Sistémica (Endógena / Postraumática / Fúngica)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con endoftalmitis aguda exógena grave, postraumática o endógena",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "endo_1L_systemic_vanco_ceftazidime_plus_intravitreal",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Bacteriana (con Tap-and-Inject Intravítreo Vancomicina 1 mg + Ceftazidima 2.25 mg): Vancomicina IV + Ceftazidima IV",
+          "selection_criteria": "Cobertura sistémica obligatoria en endoftalmitis endógena, postraumática o panoftalmitis junto a antibióticos intravítreos STAT y vitrectomía si visión <= percepción de luz.",
+          "non_pharmacological_measures": [
+            "Punción vítrea diagnóstica + inyección intravítrea STAT de Vancomicina 1 mg/0.1 mL + Ceftazidima 2.25 mg/0.1 mL (jeringas separadas)",
+            "Vitrectomía pars plana urgente si agudeza visual <= percepción de luz, trauma con CEIO o endoftalmitis endógena grave",
+            "Control de foco sistémico en endógena (retiro de catéter infectado, drenaje de absceso, ecocardiograma en bacteriemia por S. aureus)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BLANCH_OPEN_GLOBE_EYE_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cobertura anti-Gram+ (incluyendo Bacillus/SAMR) y anti-Gram- inmediata en trauma ocular y endoftalmitis aguda."
+            },
+            {
+              "guideline_id": "JAMA_SAB_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Terapia IV dirigida y búsqueda de focos metastásicos en bacteriemia complicada por S. aureus."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina IV (cobertura sistémica SAMR / Bacillus / estreptococos)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glicopéptido IV bactericida",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25 mg/kg IV dosis de carga STAT",
+                "maintenance_dose": "15–20 mg/kg IV cada 8–12 h guiado por AUC/TFG",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 10,
+                  "max_days": 14,
+                  "label": "10–14 días (más prolongado si endocarditis/foco profundo)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo por TFG y monitorizar creatinina diaria.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar nefrotoxicidad (evitar AINEs/piperacilina-tazobactam concomitante).",
+                  "pregnancy_lactation": "Permitido en infección grave amenazante de visión/vida."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria",
+                  "AUC/valle de vancomicina",
+                  "Hemocultivos de control"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "endo_systemic_gram_positive",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ceftazidima IV (cobertura Gram negativos / Pseudomonas)",
+              "inn_en": "ceftazidime",
+              "drug_class": "Cefalosporina 3.ª generación anti-Pseudomonas IV",
+              "rxcui": "2180",
+              "atc": [
+                "J01DD02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "2 g IV STAT",
+                "maintenance_dose": "2 g IV cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 10,
+                  "max_days": 14,
+                  "label": "10–14 días"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50 mL/min (riesgo de neurotoxicidad/encefalopatía).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar función renal y estado mental.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "Evolución de vitritis y dolor"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 6000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "endo_systemic_gram_negative",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "endo_2L_fungal_voriconazole_and_vitreous_penetrating_levofloxacin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Endoftalmitis Fúngica (Candida/Aspergillus) o Penetración Vítrea Sistémica: Voriconazol IV + Levofloxacino IV",
+          "selection_criteria": "Voriconazol IV (excelente penetración vítrea ~40%) en endoftalmitis fúngica por Candida resistente a fluconazol o Aspergillus (IDSA 2016); Levofloxacino IV como coadyuvante de alta penetración vítrea en alergia a betalactámicos/trauma abierto.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CANDIDIASIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Endoftalmitis por Candida: antifúngico sistémico con penetración ocular (fluconazol o voriconazol) + inyección intravítrea (anfotericina B o voriconazol) y vitrectomía si vitritis."
+            },
+            {
+              "guideline_id": "IDSA_ASPERGILLOSIS_2016",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Endoftalmitis por Aspergillus: voriconazol sistémico + intravítreo combinado con vitrectomía pars plana."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Voriconazol IV (penetración vítrea para Candida/Aspergillus)",
+              "inn_en": "voriconazole",
+              "drug_class": "Triazol antifúngico sistémico (QT_KNOWN, CYP3A4_STRONG_INH)",
+              "rxcui": "121243",
+              "atc": [
+                "J02AC03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "6 mg/kg IV cada 12 h x 2 dosis (día 1)",
+                "maintenance_dose": "4 mg/kg IV cada 12 h (transición a 200 mg VO c/12 h al estabilizar)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "4–6 semanas hasta resolución completa de lesiones coriorretinianas"
+                },
+                "adjustments": {
+                  "renal": "Evitar vehículo ciclodextrina IV si TFG <50 mL/min -> usar vía oral.",
+                  "hepatic": "Reducir mantenimiento 50% en Child-Pugh A/B.",
+                  "elderly_frail": "Monitorizar QTc, K+, Mg2+ y CYP3A4.",
+                  "pregnancy_lactation": "Evitar salvo riesgo vital/visual sin alternativa."
+                },
+                "tdm_target": "Valle 1.5–5.5 mg/L",
+                "monitoring_parameters": [
+                  "TDM valle 1.5–5.5 mg/L",
+                  "QTc y K+/Mg2+",
+                  "Transaminasas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "voriconazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 400.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "endo_fungal_systemic_vitreous",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Enlazado PASCAL-Rx v2.1: contraindicado con rifampicina/simvastatina y vigilar carga QT_KNOWN."
+              }
+            },
+            {
+              "drug_name_es": "Levofloxacino IV (alta penetración vítrea en alergia betalactámico / trauma)",
+              "inn_en": "levofloxacin",
+              "drug_class": "Fluoroquinolona IV de alta penetración ocular (QT_KNOWN)",
+              "rxcui": "82122",
+              "atc": [
+                "J01MA12"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "750 mg IV STAT",
+                "maintenance_dose": "750 mg IV cada 24 horas",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días"
+                },
+                "adjustments": {
+                  "renal": "750 mg c/48 h si TFG 20–49 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar QTc, glucemia y confusión.",
+                  "pregnancy_lactation": "Evitar salvo emergencia sin alternativa."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc en ECG",
+                  "TFG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "levofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 750.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "endo_systemic_vitreous_penetration",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Enlazado PASCAL-Rx v2.1: QT_KNOWN aditivo con voriconazol/amiodarona/claritromicina."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ENDO_STEROID_MONOTHERAPY_MASKING_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "S01BA",
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "OPHTHALMIC_STEROID",
+        "CORTICOSTEROID_SYSTEMIC"
+      ],
+      "message": "CONTRAINDICACIÓN EN ENDOFTALMITIS SOSPECHADA: Corticoides tópicos o sistémicos SIN cobertura antimicrobiana intravítrea aceleran la destrucción retiniana y la panoftalmitis (nunca tratar un ojo rojo postoperatorio con corticoide solo sin descartar endoftalmitis).",
+      "guideline_ref": "BLANCH_OPEN_GLOBE_EYE_2024"
+    },
+    {
+      "id": "DXGR_ENDO_VORICONAZOLE_STRONG_CYP3A4_IND_FAILURE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02"
+      ],
+      "requires_proposed_drug_ids": [
+        "voriconazole"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "CONTRAINDICACIÓN PASCAL-Rx: Rifampicina o fenitoína (inductores potentes CYP3A4) desploman los niveles séricos y vítreos de voriconazol >80%, causando fracaso terapéutico y ceguera irreversible.",
+      "guideline_ref": "IDSA_ASPERGILLOSIS_2016"
+    },
+    {
+      "id": "DXGR_ENDO_QT_STACK_AMIODARONE_VORICONAZOLE_LEVO",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA"
+      ],
+      "requires_proposed_drug_ids": [
+        "voriconazole",
+        "levofloxacin"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "ALTO RIESGO DE TORSADES DE POINTES: Acumulación de fármacos QT_KNOWN (voriconazol/levofloxacino + amiodarona/claritromicina); monitorizar ECG/QTc diario y mantener K+ >=4.0 mEq/L y Mg2+ >=2.0 mg/dL.",
+      "guideline_ref": "IDSA_CANDIDIASIS_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BLANCH_OPEN_GLOBE_EYE_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_CANDIDIASIS_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_ASPERGILLOSIS_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "JAMA_SAB_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "39085596",
+      "note": "Blanch RJ et al. Eye 2024"
+    },
+    {
+      "type": "PMID",
+      "id": "20082509",
+      "note": "Cronau H et al. Am Fam Physician 2010"
+    },
+    {
+      "type": "ICD11",
+      "id": "9C21"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_oftalmo_orl",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "827c8900fd8e2398"
+  }
+}

@@ -1,0 +1,884 @@
+{
+  "id": "rickettsiosis_rocky_mountain",
+  "name_es": "Rickettsiosis / Fiebre Manchada",
+  "name_en": "Rocky Mountain Spotted Fever and Spotted Fever Group Rickettsioses",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "1C31.0",
+      "title_es": "Fiebre maculosa debida a Rickettsia rickettsii",
+      "title_en": "Spotted fever due to Rickettsia rickettsii",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1442494382"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A77.0",
+        "A77.8",
+        "A77.9"
+      ],
+      "snomed_ct": [
+        "186772009"
+      ],
+      "mondo": [
+        "MONDO:0005948"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D012373"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Fiebre manchada de las Montañas Rocosas",
+      "Fiebre maculosa brasileña (Rickettsia rickettsii)",
+      "Rickettsiosis del grupo de las fiebres manchadas",
+      "Fiebre botonosa mediterránea grave"
+    ],
+    "synonyms_en": [
+      "Rocky Mountain spotted fever (RMSF)",
+      "Spotted fever group rickettsiosis",
+      "Brazilian spotted fever"
+    ],
+    "specialties": [
+      "Infectología",
+      "Emergentología",
+      "Medicina Interna",
+      "Pediatría",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Vascular / Endotelial",
+      "Cutáneo",
+      "Sistema Nervioso Central",
+      "Hematológico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Vasculitis sistémica febril aguda y potencialmente fulminante causada por bacilos intracelulares obligados del género Rickettsia (paradigma: Rickettsia rickettsii, transmitida por garrapatas Dermacentor, Amblyomma o Rhipicephalus en las Américas). La tríada clásica (fiebre + cefalea + exantema petequial en palmas y plantas) suele estar AUSENTE en los primeros 3 días y hasta un 40% no recuerda picadura de garrapata. REGLA DE ORO CDC MMWR 2016: iniciar DOXICICLINA EMPÍRICA INMEDIATAMENTE en TODAS las edades (incluidos niños <8 años!) dentro de los primeros 5 días de síntomas — JAMÁS esperar serología IFA (que es negativa en la primera semana!) ni la aparición del exantema petequial; retrasar doxiciclina >5 días eleva la letalidad de <5% a 20–40%.",
+    "fisiopatologia_esencial": "R. rickettsii invade y se replica dentro de las células endoteliales de pequeños vasos en piel, cerebro, pulmón, corazón y riñón, desencadenando vasculitis linfocítica generalizada, aumento extremo de la permeabilidad microvascular, hiponatremia por SIADH, trombocitopenia por consumo, edema cerebral/pulmonar y necrosis cutánea/digital.",
+    "epidemiologia_clave": "Endémica en Norteamérica, Centroamérica y Sudamérica (fiebre maculosa brasileña y focos en Argentina/México); mayor mortalidad en niños <10 años, adultos mayores y pacientes con déficit de G6PD o tratados inicialmente con betalactámicos/sulfonamidas (Biggs MMWR 2016; Gottlieb JEM 2018).",
+    "factores_de_riesgo": [
+      "Exposición a zonas rurales, boscosas, pastizales o perros parasitados por garrapatas (primavera–verano)",
+      "Retraso >5 días en iniciar doxiciclina (o tratamiento empírico erróneo con betalactámicos/cefalosporinas)",
+      "Uso de sulfonamidas (TMP-SMX — aceleran activamente la replicación rickettsial y la mortalidad!)",
+      "Déficit de G6PD, alcoholismo y edades extremas"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "CDC MMWR 2016: Doxiciclina es el fármaco de elección en NIÑOS <8 AÑOS (un curso corto <=10–14 días NO mancha los dientes permanentes y salva vidas!).",
+      "Una serología IFA negativa en los primeros 7 días NO descarta RMSF (los anticuerpos aparecen entre los días 7 y 10) — NUNCA suspender doxiciclina por serología aguda negativa.",
+      "La combinación febril aguda de trombocitopenia + hiponatremia + elevación leve-moderada de transaminasas con leucocitos normales obliga a pensar en rickettsiosis/ehrlichiosis e iniciar doxiciclina hoy."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar rickettsiosis porque el paciente niega picadura de garrapata (~40% no la percibe) o porque aún no tiene exantema (10–15% cursan como 'RMSF sin manchas' — spotless RMSF!).",
+      "Prescribir TMP-SMX (cotrimoxazol) en un cuadro febril indiferenciado: las sulfonamidas están estrictamente CONTRAINDICADAS porque empeoran la enfermedad y elevan la letalidad.",
+      "Cubrir solo con ceftriaxona/vancomicina ante fiebre + petequias pensando únicamente en meningococcemia: si el contexto epidemiológico es compatible, asociar DOXICICLINA IV desde la primera hora."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "meningococcemia_purpura_fulminans",
+        "icd11_code": "1C1C.2",
+        "name_es": "Meningococemia y Púrpura Fulminans (indistinguible inicialmente en fase petequial)",
+        "distinguishing_clue": "Progresión aún más rápida (<24 h) a shock/equimosis; ante duda en ER, iniciar Ceftriaxona + Doxiciclina juntas!"
+      },
+      {
+        "disease_id": "severe_dengue",
+        "icd11_code": "1D22",
+        "name_es": "Dengue grave / Leptospirosis",
+        "distinguishing_clue": "Antígeno NS1/PCR positivo en dengue; en áreas coendémicas cubrir rickettsiosis empíricamente si hay deterioro o exposición a garrapatas."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1C33",
+        "name_es": "Ehrlichiosis monocítica / Anaplasmosis granulocítica",
+        "distinguishing_clue": "Menor frecuencia de rash, leucopenia más marcada y mórulas en leucocitos; comparten idéntico tratamiento empírico (doxiciclina)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "rmsf_fever_high_headache_myalgia",
+      "name": "Fiebre alta aguda (>=38.5 °C) con cefalea frontal intensa refractaria y mialgias generalizadas",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "rmsf_febrile_prodrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Presente en >90–95% de los casos desde el día 1–2; precede al exantema por 2 a 4 días.",
+      "source_ref": "CDC_MMWR_RMSF_2016",
+      "canonical_concept_id": "concept_fever",
+      "coarse_parent_ids": [
+        "concept_headache_general"
+      ],
+      "narrative_phrases_es": [
+        "fiebre alta y cefalea intensa tras picadura de garrapata",
+        "fiebre manchada rickettsiosis"
+      ]
+    },
+    {
+      "id": "rmsf_petechial_rash_palms_soles",
+      "name": "Exantema maculopapular centrípeto (muñecas/tobillos -> tronco) con afectación de palmas/plantas que evoluciona a petequias (día 3–5)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000967",
+      "snomed_ct": "271813007",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "independence_group": "rmsf_vasculitic_rash",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "La aparición de petequias en palmas/plantas indica vasculitis avanzada (día 5–6): el tratamiento DEBE haber comenzado antes!",
+      "source_ref": "CDC_MMWR_RMSF_2016",
+      "canonical_concept_id": "concept_purpura_petechiae_bleeding",
+      "coarse_parent_ids": [
+        "concept_rash_exanthem"
+      ],
+      "narrative_phrases_es": [
+        "exantema petequial en palmas y plantas",
+        "rash en munecas y tobillos con fiebre",
+        "fiebre maculosa petequias"
+      ]
+    },
+    {
+      "id": "rmsf_tick_bite_or_endemic_exposure",
+      "name": "Antecedente de picadura de garrapata o exposición a áreas rurales/boscosas/perros parasitados en los últimos 14 días",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "186772009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.68
+      },
+      "independence_group": "rmsf_epidemiology",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Hasta el 40% de los pacientes con RMSF confirmada NO recuerda picadura de garrapata (Gottlieb JEM 2018).",
+      "source_ref": "Gottlieb_JEM_RMSF_2018",
+      "narrative_phrases_es": [
+        "picadura de garrapata",
+        "exposicion a garrapatas en zona rural"
+      ]
+    },
+    {
+      "id": "rmsf_gi_symptoms_nausea_abdominal",
+      "name": "Náuseas, vómitos intensos y dolor abdominal agudo (frecuente en niños y fase temprana — puede simular abdomen agudo)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422587007",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "rmsf_gi_vasculitis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Los síntomas GI prominentes conducen con frecuencia a diagnósticos erróneos de gastroenteritis o apendicitis.",
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting",
+        "concept_abdominal_pain_acute"
+      ]
+    },
+    {
+      "id": "rmsf_encephalopathy_confusion",
+      "name": "Confusión aguda, letargo, fotofobia/meningismo, focalidad o convulsiones (meningoencefalitis vasculítica)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.85
+      },
+      "independence_group": "rmsf_cns_vasculitis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Signo de gravedad extrema que obliga a doxiciclina IV en UCI y cobertura paralela de meningitis bacteriana mientras se descarta.",
+      "canonical_concept_id": "concept_acute_confusion"
+    },
+    {
+      "id": "rmsf_shock_hypotension",
+      "name": "Hipotensión arterial / shock distributivo-hipovolémico con edema pulmonar no cardiogénico o gangrena acral",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.68,
+        "high": 0.88
+      },
+      "independence_group": "rmsf_endothelial_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "El daño endotelial difuso causa fuga capilar severa: titular fluidos cuidadosamente para evitar edema pulmonar/cerebral.",
+      "loinc_code": "8480-6",
+      "canonical_concept_id": "concept_hypotension"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "CDC MMWR 2016: la doxiciclina es segura, económica y salvadora si se inicia antes del día 5; jamás retrasarla esperando serología IFA ni biopsia."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.005,
+      "high": 0.03
+    },
+    "ward": {
+      "low": 0.005,
+      "high": 0.025
+    },
+    "icu": {
+      "low": 0.006,
+      "high": 0.03
+    },
+    "outpatient": {
+      "low": 0.003,
+      "high": 0.018
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 90.0,
+      "icu": 96.0,
+      "outpatient": 82.0
+    },
+    "fn_catastrophic_k": 89.0,
+    "fp_catastrophic_k": 16.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "ward": 2.2,
+      "icu": 3.8,
+      "outpatient": 1.2
+    },
+    "acute_instability_delay_rate_per_hour": 11.0,
+    "acute_instability_red_flag_ids": [
+      "rmsf_petechial_rash_palms_soles",
+      "rmsf_encephalopathy_confusion",
+      "rmsf_shock_hypotension"
+    ],
+    "l_anchor_full_clu": 11.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "rmsf_stat_empiric_doxycycline",
+      "name": "Inicio INMEDIATO de Doxiciclina empírica (100 mg IV/VO c/12 h en adultos; 2.2 mg/kg c/12 h en niños <45 kg) + suspender sulfonamidas/AINEs — SIN esperar serología ni exantema!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "rmsf_petechial_rash_palms_soles",
+        "rmsf_encephalopathy_confusion",
+        "rmsf_shock_hypotension"
+      ],
+      "reason_es": "CDC MMWR 2016: iniciar doxiciclina dentro de los primeros 5 días de enfermedad es el principal determinante de sobrevida; la serología IFA es negativa en la primera semana.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "rmsf_skin_biopsy_pcr_ihc",
+      "name": "PCR específica y/o inmunohistoquímica (IHC) en biopsia por sacabocado de lesión cutánea petequial o escara (o PCR sangre total en fase aguda grave)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmación diagnóstica rápida durante la fase aguda (estándar confirmatorio CDC MMWR 2016 cuando es positiva; preferentemente antes o en las primeras 24–48 h de doxiciclina).",
+      "expected_findings": "Detección de ADN o antígenos de Rickettsia del grupo de fiebres manchadas en células endoteliales dérmicas.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "loinc_code": "41460-7",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 18.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "rmsf_direct_micro",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_MMWR_RMSF_2016"
+      ],
+      "source_ref": "Biggs_MMWR_RMSF_2016",
+      "is_gold_standard": true,
+      "limitations_and_pitfalls": "Sensibilidad de biopsia cutánea ~70% (baja rápidamente tras >48 h de doxiciclina); un resultado negativo jamás descarta RMSF, pero un resultado positivo CONFIRMA el caso."
+    },
+    {
+      "id": "rmsf_ifa_paired_serology",
+      "name": "Serología IFA IgG pareada contra R. rickettsii (muestra aguda semana 1 + convaleciente 2–4 semanas: seroconversión >=4×)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro retrospectivo CDC para confirmación epidemiológica y diagnóstica definitiva.",
+      "expected_findings": "Aumento >=4 veces en títulos de IgG entre suero agudo y convaleciente.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "loinc_code": "29785-3",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 168.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "rmsf_serology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_MMWR_RMSF_2016"
+      ],
+      "source_ref": "Biggs_MMWR_RMSF_2016",
+      "is_gold_standard": true,
+      "limitations_and_pitfalls": "ADVERTENCIA CRÍTICA: En los primeros 7 días la IFA aguda es negativa en >50–85% de los casos; NUNCA usarla para excluir RMSF ni suspender doxiciclina."
+    },
+    {
+      "id": "rmsf_cbc_thrombocytopenia_hyponatremia",
+      "name": "Hemograma + Ionograma + Hepatograma: tríada de trombocitopenia (<150.000/µL), hiponatremia (<135 mEq/L) y transaminasas elevadas",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identificar la firma bioquímica clásica de vasculitis rickettsial en urgencias y alimentar variables de seguridad PASCAL-Rx.",
+      "expected_findings": "Plaquetas <100.000–150.000/µL, Na+ <135 mEq/L y AST/ALT 2–5× LSN con recuento leucocitario normal o con desviación izquierda.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "58410-2",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "rmsf_lab_triad",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_MMWR_RMSF_2016"
+      ],
+      "strata": [
+        {
+          "stratum_id": "normal_labs",
+          "label": "Plaquetas >=150k, Na+ >=135 mEq/L y transaminasas normales",
+          "sslr": {
+            "low": 0.14,
+            "high": 0.34
+          },
+          "p_given_disease": 0.14,
+          "p_given_no_disease": 0.64
+        },
+        {
+          "stratum_id": "partial_abnormal",
+          "label": "Trombocitopenia leve (100–149k) o hiponatremia aislada (130–134 mEq/L)",
+          "sslr": {
+            "low": 1.1,
+            "high": 2.5
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.27
+        },
+        {
+          "stratum_id": "classic_triad_severe",
+          "label": "Tríada completa: plaquetas <100k + Na+ <130–134 + transaminitis",
+          "sslr": {
+            "low": 3.5,
+            "high": 8.5
+          },
+          "p_given_disease": 0.44,
+          "p_given_no_disease": 0.09
+        }
+      ],
+      "default_positive_stratum": "classic_triad_severe",
+      "default_negative_stratum": "normal_labs",
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "rmsf_coagulation_dic_panel",
+      "name": "Coagulograma completo (TP/INR, aPTT, fibrinógeno, Dímero-D) y creatinina sérica",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Detectar coagulación intravascular diseminada (CID) e injuria renal aguda en enfermedad avanzada.",
+      "expected_findings": "Prolongación de TP/aPTT, consumo de fibrinógeno y elevación de creatinina en casos graves.",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "loinc_code": "5902-2",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "rmsf_coag",
+      "axis_correlation_tier": "same_pathophysiology",
+      "guideline_refs": [
+        "CDC_MMWR_RMSF_2016"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión rápida hacia vasculitis necrotizante multiorgánica entre los días 5 y 10: meningoencefalitis, coma, SDRA, miocarditis, CID, gangrena periférica y muerte en 20–30% (hasta 60–80% en focos sudamericanos de alta virulencia).",
+    "expected_course_treated": "Con doxiciclina iniciada antes del día 5, la fiebre y toxicidad remiten de forma dramática en 24–72 horas; completar tratamiento al menos 3 días después de la defervescencia (usualmente 7–10 días totales).",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas post-doxiciclina",
+        "expected_markers": "Descenso franco de la fiebre, mejoría de cefalea/sensorio y estabilización del recuento plaquetario.",
+        "action_if_no_response": "Reconsiderar diagnósticos alternativos (meningococcemia, sepsis bacteriana, virus hemorrágicos, vasculitis autoinmune) y verificar administración IV sin quelación."
+      },
+      {
+        "timeframe": "72 horas tras defervescencia (día 5–7 mínimo)",
+        "expected_markers": "Afebril >=72 h continuas, normalización de Na+, plaquetas y función renal/neurológica.",
+        "action_if_no_response": "Evaluar secuelas isquémicas/neurológicas o infección secundaria nosocomial en UCI."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase prodrómica inespecífica (días 1–3): fiebre, cefalea, mialgias, síntomas GI (ventana dorada para doxiciclina!)",
+      "Fase exantemática/vasculítica (días 3–5): máculas en muñecas/tobillos -> petequias palmoplantares",
+      "Fase fulminante/multiorgánica (>día 5): encefalopatía, shock, SDRA, CID y necrosis acral"
+    ],
+    "complications": [
+      {
+        "name": "Meningoencefalitis vasculítica, edema cerebral y secuelas neurológicas permanentes",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Estupor, crisis convulsivas, sordera neurosensorial o déficits motores focales."
+      },
+      {
+        "name": "Edema pulmonar no cardiogénico (SDRA), CID y necrosis isquémica digital/cutánea",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipoxemia progresiva tras sobrecarga hídrica y cianosis/escaras acrales."
+      }
+    ],
+    "prognosis": "Mortalidad <5% si doxiciclina inicia en días 1–4; asciende bruscamente a >25–40% cuando el inicio se retrasa más allá del día 5.",
+    "escalation_or_hospitalization_criteria": [
+      "Presencia de exantema petequial, trombocitopenia <100k, hiponatremia <130, vómitos que impidan VO, encefalopatía, hipoxemia o inestabilidad hemodinámica -> hospitalización / UCI con doxiciclina IV."
+    ],
+    "follow_up_and_monitoring": "Control diario de plaquetas, Na+, función renal y examen neurológico; obtener suero convaleciente a las 2–4 semanas para confirmación serológica epidemiológica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "rmsf_adult_and_pediatric_cdc_2016",
+      "scenario_label": "Rickettsiosis / Fiebre Manchada Confirmada o Sospechada (CDC MMWR 2016)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos y niños de TODAS las edades (incluyendo <8 años) con sospecha de RMSF o rickettsiosis del grupo de fiebres manchadas",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "rmsf_1L_doxycycline",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Universal: Doxiciclina IV (casos graves/vómitos/UCI) 100 mg c/12 h",
+          "selection_criteria": "Único tratamiento de primera línea recomendado por CDC MMWR 2016 para TODAS las edades (niños <45 kg: 2.2 mg/kg IV c/12 h); preferir vía IV en pacientes hospitalizados, con vómitos, shock o encefalopatía.",
+          "non_pharmacological_measures": [
+            "Manejo cuidadoso de fluidos IV para sostener perfusión evitando sobrecarga que dispare edema pulmonar/cerebral",
+            "Añadir Ceftriaxona IV empírica en paralelo si no puede descartarse meningococcemia en las primeras horas",
+            "Notificación epidemiológica obligatoria y búsqueda/remoción segura de garrapatas adheridas"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CDC_MMWR_RMSF_2016",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Doxiciclina empírica inmediata en adultos y niños (<8 años inclusive); continuar al menos 3 días tras defervescencia (mínimo 5–7 días)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina IV",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina (rickettsicida intracelular de elección)",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "100 mg IV (o 200 mg dosis carga en shock grave; niños <45 kg: 2.2 mg/kg IV)",
+                "maintenance_dose": "100 mg IV cada 12 h (transicionar a 100 mg VO c/12 h al estabilizarse)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Mínimo 5–7 días y al menos 3 días afebril"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal requerido.",
+                  "hepatic": "Monitorizar enzimas hepáticas (la transaminitis leve basal suele ser por la propia rickettsiosis).",
+                  "elderly_frail": "Sin ajuste por edad; vigilar flebitis en infusión IV (diluir en 1–2 h).",
+                  "pregnancy_lactation": "En RMSF potencialmente letal el beneficio materno-fetal supera ampliamente el riesgo teórico; CDC avala doxiciclina en cuadros graves."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica (defervescencia en 24–72 h)",
+                  "Plaquetas, Na+ y creatinina diarios",
+                  "Interacción con inductores enzimáticos (fenitoína/rifampicina)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "rmsf_empiric_and_definitive_iv",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: evitar inductores potentes que acorten su vida media; recordar quelación por cationes al pasar a VO."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "rmsf_2L_doxycycline_oral_or_chloramphenicol",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea: Doxiciclina VO (estables/ambulatorios) o Cloranfenicol IV (solo anafilaxia documentada a tetraciclinas)",
+          "selection_criteria": "Doxiciclina 100 mg VO c/12 h en casos tempranos estables sin vómitos; Cloranfenicol IV SOLO si anafilaxia grave a doxiciclina sin posibilidad de desensibilización (conlleva mayor mortalidad relativa que doxiciclina — CDC 2016).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CDC_MMWR_RMSF_2016",
+              "recommendation_class": "Conditional Alternative",
+              "evidence_level": "Grade B",
+              "section_or_note": "Cloranfenicol es el único alternativo con actividad clínica frente a R. rickettsii, pero tiene mayor tasa de letalidad y toxicidad medular; considerar desensibilización a doxiciclina si es viable."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina VO",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina vía oral",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "100 mg VO inicial",
+                "maintenance_dose": "100 mg VO cada 12 horas",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Mínimo 5–7 días y >=3 días afebril"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en hepatopatía grave.",
+                  "elderly_frail": "Ingerir con agua abundante y no acostarse durante 30 min; separar de calcio/hierro >=2–3 h.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio con infectología (doxiciclina es salvadora en RMSF)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta febril 24–48 h",
+                  "Adherencia y ausencia de quelación por calcio/antiácidos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "rmsf_oral_stepdown_or_early",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.1
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar quelación con POLYVALENT_CATION (carbonato de calcio, hierro)."
+              }
+            },
+            {
+              "drug_name_es": "Cloranfenicol IV (rescate en anafilaxia a doxiciclina)",
+              "inn_en": "chloramphenicol",
+              "drug_class": "Anfenicol bacteriostático de rescate",
+              "rxcui": "2382",
+              "atc": [
+                "J01BA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "50–75 mg/kg/día IV dividido cada 6 horas (máx 4 g/día)",
+                "route": "iv",
+                "frequency_label": "Cada 6 horas",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Hasta >=3 días afebril (solo si anafilaxia severa a doxiciclina)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste mayor en ERC leve.",
+                  "hepatic": "Reducir dosis y monitorizar niveles en insuficiencia hepática (riesgo de toxicidad medular).",
+                  "elderly_frail": "Vigilar hemograma diario (supresión medular dosis-dependiente y anemia aplásica idiosincrásica).",
+                  "pregnancy_lactation": "Evitar en 3.er trimestre / cerca del parto (síndrome del niño gris)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma y reticulocitos cada 48 h",
+                  "Función hepática"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "rmsf_anaphylaxis_salvage",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_RMSF_SULFONAMIDES_FATAL",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "J01EE01",
+        "J01EC"
+      ],
+      "trigger_rx_tags": [
+        "TMP_SMX"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA CDC MMWR 2016: las sulfonamidas (TMP-SMX / cotrimoxazol) estimulan el crecimiento rickettsial, agravan la vasculitis y elevan significativamente la mortalidad en fiebre manchada.",
+      "guideline_ref": "CDC_MMWR_RMSF_2016"
+    },
+    {
+      "id": "DXGR_RMSF_CYP3A4_IND_DOXY",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "phenytoin",
+        "rifampin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AB02",
+        "J04AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "Inductores enzimáticos potentes (fenitoína, rifampicina, carbamazepina) reducen la semivida sérica de doxiciclina hasta en 50%, arriesgando fracaso terapéutico en rickettsiosis grave; monitorizar defervescencia estrictamente o ajustar pauta.",
+      "guideline_ref": "CDC_MMWR_RMSF_2016",
+      "requires_proposed_drug_ids": [
+        "doxycycline"
+      ]
+    },
+    {
+      "id": "DXGR_RMSF_CATION_DOXY_CHELATION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA",
+        "B03A"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION"
+      ],
+      "message": "Calcio, hierro y antiácidos polivalentes quelan la doxiciclina oral y provocan niveles subterapéuticos; usar vía IV en pacientes graves o separar >=2–3 horas por VO.",
+      "guideline_ref": "CDC_MMWR_RMSF_2016",
+      "requires_proposed_drug_ids": [
+        "doxycycline"
+      ]
+    },
+    {
+      "id": "DXGR_RMSF_NSAID_BLEED_THROMBOCYTOPENIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en fiebre manchada: la trombocitopenia, vasculitis petequial e hipovolemia disparan el riesgo de sangrado mucocutáneo/digestivo e injuria renal aguda.",
+      "guideline_ref": "CDC_MMWR_RMSF_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "CDC_MMWR_RMSF_2016"
+    },
+    {
+      "type": "PMID",
+      "id": "27172113",
+      "note": "Biggs HM et al. CDC MMWR Recomm Rep 2016"
+    },
+    {
+      "type": "PMID",
+      "id": "29685474",
+      "note": "Gottlieb M et al. J Emerg Med 2018"
+    },
+    {
+      "type": "ICD11",
+      "id": "1C31.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "520ea124ad580248",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_infectious_diseases_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

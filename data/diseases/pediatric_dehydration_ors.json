@@ -1,0 +1,979 @@
+{
+  "id": "pediatric_dehydration_ors",
+  "name_es": "Deshidratación Aguda Pediátrica y Terapia de Rehidratación",
+  "name_en": "Pediatric Acute Dehydration and Oral Rehydration Therapy (ORT)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "eligibility": {
+    "age_days_min": 0,
+    "age_days_max": 6575,
+    "sex": "any",
+    "pregnancy": "excluded"
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "5C70.0",
+      "title_es": "Deshidratación",
+      "title_en": "Dehydration",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1490801831"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E86.0"
+      ],
+      "snomed_ct": [
+        "34095006"
+      ],
+      "mondo": [
+        "MONDO:0005165"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003681"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Deshidratación aguda infantil",
+      "Terapia de rehidratación oral pediátrica",
+      "Deshidratación por gastroenteritis aguda"
+    ],
+    "synonyms_en": [
+      "Pediatric acute dehydration",
+      "Oral rehydration therapy",
+      "Volume depletion in children"
+    ],
+    "specialties": [
+      "Pediatría",
+      "Emergentología Pediátrica",
+      "Medicina Familiar"
+    ],
+    "organ_systems": [
+      "Endocrino-Metabólico",
+      "Gastrointestinal",
+      "Renal"
+    ],
+    "etiology_category": "metabolic_fluid_electrolyte",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Depleción aguda de agua y electrolitos en lactantes y niños —principalmente secundaria a gastroenteritis aguda viral/bacteriana— con rápida progresión hacia acidosis metabólica, disnatremia y shock hipovolémico por su mayor superficie corporal y recambio hídrico basal (Imdad A, Pediatrics in Review 2025; CDC MMWR King CK 2003; Cochrane Gregorio 2016). El estándar clínico estratifica el grado de déficit (Leve/Sin deshidratación <3% -> Plan A; Leve-Moderada 3–9% -> **Plan B: Sales de Rehidratación Oral [SRO] de baja osmolaridad OMS 245 mOsm/L** a 50–100 mL/kg en 4 horas en pequeños sorbos + **dosis única de ondansetrón oral** si vómitos impiden tolerancia; Grave >=10% o shock -> **Plan C: bolos IV de cristaloides isotónicos 20 mL/kg**). La realimentación temprana y el zinc en <5 años acortan la diarrea; los AINEs (ibuprofeno) están contraindicados por riesgo agudo de LRA prerrenal.",
+    "fisiopatologia_esencial": "Las pérdidas digestivas hipersecretoras/osmóticas de agua, sodio, potasio y bicarbonato reducen el volumen intravascular efectivo. El cotransportador apical intestinal sodio-glucosa (SGLT1) permanece intacto incluso durante la diarrea secretora severa, permitiendo la absorción acoplada de Na+ y agua mediante SRO de baja osmolaridad (Na+ 75 mEq/L, glucosa 75 mmol/L, 245 mOsm/L), que reduce el gasto fecal, los vómitos y la necesidad de terapia IV frente a fórmulas hiperosmolares antiguas.",
+    "epidemiologia_clave": "La enfermedad diarreica con deshidratación continúa entre las principales causas mundiales de hospitalización y mortalidad en menores de 5 años; la implementación universal de SRO de baja osmolaridad ha salvado decenas de millones de vidas infantiles.",
+    "factores_de_riesgo": [
+      "Lactantes <12 meses (menor reserva hídrica y mayor pérdida insensible relativa)",
+      "Diarrea acuosa de alto gasto (>6–8 deposiciones/día) o vómitos incoercibles",
+      "Administración inapropiada de jugos azucarados, gaseosas, té o agua libre sin sodio (diarrea osmótica o hiponatremia/hipernatremia)",
+      "Desnutrición subyacente o acceso limitado a agua potable"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Los 3 signos clínicos con mayor utilidad diagnóstica para deshidratación >=5% en niños son: **llenado capilar prolongado (>2–3 s), turgencia cutánea anormal (signo del pliegue lento) y patrón respiratorio anormal (hiperpnea acidótica)**.",
+      "Una **dosis única de ondansetrón oral (0.15 mg/kg)** en niños >=6 meses con vómitos persistentes mejora drásticamente el éxito de la rehidratación oral con SRO y evita canalizaciones IV y hospitalizaciones innecesarias (Imdad 2025).",
+      "¡CUIDADO CON LA HIPERNATREMIA (Na+ >150 mEq/L)! Los niños con deshidratación hipernatrémica presentan piel 'pastosa' que enmascara el grado de hipovolemia; corregir lentamente en 48 h (descenso de Na+ <=0.5 mEq/L/h, máx 10–12 mEq/L/24 h) para evitar edema cerebral."
+    ],
+    "trampas_diagnosticas": [
+      "Esperar hipotensión arterial para diagnosticar shock hipovolémico pediátrico: los niños compensan con vasoconstricción y taquicardia severa hasta perder >25–30% de volemia, cayendo abruptamente en paro.",
+      "Indicar ibuprofeno para fiebre concomitante en un niño deshidratado: precipita lesión renal aguda oligúrica (LRA) grave.",
+      "Rehidratar con jugos, bebidas deportivas o soluciones caseras mal concentradas en lugar de SRO de baja osmolaridad OMS (245 mOsm/L)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pediatric_dka",
+        "icd11_code": "5A22",
+        "name_es": "Cetoacidosis Diabética Pediátrica",
+        "distinguishing_clue": "Deshidratación con poliuria paradójica (pañales muy mojados), respiración de Kussmaul e hiperglucemia >200 mg/dL + cetonemia!"
+      },
+      {
+        "disease_id": "pediatric_hus_stec",
+        "icd11_code": "3A21.2",
+        "name_es": "Síndrome Urémico Hemolítico (STEC)",
+        "distinguishing_clue": "Diarrea sanguinolenta seguida a los 5–7 días por palidez súbita, petequias y oliguria refractaria a fluidos (anemia hemolítica + plaquetopenia + LRA)."
+      },
+      {
+        "disease_id": "pediatric_septic_shock",
+        "icd11_code": "1G41",
+        "name_es": "Shock Séptico Pediátrico",
+        "distinguishing_clue": "Fiebre tóxica/hipotermia, hipoperfusión refractaria a bolos iniciales y lactato elevado con foco infeccioso invasivo."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "dehyd_prolonged_capillary_refill_skin_turgor",
+      "name": "Llenado capilar prolongado (>2–3 s), signo del pliegue cutáneo lento (>2 s) y extremidades frías/moteadas",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001944",
+      "snomed_ct": "45332005",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "dehyd_perfusion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Signos clínicos individuales de mayor precisión diagnóstica para deshidratación moderada-severa (>=5%) en pediatría.",
+      "source_ref": "IMDAD_PIR_ORS_2025",
+      "narrative_phrases_es": [
+        "llenado capilar prolongado y signo del pliegue lento nino",
+        "deshidratacion pediatrica moderada grave"
+      ]
+    },
+    {
+      "id": "dehyd_sunken_eyes_dry_mucosa_no_tears",
+      "name": "Ojos hundidos, mucosas orales secas, ausencia de lágrimas al llorar y sed intensa (bebe ávidamente)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000490",
+      "snomed_ct": "246923005",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "dehyd_mucosa",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Componentes nucleares de la Clinical Dehydration Scale (CDS) y de los criterios OMS de Plan B.",
+      "source_ref": "CDC_AGE_ORS_2003"
+    },
+    {
+      "id": "dehyd_acute_diarrhea_vomiting",
+      "name": "Diarrea aguda acuosa abundante y/o vómitos repetidos con pérdidas digestivas activas",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002014",
+      "snomed_ct": "62315008",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "independence_group": "dehyd_gi_losses",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Cuantificar número de deposiciones/vómitos en 24 h para calcular reposición de pérdidas concurrentes (10 mL/kg por deposición líquida).",
+      "canonical_concept_id": "concept_diarrhea_acute",
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting"
+      ]
+    },
+    {
+      "id": "dehyd_oliguria_dry_diapers",
+      "name": "Oliguria marcada (>6–8 horas sin mojar pañales o sin micción, orina muy concentrada)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000079",
+      "snomed_ct": "83128009",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "dehyd_renal",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La recuperación de la diuresis es un marcador clave de éxito de la rehidratación; si persiste anuria tras expansión descartar SUH o LRA intrínseca.",
+      "canonical_concept_id": "concept_oliguria_anuria"
+    },
+    {
+      "id": "dehyd_lethargy_abnormal_respiration_shock",
+      "name": "Letargia profunda, incapacidad para beber, respiración rápida y profunda (acidosis) o hipotensión arterial (Deshidratación Grave >=10% — Plan C STAT)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001254",
+      "snomed_ct": "214264003",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.82
+      },
+      "independence_group": "dehyd_perfusion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Contraindica TRO exclusiva: obliga a bolo IV inmediato de 20 mL/kg de Ringer lactato o NaCl 0.9% y glucemia STAT.",
+      "source_ref": "CDC_AGE_ORS_2003",
+      "canonical_concept_id": "concept_acute_confusion"
+    },
+    {
+      "id": "dehyd_tachycardia_compensatory",
+      "name": "Taquicardia sostenida ajustada a la edad (sin fiebre alta que la explique)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "dehyd_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Primer signo hemodinámico de hipovolemia infantil mucho antes de que descienda la presión arterial.",
+      "loinc_code": "8867-4",
+      "canonical_concept_id": "concept_tachycardia"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Iniciar SRO de baja osmolaridad inmediatamente en deshidratación leve-moderada (Plan B) o bolos IV 20 mL/kg si letargia/shock (Plan C), sin esperar laboratorios en niños previamente sanos con Plan A/B."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "emergency": {
+      "low": 0.12,
+      "high": 0.25
+    },
+    "ward": {
+      "low": 0.1,
+      "high": 0.22
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 76.0,
+      "emergency": 86.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 80.0,
+    "fp_catastrophic_k": 16.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 1.2,
+      "emergency": 3.5,
+      "ward": 2.5
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "dehyd_lethargy_abnormal_respiration_shock",
+      "dehyd_prolonged_capillary_refill_skin_turgor"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 2.0,
+    "default_tx_harm_full_clu": 2.2,
+    "default_tx_harm_emp_clu": 0.6,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "dehyd_stat_plan_b_ors_or_plan_c_iv_bolus",
+      "name": "Clasificar gravedad (Plan A/B/C) + glucemia capilar STAT -> Plan B: SRO baja osmolaridad 50–100 mL/kg en 4 h (+ ondansetrón VO DU si vómitos); Plan C (shock/letargia): bolo cristaloides isotónicos 20 mL/kg IV STAT",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "dehyd_lethargy_abnormal_respiration_shock",
+        "dehyd_prolonged_capillary_refill_skin_turgor"
+      ],
+      "reason_es": "CDC/OMS/Imdad 2025: la rehidratación oportuna con SRO de baja osmolaridad o cristaloides isotónicos en shock revierte la hipovolemia y previene LRA prerrenal y paro hipovolémico.",
+      "turnaround_hours": 0.1,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "dehyd_clinical_dehydration_score_weight_loss",
+      "name": "Evaluación clínica estructurada (Escala CDS / OMS) y porcentaje de pérdida ponderal aguda",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantificar el déficit hídrico porcentual (<3% leve/nula, 3–9% moderada Plan B, >=10% severa Plan C) y calcular el volumen exacto de reposición.",
+      "expected_findings": "CDS 0 (<3% déficit); CDS 1–4 (3–6% leve-moderada); CDS 5–8 (>=6–10% moderada-grave / shock).",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 26.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "29463-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dehyd_clinical_severity",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_AGE_ORS_2003",
+        "IMDAD_PIR_ORS_2025"
+      ],
+      "source_ref": "CDC_AGE_ORS_2003",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "no_or_minimal_lt_3pct",
+          "label": "Sin deshidratación clínica (<3% déficit ponderal, CDS 0 — Plan A domiciliario)",
+          "sslr": {
+            "low": 0.04,
+            "high": 0.14
+          },
+          "p_given_disease": 0.06,
+          "p_given_no_disease": 0.82
+        },
+        {
+          "stratum_id": "mild_moderate_3_to_9pct",
+          "label": "Deshidratación leve a moderada (3–9% déficit ponderal, CDS 1–5 — Plan B SRO)",
+          "sslr": {
+            "low": 3.0,
+            "high": 6.2
+          },
+          "p_given_disease": 0.64,
+          "p_given_no_disease": 0.15
+        },
+        {
+          "stratum_id": "severe_ge_10pct_shock",
+          "label": "Deshidratación grave (>=10% déficit ponderal o shock, CDS 6–8 — Plan C IV STAT)",
+          "sslr": {
+            "low": 7.0,
+            "high": 18.0
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "default_positive_stratum": "mild_moderate_3_to_9pct",
+      "default_negative_stratum": "no_or_minimal_lt_3pct"
+    },
+    {
+      "id": "dehyd_serum_electrolytes_bicarbonate_bun",
+      "name": "Ionograma sérico (Na+, K+, Cl-), bicarbonato venoso (HCO3) y creatinina/urea (obligatorio en deshidratación moderada-grave / Plan C)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Identificar deshidratación hiponatrémica (<130 mEq/L) o hipernatrémica (>150 mEq/L — exige corrección lenta!), hipokalemia, acidosis metabólica (HCO3 <15 mEq/L) y LRA prerrenal.",
+      "expected_findings": "Bicarbonato <15–17 mEq/L se correlaciona fuertemente con deshidratación moderada-grave; Na+ guía velocidad de corrección.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.36
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "24326-1",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.45,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dehyd_biochem",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IMDAD_PIR_ORS_2025"
+      ],
+      "source_ref": "IMDAD_PIR_ORS_2025",
+      "strata": [
+        {
+          "stratum_id": "normal_hco3_ge_18",
+          "label": "Ionograma normal y HCO3 >=18 mEq/L",
+          "sslr": {
+            "low": 0.14,
+            "high": 0.32
+          },
+          "p_given_disease": 0.18,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "moderate_acidosis_hco3_13_17",
+          "label": "Acidosis metabólica moderada (HCO3 13–17.9 mEq/L) o urea elevada",
+          "sslr": {
+            "low": 2.2,
+            "high": 4.4
+          },
+          "p_given_disease": 0.52,
+          "p_given_no_disease": 0.17
+        },
+        {
+          "stratum_id": "severe_acidosis_or_dysnatremia",
+          "label": "Acidosis grave (HCO3 <13 mEq/L), Na+ <130 o >150 mEq/L, o LRA aguda",
+          "sslr": {
+            "low": 4.2,
+            "high": 10.5
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "default_positive_stratum": "severe_acidosis_or_dysnatremia",
+      "default_negative_stratum": "normal_hco3_ge_18",
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ],
+      "canonical_concept_id": "test_shared_serum_electrolytes"
+    },
+    {
+      "id": "dehyd_capillary_glucose_stat",
+      "name": "Glucemia capilar bedside STAT (descarte inmediato de hipoglucemia secundaria o CAD simuladora)",
+      "category": "laboratory",
+      "role": "mimic_ruleout",
+      "hypothesis_purpose": "Detectar hipoglucemia (<60 mg/dL) frecuente en lactantes con vómitos/ayuno prolongado y descartar CAD pediátrica (>200 mg/dL).",
+      "expected_findings": "Normoglucemia (70–140 mg/dL); si <60 mg/dL corregir con dextrosa IV/oral inmediatamente.",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "result_mode": "binary",
+      "loinc_code": "2339-0",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.05,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dehyd_glucose",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CDC_AGE_ORS_2003"
+      ],
+      "source_ref": "CDC_AGE_ORS_2003"
+    },
+    {
+      "id": "dehyd_baseline_ecg_if_dyskalemia",
+      "name": "ECG basal / monitoreo cardíaco si dispotasemia o riesgo de prolongación QT antes de antieméticos 5-HT3",
+      "category": "electrophysiology",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descartar prolongación QTc o hipokalemia severa antes de administrar ondansetrón en pacientes con cardiopatía, dispotasemia o fármacos QT concomitantes.",
+      "expected_findings": "QTc <460 ms y ausencia de ondas U prominentes.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "11524-6",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "dehyd_rx_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IMDAD_PIR_ORS_2025"
+      ],
+      "source_ref": "IMDAD_PIR_ORS_2025",
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "dehyd_who_cdc_plan_abc_criteria",
+      "name": "Criterios OMS / CDC de Estratificación de Deshidratación Pediátrica (Planes A, B y C)",
+      "source_guideline_ref": "CDC_AGE_ORS_2003",
+      "criteria_type": "additive_score",
+      "summary": "Clasifica el déficit en <3% (Plan A domiciliario), 3–9% (Plan B SRO supervisada 4 h) y >=10% o shock (Plan C expansión IV isotónica STAT).",
+      "items": [
+        {
+          "id": "dehyd_c_clinical_signs",
+          "label": "Signos clínicos moderados (ojos hundidos, mucosas secas, sed intensa, llenado capilar >2 s) (+2 pts)",
+          "group": "dehyd",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "dehyd_prolonged_capillary_refill_skin_turgor",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "dehyd_sunken_eyes_dry_mucosa_no_tears",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dehyd_c_severe_or_score",
+          "label": "CDS/OMS >=3% confirmado o signos graves (letargia, incapacidad para beber, shock) (+3 pts)",
+          "group": "dehyd",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "dehyd_clinical_dehydration_score_weight_loss",
+              "values": [
+                "positive",
+                "mild_moderate_3_to_9pct",
+                "severe_ge_10pct_shock"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "dehyd_clinical_dehydration_score_weight_loss",
+              "values": [
+                "negative",
+                "no_or_minimal_lt_3pct"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "DEHYDRATION_PLAN_B_OR_C_ACTIVE",
+          "label": "Deshidratación Pediátrica Moderada a Grave (>=4 pts) — Rehidratación Activa (Plan B SRO o Plan C IV)",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Iniciar Plan B con SRO baja osmolaridad 50–100 mL/kg en 4 h (+ ondansetrón DU si vómitos) o Plan C IV 20 mL/kg si shock/letargia."
+        },
+        {
+          "classification": "DEHYDRATION_MILD_PLAN_A",
+          "label": "Deshidratación Leve / Riesgo (2–3 pts) — Plan A SRO por Pérdidas y Signos de Alarma",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Administrar SRO tras cada deposición/vómito, mantener lactancia/dieta habitual y reevaluar."
+        },
+        {
+          "classification": "NO_DEHYDRATION",
+          "label": "Sin Deshidratación Significativa (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Prevención domiciliaria con líquidos habituales y signos de alarma."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresión rápida hacia acidosis metabólica severa, LRA prerrenal, disnatremia con convulsiones, shock hipovolémico descompensado y paro cardiorrespiratorio.",
+    "expected_course_treated": "Más del 90% de los niños con deshidratación leve-moderada se rehidratan completamente por vía oral en 4 horas con SRO de baja osmolaridad (y ondansetrón DU si vómitos), retomando su alimentación normal el mismo día.",
+    "response_milestones": [
+      {
+        "timeframe": "4 horas de Plan B (SRO supervisada)",
+        "expected_markers": "Normalización de frecuencia cardíaca, llenado capilar <2 s, mucosas húmedas, micción espontánea y tolerancia oral sin vómitos.",
+        "action_if_no_response": "Si fracasa TRO pese a ondansetrón (vómitos incoercibles, gasto fecal >10 mL/kg/h o deterioro del sensorio) -> pasar a rehidratación por sonda nasogástrica o Plan C IV isotónico."
+      },
+      {
+        "timeframe": "24–48 horas (fase de mantenimiento y recuperación nutricional)",
+        "expected_markers": "Ganancia ponderal progresiva, dieta habitual acorde a la edad (¡NO ayuno ni dietas restrictivas prolongadas!) y corrección controlada de Na+ si disnatremia.",
+        "action_if_no_response": "Reevaluar causas invasivas (disentería, SUH-STEC si diarrea sanguinolenta, sepsis o cuadro quirúrgico como invaginación/apendicitis)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Deshidratación Isotónica (Na+ 135–145 mEq/L — ~80% de casos)",
+      "Deshidratación Hiponatrémica (Na+ <130 mEq/L — riesgo de convulsiones por reposición con agua libre)",
+      "Deshidratación Hipernatrémica (Na+ >150 mEq/L — requiere corrección lenta en 48 h <=0.5 mEq/L/h para prevenir edema cerebral!)"
+    ],
+    "complications": [
+      {
+        "name": "Lesión renal aguda (LRA) prerrenal y necrosis tubular aguda (agravada por AINEs)",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Oliguria persistente pese a reposición de volumen y ascenso rápido de creatinina/potasio."
+      },
+      {
+        "name": "Edema cerebral iatrogénico por corrección demasiado rápida de hipernatremia (>12 mEq/L/24 h) o líquidos hipotónicos IV",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Irritabilidad súbita, cefalea, vómitos o convulsiones durante la rehidratación IV."
+      }
+    ],
+    "prognosis": "Excelente (>99% recuperación íntegra) con SRO de baja osmolaridad oportuna y reanimación isotónica protocolizada; evitar soluciones hipotónicas IV de mantenimiento (usar líquidos isotónicos con dextrosa + KCl tras diuresis).",
+    "escalation_or_hospitalization_criteria": [
+      "Deshidratación grave (>=10%) o shock, disnatremia severa (Na+ <130 o >150 mEq/L), fracaso de TRO pese a ondansetrón, sospecha de cuadro quirúrgico/SUH o cuidadores incapaces de asegurar hidratación domiciliaria."
+    ],
+    "follow_up_and_monitoring": "Peso seriado, balance de ingresos/egresos, signos vitales y llenado capilar horarios durante Plan B/C; ionograma cada 4–6 h en disnatremia hasta normalización segura."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ped_dehydration_who_cdc_2025",
+      "scenario_label": "Terapia de Rehidratación Pediátrica Escalonada (Plan B SRO Baja Osmolaridad + Plan C IV — OMS/CDC/Imdad 2025)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Lactantes y niños con deshidratación aguda leve, moderada o grave",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "dehyd_1L_low_osmolarity_ors_ondansetron_zinc",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Plan B (Leve-Moderada): SRO Baja Osmolaridad OMS (245 mOsm/L, 50–100 mL/kg en 4 h) + Ondansetrón Oral Dosis Única (si vómitos) + Zinc (<5 a)",
+          "selection_criteria": "Primera elección absoluta en deshidratación leve-moderada sin shock ni íleo; igual o superior en eficacia y seguridad a la vía IV.",
+          "non_pharmacological_measures": [
+            "Administrar SRO en alícuotas pequeñas frecuentes (5 mL cada 1–2 min con jeringa/cuchara) para superar vómitos",
+            "Continuar lactancia materna a demanda y reanudar alimentación sólida habitual apenas completadas las 4 h de rehidratación",
+            "Suplementar sulfato de zinc oral (10 mg/d en <6 meses; 20 mg/d en 6 meses–5 años durante 10–14 días — OMS)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IMDAD_PIR_ORS_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "SRO baja osmolaridad OMS (Na+ 75 mEq/L, glucosa 75 mmol/L, 245 mOsm/L) es el estándar de oro; una dosis única de ondansetrón oral reduce vómitos y necesidad de acceso IV."
+            },
+            {
+              "guideline_id": "CDC_AGE_ORS_2003",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "Reponer déficit de 50–100 mL/kg en 3–4 horas más pérdidas concurrentes (10 mL/kg por cada deposición líquida y 2 mL/kg por vómito)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Sales de Rehidratación Oral de Baja Osmolaridad OMS (245 mOsm/L)",
+              "inn_en": "oral_rehydration_salts",
+              "drug_class": "Solución electrolítica glucosada iso/hipoosmolar (Na+ 75, K+ 20, Cl- 65, citrato 10 mEq/L, glucosa 75 mmol/L)",
+              "rxcui": "7676",
+              "atc": [
+                "A07CA"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "50–100 mL/kg VO en 4 horas en pequeños sorbos frecuentes (o por sonda nasogástrica continua si rechazo)",
+                "maintenance_dose": "10 mL/kg tras cada deposición líquida y 2 mL/kg tras cada vómito",
+                "route": "oral",
+                "frequency_label": "Tomas frecuentes cada 2–5 min durante 4 h",
+                "dosing_interval_days": 0.167,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta cese de diarrea y restauración completa de volemia"
+                },
+                "adjustments": {
+                  "renal": "Vigilar diuresis y potasemia si LRA oligúrica.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Dosificación estrictamente por peso corporal (mg/kg) con doble verificación pediátrica/neonatal.",
+                  "pregnancy_lactation": "Población neonatal/pediátrica exclusivamente."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Peso a las 4 h",
+                  "Llenado capilar y FC",
+                  "Tolerancia oral y diuresis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_dehydration_plan_b_ors",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón oral (monografía verificada PASCAL-Rx — dosis única antiemética)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3 (QT_KNOWN)",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "0.15 mg/kg VO dosis única (2 mg si 8–15 kg; 4 mg si 15–30 kg; máx 8 mg) 15–30 min antes de reiniciar SRO en >=6 meses",
+                "maintenance_dose": "Dosis única preferida (evitar dosis repetidas innecesarias que pueden aumentar diarrea y prolongar QTc)",
+                "route": "oral",
+                "frequency_label": "Dosis única (DU) en urgencias",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única para facilitar éxito de TRO"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "No exceder 4–8 mg/d en hepatopatía grave.",
+                  "elderly_frail": "Dosificación estrictamente por peso corporal (mg/kg) con doble verificación pediátrica/neonatal.",
+                  "pregnancy_lactation": "Población neonatal/pediátrica exclusivamente."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Descartar fármacos QT concomitantes en PASCAL-Rx",
+                  "Tolerancia a SRO a los 30 min"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 4.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_gastroenteritis_vomiting_facilitate_ort",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: cruza automáticamente contra carga QT_KNOWN (claritromicina, amiodarona, fluoroquinolonas) en terreno con potencial hipokalemia."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "dehyd_2L_iv_isotonic_crystalloids_plan_c",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Plan C (Deshidratación Grave >=10%, Shock o Fracaso TRO): Cristaloides Isotónicos IV (Ringer Lactato / NaCl 0.9% 20 mL/kg) + Ondansetrón IV",
+          "selection_criteria": "Shock hipovolémico, letargia profunda, íleo/sospecha quirúrgica o intolerancia oral refractaria pese a ondansetrón y SNG.",
+          "non_pharmacological_measures": [
+            "En hipernatremia (>150 mEq/L): tras restaurar volemia en shock, corregir el déficit lentamente en 48 h (descenso de Na+ <=0.5 mEq/L/h) para evitar edema cerebral",
+            "Pasar a líquidos de mantenimiento isotónicos con dextrosa 5% + KCl (20 mEq/L solo tras comprobar diuresis!) y transicionar a SRO en cuanto despierte"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CDC_AGE_ORS_2003",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "Bolos rápidos de 20 mL/kg IV de Ringer lactato o NaCl 0.9% repetidos según perfusión hasta restaurar pulso, llenado capilar y sensorio."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ringer lactato / Cristaloides balanceados IV (Plan C)",
+              "inn_en": "balanced_crystalloid_rl",
+              "drug_class": "Cristaloide isotónico balanceado IV",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "20 mL/kg IV en 15–20 min (repetible hasta 40–60 mL/kg evaluando perfusión y signos de sobrecarga tras cada bolo)",
+                "maintenance_dose": "Reposición del déficit restante + mantenimiento isotónico con dextrosa 5% (en 24 h si isotónica; 48 h si hipernatrémica!)",
+                "route": "iv",
+                "frequency_label": "Bolos STAT + infusión IV continua",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta recuperación hemodinámica y transición segura a SRO"
+                },
+                "adjustments": {
+                  "renal": "Vigilar diuresis horaria y creatinina; evitar sobrecarga si anuria/desnutrición aguda grave.",
+                  "hepatic": "Preferir NaCl 0.9% o Plasma-Lyte solo si fallo hepático agudo con hiperlactatemia severa.",
+                  "elderly_frail": "Dosificación estrictamente por peso corporal (mg/kg) con doble verificación pediátrica/neonatal.",
+                  "pregnancy_lactation": "Población neonatal/pediátrica exclusivamente."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Llenado capilar y FC tras cada bolo",
+                  "Ionograma c/4–6 h si disnatremia",
+                  "Diuresis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_severe_dehydration_plan_c_iv",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.18
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (B05BB -> IV_CRYSTALLOID_FLUID)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DEHYD_NSAID_PRE_RENAL_AKI",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "NEPHROTOXIC"
+      ],
+      "message": "CONTRAINDICADO en deshidratación aguda pediátrica: ibuprofeno y otros AINEs inhiben las prostaglandinas vasodilatadoras renales precipitando lesión renal aguda (LRA) oligúrica severa; utilizar paracetamol si se requiere antipirético.",
+      "guideline_ref": "IMDAD_PIR_ORS_2025"
+    },
+    {
+      "id": "DXGR_DEHYD_QT_STACK_ONDANSETRON",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "clarithromycin",
+        "amiodarone",
+        "levofloxacin",
+        "ciprofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01FA",
+        "J01MA",
+        "C01BD"
+      ],
+      "requires_proposed_drug_ids": [
+        "ondansetron"
+      ],
+      "trigger_rx_tags": [
+        "MACROLIDE",
+        "FLUOROQUINOLONE",
+        "ANTIARRHYTHMIC_III"
+      ],
+      "message": "Riesgo de prolongación del QTc y arritmia ventricular al administrar ondansetrón junto a otro fármaco QT_KNOWN en un niño deshidratado con posible hipokalemia/hipomagnesemia: verificar electrolitos y ECG o evitar coadministración.",
+      "guideline_ref": "IMDAD_PIR_ORS_2025"
+    },
+    {
+      "id": "DXGR_DEHYD_LOOP_DIURETIC_SHOCK",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC",
+        "K_DEPLETING"
+      ],
+      "message": "Los diuréticos de asa (furosemida) están contraindicados en la deshidratación pediátrica: agravan el colapso circulatorio y precipitan hipokalemia severa.",
+      "guideline_ref": "CDC_AGE_ORS_2003"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IMDAD_PIR_ORS_2025"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "CDC_AGE_ORS_2003"
+    },
+    {
+      "type": "PMID",
+      "id": "40588279",
+      "note": "Imdad A et al. Pediatrics in Review 2025 (Oral Rehydration Salt Solutions)"
+    },
+    {
+      "type": "PMID",
+      "id": "14627948",
+      "note": "King CK et al. CDC MMWR 2003 (Managing Acute Gastroenteritis Among Children)"
+    },
+    {
+      "type": "PMID",
+      "id": "27959472",
+      "note": "Gregorio GV et al. Cochrane 2016"
+    },
+    {
+      "type": "ICD11",
+      "id": "5C70.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_pediatric_clinical_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "65e9fb8b5e3ba5ad"
+  }
+}

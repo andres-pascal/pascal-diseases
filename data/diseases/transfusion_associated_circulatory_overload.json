@@ -1,0 +1,952 @@
+{
+  "id": "transfusion_associated_circulatory_overload",
+  "name_es": "Sobrecarga Circulatoria Asociada a Transfusión (TACO)",
+  "name_en": "Transfusion-Associated Circulatory Overload (TACO)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "BD11.0",
+      "title_es": "Edema agudo de pulmón cardiogénico / Sobrecarga circulatoria asociada a transfusión (TACO, postcoordinada con NE80.Y y 5C78)",
+      "title_en": "Acute cardiogenic pulmonary oedema — Transfusion-associated circulatory overload (TACO)",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1169274627"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E87.71",
+        "T80.89",
+        "J81.0"
+      ],
+      "snomed_ct": [
+        "441573001"
+      ],
+      "mondo": [
+        "MONDO:0024604"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001803"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "TACO (Sobrecarga circulatoria por transfusión)",
+      "Edema pulmonar hidrostático postransfusional",
+      "Insuficiencia cardíaca aguda desencadenada por transfusión"
+    ],
+    "synonyms_en": [
+      "Transfusion-associated circulatory overload (TACO)",
+      "Post-transfusion cardiogenic pulmonary edema"
+    ],
+    "specialties": [
+      "Hemoterapia / Medicina Transfusional",
+      "Cardiología",
+      "Terapia Intensiva",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Cardiovascular",
+      "Respiratorio",
+      "Hematológico"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Edema pulmonar agudo hidrostático (cardiogénico) desencadenado durante o dentro de las 12 horas posteriores a la transfusión de hemocomponentes — actualmente la PRINCIPAL CAUSA DE MORTALIDAD ASOCIADA A TRANSFUSIÓN en los registros internacionales de hemovigilancia (Guía BSH 2023 — Soutar et al.; ESC Acute HF 2021/2023). Según los criterios revisados ISBT/IHN citados por la BSH 2023, se define por distrés respiratorio agudo/empeorado y/o evidencia de edema pulmonar agudo en <=12 horas post-transfusión sumado a >=3 criterios totales incluyendo: cambios cardiovasculares no explicados por otra causa (HIPERTENSIÓN ARTERIAL aguda — signo clave diferenciador de TRALI!, taquicardia, ingurgitación yugular/PVY elevada), evidencia de sobrecarga hídrica (balance hídrico positivo, respuesta rápida a diuréticos) y biomarcador cardíaco elevado (NT-proBNP/BNP >1.5x basal o marcadamente elevado). MANEJO STAT (BSH 2023 / ESC HF 2023): DETENER LA TRANSFUSIÓN inmediatamente, sentar al paciente a >=45°–90°, oxigenoterapia titulada / VENTILACIÓN NO INVASIVA (CPAP/BiPAP) si hipoxemia o trabajo respiratorio intenso, FUROSEMIDA 40–80 mg IV en bolo STAT (o 1–2x dosis oral crónica) y NITROGLICERINA IV si edema pulmonar hipertensivo (PAS >110 mmHg). PREVENCIÓN FUTURA: tamizaje de riesgo pre-transfusional (edad >70, IC, ERC, hipoalbuminemia), transfundir de a 1 unidad lenta (3–4 h) y considerar furosemida preventiva.",
+    "fisiopatologia_esencial": "La infusión de volumen oncóticamente activo (glóbulos rojos, plasma fresco o albúmina) supera la reserva diastólica/sistólica del ventrículo izquierdo o la capacidad de excreción renal, elevando bruscamente la presión telediastólica ventricular izquierda y la presión capilar pulmonar en cuña (>18 mmHg) -> trasudado alveolar masivo e hipoxemia aguda.",
+    "epidemiologia_clave": "Ocurre en 1–6% de pacientes hospitalizados transfundidos (hasta 8–11% en UCI, ancianos o receptores de múltiples unidades de plasma/GR); lidera la mortalidad relacionada con transfusión por subdiagnóstico y falta de profilaxis en pacientes de riesgo.",
+    "factores_de_riesgo": [
+      "Insuficiencia cardíaca (FEVI reducida o preservada), valvulopatía, edad >70 años o enfermedad renal crónica/diálisis",
+      "Balance hídrico positivo previo, hipoalbuminemia severa o anemia crónica grave (alta precarga basal compensatoria!)",
+      "Velocidad de infusión rápida (>2–4 mL/kg/h) o transfusión de múltiples unidades consecutivas (especialmente plasma fresco congelado)"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "DIFERENCIACIÓN CLAVE TACO vs TRALI (BSH 2023 / Vlaar 2019): TACO cursa con HIPERTENSIÓN arterial, PVY elevada, ortopnea, balance positivo, NT-proBNP alto y mejoría rápida con Furosemida IV; TRALI cursa con normo/hipotensión, PVY normal y NT-proBNP bajo/normal donde los diuréticos están CONTRAINDICADOS!",
+      "La fiebre leve puede aparecer en hasta un 30% de los casos de TACO: la presencia de febrícula NO descarta TACO ni obliga a diagnosticar TRALI si existen hipertensión, ingurgitación yugular y NT-proBNP muy elevado.",
+      "Guía ESC HF 2023: la ventilación no invasiva con presión positiva (CPAP/BiPAP) iniciada precozmente en edema pulmonar agudo hipoxémico reduce significativamente la necesidad de intubación endotraqueal y la mortalidad hospitalaria.",
+      "Un paciente con anemia crónica ferropénica grave (p. ej., Hb 5.5 g/dL sin sangrado agudo) tiene alto gasto basal y altísimo riesgo de TACO: evitar transfundir salvo isquemia/inestabilidad y, si se transfunde, pasar 1 sola unidad en 3–4 horas con control estricto!"
+    ],
+    "trampas_diagnosticas": [
+      "Confundir TACO con TRALI y privar al paciente de Furosemida IV y VNI (CPAP/BiPAP), o inversamente dar furosemida agresiva en un verdadero TRALI hipotenso.",
+      "Indicar 2 o 3 unidades de glóbulos rojos seguidas a velocidad rápida en un anciano con IC o ERC sin reevaluar clínicamente entre cada unidad ('política de transfusión de unidad única').",
+      "Administrar AINEs o calcioantagonistas no dihidropiridínicos (verapamilo/diltiazem) durante la descompensación aguda: antagonizan la natriuresis de furosemida y deprimen la contractilidad ventricular."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_transfusion_reaction",
+        "icd11_code": "NE80.1",
+        "name_es": "TRALI / Reacción Hemolítica Aguda / Anafilaxia Transfusional",
+        "distinguishing_clue": "TRALI presenta normo/hipotensión, sin elevación de PVY ni NT-proBNP (>1.5x) y mala respuesta/empeoramiento con diuréticos; AHTR presenta DAT+ y hemólisis intravascular."
+      },
+      {
+        "disease_id": "heart_failure_reduced_ef",
+        "icd11_code": "BD10",
+        "name_es": "Insuficiencia Cardíaca Aguda Descompensada (sustrato subyacente frecuente de TACO)",
+        "distinguishing_clue": "TACO exige relación temporal <=12 h post-transfusión; evaluar ecocardiograma tras estabilizar para optimizar GDMT crónica."
+      },
+      {
+        "disease_id": "pulmonary_embolism",
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo Pulmonar Agudo",
+        "distinguishing_clue": "Disnea e hipoxemia sin crepitantes bilaterales difusos ni edema alveolar en alas de mariposa."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "taco_acute_dyspnea_orthopnea_within_12h",
+      "name": "Disnea aguda, ortopnea marcada y taquipnea iniciadas durante o dentro de las 12 h posteriores a la transfusión",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_orthopnea",
+      "coarse_parent_ids": [
+        "concept_acute_worsening_dyspnea"
+      ],
+      "hpo_id": "HP:0012764",
+      "snomed_ct": "62744007",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "independence_group": "taco_dyspnea_orthopnea",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "narrative_phrases_es": [
+        "ortopnea y disnea aguda durante transfusion",
+        "edema agudo de pulmon tras transfundir globulos rojos"
+      ],
+      "clinical_pearl": "Metaanálisis JAMA RCE Wang 2005 (LR+ 2.2 en IC aguda) aplicado al contexto temporal <=12 h post-transfusión (BSH 2023)."
+    },
+    {
+      "id": "taco_acute_hypertension_wide_pulse_pressure",
+      "name": "Hipertensión arterial aguda nueva o empeoramiento de PAS (>140–160 mmHg) con taquicardia durante/tras la transfusión",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0000822",
+      "snomed_ct": "38341003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.52
+      },
+      "independence_group": "taco_cv_hypertension",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "narrative_phrases_es": [
+        "hipertension brusca durante transfusion",
+        "crisis hipertensiva y taquicardia postransfusional"
+      ],
+      "clinical_pearl": "Signo clínico diferenciador por excelencia frente a TRALI (donde predomina hipotensión o normotensión)!"
+    },
+    {
+      "id": "taco_elevated_jvp_s3_gallop",
+      "name": "Ingurgitación yugular (PVY >8 cm H2O), reflujo hepatoyugular positivo o tercer ruido (galope R3)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_elevated_jvp",
+      "hpo_id": "HP:0031580",
+      "snomed_ct": "271650006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "taco_venous_congestion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "narrative_phrases_es": [
+        "ingurgitacion yugular postransfusional",
+        "pvy elevada y galope r3 tras transfusion"
+      ],
+      "clinical_pearl": "JAMA RCE Wang 2005: elevada especificidad para sobrecarga hidrostática ventricular izquierda (LR+ 5.1 para PVY elevada)."
+    },
+    {
+      "id": "taco_bilateral_pulmonary_crackles_hypoxemia",
+      "name": "Estertores crepitantes húmedos bilaterales en ascenso + hipoxemia aguda (SpO2 <90–92%) y/o esputo rosado espumoso",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_pulmonary_crackles",
+      "coarse_parent_ids": [
+        "concept_hypoxemia"
+      ],
+      "hpo_id": "HP:0030830",
+      "snomed_ct": "48409008",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "taco_alveolar_edema",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "meta_analysis_dta",
+      "source_ref": "JAMA_RCE_Wang_2005",
+      "clinical_pearl": "Exige detener transfusión, posición sentada, O2/CPAP y bolo de furosemida IV inmediato."
+    },
+    {
+      "id": "taco_positive_fluid_balance_high_risk_host",
+      "name": "Balance hídrico francamente positivo / transfusión rápida o múltiple en paciente con edad >70 años, IC o ERC",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_peripheral_edema"
+      ],
+      "hpo_id": "HP:0000969",
+      "snomed_ct": "21639008",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.48
+      },
+      "independence_group": "taco_fluid_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "clinical_pearl": "Criterio clave ISBT/IHN 2019: el balance positivo y la vulnerabilidad cardiorrenal permiten prevenir y confirmar TACO."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "BSH 2023 / ESC HF 2023: detener transfusión, sentar al paciente, titular O2/VNI y administrar Furosemida IV inmediatamente ante edema pulmonar hipertensivo/congestivo post-transfusional sin esperar el resultado de NT-proBNP."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.11
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.13
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "ward": 90.0,
+      "icu": 94.0
+    },
+    "fn_catastrophic_k": 85.0,
+    "fp_catastrophic_k": 19.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.8,
+      "ward": 3.2,
+      "icu": 4.2
+    },
+    "acute_instability_delay_rate_per_hour": 11.0,
+    "acute_instability_red_flag_ids": [
+      "taco_bilateral_pulmonary_crackles_hypoxemia",
+      "taco_acute_dyspnea_orthopnea_within_12h",
+      "taco_acute_hypertension_wide_pulse_pressure"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.3,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "taco_stat_stop_transfusion_sit_up_o2_niv_furosemide",
+      "name": "STAT (BSH 2023 / ESC HF): DETENER TRANSFUSIÓN + posicionar sentado (>=45°) + O2 / CPAP-BiPAP + Furosemida 40–80 mg IV bolo (+ Nitroglicerina IV si PAS >110 mmHg) + NT-proBNP / Rx-Eco pulmonar",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "taco_acute_dyspnea_orthopnea_within_12h",
+        "taco_acute_hypertension_wide_pulse_pressure",
+        "taco_elevated_jvp_s3_gallop",
+        "taco_bilateral_pulmonary_crackles_hypoxemia"
+      ],
+      "reason_es": "Revierte rápidamente la congestión alveolar hidrostática y previene intubación orotraqueal y paro hipoxémico (causa #1 de muerte transfusional).",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "taco_nt_probnp_hydrostatic_biomarker",
+      "name": "NT-proBNP sérico (pg/mL — criterio ISBT/BSH 2023: ascenso >1.5x pre-transfusional o elevación marcada sobre corte etario)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantificar sobrecarga de presión/estiramiento ventricular izquierdo y diferenciar objetivamente TACO (NT-proBNP muy elevado) frente a TRALI (NT-proBNP normal/bajo).",
+      "expected_findings": "<300 pg/mL prácticamente descarta TACO; >1000–1800 pg/mL (o >1.5x valor pre-transfusional) apoya fuertemente TACO.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "pg/mL",
+      "default_positive_stratum": "ntprobnp_ge_1800_taco",
+      "default_negative_stratum": "ntprobnp_lt_300_excludes_taco",
+      "is_gold_standard": false,
+      "strata": [
+        {
+          "stratum_id": "ntprobnp_lt_300_excludes_taco",
+          "label": "NT-proBNP <300 pg/mL (Baja probabilidad de TACO — considerar TRALI/anafilaxia/TEP!)",
+          "numeric_min": 0.0,
+          "numeric_max": 299.0,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.14
+          },
+          "p_given_disease": 0.06,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "ntprobnp_300_to_1799_intermediate",
+          "label": "NT-proBNP 300–1799 pg/mL (Zona intermedia — comparar con basal >1.5x y correlacionar con POCUS/eco)",
+          "numeric_min": 300.0,
+          "numeric_max": 1799.0,
+          "sslr": {
+            "low": 1.1,
+            "high": 2.8
+          },
+          "p_given_disease": 0.28,
+          "p_given_no_disease": 0.17
+        },
+        {
+          "stratum_id": "ntprobnp_ge_1800_taco",
+          "label": "NT-proBNP >=1800 pg/mL (o >1.5x pre-transfusional — confirma sobrecarga ventricular TACO)",
+          "numeric_min": 1800.0,
+          "numeric_max": null,
+          "sslr": {
+            "low": 8.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.66,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "canonical_concept_id": "nt_probnp",
+      "loinc_code": "33762-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BSH_ATR_2023",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "taco_bnp_axis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BSH_ATR_2023",
+        "ESC_HF_2021_2023"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "prefix_re": "nt[\\s-]*probnp|pro[\\s-]*bnp",
+          "label_es": "NT-proBNP",
+          "unit": " pg/mL",
+          "min": 5.0,
+          "max": 70000.0
+        }
+      ]
+    },
+    {
+      "id": "taco_cxr_lung_pocus_and_echo",
+      "name": "Radiografía de Tórax + Ecografía Pulmonar/Cardíaca Bedside (líneas B difusas, derrame pleural, cardiomegalia, VCI pletórica / E/e' elevada)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar edema pulmonar hidrostático agudo (redistribución vascular, líneas B bilaterales simétricas, líneas B de Kerley, derrame pleural y VCI dilatada sin colapso) y evaluar función ventricular.",
+      "expected_findings": "Infiltrados alveolares perihiliares bilaterales, redistribución cefálica, cardiomegalia, líneas B bilaterales simétricas y VCI >2.1 cm con colapso <50%.",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BSH_ATR_2023",
+      "turnaround_hours": 0.4,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "taco_imaging_edema",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BSH_ATR_2023",
+        "ESC_HF_2021_2023"
+      ]
+    },
+    {
+      "id": "taco_ecg_electrolytes_renal_dat_ruleout",
+      "name": "ECG 12 derivaciones + Ionograma (K+, Mg2+, Na+), Creatinina/TFG y descarte DAT/hemólisis (Banco de Sangre)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descartar SCA precipitante o arritmia, monitorizar K+/Mg2+/TFG bajo furosemida IV y excluir reacción hemolítica aguda simultánea.",
+      "expected_findings": "DAT negativo (sin hemólisis); ECG sin IAMCEST; creatinina y K+/Mg2+ basales para diuresis segura.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_ecg_12lead",
+      "loinc_code": "11524-6",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BSH_ATR_2023",
+      "turnaround_hours": 0.35,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "taco_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BSH_ATR_2023",
+        "ESC_HF_2021_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "isbt_ihn_bsh_2023_taco_criteria",
+      "name": "Criterios Revisados ISBT / IHN / BSH 2023 para TACO",
+      "source_guideline_ref": "BSH_ATR_2023",
+      "criteria_type": "categorical_rules",
+      "summary": "Distrés respiratorio agudo y/o edema pulmonar agudo dentro de las 12 h post-transfusión (al menos 1 criterio respiratorio obligatorio) + >=3 criterios totales incluyendo cambios cardiovasculares (HTA/PVY/taquicardia), sobrecarga hídrica (balance positivo/respuesta diurética) y biomarcador NT-proBNP/BNP elevado.",
+      "items": [
+        {
+          "id": "taco_c_resp_pulmonary_edema_12h",
+          "label": "Distrés respiratorio agudo y/o edema pulmonar agudo (Rx/POCUS) dentro de las 12 horas post-transfusión",
+          "group": "taco_core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "taco_cxr_lung_pocus_and_echo",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "taco_cxr_lung_pocus_and_echo",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "taco_c_cv_overload_and_bnp",
+          "label": "Evidencia de sobrecarga cardiovascular/hídrica (HTA aguda, PVY elevada, balance positivo o NT-proBNP >=1800 / >1.5x basal)",
+          "group": "taco_core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "taco_nt_probnp_hydrostatic_biomarker",
+              "values": [
+                "positive",
+                "ntprobnp_ge_1800_taco"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "taco_nt_probnp_hydrostatic_biomarker",
+              "values": [
+                "negative",
+                "ntprobnp_lt_300_excludes_taco"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "TACO_CONFIRMED_ISBT_BSH2023",
+          "label": "TACO Confirmado (Criterios ISBT/BSH 2023) — Suspensión Transfusión + VNI/O2 + Furosemida IV (+/- Nitroglicerina IV)",
+          "required_item_ids": [
+            "taco_c_resp_pulmonary_edema_12h",
+            "taco_c_cv_overload_and_bnp"
+          ],
+          "clinical_action": "Detener transfusión, sentar al paciente, titular O2/CPAP, administrar Furosemida IV (y Nitroglicerina IV si PAS >110 mmHg), notificar hemovigilancia e implementar protocolo preventivo de unidad única lenta en futuras transfusiones."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Edema pulmonar alveolar fulminante, insuficiencia respiratoria hipercápnica/hipoxémica, necesidad de intubación endotraqueal, isquemia miocárdica secundaria y paro cardíaco.",
+    "expected_course_treated": "A diferencia del TRALI, el TACO suele mostrar una mejoría clínica y gasométrica rápida en 2–6 horas tras detener la transfusión, aplicar VNI (CPAP/BiPAP) y lograr diuresis efectiva con furosemida IV.",
+    "response_milestones": [
+      {
+        "timeframe": "1–2 horas post-Furosemida IV / VNI",
+        "expected_markers": "Diuresis >=100–150 mL/h, descenso de frecuencia respiratoria y PAS, mejoría de SpO2 >=94% y alivio de ortopnea.",
+        "action_if_no_response": "Duplicar dosis de Furosemida IV (hasta 160–200 mg) + añadir Nitroglicerina IV si PAS >110 mmHg; considerar ultrafiltración/hemodiálisis urgente si ERC oligoanúrica o intubación si agotamiento ventilatorio."
+      },
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Destete de VNI/oxígeno, balance hídrico negativo logrado y reevaluación ecocardiográfica + reporte de hemovigilancia.",
+        "action_if_no_response": "Reconsiderar TRALI coexistente, síndrome coronario agudo o neumonía/sepsis intercurrente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TACO leve-moderado (desaturación reversible con O2 bajo flujo y 1 bolo de furosemida IV)",
+      "TACO hipertensivo grave / Edema Agudo de Pulmón (PAS >140–160 mmHg -> CPAP/BiPAP + Nitroglicerina IV + Furosemida IV)",
+      "TACO en ERC avanzada / diálisis anúrica (respuesta limitada a diuréticos -> ultrafiltración emergente!)"
+    ],
+    "complications": [
+      {
+        "name": "Insuficiencia respiratoria aguda que requiere ventilación mecánica invasiva",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipoxemia refractaria pese a O2 alto flujo/VNI, hipercapnia con acidosis respiratoria o fatiga diafragmática."
+      },
+      {
+        "name": "Hipokalemia/hipomagnesemia post-diuresis intensiva con arritmias ventriculares",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "K+ <3.5 mEq/L, Mg2+ <1.7 mg/dL y prolongación del QTc tras bolos repetidos de furosemida IV."
+      }
+    ],
+    "prognosis": "Mortalidad hospitalaria reportada de 5–15% (mayor en ancianos críticos y ERC), siendo casi totalmente prevenible mediante evaluación pre-transfusional de riesgo y política de transfusión lenta de unidad única.",
+    "escalation_or_hospitalization_criteria": [
+      "SpO2 <90% o requerimiento de FiO2 >0.40 / VNI (CPAP/BiPAP), inestabilidad hemodinámica, oligoanuria refractaria a diuréticos o sospecha de SCA -> UCI / unidad coronaria."
+    ],
+    "follow_up_and_monitoring": "Balance hídrico horario estricto, SpO2 continua, K+/Mg2+/creatinina tras diuresis; dejar alerta documentada en historia clínica para futuras transfusiones (unidad única, 3–4 h/unidad, diurético preventivo)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "taco_acute_decongestion_and_niv_protocol",
+      "scenario_label": "Protocolo Agudo de Descongestión y Soporte Respiratorio en TACO (BSH 2023 / ESC HF 2023)",
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos con sobrecarga circulatoria asociada a transfusión (TACO)",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "taco_1L_stop_o2_niv_furosemide_iv",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Inmediata: Suspensión Transfusión + Oxígeno/VNI (CPAP/BiPAP) + Furosemida IV Bolo STAT",
+          "selection_criteria": "Estándar terapéutico de primera línea en todo TACO confirmado o altamente probable (BSH 2023 / ESC HF 2023).",
+          "non_pharmacological_measures": [
+            "Detener inmediatamente la transfusión, incorporar al paciente en posición sentada (Fowler alta >=45°–90°) con piernas colgando",
+            "Iniciar Ventilación No Invasiva (CPAP 5–10 cm H2O o BiPAP) precozmente si distrés respiratorio, FR >25 o SpO2 <90%",
+            "Ultrafiltración/hemodiálisis urgente si el paciente es oligoanúrico/en diálisis crónica refractaria a diuréticos de asa",
+            "Protocolo preventivo para futuras transfusiones: política de unidad única, infusión lenta (3–4 h/unidad) y pre-medicación diurética en pacientes de alto riesgo"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BSH_ATR_2023",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Detener transfusión, posición incorporada, oxígeno/VNI y diurético de asa IV (furosemida) con control de balance hídrico."
+            },
+            {
+              "guideline_id": "ESC_HF_2021_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level B",
+              "section_or_note": "Furosemida IV inicial 20–40 mg en vírgenes de diurético (o 1–2x dosis oral crónica en usuarios previos) + VNI precoz en edema pulmonar hipoxémico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Furosemida",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa IV (descongestión hidrostática de elección)",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "40 mg IV en bolo lento (o 1–2x la dosis oral diaria habitual si uso crónico; hasta 80 mg en ERC)",
+                "maintenance_dose": "Reevaluar diuresis a la 1–2 h (meta >=100–150 mL/h); duplicar dosis IV si respuesta insuficiente",
+                "route": "iv",
+                "frequency_label": "Bolo IV STAT y titular c/2–6 h según diuresis",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta euvolemia y resolución del edema pulmonar"
+                },
+                "adjustments": {
+                  "renal": "En ERC avanzada se requieren dosis mayores (80–160 mg IV) o ultrafiltración si anuria.",
+                  "hepatic": "Vigilar encefalopatía e hipokalemia en cirrosis.",
+                  "elderly_frail": "Vigilar hipotensión post-diuresis, creatinina y K+/Mg2+.",
+                  "pregnancy_lactation": "Indicada en edema agudo de pulmón materno."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diuresis horaria (meta >=100–150 mL/h)",
+                  "K+, Mg2+, Na+ y creatinina",
+                  "Presión arterial"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "taco_acute_pulmonary_edema_diuresis",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.14
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar hipokalemia/hipomagnesemia con prolongadores QT y antagonismo natriurético por AINEs!"
+              }
+            },
+            {
+              "drug_name_es": "Oxígeno medicinal suplementario (+/- CPAP/BiPAP)",
+              "inn_en": "medical_oxygen",
+              "drug_class": "Gas medicinal terapéutico",
+              "rxcui": "7806",
+              "atc": [
+                "V03AN01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "Oxígeno de alto flujo o interfaz CPAP/BiPAP si SpO2 <90% o trabajo respiratorio intenso",
+                "maintenance_dose": "Titular FiO2 para SpO2 94–96% (88–92% si EPOC hipercápnico)",
+                "route": "inhaled",
+                "frequency_label": "Continuo titulado",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta destete estable tras descongestión"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar retención de CO2 si EPOC.",
+                  "pregnancy_lactation": "Meta SpO2 >=95%."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 continua",
+                  "Gasometría arterial/venosa si VNI",
+                  "Frecuencia respiratoria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "inhaled",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "taco_hypoxemic_respiratory_support",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "taco_2L_hypertensive_ape_nitroglycerin_furosemide",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "Fenotipo Edema Pulmonar Hipertensivo (PAS >110–140 mmHg): Nitroglicerina IV Titulada + Furosemida IV",
+          "selection_criteria": "Indicado en TACO con hipertensión arterial aguda marcada (PAS >110 mmHg, sin uso reciente de inhibidores PDE5 ni estenosis aórtica crítica) para reducir rápidamente precarga y poscarga (ESC HF 2023).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_HF_2021_2023",
+              "recommendation_class": "Class IIb / Acute Hypertensive APE",
+              "evidence_level": "Level B",
+              "section_or_note": "Vasodilatador IV (nitroglicerina) en edema agudo de pulmón hipertensivo con PAS >110 mmHg junto a furosemida IV y VNI."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Nitroglicerina IV (vasodilatador venoso/arterial)",
+              "inn_en": "nitroglycerin",
+              "drug_class": "Nitrato vasodilatador IV",
+              "rxcui": "4917",
+              "atc": [
+                "C01DA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Iniciar a 10–20 mcg/min IV (SOLO si PAS >110 mmHg y SIN sildenafil/tadalafil en últimas 24–48 h!)",
+                "maintenance_dose": "Titular en incrementos de 10–20 mcg/min cada 3–5 min hasta alivio de disnea / PAS ~110–130 mmHg (máx 200 mcg/min)",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua titulada",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Durante la fase hiperaguda hipertensiva (primeras 6–24 h)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Evitar caídas bruscas de PAS >25% en la 1.ª hora.",
+                  "pregnancy_lactation": "Aceptable en edema pulmonar hipertensivo materno monitorizado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Presión arterial cada 5–15 min",
+                  "Descartar uso previo de inhibidores PDE5!",
+                  "SpO2 y cefalea"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "taco_hypertensive_pulmonary_edema_afterload_preload_reduction",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Furosemida",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa IV",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "40–80 mg IV bolo STAT",
+                "maintenance_dose": "Titular según diuresis horaria",
+                "route": "iv",
+                "frequency_label": "Según diuresis",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta descongestión"
+                },
+                "adjustments": {
+                  "renal": "Escalar dosis en ERC.",
+                  "hepatic": "Vigilar electrolitos.",
+                  "elderly_frail": "Monitorizar PA y electrolitos.",
+                  "pregnancy_lactation": "Indicada en EAP."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diuresis horaria",
+                  "K+ y Mg2+"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "taco_hypertensive_ape_diuresis",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_TACO_NSAID_SODIUM_RETENTION",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "CONTRAINDICADO en TACO / edema agudo de pulmón: los AINEs causan retención hidrosalina, bloquean la respuesta natriurética a furosemida IV y precipitan lesión renal aguda (ESC HF 2023).",
+      "guideline_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "id": "DXGR_TACO_NON_DHP_CCB_INOTROPE",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C08DA",
+        "C08DB"
+      ],
+      "trigger_rx_tags": [
+        "NON_DHP_CCB",
+        "NEGATIVE_INOTROPE"
+      ],
+      "message": "Evitar calcioantagonistas no dihidropiridínicos (verapamilo/diltiazem) en TACO: su efecto inotrópico negativo empeora la congestión pulmonar y puede desencadenar shock cardiogénico.",
+      "guideline_ref": "ESC_HF_2021_2023"
+    },
+    {
+      "id": "DXGR_TACO_QT_HYPOKALEMIA_FUROSEMIDE",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "levofloxacin",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA",
+        "J01MA"
+      ],
+      "requires_proposed_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "Furosemida IV en altas dosis + fármaco prolongador del QT: riesgo aditivo de hipokalemia/hipomagnesemia y Torsades de Pointes; reponer K+ (>4.0 mEq/L) y Mg2+ (>2.0 mg/dL) y monitorizar ECG.",
+      "guideline_ref": "ESC_HF_2021_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BSH_ATR_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_HF_2021_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37211954",
+      "note": "Soutar R et al. Br J Haematol 2023 (BSH Acute Transfusion Reactions & TACO Guideline)"
+    },
+    {
+      "type": "PMID",
+      "id": "30993745",
+      "note": "Vlaar APJ et al. Transfusion 2019 (TRALI vs TACO Consensus Differentiation)"
+    },
+    {
+      "type": "PMID",
+      "id": "16234501",
+      "note": "Wang CS et al. JAMA RCE 2005 (DTA Orthopnea, JVP, Crackles in Acute Heart Failure)"
+    },
+    {
+      "type": "ICD11",
+      "id": "BD11.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "f5cd73b1dc8525e1",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "hemato_oncology_specialist_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

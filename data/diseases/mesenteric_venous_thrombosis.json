@@ -1,0 +1,964 @@
+{
+  "id": "mesenteric_venous_thrombosis",
+  "name_es": "Trombosis Venosa Mesentérica",
+  "name_en": "Acute Mesenteric Venous Thrombosis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "BD71.Y",
+      "title_es": "Otra trombosis venosa profunda especificada (trombosis venosa mesentérica)",
+      "title_en": "Other specified deep vein thrombosis (mesenteric venous thrombosis)",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445075049"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K55.06",
+        "I81"
+      ],
+      "snomed_ct": [
+        "95446005"
+      ],
+      "mondo": [
+        "MONDO:0005162"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D008639"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Trombosis de vena mesentérica superior",
+      "TVM aguda",
+      "Isquemia mesentérica venosa",
+      "Trombosis esplacnicomesentérica"
+    ],
+    "synonyms_en": [
+      "Mesenteric venous thrombosis",
+      "Superior mesenteric vein thrombosis",
+      "MVT"
+    ],
+    "specialties": [
+      "Cirugía Vascular",
+      "Cirugía General",
+      "Gastroenterología",
+      "Emergentología",
+      "Hematología"
+    ],
+    "organ_systems": [
+      "Vascular",
+      "Digestivo"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Forma venosa de isquemia mesentérica aguda (~5–15% de los casos), con presentación habitualmente más insidiosa que la embolia arterial (horas a días de dolor abdominal cólico creciente desproporcionado a una palpación inicialmente blanda), frecuentemente en adultos jóvenes o de mediana edad con trombofilia (mutación JAK2 V617F, factor V Leiden, síndrome antifosfolipídico), cirrosis/hipertensión portal, neoplasias o inflamación intraabdominal (pancreatitis, diverticulitis, cirugía reciente). Según la Guía ESVS 2025, la TC abdominal con contraste en fase venosa portal es el estándar diagnóstico (>90% sensibilidad) y el pilar terapéutico inmediato es la anticoagulación sistémica STAT (heparina no fraccionada IV si existe riesgo de cirugía inminente o HBPM en casos estables sin peritonitis), reservando la laparotomía urgente para peritonitis, necrosis transmural o perforación.",
+    "fisiopatologia_esencial": "La obstrucción trombótica de la vena mesentérica superior (y con frecuencia del eje esplenoportal) eleva drásticamente la presión hidrostática venosa parietal, causando edema masivo de la pared intestinal, trasudación al lumen, hemorragia submucosa e hipoperfusión arterial secundaria con riesgo de infarto venoso transmural, translocación bacteriana y shock.",
+    "epidemiologia_clave": "Incidencia aproximada 2–3 por 100.000 personas-año; la mortalidad a 30 días desciende de >40% a ~10–20% cuando la anticoagulación sistémica se inicia antes del desarrollo de infarto intestinal transmural (Acosta 2021; ESVS 2025).",
+    "factores_de_riesgo": [
+      "Trombofilia hereditaria o adquirida (neoplasia mieloproliferativa JAK2+, síndrome antifosfolipídico, déficit proteína C/S/AT, factor V Leiden, anticonceptivos estrogénicos)",
+      "Cirrosis hepática con hipertensión portal, neoplasias abdominales o esplenectomía previa",
+      "Procesos inflamatorios intraabdominales (pancreatitis aguda, diverticulitis, enfermedad inflamatoria intestinal, cirugía abdominal reciente)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "A diferencia de la embolia arterial mesentérica (hiperaguda en minutos y asociada a FA), la TVM progresa en 24–72 h en pacientes más jóvenes con trombofilia, pancreatitis o cirrosis.",
+      "Un lactato sérico normal NO descarta TVM temprana: esperar elevación del lactato para solicitar TC venosa portal implica diagnosticar recién cuando ya hay infarto transmural.",
+      "ESVS 2025: iniciar anticoagulación sistémica de inmediato al confirmar TVM; incluso en presencia de sangrado digestivo leve o várices no sangrantes, la anticoagulación previene la progresión fatal del trombo."
+    ],
+    "trampas_diagnosticas": [
+      "Solicitar TC solo en fase arterial o sin contraste IV: la vena mesentérica superior se evalúa de manera óptima en fase venosa portal (~60–70 s).",
+      "Atribuir el dolor abdominal progresivo en un paciente con pancreatitis o cirrosis únicamente a su patología de base sin descartar trombosis esplacnicomesentérica.",
+      "Administrar AINEs para el dolor abdominal: agravan la lesión mucosa isquémica y disparan el riesgo de hemorragia digestiva bajo anticoagulación."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "mesenteric_ischemia_acute",
+        "icd11_code": "DD30.1",
+        "name_es": "Isquemia mesentérica arterial aguda",
+        "distinguishing_clue": "Inicio hiperagudo en paciente con fibrilación auricular; angio-TC muestra defecto arterial en AMS y no venoso."
+      },
+      {
+        "disease_id": "acute_pancreatitis",
+        "icd11_code": "DC31",
+        "name_es": "Pancreatitis aguda (puede coexistir y desencadenar TVM)",
+        "distinguishing_clue": "Lipasa >=3x LSN; si el dolor empeora o aparece ascitis hemorrágica, buscar TVM secundaria en TC venosa."
+      },
+      {
+        "disease_id": "peptic_ulcer_perforation",
+        "icd11_code": "DA63",
+        "name_es": "Úlcera péptica perforada",
+        "distinguishing_clue": "Abdomen en tabla inmediato con neumoperitoneo libre en TC."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mvt_subacute_progressive_abdominal_pain",
+      "name": "Dolor abdominal cólico/mesogástrico progresivo (horas a días) desproporcionado al examen físico inicial",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "21522001",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "mvt_visceral_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "dolor abdominal progresivo de dias",
+        "dolor mesogastrico desproporcionado",
+        "trombosis venosa mesenterica"
+      ],
+      "clinical_pearl": "Presente en >85–90% de los casos de TVM aguda; suele evolucionar durante 24–72 horas antes de la consulta."
+    },
+    {
+      "id": "mvt_thrombophilia_portal_htn_or_intraabdom_sepsis",
+      "name": "Factor protrombótico mayor (trombofilia/JAK2+, cirrosis con hipertensión portal, neoplasia, pancreatitis o cirugía abdominal reciente)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0004420",
+      "snomed_ct": "234467004",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "mvt_prothrombotic_host",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "trombofilia con dolor abdominal",
+        "antecedente de jak2 o sindrome antifosfolipidico",
+        "cirrosis con dolor abdominal progresivo"
+      ],
+      "clinical_pearl": "En >75% de las TVM se identifica un factor de riesgo sistémico (trombofilia/neoplasia) o local (cirrosis/pancreatitis)."
+    },
+    {
+      "id": "mvt_gi_bleeding_melena_hematochezia",
+      "name": "Melena, hematoquecia o diarrea sanguinolenta por congestión venosa mucosa",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_gi_bleeding_hematemesis_melena",
+      "hpo_id": "HP:0002249",
+      "snomed_ct": "74474003",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "mvt_mucosal_congestion",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "melena con dolor abdominal",
+        "hematoquecia en trombosis mesenterica"
+      ],
+      "clinical_pearl": "Refleja infarto mucoso venoso; su presencia leve NO contraindica la anticoagulación terapéutica bajo monitoreo."
+    },
+    {
+      "id": "mvt_peritoneal_rebound_transmural_infarction",
+      "name": "Defensa abdominal, signo de Blumberg positivo o rigidez peritoneal (sospecha de infarto venoso transmural)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_peritoneal_rebound_guarding",
+      "hpo_id": "HP:0002586",
+      "snomed_ct": "48661000",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "mvt_transmural_necrosis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "defensa peritoneal en trombosis mesenterica",
+        "blumberg positivo por infarto intestinal"
+      ],
+      "clinical_pearl": "Indicación inmediata de evaluación quirúrgica emergente (laparotomía exploradora y resección de segmentos no viables)."
+    },
+    {
+      "id": "mvt_hypotension_shock_lactic_acidosis",
+      "name": "Hipotensión arterial (PAS <90 mmHg), taquicardia severa o shock hipovolémico/séptico por secuestro intestinal",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "mvt_transmural_necrosis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La congestión venosa mesentérica secuestra grandes volúmenes de líquido en el tercer espacio y exige resucitación agresiva."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": true,
+    "rationale": "ESVS 2025: confirmar rápidamente con TC en fase venosa portal e iniciar anticoagulación sistémica inmediata para evitar infarto transmural."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.03
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.045
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 90.0,
+      "icu": 96.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 24.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.2,
+      "ward": 1.8,
+      "icu": 2.6
+    },
+    "acute_instability_delay_rate_per_hour": 8.5,
+    "acute_instability_red_flag_ids": [
+      "mvt_peritoneal_rebound_transmural_infarction",
+      "mvt_hypotension_shock_lactic_acidosis"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 5.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 2.2,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "mvt_stat_portal_ct_anticoag_surgery",
+      "name": "Protocolo STAT TVM (ESVS 2025): TC abdominal con contraste fase venosa portal + Heparina No Fraccionada IV inmediata + Reanimación volemia + Interconsulta Cirugía General/Vascular",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "mvt_peritoneal_rebound_transmural_infarction",
+        "mvt_hypotension_shock_lactic_acidosis"
+      ],
+      "reason_es": "ESVS 2025: la anticoagulación temprana previene la propagación del trombo hacia arcadas venosas y evita la resección intestinal masiva; ante peritonitis activar laparotomía urgente.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_abdomen_portal_venous_phase_mvt",
+      "name": "TC de abdomen con contraste IV en fase venosa portal (Estándar de Oro ESVS 2025)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Visualiza directamente el defecto de repleción en la vena mesentérica superior/eje esplenoportal, engrosamiento parietal en diana, edema mesentérico y signos de necrosis transmural.",
+      "expected_findings": "Defecto de llenado intraluminal en VMS/vena porta con dilatación venosa, realce parietal en halo/diana, ascitis y eventualmente neumatosis intestinal.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 70.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "mvt_ddimer_quantitative",
+        "mvt_serum_lactate"
+      ],
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESVS_MESENTERIC_2025",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "mvt_portal_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESVS_MESENTERIC_2025",
+        "WSES_AMI_2022"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC venosa portal: Defecto de repleción en VMS confirmado",
+          "phrases": [
+            "trombosis de vena mesenterica superior en tc",
+            "defecto de replecion en vms",
+            "trombosis venosa mesenterica confirmada en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC venosa portal: Eje esplenoportomesentérico permeable",
+          "phrases": [
+            "vena mesenterica permeable en tc",
+            "tc venosa descarta trombosis mesenterica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvt_ddimer_quantitative",
+      "name": "Dímero-D cuantitativo (ng/mL FEU — útil para apoyo en descarte precoz si baja sospecha)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Elevado en >90–95% de las trombosis venosas esplácnicas agudas; un valor <500 ng/mL reduce marcadamente la probabilidad en presentaciones de baja sospecha.",
+      "expected_findings": "Elevación significativa (>=500–2000 ng/mL FEU).",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "continuous_cutoffs",
+      "canonical_concept_id": "ddimer_age_adjusted",
+      "unit": "ng/mL",
+      "strata": [
+        {
+          "stratum_id": "lt_500",
+          "label": "<500 ng/mL (Negativo — baja probabilidad de TVM aguda)",
+          "numeric_min": 0.0,
+          "numeric_max": 500.0,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.14
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.55
+        },
+        {
+          "stratum_id": "500_to_1999",
+          "label": "500–1999 ng/mL (Elevado inespecífico)",
+          "numeric_min": 500.0,
+          "numeric_max": 2000.0,
+          "sslr": {
+            "low": 0.7,
+            "high": 1.35
+          },
+          "p_given_disease": 0.32,
+          "p_given_no_disease": 0.33
+        },
+        {
+          "stratum_id": "ge_2000",
+          "label": ">=2000 ng/mL (Muy elevado — fuerte activación trombótica)",
+          "numeric_min": 2000.0,
+          "numeric_max": 50000.0,
+          "sslr": {
+            "low": 3.5,
+            "high": 8.0
+          },
+          "p_given_disease": 0.64,
+          "p_given_no_disease": 0.12
+        }
+      ],
+      "loinc_code": "48065-7",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Acosta_SJS_MVT_2021",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "mvt_fibrinolysis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESVS_MESENTERIC_2025"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Dímero-D",
+          "unit": " ng/mL",
+          "prefix_re": "dimero\\s*-?\\s*d",
+          "min": 10,
+          "max": 50000
+        }
+      ]
+    },
+    {
+      "id": "mvt_serum_lactate",
+      "name": "Lactato sérico / arterial (marcador de isquemia transmural — JAMÁS descarta TVM temprana si normal)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Un lactato normal no descarta TVM reversible; valores >=4.0 mmol/L alertan de infarto intestinal transmural y necesidad quirúrgica inmediata.",
+      "expected_findings": "Normal en fases iniciales reversibles; >2.0–4.0 mmol/L en necrosis parietal avanzada.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "continuous_cutoffs",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "unit": "mmol/L",
+      "strata": [
+        {
+          "stratum_id": "lt_2_0",
+          "label": "<2.0 mmol/L (Normal — NO excluye TVM temprana!)",
+          "numeric_min": 0.0,
+          "numeric_max": 2.0,
+          "sslr": {
+            "low": 0.35,
+            "high": 0.65
+          },
+          "p_given_disease": 0.35,
+          "p_given_no_disease": 0.75
+        },
+        {
+          "stratum_id": "2_0_to_3_9",
+          "label": "2.0–3.9 mmol/L (Elevación moderada — sufrimiento mucoso/hipovolemia)",
+          "numeric_min": 2.0,
+          "numeric_max": 4.0,
+          "sslr": {
+            "low": 1.2,
+            "high": 2.5
+          },
+          "p_given_disease": 0.35,
+          "p_given_no_disease": 0.2
+        },
+        {
+          "stratum_id": "ge_4_0",
+          "label": ">=4.0 mmol/L (Severo — alta sospecha de infarto transmural)",
+          "numeric_min": 4.0,
+          "numeric_max": 30.0,
+          "sslr": {
+            "low": 3.5,
+            "high": 10.0
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "loinc_code": "2524-7",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESVS_MESENTERIC_2025",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "mvt_tissue_ischemia",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESVS_MESENTERIC_2025"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Lactato",
+          "unit": " mmol/L",
+          "prefix_re": "lactato",
+          "min": 0.2,
+          "max": 30
+        }
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esvs_2025_mvt_triage",
+      "name": "Estratificación Terapéutica de TVM Aguda (ESVS 2025)",
+      "source_guideline_ref": "ESVS_MESENTERIC_2025",
+      "criteria_type": "additive_score",
+      "summary": "Diferencia TVM no complicada (manejo médico con anticoagulación inmediata y vigilancia estrecha) de TVM complicada con peritonitis/infarto transmural (laparotomía inmediata + resección + anticoagulación).",
+      "items": [
+        {
+          "id": "mvt_crit_ct_thrombus",
+          "label": "Trombo en vena mesentérica superior/eje esplenoportal en TC venosa portal (+1)",
+          "group": "mvt_diagnosis",
+          "points": 1
+        },
+        {
+          "id": "mvt_crit_peritonitis",
+          "label": "Signos peritoneales, neumatosis intestinal o inestabilidad hemodinámica (+2 — alerta quirúrgica)",
+          "group": "mvt_severity",
+          "points": 2
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MVT_COMPLICATED_SURGERY",
+          "label": "TVM Complicada (>=3 pts): Laparotomía urgente + resección intestinal + HNF IV",
+          "min_score": 3,
+          "max_score": 3,
+          "clinical_action": "Anticoagulación con HNF IV, antibióticos de amplio espectro y exploración quirúrgica inmediata (estrategia de segunda mirada si viabilidad dudosa)."
+        },
+        {
+          "classification": "MVT_UNCOMPLICATED_ANTICOAG",
+          "label": "TVM No Complicada (1–2 pts): Anticoagulación sistémica STAT + monitoreo seriado",
+          "min_score": 1,
+          "max_score": 2,
+          "clinical_action": "Iniciar HNF IV o HBPM terapéutica inmediata, reposo digestivo, analgesia y evaluación abdominal seriada cada 4–6 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin anticoagulación, el trombo progresa hacia las venas rectas y arcadas mesentéricas provocando infarto venoso hemorrágico transmural, perforación intestinal, peritonitis y shock con mortalidad >50–70%.",
+    "expected_course_treated": "Con anticoagulación precoz antes de la necrosis transmural, ~80–85% se manejan sin resección quirúrgica, logrando recanalización parcial o completa en 60–80% a los 6 meses y sobrevida a 30 días de 80–90% (ESVS 2025).",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Anticoagulación terapéutica instaurada (TTPa objetivo o anti-Xa), estabilidad hemodinámica, analgesia controlada y ausencia de progresión peritoneal.",
+        "action_if_no_response": "Aparición de defensa abdominal, acidosis láctica creciente o fiebre/shock -> laparotomía de urgencia o trombectomía endovascular transhepática/transyugular en centros expertos."
+      },
+      {
+        "timeframe": "3–7 días y seguimiento a 3–6 meses",
+        "expected_markers": "Resolución del íleo, tolerancia oral progresiva, transición a anticoagulación oral (DOAC o AVK) y estudio completo de trombofilia/JAK2/neoplasia oculta.",
+        "action_if_no_response": "Isquemia segmentaria subaguda o estenosis intestinal isquémica tardía -> evaluación quirúrgica electiva; persistencia de trombosis portal -> vigilancia de hipertensión portal/várices."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "TVM aguda no complicada sin signos peritoneales (candidata a manejo conservador con anticoagulación sistémica)",
+      "TVM aguda complicada con infarto transmural/peritonitis (emergencia quirúrgica + HNF IV)",
+      "TVM asociada a cirrosis/hipertensión portal o transformación cavernomatosa crónica"
+    ],
+    "complications": [
+      {
+        "name": "Infarto intestinal venoso transmural y perforación",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Empeoramiento brusco del dolor, defensa abdominal, lactato >4 mmol/L o neumatosis parietal en TC."
+      },
+      {
+        "name": "Síndrome de intestino corto y/o hipertensión portal prehepática (várices esofágicas)",
+        "timing": "chronic",
+        "severity": "severe",
+        "clinical_clue": "Resección yeyunoileal extensa o recanalización incompleta con cavernomatosis portal."
+      }
+    ],
+    "prognosis": "Significativamente mejor que la isquemia arterial si se inicia anticoagulación precoz; la duración mínima recomendada es 3–6 meses (o indefinida en trombofilia mayor, JAK2+ o evento no provocado — ESVS 2025).",
+    "escalation_or_hospitalization_criteria": [
+      "Toda TVM aguda requiere hospitalización inmediata en sala monitorizada o UCI",
+      "Signos peritoneales, lactato en ascenso o deterioro bajo anticoagulación -> quirófano inmediato",
+      "Ausencia de respuesta con trombo extenso porto-mesentérico sin necrosis -> considerar trombólisis/trombectomía endovascular"
+    ],
+    "follow_up_and_monitoring": "Angio-TC de control a los 3–6 meses para documentar recanalización, endoscopia si existe trombosis portal asociada para tamizaje variceal y estudio hematológico completo (JAK2, SAF, HPN)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mvt_acute_anticoagulation_2025",
+      "scenario_label": "Trombosis Venosa Mesentérica Aguda — Anticoagulación Inmediata y Analgesia (ESVS 2025)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con TVM aguda confirmada por TC venosa portal",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mvt_1L_ufh_plus_fentanyl",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (Fase Aguda / Riesgo Quirúrgico): Heparina No Fraccionada IV + Fentanilo IV",
+          "selection_criteria": "De elección inicial cuando existe incertidumbre sobre necesidad de laparotomía urgente o ERC grave, por su vida media corta y reversibilidad inmediata con protamina (ESVS 2025).",
+          "non_pharmacological_measures": [
+            "Reposo digestivo absoluto (NPO), descompresión nasogástrica si íleo y reposición agresiva con cristaloides balanceados",
+            "Evaluación abdominal seriada por cirugía cada 4–6 horas",
+            "Laparotomía exploradora inmediata si aparecen signos peritoneales o necrosis transmural"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESVS_MESENTERIC_2025",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Anticoagulación sistémica inmediata (HNF IV o HBPM) como primera línea en TVM aguda para detener propagación del trombo y evitar resección."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Heparina No Fraccionada IV",
+              "inn_en": "heparin",
+              "drug_class": "Anticoagulante parenteral (heparina no fraccionada)",
+              "rxcui": "5224",
+              "atc": [
+                "B01AB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "80 UI/kg IV en bolo",
+                "maintenance_dose": "18 UI/kg/h en infusión IV continua ajustada a TTPa 1.5–2.5x control (o anti-Xa 0.3–0.7 UI/mL)",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Fase aguda hospitalaria hasta descartar cirugía y pasar a HBPM/DOAC"
+                },
+                "adjustments": {
+                  "renal": "Segura en ERC avanzada y hemodiálisis (aclaramiento reticuloendotelial).",
+                  "hepatic": "Monitorizar con anti-Xa en cirrosis si TTPa basal prolongado.",
+                  "elderly_frail": "Vigilar sangrado y recuento plaquetario (descartar TIH cada 48–72 h).",
+                  "pregnancy_lactation": "No cruza la placenta; segura en gestación."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TTPa o anti-Xa cada 6 h hasta rango estable",
+                  "Hemoglobina y plaquetas seriadas",
+                  "Examen abdominal cada 4–6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 250.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "acute_mesenteric_venous_thrombosis_ufh",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Fentanilo IV (analgesia visceral segura)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide sintético IV de acción rápida",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "25–50 µg IV en bolo lento",
+                "maintenance_dose": "25–50 µg IV c/1–2 h según dolor (evitando AINEs)",
+                "route": "iv",
+                "frequency_label": "Titulado IV según dolor",
+                "dosing_interval_days": 0.08,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Fase aguda dolorosa en urgencias/sala"
+                },
+                "adjustments": {
+                  "renal": "Seguro en IRA/ERC (sin metabolitos activos renales).",
+                  "hepatic": "Reducir dosis en cirrosis Child-Pugh B/C por riesgo de encefalopatía.",
+                  "elderly_frail": "Iniciar 12.5–25 µg IV monitorizando FR y sedación.",
+                  "pregnancy_lactation": "Dosis mínima efectiva bajo monitoreo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "EVA de dolor",
+                  "Frecuencia respiratoria y sensorio"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.3,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "mvt_acute_visceral_pain",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mvt_2L_lmwh_or_apixaban_transition",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Transición (TVM Estable sin Cirugía): Enoxaparina SC o Apixabán VO (ESVS 2025)",
+          "selection_criteria": "En pacientes estables sin necrosis ni cirugía inminente, iniciar HBPM SC y transicionar a Apixabán VO una vez recuperada la absorción intestinal y descartada cirrosis Child C o SAF triple positivo.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESVS_MESENTERIC_2025",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "B",
+              "section_or_note": "HBPM terapéutica o transición a DOAC (apixabán) en pacientes estables con función renal conservada y sin síndrome antifosfolipídico de alto riesgo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Enoxaparina SC",
+              "inn_en": "enoxaparin",
+              "drug_class": "Heparina de bajo peso molecular (HBPM)",
+              "rxcui": "67108",
+              "atc": [
+                "B01AB05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1 mg/kg SC cada 12 horas",
+                "route": "sc",
+                "frequency_label": "Cada 12 h SC",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Fase subaguda hospitalaria o terapia puente a anticoagulación oral"
+                },
+                "adjustments": {
+                  "renal": "Si TFG 15–29 mL/min reducir a 1 mg/kg c/24 h; si <15 preferir HNF IV.",
+                  "hepatic": "Precaución si plaquetas <50.000/µL.",
+                  "elderly_frail": "Evaluar función renal y riesgo hemorrágico.",
+                  "pregnancy_lactation": "De elección en TVM gestacional."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG/creatinina",
+                  "Plaquetas y hemoglobina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 140.0,
+                  "route": "sc",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mvt_lmwh_anticoagulation",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Apixabán VO (transición oral tras fase aguda)",
+              "inn_en": "apixaban",
+              "drug_class": "Anticoagulante oral directo inhibidor del Factor Xa",
+              "rxcui": "1364430",
+              "atc": [
+                "B01AF02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "10 mg VO c/12 h los primeros 7 días (si se inicia sin HBPM previa)",
+                "maintenance_dose": "5 mg VO cada 12 horas durante >=3–6 meses (o indefinido según trombofilia)",
+                "route": "oral",
+                "frequency_label": "Cada 12 h VO",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 180,
+                  "label": "3–6 meses mínimo (indefinido en trombofilia mayor o evento no provocado)"
+                },
+                "adjustments": {
+                  "renal": "Evitar si TFG <15 mL/min.",
+                  "hepatic": "Contraindicado en cirrosis Child-Pugh C; precaución en Child-Pugh B.",
+                  "elderly_frail": "Vigilar sangrado GI y función renal.",
+                  "pregnancy_lactation": "Contraindicado en embarazo y lactancia (usar HBPM)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Función renal y hepática",
+                  "Signos de sangrado GI",
+                  "Interacciones CYP3A4/P-gp"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "apixaban",
+                "medication_order_template": {
+                  "daily_dose_mg": 10.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mvt_oral_anticoagulation_maintenance",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.09
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MVT_NSAID_BLEED_ISCHEMIA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "BLEED_GI"
+      ],
+      "message": "CONTRAINDICADO en Trombosis Venosa Mesentérica (ESVS 2025): los AINEs (ibuprofeno, ketorolaco) empeoran la lesión mucosa isquémica intestinal, precipitan IRA y multiplican el riesgo de hemorragia digestiva grave bajo anticoagulación sistémica.",
+      "guideline_ref": "ESVS_MESENTERIC_2025"
+    },
+    {
+      "id": "DXGR_MVT_STRONG_3A4_INDUCER_DOAC",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND",
+        "CYP3A4_STRONG_INDUCER"
+      ],
+      "message": "CONTRAINDICACIÓN PK MAYOR: inductores potentes CYP3A4/P-gp (rifampicina, fenitoína) desploman los niveles de apixabán causando retrombosis mesentérica e infarto intestinal letal.",
+      "guideline_ref": "ESVS_MESENTERIC_2025"
+    },
+    {
+      "id": "DXGR_MVT_ESTROGEN_PROTHROMBOTIC",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "G03AA",
+        "G03C"
+      ],
+      "trigger_rx_tags": [
+        "ESTROGEN_PROTHROMBOTIC",
+        "VTE_RISK"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA: suspender inmediatamente anticonceptivos combinados o terapia estrogénica sistémica por estado protrombótico severo en trombosis venosa esplácnica.",
+      "guideline_ref": "ESVS_MESENTERIC_2025"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESVS_MESENTERIC_2025"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_AMI_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "40513642",
+      "note": "Koelemay MJ et al. ESVS 2025 Mesenteric and Renal Arteries and Veins Guidelines"
+    },
+    {
+      "type": "PMID",
+      "id": "38996577",
+      "note": "Elkrief L et al. Lancet Gastroenterol Hepatol 2024 Portal vein thrombosis"
+    },
+    {
+      "type": "PMID",
+      "id": "33118463",
+      "note": "Acosta S et al. Scand J Surg 2021 Management of Acute Mesenteric Venous Thrombosis"
+    },
+    {
+      "type": "ICD11",
+      "id": "BD71.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_gastro_cirugia",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ],
+    "clinical_payload_sha256": "d3cead1fc0f4b6d5"
+  }
+}

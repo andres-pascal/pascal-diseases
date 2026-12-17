@@ -1,0 +1,904 @@
+{
+  "id": "vasoplegic_distributive_shock",
+  "name_es": "Shock Vasopléjico Refractario Post-Cardiotomía / No Séptico",
+  "name_en": "Refractory Post-Cardiotomy / Non-Septic Vasoplegic Distributive Shock",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "BE11",
+      "title_es": "Trastornos funcionales circulatorios tras cirugía cardíaca (shock vasopléjico refractario / distributivo no séptico)",
+      "title_en": "Functional circulatory disturbances following cardiac surgery (refractory vasoplegic distributive shock)",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/187250929"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I97.190",
+        "R57.8"
+      ],
+      "snomed_ct": [
+        "428794004",
+        "27942005"
+      ],
+      "mondo": [
+        "MONDO:0005068"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D012769"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Síndrome vasopléjico post-circulación extracorpórea (CEC)",
+      "Shock vasopléjico post-cardiotomía",
+      "Shock distributivo no séptico refractario a catecolaminas",
+      "Vasoplejía refractaria en UCI cardiovascular"
+    ],
+    "synonyms_en": [
+      "Post-cardiotomy vasoplegic syndrome",
+      "Vasoplegic shock",
+      "Non-septic distributive shock"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Medicina Intensiva",
+      "Cirugía Cardiovascular",
+      "Anestesiología Cardiovascular"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome distributivo de vasodilatación sistémica extrema e hiporreactividad a catecolaminas (incidencia 5–25% tras cirugía cardíaca con circulación extracorpórea [CEC], trasplante cardíaco, LVAD, síndrome posparo o anafilaxia/intoxicación vasodilatadora), caracterizado hemodinámicamente por PAM <65 mmHg persistente pese a vasopresores, resistencia vascular sistémica (RVS) muy baja (<800 dyn·s/cm⁵ o IRVS <1600) e índice cardíaco normal o elevado (>=2.2 L/min/m²) una vez excluidos taponamiento cardíaco, sangrado quirúrgico, falla ventricular y sepsis (Algoritmo ATS 2026 / Consenso JCVA 2021). El manejo multimodal temprano evita la toxicidad por megadosis de catecolaminas: Noradrenalina 1.ª línea + Vasopresina temprana (ahorro catecolaminérgico) + Hidrocortisona IV + rescate no catecolaminérgico (Azul de Metileno IV, Hidroxocobalamina o Angiotensina II), CON VERIFICACIÓN OBLIGATORIA DE FÁRMACOS SEROTONINÉRGICOS ANTES DEL AZUL DE METILENO (inhibidor potente de MAO-A).",
+    "fisiopatologia_esencial": "La exposición de la sangre al circuito extracorpóreo, el trauma quirúrgico y la isquemia-reperfusión disparan citocinas inflamatorias (IL-1, IL-6, TNF-α), activación masiva de óxido nítrico sintasa inducible (iNOS -> GMPc), apertura de canales de potasio dependientes de ATP (K-ATP) en el músculo liso arteriolar y depleción rápida de reservas neurohipofisarias de vasopresina.",
+    "epidemiologia_clave": "Afecta hasta 20–25% de pacientes operados con CEC prolongada (>120 min), fracción de eyección previa baja, endocarditis activa o exposición preoperatoria a IECA/ARA-II/ARNI; cuando es refractario a catecolaminas la mortalidad alcanza 25–50%.",
+    "factores_de_riesgo": [
+      "Circulación extracorpórea prolongada, reoperación, cirugía de endocarditis/aorta o implante de LVAD/trasplante",
+      "Exposición preoperatoria reciente a IECA, ARA-II, sacubitrilo/valsartán (ARNI) o calcioantagonistas",
+      "Fracción de eyección preoperatoria <35–40%, hipotermia profunda o transfusiones masivas"
+    ],
+    "contextos_atencion": [
+      "icu",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE SEGURIDAD FARMACOLÓGICA CRÍTICA (ATS 2026 / FDA): el AZUL DE METILENO es un inhibidor potente reversible de MAO-A — JAMÁS administrarlo en pacientes que reciben ISRS (paroxetina/sertralina), IRSN (venlafaxina/duloxetina), linezolid o fentanilo a altas dosis por riesgo de SÍNDROME SEROTONINÉRGICO LETAL; usar Hidroxocobalamina 5 g IV o Angiotensina II como alternativa segura!",
+      "NO escalar noradrenalina en monoterapia por encima de 0.3–0.5 µg/kg/min sin añadir un segundo mecanismo (vasopresina + hidrocortisona): el exceso catecolaminérgico causa isquemia mesentérica, arritmias e inmunosupresión.",
+      "Antes de diagnosticar vasoplejía pura post-cardiotomía, descartar SIEMPRE con ETT/ETE en cabecera taponamiento cardíaco, obstrucción dinámica del TSVI (SAM) y sangrado mediastínico activo."
+    ],
+    "trampas_diagnosticas": [
+      "Etiquetar una hipotensión post-cardiotomía como 'vasoplejía' sin confirmar índice cardíaco normal/alto ni descartar taponamiento o falla del VD por ETT/ETE.",
+      "Administrar azul de metileno en un paciente de cirugía cardíaca que tomaba venlafaxina o paroxetina ambulatoria -> coma hiperpirético, clonus y rigidez fatal por síndrome serotoninérgico.",
+      "Infundir azul de metileno en paciente con deficiencia de G6PD (hemólisis severa) o hipertensión pulmonar grave (puede elevar RVP)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Shock Séptico (Shock Distributivo Infeccioso)",
+        "distinguishing_clue": "Foco infeccioso activo, fiebre/escalofríos tardíos y hemocultivos positivos; ante duda razonable tomar hemocultivos y cubrir empíricamente mientras se maneja la vasoplejía."
+      },
+      {
+        "disease_id": "cardiogenic_shock",
+        "icd11_code": "MG40.0",
+        "name_es": "Shock Cardiogénico Post-Cardiotomía (Bajo Gasto)",
+        "distinguishing_clue": "Índice cardíaco bajo (<2.2 L/min/m²), SvO2 <60%, RVS alta (>1200) y disfunción sistólica severa en ETT."
+      },
+      {
+        "disease_id": "acute_pericarditis_tamponade",
+        "icd11_code": "BB20",
+        "name_es": "Taponamiento Cardíaco Post-Quirúrgico (Coágulo Pericárdico)",
+        "distinguishing_clue": "Igualación de presiones de llenado, caída brusca de drenaje torácico y compresión de cavidades en ETE -> reexploración quirúrgica STAT."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "vaso_refractory_hypotension_high_vasopressor",
+      "name": "Hipotensión persistente (PAM <65 mmHg) con requerimiento rápidamente creciente de noradrenalina (>=0.2–0.5 µg/kg/min)",
+      "kind": "sign",
+      "frequency": "pathognomonic",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "independence_group": "vaso_refractory_tone",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ATS_VASOPLEGIC_SHOCK_2026",
+      "narrative_phrases_es": [
+        "hipotension refractaria a noradrenalina post cirugia cardiaca",
+        "shock vasoplejico post cec",
+        "pam menor a 65 con altas dosis de vasopresores"
+      ],
+      "clinical_pearl": "La escalada precoz a vasopresina a partir de noradrenalina >=0.2–0.25 µg/kg/min limita la toxicidad catecolaminérgica (ATS 2026)."
+    },
+    {
+      "id": "vaso_warm_periphery_wide_pulse_pressure",
+      "name": "Extremidades calientes, llenado capilar rápido o presión de pulso amplia con PAD muy baja (<45–50 mmHg)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031273",
+      "snomed_ct": "428794004",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "vaso_distributive_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "extremidades calientes con pad muy baja",
+        "shock caliente post cardiotomia"
+      ],
+      "clinical_pearl": "Contrasta con las extremidades frías, moteadas y presión de pulso estrecha del shock cardiogénico puro."
+    },
+    {
+      "id": "vaso_recent_cpb_or_raas_exposure",
+      "name": "Postoperatorio inmediato (<24 h) de cirugía cardíaca con CEC prolongada, LVAD/trasplante o uso preoperatorio de IECA/ARA-II/ARNI",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001626",
+      "snomed_ct": "428794004",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "vaso_precipitant_context",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "postoperatorio inmediato de circulacion extracorporea",
+        "uso previo de ieca o sacubitril en cirugia cardiaca"
+      ],
+      "clinical_pearl": "Suspender IECA/ARA-II/ARNI 24–48 h antes de cirugía cardíaca electiva reduce significativamente la incidencia de vasoplejía."
+    },
+    {
+      "id": "vaso_oliguria_acidosis_organ_hypoperfusion",
+      "name": "Oliguria (<0.5 mL/kg/h) o acidosis metabólica progresiva por hipoperfusión orgánica secundaria a PAM baja sostenida",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_oliguria_anuria",
+      "hpo_id": "HP:0001942",
+      "snomed_ct": "59455009",
+      "lr_pos": {
+        "low": 1.9,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "vaso_end_organ",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "oliguria con acidosis en shock vasoplejico",
+        "hipoperfusion renal post cec"
+      ],
+      "clinical_pearl": "Restaurar el tono arteriolar con vasopresores multimodales protege la perfusión renal y cerebral."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.8,
+    "is_time_critical_empiric": true,
+    "rationale": "La hipoperfusión prolongada y la sobredosis de catecolaminas multiplican la mortalidad en UCI: confirmar perfil hemodinámico (RVS baja + IC preservado) y activar terapia vasopresora multimodal precoz."
+  },
+  "pretest_priors_by_setting": {
+    "icu": {
+      "low": 0.1,
+      "high": 0.25
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "icu": 95.0,
+      "emergency": 90.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 28.0,
+    "delay_rate_per_hour_by_setting": {
+      "icu": 2.4,
+      "emergency": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 7.5,
+    "acute_instability_red_flag_ids": [
+      "vaso_refractory_hypotension_high_vasopressor",
+      "vaso_oliguria_acidosis_organ_hypoperfusion"
+    ],
+    "l_anchor_full_clu": 16.0,
+    "l_anchor_emp_clu": 7.0,
+    "default_tx_harm_full_clu": 5.5,
+    "default_tx_harm_emp_clu": 2.5,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "vaso_stat_echo_ruleout_tamponade_multimodal_pressors",
+      "name": "Protocolo STAT Shock Vasopléjico (ATS 2026 / JCVA 2021): ETT/ETE STAT (descartar taponamiento/falla VI-VD/SAM) + Noradrenalina + Vasopresina temprana + Hidrocortisona IV + Verificar ISRS/IRSN antes de Azul de Metileno",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "vaso_refractory_hypotension_high_vasopressor",
+        "vaso_oliguria_acidosis_organ_hypoperfusion"
+      ],
+      "reason_es": "Excluir causas mecánicas corregibles en quirófano (taponamiento/hemorragia) e instaurar vasopresores multimodales ahorradores de catecolaminas sin riesgo de síndrome serotoninérgico.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "gfr_ml_min",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hemodynamic_profile_svr_ci_vasoplegia",
+      "name": "Monitorización hemodinámica (Swan-Ganz / contorno de pulso + ETT/ETE): RVS <800 dyn·s/cm⁵ (IRVS <1600) con Índice Cardíaco >=2.2 L/min/m² sin taponamiento (Criterio Definitorio ATS 2026)",
+      "category": "hemodynamic",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma el fenotipo hemodinámico distributivo puro (RVS muy baja + gasto cardíaco preservado/hiperdinámico + ausencia de taponamiento o falla contráctil severa).",
+      "expected_findings": "PAM <65 mmHg, RVS <800 dyn·s/cm⁵, IC >=2.2 L/min/m², VI hiperdinámico sin derrame compresivo ni hipovolemia marcada en ETT/ETE.",
+      "lr_pos": {
+        "low": 28.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ATS_VASOPLEGIC_SHOCK_2026",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "vaso_hemodynamic_confirmation",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATS_VASOPLEGIC_SHOCK_2026",
+        "JCVA_VASOPRESSOR_CARDIAC_SURG_2021"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "Hemodinamia/ETE: Vasoplejía confirmada (RVS <800, IC >=2.2, sin taponamiento ni falla de bomba)",
+          "phrases": [
+            "rvs menor a 800 con indice cardiaco normal",
+            "perfil distributivo vasoplejico confirmado sin taponamiento",
+            "vi hiperdinamico con vasoplejia en ete"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "Hemodinamia/ETE: Bajo gasto cardíaco (IC <2.0) o taponamiento (descarta vasoplejía aislada)",
+          "phrases": [
+            "indice cardiaco bajo con rvs alta",
+            "ete muestra taponamiento cardiaco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serum_lactate_vasoplegia",
+      "name": "Lactato arterial seriado (mmol/L — severidad de disoxia tisular y respuesta a vasopresores)",
+      "category": "laboratory",
+      "role": "severity_prognostic",
+      "hypothesis_purpose": "Evalúa perfusión tisular y detecta toxicidad catecolaminérgica/isquemia visceral durante el escalamiento terapéutico.",
+      "expected_findings": "Lactato >=2.0 mmol/L señala hipoperfusión orgánica; >=5.0 mmol/L obliga a escalar rescate vasopresor multimodal.",
+      "lr_pos": {
+        "low": 1.9,
+        "high": 4.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "result_mode": "continuous_cutoffs",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "unit": "mmol/L",
+      "strata": [
+        {
+          "stratum_id": "lt_2",
+          "label": "<2.0 mmol/L (Perfusión adecuada)",
+          "sslr": {
+            "low": 0.22,
+            "high": 0.45
+          },
+          "p_given_disease": 0.2,
+          "p_given_no_disease": 0.62,
+          "numeric_min": 0.0,
+          "numeric_max": 2.0
+        },
+        {
+          "stratum_id": "2_to_4_9",
+          "label": "2.0–4.9 mmol/L (Hipoperfusión moderada)",
+          "sslr": {
+            "low": 1.15,
+            "high": 2.0
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.28,
+          "numeric_min": 2.0,
+          "numeric_max": 5.0
+        },
+        {
+          "stratum_id": "ge_5",
+          "label": ">=5.0 mmol/L (Vasoplejía refractaria severa — activar rescate)",
+          "sslr": {
+            "low": 2.8,
+            "high": 5.8
+          },
+          "p_given_disease": 0.38,
+          "p_given_no_disease": 0.1,
+          "numeric_min": 5.0,
+          "numeric_max": 30.0
+        }
+      ],
+      "loinc_code": "2524-7",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ATS_VASOPLEGIC_SHOCK_2026",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "vaso_metabolic_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATS_VASOPLEGIC_SHOCK_2026"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Lactato",
+          "unit": " mmol/L",
+          "prefix_re": "lactato(?:\\s+(?:arterial|serico))?",
+          "min": 0.3,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "id": "abg_calcium_hb_metabolic_vasoplegia",
+      "name": "Gasometría arterial con Ca2+ iónico, Hb y potasio (corregir causas reversibles de hiporreactividad vasopresora)",
+      "category": "laboratory",
+      "role": "mimic_ruleout",
+      "hypothesis_purpose": "Descarta sangrado quirúrgico oculto (caída de Hb), acidosis severa (pH <7.15 reduce afinidad de receptores alfa) e hipocalcemia iónica (<1.0 mmol/L).",
+      "expected_findings": "Hb estable (sin hemorragia activa), pH y Ca2+ iónico corregidos antes de etiquetar vasoplejía refractaria.",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.78
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.15,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "independence_group": "vaso_reversible_cofactors",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JCVA_VASOPRESSOR_CARDIAC_SURG_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ats_2026_vasoplegic_shock_criteria",
+      "name": "Criterios Diagnósticos y de Escalamiento en Shock Vasopléjico (ATS 2026 / JCVA 2021)",
+      "source_guideline_ref": "ATS_VASOPLEGIC_SHOCK_2026",
+      "criteria_type": "additive_score",
+      "summary": "Combina hipotensión dependiente de vasopresores, perfil hemodinámico de RVS baja con gasto cardíaco preservado y exclusión de taponamiento/sangrado.",
+      "items": [
+        {
+          "id": "vaso_crit_hemodynamic_profile",
+          "label": "RVS <800 dyn·s/cm⁵ (IRVS <1600) + Índice Cardíaco >=2.2 L/min/m² sin taponamiento ni sangrado activo (+2)",
+          "group": "hemodynamic",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test",
+              "id": "hemodynamic_profile_svr_ci_vasoplegia",
+              "state": "positive"
+            },
+            "false_when": {
+              "op": "test",
+              "id": "hemodynamic_profile_svr_ci_vasoplegia",
+              "state": "negative"
+            }
+          }
+        },
+        {
+          "id": "vaso_crit_refractory_norepi",
+          "label": "PAM <65 mmHg pese a noradrenalina >=0.2–0.5 µg/kg/min (o equivalente >=0.25) (+1)",
+          "group": "vasopressor_burden",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "vaso_refractory_hypotension_high_vasopressor",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "vaso_refractory_hypotension_high_vasopressor",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "VASOPLEGIA_CONFIRMED_MULTIMODAL",
+          "label": "Puntaje >=2: Shock Vasopléjico confirmado — Terapia multimodal (Noradrenalina + Vasopresina + Hidrocortisona ± Rescate)",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Iniciar vasopresina temprana + hidrocortisona; evaluar azul de metileno (SOLO si cero ISRS/IRSN/linezolid) o hidroxocobalamina/angiotensina II."
+        },
+        {
+          "classification": "VASOPLEGIA_UNCONFIRMED",
+          "label": "Puntaje 0–1: Descartar taponamiento, hemorragia o shock cardiogénico antes de terapias de rescate vasopléjico",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Completar ETT/ETE y evaluación hemodinámica."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La hipotensión distributiva sostenida y las megadosis de catecolaminas en monoterapia conducen a lesión renal aguda dialítica, isquemia mesentérica/digital, arritmias malignas y mortalidad >40–50%.",
+    "expected_course_treated": "Con reconocimiento precoz y terapia vasopresora multimodal (noradrenalina + vasopresina + hidrocortisona ± rescate inhibidor de NO/angiotensina II), el tono vascular suele recuperarse en 24–72 horas permitiendo el destete progresivo de vasopresores.",
+    "response_milestones": [
+      {
+        "timeframe": "0–2 horas",
+        "expected_markers": "Taponamiento/sangrado descartados por ETE, PAM >=65 mmHg estabilizada con noradrenalina + vasopresina y corrección de Ca2+ iónico/acidosis.",
+        "action_if_no_response": "Requerimiento de noradrenalina >0.4–0.5 µg/kg/min + vasopresina 0.03 U/min -> iniciar hidrocortisona IV y rescate con azul de metileno (previa verificación estricta de fármacos serotoninérgicos) o hidroxocobalamina/angiotensina II."
+      },
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Descenso sostenido del índice vasoactivo-inotrópico (VIS), normalización de lactato (<2 mmol/L) y recuperación de diuresis.",
+        "action_if_no_response": "Vasoplejía refractaria >48 h -> reevaluar sepsis oculta (hemocultivos/mediastinitis), insuficiencia suprarrenal o isquemia mesentérica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Vasoplejía post-CEC leve-moderada (responde a noradrenalina + vasopresina temprana)",
+      "Shock vasopléjico refractario a catecolaminas (requiere hidrocortisona y rescate no catecolaminérgico: azul de metileno / hidroxocobalamina / angiotensina II)",
+      "Vasoplejía no séptica médica (sobredosis de bloqueantes cálcicos/IECA, síndrome posparo o anafilaxia refractaria)"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome serotoninérgico fatal por azul de metileno en pacientes con ISRS/IRSN/linezolid",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipertermia, clonus espontáneo, rigidez y agitación/coma horas tras infusión de azul de metileno."
+      },
+      {
+        "name": "Lesión renal aguda severa, isquemia mesentérica y necrosis acra por sobredosis de catecolaminas",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Anuria, lactato refractario, distensión abdominal y frialdad cianótica distal."
+      }
+    ],
+    "prognosis": "Mortalidad hospitalaria 15–30% en casos moderados y hasta 50% en formas refractarias con falla multiorgánica; el ahorro temprano de catecolaminas reduce fibrilación auricular y falla renal.",
+    "escalation_or_hospitalization_criteria": [
+      "Manejo exclusivo en UCI cardiovascular con línea arterial, vía venosa central y ecocardiografía disponible 24/7"
+    ],
+    "follow_up_and_monitoring": "Destete gradual primero de agentes de rescate y catecolaminas, monitoreo de función renal y reintroducción diferida de antihipertensivos/RAAS solo al alta estable."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "vasoplegic_shock_multimodal_ats2026",
+      "scenario_label": "Shock Vasopléjico Post-Cardiotomía / No Séptico — Algoritmo Vasopresor Multimodal (ATS 2026 / JCVA 2021)",
+      "care_settings": [
+        "icu",
+        "emergency"
+      ],
+      "patient_population": "Adultos críticos con shock vasopléjico (RVS <800, IC preservado) tras cirugía cardíaca o etiología distributiva no séptica",
+      "default_horizon_days": 4,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "vaso_1L_norepinephrine_plus_vasopressin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Multimodal Temprana (ATS 2026 / JCVA 2021): Noradrenalina IV + Vasopresina IV precoz (ahorro catecolaminérgico)",
+          "selection_criteria": "Restaurar PAM >=65 mmHg combinando agonismo alfa-1 y receptores V1 desde dosis moderadas de noradrenalina (>=0.2 µg/kg/min), reduciendo arritmias e isquemia.",
+          "non_pharmacological_measures": [
+            "ETE/ETT inmediato para descartar taponamiento cardíaco, sangrado activo o falla ventricular",
+            "Corregir calcio iónico (>1.1 mmol/L), acidosis severa y normotermia",
+            "Suspender de inmediato cualquier antihipertensivo vasodilatador (IECA, ARA-II, ARNI, BCC, nitratos) y minimizar propofol"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_VASOPLEGIC_SHOCK_2026",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Noradrenalina 1.ª línea y adición temprana de vasopresina (0.01–0.04 U/min) en shock vasopléjico post-cardiotomía."
+            },
+            {
+              "guideline_id": "JCVA_VASOPRESSOR_CARDIAC_SURG_2021",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Vasopresina reduce incidencia de fibrilación auricular y lesión renal frente a escalada aislada de noradrenalina (ensayo VANCS)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Noradrenalina IV",
+              "inn_en": "norepinephrine",
+              "drug_class": "Catecolamina vasopresora alfa-1/beta-1",
+              "rxcui": "7512",
+              "atc": [
+                "C01CA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.05–0.5 µg/kg/min IV titulando a PAM >=65 mmHg",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua central",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Titular a la baja al estabilizarse RVS"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Añadir vasopresina tempranamente para evitar toxicidad coronaria/mesentérica.",
+                  "pregnancy_lactation": "Permitida en shock vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAM >=65 mmHg",
+                  "Lactato y diuresis",
+                  "Perfusión distal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "vasoplegic_shock_1L_norepinephrine",
+                  "indication_criticality": 99,
+                  "relapse_daily_hazard": 0.2
+                }
+              }
+            },
+            {
+              "drug_name_es": "Vasopresina IV (adición precoz catecolamino-ahorradora)",
+              "inn_en": "vasopressin",
+              "drug_class": "Agonista de receptores V1 vasopresor",
+              "rxcui": "11149",
+              "atc": [
+                "H01BA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.01–0.03 U/min (máx 0.04 U/min) IV continua",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua fija",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Mantener hasta destete de noradrenalina <0.1 µg/kg/min"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar sodio sérico e isquemia esplácnica/digital.",
+                  "pregnancy_lactation": "Precaución en gestantes."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAM y VIS",
+                  "Sodio sérico",
+                  "Dedos y abdomen"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "vasoplegic_shock_catecholamine_sparing",
+                  "indication_criticality": 97,
+                  "relapse_daily_hazard": 0.16
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "vaso_2L_hydrocortisone_and_methylene_blue_rescue",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Rescate Refractario (ATS 2026): Hidrocortisona IV + Azul de Metileno IV (SOLO tras descartar ISRS/IRSN/linezolid y déficit de G6PD)",
+          "selection_criteria": "En vasoplejía refractaria a noradrenalina + vasopresina: hidrocortisona restaura sensibilidad a receptores adrenérgicos y azul de metileno (o hidroxocobalamina 5 g IV / angiotensina II si hay fármacos serotoninérgicos!) inhibe la guanilato ciclasa/vía del NO.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_VASOPLEGIC_SHOCK_2026",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "B",
+              "section_or_note": "Hidrocortisona 200 mg/día IV y rescate con azul de metileno (1–2 mg/kg IV) únicamente tras verificación estricta de ausencia de fármacos serotoninérgicos; si hay exposición a ISRS/IRSN usar hidroxocobalamina o angiotensina II."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Hidrocortisona IV (dosis de estrés para sensibilización adrenérgica)",
+              "inn_en": "hydrocortisone",
+              "drug_class": "Corticosteroide sistémico IV",
+              "rxcui": "5492",
+              "atc": [
+                "H02AB09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "100 mg IV bolo",
+                "maintenance_dose": "50 mg IV cada 6 h (200 mg/día) o infusión continua 200 mg/24 h",
+                "route": "iv",
+                "frequency_label": "Cada 6 h IV o infusión continua",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 5,
+                  "label": "Mientras persista requerimiento significativo de vasopresores"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar hiperglucemia, hipernatremia y delirio.",
+                  "pregnancy_lactation": "Permitida en shock refractario."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Glucemia capilar/arterial",
+                  "Sodio y potasio séricos",
+                  "Descenso de vasopresores"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "vasoplegic_shock_steroid_sensitization",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Azul de Metileno IV (rescate inhibidor de guanilato ciclasa — CONTRAINDICADO con ISRS/IRSN/Linezolid)",
+              "inn_en": "methylene blue",
+              "drug_class": "Inhibidor de óxido nítrico / guanilato ciclasa (actividad IMAO-A)",
+              "rxcui": "6878",
+              "atc": [
+                "V03AB17"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1.5–2 mg/kg IV en 20–30 min",
+                "maintenance_dose": "Opcional 0.25–0.5 mg/kg/h por 6–12 h si respuesta parcial (máx acumulado <=4–7 mg/kg)",
+                "route": "iv",
+                "frequency_label": "Bolo lento IV ± infusión corta",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Rescate agudo (preferir hidroxocobalamina 5 g IV o angiotensina II si exposición a ISRS/IRSN/G6PD)"
+                },
+                "adjustments": {
+                  "renal": "Precaución en ERC grave (excreción renal; orina azul-verdosa esperada).",
+                  "hepatic": "Precaución en hepatopatía severa.",
+                  "elderly_frail": "Verificar conciliación completa de antidepresivos antes de administrar; interfiere transitoriamente con oximetría de pulso.",
+                  "pregnancy_lactation": "Contraindicado en embarazo salvo riesgo vital extremo sin alternativa."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos de síndrome serotoninérgico",
+                  "Metahemoglobinemia y hemólisis",
+                  "Presión arterial pulmonar (RVP)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 140.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "vasoplegic_shock_no_pathway_rescue",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_VASOPLEGIA_METHYLENE_BLUE_SEROTONERGIC",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "paroxetine",
+        "venlafaxine",
+        "linezolid",
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX16",
+        "N06AX21",
+        "J01XX08"
+      ],
+      "trigger_rx_tags": [
+        "SSRI",
+        "SNRI",
+        "SSRI_OR_SNRI",
+        "SEROTONERGIC",
+        "MAOI_REVERSIBLE"
+      ],
+      "message": "CONTRAINDICACIÓN CRÍTICA (FDA / ATS 2026): el azul de metileno posee potente inhibición MAO-A y precipita SÍNDROME SEROTONINÉRGICO LETAL combinado con ISRS/IRSN (paroxetina, venlafaxina), linezolid u opioides serotoninérgicos (fentanilo) — sustituir por Hidroxocobalamina IV o Angiotensina II!",
+      "guideline_ref": "ATS_VASOPLEGIC_SHOCK_2026"
+    },
+    {
+      "id": "DXGR_VASOPLEGIA_RAAS_VASODILATOR_CONTRA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "amlodipine"
+      ],
+      "trigger_atc_prefixes": [
+        "C09AA",
+        "C09CA",
+        "C09DX04",
+        "C08CA",
+        "C01DA"
+      ],
+      "trigger_rx_tags": [
+        "ACE_INHIBITOR",
+        "ARB",
+        "ARNI",
+        "RAAS_BLOCKER",
+        "CCB_DHP",
+        "NITRATE_VASODILATOR"
+      ],
+      "message": "CONTRAINDICACIÓN EN SHOCK VASOPLÉJICO: suspender de inmediato IECA, ARA-II, ARNI, bloqueantes cálcicos dihidropiridínicos y nitratos, ya que perpetúan la vasodilatación refractaria a catecolaminas.",
+      "guideline_ref": "JCVA_VASOPRESSOR_CARDIAC_SURG_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ATS_VASOPLEGIC_SHOCK_2026"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "JCVA_VASOPRESSOR_CARDIAC_SURG_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "SSC_SEPSIS_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "42309294",
+      "note": "Chatterjee et al. Ann Thorac Surg 2026 Management Algorithm for Vasoplegic Shock After Cardiac Surgery"
+    },
+    {
+      "type": "PMID",
+      "id": "33334651",
+      "note": "Guarracino et al. JCVA 2021 Vasopressor Therapy in Cardiac Surgery Expert Consensus"
+    },
+    {
+      "type": "PMID",
+      "id": "36362635",
+      "note": "Ltaief et al. JCM 2022 Vasoplegic Syndrome after Cardiopulmonary Bypass"
+    },
+    {
+      "type": "ICD11",
+      "id": "BE11"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_cardiology_author",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ],
+    "clinical_payload_sha256": "1dd34bf0e3b1364d"
+  }
+}

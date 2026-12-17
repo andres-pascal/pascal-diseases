@@ -1,0 +1,915 @@
+{
+  "id": "brain_abscess",
+  "name_es": "Absceso Cerebral",
+  "name_en": "Brain Abscess",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "1D03.3",
+      "title_es": "Absceso del encéfalo",
+      "title_en": "Brain abscess",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1445005579"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G06.0"
+      ],
+      "snomed_ct": [
+        "441806004"
+      ],
+      "mondo": [
+        "MONDO:0004966"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001922"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Absceso encefálico piógeno",
+      "Absceso intraparenquimatoso cerebral",
+      "Absceso cerebral otogénico / odontogénico"
+    ],
+    "synonyms_en": [
+      "Cerebral abscess",
+      "Intraparenchymal brain abscess",
+      "Pyogenic brain abscess"
+    ],
+    "specialties": [
+      "Neurología",
+      "Neurocirugía",
+      "Infectología",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección focal supurativa del parénquima cerebral que evoluciona desde cerebritis hasta una colección encapsulada con efecto de masa, edema vasogénico y riesgo letal de herniación cerebral o rotura intraventricular (ventriculitis). La Guía ESCMID 2024 establece la RM cerebral con gadolinio y secuencias DWI/ADC como estudio diagnóstico de elección, recomienda aspiración estereotáxica neuroquirúrgica precoz (idealmente en lesiones >=2.5 cm o con efecto de masa) para diagnóstico microbiológico y descompresión, e indica antibioterapia empírica IV inmediata (ceftriaxona + metronidazol en inmunocompetentes comunitarios; meropenem + vancomicina en postquirúrgicos/nosocomiales).",
+    "fisiopatologia_esencial": "Diseminación contigua desde focos parameníngeos (otitis media crónica/mastoiditis -> lóbulo temporal/cerebelo; sinusitis frontal/etmoidal -> lóbulo frontal; foco odontogénico) en ~40–50%, siembra hematógena (endocarditis, fístula AV pulmonar, cardiopatía cianótica) en ~25–35%, o inoculación directa postraumática/postneuroquirúrgica.",
+    "epidemiologia_clave": "Incidencia ~0.4–0.9 por 100.000 personas-año; la mortalidad ha descendido a ~10–15% con RM-DWI y aspiración estereotáxica, pero supera el 40–60% tras rotura intraventricular. Los microorganismos más frecuentes en inmunocompetentes son estreptococos del grupo anginosus y anaerobios orales; en postquirúrgicos predominan S. aureus y bacilos Gram negativos nosocomiales.",
+    "factores_de_riesgo": [
+      "Foco supurativo contiguo: otitis media crónica/colesteatoma, mastoiditis, sinusitis crónica o infección odontogénica",
+      "Neurocirugía reciente, derivación ventricular o traumatismo craneoencefálico penetrante",
+      "Endocarditis infecciosa, cardiopatía congénita cianótica o malformación arteriovenosa pulmonar (síndrome de Rendu-Osler-Weber)",
+      "Inmunosupresión (VIH avanzado, trasplante de órgano sólido/médula ósea, corticoides prolongados: considerar Nocardia, Toxoplasma y hongos)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "La tríada clásica (fiebre + cefalea + déficit focal) aparece en menos del 20% de los pacientes: la ausencia de fiebre (~50% son afebriles) JAMÁS descarta absceso cerebral (Brouwer NEJM 2014).",
+      "En RM cerebral, el absceso piógeno muestra realce periférico en anillo fino y RESTRICCIÓN CENTRAL en DWI con ADC bajo (contenido purulento viscoso), diferenciándolo de glioblastoma o metástasis necrótica (ADC alto).",
+      "ESCMID 2024: si el paciente está estable y la aspiración estereotáxica puede realizarse en <24 h, puede considerarse diferir brevemente el antibiótico para maximizar el rédito microbiológico; ante sepsis, deterioro neurológico o retraso >24 h, iniciar antibiótico IV STAT sin demora.",
+      "NUNCA realizar punción lumbar ante sospecha de absceso cerebral por altísimo riesgo de herniación transtentorial o amigdalina."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar absceso cerebral porque el paciente está afebril o con leucocitosis normal.",
+      "Confundir un absceso piógeno con tumor glial necrótico en TC sin realizar RM-DWI.",
+      "Indicar corticoides empíricos de rutina sin edema amenazante (reducen la penetración antibiótica y enmascaran linfoma/infección) o co-prescribir meropenem con ácido valproico (desplome de valproato y estatus epiléptico)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "cerebral_toxoplasmosis",
+        "icd11_code": "1F57.1",
+        "name_es": "Toxoplasmosis cerebral (en inmunosuprimidos/VIH)",
+        "distinguishing_clue": "Lesiones múltiples en ganglios basales/unión corticosubcortical en VIH con CD4 <100, signo de la diana excéntrica y generalmente SIN restricción central intensa en DWI."
+      },
+      {
+        "disease_id": "acute_bacterial_meningitis",
+        "icd11_code": "1D01.0",
+        "name_es": "Meningitis bacteriana aguda",
+        "distinguishing_clue": "Evolución hiperaguda (<24–48 h) con rigidez nucal marcada y fiebre alta sin lesión focal con realce en anillo (salvo complicación con empiema/absceso)."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "2A00.00",
+        "name_es": "Glioblastoma o metástasis cerebral necrótica",
+        "distinguishing_clue": "Realce en anillo irregular grueso con difusión facilitada (ADC alto en centro necrótico) y ausencia de foco infeccioso contiguo o endocarditis."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "abscess_progressive_headache",
+      "name": "Cefalea subaguda progresiva, lateralizada y refractaria a analgésicos",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_headache_general"
+      ],
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "25064002",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "mass_effect_headache",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Síntoma más frecuente (~69%); un empeoramiento súbito explosivo sugiere rotura intraventricular inminente."
+    },
+    {
+      "id": "abscess_focal_neuro_deficit",
+      "name": "Déficit neurológico focal subagudo/progresivo (hemiparesia, afasia, hemianopsia o ataxia cerebelosa)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_focal_neuro_weakness",
+      "hpo_id": "HP:0001269",
+      "snomed_ct": "50582007",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.72
+      },
+      "independence_group": "focal_parenchymal_deficit",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Presente en ~48%; los abscesos otogénicos suelen afectar lóbulo temporal (afasia/cuadrantanopsia) o cerebelo (ataxia/nistagmo)."
+    },
+    {
+      "id": "abscess_fever",
+      "name": "Fiebre (>=38.0 °C) — ausente hasta en el 50% de los casos",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.5
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.85
+      },
+      "independence_group": "systemic_infection",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Trampa crítica: el LR- es cercano a 0.75; estar afebril NUNCA excluye absceso cerebral."
+    },
+    {
+      "id": "abscess_altered_mental_status_icp",
+      "name": "Deterioro del sensorio (GCS <15), vómitos o signos de hipertensión intracraneal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "419284004",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "icp_herniation_risk",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Indica edema cerebral grave, hidrocefalia o rotura intraventricular: obliga a antibioterapia IV inmediata y evaluación neuroquirúrgica STAT."
+    },
+    {
+      "id": "abscess_new_onset_seizure",
+      "name": "Crisis convulsiva de novo (focal o tónico-clónica generalizada)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "91175000",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.72,
+        "high": 0.9
+      },
+      "independence_group": "cortical_irritation",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Ocurre en ~25%; ESCMID 2024 no recomienda anticonvulsivantes profilácticos si el paciente no ha tenido crisis."
+    },
+    {
+      "id": "abscess_predisposing_focus_or_neurosurgery",
+      "name": "Foco contiguo (otitis/mastoiditis/sinusitis/odontogénico), neurocirugía reciente, endocarditis o inmunosupresión",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002719",
+      "snomed_ct": "65363002",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "predisposing_source",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Identificar el foco orienta la microbiología empírica y el control quirúrgico del foco primario (ORL/odontológico/cardíaco)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.7,
+    "is_time_critical_empiric": true,
+    "rationale": "Alto riesgo de herniación cerebral y rotura intraventricular (>40% mortalidad): realizar neuroimagen urgente (RM-DWI), evitar punción lumbar e iniciar antibióticos IV inmediatos ante sepsis, deterioro neurológico o demora quirúrgica."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "ward": 88.0,
+      "icu": 94.0
+    },
+    "fn_catastrophic_k": 85.0,
+    "fp_catastrophic_k": 28.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.2,
+      "ward": 1.0,
+      "icu": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 4.5,
+    "acute_instability_red_flag_ids": [
+      "abscess_altered_mental_status_icp",
+      "abscess_focal_neuro_deficit",
+      "abscess_new_onset_seizure"
+    ],
+    "l_anchor_full_clu": 15.0,
+    "l_anchor_emp_clu": 5.0,
+    "default_tx_harm_full_clu": 6.0,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "abscess_stat_neuroimaging_no_lp",
+      "name": "RM cerebral con gadolinio y DWI/ADC urgente (o TC con contraste inmediata) + PROHIBIR punción lumbar + Neurocirugía STAT",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "abscess_focal_neuro_deficit",
+        "abscess_altered_mental_status_icp",
+        "abscess_new_onset_seizure"
+      ],
+      "reason_es": "Guía ESCMID 2024: confirmar lesión supurativa por RM-DWI, evitar punción lumbar por riesgo letal de herniación y activar aspiración estereotáxica + antibióticos IV.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "brain_mri_dwi_contrast",
+      "name": "RM cerebral con contraste (gadolinio) y secuencias DWI/ADC (Estándar de Oro ESCMID 2024)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar absceso piógeno (realce anular fino + restricción central intensa en DWI/ADC bajo) y diferenciarlo de tumor necrótico o toxoplasmosis.",
+      "expected_findings": "Lesión capsulada con realce en anillo liso, edema vasogénico circundante y restricción central marcada en DWI con mapa ADC hipointenso.",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "head_ct_contrast_abscess"
+      ],
+      "superior_modality_supersedes": [
+        "head_ct_contrast_abscess"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESCMID_BRAIN_ABSCESS_2024",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "cns_parenchymal_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESCMID_BRAIN_ABSCESS_2024"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "head_ct_contrast_abscess",
+      "name": "TC craneal con contraste IV urgente (tamizaje rápido cuando RM no inmediata)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detectar lesión ocupante con realce en anillo, desplazamiento de línea media, hidrocefalia o rotura intraventricular en minutos.",
+      "expected_findings": "Centro hipodenso con cápsula hipercaptante y edema digitiforme; menor especificidad que RM-DWI frente a tumores.",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESCMID_BRAIN_ABSCESS_2024",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.2,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "cns_parenchymal_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "ESCMID_BRAIN_ABSCESS_2024"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "stereotactic_aspiration_microbiology",
+      "name": "Aspiración estereotáxica neuroquirúrgica (Gram, cultivo aerobio/anaerobio y PCR 16S)",
+      "category": "microbiology",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Estándar etiológico y descompresivo (ESCMID 2024): identifica patógeno para desescalar antibioterapia prolongada (6–8 semanas).",
+      "expected_findings": "Material purulento con polimorfonucleares y aislamiento bacteriano/fúngico (añadir 16S rRNA si exposición antibiótica previa).",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESCMID_BRAIN_ABSCESS_2024",
+      "turnaround_hours": 12.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 1.2,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "microbiologic_confirmation",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESCMID_BRAIN_ABSCESS_2024"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "blood_cultures_crp_baseline_labs",
+      "name": "Hemocultivos x2 + hemograma, PCR, VIH, función renal e ionograma basal",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identificar bacteriemia/endocarditis (~28% hemocultivos positivos), descartar VIH y alimentar ajuste renal/seguridad en PASCAL-Rx.",
+      "expected_findings": "PCR elevada (~70–80%), hemocultivos positivos en siembra hematógena y TFG basal para ajuste de meropenem/vancomicina.",
+      "lr_pos": {
+        "low": 1.4,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_crp_procalcitonin",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "inflammatory_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESCMID_BRAIN_ABSCESS_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "gfr_ml_min",
+        "platelets_k",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "escmid_2024_brain_abscess_pathway",
+      "name": "Criterios Diagnósticos y de Indicación Quirúrgica ESCMID 2024 para Absceso Cerebral",
+      "source_guideline_ref": "ESCMID_BRAIN_ABSCESS_2024",
+      "criteria_type": "categorical_rules",
+      "summary": "Integra neuroimagen compatible con absceso (RM-DWI con restricción central y realce anular), microbiología y criterios de aspiración neuroquirúrgica precoz (>=2.5 cm o efecto de masa).",
+      "items": [
+        {
+          "id": "mri_ring_dwi_restriction",
+          "label": "Lesión parenquimatosa con realce en anillo y restricción central en RM-DWI/ADC",
+          "group": "imaging_core"
+        },
+        {
+          "id": "clinical_focal_or_source",
+          "label": "Síndrome clínico compatible (cefalea, déficit focal, crisis o fiebre) o foco predisponente",
+          "group": "clinical_core"
+        },
+        {
+          "id": "neurosurgical_aspiration_trigger",
+          "label": "Diámetro >=2.5 cm, efecto de masa significativo, proximidad ventricular o inmunosupresión",
+          "group": "surgery_trigger"
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BRAIN_ABSCESS_SURGICAL_URGENT",
+          "label": "Absceso Cerebral Confirmado con Indicación de Aspiración Neuroquirúrgica Precoz",
+          "group_requirements": [
+            {
+              "group": "imaging_core",
+              "min_count": 1
+            },
+            {
+              "group": "surgery_trigger",
+              "min_count": 1
+            }
+          ],
+          "clinical_action": "Aspiración estereotáxica urgente + antibioterapia IV empírica ESCMID 2024 y control de foco primario (ORL/odontológico/cardíaco)."
+        },
+        {
+          "classification": "BRAIN_ABSCESS_CONFIRMED",
+          "label": "Absceso Cerebral Confirmado (valorar aspiración diagnóstica)",
+          "group_requirements": [
+            {
+              "group": "imaging_core",
+              "min_count": 1
+            },
+            {
+              "group": "clinical_core",
+              "min_count": 1
+            }
+          ],
+          "clinical_action": "Iniciar esquema antimicrobiano IV guiado por contexto epidemiológico y monitorear respuesta clínica y por RM seriada."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Expansión rápida de la colección purulenta y del edema vasogénico con herniación transtentorial/amigdalina o rotura hacia el sistema ventricular (ventriculitis purulenta aguda), con mortalidad >80–90% sin drenaje ni antibióticos IV.",
+    "expected_course_treated": "Con aspiración estereotáxica precoz y 6–8 semanas de antibioterapia IV dirigida (ESCMID 2024), la sobrevida actual alcanza 85–90% y ~70% logra recuperación funcional buena; las secuelas más frecuentes son epilepsia residual y déficits focales leves.",
+    "response_milestones": [
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Estabilización neurológica, ausencia de progresión del edema/herniación, resultado de aspiración estereotáxica y ajuste dirigido del esquema IV.",
+        "action_if_no_response": "Repetir neuroimagen urgente para descartar reacumulación purulenta, hidrocefalia o rotura ventricular y considerar nueva aspiración/DVE."
+      },
+      {
+        "timeframe": "Semana 2–4",
+        "expected_markers": "Mejoría clínica sostenida, descenso de PCR y reducción del tamaño de la cavidad en RM de control cada 2 semanas (ESCMID 2024).",
+        "action_if_no_response": "Reevaluar cobertura anaerobia/Nocardia/hongos, adherencia, control de foco ORL/dental o necesidad de escisión quirúrgica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Cerebritis precoz/tardía (días 1–9): realce irregular sin cápsula definida",
+      "Absceso encapsulado temprano/tardío (>=10–14 días): cápsula fibrosa apta para aspiración estereotáxica",
+      "Absceso roto a ventrículo (ventriculitis purulenta): emergencia neurocrítica con DVE"
+    ],
+    "complications": [
+      {
+        "name": "Rotura intraventricular con ventriculitis purulenta e hidrocefalia aguda",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Cefalea explosiva súbita, coma rápido, rigidez nucal marcada y realce ependimario/nivel líquido-pus en TC/RM."
+      },
+      {
+        "name": "Herniación cerebral transtentorial o cerebelosa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Anisocoria, caída brusca de GCS, postura de descerebración o bradicardia hipertensiva."
+      },
+      {
+        "name": "Epilepsia estructural tardía (20–35%)",
+        "timing": "chronic",
+        "severity": "moderate",
+        "clinical_clue": "Crisis focales o generalizadas durante la evolución o tras la resolución radiológica."
+      }
+    ],
+    "prognosis": "Mortalidad ~10–15% global (peor en GCS <12 al ingreso, inmunosuprimidos, rotura intraventricular o retraso terapéutico); control de foco primario (otitis/sinusitis/dental/endocarditis) evita recidivas.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo absceso cerebral requiere hospitalización inmediata en centro con Neurocirugía 24/7",
+      "GCS <13, edema con desviación de línea media, lesión en fosa posterior o sospecha de rotura ventricular -> ingreso inmediato a neuro-UCI"
+    ],
+    "follow_up_and_monitoring": "RM cerebral de control cada 2 semanas hasta resolución clara (ESCMID 2024), vigilancia de toxicidad antibiótica (hemograma, función renal/hepática, neuropatía por metronidazol) y evaluación ORL/odontológica/ecocardiográfica del foco."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "brain_abscess_empiric_escmid_2024",
+      "scenario_label": "Absceso Cerebral Piógeno — Antibioterapia Empírica IV + Aspiración Neuroquirúrgica (ESCMID 2024)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con absceso cerebral comunitario o postneuroquirúrgico/nosocomial",
+      "default_horizon_days": 42,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "abscess_1L_community_ceftriaxone_metro",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Comunitario Inmunocompetente (ESCMID 2024): Ceftriaxona IV dosis SNC + Metronidazol IV",
+          "selection_criteria": "Esquema empírico de elección en absceso adquirido en la comunidad (otogénico, sinusal, odontogénico o criptogénico) en inmunocompetente; acoplar a aspiración estereotáxica precoz.",
+          "non_pharmacological_measures": [
+            "Aspiración estereotáxica neuroquirúrgica precoz (>=2.5 cm o efecto de masa) para diagnóstico microbiológico y descompresión",
+            "Control de foco primario (drenaje ORL/mastoidectomía, saneamiento odontológico o manejo de endocarditis)",
+            "PROHIBIR punción lumbar ante lesión ocupante intracraneal"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESCMID_BRAIN_ABSCESS_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Cefalosporina de 3.ª generación (ceftriaxona 2 g c/12 h IV) + metronidazol 500 mg c/8 h IV durante 6–8 semanas en absceso comunitario inmunocompetente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV (dosis SNC)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina de 3.ª generación IV con alta penetración en SNC",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV dosis inicial inmediata",
+                "maintenance_dose": "2 g IV cada 12 horas (4 g/día)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas IV",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 56,
+                  "label": "6–8 semanas (ajustar tras aspiración y RM)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal mayor salvo disfunción hepatorenal combinada grave.",
+                  "hepatic": "Vigilar barro biliar/colelitiasis en tratamientos prolongados.",
+                  "elderly_frail": "Bien tolerada; vigilar hemograma y diarrea por C. difficile.",
+                  "pregnancy_lactation": "Segura en embarazo (categoría compatible)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma semanal",
+                  "Función hepática y renal",
+                  "RM cada 2 semanas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 4000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "brain_abscess_community_1L",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol bactericida con excelente penetración en cavidad de absceso cerebral",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500 mg IV dosis inicial",
+                "maintenance_dose": "500 mg IV cada 8 horas (1500 mg/día)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 56,
+                  "label": "6–8 semanas (vigilar neurotoxicidad si >4 semanas)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste en insuficiencia renal leve-moderada.",
+                  "hepatic": "Reducir 50% en cirrosis Child-Pugh C por acumulación y neurotoxicidad cerebelosa.",
+                  "elderly_frail": "Vigilar neuropatía periférica y ataxia/encefalopatía por metronidazol en cursos >4 semanas.",
+                  "pregnancy_lactation": "Aceptable si beneficio supera riesgo; evitar alcohol (efecto disulfiram)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Examen neurológico (neuropatía/ataxia)",
+                  "INR si warfarina (inhibe CYP2C9)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "brain_abscess_anaerobic_coverage",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "abscess_2L_postneurosurgical_meropenem_vanco",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Postneuroquirúrgico / Nosocomial / Inmunosuprimido (ESCMID 2024): Meropenem IV dosis SNC + Vancomicina IV",
+          "selection_criteria": "Absceso post-craneotomía, trauma penetrante, derivación ventricular o nosocomial (cobertura Pseudomonas, enterobacterias BLEE, anaerobios y SARM). EVITAR si el paciente recibe Valproato.",
+          "non_pharmacological_measures": [
+            "Retirar material protésico/derivación infectada si es factible y drenar quirúrgicamente",
+            "En inmunosuprimidos considerar añadir TMP-SMX (Nocardia/Toxoplasma) y descartar infección fúngica"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESCMID_BRAIN_ABSCESS_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Low-Moderate",
+              "section_or_note": "Meropenem 2 g c/8 h IV + vancomicina IV (con TDM AUC/MIC 400–600) en absceso postneuroquirúrgico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (dosis SNC)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico IV de amplio espectro con penetración meníngea/cerebral",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2 g IV dosis inicial",
+                "maintenance_dose": "2 g IV cada 8 horas en infusión de 30–180 min (6 g/día)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 56,
+                  "label": "6–8 semanas (desescalar tras cultivo)"
+                },
+                "adjustments": {
+                  "renal": "TFG 26–50: 2 g c/12 h; TFG 10–25: 1 g c/12 h; TFG <10: 1 g c/24 h.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Ajustar estrictamente según TFG para prevenir neurotoxicidad/convulsiones.",
+                  "pregnancy_lactation": "Compatible cuando clínicamente indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG/creatinina",
+                  "Cruce obligatorio contra ácido valproico en PASCAL Concomitant"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 6000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "brain_abscess_postneurosurgical_cns",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                },
+                "interaction_watch_notes": "CONTRAINDICADO con ácido valproico (GR_CARBAPENEM_VALPROATE: caída 60–90% en <48 h)."
+              }
+            },
+            {
+              "drug_name_es": "Vancomicina IV (cobertura SARM)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-SARM IV",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV dosis de carga (máx 3 g)",
+                "maintenance_dose": "15–20 mg/kg IV cada 8–12 h guiado por TDM (AUC/MIC 400–600 o valle 15–20 µg/mL)",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas IV guiado por TDM",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "Suspender si cultivo descarta SARM/estafilococo meticilino-resistente"
+                },
+                "adjustments": {
+                  "renal": "Ajuste estricto por TFG y monitoreo de niveles séricos.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Alto riesgo de nefrotoxicidad; vigilar creatinina cada 48 h.",
+                  "pregnancy_lactation": "Usar con monitoreo estrecho de niveles."
+                },
+                "tdm_target": "AUC24/MIC 400–600 (o valle 15–20 µg/mL en infección SNC)",
+                "monitoring_parameters": [
+                  "Creatinina/TFG cada 48 h",
+                  "TDM vancomicina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "brain_abscess_mrsa_coverage",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ABSCESS_CARBAPENEM_VALPROATE",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "CONTRAINDICACIÓN CRÍTICA: Meropenem (6 g/día SNC) inhibe la enzima APEH y desploma los niveles séricos de ácido valproico un 60–90% en <48 h, desencadenando estatus epiléptico en un paciente con absceso cerebral. Rotar anticonvulsivante a levetiracetam o cambiar el carbapenémico.",
+      "guideline_ref": "ESCMID_BRAIN_ABSCESS_2024"
+    },
+    {
+      "id": "DXGR_ABSCESS_ANTICOAGULANT_SURGERY",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB",
+        "B01AE"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "VITAMIN_K_ANTAGONIST",
+        "HEPARIN_OR_LMWH"
+      ],
+      "message": "EVITAR/SUSPENDER anticoagulación terapéutica en fase aguda de absceso cerebral antes de aspiración estereotáxica: eleva el riesgo de hemorragia intralesional y complica la neurocirugía urgente.",
+      "guideline_ref": "ESCMID_BRAIN_ABSCESS_2024"
+    },
+    {
+      "id": "DXGR_ABSCESS_STEROID_ROUTINE_CAUTION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_atc_prefixes": [
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "SYSTEMIC_CORTICOSTEROID",
+        "CORTICOSTEROID"
+      ],
+      "message": "PRECAUCIÓN (ESCMID 2024): NO administrar dexametasona de rutina en absceso cerebral (disminuye penetración antibiótica y retrasa encapsulación); reservar exclusivamente para edema vasogénico grave con riesgo inminente de herniación.",
+      "guideline_ref": "ESCMID_BRAIN_ABSCESS_2024",
+      "trigger_drug_ids": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESCMID_BRAIN_ABSCESS_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "37648062",
+      "note": "Bodilsen et al. CMI 2024 — ESCMID guidelines on diagnosis and treatment of brain abscess"
+    },
+    {
+      "type": "PMID",
+      "id": "25075836",
+      "note": "Brouwer et al. NEJM 2014 — Brain abscess"
+    },
+    {
+      "type": "PMID",
+      "id": "38440882",
+      "note": "Gkrinia et al. JLO 2024 — Otogenic brain complications meta-analysis"
+    },
+    {
+      "type": "ICD11",
+      "id": "1D03.3"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "4f7a3594ee8e892e"
+  }
+}

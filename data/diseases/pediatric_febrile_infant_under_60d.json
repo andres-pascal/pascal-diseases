@@ -1,0 +1,948 @@
+{
+  "id": "pediatric_febrile_infant_under_60d",
+  "name_es": "Lactante Febril Menor de 60 Días (Riesgo Infección Bacteriana Grave)",
+  "name_en": "Febrile Infant Under 60 Days (Serious Bacterial Infection Risk)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "eligibility": {
+    "age_days_min": 0,
+    "age_days_max": 60,
+    "sex": "any",
+    "pregnancy": "excluded"
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "MG26",
+      "title_es": "Fiebre de otro origen o de origen desconocido (Lactante febril <60 días)",
+      "title_en": "Fever of other or unknown origin (Febrile young infant <60 days)",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/621712257"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R50.9",
+        "P81.9"
+      ],
+      "snomed_ct": [
+        "386661006"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D005334"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Lactante febril sin foco menor de 60 días",
+      "Fiebre sin foco en menor de 2 meses",
+      "Riesgo de infección bacteriana invasiva (IBI)"
+    ],
+    "synonyms_en": [
+      "Febrile young infant",
+      "Febrile infant under 60 days",
+      "Invasive bacterial infection risk"
+    ],
+    "specialties": [
+      "Emergentología Pediátrica",
+      "Pediatría",
+      "Infectología Pediátrica",
+      "Neonatología"
+    ],
+    "organ_systems": [
+      "Sistémico / Infeccioso",
+      "Perinatal / Neonatal"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia pediátrica de altísima prioridad: hasta un 8–12% de los lactantes <=60 días con fiebre rectal >=38.0 °C sin foco evidente padecen una Infección Bacteriana Grave (ITU ~7–9%, bacteriemia ~1.5–2%, meningitis bacteriana ~0.5%) o infección por Virus Herpes Simple (VHS), incluso cuando lucen inicialmente con buen aspecto general. La guía clínica AAP (Leazer 2023; Yaeger 2023; Nguyen 2023) estratifica estrictamente en 3 bandas etarias: 8–21 días (estudio completo incluyendo punción lumbar + antibióticos IV + ingreso OBLIGATORIO), 22–28 días y 29–60 días guiados por análisis de orina y marcadores inflamatorios (Procalcitonina >0.5 ng/mL, PCR >20 mg/L, RAN >4,000–5,200/µL o T >38.5 °C).",
+    "fisiopatologia_esencial": "La inmadurez de la inmunidad humoral (falta de anticuerpos opsonizantes frente a polisacáridos) y de la barrera hematoencefálica en los primeros 2 meses de vida facilita la rápida diseminación hematógena y meníngea por E. coli, Streptococcus agalactiae (EGB), Listeria monocytogenes, Enterococcus y S. aureus, con signos meníngeos clásicos ausentes.",
+    "epidemiologia_clave": "El riesgo de infección bacteriana invasiva (bacteriemia/meningitis) es máximo en los primeros 21 días (~4–5%) y desciende progresivamente entre los 29 y 60 días (~1%); E. coli es hoy el patógeno más frecuente en ITU y bacteriemia.",
+    "factores_de_riesgo": [
+      "Edad <=21–28 días de vida (máximo riesgo de bacteriemia, meningitis y VHS diseminado/SNC)",
+      "Prematuridad (<37 semanas), hospitalización neonatal prolongada o antibióticos perinatales",
+      "Lesiones herpéticas maternas, vesículas cutáneas, crisis convulsivas o transaminitis (riesgo de VHS neonatal)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "ESTRATIFICACIÓN AAP OBLIGATORIA: En <=21 días (y cualquier lactante con aspecto enfermo) SIEMPRE realizar orina por sonda + hemocultivo + PUNCIÓN LUMBAR + iniciar antibióticos IV + hospitalizar — los marcadores inflamatorios normales NO eximen la punción lumbar en <=21 días!",
+      "PROHIBICIÓN NEONATAL ABSOLUTA: En lactantes <=28 días JAMÁS administrar Ceftriaxona (riesgo de kernícterus y precipitación letal con calcio IV). Usar Ampicilina + Ceftazidima (o Gentamicina) IV; Ceftriaxona solo a partir del día 29!",
+      "Cuando no se dispone de Procalcitonina ni PCR (Nguyen Pediatrics 2023), la guía AAP sustituye el umbral usando Temperatura >38.5 °C y Recuento Absoluto de Neutrófilos (RAN) >5,200/µL.",
+      "Añadir ACICLOVIR IV (20 mg/kg cada 8 h) ante cualquier sospecha de VHS: vesículas, convulsiones, aspecto tóxico, pleocitosis en LCR con Gram negativo, hipotermia, trombocitopenia o elevación de AST/ALT."
+    ],
+    "trampas_diagnosticas": [
+      "Desestimar fiebre documentada en domicilio (>=38.0 °C) solo porque el lactante llega afebril a la guardia (tiene el mismo riesgo de infección bacteriana grave!).",
+      "Confiar en un hisopado viral positivo (rinovirus/VSR/gripe) para omitir urocultivo o antibióticos en un neonato <=28 días: la coinfección bacteriana (especialmente ITU) persiste.",
+      "Indicar ibuprofeno a un lactante <60 días febril -> contraindicado en <6 meses por riesgo de lesión renal aguda y enmascaramiento de sepsis."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "neonatal_sepsis",
+        "icd11_code": "KA60",
+        "name_es": "Sepsis Neonatal Tardía (0–28 días) / Meningitis Bacteriana Neonatal",
+        "distinguishing_clue": "Solapamiento directo en <=28 días: exige cobertura para EGB, E. coli y Listeria (Ampicilina + Ceftazidima/Gentamicina)."
+      },
+      {
+        "disease_id": "pediatric_uti_febrile",
+        "icd11_code": "GC08",
+        "name_es": "Infección del Tracto Urinario (ITU) Febril (IBG más frecuente en <60 días)",
+        "distinguishing_clue": "Orina por sondaje vesical (jamás bolsa colectora para cultivo!) con esterasa leucocitaria, nitritos o >5 leucocitos/campo."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1F00.2",
+        "name_es": "Infección Neonatal por Virus Herpes Simple (VHS) Diseminado o SNC",
+        "distinguishing_clue": "Pico días 5–21 de vida; pleocitosis linfocitaria con Gram negativo, AST/ALT altas, convulsiones o vesículas -> Aciclovir IV STAT."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pfi_rectal_fever_ge_38_under_60d",
+      "name": "Fiebre rectal documentada >=38.0 °C (en guardia o referida en domicilio) en lactante menor de 60 días",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "loinc_code": "8310-5",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "pfi_fever_entry",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AAP_FEBRILE_INFANT_LEAZER_2023",
+      "clinical_pearl": "Criterio de entrada al protocolo AAP incluso si al llegar a urgencias la temperatura ya descendió."
+    },
+    {
+      "id": "pfi_age_le_21d_highest_risk_band",
+      "name": "Edad neonatal <=21 días de vida (banda etaria AAP de máximo riesgo de bacteriemia/meningitis)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0003623",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "pfi_age_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Yaeger_HospPed_AAP_Febrile_2023",
+      "clinical_pearl": "En <=21 días la punción lumbar, hemocultivo, orina por sonda, antibióticos IV e ingreso son SIEMPRE obligatorios."
+    },
+    {
+      "id": "pfi_ill_appearing_lethargy_poor_perfusion",
+      "name": "Aspecto enfermo/tóxico (Triángulo de Evaluación Pediátrica alterado): letargia, irritabilidad inconsolable, quejido o mala perfusión",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001254",
+      "snomed_ct": "214264003",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.76
+      },
+      "independence_group": "pfi_ill_appearance",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AAP_FEBRILE_INFANT_LEAZER_2023",
+      "clinical_pearl": "El buen aspecto general NO descarta IBI en <60 días, pero el aspecto tóxico exige reanimación inmediata y cobertura sepsis/meningitis/VHS."
+    },
+    {
+      "id": "pfi_temp_gt_38_5_high_fever",
+      "name": "Temperatura rectal >38.5 °C (marcador de riesgo elevado AAP en 22–60 días, clave si no hay PCT)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "pfi_fever_entry",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Nguyen_Pediatrics_AAP_NoCRP_2023",
+      "clinical_pearl": "En centros sin Procalcitonina, T >38.5 °C cuenta como marcador inflamatorio anormal en la guía AAP."
+    },
+    {
+      "id": "pfi_hsv_risk_vesicles_seizure_maternal",
+      "name": "Factores de riesgo de VHS neonatal: vesículas cutáneas/mucosas, convulsiones, historia materna de herpes genital o transaminitis",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "402898002",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 12.0
+      },
+      "lr_neg": {
+        "low": 0.78,
+        "high": 0.94
+      },
+      "independence_group": "pfi_hsv_axis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AAP_FEBRILE_INFANT_LEAZER_2023",
+      "clinical_pearl": "Obliga a solicitar PCR VHS en LCR/sangre/hisopados de superficie y agregar Aciclovir IV 20 mg/kg c/8 h STAT."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "La infección bacteriana invasiva en <60 días puede progresar a shock séptico o meningitis purulenta en horas; iniciar antibióticos empíricos inmediatamente tras cultivos en <=21 d o marcadores anormales."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.06,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.12
+    },
+    "icu": {
+      "low": 0.1,
+      "high": 0.25
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "ward": 92.0,
+      "icu": 98.0
+    },
+    "fn_catastrophic_k": 89.0,
+    "fp_catastrophic_k": 17.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "ward": 2.2,
+      "icu": 4.5
+    },
+    "acute_instability_delay_rate_per_hour": 9.5,
+    "acute_instability_red_flag_ids": [
+      "pfi_age_le_21d_highest_risk_band",
+      "pfi_ill_appearing_lethargy_poor_perfusion",
+      "pfi_hsv_risk_vesicles_seizure_maternal"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.3,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "pfi_stat_aap_sepsis_workup_age_stratified",
+      "name": "Protocolo AAP Lactante Febril <60 d: Orina por sonda + Hemocultivo + Marcadores Inflamatorios (PCT/PCR/RAN) + Punción Lumbar (obligatoria <=21 d o IM anormales) -> Ampicilina + Ceftazidima IV en <1 h (<=28 d; ¡JAMÁS Ceftriaxona <=28 d!) + Aciclovir si riesgo VHS",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "pfi_rectal_fever_ge_38_under_60d",
+        "pfi_age_le_21d_highest_risk_band",
+        "pfi_ill_appearing_lethargy_poor_perfusion",
+        "pfi_hsv_risk_vesicles_seizure_maternal"
+      ],
+      "reason_es": "Guía AAP (Leazer 2023 / Yaeger 2023): el retraso antibiótico en bacteriemia o meningitis neonatal/del lactante joven dispara mortalidad y secuelas neurológicas.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "platelets_k",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pfi_inflammatory_markers_pct_crp_anc",
+      "name": "Marcadores Inflamatorios AAP: Procalcitonina (>0.5 ng/mL), PCR (>20 mg/L) y Recuento Absoluto de Neutrófilos (>4,000–5,200/µL)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "canonical_concept_id": "test_shared_crp_procalcitonin",
+      "hypothesis_purpose": "Estratificar riesgo de infección bacteriana invasiva (bacteriemia/meningitis) en lactantes de 22–60 días con buen aspecto general (AAP 2021/2023).",
+      "expected_findings": "Todos normales (PCT <=0.5, PCR <=20, RAN <=4,000) confieren muy bajo riesgo en 29–60 d; cualquier marcador elevado indica estudio completo/antibióticos.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.24
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "high_risk_im",
+      "default_negative_stratum": "all_im_normal",
+      "strata": [
+        {
+          "stratum_id": "all_im_normal",
+          "label": "Todos los marcadores AAP normales (PCT <=0.5, PCR <=20 mg/L, RAN <=4,000/µL)",
+          "sslr": {
+            "low": 0.08,
+            "high": 0.24
+          },
+          "p_given_disease": 0.11,
+          "p_given_no_disease": 0.72
+        },
+        {
+          "stratum_id": "single_borderline_im",
+          "label": "Elevación leve aislada de PCR (20–40 mg/L) o RAN (4,000–5,200/µL) sin PCT",
+          "sslr": {
+            "low": 1.1,
+            "high": 2.4
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.19
+        },
+        {
+          "stratum_id": "high_risk_im",
+          "label": "Marcadores inflamatorios francamente anormales (PCT >0.5–1.7 ng/mL, PCR >40 mg/L o RAN >5,200/µL)",
+          "sslr": {
+            "low": 4.5,
+            "high": 10.5
+          },
+          "p_given_disease": 0.59,
+          "p_given_no_disease": 0.09
+        }
+      ],
+      "loinc_code": "33959-8",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Yaeger_HospPed_AAP_Febrile_2023",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pfi_inflamm_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_FEBRILE_INFANT_LEAZER_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "pfi_urinalysis_catheterized",
+      "name": "Análisis de orina y urocultivo obtenidos por sondaje vesical (esterasa leucocitaria, nitritos o >5 leucocitos/campo)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "canonical_concept_id": "test_shared_urinalysis_sediment",
+      "hypothesis_purpose": "Identificar ITU febril (causa del ~75–85% de las IBG en <60 días); jamás usar bolsa adherida para urocultivo por alta tasa de falsos positivos.",
+      "expected_findings": "Esterasa leucocitaria positiva, nitritos o piuria >5 leucocitos/campo indican alta probabilidad de ITU.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "result_mode": "binary",
+      "loinc_code": "24356-8",
+      "evidence_grade": "A",
+      "evidence_origin": "cohort_study_dta",
+      "source_ref": "Yaeger_HospPed_AAP_Febrile_2023",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pfi_urine",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_FEBRILE_INFANT_LEAZER_2023"
+      ]
+    },
+    {
+      "id": "pfi_blood_csf_cultures_lp",
+      "name": "Hemocultivo + Punción Lumbar (citoquímico/Gram/cultivo LCR y PCR VHS si riesgo) + Urocultivo (Estándar de Oro IBI)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar o descartar definitivamente bacteriemia, meningitis bacteriana o ITU invasiva y permitir suspender antibióticos de forma segura a las 24–36 horas si son negativos.",
+      "expected_findings": "Aislamiento de E. coli, S. agalactiae (EGB), Enterococcus o Listeria en sangre/LCR/orina o pleocitosis en LCR.",
+      "lr_pos": {
+        "low": 28.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.1
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AAP_FEBRILE_INFANT_LEAZER_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.35,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pfi_gold_cultures",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_FEBRILE_INFANT_LEAZER_2023",
+        "AAP_EOS_NEONATAL_SEPSIS_2018"
+      ]
+    },
+    {
+      "id": "pfi_glucose_electrolytes_liver_panel",
+      "name": "Glucemia capilar STAT, ionograma y hepatograma (AST/ALT — tamizaje de VHS diseminado)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar hipoglucemia/hiponatremia por SIADH meníngeo y transaminitis sugerente de infección diseminada por Virus Herpes Simple.",
+      "expected_findings": "AST/ALT elevadas orientan a VHS neonatal; hipoglucemia exige corrección inmediata con dextrosa IV.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AAP_FEBRILE_INFANT_LEAZER_2023",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pfi_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AAP_FEBRILE_INFANT_LEAZER_2023"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "aap_2021_2023_febrile_infant_pathway",
+      "name": "Algoritmo Estratificado por Edad AAP para Lactante Febril <60 Días (Leazer 2023)",
+      "source_guideline_ref": "AAP_FEBRILE_INFANT_LEAZER_2023",
+      "criteria_type": "additive_score",
+      "summary": "Integra banda etaria (<=21 d alto riesgo absoluto), aspecto clínico, marcadores inflamatorios (PCT/PCR/RAN) y cultivos confirmatorios.",
+      "items": [
+        {
+          "id": "pfi_c_age_or_im",
+          "label": "Lactante <=21 días O aspecto enfermo O marcadores inflamatorios AAP anormales (+2 pts)",
+          "group": "pfi",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "pfi_age_le_21d_highest_risk_band",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "pfi_ill_appearing_lethargy_poor_perfusion",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "pfi_inflammatory_markers_pct_crp_anc",
+                  "values": [
+                    "high_risk_im",
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pfi_c_culture",
+          "label": "Hemocultivo, LCR o urocultivo por sonda positivo confirmatorio de IBI/ITU (+3 pts)",
+          "group": "pfi",
+          "points": 3,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "pfi_blood_csf_cultures_lp",
+              "values": [
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "pfi_blood_csf_cultures_lp",
+              "values": [
+                "negative"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PFI_IBI_CONFIRMED_TREAT",
+          "label": "Infección Bacteriana Invasiva / Grave Confirmada (>=4 pts) — Terapia Dirigida Hospitalaria",
+          "min_score": 4,
+          "max_score": 5,
+          "clinical_action": "Ajustar esquema IV al antibiograma (10–14 d bacteriemia/ITU complicada; 14–21 d meningitis)."
+        },
+        {
+          "classification": "PFI_HIGH_RISK_EMPIRIC_IV",
+          "label": "Alto Riesgo de IBI (2–3 pts) — Cultivos + Punción Lumbar + Antibióticos IV Empíricos STAT",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Hospitalizar, iniciar Ampicilina + Ceftazidima (<=28 d) o Ceftriaxona (>=29 d) y reevaluar a 24–36 h."
+        },
+        {
+          "classification": "PFI_LOW_RISK_OBSERVATION",
+          "label": "Bajo Riesgo (0–1 pt — SOLO en 29–60 días con buen aspecto, orina y marcadores normales)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Observación domiciliaria solo si seguimiento médico asegurado a las 24 horas y padres fiables."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Bacteriemia oculta o meningitis bacteriana progresan rápidamente a shock séptico, hipertensión intracraneal, convulsiones refractarias, hidrocefalia, sordera neurosensorial o muerte en 12–48 horas.",
+    "expected_course_treated": "Con antibioticoterapia IV precoz, >96–98% de los lactantes evolucionan favorablemente; los cultivos negativos a las 24–36 h permiten suspender antibióticos y dar alta segura (stewardship AAP).",
+    "response_milestones": [
+      {
+        "timeframe": "24–36 horas (Pausa de Stewardship AAP)",
+        "expected_markers": "Revisión de hemocultivos, urocultivo y cultivo LCR (>90% de patógenos reales positivizan en <=24–36 h) + estabilidad clínica afebril.",
+        "action_if_no_response": "Si cultivos negativos y buena evolución -> suspender antibióticos empíricos; si fiebre persiste o cultivo positivo -> dirigir esquema y descartar foco osteoarticular/SNC/VHS."
+      },
+      {
+        "timeframe": "Fin de tratamiento y seguimiento",
+        "expected_markers": "Resolución infecciosa completa; en ITU febril <60 d realizar ecografía renal y de vías urinarias para descartar uropatía malformativa.",
+        "action_if_no_response": "En meningitis confirmada: potenciales evocados auditivos y seguimiento del neurodesarrollo."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Banda 8–21 días (riesgo máximo — PL + antibióticos IV + ingreso siempre)",
+      "Banda 22–28 días (guiada por PCT/PCR/RAN y orina; sin Ceftriaxona)",
+      "Banda 29–60 días (estratificación AAP permite evitar PL/ingreso innecesarios si todos los marcadores son normales)"
+    ],
+    "complications": [
+      {
+        "name": "Meningitis bacteriana / encefalitis por VHS con secuelas neurológicas permanentes",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Fontanela abombada, convulsiones, apnea, irritabilidad paradójica o letargia progresiva."
+      },
+      {
+        "name": "Shock séptico fulminante por Gram-negativos (E. coli) o EGB",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Piel moteada, llenado capilar >3 s, taquicardia extrema, hipotermia o acidosis láctica."
+      }
+    ],
+    "prognosis": "Excelente con adhesión al algoritmo estratificado por edad de la AAP; la gran mayoría de los episodios resultan finalmente virales autolimitados, pero la vigilancia estrecha salva vidas en el 8–12% bacteriano.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo lactante febril <=21 días -> hospitalización obligatoria",
+      "Lactantes 22–60 días con aspecto enfermo, marcadores inflamatorios anormales, LCR alterado, hipoxemia o sin seguimiento confiable en 24 h -> hospitalización",
+      "Shock séptico, apnea o estatus convulsivo -> UCI Pediátrica / Neonatal"
+    ],
+    "follow_up_and_monitoring": "Reevaluación obligatoria a las 24 h si manejo ambulatorio en 29–60 d; revisión de cultivos a las 24–36 h para desescalada o suspensión antibiótica oportuna."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pfi_aap_empiric_ibi_coverage",
+      "scenario_label": "Esquema Empírico Estratificado por Edad en Lactante Febril <60 Días (AAP Leazer 2023)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Lactantes febriles de 0 a 60 días de vida con indicación de antibioticoterapia empírica",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "pfi_1L_neonate_le28d_ampicillin_ceftazidime",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (<=28 días de vida — SIN Ceftriaxona!): Ampicilina IV + Ceftazidima IV (o Gentamicina IV)",
+          "selection_criteria": "Esquema AAP estándar en 8–28 días: cubre EGB, Listeria, Enterococcus y Gram-negativos (E. coli) evitando absolutamente Ceftriaxona por riesgo de kernícterus y precipitación con calcio.",
+          "non_pharmacological_measures": [
+            "Obtener hemocultivo, orina por sondaje vesical y LCR antes de la 1.ª dosis sin demorar >60 min si paciente inestable",
+            "Añadir Aciclovir IV 20 mg/kg cada 8 h si factores de riesgo de VHS neonatal (vesículas, convulsiones, transaminitis, LCR pleocítico con Gram negativo)",
+            "Reevaluar obligatoriamente a las 24–36 horas: suspender antibióticos si todos los cultivos son negativos y el lactante está clínicamente sano"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAP_FEBRILE_INFANT_LEAZER_2023",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "En <=28 días usar Ampicilina + Ceftazidima (o Gentamicina si sin sospecha de meningitis); prohibida Ceftriaxona <=28 d."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ampicilina IV",
+              "inn_en": "ampicillin",
+              "drug_class": "Aminopenicilina (cubre EGB, Listeria y Enterococcus)",
+              "rxcui": "733",
+              "atc": [
+                "J01CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "50–75 mg/kg/dosis IV cada 6–8 h (dosis meníngea 300 mg/kg/día dividido c/6 h en >7 días)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas IV según edad postnatal",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 14,
+                  "label": "Suspender a 24–36 h si cultivos negativos; 10–14 d si bacteriemia/meningitis"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si disfunción renal.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Indispensable en <=28 días para cobertura de Listeria monocytogenes y EGB.",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cultivos 24–36 h",
+                  "Signos vitales y estado neurológico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 2,
+                  "loading_dose_given": false,
+                  "indication": "febrile_infant_under_28d_gbs_listeria_coverage",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J01CA01 -> BETA_LACTAM_HYDROPHILIC, PENICILLIN)."
+              }
+            },
+            {
+              "drug_name_es": "Ceftazidima IV (cefalosporina segura en <=28 días)",
+              "inn_en": "ceftazidime",
+              "drug_class": "Cefalosporina de 3.ª generación sin desplazamiento de bilirrubina",
+              "rxcui": "2180",
+              "atc": [
+                "J01DD02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "50 mg/kg/dosis IV cada 8 horas (>7 días de vida)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 21,
+                  "label": "Suspender a 24–36 h si cultivos negativos; 14–21 d si meningitis Gram-negativa"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si TFG disminuida.",
+                  "hepatic": "Sin ajuste; NO desplaza bilirrubina ni precipita con calcio.",
+                  "elderly_frail": "Alternativa AAP preferida junto a cefotaxima cuando se requiere penetración en SNC en <=28 días.",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cultivos 24–36 h",
+                  "Función renal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 2,
+                  "loading_dose_given": false,
+                  "indication": "febrile_infant_under_28d_gram_negative_cns",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J01DD02 -> CEPHALOSPORIN_3G, BETA_LACTAM_HYDROPHILIC)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pfi_2L_infant_29_60d_or_esbl_sepsis_meropenem",
+          "line_kind": "2L_salvage",
+          "line_rank": 2,
+          "line_label": "UCIP — Sepsis Grave / Shock Séptico / Sospecha BLEE o Meningitis Grave: Meropenem IV (+ Aciclovir IV si riesgo VHS)",
+          "selection_criteria": "Lactante febril <60 d en shock séptico, colonización materna por Gram-negativos BLEE o meningitis bacteriana grave en UCIP.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AAP_FEBRILE_INFANT_LEAZER_2023",
+              "recommendation_class": "Targeted Escalation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Escalar a carbapenémico con dosis meníngea ante shock séptico o sospecha de enterobacterias productoras de BLEE; asociar aciclovir ante sospecha de VHS."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (dosis meníngea UCIP)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico de amplio espectro con penetración en LCR",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40 mg/kg/dosis IV cada 8 horas en meningitis/shock séptico (máx 2 g/dosis)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV en 30 min",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 21,
+                  "label": "Dirigir por antibiograma; 14–21 d en meningitis Gram-negativa"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si lesión renal aguda.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Cubre E. coli BLEE, EGB y Listeria en sepsis crítica neonatal/del lactante.",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos y LCR control",
+                  "Función renal",
+                  "Actividad convulsiva"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 480.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 7,
+                  "loading_dose_given": false,
+                  "indication": "febrile_infant_critical_sepsis_meningitis_esbl",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: interacción crítica carbapenémico-valproato."
+              }
+            },
+            {
+              "drug_name_es": "Aciclovir IV (cobertura empírica VHS neonatal)",
+              "inn_en": "acyclovir",
+              "drug_class": "Antiviral análogo nucleósido anti-VHS",
+              "rxcui": "281",
+              "atc": [
+                "J05AB01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20 mg/kg/dosis IV cada 8 horas en infusión de 1 hora con hidratación adecuada",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV en 60 min",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 21,
+                  "label": "Suspender si PCR VHS negativa en LCR/sangre/superficie; 14–21 d si confirmado"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si TFG disminuida; mantener buena hidratación para prevenir nefropatía por cristales.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar neutropenia tardía si tratamiento >=14–21 días.",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina y diuresis",
+                  "PCR VHS",
+                  "Recuento absoluto de neutrófilos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 3,
+                  "loading_dose_given": false,
+                  "indication": "febrile_infant_empiric_hsv_coverage",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.14
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J05AB01 -> ANTIVIRAL_NUCLEOSIDE, RENAL_ADJUST_REQUIRED)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PFI_IBUPROFEN_UNDER_6MO",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Ibuprofeno y demás AINEs están estrictamente contraindicados en lactantes menores de 6 meses (especialmente <60 días febriles): alto riesgo de lesión renal aguda prerrenal/isquémica, hemorragia digestiva y enmascaramiento de sepsis.",
+      "guideline_ref": "AAP_FEBRILE_INFANT_LEAZER_2023"
+    },
+    {
+      "id": "DXGR_PFI_CEFTRIAXONE_NEONATE_LE28D",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "J01DD04"
+      ],
+      "trigger_rx_tags": [
+        "CEPHALOSPORIN_3G"
+      ],
+      "message": "Ceftriaxona está estrictamente contraindicada en lactantes <=28 días de vida (y ante soluciones IV con calcio o hiperbilirrubinemia): desplaza bilirrubina (kernícterus) y forma precipitados calcio-ceftriaxona letales! Usar Ceftazidima o Cefotaxima en <=28 d (Ceftriaxona permitida recién a partir del día 29).",
+      "guideline_ref": "AAP_FEBRILE_INFANT_LEAZER_2023"
+    },
+    {
+      "id": "DXGR_PFI_ASPIRIN_REYE_CONTRA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "B01AC06"
+      ],
+      "trigger_rx_tags": [
+        "ANTIPLATELET_ASPIRIN"
+      ],
+      "message": "Ácido acetilsalicílico (aspirina) contraindicado como antipirético en pediatría por riesgo de Síndrome de Reye.",
+      "guideline_ref": "AAP_FEBRILE_INFANT_LEAZER_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AAP_FEBRILE_INFANT_LEAZER_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AAP_EOS_NEONATAL_SEPSIS_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "36854834",
+      "note": "Leazer et al. Pediatr Rev 2023 — Overview of the AAP Febrile Infant Guideline"
+    },
+    {
+      "type": "PMID",
+      "id": "36727277",
+      "note": "Yaeger et al. Hosp Pediatr 2023 — Performance of AAP CPG for Febrile Infants"
+    },
+    {
+      "type": "PMID",
+      "id": "36475383",
+      "note": "Nguyen et al. Pediatrics 2023 — AAP Guidelines Without CRP/PCT"
+    },
+    {
+      "type": "ICD11",
+      "id": "MG26"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_pediatrics",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "cab4da6e9f089c4c"
+  }
+}

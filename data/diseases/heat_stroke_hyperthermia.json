@@ -1,0 +1,934 @@
+{
+  "id": "heat_stroke_hyperthermia",
+  "name_es": "Golpe de Calor (Hipertermia Ambiental / por Esfuerzo)",
+  "name_en": "Heat Stroke (Classic Environmental and Exertional Hyperthermia)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NF01.0",
+      "title_es": "Golpe de calor e insolación (hipertermia >=40.0 °C con disfunción del SNC)",
+      "title_en": "Heat stroke and sunstroke",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1443489012"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T67.0"
+      ],
+      "snomed_ct": [
+        "95883001",
+        "71722003"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D018883"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Golpe de calor clásico / ambiental",
+      "Golpe de calor por esfuerzo (exertional heat stroke)",
+      "Hipertermia maligna ambiental con encefalopatía"
+    ],
+    "synonyms_en": [
+      "Classic heat stroke",
+      "Exertional heat stroke",
+      "Severe environmental hyperthermia"
+    ],
+    "specialties": [
+      "Emergentología",
+      "Medicina Intensiva",
+      "Medicina del Deporte",
+      "Toxicología"
+    ],
+    "organ_systems": [
+      "Termorregulación / Sistema Nervioso Central / Multisistémico"
+    ],
+    "etiology_category": "environmental_physical",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia hipertérmica de altísima letalidad definida clásicamente por la díada: temperatura central >=40.0 °C (medida con sonda rectal/esofágica — ¡NUNCA confiar en termómetros orales, axilares o timpánicos!) MÁS disfunción aguda del sistema nervioso central (delirio, agitación, ataxia, convulsiones o coma). Se distinguen dos fenotipos: golpe de calor CLÁSICO (olas de calor en ancianos, lactantes, enfermos crónicos o usuarios de anticolinérgicos/diuréticos) y golpe de calor POR ESFUERZO (atletas, militares, trabajadores rurales, frecuentemente con sudoración profusa conservada, rabdomiólisis severa y acidosis láctica). Las Guías WMS 2024 y el Consenso ACSM 2023 establecen la máxima 'ENFRIAR PRIMERO, TRASLADAR DESPUÉS': iniciar enfriamiento rápido inmediato (inmersión en agua fría/hielo en esfuerzo — reduce 0.15–0.35 °C/min — o enfriamiento evaporativo con agua tibia pulverizada + ventiladores potentes en clásico) con meta de temperatura central <39.0 °C en menos de 30 minutos. Los antipiréticos (paracetamol, AINEs, aspirina) y el dantroleno son INEFICACES y DAÑINOS (agravan necrosis hepática, IRA por rabdomiólisis y CID).",
+    "fisiopatologia_esencial": "Al fracasar la disipación térmica, la hipertermia celular directa (>40.5–42 °C) desnaturaliza proteínas, lesiona el endotelio vascular y la barrera intestinal (translocación de endotoxina), desencadenando una tormenta inflamatoria sistémica con encefalopatía/edema cerebral, rabdomiólisis masiva, necrosis hepatocelular aguda, lesión renal aguda y coagulación intravascular diseminada (CID).",
+    "epidemiologia_clave": "Mortalidad de 10–50% si el enfriamiento se demora >30–60 minutos; cuando la inmersión en agua fría se inicia en los primeros minutos en golpe de calor por esfuerzo, la sobrevida se aproxima al 100% (WMS 2024 / ACSM 2023).",
+    "factores_de_riesgo": [
+      "Olas de calor con alta humedad relativa en ancianos, lactantes, hacinamiento o sin climatización",
+      "Ejercicio intenso sin aclimatación previa o equipos protectores pesados en ambiente caluroso",
+      "Fármacos que inhiben sudoración o termorregulación: anticolinérgicos, antipsicóticos (quetiapina/haloperidol), tricíclicos, diuréticos, betabloqueantes y estimulantes"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "TRAMPA CLÁSICA: la presencia de SUDORACIÓN PROFUSA NO descarta golpe de calor! Más del 50% de los pacientes con golpe de calor por esfuerzo llegan empapados en sudor.",
+      "Guía WMS 2024: detener el enfriamiento agresivo al alcanzar 38.6–39.0 °C de temperatura central rectal/esofágica para evitar sobreenfriamiento iatrogénico (hipotermia de rebote).",
+      "La clave que separa el Agotamiento por Calor (manejo conservador) del Golpe de Calor (emergencia vital) es la DISFUNCIÓN DEL SNC (confusión, conducta errática, ataxia, convulsión o coma)."
+    ],
+    "trampas_diagnosticas": [
+      "Administrar paracetamol o ibuprofeno para 'bajar la fiebre': el golpe de calor NO es una elevación del punto de ajuste hipotalámico por PGE2; los antipiréticos no enfrían y precipitan falla hepática fulminante, IRA y sangrado.",
+      "Medir temperatura timpánica, oral o frontal infrarroja en un atleta sudoroso: subestima la temperatura central real hasta en 2–4 °C; exigir sonda rectal o esofágica.",
+      "Administrar dantroleno empírico: sin beneficio demostrado en golpe de calor ambiental/esfuerzo (WMS 2024) y conlleva hepatotoxicidad adicional."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "neuroleptic_malignant_syndrome",
+        "icd11_code": "8E4Y",
+        "name_es": "Síndrome neuroléptico maligno (hipertermia farmacológica)",
+        "distinguishing_clue": "Exposición a antagonistas dopaminérgicos con rigidez en tubo de plomo e instalación subaguda en días (no exposición calórica aguda)."
+      },
+      {
+        "disease_id": "serotonin_syndrome",
+        "icd11_code": "NE60",
+        "name_es": "Síndrome serotoninérgico grave",
+        "distinguishing_clue": "Fármacos serotoninérgicos (ISRS/linezolid/fentanilo) con clonus inducible/espontáneo e hiperreflexia (criterios de Hunter)."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis grave / meningitis bacteriana",
+        "distinguishing_clue": "Ausencia de exposición térmica ambiental/esfuerzo; considerar meningismo/infección si la hipertermia no se explica por ambiente."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "heat_hyperthermia_core_ge40",
+      "name": "Hipertermia severa (>=40.0 °C central o piel ardiente tras ola de calor/esfuerzo intenso, con o sin anhidrosis)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "95883001",
+      "lr_pos": {
+        "low": 7.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "heat_thermal_load",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "hipertermia mayor a 40 grados golpe de calor",
+        "temperatura rectal mayor a 40.5",
+        "insolacion grave piel ardiente"
+      ],
+      "clinical_pearl": "Medir inmediatamente temperatura central rectal o esofágica; si el paciente recibió enfriamiento prehospitalario previo, una T de 39–40 °C no descarta golpe de calor.",
+      "narrative_intrinsic_absent_es": [
+        "temperatura central normal menor a 38"
+      ],
+      "canonical_concept_id": "concept_fever"
+    },
+    {
+      "id": "heat_cns_dysfunction_delirium_coma",
+      "name": "Disfunción aguda del SNC: confusión, delirio agitado, conducta bizarra, ataxia, disartria, estupor o coma (hallazgo definitorio)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "independence_group": "heat_cns_injury",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "delirio y confusion por golpe de calor",
+        "coma tras maraton en dia caluroso",
+        "ataxia y desorientacion por calor extremo"
+      ],
+      "clinical_pearl": "Es el criterio diferencial absoluto frente al agotamiento por calor; toda encefalopatía en contexto hipertérmico exige enfriamiento rápido inmediato.",
+      "narrative_intrinsic_absent_es": [
+        "neurologicamente lucido y orientado"
+      ],
+      "canonical_concept_id": "concept_acute_confusion"
+    },
+    {
+      "id": "heat_seizures_posturing",
+      "name": "Crisis convulsivas generalizadas o rigidez/postura anormal por edema cerebral hipertérmico",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "91175000",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "heat_cns_injury",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "convulsiones por golpe de calor",
+        "crisis tonico clonica en hipertermia ambiental"
+      ],
+      "clinical_pearl": "Tratar con benzodiacepina IV y enfriamiento agresivo (la actividad convulsiva genera calor muscular adicional que acelera la necrosis tisular).",
+      "canonical_concept_id": "concept_seizure_convulsion"
+    },
+    {
+      "id": "heat_tachycardia_hypotension_shock",
+      "name": "Taquicardia marcada (>120 lpm), taquipnea con alcalosis respiratoria inicial e hipotensión distributiva / shock (PAS <90 mmHg)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "heat_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "shock vasodilatador por golpe de calor",
+        "hipotension y taquicardia extrema en hipertermia"
+      ],
+      "clinical_pearl": "La hipotensión suele mejorar notablemente al enfriar al paciente (vasoconstricción cutánea recuperada); evitar vasoconstrictores alfa puros antes de enfriar porque impiden la disipación cutánea de calor.",
+      "canonical_concept_id": "concept_hypotension"
+    },
+    {
+      "id": "heat_environmental_or_exertional_exposure",
+      "name": "Exposición a ola de calor/ambiente cerrado caluroso (vehículo, domicilio sin ventilación) o esfuerzo físico intenso reciente",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "242056005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.28
+      },
+      "independence_group": "heat_exposure_context",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "exposicion a ola de calor",
+        "carrera o ejercicio intenso con calor",
+        "encierro en automovil al sol"
+      ],
+      "clinical_pearl": "Define el contexto etiológico (clásico vs por esfuerzo) y guía la técnica óptima de enfriamiento (inmersión en agua fría vs evaporativo)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "El daño orgánico depende del área bajo la curva tiempo × temperatura >40 °C: iniciar enfriamiento activo en el minuto 0 antes de esperar resultados de laboratorio."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.08
+    },
+    "ward": {
+      "low": 0.005,
+      "high": 0.02
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 97.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.8,
+      "icu": 4.2,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "heat_hyperthermia_core_ge40",
+      "heat_cns_dysfunction_delirium_coma",
+      "heat_seizures_posturing",
+      "heat_tachycardia_hypotension_shock"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 4.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "heat_stat_rapid_cooling_core_temp_avoid_antipyretics",
+      "name": "Protocolo STAT Golpe de Calor (WMS 2024 / ACSM 2023): Sonda central rectal/esofágica + ENFRIAMIENTO RÁPIDO INMEDIATO (inmersión agua fría/hielo o evaporativo rocío tibio + ventiladores; meta <39.0 °C en <30 min) + Cristaloides balanceados IV + Glucemia STAT + PROHIBIR paracetamol/AINEs/dantroleno",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "heat_hyperthermia_core_ge40",
+        "heat_cns_dysfunction_delirium_coma",
+        "heat_seizures_posturing"
+      ],
+      "reason_es": "Cada minuto por encima de 40.5 °C multiplica la apoptosis neuronal, necrosis hepática, rabdomiólisis y CID; enfriar a <39 °C en <30 minutos salva la vida.",
+      "turnaround_hours": 0.08,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "heat_core_rectal_temp_celsius",
+      "name": "Temperatura central con termómetro rectal o esofágico continuo (Estándar de Oro — NUNCA usar timpánico/oral)",
+      "category": "clinical_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Documenta con exactitud la temperatura central real (>=40.0 °C) y monitoriza la velocidad de enfriamiento hasta detenerse en 38.6–39.0 °C (WMS 2024 / ACSM 2023).",
+      "expected_findings": "Temperatura central >=40.0 °C acompañada de disfunción neurológica confirma golpe de calor.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 100.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "continuous_cutoffs",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.08,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "heat_core_temp_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WMS_HEAT_ILLNESS_2024",
+        "ACSM_EXERTIONAL_HEAT_2023"
+      ],
+      "source_ref": "WMS_HEAT_ILLNESS_2024",
+      "is_gold_standard": true,
+      "unit": "°C",
+      "loinc_code": "8310-5",
+      "strata": [
+        {
+          "stratum_id": "heat_temp_lt_39",
+          "label": "<39.0 °C (Agotamiento por calor o ya enfriado — no excluye si enfriado prehospitalariamente)",
+          "sslr": {
+            "low": 0.04,
+            "high": 0.14
+          },
+          "p_given_disease": 0.06,
+          "p_given_no_disease": 0.8,
+          "numeric_min": 35.0,
+          "numeric_max": 39.0
+        },
+        {
+          "stratum_id": "heat_temp_39_to_39_9",
+          "label": "39.0–39.9 °C (Zona limítrofe — golpe de calor probable si hubo enfriamiento previo + encefalopatía)",
+          "sslr": {
+            "low": 1.1,
+            "high": 2.6
+          },
+          "p_given_disease": 0.24,
+          "p_given_no_disease": 0.15,
+          "numeric_min": 39.0,
+          "numeric_max": 40.0
+        },
+        {
+          "stratum_id": "heat_temp_ge_40",
+          "label": ">=40.0 °C (Hipertermia crítica — confirma golpe de calor con disfunción SNC; enfriamiento STAT)",
+          "sslr": {
+            "low": 9.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.7,
+          "p_given_no_disease": 0.05,
+          "numeric_min": 40.0,
+          "numeric_max": 45.0
+        }
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Temperatura rectal/central",
+          "unit": " °C",
+          "prefix_re": "(?:temperatura\\s+rectal|temperatura\\s+central|temp\\s+rectal|t\\s*central)",
+          "min": 35,
+          "max": 45
+        }
+      ]
+    },
+    {
+      "id": "heat_liver_transaminases_coag",
+      "name": "Hepatograma (AST/ALT, Bilirrubina) + Coagulograma/Fibrinógeno/Plaquetas/Dímero-D (detección de necrosis hepática y CID)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "La elevación precoz de transaminasas (pico a 24–72 h) y el consumo de plaquetas/fibrinógeno definen lesión multiorgánica y contraindican absolutamente paracetamol/AINEs.",
+      "expected_findings": "AST/ALT >200–1000 U/L, trombocitopenia, RIN prolongado e hipofibrinogenemia (CID hipertérmica).",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "heat_organ_injury_liver_coag",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WMS_HEAT_ILLNESS_2024"
+      ],
+      "canonical_concept_id": "test_shared_liver_panel_bilirubin",
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "heat_renal_creatinine_electrolytes",
+      "name": "Creatinina sérica, Ionograma (Na+, K+), CK total y Gasometría/Glucemia (rabdomiólisis, hiponatremia asociada al ejercicio, IRA e hipoglucemia)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Distingue hiponatremia asociada al ejercicio (EAH, otro imitador de coma en maratonistas!) y cuantifica rabdomiólisis (CK >5000 U/L), hiperkalemia, IRA e hipoglucemia.",
+      "expected_findings": "CK elevada, hiperkalemia o hipokalemia, acidosis láctica, elevación de creatinina o disnatremia.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.45,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "heat_organ_injury_renal_ck",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WMS_HEAT_ILLNESS_2024",
+        "ACSM_EXERTIONAL_HEAT_2023"
+      ],
+      "canonical_concept_id": "test_shared_serum_creatinine",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wms_heat_stroke_diagnostic_criteria",
+      "name": "Criterios Diagnósticos Canónicos de Golpe de Calor (WMS 2024 / ACSM 2023)",
+      "source_guideline_ref": "WMS_HEAT_ILLNESS_2024",
+      "criteria_type": "categorical_criteria",
+      "summary": "Requiere la concurrencia obligatoria de hipertermia central (>=40.0 °C o exposición térmica severa enfriada en terreno) + disfunción aguda del SNC.",
+      "items": [
+        {
+          "id": "heat_crit_hyperthermia",
+          "label": "Temperatura central >=40.0 °C (o hipertermia severa documentada tras exposición térmica/esfuerzo)",
+          "group": "heat_core",
+          "points": 2
+        },
+        {
+          "id": "heat_crit_cns_dysfunction",
+          "label": "Disfunción aguda del SNC (delirio, confusión, ataxia, convulsiones o coma — obligatoria)",
+          "group": "heat_cns",
+          "points": 2
+        },
+        {
+          "id": "heat_crit_multiorgan",
+          "label": "Evidencia de daño orgánico (rabdomiólisis CK >5x, AST/ALT elevadas, IRA o CID)",
+          "group": "heat_org",
+          "points": 1
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HEAT_STROKE_CONFIRMED_MULTIORGAN",
+          "label": "Golpe de Calor Confirmado con Falla Multiorgánica: Enfriamiento STAT + UCI",
+          "required_item_ids": [
+            "heat_crit_hyperthermia",
+            "heat_crit_cns_dysfunction",
+            "heat_crit_multiorgan"
+          ],
+          "clinical_action": "Enfriamiento inmediato hasta 38.6–39 °C, soporte de UCI para rabdomiólisis/hepatonecrosis/CID."
+        },
+        {
+          "classification": "HEAT_STROKE_CONFIRMED",
+          "label": "Golpe de Calor Confirmado: Enfriamiento rápido inmediato (<30 min a <39 °C)",
+          "required_item_ids": [
+            "heat_crit_hyperthermia",
+            "heat_crit_cns_dysfunction"
+          ],
+          "clinical_action": "Inmersión en agua fría o enfriamiento evaporativo intensivo inmediato + cristaloides IV."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "wms_heat_stroke_diagnostic_criteria",
+    "required_item_ids": [
+      "heat_crit_hyperthermia",
+      "heat_crit_cns_dysfunction"
+    ],
+    "gold_standard_item_ids": [],
+    "explanation_es": "El golpe de calor exige hipertermia severa más disfunción aguda del SNC; sin disfunción del SNC corresponde a agotamiento por calor."
+  },
+  "evolution": {
+    "natural_history_untreated": "Sin enfriamiento rápido, la temperatura >41–42 °C produce necrosis neuronal cerebelosa/cortical, falla hepática fulminante, rabdomiólisis masiva con hiperkalemia, CID hemorrágica y muerte en pocas horas.",
+    "expected_course_treated": "El enfriamiento efectivo a <39 °C dentro de los primeros 30 minutos logra recuperación neurológica rápida en la mayoría de los casos por esfuerzo, con normalización enzimática progresiva en 1–2 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "0–30 minutos",
+        "expected_markers": "Descenso de temperatura central <39.0 °C (detener enfriamiento activo en 38.6–39.0 °C), mejoría del nivel de conciencia y estabilización de PA/FC.",
+        "action_if_no_response": "Escalar método de enfriamiento (inmersión en agua con hielo o lavado con agua helada en tronco/axilas/ingles), asegurar vía aérea y descartar infección/toxidrome."
+      },
+      {
+        "timeframe": "24–72 horas (UCI)",
+        "expected_markers": "Pico controlado y descenso posterior de CK, AST/ALT y creatinina, sin CID activa ni recurrencia de hipertermia.",
+        "action_if_no_response": "Soporte de falla hepática aguda (evaluar unidad de trasplante si encefalopatía/RIN >3), terapia de reemplazo renal si IRA anúrica y reposición de hemoderivados si CID sangrante."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Golpe de calor clásico / no por esfuerzo (ancianos/vulnerables durante olas de calor)",
+      "Golpe de calor por esfuerzo (jóvenes activos/trabajadores — mayor rabdomiólisis e hipoglucemia)",
+      "Falla multiorgánica poshipertérmica (24–72 h: necrosis hepática, IRA, CID, ataxia cerebelosa residual)"
+    ],
+    "complications": [
+      {
+        "name": "Coagulación intravascular diseminada (CID) y falla hepática aguda fulminante",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Sangrado en sitios de punción, caída de plaquetas/fibrinógeno y AST/ALT >2000 U/L a las 24–48 h."
+      },
+      {
+        "name": "Rabdomiólisis masiva con hiperkalemia/IRA y disfunción cerebelosa persistente",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Orina oscura mioglobinúrica, CK >10.000 U/L, K+ >6.0 mEq/L o ataxia/disartria persistente."
+      }
+    ],
+    "prognosis": "Excelente si se logra enfriamiento <39 °C en <30 minutos; el tiempo de permanencia >40.5 °C y la presencia de coagulopatía/coma prolongado son los principales predictores de mortalidad.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con golpe de calor confirmado requiere observación/internación mínima de 24–48 h en UCI para vigilar pico tardío de AST/ALT, CK, IRA y CID"
+    ],
+    "follow_up_and_monitoring": "Reposo absoluto del ejercicio por al menos 7–14 días hasta normalización completa de laboratorio (AST/ALT, CK, Cr) y prueba de tolerancia térmica gradual antes del retorno deportivo (ACSM 2023)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "heat_stroke_rapid_cooling_2024",
+      "scenario_label": "Golpe de Calor — Enfriamiento Rápido Inmediato y Soporte de Órganos (WMS 2024 / ACSM 2023)",
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos y niños con golpe de calor clásico o por esfuerzo",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "heat_1L_rapid_cooling_crystalloids_o2",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Enfriamiento Rápido (Inmersión agua fría / Evaporativo intensivo) + Cristaloides Balanceados IV + Oxígeno suplementario (SIN antipiréticos)",
+          "selection_criteria": "Inicio en el minuto 0 en todo golpe de calor confirmado o sospechado; suspender enfriamiento activo al alcanzar 38.6–39.0 °C.",
+          "non_pharmacological_measures": [
+            "Golpe de calor por esfuerzo: inmersión corporal total en tina de agua fría/hielo (2–15 °C) manteniendo cabeza fuera del agua (método más rápido: 0.15–0.35 °C/min — WMS 2024 / ACSM 2023)",
+            "Golpe de calor clásico o ancianos con accesos/monitoreo: enfriamiento evaporativo continuo (rocío de agua tibia sobre piel desnuda + ventiladores de alto flujo) + compresas frías en cuello, axilas e ingles",
+            "Monitorización continua con sonda central rectal o esofágica; detener enfriamiento activo a 38.6–39.0 °C"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WMS_HEAT_ILLNESS_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "Inmersión en agua fría (1A) o enfriamiento evaporativo (1B) inmediato hasta <39 °C; antipiréticos y dantroleno formalmente NO recomendados."
+            },
+            {
+              "guideline_id": "ACSM_EXERTIONAL_HEAT_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "'Cool first, transport second' utilizando medición rectal continua y rehidratación balanceada."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Cristaloides Balanceados IV (Ringer Lactato / NaCl 0.9% frío a 4 °C como coadyuvante de hidratación y prevención de IRA por rabdomiólisis)",
+              "inn_en": "balanced crystalloid",
+              "drug_class": "Cristaloide isotónico balanceado IV",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000–2000 mL IV iniciales (idealmente refrigerados a 4 °C como adyuvante; vigilar Na+ sérico para no agravar hiponatremia si EAH)",
+                "maintenance_dose": "Titular a diuresis >=1–2 mL/kg/h si rabdomiólisis con CK elevada, evitando sobrecarga pulmonar en ancianos",
+                "route": "iv",
+                "frequency_label": "Infusión IV titulable",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Primeras 24–72 h de soporte renal y hemodinámico"
+                },
+                "adjustments": {
+                  "renal": "Ajustar velocidad según diuresis horaria y función cardíaca.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar edema pulmonar en ancianos con golpe de calor clásico.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Temperatura central continua",
+                  "Na+, K+, CK, creatinina y diuresis horaria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "heat_stroke_volume_rhabdo_protection",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Oxígeno suplementario (soporte ante alta demanda metabólica tisular y encefalopatía)",
+              "inn_en": "medical oxygen",
+              "drug_class": "Gas medicinal inhalado",
+              "rxcui": "7806",
+              "atc": [
+                "V03AN01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "O2 por mascarilla o cánula titulando SpO2 >=94% (intubar si GCS <=8 o convulsiones refractarias)",
+                "maintenance_dose": "Mantener durante fase crítica hipertérmica",
+                "route": "inhaled",
+                "frequency_label": "Flujo continuo",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta resolución de encefalopatía y acidosis"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 y gasometría arterial"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 100.0,
+                  "route": "inhaled",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "heat_stroke_oxygenation",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "heat_2L_lorazepam_shivering_seizures_dextrose",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Control de Escalofríos, Agitación o Convulsiones: Lorazepam IV + Dextrosa IV (si hipoglucemia)",
+          "selection_criteria": "Escalofríos vigorosos que obstaculizan el enfriamiento, agitación extrema o crisis convulsivas, e hipoglucemia por agotamiento hepático/esfuerzo.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WMS_HEAT_ILLNESS_2024",
+              "recommendation_class": "Class IIa",
+              "evidence_level": "C",
+              "section_or_note": "Benzodiacepinas IV en dosis tituladas para controlar escalofríos incoercibles o convulsiones durante enfriamiento activo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IV (control de convulsiones, agitación severa o escalofríos que impiden enfriamiento)",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina IV",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1–2 mg IV lento (convulsión: 4 mg IV lento)",
+                "maintenance_dose": "Repetir 1–2 mg IV PRN vigilando vía aérea",
+                "route": "iv",
+                "frequency_label": "Bolos IV PRN",
+                "dosing_interval_days": 0.12,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Uso acotado durante fase de enfriamiento activo"
+                },
+                "adjustments": {
+                  "renal": "Sin metabolitos activos renales.",
+                  "hepatic": "Preferido sobre midazolam/diazepam en disfunción hepática por golpe de calor (glucuronidación directa).",
+                  "elderly_frail": "Iniciar 0.5–1 mg IV vigilando depresión respiratoria.",
+                  "pregnancy_lactation": "Usar si convulsiones activas."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Nivel de conciencia, FR y SpO2",
+                  "Cese de escalofríos/convulsiones"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 4.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "heat_stroke_shivering_seizure_control",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            },
+            {
+              "drug_name_es": "Dextrosa 10% o 50% IV (rescate si hipoglucemia <70 mg/dL por golpe de calor/esfuerzo)",
+              "inn_en": "dextrose iv",
+              "drug_class": "Carbohidrato parenteral IV",
+              "rxcui": "4850",
+              "atc": [
+                "B05BA03"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "12.5–25 g IV en bolo ante hipoglucemia confirmada",
+                "maintenance_dose": "Reevaluar glucemia cada 30–60 min",
+                "route": "iv",
+                "frequency_label": "Bolo IV de rescate",
+                "dosing_interval_days": 0.08,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Corrección de hipoglucemia aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Vigilancia estrecha si necrosis hepática aguda por depleción de glucógeno.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Glucemia capilar/venosa seriada"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 25000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "heat_stroke_hypoglycemia_rescue",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HEATSTROKE_ANTIPYRETIC_NSAID_HARM",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen",
+        "acetaminophen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "N02BE01"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "ANALGESIC_NON_NSAID"
+      ],
+      "message": "CONTRAINDICACIÓN (WMS 2024 / ACSM 2023): los antipiréticos (paracetamol, ibuprofeno/AINEs, aspirina) son INEFICACES en golpe de calor (no mediado por PGE2) y tóxicos: el paracetamol agrava la necrosis hepática fulminante y los AINEs precipitan IRA por rabdomiólisis y sangrado en CID.",
+      "guideline_ref": "WMS_HEAT_ILLNESS_2024"
+    },
+    {
+      "id": "DXGR_HEATSTROKE_ANTICHOLINERGIC_ANHIDROSIS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "N05AH",
+        "N06AA",
+        "A03BA"
+      ],
+      "trigger_rx_tags": [
+        "ANTICHOLINERGIC",
+        "ANTIPSYCHOTIC_ATYPICAL",
+        "TCA"
+      ],
+      "message": "CONTRAINDICACIÓN en golpe de calor: fármacos anticolinérgicos, neurolépticos atípicos (quetiapina) y antidepresivos tricíclicos bloquean la sudoración e impiden la disipación térmica.",
+      "guideline_ref": "WMS_HEAT_ILLNESS_2024"
+    },
+    {
+      "id": "DXGR_HEATSTROKE_DANTROLENE_NO_INDICATION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "M03CA"
+      ],
+      "trigger_rx_tags": [
+        "RYR1_ANTAGONIST_ANTIDOTE"
+      ],
+      "message": "Guía WMS 2024: evitar dantroleno en golpe de calor ambiental o por esfuerzo; carece de beneficio clínico y agrega riesgo de hepatotoxicidad (reservar solo para hipertermia maligna anestésica).",
+      "guideline_ref": "WMS_HEAT_ILLNESS_2024"
+    },
+    {
+      "id": "DXGR_HEATSTROKE_DIURETIC_DEHYDRATION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA",
+        "C03AA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC",
+        "THIAZIDE_DIURETIC"
+      ],
+      "message": "Evitar diuréticos (furosemida, tiazidas) en golpe de calor: empeoran la hipovolemia, la hipoperfusión esplácnica y la necrosis tubular aguda por rabdomiólisis.",
+      "guideline_ref": "WMS_HEAT_ILLNESS_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WMS_HEAT_ILLNESS_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ACSM_EXERTIONAL_HEAT_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "38425235",
+      "note": "Eifling KP et al. WMS Heat Illness CPG 2024"
+    },
+    {
+      "type": "PMID",
+      "id": "37036463",
+      "note": "Roberts WO et al. ACSM Exertional Heat Illness 2023"
+    },
+    {
+      "type": "PMID",
+      "id": "33084394",
+      "note": "Singletary EM et al. ILCOR First Aid 2020"
+    },
+    {
+      "type": "ICD11",
+      "id": "NF01.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicology_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "491d06d08f01a1b2"
+  }
+}

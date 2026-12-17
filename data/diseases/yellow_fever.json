@@ -1,0 +1,934 @@
+{
+  "id": "yellow_fever",
+  "name_es": "Fiebre Amarilla",
+  "name_en": "Yellow Fever (Severe Hepatorenal Hemorrhagic Phase)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "1D47",
+      "title_es": "Fiebre amarilla",
+      "title_en": "Yellow fever",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1449281794"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A95.0",
+        "A95.1",
+        "A95.9"
+      ],
+      "snomed_ct": [
+        "16541001"
+      ],
+      "mondo": [
+        "MONDO:0005166"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D015004"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Fiebre amarilla selvática",
+      "Fiebre amarilla urbana",
+      "Vómito negro",
+      "Fiebre hemorrágica icterohemorrágica por flavivirus"
+    ],
+    "synonyms_en": [
+      "Yellow fever",
+      "Sylvatic yellow fever",
+      "Severe yellow fever"
+    ],
+    "specialties": [
+      "Infectología",
+      "Terapia Intensiva",
+      "Hepatología",
+      "Emergentología",
+      "Medicina Tropical"
+    ],
+    "organ_systems": [
+      "Hepático",
+      "Renal",
+      "Hematológico / Coagulación",
+      "Sistema Nervioso Central"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Fiebre hemorrágica viral aguda causada por el flavivirus de la fiebre amarilla (transmitido por mosquitos Haemagogus/Sabethes en ciclo selvático y Aedes aegypti en ciclo urbano), prevenible por vacuna de dosis única (17D) pero de altísima letalidad (30–60%) en el ~15% que progresa a la fase tóxica. Tras 3–4 días de fiebre alta, mialgias lumbares y bradicardia relativa (signo de Faget) seguidos de una breve remisión (24 h), sobreviene la fase tóxica fulminante: ictericia, hepatonecrosis masiva con AST > ALT (>1000–5000 U/L), hemorragia digestiva ('vómito negro'), coagulopatía severa, injuria renal aguda precoz y encefalopatía con edema cerebral. No existe antiviral específico aprobado: la sobrevida depende del soporte intensivo precoz (protocolo USP Brasil — Ho YL JTM 2019: IBP IV, neuroprotección/control de amonio, hemodiálisis/recambio plasmático en falla fulminante) y la PROHIBICIÓN ESTRICTA de AINEs, aspirina y hepatotóxicos (incluyendo paracetamol dosis altas!).",
+    "fisiopatologia_esencial": "El tropismo directo del virus sobre hepatocitos de la zona media lobulillar (cuerpos de Councilman) provoca necrosis hepática apopto-necrótica masiva (con elevación desproporcionada de AST sobre ALT), caída abrupta de factores de síntesis hepática (II, V, VII, IX, X), tormenta de citocinas, necrosis tubular aguda y daño endotelial hemorrágico.",
+    "epidemiologia_clave": "Endémica en Sudamérica tropical/subtropical (cuenca amazónica, sudeste brasileño, corredor selvático de Sudamérica) y África subsahariana; en el brote de São Paulo (Ho YL JTM 2019), la admisión precoz en UCI con protocolo hepatoprotector, terapia renal continua y recambio plasmático mejoró la sobrevida de los casos críticos.",
+    "factores_de_riesgo": [
+      "Ausencia de vacunación antiamarílica (17D) en residente o viajero (<14 días) a área selvática/epizoótica (muerte de monos aulladores)",
+      "Edad >45–60 años, sexo masculino y alcoholismo/hepatopatía previa (mayor mortalidad en fase tóxica)",
+      "Uso de AINEs, aspirina o dosis altas de paracetamol durante la fase febril inicial"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "A diferencia de las hepatitis virales clásicas (A/B/E) donde ALT > AST, en la fiebre amarilla grave AST es típicamente MAYOR que ALT (por lesión mitocondrial hepática + miocárdica/muscular — Ho JTM 2019)!",
+      "¡CUIDADO con la 'falsa mejoría' del día 3–4 (período de remisión)! El paciente queda brevemente afebril antes de desplomarse en falla hepatorrenal y hemorragia.",
+      "A diferencia del dengue (donde paracetamol es el analgésico seguro), en fiebre amarilla con transaminasas elevadas (>3× LSN) EVITAR paracetamol y TODOS los AINEs/AAS!"
+    ],
+    "trampas_diagnosticas": [
+      "Confundir la fase inicial con dengue y prescribir paracetamol 4 g/día: acelera la necrosis hepatocelular fulminante en fiebre amarilla.",
+      "Subestimar el riesgo de edema cerebral y herniación en pacientes con amonio elevado y encefalopatía rápida (vigilar pupilas, glucemia horaria y criterios de intubación neuroprotectora).",
+      "Olvidar aislamiento vectorial con mosquitero/repelente durante los primeros 5 días de viremia para impedir transmisión urbana por Aedes aegypti."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "severe_dengue",
+        "icd11_code": "1D22",
+        "name_es": "Dengue grave (co-circulante en áreas de Aedes)",
+        "distinguishing_clue": "En dengue predomina fuga plasmática/hemoconcentración y rara vez cursa con ictericia intensa + AST >2000 + AKI precoz."
+      },
+      {
+        "disease_id": "acute_liver_failure",
+        "icd11_code": "DB91.0",
+        "name_es": "Falla hepática aguda por hepatitis viral (VHA/VHB/VHE) o paracetamol",
+        "distinguishing_clue": "En hepatitis virales suele predominar ALT > AST sin el antecedente selvático ni bradicardia relativa/albuminuria masiva."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1B91",
+        "name_es": "Leptospirosis icterohemorrágica (síndrome de Weil) / Malaria grave por P. falciparum",
+        "distinguishing_clue": "Leptospirosis cursa con leucocitosis neutrofílica, bilirrubina muy alta con transaminasas moderadas (<500) y sufusión conjuntival; malaria se descarta con gota gruesa/RDT."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "yf_acute_fever_faget_bradycardia",
+      "name": "Fiebre alta aguda (>=39 °C) con bradicardia relativa (signo de Faget), cefalea, lumbalgia intensa y mialgias",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "yf_febrile_phase",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "El signo de Faget (pulso lento respecto a temperatura >39 °C) es una pista clásica durante los días 1–3.",
+      "canonical_concept_id": "concept_fever",
+      "coarse_parent_ids": [
+        "concept_headache_general"
+      ],
+      "narrative_phrases_es": [
+        "fiebre amarilla signo de faget",
+        "fiebre alta con bradicardia relativa y lumbalgia"
+      ]
+    },
+    {
+      "id": "yf_jaundice_biphasic_toxic_phase",
+      "name": "Ictericia progresiva de aparición en fase tóxica (días 3–6 tras breve remisión) con dolor epigástrico/hipocondrio derecho",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000952",
+      "snomed_ct": "18165001",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "independence_group": "yf_hepatic_necrosis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "clinical_pearl": "La aparición de ictericia señala entrada en la fase tóxica (15% de infectados, letalidad 30–60% sin UCI).",
+      "source_ref": "Ho_JTM_YellowFever_2019",
+      "canonical_concept_id": "concept_jaundice_icterus",
+      "narrative_phrases_es": [
+        "ictericia con fiebre en fase toxica",
+        "fiebre amarilla icterica"
+      ]
+    },
+    {
+      "id": "yf_hemorrhage_black_vomit_mucosal",
+      "name": "Hemorragia digestiva ('vómito negro' / hematemesis, melena), epistaxis, gingivorragia o sangrado en sitios de punción",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002248",
+      "snomed_ct": "8765009",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.7
+      },
+      "independence_group": "yf_hemorrhagic_diathesis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "clinical_pearl": "Resultado combinado de falla de síntesis hepática de factores de coagulación, gastritis hemorrágica y CID.",
+      "source_ref": "Ho_JTM_YellowFever_2019",
+      "canonical_concept_id": "concept_gi_bleeding_hematemesis_melena",
+      "coarse_parent_ids": [
+        "concept_purpura_petechiae_bleeding"
+      ],
+      "narrative_phrases_es": [
+        "vomito negro fiebre amarilla",
+        "hematemesis con ictericia y fiebre"
+      ]
+    },
+    {
+      "id": "yf_oliguria_anuria_aki",
+      "name": "Oliguria / anuria e injuria renal aguda precoz con albuminuria masiva",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001919",
+      "snomed_ct": "83128009",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.75
+      },
+      "independence_group": "yf_renal_failure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "clinical_pearl": "La AKI precoz y la necesidad de terapia de reemplazo renal son predictores mayores de gravedad en la cohorte de São Paulo (Ho 2019).",
+      "source_ref": "Ho_JTM_YellowFever_2019",
+      "canonical_concept_id": "concept_oliguria_anuria"
+    },
+    {
+      "id": "yf_hepatic_encephalopathy_confusion",
+      "name": "Encefalopatía hepática aguda: confusión, agitación, asterixis, estupor o coma (riesgo de edema cerebral)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "yf_encephalopathy",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "clinical_pearl": "En encefalopatía grado III–IV asegurar vía aérea, monitorizar amonio/glucemia horaria y evitar sedación excesiva no titulable.",
+      "source_ref": "Ho_JTM_YellowFever_2019",
+      "canonical_concept_id": "concept_acute_confusion"
+    },
+    {
+      "id": "yf_unvaccinated_sylvatic_exposure",
+      "name": "Paciente NO vacunado contra fiebre amarilla con residencia o viaje (<14 días) a zona selvática/epizoótica endémica",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "16541001",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 13.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "yf_epidemiology",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La vacuna 17D aplicada >=10 días antes confiere inmunidad duradera de por vida (>95–99%); su ausencia en zona selvática es clave diagnóstica.",
+      "narrative_phrases_es": [
+        "no vacunado viaje a zona selvatica",
+        "exposicion a epizootia de monos fiebre amarilla"
+      ]
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "El ingreso precoz a UCI con suspensión de AINEs/paracetamol, profilaxis de hemorragia digestiva y manejo hepatoprotector/renal salva vidas antes de disponer de RT-PCR."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.004,
+      "high": 0.025
+    },
+    "ward": {
+      "low": 0.004,
+      "high": 0.02
+    },
+    "icu": {
+      "low": 0.006,
+      "high": 0.03
+    },
+    "outpatient": {
+      "low": 0.002,
+      "high": 0.012
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 93.0,
+      "ward": 90.0,
+      "icu": 96.0,
+      "outpatient": 80.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.8,
+      "ward": 2.0,
+      "icu": 3.5,
+      "outpatient": 1.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.0,
+    "acute_instability_red_flag_ids": [
+      "yf_jaundice_biphasic_toxic_phase",
+      "yf_hemorrhage_black_vomit_mucosal",
+      "yf_oliguria_anuria_aki",
+      "yf_hepatic_encephalopathy_confusion"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "yf_stat_icu_hepatoprotective_stop_nsaids",
+      "name": "Protocolo STAT Fiebre Amarilla Grave: UCI + aislamiento vectorial con mosquitero + SUSPENDER AINEs/AAS/paracetamol + IBP IV + glucemia/INR/amonio/creatinina seriados",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "yf_jaundice_biphasic_toxic_phase",
+        "yf_hemorrhage_black_vomit_mucosal",
+        "yf_oliguria_anuria_aki",
+        "yf_hepatic_encephalopathy_confusion"
+      ],
+      "reason_es": "Ho YL (JTM 2019): la fase tóxica progresa rápidamente a falla hepática fulminante, hemorragia digestiva masiva, AKI y edema cerebral; AINEs y paracetamol aceleran el desenlace fatal.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min",
+        "albumin_g_dl",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "yf_rt_pcr_serum",
+      "name": "RT-PCR en tiempo real para ARN del virus de la fiebre amarilla en suero (días 1–7; diferenciación cepa salvaje vs vacunal 17D)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmación virológica de elección durante la viremia aguda con máxima especificidad (sin reacción cruzada con dengue/Zika).",
+      "expected_findings": "Detección de ARN de virus de fiebre amarilla cepa salvaje en suero (o tejido hepático post-mortem — contraindicada biopsia hepática en vida!).",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 80.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "loinc_code": "49104-3",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "yf_virology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JTM_SEVERE_YELLOW_FEVER_2019"
+      ],
+      "source_ref": "Ho_JTM_YellowFever_2019",
+      "is_gold_standard": true,
+      "limitations_and_pitfalls": "NUNCA realizar biopsia hepática en un paciente vivo con sospecha de fiebre amarilla (riesgo extremo de hemorragia intraabdominal letal!)."
+    },
+    {
+      "id": "yf_igm_mac_elisa",
+      "name": "Serología IgM MAC-ELISA para fiebre amarilla (a partir del día 5 de síntomas) con prueba de neutralización por reducción de placas (PRNT)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmación diagnóstica en fase tóxica tardía cuando la viremia por RT-PCR puede haber descendido.",
+      "expected_findings": "IgM positiva confirmada por PRNT (para descartar reacción cruzada con dengue/Zika o vacunación reciente).",
+      "lr_pos": {
+        "low": 9.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "loinc_code": "29789-5",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "yf_serology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "guideline_refs": [
+        "JTM_SEVERE_YELLOW_FEVER_2019"
+      ]
+    },
+    {
+      "id": "yf_liver_panel_ast_gt_alt_coag",
+      "name": "Hepatograma y coagulograma (AST, ALT, bilirrubina directa, INR/Factor V y amonio arterial)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Identificar necrosis hepatocelular fulminante característica (AST > ALT >1000–5000 U/L) y coagulopatía grave para activar soporte UCI/recambio plasmático.",
+      "expected_findings": "AST > ALT (>1000–2000 U/L), hiperbilirrubinemia directa, INR >1.5–2.0 e hipoglucemia.",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.28
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "24325-3",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "yf_liver_coag",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JTM_SEVERE_YELLOW_FEVER_2019"
+      ],
+      "source_ref": "Ho_JTM_YellowFever_2019",
+      "strata": [
+        {
+          "stratum_id": "normal_mild",
+          "label": "Transaminasas <3× LSN, bilirrubina e INR normales",
+          "sslr": {
+            "low": 0.08,
+            "high": 0.24
+          },
+          "p_given_disease": 0.1,
+          "p_given_no_disease": 0.7
+        },
+        {
+          "stratum_id": "moderate_hepatitis",
+          "label": "AST/ALT 300–1999 U/L con bilirrubina o INR discretamente elevados",
+          "sslr": {
+            "low": 1.4,
+            "high": 3.2
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.21
+        },
+        {
+          "stratum_id": "fulminant_ast_gt2000",
+          "label": "Hepatonecrosis fulminante: AST >=2000 U/L (AST>ALT), INR >1.5 y/o amonio alto",
+          "sslr": {
+            "low": 3.8,
+            "high": 9.5
+          },
+          "p_given_disease": 0.48,
+          "p_given_no_disease": 0.09
+        }
+      ],
+      "default_positive_stratum": "fulminant_ast_gt2000",
+      "default_negative_stratum": "normal_mild",
+      "canonical_concept_id": "test_shared_liver_panel_bilirubin",
+      "feeds_pascal_rx_labs": [
+        "albumin_g_dl",
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "yf_renal_creatinine_urinalysis",
+      "name": "Creatinina sérica, urea, ionograma y orina completa (albuminuria masiva)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar injuria renal aguda precoz y desequilibrios electrolíticos para indicar terapia de reemplazo renal y proteger seguridad farmacológica.",
+      "expected_findings": "Ascenso rápido de creatinina, oliguria y proteinuria intensa.",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "yf_renal_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JTM_SEVERE_YELLOW_FEVER_2019"
+      ],
+      "canonical_concept_id": "test_shared_serum_creatinine",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "El ~85% remite tras fase febril leve, pero el ~15% ingresa a fase tóxica con falla hepática fulminante, hemorragia digestiva masiva, shock, AKI y edema cerebral con mortalidad de 30–60% entre los días 7 y 10.",
+    "expected_course_treated": "Con soporte intensivo protocolizado en UCI (profilaxis de sangrado GI con IBP IV, control de hipoglucemia y amonio, hemodiálisis continua y recambio plasmático en falla fulminante), los sobrevivientes regeneran el parénquima hepático por completo sin cirrosis residual en 2–4 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "24–72 horas de UCI (pico de fase tóxica)",
+        "expected_markers": "Estabilización hemodinámica y de INR, control de glucemia >100 mg/dL, ausencia de hemorragia mayor y prevención de herniación cerebral.",
+        "action_if_no_response": "Escalar a terapia de reemplazo renal continua (CRRT), recambio plasmático de alto volumen y evaluación por centro de trasplante hepático si falla fulminante refractaria (Ho 2019)."
+      },
+      {
+        "timeframe": "Día 7–14 (fase de recuperación)",
+        "expected_markers": "Descenso sostenido de AST/ALT y bilirrubina, recuperación de Factor V/INR y resolución de encefalopatía.",
+        "action_if_no_response": "Descartar sobreinfección bacteriana/fúngica secundaria (neumonía/bacteriemia UCI) o pancreatitis hemorrágica asociada."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fase de infección (días 1–3): viremia, fiebre alta, mialgias, signo de Faget",
+      "Fase de remisión (día 3–4, 24–48 h): mejoría transitoria engañosa",
+      "Fase tóxica / intoxicación (días 4–10): ictericia, AST>ALT, vómito negro, AKI, encefalopatía"
+    ],
+    "complications": [
+      {
+        "name": "Falla hepática fulminante con encefalopatía grado IV y edema cerebral",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Amonio >150 µmol/L, INR >2.5, hipoglucemia refractaria y midriasis/bradicardia por hipertensión endocraneana."
+      },
+      {
+        "name": "Hemorragia digestiva masiva ('vómito negro'), CID e injuria renal aguda anúrica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hematemesis incoercible, caída de hemoglobina y acidosis metabólica con hiperkalemia."
+      }
+    ],
+    "prognosis": "Mortalidad global del 30–60% en pacientes en fase tóxica; los predictores adversos más fuertes son AST >2000–3000 U/L, bilirrubina >6 mg/dL, creatinina >2 mg/dL, edad avanzada y carga viral alta (Ho 2019).",
+    "escalation_or_hospitalization_criteria": [
+      "Cualquier signo de alarma (AST/ALT >5× LSN, ictericia, vómitos, sangrado mucoso, plaquetas <100k, oliguria, confusión o edad >60 años) -> ingreso inmediato a UCI con capacidad de diálisis."
+    ],
+    "follow_up_and_monitoring": "Glucemia cada 1–2 h, hepatograma/INR/fibrinógeno/lactato/amonio/creatinina cada 6–12 h en fase tóxica, vigilancia de infecciones secundarias y notificación sanitaria obligatoria internacional (RSI-OMS)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "yellow_fever_severe_icu_supportive",
+      "scenario_label": "Fiebre Amarilla Grave (Fase Tóxica) — Protocolo de Soporte Intensivo (Ho YL JTM 2019)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con fiebre amarilla en fase tóxica o signos de alarma hepatorrenales (sin antiviral específico aprobado)",
+      "default_horizon_days": 10,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "yf_1L_icu_support_ppi_fluids_neuroprotection",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea UCI: Omeprazol IV (profilaxis gastritis hemorrágica) + Cristaloides Balanceados IV + Lactulosa (encefalopatía)",
+          "selection_criteria": "Base farmacológica protectora en fase tóxica según protocolo USP Brasil (Ho JTM 2019): protege contra hemorragia digestiva alta, mantiene euvolemia/glucemia y reduce hiperamonemia, suspendiendo todo AINE/paracetamol/anticoagulante.",
+          "non_pharmacological_measures": [
+            "Aislamiento vectorial (mosquitero/habitación protegida) durante los primeros 5 días de viremia",
+            "Infusión continua de dextrosa IV para prevenir hipoglucemia fulminante por depleción de glucógeno hepático",
+            "Recambio plasmático terapéutico y terapia de reemplazo renal continua (CRRT) precoces en falla hepatorrenal severa (Ho 2019)",
+            "NUNCA realizar biopsia hepática en vida ni inyecciones intramusculares"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JTM_SEVERE_YELLOW_FEVER_2019",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "Profilaxis universal con IBP IV (gastritis hemorrágica ubicua), manejo activo de hiperamonemia/encefalopatía y corrección dirigida de coagulopatía/hemorragia."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Omeprazol IV",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de la bomba de protones (profilaxis de hemorragia digestiva alta)",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "40 mg IV inicial (80 mg bolo + 8 mg/h si hemorragia digestiva alta activa)",
+                "maintenance_dose": "40 mg IV cada 12–24 horas",
+                "route": "iv",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Durante toda la fase tóxica / estancia en UCI"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "En falla hepática severa no superar 20–40 mg/día salvo sangrado activo.",
+                  "elderly_frail": "Monitorizar magnesio e infecciones nosocomiales en uso prolongado.",
+                  "pregnancy_lactation": "Seguro en embarazo con enfermedad grave."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos de hemorragia digestiva / Hb seriada",
+                  "Magnesemia y enzimas hepáticas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "yellow_fever_gi_bleed_prophylaxis",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.06
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar inhibición CYP2C19 (clopidogrel) y absorción pH-dependiente."
+              }
+            },
+            {
+              "drug_name_es": "Ringer Lactato / Cristaloide Balanceado IV",
+              "inn_en": "ringer_lactate",
+              "drug_class": "Cristaloide isotónico de reanimación",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "Bolos guiados dinámicamente de 250–500 mL si hipoperfusión",
+                "maintenance_dose": "Mantenimiento restrictivo-guiado evitando sobrecarga y edema cerebral",
+                "route": "iv",
+                "frequency_label": "Infusión IV titulada",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 10,
+                  "label": "Durante inestabilidad hemodinámica"
+                },
+                "adjustments": {
+                  "renal": "Ajustar estrictamente en oliguria/AKI (iniciar CRRT precoz si sobrecarga o acidosis).",
+                  "hepatic": "Alternar con solución glucosada si hipoglucemia o hiperlactatemia severa.",
+                  "elderly_frail": "Evitar sobrecarga pulmonar y edema cerebral.",
+                  "pregnancy_lactation": "Titular para sostener perfusión uteroplacentaria."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Balance hídrico horario",
+                  "Glucemia horaria",
+                  "Lactato y Na+ sérico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "yellow_fever_hemodynamic_resuscitation",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Lactulosa enteral (en encefalopatía hepática)",
+              "inn_en": "lactulose",
+              "drug_class": "Disacárido osmótico reductor de amonio",
+              "rxcui": "6218",
+              "atc": [
+                "A06AD11"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "30 mL VO/SNG cada 1–2 h hasta lograr deposición",
+                "maintenance_dose": "15–30 mL VO/SNG cada 6–8 h (meta: 2–3 deposiciones blandas/día)",
+                "route": "enteral_tube",
+                "frequency_label": "Cada 6–8 horas",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 10,
+                  "label": "Mientras persista hiperamonemia o encefalopatía"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Pilar en encefalopatía hepática aguda.",
+                  "elderly_frail": "Evitar diarrea excesiva que cause hipernatremia o hipovolemia.",
+                  "pregnancy_lactation": "Seguro en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Amonio sérico y escala West Haven",
+                  "Na+ y K+ séricos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "enteral_tube",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "yellow_fever_hepatic_encephalopathy",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Cubierto por Tier-2 ATC (A06AD -> OSMOTIC_LAXATIVE_AMMONIA_LOWERING)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "yf_2L_shock_vasopressor_and_crrt",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Shock Refractario / Falla Fulminante: Noradrenalina IV + Soporte Hemoderivados/CRRT",
+          "selection_criteria": "Pacientes en fase tóxica con shock vasopléjico refractario a cristaloides (meta PAM >=65 mmHg) y falla hepatorrenal fulminante.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JTM_SEVERE_YELLOW_FEVER_2019",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "Noradrenalina de primera línea en shock vasopléjico; hemocomponentes guiados por tromboelastometría (ROTEM) o sangrado activo y recambio plasmático en falla fulminante."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Noradrenalina IV",
+              "inn_en": "norepinephrine",
+              "drug_class": "Vasopresor catecolaminérgico alfa-1/beta-1",
+              "rxcui": "7512",
+              "atc": [
+                "C01CA03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.05–1.0 mcg/kg/min IV continuo titulado para PAM >=65 mmHg",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua por vía central",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 7,
+                  "label": "Hasta recuperación del tono vasomotor"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal; sostiene presión de perfusión renal y cerebral.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar isquemia distal y arritmias.",
+                  "pregnancy_lactation": "Preferido en shock crítico en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAM continua por línea arterial",
+                  "Lactato cada 2–4 h",
+                  "Diuresis horaria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "yellow_fever_vasoplegic_shock",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.15
+                },
+                "interaction_watch_notes": "Cubierto por Tier-2 ATC (C01CA -> VASOPRESSOR_CATECHOLAMINE, TACHYCARDIC)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_YF_NSAIDS_ASPIRIN_HEMORRHAGE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A",
+        "B01AC06"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "ANTIPLATELET_ASPIRIN"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en fiebre amarilla: AINEs y aspirina precipitan hemorragia digestiva masiva ('vómito negro') y agravan severamente la injuria renal aguda.",
+      "guideline_ref": "JTM_SEVERE_YELLOW_FEVER_2019"
+    },
+    {
+      "id": "DXGR_YF_ACETAMINOPHEN_HEPATOTOXICITY",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "acetaminophen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01"
+      ],
+      "trigger_rx_tags": [
+        "ANALGESIC_NON_NSAID"
+      ],
+      "message": "A diferencia del dengue, en la fiebre amarilla con hepatitis aguda/fase tóxica el paracetamol potencia la necrosis hepatocelular fulminante: EVITAR en cuanto existan transaminasas elevadas o ictericia.",
+      "guideline_ref": "JTM_SEVERE_YELLOW_FEVER_2019"
+    },
+    {
+      "id": "DXGR_YF_ANTICOAGULANT_BLEED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT",
+        "DOAC"
+      ],
+      "message": "Suspender inmediatamente anticoagulantes en sospecha de fiebre amarilla grave: coagulopatía hepática severa + gastritis hemorrágica conllevan riesgo letal de sangrado GI y cerebral.",
+      "guideline_ref": "JTM_SEVERE_YELLOW_FEVER_2019"
+    },
+    {
+      "id": "DXGR_YF_HEPATOTOXIC_DRUGS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate",
+        "simvastatin",
+        "atorvastatin",
+        "rifampin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01",
+        "C10AA"
+      ],
+      "trigger_rx_tags": [
+        "STATIN",
+        "HEPATOTOXIC_MONITOR"
+      ],
+      "message": "Suspender fármacos hepatotóxicos (valproato, estatinas, rifampicina) durante la hepatitis fulminante por fiebre amarilla.",
+      "guideline_ref": "JTM_SEVERE_YELLOW_FEVER_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JTM_SEVERE_YELLOW_FEVER_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "31150098",
+      "note": "Ho YL et al. J Travel Med 2019 (Severe yellow fever in Brazil)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1D47"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "409ad042bd35e8d0",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_infectious_diseases_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

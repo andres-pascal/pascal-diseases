@@ -1,0 +1,938 @@
+{
+  "id": "pediatric_status_epilepticus",
+  "name_es": "Estatus Epiléptico Pediátrico",
+  "name_en": "Pediatric Status Epilepticus",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "eligibility": {
+    "age_days_min": 30,
+    "age_days_max": 6575,
+    "sex": "any",
+    "pregnancy": "excluded"
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "8A62.0",
+      "title_es": "Estado epiléptico convulsivo (pediátrico)",
+      "title_en": "Convulsive status epilepticus (pediatric)",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1472210615"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G41.0",
+        "G41.9"
+      ],
+      "snomed_ct": [
+        "230456007"
+      ],
+      "mondo": [
+        "MONDO:0005027"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013226"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Estado epiléptico convulsivo infantil",
+      "Estatus convulsivo pediátrico",
+      "Estatus epiléptico refractario pediátrico"
+    ],
+    "synonyms_en": [
+      "Pediatric status epilepticus",
+      "Convulsive status epilepticus in children"
+    ],
+    "specialties": [
+      "Neurología Pediátrica",
+      "Emergentología Pediátrica",
+      "UCI Pediátrica",
+      "Pediatría"
+    ],
+    "organ_systems": [
+      "Neurológico"
+    ],
+    "etiology_category": "functional_neurological",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neurológica pediátrica tiempo-dependiente definida operacionalmente por la ILAE (Trinka 2015) como actividad convulsiva continua >=5 minutos (tiempo T1 para iniciar tratamiento inmediato) o crisis repetitivas sin recuperación del estado de conciencia basal, con alto riesgo de daño neuronal irreversible a partir de los 30 minutos (T2). El manejo escalonado (AES 2016; ESETT NEJM 2019; Gettings Lancet Neurol 2025) exige ABCDE + glucemia capilar STAT en el minuto 0–5, benzodiacepina a DOSIS PLENA (midazolam IM/bucal/IN o lorazepam IV) a los 5–20 min, anticonvulsivante de 2.ª línea IV (levetiracetam 60 mg/kg, fosfenitoína/fenitoína 20 mg/kg o valproato 40 mg/kg) a los 20–40 min y anestésicos en UCIP (midazolam o ketamina IV — Chiriboga 2024) en estatus refractario.",
+    "fisiopatologia_esencial": "La descarga neuronal sostenida induce internalización rápida de receptores inhibidores GABA-A (explicando la farmacorresistencia progresiva a benzodiacepinas tras 15–30 minutos!) y sobreexpresión de receptores excitadores NMDA/AMPA, excitotoxicidad cálcica, acidosis láctica, hipoxemia y eventual fracaso de la autorregulación cerebrovascular.",
+    "epidemiologia_clave": "Incidencia pediátrica de 17–23 por 100,000 niños/año (máxima en menores de 2 años); las etiologías principales son estatus epiléptico febril prolongado (~25–35%), infecciones del SNC, anomalías metabólicas/hipoglucemia/hiponatremia, trauma y epilepsias genéticas (p. ej. síndrome de Dravet).",
+    "factores_de_riesgo": [
+      "Epilepsia previa (baja adherencia, fiebre intercurrente, síndrome de Dravet por mutación SCN1A)",
+      "Infecciones del SNC (meningitis/encefalitis), traumatismo craneal o intoxicaciones (isoniazida, antidepresivos, teofilina)",
+      "Trastornos metabólicos agudos: hipoglucemia, hiponatremia grave (dilución de fórmula en lactantes), hipocalcemia o piridoxina-dependencia en lactantes"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "MINUTO 0–5: SIEMPRE medir GLUCEMIA CAPILAR STAT al pie de cama (una hipoglucemia <60 mg/dL NO cederá con benzodiacepinas — dar Dextrosa 10% 2–5 mL/kg IV inmediatamente!).",
+      "ERROR MÁS FRECUENTE (Gettings 2025): infradosificar la benzodiacepina inicial o retrasarla buscando vía IV! Sin acceso IV inmediato, administrar MIDAZOLAM IM 0.2 mg/kg (máx 10 mg) o bucal/intranasal sin perder un segundo.",
+      "ENSAYO ESETT (NEJM 2019): Levetiracetam (60 mg/kg), Fosfenitoína (20 mg PE/kg) y Valproato (40 mg/kg) tienen eficacia equivalente (~45–47%), pero: EVITAR VALPROATO en <2 años o sospecha metabólica/mitocondrial (hepatotoxicidad fatal) y EVITAR FENITOÍNA/FOSFENITOÍNA en SÍNDROME DE DRAVET (Wirrell 2022 — empeora las crisis!).",
+      "En estatus refractario (>40 min), la KETAMINA IV (antagonista NMDA; metaanálisis Chiriboga 2024) actúa cuando los receptores GABA-A ya se internalizaron y preserva la estabilidad hemodinámica!"
+    ],
+    "trampas_diagnosticas": [
+      "Asumir que el estatus terminó porque cesaron las sacudidas motoras cuando el niño permanece en coma >30 min o con desviación ocular/mioclonías sutiles -> ESTATUS EPILÉPTICO NO CONVULSIVO (exige EEG continuo urgente!).",
+      "Prescribir Meropenem/carbapenémico empírico en un niño epiléptico tratado con Valproato -> desploma en >80% los niveles de valproato en 24 h precipitando estatus epiléptico refractario!",
+      "Usar infusión continua prolongada de propofol en pediatría -> riesgo mortal de síndrome de infusión de propofol (PRIS: acidosis láctica, rabdomiólisis, colapso cardíaco)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pediatric_febrile_seizure",
+        "icd11_code": "8A63.0",
+        "name_es": "Convulsión Febril Simple (<15 min, generalizada, recuperación rápida)",
+        "distinguishing_clue": "Toda crisis febril que supera 5 minutos se maneja operativamente como estatus epiléptico (y >30 min define estatus febril con riesgo de esclerosis hipocampal)."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1D01.0",
+        "name_es": "Meningitis Bacteriana / Encefalitis / Crisis Sintomática por Hiponatremia o Hipoglucemia",
+        "distinguishing_clue": "Fiebre + petequias/rigidez de nuca o glucemia/Na+ críticos: tratar la causa reversible en paralelo al control convulsivo."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pse_continuous_seizure_ge_5min",
+      "name": "Actividad convulsiva tónico-clónica continua >=5 minutos (umbral T1 ILAE) o >=2 crisis sin recuperar conciencia",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0002133",
+      "snomed_ct": "230456007",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "pse_motor_t1",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ILAE_SE_2015",
+      "clinical_pearl": "Define el punto operacional T1 de inicio inmediato de benzodiacepina de 1.ª línea a dosis plena."
+    },
+    {
+      "id": "pse_refractory_post_bzd_20min",
+      "name": "Persistencia de crisis tras 2 dosis adecuadas de benzodiacepina (>=20 minutos — estatus establecido/refractario)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002133",
+      "snomed_ct": "230456007",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "pse_refractory",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESETT_SE_2019",
+      "clinical_pearl": "Indicación inmediata de carga IV de 2.ª línea (levetiracetam 60 mg/kg, valproato 40 mg/kg o fosfenitoína 20 mg PE/kg) y aviso a UCIP."
+    },
+    {
+      "id": "pse_respiratory_depression_cyanosis_hypoxia",
+      "name": "Hipoxemia (SpO2 <92%), cianosis, apnea o depresión respiratoria con riesgo de aspiración",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "hpo_id": "HP:0002098",
+      "snomed_ct": "389087006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "pse_airway_hypoxia",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "GETTINGS_LANCETNEUROL_SE_2025",
+      "clinical_pearl": "O2 de alto flujo inmediato y preparación para secuencia rápida de intubación si depresión respiratoria refractaria."
+    },
+    {
+      "id": "pse_persistent_coma_subtle_se",
+      "name": "Coma persistente (>30 min post-crisis) o sacudidas oculares/faciales sutiles (sospecha de estatus epiléptico no convulsivo)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001259",
+      "snomed_ct": "371632003",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.38,
+        "high": 0.65
+      },
+      "independence_group": "pse_ncse",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "GETTINGS_LANCETNEUROL_SE_2025",
+      "clinical_pearl": "Disociación electromecánica: hasta 20–30% de niños que no despiertan tras estatus convulsivo siguen en estatus electrográfico -> EEG continuo urgente."
+    },
+    {
+      "id": "pse_fever_meningeal_or_focal_onset",
+      "name": "Fiebre elevada concomitante, signos meníngeos o inicio motor focal unilateral (lesión estructural/SNC)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_fever"
+      ],
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.58,
+        "high": 0.82
+      },
+      "independence_group": "pse_etiology_clue",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "AES_SE_2016",
+      "clinical_pearl": "Orienta hacia etiología infecciosa (meningitis/encefalitis -> ceftriaxona + vancomicina + aciclovir) o estructural (TC/RM post-estabilización)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.01,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "Cada minuto de retraso tras T1 (5 min) reduce la respuesta a benzodiacepinas y aumenta la progresión a estatus refractario y daño neuronal (ILAE 2015; Gettings 2025)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.08,
+      "high": 0.22
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 95.0,
+      "icu": 97.0,
+      "ward": 92.0
+    },
+    "fn_catastrophic_k": 90.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 7.5,
+      "icu": 8.5,
+      "ward": 6.0
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "pse_continuous_seizure_ge_5min",
+      "pse_refractory_post_bzd_20min",
+      "pse_respiratory_depression_cyanosis_hypoxia"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 2.2,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.06
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "pse_stat_abcde_glucose_full_dose_bzd_min5",
+      "name": "Minuto 0–5: ABCDE + O2 alto flujo + GLUCEMIA CAPILAR STAT (Dextrosa 10% si <60 mg/dL) -> Minuto 5: Benzodiacepina a DOSIS PLENA (Midazolam IM 0.2 mg/kg o Lorazepam IV 0.1 mg/kg) sin demora!",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "pse_continuous_seizure_ge_5min",
+        "pse_refractory_post_bzd_20min",
+        "pse_respiratory_depression_cyanosis_hypoxia"
+      ],
+      "reason_es": "ILAE 2015 / AES 2016 / Gettings 2025: corregir hipoglucemia reversible y administrar benzodiacepina plena en el minuto 5 previene la internalización de receptores GABA-A y el estatus refractario.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "pse_bedside_capillary_glucose_stat",
+      "name": "Glucemia capilar STAT en el minuto 0 (descartar hipoglucemia reversible <60 mg/dL)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identificar hipoglucemia inmediatamente reversible antes de escalar sedación/anticonvulsivantes.",
+      "expected_findings": "Glucemia <60 mg/dL exige Dextrosa 10% 2–5 mL/kg IV STAT; normoglucemia permite continuar protocolo anticonvulsivante.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2339-0",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AES_SE_2016",
+      "turnaround_hours": 0.03,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "pse_glucose_stat",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AES_SE_2016",
+        "GETTINGS_LANCETNEUROL_SE_2025"
+      ]
+    },
+    {
+      "id": "pse_continuous_eeg_ncse",
+      "name": "Electroencefalograma urgente / Video-EEG continuo (cEEG — Estándar de Oro en estatus no convulsivo y refractario)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar actividad epileptiforme continua cuando el paciente no recupera conciencia post-crisis, descartar crisis psicógenas/distonía y guiar infusión anestésica en UCIP.",
+      "expected_findings": "Descargas epileptiformes continuas o periódicas ictales; normal descarta estatus no convulsivo activo.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 70.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "GETTINGS_LANCETNEUROL_SE_2025",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "icu",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "pse_eeg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GETTINGS_LANCETNEUROL_SE_2025",
+        "ILAE_SE_2015"
+      ]
+    },
+    {
+      "id": "pse_electrolytes_na_ca_mg_gas",
+      "name": "Ionograma (Na+, Ca2+ iónico, Mg2+, K+), gasometría, hepatograma y niveles de anticonvulsivantes",
+      "category": "laboratory",
+      "role": "etiology_identification",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "hypothesis_purpose": "Detectar hiponatremia grave (requiere NaCl 3% IV), hipocalcemia, hipomagnesemia, niveles subterapéuticos o fallo hepático previo a valproato.",
+      "expected_findings": "Hiponatremia <125 mEq/L, hipocalcemia o acidosis láctica transitoria post-ictal.",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AES_SE_2016",
+      "turnaround_hours": 0.35,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "pse_metabolic",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AES_SE_2016"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "qtc_ms"
+      ]
+    },
+    {
+      "id": "pse_urgent_neuroimaging_ct_mri",
+      "name": "Neuroimagen urgente (TC craneal sin contraste o RM cerebral tras estabilización)",
+      "category": "imaging",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Descartar hemorragia intracraneal, ACV pediátrico, masa ocupante, hidrocefalia o maltrato en debut focal, trauma o déficit persistente.",
+      "expected_findings": "Lesión estructural aguda responsable del estatus sintomático agudo.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "GETTINGS_LANCETNEUROL_SE_2025",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.1,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "pse_neuroimg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GETTINGS_LANCETNEUROL_SE_2025"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "ilae_2015_pediatric_se_criteria",
+      "name": "Criterios Operacionales ILAE 2015 / AES 2016 de Estatus Epiléptico Pediátrico",
+      "source_guideline_ref": "ILAE_SE_2015",
+      "criteria_type": "additive_score",
+      "summary": "Crisis convulsiva continua >=5 min (T1), crisis subintrantes sin recuperación de conciencia o estatus electrográfico confirmado en cEEG.",
+      "items": [
+        {
+          "id": "pse_c_t1_clinical",
+          "label": "Actividad convulsiva continua >=5 min (T1 ILAE) o crisis repetitivas sin recuperar conciencia (+2 pts)",
+          "group": "pse",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "pse_continuous_seizure_ge_5min",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "pse_c_eeg_or_refractory",
+          "label": "Confirmación en cEEG de estatus no convulsivo/refractario O persistencia tras benzodiacepinas (+2 pts)",
+          "group": "pse",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "pse_continuous_eeg_ncse",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "finding",
+                  "id": "pse_refractory_post_bzd_20min",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PEDIATRIC_SE_CONFIRMED_PROTOCOL",
+          "label": "Estatus Epiléptico Pediátrico Confirmado (>=2 pts) — Protocolo Escalonado Minuto 5 / 20 / 40",
+          "min_score": 2,
+          "max_score": 4,
+          "clinical_action": "Administrar benzodiacepina plena (5 min), 2.ª línea ESETT IV (20 min) y escalada anestésica/UCIP + cEEG si refractario."
+        },
+        {
+          "classification": "PEDIATRIC_SE_EXCLUDED",
+          "label": "Sin criterios de estatus epiléptico (0–1 pt)",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Evaluar crisis aislada autolimitada, síncope o evento paroxístico no epiléptico."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Tras 30 minutos (T2), excitotoxicidad neuronal irreversible, edema cerebral, hipertermia, rabdomiólisis, acidosis láctica severa, falla respiratoria y alta mortalidad o epilepsia/déficit cognitivo permanente.",
+    "expected_course_treated": "Con benzodiacepina a dosis plena en <5–10 min ceden ~65–75% de los episodios; otro ~45–47% de los persistentes ceden con 2.ª línea IV (ESETT 2019). Mortalidad pediátrica baja (<3%) si etiología febril/epilepsia conocida.",
+    "response_milestones": [
+      {
+        "timeframe": "Minuto 5–20 (Respuesta a Benzodiacepinas)",
+        "expected_markers": "Cese clínico completo de actividad convulsiva y recuperación progresiva de esfuerzo respiratorio.",
+        "action_if_no_response": "A los 20 min (o tras 2 dosis de BZD), administrar inmediatamente carga IV de 2.ª línea (Levetiracetam 60 mg/kg, Valproato 40 mg/kg o Fosfenitoína 20 mg PE/kg)."
+      },
+      {
+        "timeframe": "Minuto 40–60 (Estatus Refractario — UCIP)",
+        "expected_markers": "Control clínico y electrográfico en cEEG; inicio de estudio etiológico completo.",
+        "action_if_no_response": "Intubación + infusión continua de Midazolam o Ketamina IV (Chiriboga 2024) bajo cEEG en UCIP."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Estatus epiléptico temprano (5–20 min — sensible a benzodiacepinas)",
+      "Estatus epiléptico establecido (20–40 min — requiere 2.ª línea IV ESETT)",
+      "Estatus epiléptico refractario (>40 min) y superrefractario (>24 h bajo anestésicos — pensar en FIRES/encefalitis autoinmune)"
+    ],
+    "complications": [
+      {
+        "name": "Depresión respiratoria, hipoxemia y neumonía aspirativa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Apnea o SpO2 <90% tras múltiples dosis de benzodiacepinas o crisis prolongada."
+      },
+      {
+        "name": "Estatus epiléptico no convulsivo (EENC) persistente y daño neurológico hipocampal",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Falta de recuperación del sensorio >30 min tras cese motor -> requiere cEEG urgente."
+      }
+    ],
+    "prognosis": "Muy favorable en estatus febril o epilepsia bien tratada oportunamente; pronóstico gobernado principalmente por la etiología subyacente (meningitis, anoxia, trauma, FIRES).",
+    "escalation_or_hospitalization_criteria": [
+      "Todo estatus epiléptico que requirió 2.ª línea IV o no recupera conciencia -> ingreso hospitalario / UCIP",
+      "Estatus refractario (>40 min), depresión respiratoria o necesidad de cEEG/infusiones continuas -> UCI Pediátrica"
+    ],
+    "follow_up_and_monitoring": "Evaluación por Neurología Pediátrica, EEG, ajuste de medicación de mantenimiento y entrega a la familia de benzodiacepina de rescate domiciliario (midazolam bucal/intranasal o diazepam rectal)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pse_stepped_emergency_protocol",
+      "scenario_label": "Protocolo Escalonado de Estatus Epiléptico Pediátrico (AES 2016 / ESETT 2019 / Gettings 2025)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Niños >=1 mes y adolescentes con estatus epiléptico convulsivo (T1 >=5 min)",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "pse_1L_full_dose_benzodiazepine_midazolam_lorazepam",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "Fase 1 (Minuto 5–20) — 1.ª Línea Benzodiacepina Dosis Plena: Midazolam IM/Bucal (sin vía IV) o Lorazepam IV",
+          "selection_criteria": "Administrar sin demora al cumplirse 5 min de crisis (T1). Si no hay vía IV permeable de inmediato, preferir Midazolam IM 0.2 mg/kg (máx 10 mg).",
+          "non_pharmacological_measures": [
+            "ABCDE, posición lateral de seguridad, aspiración de secreciones, O2 alto flujo y monitorización SpO2/ECG",
+            "Glucemia capilar STAT en minuto 0 (si <60 mg/dL: Dextrosa 10% 2–5 mL/kg IV inmediata)",
+            "En lactantes <1–2 años con estatus refractario criptogénico, administrar ensayo de Piridoxina 100 mg IV"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AES_SE_2016",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Benzodiacepina a dosis plena (midazolam IM 0.2 mg/kg o lorazepam IV 0.1 mg/kg) es la terapia inicial de elección (nivel A); repetir 1 vez si persiste a los 5 min."
+            },
+            {
+              "guideline_id": "GETTINGS_LANCETNEUROL_SE_2025",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Evitar la infradosificación de benzodiacepinas y pasar sin retraso a 2.ª línea tras 2 dosis."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Midazolam IM / IV (1.ª línea inmediata)",
+              "inn_en": "midazolam",
+              "drug_class": "Benzodiacepina agonista GABA-A de acción ultrarrápida",
+              "rxcui": "6960",
+              "atc": [
+                "N05CD08"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "0.2 mg/kg IM (máx 10 mg) o 0.1–0.2 mg/kg IV (máx 4–10 mg); repetir 1 vez a los 5 min si persiste",
+                "maintenance_dose": "En estatus refractario en UCIP: infusión IV continua 0.1–2 mg/kg/h bajo intubación y cEEG",
+                "route": "im",
+                "frequency_label": "Dosis plena STAT (repetir 1 vez a los 5 min)",
+                "dosing_interval_days": 0.01,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Fase 1 de rescate agudo (5–20 min)"
+                },
+                "adjustments": {
+                  "renal": "Vigilar acumulación de metabolito activo en infusiones prolongadas en UCIP con AKI.",
+                  "hepatic": "Aclaramiento CYP3A4 reducido en hepatopatía grave.",
+                  "elderly_frail": "No superar 2 dosis totales de benzodiacepina antes de pasar a 2.ª línea IV (evita depresión respiratoria sin eficacia adicional).",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Esfuerzo respiratorio y SpO2",
+                  "Presión arterial",
+                  "Cese clínico de crisis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_status_epilepticus_phase1_bzd",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.2
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (N05CD08 -> BENZODIAZEPINE, CNS_RESP_DEPRESSANT)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pse_2L_esett_levetiracetam_valproate_phenytoin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Fase 2 (Minuto 20–40 — ESETT NEJM 2019): Levetiracetam IV 60 mg/kg O Valproato IV 40 mg/kg (>=2 años) O Fenitoína IV 20 mg/kg (NO en Dravet)",
+          "selection_criteria": "Estatus establecido refractario a benzodiacepinas. Levetiracetam es el más seguro en <2 años, hepatopatía y síndrome de Dravet; Valproato (40 mg/kg) es altamente eficaz en >=2 años sin sospecha metabólica ni carbapenémicos.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESETT_SE_2019",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "ECA ESETT (incluyendo cohorte pediátrica): levetiracetam 60 mg/kg, valproato 40 mg/kg y fosfenitoína 20 mg PE/kg mostraron eficacia y seguridad equivalentes (~45–47% cese a 60 min)."
+            },
+            {
+              "guideline_id": "WIRRELL_DRAVET_CONSENSUS_2022",
+              "recommendation_class": "Safety Contraindication",
+              "evidence_level": "Grade A",
+              "section_or_note": "Evitar bloqueadores de canales de Na+ (fenitoína/fosfenitoína) en sospecha o diagnóstico de síndrome de Dravet."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levetiracetam IV (carga 60 mg/kg)",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticonvulsivante modulador SV2A no inductor enzimático",
+              "rxcui": "187832",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "60 mg/kg IV (máx 4,500 mg) en infusión de 10–15 minutos",
+                "maintenance_dose": "20–30 mg/kg IV/VO cada 12 horas si se continúa terapia de sostén",
+                "route": "iv",
+                "frequency_label": "Bolo de carga en 10–15 min",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Carga aguda Fase 2 (ESETT) + mantenimiento según neurología"
+                },
+                "adjustments": {
+                  "renal": "Ajustar dosis de mantenimiento si TFG <50 mL/min/1.73m² (la carga inicial no se reduce).",
+                  "hepatic": "Sin ajuste hepático (seguro en hepatopatía y <2 años!).",
+                  "elderly_frail": "Mínimo riesgo de hipotensión, arritmia o depresión respiratoria; seguro en síndrome de Dravet.",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cese de crisis",
+                  "Estado de conciencia",
+                  "Creatinina en mantenimiento"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_se_phase2_levetiracetam_esett",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.14
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (N03AX14 -> ANTICONVULSANT_NON_INDUCER)."
+              }
+            },
+            {
+              "drug_name_es": "Valproato sódico IV (alternativa ESETT SOLO >=2 años sin enfermedad metabólica)",
+              "inn_en": "valproate",
+              "drug_class": "Anticonvulsivante de amplio espectro",
+              "rxcui": "11118",
+              "atc": [
+                "N03AG01"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "40 mg/kg IV (máx 3,000 mg) en infusión de 10 minutos (SOLO en >=2 años sin sospecha mitocondrial/POLG ni hepatopatía!)",
+                "maintenance_dose": "10–15 mg/kg IV/VO cada 12 h según niveles y neurología",
+                "route": "iv",
+                "frequency_label": "Carga IV en 10 min",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Carga aguda Fase 2 (ESETT) — verificar ausencia de carbapenémicos!"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (fracción libre aumenta en hipoalbuminemia).",
+                  "hepatic": "CONTRAINDICADO en hepatopatía, sospecha mitocondrial/POLG o menores de 2 años con etiología no aclarada.",
+                  "elderly_frail": "NUNCA coadministrar con Meropenem/carbapenémicos (caída >80% de niveles de valproato).",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Amonemia y hepatograma",
+                  "Plaquetas",
+                  "Cruce carbapenémicos en Concomitant Pascal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "valproate",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_se_phase2_valproate_esett",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.14
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: CONTRAINDICACIÓN ABSOLUTA con meropenem/carbapenémicos!"
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pse_3L_refractory_ketamine_picu",
+          "line_kind": "2L_salvage",
+          "line_rank": 3,
+          "line_label": "Fase 3 (>40 min — Estatus Refractario en UCIP): Ketamina IV (Antagonista NMDA — Chiriboga 2024) o Infusión de Midazolam bajo cEEG",
+          "selection_criteria": "Estatus epiléptico refractario a benzodiacepina + 2.ª línea IV; ketamina aporta mecanismo antagonista NMDA con mínima hipotensión.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "GETTINGS_LANCETNEUROL_SE_2025",
+              "recommendation_class": "Targeted Salvage",
+              "evidence_level": "Grade B",
+              "section_or_note": "Escalada a infusión anestésica continua (midazolam o ketamina) en UCIP con monitorización cEEG; evitar propofol prolongado en pediatría (PRIS)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fenitoína IV (alternativa 2.ª/3.ª línea si contraindicación a valproato y SIN síndrome de Dravet)",
+              "inn_en": "phenytoin",
+              "drug_class": "Anticonvulsivante bloqueador de canales de sodio (NTI)",
+              "rxcui": "8183",
+              "atc": [
+                "N03AB02"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": "20 mg/kg IV (máx 1,500 mg) a velocidad <=1 mg/kg/min (máx 50 mg/min) con monitorización ECG y PA continua",
+                "maintenance_dose": "5 mg/kg/día IV dividido cada 12 h tras niveles libres",
+                "route": "iv",
+                "frequency_label": "Infusión lenta bajo monitorización ECG",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Alternativa de carga IV (preferir fosfenitoína si disponible; EVITAR en Dravet)"
+                },
+                "adjustments": {
+                  "renal": "Medir fenitoína libre en insuficiencia renal o hipoalbuminemia.",
+                  "hepatic": "Cinética no lineal de Michaelis-Menten; ajustar según niveles libres.",
+                  "elderly_frail": "CONTRAINDICADA en Síndrome de Dravet (mutación SCN1A); riesgo de síndrome del guante púrpura si extravasación.",
+                  "pregnancy_lactation": "Entidad pediátrica — ajustar siempre por peso real (mg/kg) y maduración orgánica neonatal/pediátrica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG continuo (bradicardia/bloqueo AV)",
+                  "Presión arterial",
+                  "Sitio de punción venosa"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "phenytoin",
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "pediatric_se_alternative_sodium_channel_blocker",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.12
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: inductor CYP3A4 potente, cinética no lineal y NTI."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PSE_CARBAPENEM_VALPROATE_CRASH",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_atc_prefixes": [
+        "J01DH"
+      ],
+      "requires_proposed_drug_ids": [
+        "valproate"
+      ],
+      "trigger_rx_tags": [
+        "CARBAPENEM"
+      ],
+      "message": "INTERACCIÓN CRÍTICA: Meropenem (y todo carbapenémico) reduce en 70–90% los niveles séricos de valproato en <24 horas, precipitando recurrencia de estatus epiléptico refractario! Cambiar a levetiracetam o sustituir el carbapenémico.",
+      "guideline_ref": "GETTINGS_LANCETNEUROL_SE_2025"
+    },
+    {
+      "id": "DXGR_PSE_PHENYTOIN_DRAVET_WORSENING",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "ANTICONVULSANT"
+      ],
+      "message": "Atención pediátrica (Wirrell 2022): los bloqueadores de canales de Na+ (fenitoína/fosfenitoína) están contraindicados en Síndrome de Dravet (empeoran el estatus epiléptico) y requieren infusión <=1 mg/kg/min con monitorización ECG continua.",
+      "guideline_ref": "WIRRELL_DRAVET_CONSENSUS_2022"
+    },
+    {
+      "id": "DXGR_PSE_SEIZURE_THRESHOLD_LOWERING",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin",
+        "quetiapine"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA",
+        "J01DE01"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE",
+        "RENAL_NEUROTOXIC_CEFEPIME"
+      ],
+      "message": "Fluoroquinolonas y cefepime en disfunción renal reducen el umbral convulsivo (antagonismo GABA-A) y pueden precipitar estatus epiléptico no convulsivo.",
+      "guideline_ref": "GETTINGS_LANCETNEUROL_SE_2025"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "GETTINGS_LANCETNEUROL_SE_2025"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "WIRRELL_DRAVET_CONSENSUS_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ILAE_SE_2015"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AES_SE_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESETT_SE_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "39637874",
+      "note": "Gettings et al. Lancet Neurol 2025 — Status epilepticus diagnosis and management"
+    },
+    {
+      "type": "PMID",
+      "id": "38881333",
+      "note": "Chiriboga et al. Epilepsia 2024 — Meta-analysis of ketamine in pediatric SE"
+    },
+    {
+      "type": "PMID",
+      "id": "35490361",
+      "note": "Wirrell et al. Epilepsia 2022 — International consensus Dravet syndrome"
+    },
+    {
+      "type": "ICD11",
+      "id": "8A62.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_pediatrics",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "325d9a4f2fcffb70"
+  }
+}

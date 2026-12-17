@@ -1,0 +1,980 @@
+{
+  "id": "cholera_severe_dehydration",
+  "name_es": "Cólera con Deshidratación Grave",
+  "name_en": "Cholera with Severe Dehydration",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "1A00",
+      "title_es": "Cólera",
+      "title_en": "Cholera",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/257068234"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A00.0",
+        "A00.9"
+      ],
+      "snomed_ct": [
+        "63650001"
+      ],
+      "mondo": [
+        "MONDO:0015766"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002771"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Cólera grave",
+      "Cólera asiático",
+      "Diarrea en agua de arroz por Vibrio cholerae",
+      "Shock hipovolémico colérico"
+    ],
+    "synonyms_en": [
+      "Severe cholera",
+      "Cholera gravis",
+      "Vibrio cholerae O1/O139 severe dehydration"
+    ],
+    "specialties": [
+      "Infectología",
+      "Emergentología",
+      "Medicina Interna",
+      "Terapia Intensiva",
+      "Pediatría"
+    ],
+    "organ_systems": [
+      "Gastrointestinal",
+      "Cardiovascular",
+      "Renal / Hidroelectrolítico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección entérica secretora hiperaguda causada por Vibrio cholerae toxigénico (serogrupos O1 y O139), capaz de provocar pérdidas fecales de 10–20 L/día ('diarrea en agua de arroz' indolora y afebril), shock hipovolémico fulminante, acidosis metabólica severa por pérdida de bicarbonato, hipokalemia profunda e injuria renal aguda en menos de 6–12 horas. La piedra angular salvadora de vidas es la reanimación hídrica inmediata con Ringer Lactato IV (Plan C OMS: 100 mL/kg en 3 horas) ANTES de cualquier confirmación microbiológica, complementada con sales de rehidratación oral (SRO) de baja osmolaridad y antibiótico oral en dosis única (doxiciclina 300 mg o azitromicina 1 g) para acortar la purga fecal a la mitad.",
+    "fisiopatologia_esencial": "La toxina colérica (subunidad A) activa constitutivamente la adenilato ciclasa del enterocito del intestino delgado, disparando AMPc intracelular que abre el canal CFTR con secreción masiva de Cl-, HCO3-, Na+, K+ y agua sin invasión ni necrosis mucosa (heces sin leucocitos ni sangre).",
+    "epidemiologia_clave": "Endémico y epidémico en regiones con acceso deficiente a agua potable y saneamiento, crisis humanitarias y catástrofes climáticas; sin tratamiento la mortalidad supera el 50%, pero con rehidratación protocolizada temprana desciende a <1% (Chowdhury CMR 2022; Pietroni Vaccine 2020).",
+    "factores_de_riesgo": [
+      "Consumo de agua no tratada, mariscos crudos o alimentos contaminados en zona endémica o brote activo",
+      "Hipoclorhidria / uso crónico de inhibidores de la bomba de protones (IBP) o gastrectomía (reduce inóculo infectante)",
+      "Grupo sanguíneo O (mayor riesgo de cólera gravis / purga masiva)",
+      "Desnutrición, edades extremas y embarazo (alto riesgo de óbito fetal si no se corrige shock rápidamente)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "El Ringer Lactato IV es estrictamente superior a la solución fisiológica (NaCl 0.9%) porque repone bicarbonato (vía lactato) y potasio, evitando empeorar la acidosis hiperclorémica y la hipokalemia (Pietroni 2020).",
+      "En shock colérico las venas periféricas están colapsadas: si no se canalizan dos accesos gruesos en 2 minutos, usar acceso intraóseo o yugular externa sin demorar la carga de 30 mL/kg en 30 minutos.",
+      "Medir glucemia capilar precozmente (especialmente en niños desnutridos y embarazadas): la hipoglucemia oculta es causa prevenible de convulsiones y coma en cólera grave."
+    ],
+    "trampas_diagnosticas": [
+      "Retrasar la rehidratación IV esperando cultivo en TCBS o resultado de prueba rápida: el diagnóstico de cólera grave durante brotes o viajes es operativo y el paciente muere por shock en horas.",
+      "Prescribir loperamida u otros antimotilidad (contraindicados: no reducen la secreción intestinal y enmascaran secuestro líquido/íleo) o diuréticos/AINEs.",
+      "Subestimar las pérdidas en curso durante la fase de mantenimiento: las heces deben medirse en catre colérico/balde graduado y reponerse volumen a volumen además del déficit inicial."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis / Shock séptico por enteropatógenos invasivos (Shigella, Salmonella)",
+        "distinguishing_clue": "Fiebre alta, dolor cólico intenso y heces con moco/sangre o leucocitos fecales (el cólera es típicamente afebril e indoloro)."
+      },
+      {
+        "disease_id": "clostridioides_difficile_infection",
+        "icd11_code": "1A04",
+        "name_es": "Infección grave por Clostridioides difficile",
+        "distinguishing_clue": "Antecedente de antibióticos/hospitalización, leucocitosis marcada y dolor/distensión abdominal con megacolon."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "1A03.0",
+        "name_es": "Diarrea secretora por E. coli enterotoxigénica (ETEC) o toxina estafilocócica",
+        "distinguishing_clue": "Suele autolimitarse en 24–48 h con menor volumen de purga (<5 L/día) y RDT/cultivo TCBS negativo para V. cholerae."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cholera_profuse_rice_water_diarrhea",
+      "name": "Diarrea acuosa profusa e indolora en 'agua de arroz' (>10–20 mL/kg/h, heces turbias con floculos mucosos y olor a pescado)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002014",
+      "snomed_ct": "409966000",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "cholera_secretory_purge",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Hallazgo cardinal del cólera gravis; puede vaciar >1 litro por hora provocando shock en <6 horas.",
+      "source_ref": "CMR_CHOLERA_2022",
+      "coarse_parent_ids": [
+        "concept_diarrhea_acute"
+      ],
+      "narrative_phrases_es": [
+        "diarrea en agua de arroz",
+        "diarrea acuosa profusa colera",
+        "purga masiva indolora"
+      ]
+    },
+    {
+      "id": "cholera_hypovolemic_shock_hypotension",
+      "name": "Shock hipovolémico severo: PAS <90 mmHg, pulso radial filiforme o ausente, extremidades frías y relleno capilar >3 s",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "cholera_hemodynamics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Define Plan C OMS: exige bolo inmediato de Ringer Lactato IV 30 mL/kg en 30 minutos (adultos) o 1 h (lactantes).",
+      "loinc_code": "8480-6",
+      "canonical_concept_id": "concept_hypotension",
+      "narrative_phrases_es": [
+        "shock hipovolemico por diarrea",
+        "pulso filiforme colera",
+        "hipotension por deshidratacion grave"
+      ]
+    },
+    {
+      "id": "cholera_severe_dehydration_lethargy",
+      "name": "Deshidratación grave OMS (Plan C): letargo/estupor, ojos muy hundidos, incapacidad para beber, signo del pliegue >=2 s y anuria",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001944",
+      "snomed_ct": "34095006",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "cholera_volume_depletion",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "La presencia de >=2 signos de Plan C (letargo, ojos hundidos, no bebe, pliegue muy lento) exige reanimación IV inmediata.",
+      "source_ref": "VACCINE_CHOLERA_CASE_MGMT_2020",
+      "canonical_concept_id": "concept_acute_confusion",
+      "coarse_parent_ids": [
+        "concept_oliguria_anuria"
+      ],
+      "narrative_phrases_es": [
+        "deshidratacion grave plan c",
+        "signo del pliegue lento con anuria",
+        "ojos hundidos y letargo por diarrea"
+      ]
+    },
+    {
+      "id": "cholera_vomiting_cramps_afebrile",
+      "name": "Vómitos claros frecuentes sin fiebre (<38 °C) acompañados de calambres musculares dolorosos en pantorrillas/abdomen",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422400008",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "cholera_gi_electrolyte",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Los calambres reflejan hipokalemia, hipocalcemia y acidosis metabólica; los vómitos impiden la rehidratación oral inicial.",
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting"
+      ],
+      "narrative_phrases_es": [
+        "vomitos sin fiebre y calambres musculares",
+        "calambres severos por diarrea acuosa"
+      ]
+    },
+    {
+      "id": "cholera_tachycardia_compensatory",
+      "name": "Taquicardia sinusal marcada compensadora (FC >110 lpm) y taquipnea por acidosis metabólica",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "cholera_hemodynamics",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Al normalizarse la volemia con Ringer Lactato, la FC y la perfusión mejoran dramáticamente en los primeros 30–60 minutos.",
+      "loinc_code": "8867-4",
+      "canonical_concept_id": "concept_tachycardia"
+    },
+    {
+      "id": "cholera_outbreak_water_exposure",
+      "name": "Exposición epidemiológica a brote de cólera, agua no potable, mariscos crudos o viaje (<5 días) a área endémica",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002014",
+      "snomed_ct": "63650001",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "independence_group": "cholera_epidemiology",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Incubación hiperaguda (2 horas a 5 días): todo caso sospechoso es de notificación sanitaria obligatoria inmediata.",
+      "narrative_phrases_es": [
+        "brote de colera",
+        "viaje a zona endemica de colera",
+        "agua contaminada diarrea masiva"
+      ]
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "La rehidratación IV con Ringer Lactato salva la vida en minutos ante diarrea en agua de arroz y shock; JAMÁS esperar cultivo ni RDT para reanimar."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.005,
+      "high": 0.03
+    },
+    "ward": {
+      "low": 0.004,
+      "high": 0.02
+    },
+    "icu": {
+      "low": 0.005,
+      "high": 0.025
+    },
+    "outpatient": {
+      "low": 0.002,
+      "high": 0.015
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "ward": 88.0,
+      "icu": 96.0,
+      "outpatient": 78.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 16.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.0,
+      "ward": 3.0,
+      "icu": 5.0,
+      "outpatient": 1.8
+    },
+    "acute_instability_delay_rate_per_hour": 14.0,
+    "acute_instability_red_flag_ids": [
+      "cholera_profuse_rice_water_diarrhea",
+      "cholera_hypovolemic_shock_hypotension",
+      "cholera_severe_dehydration_lethargy"
+    ],
+    "l_anchor_full_clu": 11.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cholera_stat_iv_ringer_lactate_plan_c",
+      "name": "Protocolo STAT Plan C OMS: 2 accesos venosos gruesos + Ringer Lactato IV 100 mL/kg en 3 h (30 mL/kg en primeros 30 min) + glucemia capilar + reposición guiada de K+",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "cholera_hypovolemic_shock_hypotension",
+        "cholera_severe_dehydration_lethargy",
+        "cholera_profuse_rice_water_diarrhea"
+      ],
+      "reason_es": "El shock hipovolémico colérico produce muerte en horas si no se restituye el volumen isotónico y el bicarbonato de forma inmediata; la administración de Ringer Lactato reduce la letalidad de >50% a <1%.",
+      "turnaround_hours": 0.08,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cholera_stool_culture_tcbs_pcr",
+      "name": "Cultivo de heces en agar TCBS (tras enriquecimiento en agua peptonada alcalina) y/o PCR múltiple para Vibrio cholerae O1/O139",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmación etiológica definitiva, tipificación O1/O139 y antibiograma para vigilancia de brote y ajuste antimicrobiano.",
+      "expected_findings": "Colonias amarillas sacarosa-positivas en TCBS / detección de genes ctxA y rfb O1/O139 por PCR.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.15
+      },
+      "result_mode": "binary",
+      "loinc_code": "625-4",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cholera_microbiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CMR_CHOLERA_2022"
+      ],
+      "source_ref": "Chowdhury_CMR_Cholera_2022",
+      "is_gold_standard": true,
+      "limitations_and_pitfalls": "Recolectar muestra antes de la dosis antibiótica cuando sea posible sin retrasar jamás la rehidratación IV."
+    },
+    {
+      "id": "cholera_rdt_dipstick",
+      "name": "Prueba inmunocromatográfica rápida en heces (RDT Crystal VC / Cholkit para V. cholerae O1/O139)",
+      "category": "microbiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detección rápida bedside (15 min) durante brotes o en viajeros con diarrea secretora grave.",
+      "expected_findings": "Banda positiva para antígeno LPS O1 u O139 en heces líquidas.",
+      "lr_pos": {
+        "low": 7.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "41458-1",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cholera_microbiology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "guideline_refs": [
+        "CMR_CHOLERA_2022"
+      ],
+      "source_ref": "Chowdhury_CMR_Cholera_2022",
+      "limitations_and_pitfalls": "En brotes confirmados la especificidad puede variar; confirmar casos índice mediante cultivo/PCR."
+    },
+    {
+      "id": "cholera_electrolytes_vbg_renal",
+      "name": "Ionograma sérico (K+, Na+, Cl-), gasometría venosa (HCO3-/pH), creatinina sérica y glucemia",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantificar acidosis metabólica por pérdida de bicarbonato, hipokalemia severa e injuria renal aguda prerrenal, alimentando alertas PASCAL-Rx.",
+      "expected_findings": "Acidosis metabólica con HCO3- <15 mEq/L, hipokalemia (<3.5 mEq/L, enmascarada inicialmente por acidosis) y creatinina elevada.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "24326-1",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cholera_metabolic_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "VACCINE_CHOLERA_CASE_MGMT_2020"
+      ],
+      "strata": [
+        {
+          "stratum_id": "normal_panel",
+          "label": "Ionograma, HCO3- (>=22 mEq/L) y creatinina normales",
+          "sslr": {
+            "low": 0.12,
+            "high": 0.3
+          },
+          "p_given_disease": 0.12,
+          "p_given_no_disease": 0.65
+        },
+        {
+          "stratum_id": "mild_acidosis_hypok",
+          "label": "Acidosis leve-moderada (HCO3- 15–21) o hipokalemia 3.0–3.4 mEq/L",
+          "sslr": {
+            "low": 1.2,
+            "high": 2.6
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.25
+        },
+        {
+          "stratum_id": "severe_acidosis_aki_hypok",
+          "label": "Acidosis severa (HCO3- <15 mEq/L), K+ <3.0 mEq/L y/o IRA prerrenal",
+          "sslr": {
+            "low": 3.2,
+            "high": 7.5
+          },
+          "p_given_disease": 0.46,
+          "p_given_no_disease": 0.1
+        }
+      ],
+      "default_positive_stratum": "severe_acidosis_aki_hypok",
+      "default_negative_stratum": "normal_panel",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "cholera_stool_darkfield_microscopy",
+      "name": "Microscopía directa en campo oscuro de heces frescas con prueba de inmovilización por antisuero",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificación presuntiva rápida de bacilos curvos con movilidad en 'estrella fugaz' en centros con laboratorio de campo.",
+      "expected_findings": "Bacilos muy móviles cuya motilidad cesa inmediatamente tras añadir antisuero anti-O1/O139.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "loinc_code": "664-3",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "cholera_microbiology",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "guideline_refs": [
+        "CMR_CHOLERA_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "who_cholera_plan_c_severe_dehydration",
+      "name": "Criterios Operativos OMS Plan C de Deshidratación Grave en Cólera",
+      "source_guideline_ref": "VACCINE_CHOLERA_CASE_MGMT_2020",
+      "criteria_type": "categorical_rules",
+      "summary": "Diarrea acuosa aguda profusa asociada a >=2 signos de deshidratación grave (letargo/inconsciencia, ojos hundidos, incapacidad de beber, pliegue cutáneo >=2 s) o shock.",
+      "items": [
+        {
+          "id": "chol_crit_rice_water",
+          "label": "Diarrea acuosa profusa aguda (sospecha/brote de cólera)",
+          "group": "cholera_core",
+          "required": true
+        },
+        {
+          "id": "chol_crit_severe_dehyd",
+          "label": ">=2 signos de Plan C OMS (letargo, ojos hundidos, no bebe, pliegue >=2 s) o hipotensión/pulso filiforme",
+          "group": "cholera_core",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "WHO_PLAN_C_SEVERE_CHOLERA",
+          "label": "Cólera con Deshidratación Grave (Plan C OMS — Reanimación IV Inmediata)",
+          "required_item_ids": [
+            "chol_crit_rice_water",
+            "chol_crit_severe_dehyd"
+          ],
+          "clinical_action": "Iniciar Ringer Lactato IV 100 mL/kg en 3 horas, reevaluar cada 15–30 min, agregar SRO en cuanto tolere y administrar doxiciclina 300 mg VO (o azitromicina 1 g VO) al ceder los vómitos."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Pérdida rápida de >10–15% del peso corporal en horas, shock hipovolémico irreversible, acidosis láctica y bicarbonatúrica extrema, necrosis tubular aguda, arritmias por hipokalemia y muerte en >50% de los casos graves en <24 horas.",
+    "expected_course_treated": "Con Ringer Lactato IV Plan C la perfusión y el sensorio se recuperan en 1–3 horas; el antibiótico en dosis única reduce el volumen de diarrea en ~50% y acorta la duración a 24–48 horas con letalidad <1%.",
+    "response_milestones": [
+      {
+        "timeframe": "30–60 minutos (Post-bolo inicial 30 mL/kg)",
+        "expected_markers": "Reaparición de pulso radial firme, PAS >=90 mmHg, mejoría del estado mental y relleno capilar <2 s.",
+        "action_if_no_response": "Repetir bolo rápido de Ringer Lactato 30 mL/kg, verificar permeabilidad de accesos (o intraóseo) y descartar hipoglucemia o sepsis concomitante."
+      },
+      {
+        "timeframe": "3–6 horas (Fin de fase de déficit + transición a SRO)",
+        "expected_markers": "Diuresis restablecida (>=0.5 mL/kg/h), cese de vómitos permitiendo SRO + dosis única de doxiciclina/azitromicina, HCO3- en ascenso y K+ >=3.5 mEq/L.",
+        "action_if_no_response": "Cuantificar pérdidas fecales en curso (reemplazar mL por mL con Ringer Lactato/SRO), suplementar KCl y descartar insuficiencia renal establecida."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Plan A (sin deshidratación): manejo ambulatorio con SRO y zinc en niños",
+      "Plan B (deshidratación moderada): SRO 75 mL/kg en 4 h bajo observación",
+      "Plan C (deshidratación grave / shock hipovolémico): Ringer Lactato IV inmediato 100 mL/kg + antibiótico"
+    ],
+    "complications": [
+      {
+        "name": "Hipokalemia severa (al corregir acidosis) e íleo/arritmias ventriculares",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Debilidad muscular, íleo paralítico, ondas U y QTc prolongado tras expansión inicial sin suplemento de K+."
+      },
+      {
+        "name": "Injuria renal aguda (necrosis tubular) e hipoglucemia grave",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Persistencia de anuria tras normovolemia o convulsiones/coma por glucemia <50 mg/dL."
+      }
+    ],
+    "prognosis": "Excelente (<1% de mortalidad) cuando la rehidratación con Ringer Lactato comienza de inmediato; sin acceso IV oportuno la mortalidad supera el 50%.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente en Plan C (deshidratación grave/shock), vómitos incoercibles, anuria, embarazo, edad extrema o comorbilidad cardíaca/renal -> internación inmediata en unidad de cólera / UCI."
+    ],
+    "follow_up_and_monitoring": "Balance estricto horario de ingresos vs pérdidas fecales/vómitos, signos vitales cada 15–30 min durante fase Plan C, ionograma/glucemia/creatinina seriados y notificación epidemiológica inmediata con saneamiento de contactos."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cholera_severe_dehydration_plan_c",
+      "scenario_label": "Cólera con Deshidratación Grave / Shock Hipovolémico (Plan C OMS)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos y adolescentes con cólera grave (Plan C OMS); en embarazadas y niños preferir Línea 2 con azitromicina",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cholera_1L_ringer_lactate_doxycycline",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Adultos: Ringer Lactato IV (Plan C 100 mL/kg en 3 h) + Doxiciclina 300 mg VO dosis única",
+          "selection_criteria": "Esquema de elección en adultos no embarazados con cólera grave: la rehidratación con Ringer Lactato es inmediata y la doxiciclina se administra en cuanto ceden los vómitos (o por vía IV si intolerancia prolongada).",
+          "non_pharmacological_measures": [
+            "Solución de Rehidratación Oral (SRO) de baja osmolaridad (245 mOsm/L) en cuanto el paciente pueda beber (~5 mL/kg/h) más reposición volumen-a-volumen de pérdidas en curso",
+            "Aislamiento entérico de contacto, cloración segura de excretas y notificación sanitaria inmediata",
+            "Zinc elemental 20 mg/día × 10–14 días en población pediátrica"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CMR_CHOLERA_2022",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Ringer Lactato IV Plan C + doxiciclina 300 mg VO dosis única acorta duración de diarrea, volumen de purga (~50%) y excreción fecal de V. cholerae."
+            },
+            {
+              "guideline_id": "VACCINE_CHOLERA_CASE_MGMT_2020",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "30 mL/kg en 30 min seguidos de 70 mL/kg en 2.5 h; reevaluar pulso y perfusión cada 15–30 min."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ringer Lactato IV (cristaloide isotónico balanceado)",
+              "inn_en": "ringer_lactate",
+              "drug_class": "Cristaloide balanceado con lactato/potasio",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "30 mL/kg IV rápido en 30 min (repetir si pulso radial ausente/filiforme)",
+                "maintenance_dose": "70 mL/kg IV en las siguientes 2.5 h + reposición mL por mL de pérdidas fecales",
+                "route": "iv",
+                "frequency_label": "Infusión IV rápida guiada por pérdidas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta corregir déficit y tolerar SRO exclusiva"
+                },
+                "adjustments": {
+                  "renal": "Vigilar diuresis y sobrecarga si necrosis tubular establecida tras reanimación.",
+                  "hepatic": "Sin ajuste (el lactato se metaboliza adecuadamente al restaurar perfusión).",
+                  "elderly_frail": "Auscultar bases pulmonares cada hora para prevenir edema pulmonar iatrogénico.",
+                  "pregnancy_lactation": "Esencial y prioritario en embarazo para prevenir hipoperfusión placentaria."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Pulso radial y PA cada 15–30 min",
+                  "Volumen de heces y diuresis horarios",
+                  "K+, HCO3- y glucemia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cholera_plan_c_iv_resuscitation",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.2
+                },
+                "interaction_watch_notes": "Protegido por Tier-2 ATC (B05BB -> IV_CRYSTALLOID_FLUID); añadir KCl suplementario si K+ <3.5 mEq/L tras restaurar diuresis."
+              }
+            },
+            {
+              "drug_name_es": "Doxiciclina",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina (antibiótico adyuvante en dosis única)",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "300 mg VO en dosis única (al cesar vómitos y recuperar estabilidad)",
+                "maintenance_dose": "Dosis única de 300 mg VO (sin mantenimiento requerido en cepas sensibles)",
+                "route": "oral",
+                "frequency_label": "Dosis única",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única (1 día)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (eliminación predominantemente no renal).",
+                  "hepatic": "Usar con cautela en hepatopatía severa.",
+                  "elderly_frail": "Administrar con abundante agua y erguido para evitar esofagitis.",
+                  "pregnancy_lactation": "Evitar en embarazo (preferir Azitromicina 1 g VO dosis única — Línea 2)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cese de purga en 24–48 h",
+                  "Separar >=2–4 h de calcio/hierro/zinc"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cholera_adjunctive_antimicrobial",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar quelación con cationes polivalentes (calcio/hierro/antiácidos)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cholera_2L_azithromycin_or_ciprofloxacin",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Embarazo / Pediatría / Resistencia a Tetraciclinas: Azitromicina 1 g VO o Ciprofloxacino 1 g VO",
+          "selection_criteria": "Azitromicina 1 g VO dosis única es el antibiótico de elección en embarazadas, niños (20 mg/kg) y brotes con resistencia a doxiciclina; Ciprofloxacino 1 g VO dosis única solo si susceptibilidad confirmada.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CMR_CHOLERA_2022",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Azitromicina 1 g VO dosis única muestra eficacia superior o equivalente en cepas resistentes a tetraciclinas y seguridad en embarazo/niños."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Azitromicina",
+              "inn_en": "azithromycin",
+              "drug_class": "Macrólido azálido (sin inhibición CYP3A4)",
+              "rxcui": "18631",
+              "atc": [
+                "J01FA10"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg VO dosis única (niños: 20 mg/kg máx 1 g)",
+                "maintenance_dose": "Dosis única de 1000 mg VO",
+                "route": "oral",
+                "frequency_label": "Dosis única",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única (1 día)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en colestasis severa.",
+                  "elderly_frail": "Verificar K+ y QTc basal (macrólido QT_KNOWN).",
+                  "pregnancy_lactation": "Antibiótico de elección en embarazo con cólera grave."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "K+ sérico (>=3.5 mEq/L) y QTc",
+                  "Reducción del débito fecal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cholera_pregnancy_or_doxy_resistant",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Cubierto por Tier-2 ATC (J01FA10 -> MACROLIDE, QT_KNOWN; excluido de CYP3A4_STRONG_INH)."
+              }
+            },
+            {
+              "drug_name_es": "Ciprofloxacino",
+              "inn_en": "ciprofloxacin",
+              "drug_class": "Fluoroquinolona (solo si susceptibilidad documentada en brote)",
+              "rxcui": "2551",
+              "atc": [
+                "J01MA02"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "1000 mg VO dosis única (solo si antibiograma local confirma sensibilidad)",
+                "maintenance_dose": "Dosis única de 1000 mg VO",
+                "route": "oral",
+                "frequency_label": "Dosis única",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única (1 día)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste para dosis única; ajustar si pauta repetida con CrCl <30 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar QTc, K+ y riesgo de delirio/tendinopatía.",
+                  "pregnancy_lactation": "Evitar en embarazo (preferir azitromicina)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc y potasemia",
+                  "Separar de cationes polivalentes >=2–4 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ciprofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cholera_alternative_fluoroquinolone",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar QT_KNOWN en hipokalemia colérica y CYP1A2_STRONG_INH."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CHOLERA_LOOP_DIURETIC_SHOCK",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC"
+      ],
+      "message": "CONTRAINDICADO diurético de asa (furosemida) en cólera con deshidratación grave: agrava el shock hipovolémico letal y precipita hipokalemia profunda y arritmias ventriculares.",
+      "guideline_ref": "VACCINE_CHOLERA_CASE_MGMT_2020"
+    },
+    {
+      "id": "DXGR_CHOLERA_NSAID_AKI",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en cólera grave: la depleción profunda de volumen convierte la inhibición de prostaglandinas renales en necrosis tubular aguda / IRA severa.",
+      "guideline_ref": "VACCINE_CHOLERA_CASE_MGMT_2020"
+    },
+    {
+      "id": "DXGR_CHOLERA_CATION_DOXY_CHELATION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA",
+        "B03A"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION"
+      ],
+      "message": "Cationes polivalentes (calcio, hierro, zinc o antiácidos simultáneos) quelan doxiciclina y ciprofloxacino en luz intestinal, reduciendo su eficacia; espaciar >=2–4 horas.",
+      "guideline_ref": "CMR_CHOLERA_2022",
+      "requires_proposed_drug_ids": [
+        "doxycycline",
+        "ciprofloxacin"
+      ]
+    },
+    {
+      "id": "DXGR_CHOLERA_QT_HYPOKALEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ondansetron",
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "A04AA01",
+        "C01BD01"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "Precaución extrema / evitar prolongadores del QT (ondansetrón, amiodarona) sin corregir primero la hipokalemia por purga colérica (alto riesgo de Torsades de Pointes).",
+      "guideline_ref": "VACCINE_CHOLERA_CASE_MGMT_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "CMR_CHOLERA_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "VACCINE_CHOLERA_CASE_MGMT_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "35726607",
+      "note": "Chowdhury F et al. Clin Microbiol Rev 2022"
+    },
+    {
+      "type": "PMID",
+      "id": "31668817",
+      "note": "Pietroni MAC. Vaccine 2020"
+    },
+    {
+      "type": "ICD11",
+      "id": "1A00"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "1669d3787ea813c4",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_infectious_diseases_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

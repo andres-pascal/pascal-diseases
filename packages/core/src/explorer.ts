@@ -230,8 +230,39 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
       if (f.canonical_concept_id !== undefined) {
         const scIdx = findingCanonToScIdx.get(f.canonical_concept_id);
         if (scIdx !== undefined) {
-          if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = f.id;
-          replacedKeys.add(`${did}:${f.id}`);
+          const sc = sharedConcepts[scIdx];
+          const rawLo = Number(f.lr_pos?.low ?? 1.0);
+          const rawHi = Number(f.lr_pos?.high ?? 1.0);
+          const shouldDemoteToCoarse =
+            sc.granularity === "coarse_symptom" ||
+            (Boolean(f.is_red_flag) && !Boolean(sc.is_red_flag)) ||
+            ((sc.concept_id === "concept_fever" || sc.concept_id === "concept_tachycardia") && (rawLo >= 1.5 || rawHi > 2.2));
+          if (shouldDemoteToCoarse) {
+            if (!(did in resolvedSharedTargets[scIdx]) && f.lr_pos && rawHi > 1.08) {
+              const cmap = resolvedCoarseTargets[scIdx];
+              if (!(did in cmap)) {
+                const cLo = Math.floor(Math.min(rawLo, Math.min(1.25, Math.max(1.02, rawLo * 0.65))) * 100.0 + 0.5) / 100.0;
+                const cHi = Math.floor(Math.min(rawHi, Math.min(1.8, Math.max(cLo + 0.05, rawHi * 0.65))) * 100.0 + 0.5) / 100.0;
+                if (cLo * cHi > 1.001) {
+                  cmap[did] = {
+                    lr_pos: { low: cLo, high: cHi },
+                    axis: f.independence_group ?? "semiology",
+                    r_g: 0.55,
+                    evidence_grade: f.evidence_grade ?? "C",
+                    subsumed_by_native_findings: [f.id],
+                  };
+                }
+              } else {
+                const prev = cmap[did];
+                const subs = [...(prev.subsumed_by_native_findings ?? [])];
+                if (!subs.includes(f.id)) subs.push(f.id);
+                cmap[did] = { ...prev, subsumed_by_native_findings: subs };
+              }
+            }
+          } else {
+            if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = f.id;
+            replacedKeys.add(`${did}:${f.id}`);
+          }
         }
       }
       if (f.coarse_parent_ids && f.coarse_parent_ids.length > 0) {
@@ -243,13 +274,15 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
           if (!(did in cmap)) {
             const rawLo = Number(f.lr_pos?.low ?? 1.3);
             const rawHi = Number(f.lr_pos?.high ?? 1.8);
-            const lrLo = Math.round(Math.min(1.25, Math.max(1.05, rawLo * 0.65)) * 100) / 100;
-            const lrHi = Math.round(Math.min(1.8, Math.max(lrLo + 0.15, rawHi * 0.65)) * 100) / 100;
+            if (rawHi <= 1.08) continue;
+            const lrLo = Math.floor(Math.min(rawLo, Math.min(1.25, Math.max(1.02, rawLo * 0.65))) * 100.0 + 0.5) / 100.0;
+            const lrHi = Math.floor(Math.min(rawHi, Math.min(1.8, Math.max(lrLo + 0.05, rawHi * 0.65))) * 100.0 + 0.5) / 100.0;
+            if (lrLo * lrHi <= 1.001) continue;
             cmap[did] = {
               lr_pos: { low: lrLo, high: lrHi },
               axis: f.independence_group ?? "semiology",
               r_g: 0.55,
-              evidence_grade: "C",
+              evidence_grade: f.evidence_grade ?? "C",
               subsumed_by_native_findings: [f.id],
             };
           } else {
@@ -538,6 +571,48 @@ export function isDiseaseBiologicallyEligible(
     return false;
   }
   return true;
+}
+
+function isEligibilityPriorScaled(disease: DiseaseEntry): boolean {
+  const el = disease.eligibility;
+  if (!el) return false;
+  if (el.age_days_max !== undefined && el.age_days_max !== null && el.age_days_max <= 6600) return true;
+  if (el.pregnancy === "required" || el.pregnancy === "postpartum_or_pregnant") return true;
+  return false;
+}
+
+function resolveSubpopPriorOverride(
+  disease: DiseaseEntry,
+  setting: CareSettingDx,
+  demographics?: PatientDemographics | null,
+  modifiers?: PatientModifiers | null,
+): Interval | undefined {
+  const el = disease.eligibility;
+  if (!el) return undefined;
+  const base = disease.pretest_priors_by_setting?.[setting];
+  if (!base) return undefined;
+  if (modifiers) {
+    for (const ov of disease.prior_spectrum_overrides ?? []) {
+      const mv = (modifiers as Record<string, unknown>)[ov.modifier_key];
+      if (mv !== undefined && mv === ov.modifier_value && ov.override_prior) return undefined;
+    }
+  }
+  let capHi = 1.0;
+  const effAgeDays = resolveEffectiveAgeDays(demographics);
+  if (effAgeDays === null && el.age_days_max !== undefined && el.age_days_max !== null) {
+    if (el.age_days_max <= 35) capHi = Math.min(capHi, 0.015);
+    else if (el.age_days_max <= 750) capHi = Math.min(capHi, 0.025);
+    else if (el.age_days_max <= 6600) capHi = Math.min(capHi, 0.035);
+  }
+  const pregMod = modifiers?.pregnancy;
+  if ((el.pregnancy === "required" || el.pregnancy === "postpartum_or_pregnant") && pregMod !== true) {
+    capHi = Math.min(capHi, 0.025);
+  }
+  if (base.high <= capHi + 1e-9) return undefined;
+  const factor = capHi / base.high;
+  const lo = Math.max(0.0005, Math.min(base.low, base.low * factor));
+  const hi = Math.max(lo + 0.0005, capHi);
+  return { low: lo, high: hi };
 }
 
 export function compileBedsideVitals(
@@ -1114,11 +1189,11 @@ export function estimateDiseaseRxCoupling(
     if ((gr.requires_proposed_drug_ids ?? []).length > 0) continue;
     const matched: string[] = [];
     let usedTier2 = false;
-    for (const tid of gr.trigger_drug_ids) {
+    for (const tid of gr.trigger_drug_ids ?? []) {
       if (bSet.has(tid)) matched.push(tid);
     }
     for (const ba of bAtcs) {
-      for (const pref of gr.trigger_atc_prefixes) {
+      for (const pref of gr.trigger_atc_prefixes ?? []) {
         if (ba.atc.some((c) => c.startsWith(pref))) matched.push(ba.id);
       }
     }
@@ -1358,6 +1433,7 @@ export interface CompiledCubeIndex {
   readonly modifierToDiseases: ReadonlyMap<string, ReadonlySet<string>>;
   readonly vitalPrefillDiseases: ReadonlySet<string>;
   readonly abcdeSensitiveDiseases: ReadonlySet<string>;
+  readonly eligibilityScaledDiseases: ReadonlySet<string>;
   readonly coexistencePairsUnique: readonly (readonly [string, string, string])[];
   readonly zeroBaselineBySetting: Record<string, Map<string, ZeroBaselineEntry>>;
 }
@@ -1417,6 +1493,7 @@ export function compileCubeIndex(cube: DiseaseCubeV2): CompiledCubeIndex {
   const modifierToDiseases = new Map<string, Set<string>>();
   const vitalPrefillDiseases = new Set<string>();
   const abcdeSensitiveDiseases = new Set<string>();
+  const eligibilityScaledDiseases = new Set<string>();
 
   for (const did of Object.keys(diseases).sort(cmpAscii)) {
     const d = diseases[did];
@@ -1425,6 +1502,9 @@ export function compileCubeIndex(cube: DiseaseCubeV2): CompiledCubeIndex {
     }
     if (d.clinical_loss_profile?.acute_instability_delay_rate_per_hour && d.clinical_loss_profile.acute_instability_delay_rate_per_hour > 0) {
       abcdeSensitiveDiseases.add(did);
+    }
+    if (isEligibilityPriorScaled(d)) {
+      eligibilityScaledDiseases.add(did);
     }
 
     const modKeys = new Set<string>();
@@ -1486,6 +1566,7 @@ export function compileCubeIndex(cube: DiseaseCubeV2): CompiledCubeIndex {
     modifierToDiseases,
     vitalPrefillDiseases,
     abcdeSensitiveDiseases,
+    eligibilityScaledDiseases,
     coexistencePairsUnique,
     zeroBaselineBySetting: {},
   };
@@ -1534,6 +1615,7 @@ function getZeroBaselineForSetting(
       }
     }
     const ev = evaluateHypothesisV2(d, setting, {}, {
+      pretestOverride: resolveSubpopPriorOverride(d, setting, null, null),
       cubeVersion: cube.cube_version,
       extraEvidenceItems: extraItems,
       skipVoi: largePool,
@@ -1839,7 +1921,7 @@ export function evaluateExplorerPool(
     }
   }
 
-  // 2. Fan-out tests
+  // 2. Fan-out tests (skip incompatible result_mode on mixed shared test concepts instead of crashing pool)
   for (const cid of Object.keys(cTests).sort(cmpAscii)) {
     const val = cTests[cid];
     if (val === "not_done" || val === "unknown" || val === null || val === undefined) continue;
@@ -1848,6 +1930,19 @@ export function evaluateExplorerPool(
       throw new Error(`Unknown explorer test concept '${cid}'`);
     }
     for (const [did, nativeId] of Object.entries(entry.disease_targets)) {
+      const targetTest = (cube.diseases[did]?.hypothesis_validation_tests ?? []).find((t) => t.id === nativeId);
+      const tMode = targetTest?.result_mode ?? "binary";
+      if (typeof val === "number" && tMode === "binary") continue;
+      if (typeof val === "object" && val !== null && tMode !== "dynamic_delta") continue;
+      if (
+        typeof val === "string" &&
+        val !== "positive" &&
+        val !== "negative" &&
+        val !== "indeterminate" &&
+        (tMode === "binary" || !(targetTest?.strata ?? []).some((s) => s.stratum_id === val))
+      ) {
+        continue;
+      }
       pdt[did] = pdt[did] ?? {};
       pdt[did][nativeId] = val;
     }
@@ -1890,6 +1985,9 @@ export function evaluateExplorerPool(
     }
     if (abcdeCritical) {
       for (const did of idx.abcdeSensitiveDiseases) touchedIds.add(did);
+    }
+    if (resolveEffectiveAgeDays(options.demographics) !== null || effModifiers.pregnancy === true) {
+      for (const did of idx.eligibilityScaledDiseases) touchedIds.add(did);
     }
     const candSet = new Set(candidateIds);
     const prefillTargets = Array.from(touchedIds).filter((did) => candSet.has(did));
@@ -2046,11 +2144,13 @@ export function evaluateExplorerPool(
     rxCouplings.set(did, rxC);
     rxArgsByDid.set(did, [rxFull, rxEmp]);
 
+    const subpopPrior = resolveSubpopPriorOverride(d, setting, options.demographics, effModifiers as PatientModifiers);
     const stage1SkipVoi = useFastIndex && (largePool || touchedIds.size > 15);
     const ev = evaluateHypothesisV2(d, setting, pdt[did] ?? {}, {
       findingResults: pdf[did],
       patientModifiers: effModifiers as PatientModifiers,
       criteriaAnswers: mergedCriteria[did],
+      pretestOverride: subpopPrior,
       rxLineHarmFullClu: rxFull,
       rxLineHarmEmpClu: rxEmp,
       cubeVersion: cube.cube_version,
@@ -2065,7 +2165,7 @@ export function evaluateExplorerPool(
     evalHasVoi.set(did, !stage1SkipVoi);
 
     if (pdt[did] && Object.keys(pdt[did]).length > 0) {
-      const semHc = runHcclr(d, setting, {}, pdf[did], effModifiers as PatientModifiers, undefined, {
+      const semHc = runHcclr(d, setting, {}, pdf[did], effModifiers as PatientModifiers, subpopPrior, {
         ageYears,
         informantReliability,
         extraEvidenceItems: extraItems,
@@ -2129,17 +2229,27 @@ export function evaluateExplorerPool(
     targetIds = Array.from(evals.keys()).sort(cmpAscii);
   }
 
-  // Stage 2: Exact VoI + 2-Step Bellman ONLY on targetIds (Top-15 EVPI deterministic cap on large pools)
-  const voiTargetIds =
-    targetIds.length > 15 && largePool
-      ? targetIds
-          .slice()
-          .sort((a, b) => {
-            const diff = (evpiByDid.get(b) ?? 0) - (evpiByDid.get(a) ?? 0);
-            return diff !== 0 ? diff : cmpAscii(a, b);
-          })
-          .slice(0, 15)
-      : targetIds;
+  // Stage 2: Exact VoI + 2-Step Bellman on Top-8 Posterior U Top-12 EVPI (bounded <=20 targets even at N=1,211!)
+  let voiTargetIds: string[];
+  if (targetIds.length > 15 && largePool) {
+    const topByPost = targetIds
+      .slice()
+      .sort((a, b) => {
+        const diff = (evals.get(b)?.posterior_mid ?? 0) - (evals.get(a)?.posterior_mid ?? 0);
+        return diff !== 0 ? diff : cmpAscii(a, b);
+      })
+      .slice(0, 8);
+    const topByEvpi = targetIds
+      .slice()
+      .sort((a, b) => {
+        const diff = (evpiByDid.get(b) ?? 0) - (evpiByDid.get(a) ?? 0);
+        return diff !== 0 ? diff : cmpAscii(a, b);
+      })
+      .slice(0, 12);
+    voiTargetIds = Array.from(new Set([...topByPost, ...topByEvpi])).sort(cmpAscii);
+  } else {
+    voiTargetIds = targetIds;
+  }
   const targetSet = new Set<string>(voiTargetIds);
 
   if (useFastIndex) {
@@ -2152,6 +2262,7 @@ export function evaluateExplorerPool(
             findingResults: pdf[did],
             patientModifiers: effModifiers as PatientModifiers,
             criteriaAnswers: mergedCriteria[did],
+            pretestOverride: resolveSubpopPriorOverride(diseases[did], setting, options.demographics, effModifiers as PatientModifiers),
             rxLineHarmFullClu: rxFull,
             rxLineHarmEmpClu: rxEmp,
             cubeVersion: cube.cube_version,

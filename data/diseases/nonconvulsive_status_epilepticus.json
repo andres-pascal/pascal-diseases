@@ -1,0 +1,938 @@
+{
+  "id": "nonconvulsive_status_epilepticus",
+  "name_es": "Estatus Epiléptico No Convulsivo (EENC)",
+  "name_en": "Nonconvulsive Status Epilepticus (NCSE)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "8A62.1",
+      "title_es": "Estado epiléptico no convulsivo",
+      "title_en": "Non-convulsive status epilepticus",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1445005579"
+    },
+    "cross_maps": {
+      "icd10": [
+        "G41.2",
+        "G41.8"
+      ],
+      "snomed_ct": [
+        "230459000"
+      ],
+      "mondo": [
+        "MONDO:0005553"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013226"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Estado epiléptico no convulsivo",
+      "EENC",
+      "Estatus epiléptico sutil / electrográfico",
+      "Estatus de ausencias o focal con alteración de conciencia"
+    ],
+    "synonyms_en": [
+      "NCSE",
+      "Nonconvulsive status epilepticus",
+      "Subtle status epilepticus",
+      "Electrographic status epilepticus"
+    ],
+    "specialties": [
+      "Neurología",
+      "Medicina Intensiva",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central"
+    ],
+    "etiology_category": "neurological_degenerative",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia neurológica infradiagnosticada caracterizada por actividad epiléptica electrográfica continua o recurrente (>=10 min según ILAE) sin convulsiones tónico-clónicas prominentes, manifestándose como coma inexplicable, delirium fluctuante, afasia/catatonia o signos motores mínimos (mioclonías palpebrales, nistagmo, desviación ocular). El diagnóstico definitivo exige EEG urgente o continuo según los Criterios de Salzburgo (Gettings Lancet Neurol 2025). En pacientes críticos de UCI es imperativo identificar causas farmacológicas reversibles (neurotoxicidad por cefepime en insuficiencia renal o caída de valproato por carbapenémicos) y equilibrar el control rápido de crisis frente a los riesgos de sedación excesiva/intubación innecesaria en formas sin coma.",
+    "fisiopatologia_esencial": "Persistencia de descargas neuronales sincrónicas corticales/talamocorticales por disociación electromecánica (tras un estatus convulsivo parcialmente tratado) o lesión cortical/encefalitis aguda (NORSE/FIRES), provocando hipermetabolismo neuronal, fallo energético, edema citotóxico y daño excitotóxico progresivo si no se controla.",
+    "epidemiologia_clave": "Presente en 8–20% de los pacientes en coma inexplicable en UCI y hasta 15–48% de quienes no recuperan conciencia tras el cese motor de un estatus epiléptico convulsivo. Mortalidad dependiente de la etiología y el coma (18–50% en EENC con coma en UCI vs <5% en EENC de ausencias).",
+    "factores_de_riesgo": [
+      "Estatus epiléptico convulsivo reciente sin recuperación de la conciencia en 20–30 min",
+      "Lesión cerebral aguda (ACV, hemorragia intracraneal, trauma, infección del SNC, encefalitis autoinmune/NORSE, posparo cardíaco)",
+      "Exposición a antibióticos neurotóxicos (cefepime en insuficiencia renal, fluoroquinolonas) o interacción meropenem + valproato",
+      "Epilepsia previa con suspensión de fármacos anticrisis o alteraciones metabólicas graves"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Todo paciente que NO despierta progresivamente >20–30 minutos tras el cese motor de una convulsión debe someterse a EEG urgente/continuo para descartar EENC (Gettings Lancet Neurol 2025).",
+      "Revisar de inmediato la lista de fármacos: CEFEPIME en pacientes con TFG disminuida es una causa clásica y totalmente reversible de EENC en UCI/sala.",
+      "En EENC SIN coma (focal con alteración de conciencia o de ausencias), evitar la escalada precipitada a coma anestésico/intubación: priorizar benzodiacepinas tituladas + fármacos IV no sedantes (levetiracetam, valproato, lacosamida).",
+      "En EENC refractario de novo sin causa estructural (NORSE/FIRES), el consenso internacional 2022 recomienda estudio de LCR + panel autoinmune e inmunoterapia temprana (<72 h)."
+    ],
+    "trampas_diagnosticas": [
+      "Atribuir a 'estado posictal prolongado' o 'delirium hipoactivo' a un paciente que permanece confuso o comatoso sin realizar EEG.",
+      "Cargar ácido valproico IV en un paciente séptico que recibe meropenem/imipenem (el nivel de valproato cae 60–90% en <48 h).",
+      "Intubar y anestesiar agresivamente un estatus focal/de ausencias estable en un anciano frágil cuando la morbilidad de la anestesia supera a la de las crisis."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "delirium_acute_confusional",
+        "icd11_code": "6D70",
+        "name_es": "Delirium tóxico-metabólico o séptico",
+        "distinguishing_clue": "EEG muestra enlentecimiento difuso (ondas theta/delta) u ondas trifásicas SIN descargas epileptiformes >2.5 Hz ni evolución espacio-temporal."
+      },
+      {
+        "disease_id": "catatonia_acute",
+        "icd11_code": "6A40",
+        "name_es": "Catatonía aguda",
+        "distinguishing_clue": "Mutismo, estupor y flexibilidad cérea que responden a lorazepam pero con EEG sin actividad ictal."
+      },
+      {
+        "disease_id": "hepatic_encephalopathy",
+        "icd11_code": "DB99.5",
+        "name_es": "Encefalopatía hepática o urémica",
+        "distinguishing_clue": "Asterixis, hiperamoniemia/uremia y ondas trifásicas lentas generalizadas en EEG (pueden coexistir con EENC en UCI)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ncse_persistent_unexplained_coma_or_delirium",
+      "name": "Coma inexplicable o delirium/confusión fluctuante prolongada (>20–30 min sin causa clara)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "419284004",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "ncse_consciousness_alteration",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Síntoma cardinal: obliga a solicitar EEG urgente en urgencias y monitoreo cEEG en UCI."
+    },
+    {
+      "id": "ncse_subtle_motor_automatisms_eye_deviation",
+      "name": "Signos motores sutiles: mioclonías palpebrales/peribucales, nistagmo rítmico, desviación tónica ocular o automatismos",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001336",
+      "snomed_ct": "17450006",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "ncse_subtle_motor_signs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Abrir siempre los párpados del paciente comatoso y observar durante 60 segundos buscando sacudidas rítmicas sutiles o desviación ocular."
+    },
+    {
+      "id": "ncse_prior_convulsive_seizure_no_recovery",
+      "name": "Crisis convulsiva tónico-clónica reciente sin recuperación del nivel de conciencia basal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "91175000",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "ncse_post_convulsive_transition",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Disociación electromecánica: hasta 15–48% continúan en estatus electrográfico oculto tras cesar las sacudidas."
+    },
+    {
+      "id": "ncse_acute_aphasia_catatonia_behavioral_change",
+      "name": "Afasia aguda fluctuante, mutismo, estado crepuscular o conducta bizarra subaguda",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_speech_deficit",
+      "hpo_id": "HP:0002381",
+      "snomed_ct": "87486003",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "ncse_focal_cognitive",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Presentación típica del EENC focal con alteración de conciencia en adultos mayores (frecuentemente confundido con ACV o psicosis)."
+    },
+    {
+      "id": "ncse_structural_or_icu_risk_factor",
+      "name": "Lesión cerebral aguda, epilepsia previa o exposición a cefepime en falla renal / carbapenémico+valproato",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "84757009",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.65
+      },
+      "independence_group": "ncse_predisposition",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La revisión farmacológica urgente detecta iatrogenia prevenible por cefepime o interacción carbapenémico-valproato."
+    },
+    {
+      "id": "ncse_clinical_response_to_iv_bzd_trial",
+      "name": "Mejoría clínica y/o electroencefalográfica clara tras prueba con benzodiacepina IV",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "230459000",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.75
+      },
+      "independence_group": "ncse_pharmacologic_response",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La sola normalización del EEG sin mejoría clínica puede ocurrir en encefalopatías metabólicas: valorar respuesta clínica Y eléctrica (Criterios de Salzburgo)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "La actividad electrográfica sostenida causa excitotoxicidad y farmacorresistencia progresiva: solicitar EEG urgente/continuo e iniciar terapia IV no sedante escalonada ante alta sospecha clínica."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "icu": {
+      "low": 0.1,
+      "high": 0.25
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "ward": 84.0,
+      "icu": 92.0
+    },
+    "fn_catastrophic_k": 85.0,
+    "fp_catastrophic_k": 32.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.6,
+      "ward": 1.4,
+      "icu": 2.2
+    },
+    "acute_instability_delay_rate_per_hour": 5.0,
+    "acute_instability_red_flag_ids": [
+      "ncse_persistent_unexplained_coma_or_delirium",
+      "ncse_subtle_motor_automatisms_eye_deviation",
+      "ncse_prior_convulsive_seizure_no_recovery"
+    ],
+    "l_anchor_full_clu": 14.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 5.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ncse_stat_glucose_eeg_med_review",
+      "name": "Glucemia capilar STAT + EEG urgente/continuo (Criterios de Salzburgo) + suspensión de cefepime/proconvulsivantes + verificación carbapenémico/valproato",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ncse_persistent_unexplained_coma_or_delirium",
+        "ncse_subtle_motor_automatisms_eye_deviation",
+        "ncse_prior_convulsive_seizure_no_recovery"
+      ],
+      "reason_es": "Gettings Lancet Neurol 2025: confirmar actividad ictal por EEG urgente sin retrasar estabilización metabólica ni retirar fármacos precipitantes.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "magnesium_mg_dl",
+        "potassium_meq_l",
+        "albumin_g_dl",
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "continuous_eeg_salzburg_criteria",
+      "name": "EEG urgente / continuo con aplicación de Criterios de Salzburgo (Estándar de Oro para EENC)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar o descartar actividad ictal electrográfica continua (descargas epileptiformes >2.5 Hz o <=2.5 Hz con evolución espacio-temporal/respuesta a BZD IV) y guiar titulación terapéutica.",
+      "expected_findings": "Descargas epileptiformes >2.5 Hz durante >=10 s, o <=2.5 Hz / actividad delta rítmica >0.5 Hz con evolución espacio-temporal, signos motores sutiles o mejoría electroclínica tras BZD IV.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "GETTINGS_LANCET_SE_2025",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.1,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ncse_eeg_confirmation",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GETTINGS_LANCET_SE_2025",
+        "ILAE_SE_2015"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "ncse_bedside_glucose_metabolic_panel",
+      "name": "Glucemia capilar STAT + ionograma (Na+, Ca2+, Mg2+), función renal/hepática, amonio, albúmina y niveles TDM de anticonvulsivantes",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Descartar hipoglucemia/disnatremia/hiperamoniemia, detectar infradosificación de valproato/fenitoína y guiar ajustes de PASCAL-Rx.",
+      "expected_findings": "Glucemia, Na+, Mg2+, TFG (clave para toxicidad por cefepime/levetiracetam), albúmina y niveles séricos de anticonvulsivantes.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AES_SE_2016",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ncse_metabolic_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AES_SE_2016"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "magnesium_mg_dl",
+        "potassium_meq_l",
+        "albumin_g_dl",
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "ncse_head_ct_or_mri",
+      "name": "Neuroimagen cerebral urgente (TC sin contraste / RM cerebral con DWI y contraste)",
+      "category": "imaging",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Identificar causa estructural desencadenante (ACV, HIC, tumor, encefalitis límbica o cambios periictales corticales).",
+      "expected_findings": "Lesión estructural aguda o hiperintensidad cortical/pulvinar en DWI secundaria a estatus prolongado.",
+      "lr_pos": {
+        "low": 1.4,
+        "high": 2.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "GETTINGS_LANCET_SE_2025",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.12,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ncse_neuroimaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "GETTINGS_LANCET_SE_2025"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "ncse_lumbar_puncture_autoimmune_norse",
+      "name": "Punción lumbar + panel infeccioso/autoinmune en LCR y suero (si EENC de novo refractario / sospecha de NORSE)",
+      "category": "microbiology",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Consenso Internacional NORSE/FIRES 2022: descartar encefalitis infecciosa (VHS) y autoinmune (anti-NMDA, anti-LGI1, anti-GABA-B) en <48 h para iniciar inmunoterapia temprana.",
+      "expected_findings": "Pleocitosis, PCR viral o anticuerpos antineuronales positivos en LCR/suero.",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "NORSE_FIRES_CONSENSUS_2022",
+      "turnaround_hours": 4.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.45,
+      "care_settings": [
+        "ward",
+        "icu"
+      ],
+      "independence_group": "ncse_norse_workup",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NORSE_FIRES_CONSENSUS_2022"
+      ],
+      "feeds_pascal_rx_labs": []
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "salzburg_ilae_ncse_criteria",
+      "name": "Criterios Electroclínicos de Salzburgo / ILAE para Estatus Epiléptico No Convulsivo",
+      "source_guideline_ref": "GETTINGS_LANCET_SE_2025",
+      "criteria_type": "categorical_rules",
+      "summary": "Estandariza el diagnóstico de EENC en EEG: descargas epileptiformes >2.5 Hz o patrones <=2.5 Hz con evolución espacio-temporal, clínica motora sutil o respuesta electroclínica a BZD IV.",
+      "items": [
+        {
+          "id": "salzburg_ed_gt_2_5hz",
+          "label": "Descargas epileptiformes (ED) en EEG con frecuencia >2.5 Hz durante >=10 segundos",
+          "group": "eeg_definite"
+        },
+        {
+          "id": "salzburg_le_2_5hz_plus_evolution",
+          "label": "ED <=2.5 Hz o actividad delta rítmica >0.5 Hz + evolución espacio-temporal, signos motores sutiles o mejoría electroclínica con BZD IV",
+          "group": "eeg_definite"
+        },
+        {
+          "id": "ncse_refractory_norse",
+          "label": "Persistencia tras 1.ª y 2.ª línea sin causa estructural/tóxica inmediata (NORSE)",
+          "group": "refractory"
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "NCSE_REFRACTORY_NORSE",
+          "label": "EENC Refractario / Sospecha NORSE",
+          "group_requirements": [
+            {
+              "group": "eeg_definite",
+              "min_count": 1
+            },
+            {
+              "group": "refractory",
+              "min_count": 1
+            }
+          ],
+          "clinical_action": "Monitoreo cEEG continuo en UCI, descartar encefalitis (PL/RM), escalar anticonvulsivantes/anestésicos según coma y considerar inmunoterapia temprana (<72 h)."
+        },
+        {
+          "classification": "NCSE_DEFINITE",
+          "label": "Estatus Epiléptico No Convulsivo Confirmado (Salzburgo)",
+          "group_requirements": [
+            {
+              "group": "eeg_definite",
+              "min_count": 1
+            }
+          ],
+          "clinical_action": "Iniciar BZD IV + carga IV de anticonvulsivante no sedante (levetiracetam, valproato o lacosamida) guiado por EEG."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "En EENC con coma o de origen estructural agudo, la persistencia de descargas ictales produce excitotoxicidad neuronal, disfunción autonómica, complicaciones infecciosas de UCI y mortalidad de 25–50%.",
+    "expected_course_treated": "El reconocimiento rápido por EEG y la carga IV oportuna de BZD + anticonvulsivante (ESETT) logra control electroclínico en 55–75% de los casos no refractarios; en EENC por cefepime la suspensión del antibiótico revierte el cuadro en 24–72 h.",
+    "response_milestones": [
+      {
+        "timeframe": "0–60 minutos",
+        "expected_markers": "Prueba terapéutica IV con benzodiacepina + carga de fármaco anticrisis (levetiracetam/valproato/lacosamida) con atenuación de descargas en EEG y mejoría de reactividad.",
+        "action_if_no_response": "Añadir un segundo anticonvulsivante IV de distinto mecanismo; en EENC con coma refractario valorar infusión anestésica bajo cEEG en UCI."
+      },
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Resolución sostenida de crisis electrográficas durante >=24 h en cEEG, normalización del sensorio y diagnóstico etiológico completado.",
+        "action_if_no_response": "Activar protocolo NORSE/FIRES (PL, panel autoinmune, considerar metilprednisolona IV/IVIG o plasmaféresis temprana)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "EENC sin coma (estatus de ausencias o focal con alteración de conciencia — evitar sobretratamiento anestésico)",
+      "EENC con coma (estatus sutil post-convulsivo o en UCI — alto riesgo de daño neuronal)",
+      "NORSE / FIRES (estatus refractario de novo sin causa estructural/tóxica aguda)"
+    ],
+    "complications": [
+      {
+        "name": "Iatrogenia por anestesia/intubación innecesaria en EENC sin coma",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Hipotensión vasopresora, neumonía asociada a ventilación y estancia prolongada en UCI en pacientes ancianos con estatus focal estable."
+      },
+      {
+        "name": "Daño neuronal excitotóxico irreversible y estatus super-refractario",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Atrofia cortical/hipocampal progresiva, déficit cognitivo persistente y recurrencia ictal al retirar anestésicos."
+      }
+    ],
+    "prognosis": "Determinada por la etiología subyacente (buena en epilepsia conocida o toxicidad por cefepime; reservada en anoxia posparo o encefalitis grave) y la demora hasta el diagnóstico por EEG.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo EENC confirmado o sospechado requiere ingreso hospitalario en unidad con capacidad de EEG urgente/continuo",
+      "EENC con coma, compromiso de vía aérea o refractariedad tras 2.ª línea -> ingreso inmediato a UCI con cEEG continuo"
+    ],
+    "follow_up_and_monitoring": "Monitoreo cEEG continuo al menos 24 h tras cese ictal, TDM de anticonvulsivantes (valproato/fenitoína), vigilancia de interacciones en PASCAL Concomitant y optimización del esquema ambulatorio."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ncse_stepped_eeg_guided_protocol",
+      "scenario_label": "EENC en Adultos — Algoritmo Escalonado Guiado por EEG (Lancet Neurol 2025 / AES / ESETT)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con estatus epiléptico no convulsivo (sin coma o en UCI)",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ncse_1L_lorazepam_plus_levetiracetam",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea + Carga Rápida No Sedante: Lorazepam IV titulado + Levetiracetam IV",
+          "selection_criteria": "Combinación segura y eficaz en urgencias/UCI: benzodiacepina titulada + carga inmediata de levetiracetam IV (sin depresión hemodinámica ni interacciones CYP/carbapenémicos).",
+          "non_pharmacological_measures": [
+            "Confirmar glucemia capilar >=70 mg/dL y suspender cefepime o proconvulsivantes",
+            "Conectar monitoreo EEG urgente/continuo para evaluar respuesta electroclínica",
+            "En EENC sin coma evitar intubación/coma anestésico innecesario"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "GETTINGS_LANCET_SE_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Benzodiacepina IV seguida sin demora de anticonvulsivante IV no sedante en dosis de carga plena."
+            },
+            {
+              "guideline_id": "ESETT_SE_2019",
+              "recommendation_class": "Equivalence",
+              "evidence_level": "High",
+              "section_or_note": "Levetiracetam 60 mg/kg IV (máx 4500 mg) demuestra eficacia equivalente a valproato y fosfenitoína con excelente perfil de seguridad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Lorazepam IV",
+              "inn_en": "lorazepam",
+              "drug_class": "Benzodiacepina IV agonista GABA-A",
+              "rxcui": "6470",
+              "atc": [
+                "N05BA06"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "2–4 mg IV lento (0.1 mg/kg máx 4 mg; en EENC sin coma puede titularse 1–2 mg evaluando respuesta clínica/EEG)",
+                "maintenance_dose": "Repetible una vez a los 5–10 min si persiste actividad ictal",
+                "route": "iv",
+                "frequency_label": "Bolo IV titulado",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Fase aguda inicial"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste en dosis agudas.",
+                  "hepatic": "Precaución en encefalopatía hepática (titular dosis bajas).",
+                  "elderly_frail": "Titular lentamente vigilando sedación/depresión respiratoria.",
+                  "pregnancy_lactation": "Priorizar control de crisis evitando hipoxia materna."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 y FR",
+                  "Respuesta clínica y trazado EEG"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 4.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "ncse_1L_benzodiazepine",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Levetiracetam IV (carga plena ESETT)",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticonvulsivante IV no inductor enzimático (SV2A)",
+              "rxcui": "114477",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "60 mg/kg IV (máximo 4500 mg) en 15 minutos",
+                "maintenance_dose": "1000–1500 mg IV o VO cada 12 h",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas tras carga",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 30,
+                  "label": "Estabilización aguda y mantenimiento según etiología"
+                },
+                "adjustments": {
+                  "renal": "Ajustar mantenimiento según TFG (500–750 mg c/12 h si TFG 30–50; 250–500 mg c/12 h si TFG <30).",
+                  "hepatic": "Sin ajuste hepático; de elección en cirrosis y pacientes con meropenem.",
+                  "elderly_frail": "Excelente tolerabilidad hemodinámica; ajustar por TFG.",
+                  "pregnancy_lactation": "Opción preferida en mujeres en edad fértil y gestantes."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "cEEG y nivel de conciencia",
+                  "TFG/creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "ncse_1L_2L_non_sedating_aed",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ncse_2L_valproate_iv",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Equivalente ESETT: Ácido Valproico IV (CONTRAINDICADO con Carbapenémicos o embarazo)",
+          "selection_criteria": "Alta eficacia especialmente en EENC de ausencias o generalizado y pacientes sin hepatopatía, embarazo ni uso de carbapenémicos (meropenem).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESETT_SE_2019",
+              "recommendation_class": "Equivalence",
+              "evidence_level": "High",
+              "section_or_note": "Valproato 40 mg/kg IV (máx 3000 mg) con eficacia equivalente a levetiracetam y mínima sedación."
+            },
+            {
+              "guideline_id": "GETTINGS_LANCET_SE_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Verificar ausencia de carbapenémicos concomitantes y descartar hiperamoniemia/hepatopatía antes de administrar."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ácido valproico (Valproato sódico) IV",
+              "inn_en": "valproic acid",
+              "drug_class": "Anticonvulsivante de amplio espectro IV",
+              "rxcui": "11118",
+              "atc": [
+                "N03AG01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "40 mg/kg IV (máximo 3000 mg) en 10 minutos",
+                "maintenance_dose": "1000–1500 mg/día IV o VO dividido cada 8–12 h guiado por TDM",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas tras carga",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 30,
+                  "label": "Estabilización aguda y continuidad según etiología"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal mayor; medir fracción libre en hipoalbuminemia/uremia.",
+                  "hepatic": "CONTRAINDICADO en hepatopatía significativa, trastornos del ciclo de la urea o mutación POLG.",
+                  "elderly_frail": "Vigilar encefalopatía hiperamoniémica (puede simular persistencia de EENC) y trombocitopenia.",
+                  "pregnancy_lactation": "CONTRAINDICADO en embarazo/edad fértil si existe alternativa (levetiracetam)."
+                },
+                "tdm_target": "Valproato total 50–100 µg/mL (libre 5–15 µg/mL si albúmina <3.0 g/dL)",
+                "monitoring_parameters": [
+                  "TDM valle",
+                  "Amonio y transaminasas",
+                  "Plaquetas",
+                  "Cruce con carbapenémicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "valproate",
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "ncse_2L_valproate",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                },
+                "interaction_watch_notes": "CONTRAINDICADO con Meropenem/carbapenémicos (GR_CARBAPENEM_VALPROATE)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ncse_3L_phenytoin_or_norse_escalation",
+          "line_kind": "3L_salvage",
+          "line_rank": 3,
+          "line_label": "3.ª Línea / Refractario: Fenitoína IV (alternativa ESETT focal) y protocolo NORSE en UCI",
+          "selection_criteria": "Alternativa de rescate en EENC focal refractario sin bradicardia/bloqueo AV ni DOAC concomitante; si persiste >40–60 min en coma, escalar a infusión anestésica titulada bajo cEEG y evaluar inmunoterapia si NORSE.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NORSE_FIRES_CONSENSUS_2022",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Moderate",
+              "section_or_note": "En EENC refractario de novo (NORSE), iniciar inmunoterapia temprana (<72 h) tras descartar causa infecciosa."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fenitoína sódica IV",
+              "inn_en": "phenytoin",
+              "drug_class": "Anticonvulsivante bloqueante de canales de Na+ (cinética no lineal Michaelis–Menten)",
+              "rxcui": "8183",
+              "atc": [
+                "N03AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "20 mg/kg IV (máx 1500 mg) a <=50 mg/min (<=25 mg/min en ancianos/cardiópatas) diluida SOLO en NaCl 0.9%",
+                "maintenance_dose": "300 mg/día IV/VO ajustado por TDM de fenitoína libre",
+                "route": "iv",
+                "frequency_label": "Cada 8–24 horas tras carga",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 30,
+                  "label": "Rescate agudo bajo monitoreo ECG/TA y TDM"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar fenitoína libre (1–2 µg/mL) en uremia/hipoalbuminemia.",
+                  "hepatic": "Reducir mantenimiento y vigilar toxicidad cerebelosa.",
+                  "elderly_frail": "Alto riesgo de hipotensión y bradicardia durante la carga.",
+                  "pregnancy_lactation": "Evitar en embarazo si existe alternativa."
+                },
+                "tdm_target": "Fenitoína libre 1–2 µg/mL (total 10–20 µg/mL)",
+                "monitoring_parameters": [
+                  "ECG y PA continuos en carga",
+                  "TDM libre",
+                  "Inducción CYP3A4 (DOACs)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "phenytoin",
+                "medication_order_template": {
+                  "daily_dose_mg": 300.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "ncse_3L_focal_refractory",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.08
+                },
+                "interaction_watch_notes": "Fuerte inductor CYP3A4/P-gp (GR_RIFAMPIN_DOAC con Apixabán); evitar en EENC de ausencias (puede empeorarlo)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_NCSE_CARBAPENEM_VALPROATE",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "valproate"
+      ],
+      "trigger_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_atc_prefixes": [
+        "J01DH"
+      ],
+      "trigger_rx_tags": [
+        "CARBAPENEM"
+      ],
+      "message": "CONTRAINDICACIÓN CRÍTICA: Meropenem y otros carbapenémicos desploman los niveles séricos de ácido valproico un 60–90% en <48 h, perpetuando el EENC refractario. Utilizar levetiracetam o lacosamida.",
+      "guideline_ref": "GETTINGS_LANCET_SE_2025"
+    },
+    {
+      "id": "DXGR_NCSE_CEFEPIME_RENAL_NEUROTOXICITY",
+      "severity": "CONTRAINDICATED",
+      "trigger_atc_prefixes": [
+        "J01DE"
+      ],
+      "trigger_rx_tags": [
+        "RENAL_NEUROTOXIC_CEFEPIME",
+        "CEPHALOSPORIN_4G"
+      ],
+      "message": "CONTRAINDICACIÓN / CAUSA IATROGÉNICA CLÁSICA: Cefepime (especialmente con TFG reducida) induce directamente EENC y encefalopatía con descargas periódicas generalizadas. Suspender cefepime de inmediato y rotar antibiótico.",
+      "guideline_ref": "GETTINGS_LANCET_SE_2025",
+      "trigger_drug_ids": []
+    },
+    {
+      "id": "DXGR_NCSE_FLUOROQUINOLONE_PROCONVULSANT",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ciprofloxacin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE"
+      ],
+      "message": "EVITAR fluoroquinolonas (ciprofloxacino, levofloxacino) en EENC: antagonizan receptores GABA-A y reducen el umbral epileptógeno perpetuando crisis electrográficas.",
+      "guideline_ref": "GETTINGS_LANCET_SE_2025"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "GETTINGS_LANCET_SE_2025"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "NORSE_FIRES_CONSENSUS_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ILAE_SE_2015"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AES_SE_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESETT_SE_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "39637874",
+      "note": "Gettings et al. Lancet Neurology 2025 — Diagnosis and management of status epilepticus"
+    },
+    {
+      "type": "PMID",
+      "id": "35951466",
+      "note": "Wickstrom et al. Epilepsia 2022 — International consensus recommendations for NORSE/FIRES"
+    },
+    {
+      "type": "ICD11",
+      "id": "8A62.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "7147d9fb4cdce8e7"
+  }
+}

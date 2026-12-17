@@ -1,0 +1,949 @@
+{
+  "id": "microbial_keratitis_corneal_ulcer",
+  "name_es": "Queratitis Microbiana / Úlcera Corneal",
+  "name_en": "Microbial Keratitis / Infectious Corneal Ulcer",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "9A76",
+      "title_es": "Úlcera de la córnea",
+      "title_en": "Corneal ulcer",
+      "chapter_code": "09",
+      "chapter_name_es": "Enfermedades del sistema visual",
+      "foundation_uri": "http://id.who.int/icd/entity/1442419822"
+    },
+    "cross_maps": {
+      "icd10": [
+        "H16.00",
+        "H16.04"
+      ],
+      "snomed_ct": [
+        "91514001"
+      ],
+      "mondo": [
+        "MONDO:0001753"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D003320"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Úlcera corneal infecciosa",
+      "Queratitis bacteriana",
+      "Queratitis fúngica",
+      "Absceso corneal"
+    ],
+    "synonyms_en": [
+      "Microbial keratitis",
+      "Infectious corneal ulcer",
+      "Bacterial keratitis"
+    ],
+    "specialties": [
+      "Oftalmología",
+      "Emergentología",
+      "Infectología"
+    ],
+    "organ_systems": [
+      "Visual / Oftalmológico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección aguda amenazante de la visión del epitelio y estroma corneal causada por bacterias (especialmente Pseudomonas aeruginosa en usuarios de lentes de contacto, Staphylococcus aureus y Streptococcus pneumoniae), hongos filamentosos/levaduras (Fusarium, Aspergillus tras trauma vegetal) o protozoos (Acanthamoeba). Se manifiesta como ojo rojo doloroso con fotofobia intensa, disminución visual, infiltrado estromal blanco-amarillento con defecto epitelial (fluoresceína positivo) y, en casos graves, hipopión y adelgazamiento corneal con riesgo de perforación en 24–48 horas. Exige evaluación oftalmológica urgente, raspado corneal previo a antibióticos en úlceras centrales/graves, terapia antimicrobiana tópica horaria intensiva (colirios fortificados o fluoroquinolona) y prohibición de corticoides tópicos antes de identificar el patógeno y descartar etiología fúngica o herpética.",
+    "fisiopatologia_esencial": "La ruptura de la barrera epitelial corneal (hipoxia/microtrauma por lentes de contacto, cuerpo extraño vegetal o enfermedad de superficie) permite adhesión microbiana, invasión estromal, reclutamiento masivo de neutrófilos y liberación de metaloproteinasas/colagenasas (corneal melting) que conducen a cicatrización opaca (leucoma), descemetocele, perforación corneal y endoftalmitis secundaria.",
+    "epidemiologia_clave": "Causa líder de ceguera corneal unilateral prevenible a nivel mundial; el uso nocturno o inadecuado de lentes de contacto es el principal factor en países industrializados (alto riesgo de Pseudomonas), mientras que el trauma agrícola/vegetal predomina en queratitis micótica.",
+    "factores_de_riesgo": [
+      "Uso de lentes de contacto (dormir con lentes, limpieza con agua corriente -> Pseudomonas / Acanthamoeba)",
+      "Trauma ocular con materia vegetal o tierra (riesgo alto de queratitis fúngica: Fusarium/Aspergillus)",
+      "Uso previo de corticoides tópicos oculares o anestésicos tópicos abusivos",
+      "Enfermedad de superficie ocular crónica, queratopatía neurotrófica, diabetes o inmunosupresión"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Usuario de lentes de contacto con ojo rojo doloroso y secreción purulenta: asumir queratitis por Pseudomonas hasta demostrar lo contrario con lámpara de hendidura; JAMÁS ocluir el ojo (el parche aumenta temperatura y acelera la necrosis estromal por Pseudomonas!).",
+      "Dolor desproporcionado al hallazgo inicial con infiltrado en anillo o queratoneuritis radial en usuario de lentes expuestos a agua: sospechar Acanthamoeba y solicitar microscopía confocal in vivo / PCR.",
+      "Infiltrado de bordes plumosos, lesiones satélite y antecedente de trauma con rama/vegetal: sospechar queratitis fúngica y evitar antibacteriano solo o corticoides tópicos.",
+      "Doxiciclina oral (100 mg c/12 h) inhibe metaloproteinasas de matriz (MMP) y ayuda a frenar el adelgazamiento/melting corneal en úlceras con riesgo de perforación."
+    ],
+    "trampas_diagnosticas": [
+      "Indicar colirios combinados de antibiótico + corticoide (dexametasona/prednisolona) en urgencias antes de diagnóstico microbiológico: agrava dramáticamente queratitis fúngica, herpética y por Acanthamoeba (Sharma 2021).",
+      "Prescribir anestésico tópico (proparacaína/tetracaína) para domicilio: es tóxico epitelial, enmascara la progresión y provoca perforación corneal.",
+      "Ocluir con parche ocular una úlcera microbiana (especialmente en usuario de lentes de contacto): favorece proliferación acelerada de Pseudomonas aeruginosa."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "herpes_simplex_keratitis",
+        "icd11_code": "1F00.10",
+        "name_es": "Queratitis Herpética Dendrítica",
+        "distinguishing_clue": "Úlcera epitelial ramificada con bulbos terminales e hipoestesia corneal marcada sin infiltrado purulento denso."
+      },
+      {
+        "disease_id": "endophthalmitis",
+        "icd11_code": "9C21",
+        "name_es": "Endoftalmitis Aguda",
+        "distinguishing_clue": "Vitritis densa con pérdida de reflejo rojo e hipopión tras cirugía intraocular o trauma penetrante (sin foco corneal primario)."
+      },
+      {
+        "disease_id": "acute_angle_closure_glaucoma",
+        "icd11_code": "9C61",
+        "name_es": "Glaucoma Agudo de Ángulo Cerrado",
+        "distinguishing_clue": "Edema corneal difuso sin defecto epitelial ni infiltrado focal, pupila midriática fija y PIO >40 mmHg."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mk_painful_red_eye_photophobia_visual_loss",
+      "name": "Ojo rojo doloroso agudo con fotofobia intensa, lagrimeo y disminución de la agudeza visual",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_visual_loss_red_eye",
+      "hpo_id": "HP:0000613",
+      "snomed_ct": "91514001",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "mk_ocular_pain_vision",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "AlMahmoud_Medicine_2019",
+      "clinical_pearl": "A diferencia de la conjuntivitis simple, la queratitis microbiana produce dolor corneal franco, fotofobia y baja visual."
+    },
+    {
+      "id": "mk_corneal_stromal_infiltrate_ulcer",
+      "name": "Infiltrado estromal corneal blanco-amarillento opaco con defecto epitelial suprayacente (úlcera visible)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000495",
+      "snomed_ct": "91514001",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "mk_corneal_infiltrate",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Austin_Ophthalmology_2017",
+      "clinical_pearl": "Diferencia úlcera infecciosa (defecto epitelial + infiltrado estromal) de una abrasión corneal simple (estroma claro)."
+    },
+    {
+      "id": "mk_hypopyon_or_corneal_thinning_seidel",
+      "name": "Hipopión en cámara anterior, adelgazamiento estromal >50%, descemetocele o signo de Seidel positivo (riesgo de perforación)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012380",
+      "snomed_ct": "62285000",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 32.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "mk_anterior_chamber_perf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Austin_Ophthalmology_2017",
+      "clinical_pearl": "El hipopión en queratitis microbiana suele ser estéril (salvo queratitis fúngica donde las hifas penetran membrana de Descemet), pero señala gravedad extrema y exige fortificados horarios."
+    },
+    {
+      "id": "mk_contact_lens_or_vegetative_trauma_exposure",
+      "name": "Antecedente de uso de lentes de contacto (nocturno/agua) o trauma ocular con materia vegetal + secreción mucopurulenta",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000509",
+      "snomed_ct": "91514001",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "mk_risk_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "AlMahmoud_Medicine_2019",
+      "clinical_pearl": "Retirar inmediatamente los lentes de contacto y enviar lentes + estuche a cultivo junto al raspado corneal."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "La progresión de Pseudomonas aeruginosa puede perforar la córnea en 24–48 h: obtener raspado corneal en úlceras centrales/graves e iniciar antimicrobianos tópicos horarios sin demora."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "outpatient": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "outpatient": 82.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.8,
+      "outpatient": 1.4,
+      "ward": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 6.5,
+    "acute_instability_red_flag_ids": [
+      "mk_hypopyon_or_corneal_thinning_seidel",
+      "mk_corneal_stromal_infiltrate_ulcer"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.12
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "mk_stat_slit_lamp_scrape_fortified_drops_no_patch_no_steroid",
+      "name": "Protocolo STAT Úlcera Corneal: 1) Retirar lentes de contacto (NUNCA ocluir con parche ni indicar corticoides tópicos) -> 2) Lámpara de hendidura + fluoresceína + raspado corneal -> 3) Colirios antibióticos horarios STAT",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "mk_corneal_stromal_infiltrate_ulcer",
+        "mk_hypopyon_or_corneal_thinning_seidel",
+        "mk_painful_red_eye_photophobia_visual_loss"
+      ],
+      "reason_es": "Previene corneal melting, perforación del globo ocular y ceguera irreversible por Pseudomonas u hongos (Austin 2017 / Sharma 2021).",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "mk_slit_lamp_fluorescein_seidel",
+      "name": "Biomicroscopía con lámpara de hendidura, tinción con fluoresceína y prueba de Seidel",
+      "category": "bedside_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar defecto epitelial sobre infiltrado estromal, medir diámetro/profundidad, detectar hipopión y descartar perforación (Seidel).",
+      "expected_findings": "Defecto epitelial teñido con fluoresceína coincidente con infiltrado estromal opaco; reacción en cámara anterior/hipopión en casos severos.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "central_large_or_hypopyon",
+      "default_negative_stratum": "no_infiltrate",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "no_infiltrate",
+          "label": "Sin infiltrado estromal (córnea clara o solo abrasión epitelial sin opacidad)",
+          "sslr": {
+            "low": 0.02,
+            "high": 0.1
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.84
+        },
+        {
+          "stratum_id": "peripheral_small_infiltrate",
+          "label": "Infiltrado periférico pequeño (<2 mm, sin hipopión ni afectación del eje visual)",
+          "sslr": {
+            "low": 1.8,
+            "high": 4.5
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.12
+        },
+        {
+          "stratum_id": "central_large_or_hypopyon",
+          "label": "Úlcera central o >2 mm, infiltrado profundo, hipopión o adelgazamiento/Seidel+",
+          "sslr": {
+            "low": 12.0,
+            "high": 30.0
+          },
+          "p_given_disease": 0.66,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "79893-4",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Austin_Ophthalmology_2017",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "mk_slit_lamp",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUSTIN_KERATITIS_OPHTHALMOL_2017",
+        "SHARMA_INFECTIOUS_KERATITIS_2021"
+      ]
+    },
+    {
+      "id": "mk_corneal_scraping_gram_koh_culture",
+      "name": "Raspado corneal para tinción de Gram, KOH/calcoflúor y cultivos bacteriano/fúngico (antes de iniciar ATB en úlceras graves)",
+      "category": "microbiology",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Identificar patógeno exacto (Pseudomonas, S. aureus, hifas fúngicas) y antibiograma para dirigir terapia y evitar corticoides prematuros.",
+      "expected_findings": "Bacilos Gram negativos, cocos Gram positivos o hifas septadas en KOH; cultivo positivo en ~50–70%.",
+      "lr_pos": {
+        "low": 15.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "loinc_code": "664-3",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Ashfaq_Cornea_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "mk_microbiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUSTIN_KERATITIS_OPHTHALMOL_2017"
+      ]
+    },
+    {
+      "id": "mk_in_vivo_confocal_microscopy",
+      "name": "Microscopía confocal in vivo (en úlceras refractarias o sospecha de hongos / Acanthamoeba)",
+      "category": "imaging",
+      "role": "etiology_identification",
+      "hypothesis_purpose": "Visualización directa no invasiva de quistes de Acanthamoeba o filamentos fúngicos en estroma profundo cuando raspado superficial es negativo.",
+      "expected_findings": "Quistes hiperreflectivos de doble pared (Acanthamoeba) o hifas lineales ramificadas en estroma corneal.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "loinc_code": "79893-4",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Kumar_SeminOphthalmol_2010",
+      "turnaround_hours": 4.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "mk_confocal",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUSTIN_KERATITIS_OPHTHALMOL_2017"
+      ]
+    },
+    {
+      "id": "mk_baseline_renal_hepatic_panel",
+      "name": "Perfil hepático, creatinina/TFG y ECG basal (antes de antifúngicos azólicos o quinolonas sistémicas)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Evaluar función hepática/renal y QTc antes de voriconazol o ciprofloxacino sistémicos en úlceras profundas/fúngicas.",
+      "expected_findings": "TFG y transaminasas basales documentadas para ajuste de dosis.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_creatinine",
+      "loinc_code": "2160-0",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Austin_Ophthalmology_2017",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mk_baseline_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AUSTIN_KERATITIS_OPHTHALMOL_2017"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "mk_severity_triage_criteria",
+      "name": "Criterios Clínicos de Gravedad en Queratitis Microbiana (Regla 1-2-3 de Alto Riesgo)",
+      "source_guideline_ref": "AUSTIN_KERATITIS_OPHTHALMOL_2017",
+      "criteria_type": "additive_score",
+      "summary": "Úlcera con infiltrado estromal >=2 mm, ubicación dentro de 3 mm del eje visual o >=1+ células en cámara anterior/hipopión exige raspado corneal y colirios fortificados horarios.",
+      "items": [
+        {
+          "id": "mk_crit_slit_lamp",
+          "label": "Infiltrado estromal con defecto epitelial (central, >2 mm o con hipopión) (+2 pts)",
+          "group": "mk",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "mk_slit_lamp_fluorescein_seidel",
+              "values": [
+                "central_large_or_hypopyon",
+                "positive"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "mk_slit_lamp_fluorescein_seidel",
+              "values": [
+                "no_infiltrate",
+                "negative"
+              ]
+            }
+          }
+        },
+        {
+          "id": "mk_crit_risk_pain",
+          "label": "Ojo rojo doloroso + usuario de lentes de contacto o trauma vegetal (+1 pt)",
+          "group": "mk",
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "mk_painful_red_eye_photophobia_visual_loss",
+              "state": "present"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MK_HIGH_RISK_SIGHT_THREATENING",
+          "label": "Queratitis Microbiana de Alto Riesgo (2–3 pts) — Raspado + Fortificados Horarios STAT",
+          "min_score": 2,
+          "max_score": 3,
+          "clinical_action": "Raspado corneal inmediato, colirios fortificados horarios (vancomicina + ceftazidima) y reevaluación en 24 h."
+        },
+        {
+          "classification": "MK_SUSPECTED_EVALUATE",
+          "label": "Sospecha de Queratitis (1 pt) — Biomicroscopía urgente",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Confirmar en lámpara de hendidura; evitar corticoides y oclusión."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Extensión estromal rápida con colagenólisis (corneal melting), descemetocele, perforación del globo ocular, endoftalmitis secundaria y ceguera permanente.",
+    "expected_course_treated": "Estabilización de bordes del infiltrado, reducción del dolor/hipopión e inicio de reepitelización en 24–72 horas de terapia intensiva dirigida.",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Estabilización del tamaño del infiltrado, menor edema estromal, reducción de reacción en cámara anterior/hipopión y alivio progresivo del dolor.",
+        "action_if_no_response": "Re-raspar córnea, revisar cultivos/KOH, descartar hongo o Acanthamoeba (microscopía confocal) y escalar cobertura antimicrobiana."
+      },
+      {
+        "timeframe": "5–14 días",
+        "expected_markers": "Reepitelización progresiva y condensación cicatricial del infiltrado; descenso gradual de frecuencia de colirios.",
+        "action_if_no_response": "Evaluar toxicidad epitelial medicamentosa, queratitis neurotrófica o necesidad de pegamento cianoacrilato / queratoplastia terapéutica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Queratitis bacteriana (Pseudomonas hiperaguda en lentes de contacto; S. aureus / S. pneumoniae)",
+      "Queratitis fúngica (Fusarium/Aspergillus post-trauma vegetal; Candida en superficie comprometida)",
+      "Queratitis por Acanthamoeba (dolor desproporcionado, queratoneuritis radial, infiltrado anular)"
+    ],
+    "complications": [
+      {
+        "name": "Adelgazamiento corneal (corneal melting), descemetocele y perforación ocular",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Cámara anterior plana, signo de Seidel positivo o hernia de iris -> escudo rígido y cirugía corneal urgente."
+      },
+      {
+        "name": "Leucoma corneal central cicatricial y endoftalmitis secundaria",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Empeoramiento brusco de dolor/visión con pérdida del reflejo rojo y vitritis en ecografía modo B."
+      }
+    ],
+    "prognosis": "Favorable si se identifica precozmente y se inicia terapia tópica intensiva antes del compromiso del eje visual central; peor pronóstico en úlceras fúngicas profundas o por Pseudomonas retrasadas.",
+    "escalation_or_hospitalization_criteria": [
+      "Adelgazamiento estromal >50%, descemetocele o perforación inminente/franca",
+      "Sospecha de extensión escleral, endoftalmitis, ojo único o imposibilidad de cumplir colirios horarios en domicilio"
+    ],
+    "follow_up_and_monitoring": "Control oftalmológico obligatorio diario (cada 24 h) durante las primeras 48–72 h midiendo diámetro del defecto epitelial, infiltrado, hipopión y grosor corneal."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mk_empiric_intensive_and_rescue",
+      "scenario_label": "Queratitis Microbiana — Terapia Tópica Fortificada Horaria + Adyuvancia Anti-Melting / Rescate Fúngico",
+      "care_settings": [
+        "emergency",
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos y adolescentes con úlcera corneal infecciosa moderada-grave",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "mk_1L_fortified_drops_plus_doxycycline_antimelting",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Grave: Vancomicina + Ceftazidima colirios fortificados horarios + Doxiciclina oral (anti-MMP si adelgazamiento corneal)",
+          "selection_criteria": "Úlceras centrales, >2 mm, con hipopión o usuarios de lentes de contacto (cubre SAMR y Pseudomonas); en úlceras periféricas pequeñas puede emplearse fluoroquinolona tópica horaria (moxifloxacino 0.5%).",
+          "non_pharmacological_measures": [
+            "Retirar lentes de contacto inmediatamente y NO usar parche ocular oclusivo",
+            "Ciclopléjico tópico (ciclopentolato 1% c/8 h) para reducir dolor por espasmo ciliar y prevenir sinequias posteriores",
+            "Evaluación quirúrgica urgente (cianoacrilato / membrana amniótica / queratoplastia) si Seidel positivo o descemetocele"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AUSTIN_KERATITIS_OPHTHALMOL_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Antibioticoterapia tópica horaria intensiva tras raspado corneal en úlceras centrales/graves; evitar corticoides hasta control bacteriológico confirmado."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina 25–50 mg/mL colirio fortificado",
+              "inn_en": "vancomycin_ophthalmic",
+              "drug_class": "Glicopéptido tópico fortificado anti-Gram+ / SAMR",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 gota cada 5–15 min durante la 1.ª hora",
+                "maintenance_dose": "1 gota cada hora (día y noche) las primeras 24–48 h, luego espaciar según respuesta",
+                "route": "transdermal",
+                "frequency_label": "Horario (c/1 h inicialmente)",
+                "dosing_interval_days": 0.042,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 21,
+                  "label": "7–21 días con descenso gradual"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste (absorción sistémica despreciable).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar toxicidad epitelial en uso prolongado.",
+                  "pregnancy_lactation": "Seguro por vía tópica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diámetro de infiltrado y defecto epitelial cada 24 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "transdermal",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "mk_fortified_gram_positive",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ceftazidima 50 mg/mL colirio fortificado",
+              "inn_en": "ceftazidime_ophthalmic",
+              "drug_class": "Cefalosporina 3.ª generación tópica anti-Pseudomonas",
+              "rxcui": "2180",
+              "atc": [
+                "J01DD02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "1 gota cada 5–15 min durante la 1.ª hora (separar 5 min de vancomicina)",
+                "maintenance_dose": "1 gota cada hora las primeras 24–48 h",
+                "route": "transdermal",
+                "frequency_label": "Horario (c/1 h inicialmente)",
+                "dosing_interval_days": 0.042,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 21,
+                  "label": "7–21 días"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste tópico.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Seguro por vía tópica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Resolución de secreción purulenta e hipopión"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 50.0,
+                  "route": "transdermal",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "mk_fortified_pseudomonas",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            },
+            {
+              "drug_name_es": "Doxiciclina oral (inhibidor de colagenasas / anti-melting)",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina sistémica inhibidora de MMP estromales",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 horas con abundante agua y sin recostarse 30 min",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días en úlceras con adelgazamiento estromal"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en hepatopatía grave.",
+                  "elderly_frail": "Separar >=2 h de calcio/hierro/antiácidos.",
+                  "pregnancy_lactation": "Contraindicada en embarazo y menores de 8 años."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estabilidad de grosor corneal",
+                  "Tolerancia digestiva"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mk_corneal_melting_inhibition",
+                  "indication_criticality": 82,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Enlazado PASCAL-Rx v2.1: quelación GI por calcio/cationes polivalentes."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mk_2L_fungal_voriconazole_or_systemic_ciprofloxacin_perforation",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Queratitis Fúngica Profunda o Extensión Escleral: Voriconazol oral (fúngica profunda) + Ciprofloxacino oral (perforación inminente/escleritis)",
+          "selection_criteria": "Sospecha o confirmación de queratitis fúngica profunda/filamentosa (complemento a natamicina 5% tópica; Austin 2017) o úlcera bacteriana con escleritis/perforación inminente.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AUSTIN_KERATITIS_OPHTHALMOL_2017",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Moderate",
+              "section_or_note": "Natamicina 5% tópica es 1.ª línea en hongos filamentosos; voriconazol sistémico se reserva para infiltrado profundo, hipopión fúngico o extensión intraocular; quinolona sistémica si escleritis o perforación inminente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Voriconazol oral (queratitis fúngica estromal profunda)",
+              "inn_en": "voriconazole",
+              "drug_class": "Antifúngico triazol de amplio espectro (CYP3A4_STRONG_INH)",
+              "rxcui": "121243",
+              "atc": [
+                "J02AC03"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "400 mg VO cada 12 h el día 1",
+                "maintenance_dose": "200 mg VO cada 12 horas (1 h antes o después de comidas)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "2–6 semanas según resolución estromal"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste por vía oral.",
+                  "hepatic": "Reducir mantenimiento 50% en Child-Pugh A/B; vigilar hepatotoxicidad.",
+                  "elderly_frail": "Cruzar obligatoriamente CYP3A4 y QTc en Concomitant Pascal.",
+                  "pregnancy_lactation": "Evitar en embarazo (teratogénico)."
+                },
+                "tdm_target": "Valle 1.0–5.5 mg/L",
+                "monitoring_parameters": [
+                  "Transaminasas",
+                  "QTc",
+                  "Niveles valle 1–5.5 mg/L si curso prolongado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "voriconazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 400.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "mk_deep_fungal_keratitis",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Enlazado PASCAL-Rx v2.1: inhibidor potente CYP3A4/2C19 y QT_KNOWN (contraindicado con simvastatina/rifampicina)."
+              }
+            },
+            {
+              "drug_name_es": "Ciprofloxacino oral (penetración escleral / perforación inminente)",
+              "inn_en": "ciprofloxacin",
+              "drug_class": "Fluoroquinolona sistémica anti-Pseudomonas",
+              "rxcui": "2551",
+              "atc": [
+                "J01MA02"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO cada 12 horas (en escleritis infecciosa o perforación inminente)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días"
+                },
+                "adjustments": {
+                  "renal": "Reducir a 500 mg c/24 h si TFG <30 mL/min.",
+                  "hepatic": "Sin ajuste menor.",
+                  "elderly_frail": "Vigilar QTc y tendinopatía.",
+                  "pregnancy_lactation": "Evitar salvo sin alternativa."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TFG",
+                  "QTc",
+                  "Separación de cationes polivalentes"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ciprofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mk_scleral_extension_or_perforation_risk",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.03
+                },
+                "interaction_watch_notes": "Enlazado PASCAL-Rx v2.1: QT_KNOWN, CYP1A2_STRONG_INH y quelación por cationes."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MK_PREMATURE_OPHTHALMIC_STEROID_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "S01BA",
+        "S01CA",
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "OPHTHALMIC_STEROID",
+        "CORTICOSTEROID_SYSTEMIC"
+      ],
+      "message": "CONTRAINDICACIÓN EN QUERATITIS MICROBIANA NO CONTROLADA (Sharma 2021): Corticoides tópicos/combinados ANTES de identificar el patógeno y descartar infección fúngica, herpética o por Acanthamoeba disparan melting estromal y perforación corneal.",
+      "guideline_ref": "SHARMA_INFECTIOUS_KERATITIS_2021"
+    },
+    {
+      "id": "DXGR_MK_VORICONAZOLE_SIMVASTATIN_RHABDOMYOLYSIS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "simvastatin"
+      ],
+      "trigger_atc_prefixes": [
+        "C10AA01"
+      ],
+      "requires_proposed_drug_ids": [
+        "voriconazole"
+      ],
+      "trigger_rx_tags": [
+        "SIMVASTATIN_SENSITIVE_3A4"
+      ],
+      "message": "CONTRAINDICACIÓN PASCAL-Rx: Voriconazol (inhibidor potente CYP3A4) + Simvastatina conlleva riesgo extremo de rabdomiólisis y lesión renal aguda; suspender temporalmente simvastatina o rotar a pravastatina/rosuvastatina.",
+      "guideline_ref": "AUSTIN_KERATITIS_OPHTHALMOL_2017"
+    },
+    {
+      "id": "DXGR_MK_CATION_CHELATION_DOXY_CIPRO",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA",
+        "B03A"
+      ],
+      "requires_proposed_drug_ids": [
+        "doxycycline",
+        "ciprofloxacin"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION"
+      ],
+      "message": "Quelación gastrointestinal: sales de calcio o hierro reducen >50% la absorción de doxiciclina/ciprofloxacino oral; separar administración al menos 2–4 horas.",
+      "guideline_ref": "AUSTIN_KERATITIS_OPHTHALMOL_2017"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AUSTIN_KERATITIS_OPHTHALMOL_2017"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "SHARMA_INFECTIOUS_KERATITIS_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "34448619",
+      "note": "Sharma B et al. J Ocul Pharmacol Ther 2021"
+    },
+    {
+      "type": "PMID",
+      "id": "33214415",
+      "note": "Ashfaq H et al. Cornea 2021"
+    },
+    {
+      "type": "PMID",
+      "id": "31860971",
+      "note": "AlMahmoud T et al. Medicine 2019"
+    },
+    {
+      "type": "PMID",
+      "id": "21090995",
+      "note": "Kumar RL et al. Semin Ophthalmol 2010"
+    },
+    {
+      "type": "ICD11",
+      "id": "9A76"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_oftalmo_orl",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "33b83ecf835faecc"
+  }
+}

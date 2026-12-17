@@ -1,0 +1,997 @@
+{
+  "id": "acute_transfusion_reaction",
+  "name_es": "Reacción Transfusional Aguda (Hemolítica / TRALI / TACO)",
+  "name_en": "Acute Transfusion Reaction (Acute Hemolytic / TRALI / TACO)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE80.1",
+      "title_es": "Reacción de incompatibilidad ABO y otras reacciones transfusionales agudas (AHTR / TRALI / TACO)",
+      "title_en": "ABO incompatibility reaction and acute transfusion reactions",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1445496574"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T80.3",
+        "T80.89",
+        "J95.84",
+        "E87.71"
+      ],
+      "snomed_ct": [
+        "82545002",
+        "213220000"
+      ],
+      "mondo": [
+        "MONDO:0021166"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001803"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Reacción transfusional hemolítica aguda (AHTR)",
+      "Lesión pulmonar aguda asociada a transfusión (TRALI)",
+      "Contaminación bacteriana de hemocomponente",
+      "Incompatibilidad ABO transfusional"
+    ],
+    "synonyms_en": [
+      "Acute transfusion reaction",
+      "Acute hemolytic transfusion reaction",
+      "Transfusion-related acute lung injury (TRALI)",
+      "Transfusion sepsis"
+    ],
+    "specialties": [
+      "Hemoterapia / Medicina Transfusional",
+      "Hematología",
+      "Emergentología",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Hematológico",
+      "Respiratorio",
+      "Cardiovascular",
+      "Renal"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia hemovigilante hiperaguda que ocurre durante o dentro de las 6–24 horas posteriores a la transfusión de hemocomponentes (Guía BSH 2023 — Soutar et al.). Engloba cinco fenotipos letales que exigen reconocimiento inmediato al pie de cama: (1) Reacción Hemolítica Aguda (AHTR, típicamente error clerical ABO: fiebre/escalofríos, dolor lumbar/en el sitio de infusión, hemoglobinuria, hipotensión y CID); (2) TRALI (hipoxemia aguda PaO2/FiO2 <=300 + infiltrados bilaterales en <=6 h SIN sobrecarga hidrostática — Vlaar 2019); (3) TACO (edema pulmonar hidrostático con hipertensión, PVY elevada y NT-proBNP alto); (4) Contaminación bacteriana/sepsis transfusional (fiebre >=39 °C, escalofríos violentos y shock séptico, más frecuente en plaquetas); y (5) Anafilaxia transfusional (urticaria, broncoespasmo, estridor, shock). REGLA UNIVERSAL MINUTO 0: DETENER INMEDIATAMENTE LA TRANSFUSIÓN, mantener vía venosa permeable con NaCl 0.9% usando tubuladura NUEVA, verificar concordancia clerical brazalete-bolsa y activar protocolo de Banco de Sangre.",
+    "fisiopatologia_esencial": "Mecanismos inmunológicos y hemodinámicos divergentes: en AHTR los anticuerpos anti-A/anti-B fijan complemento (C5b-9) desencadenando hemólisis intravascular masiva, tormenta de anafilotoxinas, necrosis tubular por hemoglobina libre y CID; en TRALI los anticuerpos anti-HLA/HNA del donante o lípidos biológicamente activos activan neutrófilos secuestrados en capilares pulmonares causando daño endotelial no cardiogénico; en TACO la sobrecarga de volumen eleva la presión hidrostática capilar pulmonar.",
+    "epidemiologia_clave": "Las reacciones transfusionales agudas ocurren en ~0.5–3% de las transfusiones; TACO y TRALI lideran la mortalidad asociada a transfusión, seguidas por AHTR por error de identificación (1:40.000–1:70.000 unidades) y sepsis por contaminación de concentrados plaquetarios.",
+    "factores_de_riesgo": [
+      "Transfusión de urgencia o politransfusión con riesgo de error de identificación clerical paciente-bolsa (principal causa de AHTR ABO)",
+      "Hemocomponentes ricos en plasma de donantes multíparas (riesgo de TRALI por anti-HLA/HNA) o plaquetas almacenadas a temperatura ambiente (contaminación bacteriana)",
+      "Edad avanzada, insuficiencia cardíaca, enfermedad renal crónica o infusión rápida sin balance hídrico (riesgo de TACO)",
+      "Déficit congénito de IgA con anticuerpos anti-IgA (riesgo de anafilaxia transfusional grave)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Guía BSH 2023: ante CUALQUIER signo de alarma durante una transfusión (fiebre >=1 °C con escalofríos, disnea/desaturación, hipotensión, dolor lumbar o hemoglobinuria), DETENER la infusión inmediatamente y cambiar la tubuladura completa (NUNCA lavar el remanente de sangre de la guía hacia el paciente!).",
+      "En AHTR el objetivo renal inmediato es mantener diuresis >=100 mL/h con NaCl 0.9% IV para prevenir necrosis tubular aguda por hemoglobinuria y vigilar coagulopatía de consumo (fibrinógeno, TP, plaquetas).",
+      "Diferenciación vital TRALI vs TACO: en TRALI hay normo/hipotensión, PVY normal y NT-proBNP no elevado -> los diuréticos empeoran el shock hipovolémico; en TACO hay hipertensión, ingurgitación yugular y NT-proBNP alto -> Furosemida IV es terapéutica.",
+      "Si el paciente presenta sibilancias, estridor, angioedema o shock anafiláctico, administrar Adrenalina 0.5 mg IM en cara anterolateral del muslo sin esperar resultados de laboratorio."
+    ],
+    "trampas_diagnosticas": [
+      "Asumir que una fiebre con escalofríos durante la transfusión es una 'reacción febril no hemolítica benigna' y reanudar la bolsa tras paracetamol sin verificar clerical check ni descartar AHTR o sepsis bacteriana.",
+      "Administrar Furosemida IV de forma refleja ante hipoxemia post-transfusional sin distinguir TRALI de TACO: en TRALI la depleción intravascular precipita colapso hemodinámico.",
+      "En pacientes anestesiados o bajo sedación en quirófano/UCI, la AHTR NO produce dolor lumbar ni fiebre detectable al inicio: sus únicos signos iniciales son hipotensión inexplicable, sangrado difuso en napa por CID y orina roja/oscura en la sonda vesical."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "transfusion_associated_circulatory_overload",
+        "icd11_code": "BD11.0",
+        "name_es": "Sobrecarga Circulatoria Asociada a Transfusión (TACO)",
+        "distinguishing_clue": "Hipertensión, PVY elevada, ortopnea, balance hídrico positivo y NT-proBNP elevado con rápida mejoría tras furosemida IV."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis / Shock Séptico no transfusional (o sepsis por bolsa contaminada)",
+        "distinguishing_clue": "Requiere hemocultivos del paciente Y cultivo de la bolsa remanente; iniciar betalactámico antipseudomónico + vancomicina IV sin demora."
+      },
+      {
+        "disease_id": "ards_acute_respiratory_distress",
+        "icd11_code": "CB00",
+        "name_es": "Síndrome de Distrés Respiratorio Agudo (SDRA no transfusional)",
+        "distinguishing_clue": "TRALI se define por inicio <=6 h post-transfusión sin otro factor de riesgo de SDRA (TRALI tipo I; Vlaar 2019)."
+      },
+      {
+        "disease_id": "disseminated_intravascular_coagulation",
+        "icd11_code": "3B20",
+        "name_es": "Coagulación Intravascular Diseminada (CID)",
+        "distinguishing_clue": "Puede ser complicación fulminante directa de una AHTR ABO; solicitar prueba de Coombs directa (DAT) y hemoglobina libre."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "atr_fever_rigors_during_transfusion",
+      "name": "Fiebre aguda (>=38.0 °C o ascenso >=1.0 °C sobre basal) con escalofríos durante o <=4 h tras transfusión",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "loinc_code": "8310-5",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "atr_febrile_inflammatory",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "narrative_phrases_es": [
+        "fiebre durante la transfusion",
+        "escalofrios tras transfundir sangre",
+        "pico febril postransfusional"
+      ],
+      "clinical_pearl": "Síntoma inicial más frecuente de AHTR y contaminación bacteriana (no atribuir a reacción febril benigna sin verificación clerical ni DAT)."
+    },
+    {
+      "id": "atr_flank_back_pain_hemoglobinuria",
+      "name": "Dolor lumbar/flanco o en el sitio de venopunción acompañado de orina oscura/rojiza (hemoglobinuria)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hematuria",
+      "hpo_id": "HP:0003641",
+      "snomed_ct": "44472004",
+      "lr_pos": {
+        "low": 7.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "atr_intravascular_hemolysis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "narrative_phrases_es": [
+        "dolor lumbar y orina oscura durante transfusion",
+        "hemoglobinuria postransfusional",
+        "dolor en el sitio de infusion de sangre"
+      ],
+      "clinical_pearl": "Altamente sugestivo de hemólisis intravascular aguda por incompatibilidad ABO (BSH 2023)."
+    },
+    {
+      "id": "atr_acute_hypoxemia_dyspnea_trali_taco",
+      "name": "Disnea súbita e hipoxemia aguda (SpO2 <90% o PaO2/FiO2 <=300) dentro de las 6 h de transfusión",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "coarse_parent_ids": [
+        "concept_acute_worsening_dyspnea"
+      ],
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "loinc_code": "59408-5",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "atr_pulmonary_injury",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Vlaar_Transfusion_TRALI_2019",
+      "narrative_phrases_es": [
+        "hipoxemia aguda tras transfusion",
+        "disnea brusca durante transfusion trali",
+        "desaturacion postransfusional"
+      ],
+      "clinical_pearl": "Define el espectro pulmonar agudo transfusional (TRALI si ausencia de sobrecarga hidrostática vs TACO si congestión/HTA)."
+    },
+    {
+      "id": "atr_hypotension_shock_or_dic_oozing",
+      "name": "Hipotensión aguda (PAS <90 mmHg), shock distributivo/hemolítico o sangrado difuso en napa por sitios de punción (CID)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 4.8,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.68
+      },
+      "independence_group": "atr_hemodynamic_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "narrative_phrases_es": [
+        "hipotension brusca durante transfusion",
+        "sangrado en napa por cid transfusional",
+        "shock durante transfusion sanguinea"
+      ],
+      "clinical_pearl": "En pacientes bajo anestesia general o UCI puede ser la ÚNICA manifestación de incompatibilidad ABO o sepsis bacteriana."
+    },
+    {
+      "id": "atr_urticaria_bronchospasm_angioedema",
+      "name": "Urticaria generalizada, angioedema, estridor laríngeo o broncoespasmo agudo durante la transfusión",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_wheezing_bronchospasm",
+      "coarse_parent_ids": [
+        "concept_rash_exanthem"
+      ],
+      "hpo_id": "HP:0001025",
+      "snomed_ct": "39579001",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.85
+      },
+      "independence_group": "atr_anaphylaxis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "narrative_phrases_es": [
+        "anafilaxia por transfusion",
+        "broncoespasmo y urticaria durante transfusion"
+      ],
+      "clinical_pearl": "Indica reacción alérgica grave/anafilaxia transfusional: adrenalina IM 0.5 mg inmediata sin demora."
+    },
+    {
+      "id": "atr_tachycardia_impending_doom",
+      "name": "Taquicardia sinusal aguda (FC >100 lpm) con sensación de muerte inminente o dolor torácico opresivo",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "loinc_code": "8867-4",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "atr_hemodynamic_shock",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Soutar_BJH_ATR_2023",
+      "clinical_pearl": "Signo temprano inespecífico que precede a la hipotensión en AHTR y sepsis transfusional."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "Guía BSH 2023: ante sospecha clínica moderada-alta durante transfusión, detener inmediatamente la infusión, estabilizar ABCDE e iniciar manejo sindrómico empírico mientras Banco de Sangre procesa DAT, chequeo clerical y cultivos."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 92.0,
+      "icu": 96.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 4.2,
+      "ward": 3.8,
+      "icu": 4.5
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "atr_hypotension_shock_or_dic_oozing",
+      "atr_acute_hypoxemia_dyspnea_trali_taco",
+      "atr_flank_back_pain_hemoglobinuria"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "atr_stat_stop_transfusion_clerical_check",
+      "name": "DETENER TRANSFUSIÓN INMEDIATAMENTE + nueva vía/tubuladura con NaCl 0.9% + verificación clerical brazalete-bolsa + notificación urgente a Banco de Sangre",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "atr_fever_rigors_during_transfusion",
+        "atr_flank_back_pain_hemoglobinuria",
+        "atr_acute_hypoxemia_dyspnea_trali_taco",
+        "atr_hypotension_shock_or_dic_oozing",
+        "atr_urticaria_bronchospasm_angioedema"
+      ],
+      "reason_es": "Guía BSH 2023: la gravedad y mortalidad de la incompatibilidad ABO y de la sepsis transfusional son directamente proporcionales al volumen infundido; detener la bolsa en el minuto 0 salva la vida y alerta si otro paciente recibió la unidad cruzada.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "platelets_k",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "atr_dat_clerical_hemolysis_panel",
+      "name": "Chequeo clerical + Prueba de Coombs Directa (DAT) post-transfusión + Panel de Hemólisis Intravascular (plasma rosado/Hb libre, haptoglobina, LDH, bilirrubina indirecta, hemoglobinuria)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar o descartar incompatibilidad ABO / reacción hemolítica aguda intravascular y estratificar gravedad de hemólisis.",
+      "expected_findings": "DAT positivo de novo (o incompatibilidad en re-tipificación), plasma/orina con hemoglobina libre, haptoglobina indetectable y ascenso rápido de LDH/bilirrubina indirecta.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "dat_pos_overt_hemolysis",
+      "default_negative_stratum": "dat_neg_no_hemolysis",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "dat_neg_no_hemolysis",
+          "label": "Chequeo clerical OK, DAT negativo y sin marcadores de hemólisis (orienta a TRALI/TACO/alérgica o sepsis)",
+          "sslr": {
+            "low": 0.08,
+            "high": 0.25
+          },
+          "p_given_disease": 0.14,
+          "p_given_no_disease": 0.86
+        },
+        {
+          "stratum_id": "indeterminate_mild_hemolysis",
+          "label": "DAT débil positivo o ascenso leve aislado de LDH/bilirrubina (reacción hemolítica menor/tardía)",
+          "sslr": {
+            "low": 1.8,
+            "high": 4.5
+          },
+          "p_given_disease": 0.26,
+          "p_given_no_disease": 0.11
+        },
+        {
+          "stratum_id": "dat_pos_overt_hemolysis",
+          "label": "Discrepancia ABO/re-tipificación O DAT+ con hemólisis intravascular franca (Hb libre/haptoglobina baja/hemoglobinuria)",
+          "sslr": {
+            "low": 14.0,
+            "high": 35.0
+          },
+          "p_given_disease": 0.6,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "loinc_code": "1007-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BSH_ATR_2023",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "atr_immunohematology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BSH_ATR_2023"
+      ]
+    },
+    {
+      "id": "atr_cxr_abg_ntprobnp_trali_vs_taco",
+      "name": "Gasometría arterial (PaO2/FiO2) + Radiografía/Ecografía pulmonar + NT-proBNP para diferenciar TRALI vs TACO",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar edema pulmonar agudo post-transfusional (PaO2/FiO2 <=300 + infiltrados bilaterales <=6 h) y distinguir origen no cardiogénico (TRALI) de sobrecarga hidrostática (TACO).",
+      "expected_findings": "TRALI: infiltrados alveolares bilaterales, PaO2/FiO2 <=300 sin cardiomegalia/HTA ni elevación significativa de NT-proBNP. TACO: congestión vascular, cardiomegalia y NT-proBNP >1.5x basal.",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "loinc_code": "33762-6",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Vlaar_Transfusion_TRALI_2019",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "atr_pulmonary_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BSH_ATR_2023",
+        "GLOBAL_ARDS_2024"
+      ]
+    },
+    {
+      "id": "atr_blood_and_bag_cultures_dic_panel",
+      "name": "Hemocultivos pareados (paciente + bolsa residual), coagulograma CID (fibrinógeno, TP, dímero-D), creatinina y K+",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar contaminación bacteriana del hemocomponente, coagulopatía de consumo (CID), hiperpotasemia por hemólisis y lesión renal aguda para guiar terapia segura.",
+      "expected_findings": "Hemocultivo/Gram positivo en bolsa (sepsis transfusional), fibrinógeno <150 mg/dL + plaquetopenia (CID), elevación de K+ y creatinina.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "loinc_code": "600-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "BSH_ATR_2023",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "atr_baseline_organ_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BSH_ATR_2023",
+        "ISTH_DIC_2013"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "platelets_k",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bsh_2023_atr_phenotype_criteria",
+      "name": "Criterios BSH 2023 / ISBT para Reacción Transfusional Aguda Grave",
+      "source_guideline_ref": "BSH_ATR_2023",
+      "criteria_type": "categorical_rules",
+      "summary": "Aparición aguda (durante o <=6–24 h post-transfusión) de fiebre/hemólisis intravascular (AHTR), distrés respiratorio agudo (TRALI/TACO), shock séptico o anafilaxia con confirmación inmunohematológica/imagenológica.",
+      "items": [
+        {
+          "id": "atr_crit_temporal_exposure",
+          "label": "Inicio agudo durante la transfusión o dentro de las 6–24 h posteriores",
+          "group": "atr_core",
+          "required": true
+        },
+        {
+          "id": "atr_crit_hemolysis_or_organ",
+          "label": "Confirmación de hemólisis intravascular (DAT+/Hb libre/error ABO), TRALI (P/F <=300 sin sobrecarga) o sepsis de bolsa",
+          "group": "atr_core",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SEVERE_ATR_CONFIRMED",
+          "label": "Reacción Transfusional Aguda Grave Confirmada (BSH 2023)",
+          "required_item_ids": [
+            "atr_crit_temporal_exposure",
+            "atr_crit_hemolysis_or_organ"
+          ],
+          "clinical_action": "Mantener transfusión suspendida, soporte dirigido al fenotipo (hidratación NaCl 0.9% en AHTR, soporte ventilatorio sin diuréticos en TRALI, antibióticos IV en sepsis, adrenalina IM en anafilaxia) y reporte obligatorio a hemovigilancia."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Continuar la transfusión incompatible desencadena shock distributivo/hemolítico irreversible, CID masiva con hemorragia fatal, necrosis tubular aguda anúrica e hiperpotasemia; el TRALI y la sepsis bacteriana sin soporte inmediato progresan a hipoxemia refractaria y paro cardíaco.",
+    "expected_course_treated": "Con suspensión precoz y reanimación dirigida, la mayoría de las reacciones no ABO se estabilizan en 12–48 h; el TRALI suele resolver en 48–96 h con ventilación protectora (mortalidad 5–15%).",
+    "response_milestones": [
+      {
+        "timeframe": "0–2 horas",
+        "expected_markers": "Estabilización de PAM >=65 mmHg, SpO2 >=92–94%, diuresis >=100 mL/h en AHTR y verificación clerical completada con Banco de Sangre.",
+        "action_if_no_response": "Escalar a UCI para vasopresores, ventilación mecánica protectora (6 mL/kg en TRALI), soporte transfusional compatible en CID o terapia de reemplazo renal."
+      },
+      {
+        "timeframe": "12–48 horas",
+        "expected_markers": "Aclaramiento de hemoglobinuria, estabilización de creatinina, fibrinógeno y plaquetas, y mejoría de PaO2/FiO2.",
+        "action_if_no_response": "Reevaluar sepsis por hemocomponente contaminado, necrosis tubular establecida o SDRA refractario."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Reacción Hemolítica Transfusional Aguda (AHTR — incompatibilidad ABO/Kell/Kidd)",
+      "TRALI Tipo I / Tipo II (lesión pulmonar no cardiogénica <=6 h)",
+      "TACO (sobrecarga circulatoria hidrostática — ver ficha dedicada)",
+      "Contaminación bacteriana / sepsis transfusional (Gram-negativos / Staphylococcus en plaquetas)",
+      "Anafilaxia transfusional (déficit de IgA / anticuerpos anti-proteínas plasmáticas)"
+    ],
+    "complications": [
+      {
+        "name": "Coagulación Intravascular Diseminada (CID) y hemorragia masiva",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Sangrado difuso por catéteres/heridas, fibrinógeno <100–150 mg/dL, TP/TTPa prolongados y plaquetopenia aguda."
+      },
+      {
+        "name": "Lesión Renal Aguda oligúrica e hiperpotasemia por hemólisis intravascular",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Oliguria <0.5 mL/kg/h, ascenso brusco de creatinina y K+ >5.5–6.0 mEq/L con ondas T picudas."
+      }
+    ],
+    "prognosis": "Dependiente de la precocidad en detener la infusión: mortalidad de AHTR ABO ~10–30% si se infunden >200 mL, TRALI ~5–15% y contaminación bacteriana por bacilos gramnegativos hasta 25–40% sin antibiótico temprano.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda reacción con hipotensión, hipoxemia (SpO2 <92%), hemólisis intravascular, CID o sospecha de sepsis -> ingreso inmediato a UCI/intermedios.",
+      "Notificación obligatoria al Comité de Hemovigilancia y cuarentena inmediata de otros hemocomponentes del mismo donante (TRALI/contaminación bacteriana)."
+    ],
+    "follow_up_and_monitoring": "Control horario de signos vitales, oximetría y diuresis; seriación cada 4–6 h de hemograma, coagulograma, fibrinógeno, creatinina, K+ y LDH durante las primeras 24 h; registro de aloanticuerpos en tarjeta transfusional del paciente."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "atr_acute_phenotype_guided_er_icu",
+      "scenario_label": "Protocolo Agudo Dirigido por Fenotipo en Reacción Transfusional Aguda (BSH 2023)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con sospecha o confirmación de reacción transfusional aguda grave (AHTR, TRALI, sepsis o reacción febril/alérgica grave)",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "atr_1L_stop_crystalloid_oxygen_acetaminophen",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Universal + Fenotipo AHTR/TRALI: Suspensión Inmediata + NaCl 0.9% IV + Oxigenoterapia + Paracetamol IV/VO",
+          "selection_criteria": "Aplicar inmediatamente al detectar la reacción: expandir con NaCl 0.9% IV en AHTR (meta diuresis >=100 mL/h), titular O2/ventilación protectora en TRALI (EVITAR diuréticos si normo/hipotenso) y usar paracetamol como antitérmico no AINE.",
+          "non_pharmacological_measures": [
+            "Detener la transfusión y desconectar la tubuladura completa; enviar bolsa + equipo sellados y muestras post-transfusión (EDTA/coagulación) al Banco de Sangre",
+            "Verificar identidad clerical del paciente y unidad; alertar a otros servicios si hubo error cruzado de muestras",
+            "Si anafilaxia (estridor/broncoespasmo/angioedema/shock): Adrenalina 0.5 mg IM inmediata (cara anterolateral del muslo)",
+            "En TRALI con hipoxemia refractaria: ventilación mecánica protectora (Vt 6 mL/kg peso predicho, PEEP titulada) sin balance negativo agresivo si hay inestabilidad"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BSH_ATR_2023",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Suspensión inmediata de la infusión, soporte hemodinámico con cristaloides (mantener diuresis en AHTR), oxígeno suplementario y manejo sintomático sin AINEs."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Solución fisiológica NaCl 0.9% IV (cristaloide isotónico)",
+              "inn_en": "sodium_chloride_0_9_iv",
+              "drug_class": "Cristaloide isotónico IV (reanimación y nefroprotección AHTR)",
+              "rxcui": "313002",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Bolo 500–1000 mL IV en AHTR con hipotensión o hemoglobinuria (EVITAR expansión excesiva si sospecha TACO!)",
+                "maintenance_dose": "100–200 mL/h ajustado a mantener diuresis >=100 mL/h y perfusión sin sobrecarga pulmonar",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua guiada por diuresis y estado respiratorio",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "24–48 h hasta aclaramiento de hemoglobinuria y estabilidad hemodinámica"
+                },
+                "adjustments": {
+                  "renal": "En oliguria anúrica establecida limitar volumen para evitar edema pulmonar y consultar nefrología.",
+                  "hepatic": "Vigilar ascitis/tercer espacio en cirrosis.",
+                  "elderly_frail": "Evaluar ecografía pulmonar/VCI antes de cada bolo para evitar TACO superpuesto.",
+                  "pregnancy_lactation": "Seguro y esencial para preservar perfusión uteroplacentaria."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Diuresis horaria (meta >=100 mL/h en AHTR)",
+                  "SpO2 y auscultación pulmonar",
+                  "Creatinina y K+ cada 4–6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "atr_hemodynamic_renal_support",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Oxígeno medicinal suplementario",
+              "inn_en": "medical_oxygen",
+              "drug_class": "Gas medicinal terapéutico",
+              "rxcui": "7806",
+              "atc": [
+                "V03AN01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "Alto flujo / reservorio o CNAF si hipoxemia aguda (TRALI/TACO)",
+                "maintenance_dose": "Titular FiO2 para mantener SpO2 92–96% (88–92% si EPOC hipercápnico)",
+                "route": "inhaled",
+                "frequency_label": "Continuo titulado por oximetría/gasometría",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 4,
+                  "label": "Hasta resolución de hipoxemia (48–96 h en TRALI)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar hipercapnia en EPOC basal.",
+                  "pregnancy_lactation": "Meta SpO2 >=95% para oxigenación fetal."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "SpO2 continua",
+                  "PaO2/FiO2",
+                  "Frecuencia respiratoria y trabajo ventilatorio"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "inhaled",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "atr_hypoxemia_trali_support",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico / antipirético no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "1000 mg IV en 15 min (o VO si vía oral segura)",
+                "maintenance_dose": "500–1000 mg cada 6–8 h PRN fiebre/dolor (máximo 3–4 g/día; <=2 g/día en hepatopatía)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Solo fase sintomática aguda tras detener la transfusión"
+                },
+                "adjustments": {
+                  "renal": "Seguro en IRA por hemoglobinuria (a diferencia de los AINEs).",
+                  "hepatic": "Reducir máximo diario a <=2 g/día en cirrosis/hepatopatía grave.",
+                  "elderly_frail": "Máximo 2–3 g/día en frágiles o peso <50 kg.",
+                  "pregnancy_lactation": "Antipirético de elección en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica",
+                  "Transaminasas basales si dosis repetidas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "atr_antipyretic_non_nsaid",
+                  "indication_criticality": 45,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: evita nefrotoxicidad y disfunción plaquetaria de AINEs durante hemólisis/CID."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "atr_2L_septic_transfusion_meropenem_vanco",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "Fenotipo Contaminación Bacteriana / Sepsis Transfusional: Meropenem IV + Vancomicina IV Empíricos STAT",
+          "selection_criteria": "Indicado inmediatamente ante fiebre alta (>=39 °C), escalofríos violentos o shock séptico durante/tras transfusión (especialmente concentrados plaquetarios) tras extraer hemocultivos pareados.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BSH_ATR_2023",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Cobertura empírica inmediata de amplio espectro (bacilos gramnegativos incluida Pseudomonas + cocos grampositivos/SARM) sin esperar cultivo de la bolsa."
+            },
+            {
+              "guideline_id": "SSC_SEPSIS_2021",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Antimicrobianos IV dentro de la 1.ª hora en shock séptico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico de amplio espectro",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV en 30 min STAT",
+                "maintenance_dose": "1000 mg IV cada 8 horas (infusión extendida 3 h tras dosis de carga si shock séptico)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7–14 días ajustado a cultivos del paciente y de la bolsa"
+                },
+                "adjustments": {
+                  "renal": "CrCl 26–50: 1 g c/12 h; CrCl 10–25: 500 mg c/12 h; CrCl <10: 500 mg c/24 h.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar estrictamente según TFG.",
+                  "pregnancy_lactation": "Seguro en sepsis grave materna."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos paciente y bolsa",
+                  "Creatinina/TFG diaria",
+                  "Cruce obligado con ácido valproico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "atr_transfusion_transmitted_sepsis",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: activa bloqueo automático GR_CARBAPENEM_VALPROATE si coexiste valproato."
+              }
+            },
+            {
+              "drug_name_es": "Vancomicina IV",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-SARM",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV (máx 3 g) en 2–3 h",
+                "maintenance_dose": "15–20 mg/kg IV cada 8–12 h guiado por AUC/MIC 400–600",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 horas (ajustado por TDM/TFG)",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "Desescalar en 48–72 h si cultivos negativos para Gram positivos resistentes"
+                },
+                "adjustments": {
+                  "renal": "Dosificación guiada por niveles/AUC y creatinina diaria (alto riesgo si coexiste IRA hemolítica).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Alto riesgo nefrotóxico; monitorizar AUC.",
+                  "pregnancy_lactation": "Aceptable en sepsis materna grave."
+                },
+                "tdm_target": "AUC24/MIC 400–600 mg·h/L",
+                "monitoring_parameters": [
+                  "Creatinina diaria",
+                  "AUC/valle de vancomicina",
+                  "Síndrome de infusión rápida"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "atr_gram_positive_platelet_sepsis",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ATR_NSAID_AKI_BLEED",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs (ibuprofeno/ketorolac/diclofenac) en reacción transfusional aguda: potencian necrosis tubular aguda por hemoglobinuria (AHTR) y agravan el riesgo hemorrágico en CID transfusional; preferir paracetamol.",
+      "guideline_ref": "BSH_ATR_2023"
+    },
+    {
+      "id": "DXGR_ATR_ANTICOAG_DIC_BLEED",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT",
+        "DOAC"
+      ],
+      "message": "Anticoagulación concomitante en sospecha de reacción transfusional hemolítica aguda: riesgo de hemorragia mayor si se desarrolla CID; suspender temporalmente hasta verificar coagulograma y fibrinógeno normales.",
+      "guideline_ref": "BSH_ATR_2023"
+    },
+    {
+      "id": "DXGR_ATR_CARBAPENEM_VALPROATE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "requires_proposed_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "Meropenem + ácido valproico en sepsis transfusional: reducción >70% de niveles séricos de valproato con alto riesgo de estatus epiléptico; sustituir antibiótico (cefepima) o anticonvulsivante.",
+      "guideline_ref": "SSC_SEPSIS_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BSH_ATR_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "37211954",
+      "note": "Soutar R et al. Br J Haematol 2023 (BSH Guideline Acute Transfusion Reactions)"
+    },
+    {
+      "type": "PMID",
+      "id": "30993745",
+      "note": "Vlaar APJ et al. Transfusion 2019 (TRALI Consensus Redefinition)"
+    },
+    {
+      "type": "PMID",
+      "id": "37251400",
+      "note": "Yu Y et al. Front Immunol 2023 (TRALI Pathogenesis & Management)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE80.1"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "84cbf06750966be9",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "hemato_oncology_specialist_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

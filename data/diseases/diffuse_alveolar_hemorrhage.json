@@ -1,0 +1,883 @@
+{
+  "id": "diffuse_alveolar_hemorrhage",
+  "name_es": "Hemorragia Alveolar Difusa (HAD)",
+  "name_en": "Diffuse Alveolar Hemorrhage (DAH)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "MD23",
+      "title_es": "Hemorragia alveolar difusa",
+      "title_en": "Diffuse alveolar haemorrhage",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R04.89",
+        "J84.89"
+      ],
+      "snomed_ct": [
+        "233703007"
+      ],
+      "mondo": [
+        "MONDO:0019582"
+      ],
+      "orpha": [
+        "ORPHA:90060"
+      ],
+      "mesh": [
+        "D006470"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Hemorragia alveolar difusa",
+      "Síndrome de hemorragia alveolar",
+      "Capilaritis pulmonar hemorrágica"
+    ],
+    "synonyms_en": [
+      "Diffuse alveolar hemorrhage",
+      "Alveolar hemorrhage syndrome",
+      "Pulmonary capillaritis"
+    ],
+    "specialties": [
+      "Neumonología",
+      "Reumatología",
+      "Medicina Intensiva",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Respiratorio",
+      "Inmunitario",
+      "Vascular Pulmonar"
+    ],
+    "etiology_category": "autoimmune",
+    "temporal_pattern": "acute",
+    "is_rare_disease": true
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome clínico-patológico crítico caracterizado por sangrado difuso en los espacios alveolares debido a lesión de la microcirculación pulmonar (principalmente capilaritis pulmonar mediada por vasculitis ANCA, LES, síndrome antifosfolípido o enfermedad anti-MBG; también hemorragia blanda por anticoagulantes/estenosis mitral o daño alveolar difuso). La tríada clásica —hemoptisis, caída aguda de hemoglobina e infiltrados alveolares bilaterales con hipoxemia rápida— puede carecer de hemoptisis hasta en 33% de los casos. El estándar de oro diagnóstico es la broncoscopia con lavado broncoalveolar (LBA) secuencial progresivamente más hemorrágico y exclusión simultánea de infección oportunista. El manejo urgente exige suspender/revertir anticoagulación, soporte ventilatorio protector e iniciar pulsos de metilprednisolona IV + rituximab/ciclofosfamida (y plasmaféresis en casos seleccionados).",
+    "fisiopatologia_esencial": "La infiltración neutrofílica y necrosis fibrinoide de las paredes capilares alveolares (capilaritis) rompe la membrana alveolocapilar permitiendo el paso masivo de eritrocitos al espacio alveolar, lo que desencadena shunt intrapulmonar severo, anemia aguda y fibrosis posterior si recurre.",
+    "epidemiologia_clave": "Mortalidad hospitalaria elevada (~20–50%, superando 50% en pacientes que requieren ventilación mecánica invasiva); las vasculitis asociadas a ANCA (MPA/GPA) y el LES representan la mayoría de las formas inmunomediadas (Dutta 2026; Sebastiani 2020).",
+    "factores_de_riesgo": [
+      "Vasculitis asociadas a ANCA (poliangeítis microscópica, granulomatosis con poliangeítis), LES o síndrome antifosfolípido",
+      "Anticoagulación terapéutica o supraterapéutica, trombocitopenia severa o trasplante de progenitores hematopoyéticos",
+      "Estenosis mitral severa, exposición a cocaína/vapeo (EVALI) o fármacos neumotóxicos (propiltiouracilo, amiodarona)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Hasta un tercio de los pacientes con HAD severa NO presentan hemoptisis inicial: sospechar siempre ante infiltrados alveolares bilaterales nuevos + caída abrupta de hemoglobina (>=1.5–2 g/dL) sin sangrado digestivo.",
+      "El LBA secuencial (3–4 alícuotas sucesivas que se tornan cada vez más hemorrágicas sin aclarar) confirma HAD y al mismo tiempo descarta infecciones oportunistas antes o en paralelo a los pulsos de corticoides.",
+      "Un aumento paradójico de la DLCO (>30% sobre basal) refleja captación de CO por la hemoglobina intraalveolar (útil solo en formas subagudas estables)."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar HAD porque el paciente no tose sangre constituye la trampa diagnóstica más frecuente en UCI.",
+      "Asumir neumonía grave o edema agudo de pulmón cardiogénico e iniciar anticoagulación profiláctica/terapéutica o diuréticos sin investigar caída de Hb agrava fatalmente la hemorragia.",
+      "Iniciar inmunosupresión intensa sin tomar muestras microbiológicas del LBA expone a sepsis fulminante en cuadros infecciosos simuladores (leptospirosis, influenza grave, PJP)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "goodpasture_pulmonary_renal",
+        "icd11_code": "MF85",
+        "name_es": "Síndrome pulmón-riñón (Enfermedad anti-MBG / Goodpasture)",
+        "distinguishing_clue": "HAD combinada con glomerulonefritis rápidamente progresiva y positividad de anticuerpos anti-MBG (exige plasmaféresis STAT)."
+      },
+      {
+        "disease_id": "massive_hemoptysis",
+        "icd11_code": "MD22",
+        "name_es": "Hemoptisis masiva de origen arterial bronquial focal",
+        "distinguishing_clue": "Sangrado focalizado en un lóbulo/bronquio por bronquiectasias, tumor o aspergiloma, tratable por embolización arterial bronquial (BAE)."
+      },
+      {
+        "disease_id": "acute_interstitial_pneumonia_hamman_rich",
+        "icd11_code": "CB03.0",
+        "name_es": "Neumonía intersticial aguda (Hamman-Rich)",
+        "distinguishing_clue": "Infiltrados bilaterales difusos e hipoxemia severa pero sin caída aguda de hemoglobina y con LBA no hemorrágico."
+      },
+      {
+        "disease_id": "ards_acute_respiratory_distress",
+        "icd11_code": "CB00",
+        "name_es": "SDRA infeccioso o inflamatorio no hemorrágico",
+        "distinguishing_clue": "Carece de alícuotas progresivamente hemorrágicas en LBA y de descenso súbito de hemoglobina."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "dah_acute_hypoxemia",
+      "name": "Hipoxemia aguda rápidamente progresiva (SpO2 <90% o caída acelerada de PaO2/FiO2)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "dah_gas_exchange",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "hipoxemia rapida con infiltrados bilaterales",
+        "insuficiencia respiratoria hipoxemica aguda",
+        "desaturacion progresiva"
+      ],
+      "clinical_pearl": "Refleja ocupación alveolar hemática masiva con shunt intrapulmonar.",
+      "canonical_concept_id": "concept_hypoxemia"
+    },
+    {
+      "id": "dah_hemoptysis",
+      "name": "Hemoptisis aguda (ausente hasta en ~33% de HAD — su ausencia jamás excluye el diagnóstico)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.86
+      },
+      "independence_group": "dah_bleeding_airway",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "hemoptisis en paciente autoinmune",
+        "expectoracion hemoptoica",
+        "sangrado pulmonar difuso"
+      ],
+      "clinical_pearl": "LR- moderado (0.62–0.86) calibrado deliberadamente porque un tercio de las HAD cursan sin hemoptisis visible (Dutta 2026).",
+      "canonical_concept_id": "concept_hemoptysis",
+      "narrative_intrinsic_absent_es": [
+        "sin hemoptisis"
+      ]
+    },
+    {
+      "id": "dah_rapid_dyspnea_crackles",
+      "name": "Disnea aguda severa con estertores crepitantes difusos bilaterales",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.4
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "dah_gas_exchange",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "crepitantes bilaterales difusos",
+        "disnea aguda progresiva"
+      ],
+      "clinical_pearl": "Hallazgo semiológico común que requiere diferenciación frente a edema pulmonar cardiogénico y neumonía.",
+      "canonical_concept_id": "concept_pulmonary_crackles",
+      "coarse_parent_ids": [
+        "concept_acute_worsening_dyspnea"
+      ]
+    },
+    {
+      "id": "dah_systemic_autoimmune_clues",
+      "name": "Estigmas de enfermedad autoinmune sistémica (púrpura palpable, sinupatía destructiva, artritis, LES o SAF conocido)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "dah_autoimmune_substrate",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "vasculitis anca conocida",
+        "lupus con disnea",
+        "purpura palpable y disnea",
+        "sindrome antifosfolipido"
+      ],
+      "clinical_pearl": "Eleva sustancialmente la probabilidad de capilaritis pulmonar inmunomediada."
+    },
+    {
+      "id": "dah_concomitant_hematuria_aki",
+      "name": "Hematuria macroscópica/microscópica dismórfica o deterioro renal agudo concomitante",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "dah_renal_capillaritis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "hematuria con infiltrados pulmonares",
+        "falla renal y hemoptisis",
+        "sindrome pulmon rinon"
+      ],
+      "clinical_pearl": "Orienta de inmediato a vasculitis ANCA, enfermedad anti-MBG o nefritis lúpica clase IV.",
+      "canonical_concept_id": "concept_hematuria"
+    },
+    {
+      "id": "dah_fever_or_tachycardia",
+      "name": "Taquicardia sinusal sostenida (>100 lpm) y febrícula inflamatoria",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.4,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "dah_hemodynamic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "taquicardia y anemia aguda",
+        "febricula inflamatoria"
+      ],
+      "clinical_pearl": "La fiebre puede estar presente por actividad vasculítica sin infección, pero exige descartar sepsis en paralelo.",
+      "canonical_concept_id": "concept_tachycardia"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.78,
+    "is_time_critical_empiric": true,
+    "rationale": "Riesgo rápido de falla respiratoria refractaria y muerte en UCI: realizar LBA urgente, revertir anticoagulación y comenzar pulsos esteroideos precoces en cuadros inmunomediados."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.015,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 95.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 28.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.2,
+      "icu": 1.6,
+      "ward": 0.8
+    },
+    "acute_instability_delay_rate_per_hour": 6.0,
+    "acute_instability_red_flag_ids": [
+      "dah_acute_hypoxemia",
+      "dah_hemoptysis",
+      "dah_concomitant_hematuria_aki"
+    ],
+    "l_anchor_full_clu": 18.0,
+    "l_anchor_emp_clu": 8.0,
+    "default_tx_harm_full_clu": 6.5,
+    "default_tx_harm_emp_clu": 3.0,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "dah_stat_bal_reverse_anticoag_steroid_pulse",
+      "name": "Protocolo STAT HAD: Soporte de O2/VM protectora + Reversión inmediata de anticoagulantes + Broncoscopia con LBA secuencial (confirmación + microbiología) + Panel ANCA/anti-MBG/LES + Pulsos Metilprednisolona IV",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "dah_acute_hypoxemia",
+        "dah_hemoptysis",
+        "dah_concomitant_hematuria_aki"
+      ],
+      "reason_es": "Detener la capilaritis alveolar antes del colapso ventilatorio irreversible y evitar catástrofe hemorrágica por anticoagulantes o daño infeccioso no diagnosticado (Dutta 2026).",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bal_sequential_bloody_aliquots",
+      "name": "Broncoscopia con lavado broncoalveolar (LBA) secuencial (alícuotas progresivamente más hemorrágicas + >20% siderófagos)",
+      "category": "procedure",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro para confirmar sangrado de origen alveolar difuso (y no bronquial proximal) y obtener cultivos/PCR/galactomanano/PJP que excluyan etiología infecciosa.",
+      "expected_findings": "Retorno de líquido persistentemente o progresivamente más rojo en 3–4 alícuotas seriadas + macrófagos cargados de hemosiderina >20% (tinción de Perls).",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 1.5,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.9,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "dah_alveolar_confirmation",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DUTTA_DAH_2026"
+      ],
+      "source_ref": "DUTTA_DAH_2026",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "hrct_bilateral_ground_glass_consolidation"
+      ],
+      "superior_modality_supersedes": [
+        "hrct_bilateral_ground_glass_consolidation"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "LBA secuencial: Alícuotas progresivamente hemorrágicas",
+          "phrases": [
+            "lba progresivamente hemorragico",
+            "alicuotas hemorragicas",
+            "hemosiderofagos en lba"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "LBA no hemorrágico (descarta HAD activa)",
+          "phrases": [
+            "lba claro sin sangre",
+            "lba negativo para hemorragia alveolar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hrct_bilateral_ground_glass_consolidation",
+      "name": "TC de tórax de alta resolución (opacidades en vidrio esmerilado y consolidación alveolar difusa bilateral perihiliar)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Demuestra patrón de llenado alveolar difuso bilateral (a menudo con preservación subpleural relativa) y descarta lesiones focales cavitarias o tumorales.",
+      "expected_findings": "Vidrio esmerilado y consolidaciones alveolares bilaterales centrales/perihiliares y patrón crazy-paving a las 48–72 h.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.75,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "dah_alveolar_confirmation",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "DUTTA_DAH_2026"
+      ],
+      "source_ref": "DUTTA_DAH_2026"
+    },
+    {
+      "id": "acute_hb_drop_cbc",
+      "name": "Hemograma seriado: descenso agudo de hemoglobina (Hb) sin evidencia de hemorragia digestiva o externa",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Una caída brusca >=1.5–2 g/dL de hemoglobina en 24–48 h junto a infiltrados pulmonares nuevos es altamente indicativa de hemorragia alveolar oculta incluso sin hemoptisis.",
+      "expected_findings": "Anemia aguda normocítica con caída >=1–2 g/dL de Hb; evaluar además trombocitopenia y esquistocitos.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "result_mode": "ordinal_strata",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "dah_hematologic_drop",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DUTTA_DAH_2026"
+      ],
+      "strata": [
+        {
+          "stratum_id": "no_significant_drop",
+          "label": "Hb estable (caída <1.0 g/dL)",
+          "sslr": {
+            "low": 0.1,
+            "high": 0.25
+          },
+          "p_given_disease": 0.1,
+          "p_given_no_disease": 0.7
+        },
+        {
+          "stratum_id": "drop_1_to_2_gdl",
+          "label": "Descenso agudo moderado de Hb (1.0–2.0 g/dL)",
+          "sslr": {
+            "low": 1.05,
+            "high": 1.8
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.22
+        },
+        {
+          "stratum_id": "drop_gt_2_gdl",
+          "label": "Descenso agudo severo de Hb (>2.0 g/dL sin sangrado extrapulmonar)",
+          "sslr": {
+            "low": 5.0,
+            "high": 11.0
+          },
+          "p_given_disease": 0.6,
+          "p_given_no_disease": 0.08
+        }
+      ],
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "autoimmune_serology_anca_dsdna_antigbm",
+      "name": "Panel serológico autoinmune urgente (ANCA-MPO/PR3, anti-dsDNA, complemento C3/C4, anti-MBG y antifosfolípidos)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identifica el mecanismo inmunopatológico específico de la capilaritis pulmonar para seleccionar rituximab, ciclofosfamida o plasmaféresis.",
+      "expected_findings": "Positividad de ANCA (MPO/PR3), anti-dsDNA con hipocomplementemia, anti-MBG o triple positividad SAF.",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 6.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "dah_immunologic_axis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "DUTTA_DAH_2026",
+        "EULAR_SLE_2023"
+      ],
+      "source_ref": "DUTTA_DAH_2026"
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin supresión de la capilaritis alveolar ni reversión hemostática, la hemorragia alveolar progresa rápidamente hacia hipoxemia refractaria, SDRA hemorrágico, anemia severa y muerte.",
+    "expected_course_treated": "Los pulsos de metilprednisolona IV + inducción con rituximab/ciclofosfamida estabilizan el sangrado alveolar en 48–96 horas en >70% de los pacientes con vasculitis o LES.",
+    "response_milestones": [
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Estabilización de hemoglobina sin requerimiento transfusional creciente, mejoría de relación PaO2/FiO2 y aclaramiento progresivo de secreciones traqueales.",
+        "action_if_no_response": "Si hipoxemia refractaria o sangrado persistente pese a pulsos de metilprednisolona: añadir plasmaféresis terapéutica (PLEX) y descartar infección intercurrente o coagulopatía oculta."
+      },
+      {
+        "timeframe": "7–14 días",
+        "expected_markers": "Reabsorción radiológica de los infiltrados alveolares (habitualmente rápida en 1–2 semanas si cesa la hemorragia) y transición a prednisona oral + inducción completa.",
+        "action_if_no_response": "Reevaluar diagnóstico etiológico (biopsia renal/pulmonar) y considerar escalada inmunosupresora o soporte ECMO venovenoso sin anticoagulación sistémica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "HAD con capilaritis pulmonar inmunomediada (vasculitis ANCA, LES, anti-MBG, SAF)",
+      "HAD blanda no inflamatoria (anticoagulantes, coagulopatía, estenosis mitral, hipertensión venosa pulmonar)",
+      "HAD por daño alveolar difuso (trasplante hematopoyético, fármacos citotóxicos, inhalantes tóxicos)"
+    ],
+    "complications": [
+      {
+        "name": "Insuficiencia respiratoria hipoxémica refractaria con necesidad de ventilación mecánica / ECMO",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "PaO2/FiO2 <100 mmHg con empeoramiento radiológico difuso e incapacidad de oxigenación."
+      },
+      {
+        "name": "Infecciones oportunistas graves (PJP, aspergilosis, bacteriemia) bajo inmunosupresión intensa",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Nueva fiebre, procalcitonina elevada o infiltrados cavitados durante pulsos de corticoides/ciclofosfamida."
+      }
+    ],
+    "prognosis": "Dependiente de la etiología y rapidez de inicio de inmunosupresión; alto riesgo de recaída en vasculitis ANCA y LES sin terapia de mantenimiento y profilaxis PJP.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda sospecha o confirmación de HAD requiere ingreso a UCI por riesgo de descompensación hipoxémica fulminante",
+      "Necesidad de FiO2 >0.5, caída rápida de Hb o compromiso renal simultáneo -> activar equipo multidisciplinario (Neumonología, Reumatología, Nefrología y Hemoterapia)"
+    ],
+    "follow_up_and_monitoring": "Hemograma cada 6–12 h en fase aguda, oxigenación, función renal/sedimento urinario, perfil infeccioso y profilaxis para Pneumocystis jirovecii al sostener corticoides + rituximab/ciclofosfamida."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "dah_immune_mediated_pulse_induction",
+      "scenario_label": "Hemorragia Alveolar Difusa Inmunomediada — Pulsos Esteroideos + Inducción Inmunosupresora (Dutta 2026 / EULAR)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con HAD inmunomediada (capilaritis por vasculitis ANCA, LES o colagenopatía)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "dah_1L_methylprednisolone_pulse_ppi",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT (tras muestreo microbiológico): Metilprednisolona IV en pulsos + Gastroprotección Omeprazol IV (+ reversión hemostática)",
+          "selection_criteria": "Inicio inmediato en HAD por capilaritis pulmonar (vasculitis ANCA, LES, SAF o anti-MBG) una vez descartada o cubierta infección activa.",
+          "non_pharmacological_measures": [
+            "Suspender y revertir de inmediato cualquier anticoagulante o antiagregante; transfundir plaquetas si <50.000/mm3",
+            "Ventilación mecánica protectora con PEEP moderada-alta para tamponamiento alveolar y corrección de hipoxemia",
+            "LBA broncoscópico urgente para confirmar HAD y excluir coinfecciones antes/en paralelo a la inmunosupresión"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "DUTTA_DAH_2026",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Pulsos de metilprednisolona IV 500–1000 mg/día durante 3 días como pilar universal inicial de la HAD inmunomediada."
+            },
+            {
+              "guideline_id": "EULAR_SLE_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Inducción precoz combinada con inmunosupresor ahorrador de esteroides (rituximab o ciclofosfamida) en daño orgánico vital."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metilprednisolona IV (pulsos de alta dosis)",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Corticosteroide sistémico IV de alta potencia",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1000 mg IV en infusión de 60 min",
+                "maintenance_dose": "500–1000 mg IV cada 24 h por 3 días, seguido de prednisona 1 mg/kg/día VO con descenso estructurado",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas (pulsos x 3 días)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "3 días de pulsos IV + mantenimiento oral"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Monitorizar estrechamente glucemia, PA, K+ y signos de sobreinfección.",
+                  "pregnancy_lactation": "Compatible en emergencia materna vital."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemoglobina c/6–12 h",
+                  "PaO2/FiO2",
+                  "Glucemia",
+                  "Electrolitos y signos de infección"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "dah_capillaritis_pulse_steroid",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.14
+                }
+              },
+              "rxcui": "6902"
+            },
+            {
+              "drug_name_es": "Omeprazol IV (gastroprotección en pulsos esteroideos UCI)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de la bomba de protones",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "40 mg IV cada 24 horas",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Durante fase de pulsos esteroideos y estancia en UCI"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Máximo 20 mg/día en cirrosis Child-Pugh C.",
+                  "elderly_frail": "Reevaluar retiro al descender corticoides.",
+                  "pregnancy_lactation": "Compatible en embarazo si indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemorragia digestiva",
+                  "Magnesio sérico en uso prolongado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "dah_steroid_stress_ulcer_prophylaxis",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.02
+                }
+              },
+              "rxcui": "7646"
+            }
+          ]
+        },
+        {
+          "line_id": "dah_2L_rituximab_or_cyclophosphamide_plex",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Inducción Conjunta y Rescate: Rituximab IV (o Ciclofosfamida IV) + Plasmaféresis terapéutica si refractaria/anti-MBG",
+          "selection_criteria": "Inducción obligatoria conjunta en vasculitis ANCA o LES con HAD grave; añadir plasmaféresis diaria en anti-MBG, SAF catastrófico o HAD hipoxémica refractaria.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "DUTTA_DAH_2026",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Rituximab 375 mg/m2 semanal x 4 dosis (o ciclofosfamida IV) + plasmaféresis en rescate refractario o enfermedad anti-MBG."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Rituximab IV",
+              "inn_en": "rituximab",
+              "drug_class": "Anticuerpo monoclonal anti-CD20 inmunosupresor",
+              "atc": [
+                "L01FA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "375 mg/m2 IV semanal durante 4 semanas (o 1000 mg días 0 y 14)",
+                "route": "iv",
+                "frequency_label": "Semanal (4 dosis)",
+                "dosing_interval_days": 7.0,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 28,
+                  "label": "Ciclo de inducción de 4 semanas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (no dializable; administrar DESPUÉS de plasmaféresis para evitar remoción).",
+                  "hepatic": "Tamizaje OBLIGATORIO de VHB (HBsAg y anti-HBc) antes de iniciar.",
+                  "elderly_frail": "Vigilar reacciones infusionales y linfopenia/infecciones.",
+                  "pregnancy_lactation": "Evitar salvo urgencia vital; riesgo de depleción B neonatal."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Serología VHB/VHC",
+                  "Hemograma e IgG",
+                  "Profilaxis PJP obligatoria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 700.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "dah_vasculitis_induction_rituximab",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                }
+              },
+              "rxcui": "121191"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_DAH_ANTICOAGULANT_CONTRA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AB",
+        "B01AA",
+        "B01AE07"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "HEPARIN_OR_LMWH",
+        "VITAMIN_K_ANTAGONIST"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en hemorragia alveolar difusa activa: suspender y revertir de inmediato DOACs (apixabán), heparinas y warfarina por alto riesgo de sangrado alveolar fatal.",
+      "guideline_ref": "DUTTA_DAH_2026"
+    },
+    {
+      "id": "DXGR_DAH_THROMBOLYTIC_CONTRA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "B01AD"
+      ],
+      "trigger_rx_tags": [
+        "THROMBOLYTIC"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA: los trombolíticos sistémicos exacerban catastróficamente la hemorragia microvascular alveolar.",
+      "guideline_ref": "DUTTA_DAH_2026"
+    },
+    {
+      "id": "DXGR_DAH_NSAID_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "NEPHROTOXIC"
+      ],
+      "message": "Evitar AINEs (ibuprofeno): inhiben la agregación plaquetaria, incrementan sangrado digestivo bajo pulsos esteroideos y precipitan LRA en capilaritis con compromiso renal subclínico.",
+      "guideline_ref": "DUTTA_DAH_2026"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "DUTTA_DAH_2026"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "EULAR_SLE_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "41969820",
+      "note": "Dutta N, Rheumatol Immunol Res 2026 — Diffuse alveolar hemorrhage in rheumatic diseases"
+    },
+    {
+      "type": "PMID",
+      "id": "38432694",
+      "note": "Lagina M, Crit Care Clin 2024 — Diagnosis and Management of Acute Respiratory Failure"
+    },
+    {
+      "type": "PMID",
+      "id": "32324122",
+      "note": "Sebastiani M, Clin Exp Rheumatol 2020 — ILD and capillaritis in ANCA-associated vasculitis"
+    },
+    {
+      "type": "ICD11",
+      "id": "MD23"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_neumonologia",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "d386f2a51b65edcb"
+  }
+}

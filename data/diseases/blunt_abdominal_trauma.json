@@ -1,0 +1,985 @@
+{
+  "id": "blunt_abdominal_trauma",
+  "name_es": "Trauma Abdominal Cerrado (Lesión Esplénica / Hepática)",
+  "name_en": "Blunt Abdominal Trauma (Splenic and Hepatic Injury)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NB91",
+      "title_es": "Traumatismo de órganos intraabdominales (bazo, hígado y víscera hueca)",
+      "title_en": "Injury of intra-abdominal organs (spleen and liver)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1445458367"
+    },
+    "cross_maps": {
+      "icd10": [
+        "S36.0",
+        "S36.1",
+        "S36.9"
+      ],
+      "snomed_ct": [
+        "125601008",
+        "262520005",
+        "416550000"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D000007",
+        "D013154",
+        "D008099"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Traumatismo abdominal cerrado",
+      "Rotura o laceración esplénica traumática",
+      "Trauma hepático cerrado con hemoperitoneo",
+      "Hemoperitoneo traumático"
+    ],
+    "synonyms_en": [
+      "Blunt abdominal trauma (BAT)",
+      "Blunt splenic injury",
+      "Blunt hepatic trauma"
+    ],
+    "specialties": [
+      "Cirugía de Trauma",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Radiología Intervencionista"
+    ],
+    "organ_systems": [
+      "Abdominal / Hepatobiliar / Esplénico"
+    ],
+    "etiology_category": "traumatic_mechanical",
+    "temporal_pattern": "hyperacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Lesión contusa de órganos intraabdominales —predominantemente bazo (~40–55%) e hígado (~35–45%), seguidos por mesenterio y víscera hueca— secundaria a colisiones vehiculares, caídas, trauma deportivo o agresión. La decisión crítica en urgencias (WSES 2022/2023 y APSA 2023) está gobernada por la ESTABILIDAD HEMODINÁMICA, no únicamente por el grado anatómico AAST: (1) paciente INESTABLE con eFAST positivo o peritonitis difusa -> LAPAROTOMÍA EMERGENTE inmediata sin pasar por TC; (2) paciente ESTABLE (o respondedor sostenido) -> TC abdominopélvica con contraste IV multifásica (arterial + portal) para estadificar AAST I–V, detectar extravasación activa ('contrast blush') o pseudoaneurisma y seleccionar manejo no operatorio (NOM) estricto con o sin angioembolización selectiva, reduciendo esplenectomías innecesarias.",
+    "fisiopatologia_esencial": "Las fuerzas de compresión directa contra la columna vertebral y de desaceleración brusca desgarran la cápsula y parénquima esplénico/hepático o arrancan pedículos vasculares, generando hemoperitoneo agudo o hematomas subcapsulares con riesgo de rotura diferida en dos tiempos (especialmente en bazo días 3–14).",
+    "epidemiologia_clave": "Más del 75–85% de las lesiones esplénicas y hepáticas cerradas en pacientes hemodinámicamente estables se resuelven exitosamente mediante NOM y angioembolización selectiva (WSES 2022 / APSA 2023); sin embargo, las lesiones de víscera hueca ocultas o la rotura esplénica tardía siguen causando mortalidad prevenible.",
+    "factores_de_riesgo": [
+      "Signo del cinturón de seguridad (equimosis transversal abdominal — multiplica riesgo de lesión intestinal/mesentérica)",
+      "Fracturas de costillas inferiores izquierdas (9.ª–12.ª -> bazo) o derechas (-> hígado) y manubrio de bicicleta en niños",
+      "Anticoagulación oral previa, esplenomegalia patológica (mononucleosis, malaria, cirrosis) y embarazo (lesión uterina/desprendimiento)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "Regla de oro de WSES/APSA: JAMÁS trasladar al tomógrafo ('túnel de la muerte') a un paciente hipotenso con eFAST positivo para hemoperitoneo — su destino inmediato es el quirófano.",
+      "Un examen físico abdominal normal NO descarta hemoperitoneo en pacientes con TCE, intoxicación, lesión medular o fracturas distractoras (hasta 20–40% cursan sin defensa inicial).",
+      "En manejo no operatorio (NOM) de trauma esplénico grado III–V o con 'blush' arterial/pseudoaneurisma en TC, la angioembolización esplénica precoz eleva dramáticamente la preservación del bazo y previene la rotura diferida (WSES 2022)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en un eFAST negativo para dar de alta un trauma abdominal de alta energía: el eFAST no descarta laceraciones parenquimatosas sin hemoperitoneo abundante ni perforación de víscera hueca o sangrado retroperitoneal.",
+      "Administrar analgesia AINE o continuar anticoagulación en un paciente en NOM esplénico/hepático: precipita resangrado masivo y fracaso del tratamiento conservador.",
+      "En embarazadas con trauma abdominal cerrado (>20 semanas), omitir la inclinación lateral izquierda (15–30°) para descomprimir la vena cava inferior o no monitorizar tocodinamometría por riesgo de desprendimiento placentario (Greco 2019)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "hemorrhagic_trauma_shock",
+        "icd11_code": "NF0A.4",
+        "name_es": "Hemorragia retroperitoneal por fractura pélvica inestable",
+        "distinguishing_clue": "eFAST abdominal negativo con pelvis inestable en Rx/examen; requiere faja pélvica y angioembolización/packing preperitoneal."
+      },
+      {
+        "disease_id": "hemothorax_flail_chest",
+        "icd11_code": "NB31.1",
+        "name_es": "Hemotórax traumático (las fracturas costales bajas lesionan tórax y abdomen simultáneamente)",
+        "distinguishing_clue": "Siempre evaluar ventanas pleurales en eFAST y descartar lesión diafragmática/torácica concomitante."
+      },
+      {
+        "disease_id": "ruptured_abdominal_aortic_aneurysm",
+        "icd11_code": "BD50.4",
+        "name_es": "Rotura de aneurisma de aorta abdominal",
+        "distinguishing_clue": "Sangrado retroperitoneal espontáneo en adulto mayor sin mecanismo contuso abdominal."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "bat_abdominal_pain_seatbelt_sign",
+      "name": "Dolor abdominal localizado en hipocondrio izquierdo/derecho, signo del cinturón de seguridad (equimosis en banda) o dolor referido al hombro (signo de Kehr)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "125601008",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "bat_local_abdominal_signs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "signo del cinturon de seguridad",
+        "signo de kehr dolor hombro izquierdo",
+        "dolor hipocondrio izquierdo tras trauma cerrado",
+        "equimosis abdominal por choque"
+      ],
+      "clinical_pearl": "El signo del cinturón de seguridad aumenta hasta 4–8 veces la probabilidad de lesión mesentérica/intestinal oculta y exige TC con contraste + observación seriada.",
+      "narrative_intrinsic_absent_es": [
+        "abdomen blando indoloro sin estigmas traumaticos"
+      ],
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ]
+    },
+    {
+      "id": "bat_peritoneal_guarding_rebound",
+      "name": "Defensa muscular involuntaria, rigidez abdominal o irritación peritoneal franca (Blumberg positivo) tras trauma cerrado",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031090",
+      "snomed_ct": "35611005",
+      "lr_pos": {
+        "low": 7.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "bat_peritonism",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "abdomen en tabla postraumatico",
+        "defensa y rebote tras trauma abdominal",
+        "peritonismo por lesion de viscera hueca"
+      ],
+      "clinical_pearl": "La peritonitis difusa inequívoca tras trauma abdominal constituye indicación directa de exploración quirúrgica (sospecha de perforación de víscera hueca o hemoperitoneo masivo).",
+      "canonical_concept_id": "concept_peritoneal_rebound_guarding"
+    },
+    {
+      "id": "bat_hemodynamic_instability_hypotension",
+      "name": "Inestabilidad hemodinámica (PAS <90 mmHg, taquicardia >110 lpm o respuesta solo transitoria a bolos de volumen/sangre)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "bat_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "trauma abdominal inestable hipotenso",
+        "shock hipovolemico por rotura esplenica"
+      ],
+      "clinical_pearl": "Inestabilidad hemodinámica + eFAST positivo = contraindicación absoluta de TC -> traslado inmediato a quirófano.",
+      "canonical_concept_id": "concept_hypotension"
+    },
+    {
+      "id": "bat_lower_rib_fracture_flank_bruising",
+      "name": "Fracturas de costillas inferiores (9.ª–12.ª) o equimosis en flancos/hipocondrios con distensión abdominal progresiva",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000978",
+      "snomed_ct": "262520005",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "independence_group": "bat_thoracoabdom_impact",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "fracturas costales bajas izquierdas sospecha bazo",
+        "distension abdominal progresiva tras accidente"
+      ],
+      "clinical_pearl": "Las fracturas de arcos costales inferiores izquierdos se asocian en ~20% con laceración esplénica y las derechas con lesión hepática."
+    },
+    {
+      "id": "bat_hematuria_flank_bruising",
+      "name": "Hematuria macroscópica o microscópica severa asociada a trauma abdominal/lumbar cerrado",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000790",
+      "snomed_ct": "34436003",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "bat_retroperitoneal_gu",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "hematuria macroscopica postraumatica",
+        "sangre en orina tras accidente automovilistico"
+      ],
+      "clinical_pearl": "La hematuria macroscópica obliga a evaluar trauma renal/vesical con fase excretora tardía en TC abdominopélvica.",
+      "canonical_concept_id": "concept_hematuria"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "En trauma abdominal cerrado inestable con eFAST+, el control quirúrgico es inmediato; en pacientes estables, la TC abdominopélvica con contraste IV define con alta precisión la estrategia NOM vs angioembolización/cirugía."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.015,
+      "high": 0.04
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "icu": 96.0,
+      "ward": 86.0
+    },
+    "fn_catastrophic_k": 85.0,
+    "fp_catastrophic_k": 23.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.8,
+      "icu": 3.2,
+      "ward": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 10.5,
+    "acute_instability_red_flag_ids": [
+      "bat_peritoneal_guarding_rebound",
+      "bat_hemodynamic_instability_hypotension",
+      "bat_abdominal_pain_seatbelt_sign"
+    ],
+    "l_anchor_full_clu": 15.0,
+    "l_anchor_emp_clu": 6.0,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 2.4,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "bat_stat_efast_type_cross_surgery_or_ct",
+      "name": "Protocolo STAT Trauma Abdominal Cerrado (WSES / APSA): eFAST inmediato en cabecera + 2 vías gruesas + Grupo/Factor/TXA si shock -> SI INESTABLE + eFAST+: Laparotomía directa; SI ESTABLE: TC abdominopélvica con contraste IV multifásica",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "bat_peritoneal_guarding_rebound",
+        "bat_hemodynamic_instability_hypotension",
+        "bat_abdominal_pain_seatbelt_sign"
+      ],
+      "reason_es": "Diferencia en <5 minutos a los pacientes que requieren laparotomía salvavidas inmediata de aquellos aptos para TC y manejo no operatorio/angioembolización.",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bat_efast_abdominal",
+      "name": "Ecografía eFAST abdominal en cabecera (Morison, esplenorrenal y pelvis — detección inmediata de hemoperitoneo)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Altísima especificidad (>95%) para hemoperitoneo en pacientes inestables; sin embargo, sensibilidad limitada (~70–80%) en sangrados pequeños o lesiones sin líquido libre.",
+      "expected_findings": "Banda anecoica de líquido libre en espacio hepatorrenal (Morison), esplenorrenal o fondo de saco de Douglas.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 38.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "bat_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "WSES_SPLENIC_FOLLOWUP_2022",
+        "APSA_LIVER_SPLEEN_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "eFAST abdominal: Hemoperitoneo positivo (líquido libre intraabdominal)",
+          "phrases": [
+            "efast abdominal positivo",
+            "liquido libre en morison y douglas",
+            "hemoperitoneo en ecografia fast"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "eFAST abdominal negativo (no descarta lesión parenquimatosa en estables)",
+          "phrases": [
+            "efast abdominal negativo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bat_ct_abdomen_pelvis_contrast",
+      "name": "TC de abdomen y pelvis con contraste IV multifásica (Estándar de Oro en pacientes estables — grados AAST I–V y 'contrast blush')",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Clasifica con exactitud el grado AAST de lesión esplénica/hepática/renal, detecta extravasación arterial activa o pseudoaneurisma (indicación de angioembolización) y neumoperitoneo (WSES 2022).",
+      "expected_findings": "Laceración o hematoma esplénico/hepático AAST I–V, hemoperitoneo cuantificado, extravasación arterial ('blush') o aire libre extraluminal.",
+      "lr_pos": {
+        "low": 30.0,
+        "high": 90.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "result_mode": "ordinal_strata",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.35,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bat_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "WSES_SPLENIC_FOLLOWUP_2022",
+        "APSA_LIVER_SPLEEN_2023"
+      ],
+      "source_ref": "WSES_SPLENIC_FOLLOWUP_2022",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "bat_efast_abdominal"
+      ],
+      "superior_modality_supersedes": [
+        "bat_efast_abdominal"
+      ],
+      "strata": [
+        {
+          "stratum_id": "ct_no_solid_organ_injury",
+          "label": "TC sin lesión de órgano sólido ni líquido libre",
+          "sslr": {
+            "low": 0.02,
+            "high": 0.08
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.88
+        },
+        {
+          "stratum_id": "ct_aast_i_iii_no_blush",
+          "label": "Lesión esplénica/hepática AAST I–III sin extravasación activa (candidato a NOM monitorizado)",
+          "sslr": {
+            "low": 5.0,
+            "high": 12.0
+          },
+          "p_given_disease": 0.56,
+          "p_given_no_disease": 0.08
+        },
+        {
+          "stratum_id": "ct_aast_iv_v_or_blush",
+          "label": "Lesión AAST IV–V, 'contrast blush' arterial, pseudoaneurisma o neumoperitoneo (Angioembolización o Cirugía urgente)",
+          "sslr": {
+            "low": 6.5,
+            "high": 16.0
+          },
+          "p_given_disease": 0.4,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "ct_aast_iv_v_or_blush",
+          "label_es": "TC abdomen: Laceración esplénica/hepática grave (AAST IV–V) o extravasación arterial ('blush')",
+          "phrases": [
+            "laceracion esplenica grado iv con blush",
+            "extravasacion activa hepatica en tc",
+            "estallido esplenico en tc"
+          ]
+        },
+        {
+          "value": "ct_aast_i_iii_no_blush",
+          "label_es": "TC abdomen: Lesión esplénica/hepática AAST I–III sin sangrado arterial activo",
+          "phrases": [
+            "laceracion esplenica grado ii sin blush",
+            "hematoma hepatico grado iii estable"
+          ]
+        },
+        {
+          "value": "ct_no_solid_organ_injury",
+          "label_es": "TC abdomen con contraste normal",
+          "phrases": [
+            "tc de abdomen normal sin lesiones"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bat_serial_hb_cbc",
+      "name": "Hemograma seriado (Hb cada 4–6 h en NOM) + Hepatograma (AST/ALT >200–400 U/L sugiere trauma hepático oculto)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Monitoriza sangrado activo oculto en manejo no operatorio (caída de Hb >=2 g/dL o requerimiento transfusional) y sospecha lesión hepática cuando AST/ALT están marcadamente elevadas.",
+      "expected_findings": "Caída progresiva de Hb, leucocitosis traumática o elevación aguda de AST/ALT >250–400 U/L.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.72
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "bat_hematology_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "APSA_LIVER_SPLEEN_2023"
+      ],
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "bat_lactate_base_deficit",
+      "name": "Lactato sérico y Déficit de Base (detección precoz de hemoperitoneo con hipoperfusión compensada)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Alerta sobre sangrado intraabdominal oculto antes de la caída de presión arterial en adultos jóvenes o embarazadas.",
+      "expected_findings": "Lactato >2.5–4.0 mmol/L o déficit de base <=-4 mEq/L.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "bat_perfusion_lab",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EURO_TRAUMA_BLEEDING_2023"
+      ],
+      "canonical_concept_id": "test_shared_serum_lactate"
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "wses_bat_management_stratification",
+      "name": "Estratificación Terapéutica WSES / APSA en Trauma Esplénico y Hepático Cerrado",
+      "source_guideline_ref": "WSES_SPLENIC_FOLLOWUP_2022",
+      "criteria_type": "point_score",
+      "summary": "Define indicación de cirugía emergente vs angioembolización vs manejo no operatorio (NOM) según estado hemodinámico y hallazgos de TC.",
+      "items": [
+        {
+          "id": "bat_crit_unstable_or_peritonitis",
+          "label": "Inestabilidad hemodinámica refractaria (PAS <90) con eFAST+ o peritonitis difusa (+3)",
+          "group": "bat_wses",
+          "points": 3
+        },
+        {
+          "id": "bat_crit_blush_or_high_grade",
+          "label": "Extravasación activa de contraste ('blush'), pseudoaneurisma o lesión AAST IV–V en TC estable (+2)",
+          "group": "bat_wses",
+          "points": 2
+        },
+        {
+          "id": "bat_crit_low_grade_stable",
+          "label": "Lesión esplénica/hepática AAST I–III en paciente hemodinámicamente estable (+1)",
+          "group": "bat_wses",
+          "points": 1
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BAT_SURGICAL_LAPAROTOMY",
+          "label": "Emergencia Quirúrgica (>=3 pts): Laparotomía exploradora inmediata (sin demora por TC)",
+          "min_score": 3,
+          "max_score": 6,
+          "clinical_action": "Laparotomía emergente de control de daños (esplenectomía/packing hepático) + PTM."
+        },
+        {
+          "classification": "BAT_ANGIOEMBOLIZATION_NOM",
+          "label": "Alto Riesgo Estable (2 pts): Angioembolización selectiva + UCI/NOM monitorizado",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Angiografía con embolización selectiva de bazo/hígado y monitorización en UCI con Hb seriada."
+        },
+        {
+          "classification": "BAT_CONSERVATIVE_NOM",
+          "label": "NOM Conservador (1 pt): Observación hospitalaria con controles seriados de Hb y abdomen",
+          "min_score": 1,
+          "max_score": 1,
+          "clinical_action": "Reposo, vigilancia hemodinámica/Hb cada 4–6 h y disponibilidad quirúrgica 24 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La hemorragia intraperitoneal no controlada evoluciona en minutos a horas hacia shock exanguinante; los hematomas subcapsulares esplénicos o pseudoaneurismas no vigilados pueden sufrir rotura tardía catastrófica entre los días 3 y 14 postrauma.",
+    "expected_course_treated": "Más del 80–90% de los pacientes estables seleccionados para NOM (+/- angioembolización) preservan el bazo e hígado con recuperación completa en 4–8 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "0–24 horas",
+        "expected_markers": "Estabilidad de PA/FC sin descenso de Hb ni requerimiento transfusional progresivo, abdomen blando sin signos peritoneales.",
+        "action_if_no_response": "Caída de Hb >=2 g/dL, taquicardia progresiva o peritonismo nuevo -> angioembolización urgente o conversión inmediata a laparotomía."
+      },
+      {
+        "timeframe": "48–96 horas",
+        "expected_markers": "Tolerancia de dieta, deambulación precoz guiada (APSA 2023) y control ecográfico/TC con contraste si trauma esplénico grado III–V (descartar pseudoaneurisma — WSES 2022).",
+        "action_if_no_response": "Detección de pseudoaneurisma esplénico o biloma/absceso hepático -> embolización endovascular o drenaje percutáneo."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Trauma abdominal inestable / peritonítico (indicación quirúrgica directa)",
+      "Trauma de órgano sólido estable AAST I–III (NOM observacional)",
+      "Trauma de órgano sólido estable AAST IV–V o con lesión vascular en TC (NOM + angioembolización)"
+    ],
+    "complications": [
+      {
+        "name": "Fracaso de NOM / rotura esplénica diferida por pseudoaneurisma",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Dolor súbito en hipocondrio izquierdo, taquicardia, caída de Hb o síncope entre los días 2 y 14 postrauma."
+      },
+      {
+        "name": "Perforación diferida de víscera hueca, biloma/hemobilia hepática o sepsis fulminante postesplenectomía (OPSI)",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Fiebre, peritonismo tardío o ictericia/hemorragia digestiva tras trauma hepático; en esplenectomizados, sepsis fulminante por encapsulados."
+      }
+    ],
+    "prognosis": "Excelente en pacientes manejados bajo protocolos WSES/APSA; en esplenectomizados la vacunación contra S. pneumoniae, N. meningitidis y H. influenzae tipo b es obligatoria a las 2 semanas.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo trauma esplénico o hepático confirmado requiere ingreso hospitalario (UCI para grados III–V, ancianos o requerimiento transfusional)",
+      "Disponibilidad inmediata 24/7 de quirófano y radiología intervencionista es requisito indispensable para NOM"
+    ],
+    "follow_up_and_monitoring": "Restricción temporal de deportes de contacto (2–6 semanas según grado APSA 2023), signos de alarma de resangrado diferido y esquema de vacunación completo en caso de esplenectomía."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "bat_solid_organ_management",
+      "scenario_label": "Trauma Abdominal Cerrado — Resucitación, NOM/Angioembolización y Soporte Quirúrgico (WSES 2022 / APSA 2023)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos y niños con trauma abdominal cerrado (lesión esplénica o hepática)",
+      "default_horizon_days": 4,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "bat_1L_txa_crystalloid_fentanyl",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: Ácido Tranexámico IV (<=3 h si hemoperitoneo/shock) + Cristaloides Balanceados IV titulados + Fentanilo IV en bolos titulados",
+          "selection_criteria": "Estabilización inmediata en urgencias y soporte durante NOM/angioembolización o puente a laparotomía (complementar con hemoderivados 1:1:1 si inestable).",
+          "non_pharmacological_measures": [
+            "Laparotomía emergente inmediata ante inestabilidad hemodinámica + eFAST positivo o peritonitis difusa",
+            "Angioembolización esplénica/hepática selectiva en pacientes estables con extravasación activa ('blush'), pseudoaneurisma o AAST IV–V (WSES 2022)",
+            "Monitorización seriada de signos vitales, exploración abdominal y Hb cada 4–6 h; iniciar profilaxis tromboembólica (HBPM) a las 24–48 h una vez demostrada estabilidad hemostática"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_SPLENIC_FOLLOWUP_2022",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "NOM con vigilancia estrecha y angioembolización selectiva como estándar en trauma esplénico hemodinámicamente estable."
+            },
+            {
+              "guideline_id": "EURO_TRAUMA_BLEEDING_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "A",
+              "section_or_note": "Ácido tranexámico <=3 h y reversión inmediata de anticoagulantes ante sangrado intraabdominal."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ácido Tranexámico IV (en hemoperitoneo significativo o compromiso hemodinámico <=3 h)",
+              "inn_en": "tranexamic acid",
+              "drug_class": "Antifibrinolítico IV",
+              "rxcui": "10691",
+              "atc": [
+                "B02AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV en 10 minutos (<=3 h desde el accidente)",
+                "maintenance_dose": "1 g IV en infusión durante 8 horas",
+                "route": "iv",
+                "frequency_label": "Bolo + infusión de 8 h",
+                "dosing_interval_days": 0.35,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Primeras 8 horas"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste en dosis única.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "No administrar si >3 h desde el trauma.",
+                  "pregnancy_lactation": "Seguro en trauma gestacional."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estabilidad hemodinámica y Hb seriada"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "blunt_abdominal_hemoperitoneum_hemostasis",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Cristaloides Balanceados IV (titulación cautelosa sin hemodilución excesiva)",
+              "inn_en": "balanced crystalloid",
+              "drug_class": "Cristaloide isotónico balanceado IV",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "500–1000 mL IV titulados (pasar precozmente a hemoderivados si persiste taquicardia/hipotensión)",
+                "maintenance_dose": "Mantenimiento euvolemicamente guiado por diuresis y lactato",
+                "route": "iv",
+                "frequency_label": "Infusión IV titulable",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Fase inicial de reanimación y observación"
+                },
+                "adjustments": {
+                  "renal": "Vigilar diuresis horaria.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Bolos fraccionados de 250 mL.",
+                  "pregnancy_lactation": "Inclinación lateral izquierda en embarazo >20 sem."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA, FC, lactato y Hb cada 4–6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "blunt_abdominal_trauma_volume_support",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            },
+            {
+              "drug_name_es": "Fentanilo IV (analgesia titulable de acción corta — no impide la reevaluación abdominal seriada)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide sintético IV",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "25–50 µg IV en bolo lento",
+                "maintenance_dose": "25–50 µg IV cada 30–60 min PRN dolor intenso",
+                "route": "iv",
+                "frequency_label": "Bolos IV titulados",
+                "dosing_interval_days": 0.08,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Fase aguda de hospitalización"
+                },
+                "adjustments": {
+                  "renal": "Seguro en IRA.",
+                  "hepatic": "Titular con cautela en trauma hepático extenso con disfunción.",
+                  "elderly_frail": "Iniciar 12.5–25 µg IV.",
+                  "pregnancy_lactation": "Usar dosis mínima efectiva."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Reevaluación abdominal seriada",
+                  "FR, SpO2 y PA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.4,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "blunt_abdominal_trauma_analgesia",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "bat_2L_piptazo_hollow_viscus_or_laparotomy",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Cobertura Perioperatoria (SOLO si laparotomía o sospecha de lesión de víscera hueca): Piperacilina-Tazobactam IV",
+          "selection_criteria": "Indicación restringida a laparotomía por perforación intestinal/contaminación entérica o biloma infectado (NO administrar en trauma esplénico/hepático cerrado en NOM sin perforación).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "WSES_CESENA_TRAUMA_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Cobertura antibiótica de amplio espectro (aerobios Gram-negativos y anaerobios) acotada a 24 h cuando existe lesión de víscera hueca confirmada quirúrgicamente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Piperacilina-Tazobactam IV (cobertura polimicrobiana si perforación de víscera hueca / laparotomía)",
+              "inn_en": "piperacillin-tazobactam",
+              "drug_class": "Penicilina antipseudomónica + inhibidor de betalactamasas IV",
+              "rxcui": "203134",
+              "atc": [
+                "J01CR05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4.5 g IV preoperatorio inmediato antes de incisión quirúrgica",
+                "maintenance_dose": "4.5 g IV cada 6–8 horas por 24 h si contaminación controlada (o 3–5 días si peritonitis establecida)",
+                "route": "iv",
+                "frequency_label": "Cada 6–8 h IV",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 4,
+                  "label": "24 h si reparación precoz; 3–5 días si peritonitis establecida"
+                },
+                "adjustments": {
+                  "renal": "Ajustar a 2.25 g c/6–8 h si TFG <20–40 mL/min.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar función renal y electrolitos.",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina diaria",
+                  "Signos clínicos de infección intraabdominal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 18000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "abdominal_trauma_hollow_viscus_coverage",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BAT_ANTICOAGULANT_HEMOPERITONEUM",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB",
+        "B01AD"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "VITAMIN_K_ANTAGONIST",
+        "THROMBOLYTIC"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA en laceración esplénica/hepática con hemoperitoneo agudo: suspender y revertir STAT DOACs (apixabán), warfarina y heparinas por riesgo masivo de fracaso del NOM y exanguinación.",
+      "guideline_ref": "WSES_SPLENIC_FOLLOWUP_2022"
+    },
+    {
+      "id": "DXGR_BAT_NSAID_BLEED_MASK",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en trauma esplénico/hepático agudo bajo manejo no operatorio (NOM) por disfunción plaquetaria y aumento del riesgo de resangrado intraperitoneal.",
+      "guideline_ref": "APSA_LIVER_SPLEEN_2023"
+    },
+    {
+      "id": "DXGR_BAT_HEPATOTOXIC_LIVER_TRAUMA",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "acetaminophen",
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "J04A"
+      ],
+      "trigger_rx_tags": [
+        "HEPATOTOXIC_MONITOR",
+        "HEPATOTOXIC"
+      ],
+      "message": "Precaución en trauma hepático mayor (AAST III–V) con necrosis isquémica o transaminasas muy elevadas: monitorizar hepatograma y limitar o evitar fármacos hepatotóxicos (paracetamol >2 g/d, valproato).",
+      "guideline_ref": "APSA_LIVER_SPLEEN_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_SPLENIC_FOLLOWUP_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "APSA_LIVER_SPLEEN_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "WSES_CESENA_TRAUMA_2023"
+    },
+    {
+      "type": "PMID",
+      "id": "36224617",
+      "note": "Podda M et al. WSES 2022"
+    },
+    {
+      "type": "PMID",
+      "id": "37117078",
+      "note": "Williams RF et al. APSA 2023"
+    },
+    {
+      "type": "PMID",
+      "id": "31764749",
+      "note": "Greco PS et al. Obstet Gynecol 2019"
+    },
+    {
+      "type": "ICD11",
+      "id": "NB91"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicology_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "70eb9bb8d413bf18"
+  }
+}

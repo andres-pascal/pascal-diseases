@@ -202,11 +202,11 @@ export function compileTreatmentLineForPascalRx(disease, scenarioId, lineId, opt
         }
         const matched = new Set();
         let usedTier2 = false;
-        for (const trigId of gr.trigger_drug_ids){
+        for (const trigId of gr.trigger_drug_ids ?? []){
             if (allRxIds.has(trigId)) matched.add(trigId);
         }
         for (const p of allAtcs){
-            for (const pref of gr.trigger_atc_prefixes){
+            for (const pref of gr.trigger_atc_prefixes ?? []){
                 if (p.atc.some((code)=>code.startsWith(pref))) {
                     matched.add(p.name);
                 }

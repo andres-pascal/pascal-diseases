@@ -1,0 +1,980 @@
+{
+  "id": "acute_pelvic_pain_differential",
+  "name_es": "Abdomen Agudo Ginecológico (Integración Diferencial)",
+  "name_en": "Acute Gynecologic Pelvic Pain (Emergency Differential Integration)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "eligibility": {
+    "age_days_min": 3652,
+    "age_days_max": null,
+    "sex": "female",
+    "pregnancy": "any"
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "MD81.3",
+      "title_es": "Dolor localizado en la parte inferior del abdomen (abdomen agudo ginecológico)",
+      "title_en": "Pain localized to other parts of lower abdomen (acute gynecologic pelvic pain)",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/1509833666"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R10.2",
+        "R10.30"
+      ],
+      "snomed_ct": [
+        "30473006"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D017699"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Dolor pélvico agudo femenino",
+      "Emergencia ginecológica de abdomen inferior",
+      "Síndrome pelviano agudo"
+    ],
+    "synonyms_en": [
+      "Acute gynecologic pelvic pain",
+      "Acute pelvic pain differential",
+      "Gynecologic acute abdomen"
+    ],
+    "specialties": [
+      "Gineco-Obstetricia",
+      "Emergentología",
+      "Cirugía General",
+      "Radiología"
+    ],
+    "organ_systems": [
+      "Reproductivo",
+      "Abdominal-Pélvico"
+    ],
+    "etiology_category": "multifactorial_idiopathic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome integrador de máxima prioridad en urgencias que engloba las causas ginecológicas de dolor abdominal inferior agudo con amenaza vital o de fertilidad, obligando a descartar sistemáticamente 4 emergencias cardinales: (1) Embarazo ectópico roto (hemoperitoneo exsanguinante), (2) Torsión ovárica/anexial aguda (isquemia ovárica tiempo-dependiente), (3) Absceso tuboovárico roto / EIP severa (peritonitis/sepsis), y (4) Quiste ovárico hemorrágico roto (ACOG PB 174; ACR Appropriateness Criteria 2021). El algoritmo de oro comienza en el Minuto 0 con DOS acciones inseparables: (a) Prueba de embarazo beta-hCG STAT obligatoria en toda mujer en edad fértil (bifurca inmediatamente la ruta diagnóstica y terapéutica) y (b) Ecografía pélvica transvaginal + abdominal con Doppler color (o FAST inmediato si hipotensión -> quirófano sin demora!).",
+    "fisiopatologia_esencial": "Convergen tres grandes mecanismos agudos en la pelvis femenina: (1) Hemoperitoneo por rotura vascular (embarazo ectópico tubárico o quiste lúteo hemorrágico) que produce irritación peritoneal, dolor referido al hombro (signo de Kehr) y shock hipovolémico; (2) Isquemia venosa/arterial por rotación del pedículo infundibulopélvico (torsión anexial); y (3) Infección ascendente polimicrobiana con colección purulenta (EIP/absceso tuboovárico) o causas posmenopáusicas (degeneración/torsión de masa anexial o mioma; ACR 2021).",
+    "epidemiologia_clave": "Motivo frecuente de consulta en guardia (5–10% de las urgencias abdominales femeninas); el embarazo ectópico roto sigue siendo la primera causa de mortalidad materna en el 1.º trimestre y la torsión ovárica pierde viabilidad folicular si la detorsión se retrasa >6–12 horas.",
+    "factores_de_riesgo": [
+      "Antecedente de embarazo ectópico, EIP previa, DIU, ligadura tubárica o fertilización in vitro (ectópico/heterotópico)",
+      "Quiste o masa anexial conocida >=5 cm, embarazo temprano o estimulación ovárica (torsión anexial)",
+      "Edad posmenopáusica con masa anexial o sangrado (mayor riesgo de torsión sobre neoplasia o patología no ginecológica como diverticulitis; ACR 2021)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA INVIOLABLE DE GUARDIA: Toda mujer con útero en edad fértil que consulta por dolor abdominal inferior o síncope DEBE tener beta-hCG STAT antes de dar alta, antes de indicar TC abdominal y ANTES de prescribir doxiciclina o AINEs.",
+      "TRAMPA DEL DOPPLER EN TORSIÓN OVÁRICA (ACOG CO 783 / PB 174): Un flujo Doppler color CONSERVADO NO descarta torsión ovárica (el ovario tiene doble irrigación y el compromiso inicial es venoso/linfático -> edema estromal + signo del remolino); la sospecha clínica firme indica laparoscopía detorsora urgente.",
+      "Administrar analgesia parenteral titulada precoz (fentanilo/paracetamol IV) NO enmascara signos peritoneales quirúrgicos y mejora la colaboración en el examen físico y la ecografía transvaginal.",
+      "En mujeres posmenopáusicas (ACR 2021), la ecografía pélvica transvaginal/abdominal con Doppler sigue siendo la 1.ª línea, escalando a TC abdomino-pélvica con contraste si la ecografía es no concluyente o sospecha diverticulitis/apendicitis/obstrucción."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en que la paciente reporta 'menstruación reciente normal' o 'uso de anticonceptivos' y omitir la beta-hCG -> pasar por alto un embarazo ectópico roto mortal.",
+      "Prescribir doxiciclina empírica por sospecha de EIP antes de confirmar beta-hCG negativa (riesgo teratogénico si existe gestación!).",
+      "Solicitar TC abdomino-pélvica a una paciente inestable con sospecha de hemoperitoneo en vez de hacer FAST bedside y activar quirófano de inmediato."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "ectopic_pregnancy",
+        "icd11_code": "JA01",
+        "name_es": "Embarazo Ectópico (No Roto y Roto — Prioridad #1 si beta-hCG positiva)",
+        "distinguishing_clue": "beta-hCG positiva + útero vacío en eco TV + masa anexial y/o hemoperitoneo (líquido libre ecogénico en Morrison/Douglas)."
+      },
+      {
+        "disease_id": "ovarian_torsion",
+        "icd11_code": "GA34",
+        "name_es": "Torsión Ovárica / Anexial Aguda",
+        "distinguishing_clue": "Dolor unilateral súbito severo + náuseas/vómitos prominentes + ovario edematoso >=5 cm (recordar: Doppler normal no excluye!)."
+      },
+      {
+        "disease_id": "pelvic_inflammatory_disease",
+        "icd11_code": "GA05",
+        "name_es": "Enfermedad Inflamatoria Pélvica (EIP) y Absceso Tuboovárico (ATO)",
+        "distinguishing_clue": "Dolor bilateral progresivo, fiebre, secreción endocervical mucopurulenta, dolor a la movilización cervical y beta-hCG negativa."
+      },
+      {
+        "disease_id": "acute_appendicitis",
+        "icd11_code": "DB10.0",
+        "name_es": "Apendicitis Aguda / Diverticulitis / Litiasis Ureteral (simuladores no ginecológicos)",
+        "distinguishing_clue": "Anorexia/migración a FID (apendicitis) o hematuria/dolor cólico irradiado (litiasis); TC con contraste si eco pélvica negativa."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "appd_acute_severe_unilateral_or_bilateral_pelvic_pain",
+      "name": "Dolor pélvico / hipogástrico agudo intenso (inicio súbito unilateral sugiere torsión o rotura; progresivo bilateral sugiere EIP/ATO)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_vaginal_bleeding_pelvic_pain",
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0034267",
+      "snomed_ct": "30473006",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "appd_pelvic_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "dolor pelvico agudo intenso en fosa iliaca femenina",
+        "abdomen agudo ginecologico dolor hipogastrico subito"
+      ],
+      "clinical_pearl": "Caracterizar inicio (súbito vs progresivo), lateralidad, fecha de última menstruación y relación con sangrado vaginal o fiebre."
+    },
+    {
+      "id": "appd_hemodynamic_instability_syncope_hemoperitoneum",
+      "name": "Inestabilidad hemodinámica (PAS <90 mmHg, índice de shock >=0.9), síncope o dolor referido al hombro (signo de Kehr por hemoperitoneo)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "appd_hemoperitoneum_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB193_ECTOPIC_2018",
+      "narrative_phrases_es": [
+        "hipotension y sincope con dolor pelvico hemoperitoneo",
+        "signo de kehr dolor hombro embarazo ectopico roto"
+      ],
+      "clinical_pearl": "Síncope + dolor pélvico en mujer joven = hemoperitoneo quirúrgico (ectópico roto o quiste hemorrágico roto) hasta demostrar lo contrario -> FAST + quirófano!"
+    },
+    {
+      "id": "appd_peritoneal_irritation_guarding_rebound",
+      "name": "Signos de irritación peritoneal (defensa involuntaria, rebote Blumberg positivo o dolor exquisito en fondo de saco de Douglas)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_peritoneal_rebound_guarding",
+      "hpo_id": "HP:0002585",
+      "snomed_ct": "35611005",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "appd_peritonitis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Sugiere hemoperitoneo activo, absceso tuboovárico roto o necrosis anexial avanzada que requiere intervención quirúrgica urgente."
+    },
+    {
+      "id": "appd_fever_mucopurulent_discharge_cervical_motion_pain",
+      "name": "Fiebre >=38.0°C, secreción endocervical mucopurulenta y dolor intenso a la movilización cervical (signo de Chandelier)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "appd_infectious_pid",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "CDC_STI_PID_2021",
+      "clinical_pearl": "Orienta fuertemente hacia EIP o absceso tuboovárico (confirmar siempre beta-hCG negativa antes de doxiciclina!)."
+    },
+    {
+      "id": "appd_adnexal_mass_nausea_vomiting",
+      "name": "Masa anexial palpable/conocida >=5 cm asociada a náuseas y vómitos intensos de aparición refleja",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting"
+      ],
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422587007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.68
+      },
+      "independence_group": "appd_adnexal_torsion_clue",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB174_ADNEXAL_MASS_2016",
+      "clinical_pearl": "La combinación de masa anexial >=5 cm + dolor súbito unilateral + vómitos tiene alta probabilidad de torsión ovárica."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Exige estratificación inmediata por beta-hCG y ecografía TV Doppler/FAST para separar emergencias quirúrgicas inmediatas (ectópico roto, torsión, ATO roto) de causas médicas tratables."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 86.0,
+    "fp_catastrophic_k": 20.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.0,
+      "ward": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 12.0,
+    "acute_instability_red_flag_ids": [
+      "appd_hemodynamic_instability_syncope_hemoperitoneum",
+      "appd_peritoneal_irritation_guarding_rebound",
+      "appd_adnexal_mass_nausea_vomiting"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "appd_stat_beta_hcg_fast_tvus_doppler_surgical_triage",
+      "name": "STAT Abdomen Agudo Ginecológico (ACOG PB 174 / ACR 2021): Beta-hCG STAT obligatoria en toda mujer fértil + Ecografía FAST/TV con Doppler color -> si hemoperitoneo + inestabilidad o sospecha firme de torsión/ATO roto -> Laparoscopía/Cirugía de Urgencia inmediata",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "appd_hemodynamic_instability_syncope_hemoperitoneum",
+        "appd_peritoneal_irritation_guarding_rebound",
+        "appd_acute_severe_unilateral_or_bilateral_pelvic_pain"
+      ],
+      "reason_es": "ACOG PB 174 y ACR 2021: beta-hCG inmediata + ultrasonido pélvico Doppler discriminan rápidamente embarazo ectópico roto, torsión ovárica y absceso tuboovárico salvando vida y fertilidad.",
+      "turnaround_hours": 0.2,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "crp_mg_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "appd_stat_beta_hcg_pregnancy_test",
+      "name": "Prueba de Embarazo (beta-hCG urinaria cualitativa STAT / sérica cuantitativa) — Examen Bifurcador Obligatorio",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descartar o confirmar gestación en el minuto 0 en toda mujer en edad fértil: si es positiva, priorizar embarazo ectópico hasta demostrar gestación intrauterina viable.",
+      "expected_findings": "Positiva orienta a ectópico/complicación gestacional; negativa excluye embarazo ectópico (VPN >99%) y dirige hacia torsión, EIP/ATO o quiste roto.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "2118-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB193_ECTOPIC_2018",
+      "turnaround_hours": 0.15,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "appd_beta_hcg",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_PB193_ECTOPIC_2018",
+        "ACOG_PB174_ADNEXAL_MASS_2016"
+      ]
+    },
+    {
+      "id": "appd_transvaginal_pelvic_ultrasound_doppler",
+      "name": "Ecografía Pélvica Transvaginal y Transabdominal con Doppler Color (Modalidad de 1.ª Línea ACR 2021 / ACOG PB 174)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Evaluar útero/endometrio, anexos, flujo vascular ovárico (signo del remolino/edema), colecciones tuboováricas y volumen de hemoperitoneo libre.",
+      "expected_findings": "Líquido libre ecogénico (hemoperitoneo), masa anexial ectópica, ovario aumentado con edema periférico/signo del remolino o colección compleja tuboovárica.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "surgical_emergency_hemoperitoneum_torsion_ectopic_toa",
+      "default_negative_stratum": "normal_pelvis_no_free_fluid",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "normal_pelvis_no_free_fluid",
+          "label": "Útero y anexos sin masas ni líquido libre patológico (buscar causas GI/urológicas -> valorar TC)",
+          "sslr": {
+            "low": 0.06,
+            "high": 0.2
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "uncomplicated_cyst_or_early_pid",
+          "label": "Quiste funcional simple / líquido libre mínimo o signos de salpingitis sin colección ni hemoperitoneo",
+          "sslr": {
+            "low": 0.8,
+            "high": 2.2
+          },
+          "p_given_disease": 0.2,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "surgical_emergency_hemoperitoneum_torsion_ectopic_toa",
+          "label": "Emergencia ginecológica confirmada: hemoperitoneo significativo, masa ectópica, torsión anexial (edema/remolino) o absceso tuboovárico complejo",
+          "sslr": {
+            "low": 9.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.72,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACR_ACUTE_PELVIC_PAIN_2021",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "appd_tvus_doppler",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACR_ACUTE_PELVIC_PAIN_2021",
+        "ACOG_PB174_ADNEXAL_MASS_2016"
+      ]
+    },
+    {
+      "id": "appd_cbc_crp_lactate_type_cross_baseline",
+      "name": "Hemograma Completo, PCR, Lactato, Creatinina, Grupo/Factor Rh y Pruebas Cruzadas",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Cuantificar anemia aguda/respuesta inflamatoria, identificar candidatas a inmunoglobulina anti-D (si gestante Rh negativa) y preparar cirugía/antibioticoterapia.",
+      "expected_findings": "Caída de Hb en hemoperitoneo; leucocitosis + PCR elevada en EIP/ATO; lactato elevado en sepsis o isquemia/shock.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "loinc_code": "58410-2",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACOG_PB174_ADNEXAL_MASS_2016",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "appd_lab_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACOG_PB174_ADNEXAL_MASS_2016"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "crp_mg_l",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "acog_acr_acute_gynecologic_abdomen_triage",
+      "name": "Integración Diferencial de Abdomen Agudo Ginecológico (ACOG PB 174 / ACR 2021)",
+      "source_guideline_ref": "ACOG_PB174_ADNEXAL_MASS_2016",
+      "criteria_type": "categorical_rules",
+      "summary": "Triaje secuencial obligatorio: (1) beta-hCG STAT, (2) estabilidad hemodinámica / FAST, (3) ecografía TV+abdominal Doppler -> resolución quirúrgica urgente en ectópico roto/torsión/ATO roto vs manejo médico dirigido.",
+      "items": [
+        {
+          "id": "appd_c1_hcg_done",
+          "label": "Beta-hCG realizada (o estado posmenopáusico confirmado) para bifurcar causa gestacional vs no gestacional",
+          "group": "appd_triage",
+          "required": true
+        },
+        {
+          "id": "appd_c2_imaging_or_instability",
+          "label": "Ecografía TV/FAST Doppler demuestra emergencia quirúrgica (hemoperitoneo, ectópico, torsión o ATO) o inestabilidad hemodinámica",
+          "group": "appd_triage",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "GYNECOLOGIC_SURGICAL_OR_CRITICAL_PATHWAY",
+          "label": "Abdomen Agudo Ginecológico de Alto Riesgo — Activar Ruta Quirúrgica o Antibiótica Dirigida",
+          "required_item_ids": [
+            "appd_c1_hcg_done",
+            "appd_c2_imaging_or_instability"
+          ],
+          "clinical_action": "Activar ginecología quirúrgica inmediata ante hemoperitoneo/torsión/ATO roto; si beta-hCG negativa y EIP no complicada iniciar cobertura CDC 2021."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Según la etiología subyacente: shock hemorrágico fatal por embarazo ectópico o quiste hemorrágico roto; infarto hemorrágico y pérdida irreversible del ovario en torsión; o peritonitis generalizada y shock séptico en absceso tuboovárico roto.",
+    "expected_course_treated": "Con triaje rápido por beta-hCG + eco TV Doppler, analgesia precoz y derivación oportuna a laparoscopía (detorsión conservadora/salpingectomía/drenaje) o antibióticos dirigidos, se preserva la vida y en la mayoría de los casos la fertilidad.",
+    "response_milestones": [
+      {
+        "timeframe": "0–60 minutos (Urgencias)",
+        "expected_markers": "Beta-hCG disponible, ecografía TV/FAST completada, analgesia titulada efectiva y definición clara entre ruta quirúrgica inmediata vs manejo médico.",
+        "action_if_no_response": "Escalar a laparoscopía diagnóstica/terapéutica de urgencia si persiste dolor intratable o inestabilidad (o TC abdomino-pélvica con contraste si eco pélvica negativa y paciente estable para descartar apendicitis/diverticulitis)."
+      },
+      {
+        "timeframe": "24–48 horas",
+        "expected_markers": "Estabilidad hemodinámica posoperatoria o defervescencia y descenso del dolor/PCR en EIP bajo antibioticoterapia.",
+        "action_if_no_response": "Reevaluar absceso tuboovárico refractario (drenaje percutáneo/laparoscópico) o diagnóstico quirúrgico alternativo."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fenotipo Hemorrágico (beta-hCG+ ectópico roto o beta-hCG- quiste hemorrágico roto): hipotensión, síncope, signo de Kehr y hemoperitoneo",
+      "Fenotipo Isquémico (torsión anexial): dolor unilateral súbito severo, vómitos reflejos y masa anexial >=5 cm",
+      "Fenotipo Inflamatorio/Infeccioso (EIP / absceso tuboovárico): fiebre, secreción purulenta, dolor bilateral y a la movilización cervical",
+      "Fenotipo Posmenopáusico (ACR 2021): torsión sobre neoplasia anexial, mioma degenerado o causa extraginecológica (diverticulitis/isquemia)"
+    ],
+    "complications": [
+      {
+        "name": "Exsanguinación por hemoperitoneo (embarazo ectópico o quiste roto) y paro hipovolémico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Taquicardia, hipotensión progresiva, líquido libre en espacio de Morrison y caída de Hb."
+      },
+      {
+        "name": "Necrosis anexial irreversible con pérdida ovárica o peritonitis por rotura de absceso tuboovárico",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Demora quirúrgica >6–12 h en torsión o fiebre alta + abdomen en tabla en ATO."
+      }
+    ],
+    "prognosis": "Muy favorable con triaje algorítmico precoz; la detorsión laparoscópica conservadora rescata función ovárica incluso en ovarios de aspecto violáceo congestivo.",
+    "escalation_or_hospitalization_criteria": [
+      "Quirófano inmediato: inestabilidad hemodinámica, hemoperitoneo moderado-severo, sospecha de torsión anexial o rotura de ATO",
+      "Internación: EIP severa/embarazo/intolerancia oral/ATO no roto, dolor refractario o masa anexial indeterminada con riesgo agudo"
+    ],
+    "follow_up_and_monitoring": "Reevaluación clínica y ecográfica a las 48–72 h en manejo médico de EIP o quiste no complicado; curvas de beta-hCG en embarazo de localización desconocida; perfil oncológico (CA-125/RM) en masa anexial posmenopáusica."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "appd_initial_stabilization_analgesia_and_directed_therapy",
+      "scenario_label": "Estabilización Inicial, Analgesia Titulada y Ruta Antimicrobiana Dirigida (solo si beta-hCG negativa y sospecha de EIP; ACOG PB 174 / CDC 2021)",
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Mujeres con abdomen agudo ginecológico en evaluación de urgencias",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "appd_1L_analgesia_stabilization_fentanyl_acetaminophen",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Universal en Guardia: Fentanilo IV titulado + Paracetamol IV + Cristaloides Balanceados IV (mientras se ejecuta beta-hCG + Eco TV Doppler y se define cirugía)",
+          "selection_criteria": "Control rápido y seguro del dolor agudo pélvico sin esperar diagnóstico definitivo, evitando AINEs hasta descartar hemoperitoneo quirúrgico y gestación.",
+          "non_pharmacological_measures": [
+            "Beta-hCG STAT y ecografía FAST/TV Doppler inmediatos antes de cualquier decisión definitiva",
+            "Ayuno (NPO) y reserva de grupo/factor Rh ante posible laparoscopía/laparotomía de urgencia",
+            "Interconsulta quirúrgica ginecológica inmediata si hemoperitoneo, torsión anexial o absceso tuboovárico roto"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACOG_PB174_ADNEXAL_MASS_2016",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Evaluación urgente de masas anexiales sintomáticas con ultrasonido Doppler, estabilización y laparoscopía conservadora cuando se sospecha torsión o hemoperitoneo."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fentanilo IV titulado",
+              "inn_en": "fentanyl",
+              "drug_class": "Analgésico opioide IV de acción rápida",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "25–50 mcg IV lento cada 15–30 min PRN hasta confort analgésico (máx. 0.6–1.2 mg/día en guardia)",
+                "route": "iv",
+                "frequency_label": "Bolos IV titulados PRN",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Fase aguda de urgencias / preoperatoria"
+                },
+                "adjustments": {
+                  "renal": "Seguro en LRA.",
+                  "hepatic": "Titular con precaución.",
+                  "elderly_frail": "Monitorizar oximetría y presión arterial.",
+                  "pregnancy_lactation": "Preferible a AINEs mientras se aguarda beta-hCG y descarte de hemoperitoneo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Escala EVA dolor",
+                  "SpO2 y frecuencia respiratoria",
+                  "Presión arterial"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.6,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "appd_acute_pelvic_pain_analgesia",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: no enmascara signos peritoneales y evita riesgo hemorrágico/teratogénico de AINEs."
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol IV",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no AINE coadyuvante",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1.000 mg IV cada 8 horas (máx. 3.000 mg/día)",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Analgesia multimodal aguda"
+                },
+                "adjustments": {
+                  "renal": "Seguro en LRA.",
+                  "hepatic": "Reducir a <=2.000 mg/día en hepatopatía.",
+                  "elderly_frail": "Vigilar dosis total.",
+                  "pregnancy_lactation": "Seguro tanto en gestantes como en no gestantes."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "EVA dolor",
+                  "Temperatura"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "appd_multimodal_analgesia",
+                  "indication_criticality": 68,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: analgésico seguro antes de conocer beta-hCG."
+              }
+            },
+            {
+              "drug_name_es": "Cristaloides balanceados IV (Ringer lactato)",
+              "inn_en": "balanced_crystalloid",
+              "drug_class": "Soporte de volumen isotónico",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500–1.000 mL IV en bolo si hipotensión/taquicardia o hidratación de mantenimiento en ayuno prequirúrgico",
+                "route": "iv",
+                "frequency_label": "Infusión IV en urgencias",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Estabilización inicial / prequirúrgica"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar diuresis.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Cambiar a hemoderivados si hemoperitoneo masivo.",
+                  "pregnancy_lactation": "Seguro en embarazo y urgencias ginecológicas."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Índice de shock (FC/PAS)",
+                  "Diuresis",
+                  "Hemoglobina seriada"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "appd_hemodynamic_stabilization",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (B05BB -> IV_CRYSTALLOID_FLUID)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "appd_1L_alt_pid_ceftriaxone_doxycycline_metronidazole",
+          "line_kind": "1L_alternative",
+          "line_rank": 2,
+          "line_label": "Ruta Dirigida a EIP / Absceso Tuboovárico (EXCLUSIVAMENTE tras beta-hCG NEGATIVA!): Ceftriaxona IV + Doxiciclina VO + Metronidazol IV/VO (CDC 2021)",
+          "selection_criteria": "Aplicable únicamente cuando se excluye embarazo (beta-hCG negativa) y la clínica/ecografía confirma enfermedad inflamatoria pélvica o absceso tuboovárico no roto.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CDC_STI_PID_2021",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Ceftriaxona + Doxiciclina + Metronidazol (cobertura polimicrobiana incluyendo gonococo, Chlamydia y anaerobios pélvicos)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona IV",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1 g IV cada 24 horas (hospitalizada) o 500 mg IM dosis única (ambulatoria)",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas IV",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 2,
+                  "max_days": 7,
+                  "label": "Hasta mejoría clínica 24–48 h y transición oral"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal habitual.",
+                  "hepatic": "Vigilar en disfunción hepatorrenal combinada.",
+                  "elderly_frail": "Verificar alergia grave a betalactámicos.",
+                  "pregnancy_lactation": "Segura si se detectara gestación."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica",
+                  "PCR y leucocitos",
+                  "Dolor pélvico a las 48 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "appd_pid_empiric_gram_negative",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Cubierta por Matriz Tier-2 ATC (J01DD -> CEPHALOSPORIN_3G, ANTIMICROBIAL)."
+              }
+            },
+            {
+              "drug_name_es": "Doxiciclina oral (SOLO con beta-hCG NEGATIVA!)",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina (cobertura Chlamydia trachomatis)",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 horas por 14 días (EXCLUSIVAMENTE tras confirmar beta-hCG negativa!)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas VO",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "14 días completos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en hepatopatía severa.",
+                  "elderly_frail": "Tomar con abundante agua y evitar decúbito 30 min (esofagitis); separar >=2 h de calcio/hierro.",
+                  "pregnancy_lactation": "EVITAR EN EMBARAZO: confirmar beta-hCG negativa antes de prescribir!"
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Adherencia 14 días",
+                  "Resolución clínica a 48–72 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "appd_pid_chlamydia_coverage",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: quelación con cationes divalentes (calcio/hierro) y contraindicada antes de descartar embarazo."
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV/oral",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol (cobertura anaerobia pélvica)",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg IV o VO cada 12 horas por 14 días (esencial en absceso tuboovárico y EIP por CDC 2021)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas IV/VO",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "14 días completos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste salvo ERC terminal.",
+                  "hepatic": "Reducir 50% en insuficiencia hepática severa.",
+                  "elderly_frail": "Evitar alcohol (efecto disulfiram) y vigilar interacción CYP2C9 con warfarina.",
+                  "pregnancy_lactation": "Preferir evitar en 1.º trimestre salvo indicación estricta."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Resolución de fiebre/colección",
+                  "Neurotoxicidad si uso prolongado"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "appd_pid_anaerobic_coverage",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J01XD01 -> NITROIMIDAZOLE, CYP2C9_INH)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_APPD_DOXYCYCLINE_BEFORE_HCG",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "doxycycline"
+      ],
+      "trigger_atc_prefixes": [
+        "J01AA02"
+      ],
+      "trigger_rx_tags": [
+        "TETRACYCLINE"
+      ],
+      "message": "CONTRAINDICADO prescribir doxiciclina en dolor pélvico agudo de mujer en edad fértil SIN resultado previo de beta-hCG negativa: riesgo fetal si se trata de embarazo ectópico o gestación temprana; separar además >=2 h de cationes como calcio.",
+      "guideline_ref": "CDC_STI_PID_2021"
+    },
+    {
+      "id": "DXGR_APPD_NSAID_HEMOPERITONEUM_PREGNANCY",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs (ibuprofeno/ketorolaco) en abdomen agudo ginecológico hasta descartar hemoperitoneo quirúrgico (ectópico o quiste hemorrágico roto) y confirmar beta-hCG negativa; preferir fentanilo/paracetamol IV.",
+      "guideline_ref": "ACOG_PB174_ADNEXAL_MASS_2016"
+    },
+    {
+      "id": "DXGR_APPD_ANTICOAGULANT_SURGICAL_ABDOMEN",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT",
+        "DOAC"
+      ],
+      "message": "CONTRAINDICADO mantener anticoagulantes ante sospecha de hemoperitoneo o abdomen agudo ginecológico quirúrgico: suspender de inmediato y valorar reversión preoperatoria.",
+      "guideline_ref": "ACOG_PB174_ADNEXAL_MASS_2016"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACR_ACUTE_PELVIC_PAIN_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ACOG_PB174_ADNEXAL_MASS_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ACOG_PB193_ECTOPIC_2018"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "CDC_STI_PID_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "33958106",
+      "note": "ACR Appropriateness Criteria Postmenopausal Acute Pelvic Pain (JACR 2021)"
+    },
+    {
+      "type": "PMID",
+      "id": "27776072",
+      "note": "ACOG Practice Bulletin No. 174: Adnexal Masses (2016)"
+    },
+    {
+      "type": "PMID",
+      "id": "31524362",
+      "note": "Curry et al. Pelvic Inflammatory Disease: Diagnosis, Management, and Prevention (AFP 2019)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MD81.3"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_obgyn",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "11586c9ba714e528"
+  }
+}

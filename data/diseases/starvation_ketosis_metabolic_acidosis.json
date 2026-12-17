@@ -1,0 +1,985 @@
+{
+  "id": "starvation_ketosis_metabolic_acidosis",
+  "name_es": "Acidosis Metabólica con Anion Gap Elevado (GOLD MARK)",
+  "name_en": "High Anion Gap Metabolic Acidosis — HAGMA (GOLD MARK & Starvation Ketoacidosis)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "5C73.2",
+      "title_es": "Acidosis metabólica con brecha aniónica",
+      "title_en": "Anion gap metabolic acidosis",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1451460011"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E87.20",
+        "E87.21",
+        "E87.29"
+      ],
+      "snomed_ct": [
+        "449850004",
+        "59455009"
+      ],
+      "mondo": [
+        "MONDO:0005152"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000138"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "HAGMA",
+      "Acidosis metabólica con brecha aniónica elevada",
+      "Acidosis GOLD MARK",
+      "Cetoacidosis por ayuno / inanición"
+    ],
+    "synonyms_en": [
+      "High anion gap metabolic acidosis",
+      "HAGMA",
+      "GOLD MARK metabolic acidosis",
+      "Starvation ketoacidosis"
+    ],
+    "specialties": [
+      "Emergentología",
+      "Terapia Intensiva",
+      "Medicina Interna",
+      "Endocrinología",
+      "Nefrología"
+    ],
+    "organ_systems": [
+      "Endocrino-Metabólico",
+      "Renal",
+      "Cardiovascular"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia ácido-base crítica definida por acidemia metabólica (pH <7.35, HCO3 <22 mEq/L) con brecha aniónica corregida por albúmina >12 mEq/L (`AG_corr = Na - [Cl + HCO3] + 2.5 × [4.0 - Albúmina]`), que exige disección etiológica inmediata mediante el acrónimo moderno **GOLD MARK**: **G**licoles (etilenglicol, propilenglicol), **O**xoprolina (ácido piroglutámico por uso repetido de paracetamol en pacientes desnutridos/sépticos), **L**-lactato (hipoperfusión/sepsis/MALA), **D**-lactato (síndrome de intestino corto), **M**etanol, **A**spirina (salicilatos), insuficiencia **R**enal y **K**etoacidosis (CAD, CAA y cetoacidosis por ayuno prolongado/dieta cetogénica/embarazo; Long AJEM 2021; Karpate 2013; See WJD 2024). El tratamiento salvavidas es SIEMPRE etiológico (tiamina + dextrosa IV en cetoacidosis por ayuno; suspender paracetamol + N-acetilcisteína en 5-oxoprolina; antídotos/hemodiálisis en alcoholes tóxicos, salicilatos o MALA) reservando el bicarbonato IV únicamente a acidemia refractaria severa (pH <7.10–7.15 con IRA o alcalinización por salicilatos).",
+    "fisiopatologia_esencial": "La acumulación de ácidos orgánicos no volátiles (beta-hidroxibutirato, L-lactato, 5-oxoprolina, formiato, oxalato, salicilato o sulfatos/fosfatos urémicos) consume bicarbonato extracelular y deja aniones no medidos que amplían la brecha aniónica. Cuando el pH cae <7.15–7.20 sobrevienen depresión de la contractilidad miocárdica, vasoplejía refractaria a catecolaminas, desplazamiento extracelular de potasio y arritmias.",
+    "epidemiologia_clave": "Presente en 15–30% de los pacientes críticos ingresados a Urgencias/UCI; la acidosis por 5-oxoprolina (paracetamol crónico en mujeres desnutridas/ancianas/sepsis) y la cetoacidosis de ayuno acelerado en embarazo/dieta cetogénica son causas frecuentemente omitidas cuando lactato y glucemia son normales.",
+    "factores_de_riesgo": [
+      "Ayuno prolongado (>3–7 días), hiperémesis gravídica/embarazo avanzado o dieta cetogénica estricta (cetoacidosis por inanición)",
+      "Uso repetido/crónico de paracetamol en pacientes desnutridos, con sepsis, alcoholismo o ERC (depleción de glutatión -> acidosis por 5-oxoprolina)",
+      "Exposición a metformina con IRA (MALA), iSGLT2, salicilatos, infusiones con propilenglicol o alcoholes tóxicos (metanol/etilenglicol)",
+      "Hipoperfusión/shock séptico o insuficiencia renal aguda/crónica avanzada"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "SIEMPRE corregir la brecha aniónica por la albúmina sérica (`+2.5 mEq/L por cada 1 g/dL por debajo de 4.0 g/dL`): en pacientes críticos hipoalbuminémicos (Alb 2.0 g/dL), un AG 'normal' de 11 es en realidad un AG corregido de 16 mEq/L!",
+      "Verificar SIEMPRE la compensación ventilatoria con la fórmula de Winter (`PaCO2 esperada = 1.5 × HCO3 + 8 ± 2`) y el cociente Delta-Delta para descubrir trastornos mixtos ocultos (ej. alcalosis respiratoria concomitante en intoxicación por salicilatos o fatiga respiratoria inminente).",
+      "Ante HAGMA con lactato normal, cetonas bajas/negativas y función renal conservada en paciente desnutrido que recibe paracetamol (incluso a dosis terapéuticas!): pensar en acidosis por 5-OXOPROLINA ('O' de GOLD MARK) -> suspender paracetamol y administrar N-acetilcisteína IV.",
+      "En cetoacidosis por ayuno o embarazo (hiperémesis/tercer trimestre), la administración de TIAMINA IV seguida de DEXTROSA 5–10% corrige la cetogénesis rápidamente (a diferencia de CAD, suele responder sin altas dosis de insulina)."
+    ],
+    "trampas_diagnosticas": [
+      "Omitir el cálculo de la brecha osmolar ante HAGMA inexplicable: una brecha osmolar >15 mOsm/kg sin etanol sérico puede ser la única pista precoz de intoxicación letal por metanol o etilenglicol.",
+      "Administrar bolos indiscriminados de bicarbonato de sodio en cetoacidosis o acidosis láctica leve sin corregir la causa: produce hipernatremia, sobrecarga de volumen, hipocalcemia ionizada y acidosis paradójica intracelular.",
+      "Intubar precipitadamente a un paciente con respiración de Kussmaul severa sin replicar su volumen minuto elevado: la retención aguda de CO2 desploma el pH de 7.10 a 6.80 provocando paro cardíaco inmediato post-intubación."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "diabetic_gastroparesis_keto_euglycemic",
+        "icd11_code": "5A22.0",
+        "name_es": "CAD Euglucémica por iSGLT2 (causa 'K' de GOLD MARK)",
+        "distinguishing_clue": "Exposición a iSGLT2 con beta-OHB >=3.0 mmol/L; requiere insulina IV + dextrosa paralela."
+      },
+      {
+        "disease_id": "lactic_acidosis_metformin_mela",
+        "icd11_code": "5C73",
+        "name_es": "Acidosis Láctica Asociada a Metformina — MALA (causa 'L' de GOLD MARK)",
+        "distinguishing_clue": "Lactato masivo (>5–20 mmol/L) + IRA en usuario de metformina -> activar hemodiálisis EXTRIP."
+      },
+      {
+        "disease_id": "alcohol_ketoacidosis",
+        "icd11_code": "5C73.2",
+        "name_es": "Cetoacidosis Alcohólica (causa 'K' de GOLD MARK)",
+        "distinguishing_clue": "Atracón alcohólico seguido de ayuno/vómitos con beta-OHB muy elevado y respuesta rápida a tiamina + dextrosa."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "hagma_kussmaul_deep_tachypnea",
+      "name": "Hiperpnea profunda compensatoria / respiración de Kussmaul (FR >=30 rpm con PaCO2 baja)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_tachypnea",
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "271823003",
+      "loinc_code": "9279-1",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "hagma_kussmaul",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_AJEM_EDKA_HAGMA_2021",
+      "clinical_pearl": "Si la PaCO2 es más alta que lo predicho por Winter, existe fatiga respiratoria inminente o depresión central concomitante."
+    },
+    {
+      "id": "hagma_starvation_or_goldmark_trigger_exposure",
+      "name": "Ayuno prolongado/dieta cetogénica/hiperémesis O exposición a factor GOLD MARK (paracetamol crónico + desnutrición, alcoholes tóxicos, salicilatos, metformina/IRA)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001942",
+      "snomed_ct": "449850004",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "hagma_etiology_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Karpate_EJOGRB_StarvKeto_2013",
+      "spectrum_overrides": [
+        {
+          "modifier_key": "pregnancy",
+          "modifier_value": true,
+          "override_lr_pos": {
+            "low": 6.0,
+            "high": 13.0
+          },
+          "rationale": "La resistencia insulínica placentaria en el embarazo acelera drásticamente la cetoacidosis de ayuno tras solo 12–24 h de vómitos/inanición (Karpate 2013)."
+        }
+      ],
+      "clinical_pearl": "Revisar minuciosamente la medicación domiciliaria (paracetamol repetido, iSGLT2, metformina, aspirina, propilenglicol IV)."
+    },
+    {
+      "id": "hagma_altered_sensorium_coma",
+      "name": "Confusión aguda, somnolencia, escotomas visuales (metanol) o coma acidótico",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "loinc_code": "9269-2",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.75
+      },
+      "independence_group": "hagma_cns",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "See_WJD_MALA_2024",
+      "clinical_pearl": "El deterioro neurológico en HAGMA obliga a descartar alcoholes tóxicos, salicilatos, acidosis láctica severa o sepsis."
+    },
+    {
+      "id": "hagma_nausea_vomiting_abdominal_pain",
+      "name": "Náuseas, vómitos repetidos y dolor abdominal difuso",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting",
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422587007",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.2
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "hagma_gi",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_AJEM_EDKA_HAGMA_2021",
+      "clinical_pearl": "Los vómitos pueden añadir una alcalosis metabólica oculta que enmascara parcialmente el descenso del bicarbonato."
+    },
+    {
+      "id": "hagma_hypotension_vasoplegia",
+      "name": "Hipotensión arterial / vasoplejía por acidemia severa (pH <7.15)",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "loinc_code": "8480-6",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.86
+      },
+      "independence_group": "hagma_shock",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "See_WJD_MALA_2024",
+      "clinical_pearl": "La acidemia grave reduce la afinidad de los receptores adrenérgicos a catecolaminas y deprime la contractilidad cardíaca."
+    },
+    {
+      "id": "hagma_oliguria_renal_failure",
+      "name": "Oliguria o anuria (lesión renal aguda que impide excretar ácidos fijos)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_oliguria_anuria",
+      "hpo_id": "HP:0000083",
+      "snomed_ct": "83128009",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.62,
+        "high": 0.85
+      },
+      "independence_group": "hagma_renal",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "See_WJD_MALA_2024",
+      "clinical_pearl": "La combinación de HAGMA severa (pH <7.15) + oliguria/IRA hace más probable el beneficio de bicarbonato isotónico o hemodiálisis urgente."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "La confirmación bioquímica del anión gap corregido y la estratificación etiológica GOLD MARK toman <20 minutos y guían terapias radicalmente distintas (dextrosa+tiamina vs N-acetilcisteína vs hemodiálisis)."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 88.0,
+      "ward": 82.0,
+      "icu": 93.0
+    },
+    "fn_catastrophic_k": 83.0,
+    "fp_catastrophic_k": 18.5,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.0,
+      "ward": 1.4,
+      "icu": 2.8
+    },
+    "acute_instability_delay_rate_per_hour": 8.5,
+    "acute_instability_red_flag_ids": [
+      "hagma_kussmaul_deep_tachypnea",
+      "hagma_hypotension_vasoplegia",
+      "hagma_altered_sensorium_coma",
+      "hagma_oliguria_renal_failure"
+    ],
+    "l_anchor_full_clu": 11.5,
+    "l_anchor_emp_clu": 2.4,
+    "default_tx_harm_full_clu": 3.2,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.09
+  },
+  "definitional_gate": {
+    "criteria_id": "hagma_goldmark_criteria",
+    "required_item_ids": [
+      "hagma_crit_acidemia_low_hco3",
+      "hagma_crit_elevated_corrected_ag"
+    ],
+    "gold_standard_item_ids": [],
+    "blocking_message_es": "Bloqueo definitorio HAGMA: confirmar gasometría con acidosis metabólica (pH <7.35, HCO3 <22 mEq/L) Y brecha aniónica corregida por albúmina >12 mEq/L."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "hagma_stat_abg_ag_albumin_lactate_ketones_og",
+      "name": "Panel GOLD MARK STAT: gasometría + ionograma + albúmina (corregir AG) + lactato + beta-OHB + creatinina + brecha osmolar",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "hagma_kussmaul_deep_tachypnea",
+        "hagma_hypotension_vasoplegia",
+        "hagma_altered_sensorium_coma",
+        "hagma_oliguria_renal_failure"
+      ],
+      "reason_es": "Diseca en <30 minutos las 8 etiologías GOLD MARK para activar inmediatamente terapia específica (dextrosa/tiamina, NAC, antídoto o hemodiálisis).",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "albumin_g_dl",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "hagma_stat_stop_offending_agents_and_thiamine_dextrose",
+      "name": "Suspender fármacos causales GOLD MARK (paracetamol crónico, metformina, iSGLT2, salicilatos, AINEs) y dar Tiamina IV antes de Dextrosa si cetosis de ayuno",
+      "category": "rx_safety_baseline",
+      "trigger_red_flag_ids": [
+        "hagma_starvation_or_goldmark_trigger_exposure",
+        "hagma_kussmaul_deep_tachypnea"
+      ],
+      "reason_es": "Detiene la acumulación continua de ácidos orgánicos (5-oxoprolina, lactato, cetonas) y previene Wernicke durante la corrección nutricional.",
+      "turnaround_hours": 0.15,
+      "feeds_pascal_rx_labs": []
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "hagma_abg_corrected_anion_gap_panel",
+      "name": "Gasometría arterial/venosa + Ionograma + Albúmina (Brecha Aniónica Corregida = Na - [Cl + HCO3] + 2.5 × [4 - Alb])",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar y cuantificar severidad de la acidosis metabólica con brecha aniónica elevada evitando falsos negativos por hipoalbuminemia.",
+      "expected_findings": "pH <7.35, HCO3 <22 mEq/L y AG corregida >12 mEq/L (severa >20 mEq/L o pH <7.15).",
+      "lr_pos": {
+        "low": 11.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "severe_hagma_gt_20_ph_lt_715",
+      "default_negative_stratum": "normal_ag_no_hagma",
+      "is_gold_standard": true,
+      "canonical_concept_id": "test_shared_serum_electrolytes",
+      "strata": [
+        {
+          "stratum_id": "normal_ag_no_hagma",
+          "label": "Brecha aniónica corregida <=12 mEq/L o sin acidosis metabólica",
+          "sslr": {
+            "low": 0.01,
+            "high": 0.05
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.85
+        },
+        {
+          "stratum_id": "mild_mod_hagma_13_to_20",
+          "label": "HAGMA leve-moderada (AG corregida 13–20 mEq/L, pH 7.15–7.34)",
+          "sslr": {
+            "low": 2.2,
+            "high": 5.5
+          },
+          "p_given_disease": 0.43,
+          "p_given_no_disease": 0.12
+        },
+        {
+          "stratum_id": "severe_hagma_gt_20_ph_lt_715",
+          "label": "HAGMA severa (AG corregida >20 mEq/L y/o pH <7.15 — riesgo hemodinámico crítico)",
+          "sslr": {
+            "low": 11.0,
+            "high": 30.0
+          },
+          "p_given_disease": 0.55,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "loinc_code": "33037-3",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AJEM_EUGLYCEMIC_HAGMA_2021",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "hagma_ag_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AJEM_EUGLYCEMIC_HAGMA_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "albumin_g_dl"
+      ]
+    },
+    {
+      "id": "hagma_lactate_and_beta_ohb_screen",
+      "name": "Lactato sérico + Beta-hidroxibutirato capilar/sérico (discriminación L vs K de GOLD MARK)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificar de inmediato los dos causantes más frecuentes de HAGMA (acidosis láctica y cetoacidosis de ayuno/diabética/alcohólica).",
+      "expected_findings": "Elevación de lactato >=4 mmol/L o beta-OHB >=3.0 mmol/L; si ambos son normales con AG alta -> buscar G, O (5-oxoprolina), M, A o R!",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.38
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "loinc_code": "2524-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_AJEM_EDKA_HAGMA_2021",
+      "turnaround_hours": 0.2,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "hagma_lactate_ketones",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AJEM_EUGLYCEMIC_HAGMA_2021"
+      ]
+    },
+    {
+      "id": "hagma_serum_osmolar_gap_toxic_screen",
+      "name": "Osmolaridad sérica medida vs calculada (Brecha Osmolar) + salicilatos + perfil toxicológico",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detectar alcoholes tóxicos (etilenglicol/metanol/propilenglicol) o salicilatos dentro de GOLD MARK cuando lactato y cetonas no explican la brecha aniónica.",
+      "expected_findings": "Brecha osmolar >10–15 mOsm/kg inexplicada por etanol alerta metanol o etilenglicol; salicilatos >30–40 mg/dL.",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "result_mode": "binary",
+      "loinc_code": "2692-2",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Long_AJEM_EDKA_HAGMA_2021",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "hagma_toxic_gap",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AJEM_EUGLYCEMIC_HAGMA_2021"
+      ]
+    },
+    {
+      "id": "hagma_renal_creatinine_baseline",
+      "name": "Creatinina sérica, urea y TFG (evaluación de componente 'R' de GOLD MARK y seguridad farmacológica)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identificar insuficiencia renal aguda/uremia como causa o amplificador de HAGMA y definir necesidad de terapia renal sustitutiva.",
+      "expected_findings": "Elevación de creatinina/urea o caída aguda de TFG.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_creatinine",
+      "loinc_code": "2160-0",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "See_WJD_MALA_2024",
+      "turnaround_hours": 0.4,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "hagma_renal_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EXTRIP_METFORMIN_2015"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "hagma_goldmark_criteria",
+      "name": "Criterios Diagnósticos de Acidosis Metabólica con Anion Gap Elevado (GOLD MARK)",
+      "source_guideline_ref": "AJEM_EUGLYCEMIC_HAGMA_2021",
+      "criteria_type": "categorical_rules",
+      "summary": "Exige acidosis metabólica (pH <7.35 y HCO3 <22 mEq/L) acompañada de brecha aniónica corregida por albúmina >12 mEq/L, obligando a clasificación etiológica sistemática GOLD MARK.",
+      "items": [
+        {
+          "id": "hagma_crit_acidemia_low_hco3",
+          "label": "Acidosis metabólica confirmada en gasometría (pH <7.35 y bicarbonato <22 mEq/L)",
+          "group": "hagma_core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "hagma_abg_corrected_anion_gap_panel",
+              "values": [
+                "positive",
+                "mild_mod_hagma_13_to_20",
+                "severe_hagma_gt_20_ph_lt_715"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "hagma_abg_corrected_anion_gap_panel",
+              "values": [
+                "negative",
+                "normal_ag_no_hagma"
+              ]
+            }
+          }
+        },
+        {
+          "id": "hagma_crit_elevated_corrected_ag",
+          "label": "Brecha aniónica corregida por albúmina >12 mEq/L (con evaluación sistemática GOLD MARK y brecha osmolar)",
+          "group": "hagma_core",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "hagma_abg_corrected_anion_gap_panel",
+              "values": [
+                "positive",
+                "mild_mod_hagma_13_to_20",
+                "severe_hagma_gt_20_ph_lt_715"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "hagma_abg_corrected_anion_gap_panel",
+              "values": [
+                "negative",
+                "normal_ag_no_hagma"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "HAGMA_GOLDMARK_CONFIRMED",
+          "label": "Acidosis Metabólica con Brecha Aniónica Elevada Confirmada (GOLD MARK)",
+          "required_item_ids": [
+            "hagma_crit_acidemia_low_hco3",
+            "hagma_crit_elevated_corrected_ag"
+          ],
+          "clinical_action": "Ejecutar tratamiento etiológico GOLD MARK inmediato (tiamina + dextrosa en cetoacidosis de ayuno; suspender paracetamol + NAC en 5-oxoprolina; antídoto/hemodiálisis en alcoholes tóxicos, salicilatos o MALA)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Acidemia progresiva grave (pH <7.10), vasoplejía refractaria, depresión miocárdica, arritmias ventriculares, edema cerebral/ceguera (metanol), fallo multiorgánico y muerte.",
+    "expected_course_treated": "La resolución depende del tratamiento rápido de la causa raíz GOLD MARK: 12–24 h en cetoacidosis de ayuno tras dextrosa+tiamina; 24–48 h tras suspender paracetamol + NAC en 5-oxoprolina; depuración rápida con hemodiálisis en tóxicos/MALA.",
+    "response_milestones": [
+      {
+        "timeframe": "2–6 horas",
+        "expected_markers": "Estabilización o descenso de la brecha aniónica corregida, aumento del pH (>7.20) y HCO3, descenso de lactato/beta-OHB y preservación de compensación respiratoria.",
+        "action_if_no_response": "Reevaluar causas ocultas GOLD MARK (alcoholes tóxicos, 5-oxoprolina, D-lactato, salicilatos) y activar Nefrología para hemodiálisis urgente si pH <=7.10 refractario o IRA."
+      },
+      {
+        "timeframe": "12–24 horas",
+        "expected_markers": "Normalización de la brecha aniónica (<=12 mEq/L), pH >=7.35, electrolitos estables y resolución de síntomas gastrointestinales/neurológicos.",
+        "action_if_no_response": "Investigar acidosis hiperclorémica iatrogénica residual o exposición tóxica persistente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Cetoacidosis por ayuno prolongado / dieta cetogénica / embarazo acelerado (responde a tiamina + dextrosa IV)",
+      "Acidosis piroglutámica por 5-oxoprolina (paracetamol crónico en desnutrición/sepsis — suspender paracetamol + N-acetilcisteína)",
+      "HAGMA tóxica/láctica severa (glicoles, metanol, salicilatos, MALA — antídotos específicos + hemodiálisis de emergencia)"
+    ],
+    "complications": [
+      {
+        "name": "Colapso cardiovascular vasopléjico y paro cardíaco por acidemia refractaria (pH <7.10)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión refractaria a vasopresores, bradicardia paradójica o hiperkalemia severa."
+      },
+      {
+        "name": "Descompensación fatal post-intubación por pérdida de la hiperventilación compensatoria (Kussmaul)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Ascenso brusco de PaCO2 durante inducción de secuencia rápida que desploma el pH <7.00."
+      }
+    ],
+    "prognosis": "Excelente en cetoacidosis de ayuno y 5-oxoprolina reconocidas a tiempo; mortalidad 20–40% en acidosis láctica grave o intoxicaciones por alcoholes tóxicos si se retrasa el tratamiento específico o la hemodiálisis.",
+    "escalation_or_hospitalization_criteria": [
+      "pH <7.20, brecha aniónica >20 mEq/L, lactato >4–5 mmol/L, alteración del sensorio, fatiga respiratoria o sospecha de alcohol tóxico/salicilato -> UCI",
+      "pH <=7.10 refractario con IRA, alcoholes tóxicos con acidosis o criterios EXTRIP -> Hemodiálisis intermitente urgente"
+    ],
+    "follow_up_and_monitoring": "Gasometría, ionograma con AG corregida, K+, fósforo y lactato/beta-OHB cada 2–4 h hasta cierre del anión gap; educación para evitar ayunos prolongados y paracetamol repetido en desnutrición."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "hagma_goldmark_etiologic_protocol",
+      "scenario_label": "Protocolo Etiológico de HAGMA / Cetoacidosis de Ayuno y GOLD MARK (AJEM 2021 / EXTRIP)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con HAGMA confirmada (cetoacidosis por ayuno, 5-oxoprolina u otras etiologías GOLD MARK)",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "hagma_1L_starvation_thiamine_dextrose_crystalloids",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea en Cetoacidosis por Ayuno / HAGMA Metabólica: Tiamina IV + Dextrosa 5–10% IV + Cristaloides Balanceados (+ Remoción de Causa GOLD MARK)",
+          "selection_criteria": "Primera línea en cetoacidosis por ayuno/embarazo/dieta cetogénica y soporte hidroelectrolítico inicial en toda HAGMA evitando soluciones hiperclorémicas excesivas.",
+          "non_pharmacological_measures": [
+            "Suspender de inmediato cualquier fármaco causal GOLD MARK (paracetamol crónico, metformina, iSGLT2, salicilatos, propilenglicol, AINEs)",
+            "Activar Nefrología/Toxicología para hemodiálisis emergente ante alcoholes tóxicos, salicilatos severos, MALA (EXTRIP) o IRA refractaria",
+            "Preservar la compensación respiratoria (evitar intubación innecesaria; si se intuba, mantener volumen minuto elevado acorde a Winter)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AJEM_EUGLYCEMIC_HAGMA_2021",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "Reposición con tiamina IV previa a dextrosa 5–10% y cristaloides balanceados en cetoacidosis de ayuno/euglucémica tras clasificar etiología GOLD MARK."
+            },
+            {
+              "guideline_id": "EFNS_WERNICKE_2010",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Tiamina IV previa a glucosa en pacientes en inanición o hiperémesis prolongada."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tiamina clorhidrato IV (previa a dextrosa en ayuno prolongado)",
+              "inn_en": "thiamine",
+              "drug_class": "Vitamina B1 parenteral",
+              "rxcui": "10491",
+              "atc": [
+                "A11DA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "200 mg IV en 30 min ANTES de dextrosa (500 mg IV c/8 h si signos de Wernicke)",
+                "maintenance_dose": "100–200 mg IV/día x 3–5 días",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas IV",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "Durante recuperación nutricional"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Segura.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Esencial en hiperémesis gravídica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Estado neurológico y oculomotor"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "starvation_hagma_thiamine_prophylaxis",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Dextrosa 5%–10% en cristaloide balanceado IV",
+              "inn_en": "dextrose_balanced_crystalloid",
+              "drug_class": "Solución glucídica y cristaloide balanceado IV",
+              "rxcui": "4850",
+              "atc": [
+                "B05BA03",
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1000 mL IV en las primeras 1–2 horas tras tiamina",
+                "maintenance_dose": "125–200 mL/h hasta cierre de brecha aniónica y supresión de cetosis de ayuno",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta pH >=7.35 y AG <=12 mEq/L"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar balance si oliguria/ERC.",
+                  "hepatic": "Vigilar glucemia y electrolitos.",
+                  "elderly_frail": "Control de volumen y fósforo (riesgo de realimentación).",
+                  "pregnancy_lactation": "De elección en cetoacidosis gestacional de ayuno (Karpate 2013)."
+                },
+                "tdm_target": "Cierre de brecha aniónica y beta-OHB <0.6 mmol/L",
+                "monitoring_parameters": [
+                  "VBG, AG corregida, K+, Mg2+ y fósforo cada 2–4 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "starvation_hagma_dextrose_resuscitation",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "hagma_2L_nac_oxoproline_and_isotonic_bicarbonate",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "Rescate Dirigido GOLD MARK: N-Acetilcisteína IV (Acidosis por 5-Oxoprolina) y Bicarbonato Isotónico IV (solo si pH <7.10 + IRA o Salicilatos)",
+          "selection_criteria": "NAC IV para reponer reservas de glutatión en HAGMA por 5-oxoprolina (uso repetido de paracetamol en desnutrición/sepsis); bicarbonato isotónico restringido a acidemia grave pH <7.10 con IRA o alcalinización en salicilatos.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "US_CAN_ACETAMINOPHEN_2023",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "N-acetilcisteína IV repone glutatión intracelular y acelera la resolución de acidosis piroglutámica (5-oxoprolina) tras suspender paracetamol."
+            },
+            {
+              "guideline_id": "EXTRIP_METFORMIN_2015",
+              "recommendation_class": "Conditional Rescue",
+              "evidence_level": "Grade C",
+              "section_or_note": "En acidemia refractaria severa (pH <=7.10) asociada a IRA o intoxicación dializable, no demorar hemodiálisis con cargas aisladas de bicarbonato."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "N-acetilcisteína IV (rescate de glutatión en 5-oxoprolina)",
+              "inn_en": "acetylcysteine",
+              "drug_class": "Antídoto donador de glutatión (V03AB)",
+              "rxcui": "197",
+              "atc": [
+                "V03AB23"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "150 mg/kg IV en 60 min (o protocolo de 2 bolsas: 200 mg/kg en 4 h)",
+                "maintenance_dose": "100 mg/kg IV en 16 horas hasta cierre del anión gap y normalización de transaminasas",
+                "route": "iv",
+                "frequency_label": "Infusión IV protocolizada en 20 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Hasta resolución de acidosis por 5-oxoprolina"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste; dializable (duplicar tasa si hemodiálisis concurrente).",
+                  "hepatic": "Indicación directa; continuar si transaminasas elevadas.",
+                  "elderly_frail": "Vigilar reacciones anafilactoides no-IgE (infundir en 60 min–4 h).",
+                  "pregnancy_lactation": "Segura e indicada."
+                },
+                "tdm_target": "Cierre de brecha aniónica y pH >=7.35",
+                "monitoring_parameters": [
+                  "VBG y AG corregida c/4 h",
+                  "Hepatograma y reacción cutánea"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "hagma_oxoproline_glutathione_rescue",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.08
+                },
+                "interaction_watch_notes": "Cubierta por Matriz Tier-2 ATC (V03AB -> TOXICOLOGY_ANTIDOTE)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_HAGMA_ACETAMINOPHEN_OXOPROLINE",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "acetaminophen"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01"
+      ],
+      "trigger_rx_tags": [
+        "ANALGESIC_NON_NSAID"
+      ],
+      "message": "ALERTA GOLD MARK ('O' = 5-Oxoprolina): suspender paracetamol ante HAGMA inexplicada en paciente desnutrido, en ayuno, con sepsis o ERC; el uso repetido (incluso terapéutico) agota el glutatión y causa acidosis piroglutámica grave.",
+      "guideline_ref": "US_CAN_ACETAMINOPHEN_2023"
+    },
+    {
+      "id": "DXGR_HAGMA_NSAID_RENAL_ACIDOSIS",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "NEPHROTOXIC"
+      ],
+      "message": "Evitar AINEs (ibuprofeno) en HAGMA: precipitan o empeoran lesión renal aguda impidiendo la excreción renal de ácidos fijos y agravando la acumulación de metformina/toxinas.",
+      "guideline_ref": "EXTRIP_METFORMIN_2015"
+    },
+    {
+      "id": "DXGR_HAGMA_METFORMIN_LACTIC_ACIDOSIS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "A10BA02"
+      ],
+      "trigger_rx_tags": [
+        "METFORMIN",
+        "LACTIC_ACIDOSIS_AKI_RISK"
+      ],
+      "message": "CONTRAINDICACIÓN en HAGMA aguda: suspender metformina inmediatamente y descartar acidosis láctica asociada a metformina (MALA) con criterios EXTRIP de hemodiálisis.",
+      "guideline_ref": "EXTRIP_METFORMIN_2015"
+    },
+    {
+      "id": "DXGR_HAGMA_SGLT2_KETOACIDOSIS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "A10BK"
+      ],
+      "trigger_rx_tags": [
+        "SGLT2_INHIBITOR"
+      ],
+      "message": "CONTRAINDICACIÓN en HAGMA aguda: suspender inhibidores SGLT2 de inmediato por riesgo de cetoacidosis euglucémica prolongada.",
+      "guideline_ref": "ADA_EASD_JBDS_DKA_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "AJEM_EUGLYCEMIC_HAGMA_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "EXTRIP_METFORMIN_2015"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "US_CAN_ACETAMINOPHEN_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ADA_EASD_JBDS_DKA_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "33626481",
+      "note": "Long et al. Am J Emerg Med 2021 (Euglycemic Ketoacidosis & HAGMA Evaluation)"
+    },
+    {
+      "type": "PMID",
+      "id": "24183348",
+      "note": "Karpate et al. Eur J Obstet Gynecol Reprod Biol 2013 (Starvation Ketoacidosis in Pregnancy)"
+    },
+    {
+      "type": "PMID",
+      "id": "38983827",
+      "note": "See KC. World J Diabetes 2024 (MALA Pathophysiology & ICU Management)"
+    },
+    {
+      "type": "ICD11",
+      "id": "5C73.2"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "81a2247f76458125",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_endocrinology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

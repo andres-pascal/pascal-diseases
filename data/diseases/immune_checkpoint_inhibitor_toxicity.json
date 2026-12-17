@@ -1,0 +1,917 @@
+{
+  "id": "immune_checkpoint_inhibitor_toxicity",
+  "name_es": "Toxicidades Inmunomediadas por Inhibidores de Checkpoint (irAEs)",
+  "name_en": "Immune Checkpoint Inhibitor-Related Adverse Events (irAEs)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "4A85.0",
+      "title_es": "Reacciones adversas inmunomediadas por inhibidores de puntos de control inmunitario (anti-PD-1 / anti-PD-L1 / anti-CTLA-4)",
+      "title_en": "Drug-induced immune-mediated adverse events from immune checkpoint inhibitors (irAEs)",
+      "chapter_code": "04",
+      "chapter_name_es": "Enfermedades del sistema inmunitario",
+      "foundation_uri": "http://id.who.int/icd/entity/1490878011"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T45.1X5A",
+        "I40.8",
+        "J70.2",
+        "K52.1"
+      ],
+      "snomed_ct": [
+        "1269489008",
+        "292044008"
+      ],
+      "mondo": [
+        "MONDO:0007179"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000082082"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Toxicidad por inmunoterapia oncológica (irAE)",
+      "Miocarditis / neumonitis / colitis / hepatitis por anti-PD-1 o anti-CTLA-4",
+      "Eventos adversos relacionados con la inmunidad (EARI / irAEs)"
+    ],
+    "synonyms_en": [
+      "Immune-related adverse events (irAEs)",
+      "Immune checkpoint inhibitor toxicity",
+      "ICI myocarditis / pneumonitis / colitis"
+    ],
+    "specialties": [
+      "Oncología Clínica",
+      "Inmunología",
+      "Emergentología",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Inmunitario",
+      "Cardiovascular",
+      "Respiratorio",
+      "Digestivo",
+      "Endocrino"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Espectro de emergencias autoinmunes potencialmente fulminantes desencadenadas por anticuerpos inhibidores de puntos de control inmunitario — anti-PD-1 (nivolumab, pembrolizumab), anti-PD-L1 (atezolizumab, durvalumab), anti-CTLA-4 (ipilimumab) y anti-LAG-3 (NCCN 2024 — Thompson et al.; ASCO 2021 — Schneider et al.; Brahmer 2018). Pueden debutar desde la 1.ª semana hasta >6–12 meses DESPUÉS de suspender la inmunoterapia. Prioridades letales en urgencias: (1) MIOCARDITIS por ICI (mortalidad 25–50%; suele coexistir con miositis y miastenia gravis — 'tríada 3M'! -> ECG, troponina hs y pulsos de Metilprednisolona 500–1000 mg/día IV INMEDIATOS); (2) NEUMONITIS por ICI (disnea/hipoxemia + vidrio esmerilado en TC sin infección); (3) COLITIS GRAVE (diarrea >=7/día, rectorragia, riesgo de megacolon/perforación); (4) HEPATITIS (ALT/AST >5x LSN); (5) NEUROTOXICIDAD (encefalitis, Guillain-Barré, crisis miasténica); y (6) ENDOCRINOPATÍAS AGUDAS (crisis suprarrenal por hipofisitis/adrenalitis, diabetes autoinmune fulminante con CAD). PILARES NCCN 2024 / ASCO 2021: SUSPENDER el ICI (definitivamente en Grado 4, miocarditis, encefalitis, miastenia o neumonitis >=Grado 3), iniciar CORTICOIDES SISTÉMICOS PRECOCES (Metilprednisolona 1–2 mg/kg/día IV; pulsos 500–1000 mg/día en miocarditis/neurotoxicidad grave) con descenso LENTO >=4–6 semanas, y escalar en 48–72 h si refractario a 2.ª línea órgano-específica (Infliximab en colitis/neumonitis — ¡CONTRAINDICADO en hepatitis! — Micofenolato en hepatitis, IVIG/plasmaféresis/abatacept en miocarditis/miastenia).",
+    "fisiopatologia_esencial": "El bloqueo de CTLA-4 o PD-1/PD-L1 elimina los frenos fisiológicos de autotolerancia linfocitaria T, desencadenando infiltración clonal CD8+/CD4+ de tejidos sanos, epítopos compartidos tumor-órgano (como cardiomiocitos y músculo esquelético en miocarditis/miositis), producción de autoanticuerpos y tormenta inflamatoria local.",
+    "epidemiologia_clave": "irAEs de cualquier grado ocurren en 60–85% de los pacientes con terapia dual anti-CTLA-4 + anti-PD-1 (Grado 3–4 en 30–55%) y 15–25% Grado 3–4 con monoterapia anti-PD-1/PD-L1. La miocarditis (incidencia ~0.5–1.5%) explica la mayor tasa de letalidad individual.",
+    "factores_de_riesgo": [
+      "Inmunoterapia combinada anti-CTLA-4 + anti-PD-1 (ipilimumab + nivolumab — triplica incidencia y precocidad de toxicidad Grado 3–4)",
+      "Exposición a inhibidores de checkpoint dentro de los últimos 12 meses (aunque el fármaco ya se haya suspendido)",
+      "Antecedente de enfermedad autoinmune previa, timoma (altísimo riesgo de miastenia/miocarditis) o radioterapia torácica previa (neumonitis)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE LA TRÍADA '3M' (NCCN 2024 / ASCO 2021): ante sospecha de MIOCARDITIS, MIOSITIS o MIASTENIA GRAVIS por ICI, investigar SIEMPRE las otras dos simultáneamente (Troponina hs, ECG seriado, CK total, prueba de función ventilatoria FVC/NIF y anticuerpos anti-AChR) porque su superposición eleva la mortalidad >40%!",
+      "¡JAMÁS usar Infliximab en HEPATITIS por ICI (es hepatotóxico!) — en hepatitis refractaria a esteroides usar MICOFENOLATO MOFETILO (o tacrolimus); en COLITIS o NEUMONITIS refractarias (sin mejoría en 48–72 h) usar Infliximab 5 mg/kg IV (previo tamizaje VHB/TB) o Vedolizumab!",
+      "El descenso de corticoides en irAEs graves DEBE ser lento (>=4–6 semanas): un retiro rápido en 5–7 días produce rebote severo de neumonitis/colitis/miocarditis. Indicar profilaxis de Pneumocystis jirovecii (PJP) si >=20 mg/d prednisona equivalente por >=4 semanas.",
+      "En sospecha de hipofisitis o insuficiencia suprarrenal por ICI con hipotiroidismo central coexistente: administrar SIEMPRE Hidrocortisona ANTES de iniciar Levotiroxina (la levotiroxina sola precipita crisis suprarrenal mortal!)."
+    ],
+    "trampas_diagnosticas": [
+      "No interrogar sobre inmunoterapia recibida meses atrás ('terminé el pembrolizumab hace 4 meses') y diagnosticar una neumonitis o colitis por ICI como infección refractaria retrasando corticoides.",
+      "Administrar fluoroquinolonas (levofloxacino/ciprofloxacino) o macrólidos a un paciente con ptosis/disnea por miastenia gravis inducida por ICI -> precipita paro respiratorio miasténico fulminante!",
+      "Descartar miocarditis por ICI solo porque la fracción de eyección (FEVI) en ecocardiograma es normal: >50% de las miocarditis por ICI debutan con FEVI preservada pero bloqueos AV súbitos o taquicardia ventricular mortal!"
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_coronary_syndrome",
+        "icd11_code": "BA41",
+        "name_es": "Síndrome Coronario Agudo (diferencial obligatorio de miocarditis por ICI)",
+        "distinguishing_clue": "Solicitar ECG + hs-cTn + coronariografía/angio-TC si factores de riesgo; si miocarditis por ICI probable, NO demorar pulsos de metilprednisolona IV."
+      },
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40",
+        "name_es": "Neumonía Infecciosa / PJP (diferencial de neumonitis por ICI)",
+        "distinguishing_clue": "Evaluar cultivos, panel viral/respiratorio y LBA si empeora; en hipoxemia grave iniciar antibiótico empírico + metilprednisolona IV hasta aclarar etiología."
+      },
+      {
+        "disease_id": "ulcerative_colitis",
+        "icd11_code": "DD71",
+        "name_es": "Colitis Infecciosa (C. difficile / CMV) o EII",
+        "distinguishing_clue": "Solicitar toxina de C. difficile, coprocultivo y PCR CMV en colitis por ICI antes de escalar a infliximab."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "irae_ici_exposure_within_12m",
+      "name": "Tratamiento actual o previo (<=12 meses) con inhibidor de checkpoint inmunitario (anti-PD-1, anti-PD-L1 o anti-CTLA-4)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002664",
+      "snomed_ct": "1269489008",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "independence_group": "irae_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Thompson_JNCCN_irAE_2024",
+      "narrative_phrases_es": [
+        "tratamiento con pembrolizumab o nivolumab",
+        "inmunoterapia con ipilimumab",
+        "recibio inhibidor de checkpoint"
+      ],
+      "clinical_pearl": "Prerrequisito etiológico; los irAEs pueden aparecer incluso meses tras la última dosis por ocupación prolongada de receptores PD-1."
+    },
+    {
+      "id": "irae_cardiotoxicity_chest_pain_arrhythmia_ptosis",
+      "name": "Dolor torácico, palpitaciones, bloqueo AV/arritmia ventricular, disnea súbita o debilidad bulbar/ptosis (alerta de miocarditis / tríada 3M)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_chest_pain_unspecified",
+        "concept_palpitations"
+      ],
+      "hpo_id": "HP:0001638",
+      "snomed_ct": "50920009",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.72
+      },
+      "independence_group": "irae_myocarditis_3m",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Thompson_JNCCN_irAE_2024",
+      "narrative_phrases_es": [
+        "miocarditis por inmunoterapia con dolor toracico y bloqueo av",
+        "ptosis y miocarditis por pembrolizumab"
+      ],
+      "clinical_pearl": "Emergencia de máxima mortalidad (25–50%): obliga a telemetría continua y Metilprednisolona 500–1000 mg IV STAT."
+    },
+    {
+      "id": "irae_pneumonitis_dyspnea_hypoxemia_dry_cough",
+      "name": "Disnea progresiva, tos seca nueva e hipoxemia (SpO2 <92%) sin infección bacteriana evidente (sospecha neumonitis por ICI)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "coarse_parent_ids": [
+        "concept_dyspnea_progressive",
+        "concept_cough_unspecified"
+      ],
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "loinc_code": "59408-5",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "irae_pulmonary",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Schneider_JCO_ASCO_irAE_2021",
+      "narrative_phrases_es": [
+        "neumonitis por inmunoterapia con hipoxemia",
+        "disnea y tos seca bajo nivolumab"
+      ],
+      "clinical_pearl": "La neumonitis Grado 3–4 (requerimiento de O2) obliga a suspender ICI de forma permanente e iniciar metilprednisolona IV 1–2 mg/kg/día."
+    },
+    {
+      "id": "irae_severe_colitis_diarrhea_ge_7_or_blood",
+      "name": "Diarrea acuosa grave (>=7 deposiciones/día sobre basal), dolor abdominal cólico, moco o rectorragia (colitis inmunomediada Grado 3–4)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_diarrhea_acute",
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002014",
+      "snomed_ct": "62315008",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.42,
+        "high": 0.68
+      },
+      "independence_group": "irae_gi_colitis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Schneider_JCO_ASCO_irAE_2021",
+      "narrative_phrases_es": [
+        "colitis severa por ipilimumab con diarrea con sangre",
+        "diarrea intensa por inmunoterapia"
+      ],
+      "clinical_pearl": "Descartar C. difficile y perforación; si no responde en 48–72 h a metilprednisolona IV, escalar tempranamente a Infliximab o Vedolizumab."
+    },
+    {
+      "id": "irae_encephalitis_jaundice_or_adrenal_hypotension",
+      "name": "Confusión aguda/encefalitis, ictericia (hepatitis irAE) o hipotensión refractaria con hiponatremia (crisis suprarrenal/hipofisitis)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "coarse_parent_ids": [
+        "concept_hypotension",
+        "concept_jaundice_icterus"
+      ],
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.72
+      },
+      "independence_group": "irae_endocrine_neuro_hep",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Thompson_JNCCN_irAE_2024",
+      "clinical_pearl": "En hipotensión inexplicable + hiponatremia en paciente con ICI, administrar Hidrocortisona 100 mg IV STAT tras extraer cortisol/ACTH."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": true,
+    "rationale": "NCCN 2024 / ASCO 2021: en miocarditis, neumonitis hipoxémica, crisis suprarrenal o neurotoxicidad grave por ICI, suspender ICI e iniciar Metilprednisolona/Hidrocortisona IV inmediatamente mientras se completan estudios de órgano e infección."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.11
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 94.0,
+      "ward": 92.0,
+      "icu": 96.0
+    },
+    "fn_catastrophic_k": 88.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 3.8,
+      "ward": 3.0,
+      "icu": 4.2
+    },
+    "acute_instability_delay_rate_per_hour": 11.0,
+    "acute_instability_red_flag_ids": [
+      "irae_cardiotoxicity_chest_pain_arrhythmia_ptosis",
+      "irae_pneumonitis_dyspnea_hypoxemia_dry_cough",
+      "irae_encephalitis_jaundice_or_adrenal_hypotension"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 3.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.3,
+    "gamma_stop": 0.08
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "irae_stat_hold_ici_troponin_ecg_highdose_steroid",
+      "name": "SUSPENDER ICI inmediatamente + ECG 12 derivaciones + Troponina hs/CK (descartar miocarditis 3M!) + Metilprednisolona IV STAT (500–1000 mg/d si miocarditis/neuro grave; 1–2 mg/kg/d si neumonitis/colitis/hepatitis G3–4)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "irae_cardiotoxicity_chest_pain_arrhythmia_ptosis",
+        "irae_pneumonitis_dyspnea_hypoxemia_dry_cough",
+        "irae_severe_colitis_diarrhea_ge_7_or_blood",
+        "irae_encephalitis_jaundice_or_adrenal_hypotension"
+      ],
+      "reason_es": "NCCN 2024 / ASCO 2021: el inicio temprano (<24 h) de corticoides en altas dosis en miocarditis por ICI reduce drásticamente eventos cardíacos mayores y muerte súbita; cada hora de retraso eleva la mortalidad.",
+      "turnaround_hours": 0.3,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "qtc_ms",
+        "crp_mg_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "irae_organ_biomarker_panel_trop_ck_lft_endo",
+      "name": "Panel Diagnóstico Multi-Órgano de irAE (Troponina hs + ECG + CK total + Hepatograma AST/ALT/Bil + Cortisol/ACTH/TSH/T4L + Creatinina)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificar y graduar CTCAE daño miocárdico (miocarditis), muscular (miositis), hepático (ALT/AST >5x LSN), renal (nefritis) y endocrino (insuficiencia suprarrenal/tiroiditis/CAD) simultáneamente.",
+      "expected_findings": "Troponina hs y CK elevadas con bloqueo AV/alteración ST (miocarditis/miositis), ALT/AST >5x LSN (hepatitis G3–4), cortisol matinal bajo + hiponatremia (hipofisitis/adrenalitis).",
+      "lr_pos": {
+        "low": 9.0,
+        "high": 25.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "grade_3_4_severe_organ_injury",
+      "default_negative_stratum": "normal_organ_panel",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "normal_organ_panel",
+          "label": "Troponina, CK, hepatograma, cortisol, creatinina y ECG normales (baja probabilidad de irAE orgánica grave)",
+          "sslr": {
+            "low": 0.06,
+            "high": 0.18
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.82
+        },
+        {
+          "stratum_id": "grade_1_2_mild_elevation",
+          "label": "Alteración leve-moderada CTCAE Grado 1–2 (ALT 3–5x LSN, TSH alterada o elevación limítrofe)",
+          "sslr": {
+            "low": 1.1,
+            "high": 2.6
+          },
+          "p_given_disease": 0.26,
+          "p_given_no_disease": 0.15
+        },
+        {
+          "stratum_id": "grade_3_4_severe_organ_injury",
+          "label": "Daño orgánico severo CTCAE Grado 3–4 (Troponina/CK altas + bloqueo AV, ALT >5x LSN o insuficiencia suprarrenal aguda)",
+          "sslr": {
+            "low": 15.0,
+            "high": 38.0
+          },
+          "p_given_disease": 0.66,
+          "p_given_no_disease": 0.03
+        }
+      ],
+      "canonical_concept_id": "test_shared_liver_panel_bilirubin",
+      "loinc_code": "89579-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "NCCN_IRAE_2024",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "irae_organ_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NCCN_IRAE_2024",
+        "ASCO_IRAE_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "qtc_ms",
+        "albumin_g_dl"
+      ]
+    },
+    {
+      "id": "irae_targeted_organ_imaging_hrct_cmr_ct_abdomen",
+      "name": "Imagen dirigida por órgano diana (TC tórax alta resolución en neumonitis / RM cardíaca-eco en miocarditis / TC abdomen + sigmoidoscopia en colitis)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar patrón inflamatorio inmunomediado (vidrio esmerilado/neumonía organizativa, realce tardío miocárdico Lake Louise, pancolitis) y descartar progresión tumoral, TEP o perforación.",
+      "expected_findings": "Opacidades bilaterales en vidrio esmerilado/criptogénica (neumonitis), edema/realce miocárdico (miocarditis) o engrosamiento difuso colónico (colitis).",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "loinc_code": "24627-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASCO_IRAE_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "irae_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NCCN_IRAE_2024",
+        "ASCO_IRAE_2021"
+      ]
+    },
+    {
+      "id": "irae_infectious_ruleout_hbv_tb_cdiff_screen",
+      "name": "Descarte infeccioso y tamizaje pre-biológico (hemocultivos, C. difficile, panel viral, serología VHB/VHC y Quantiferon/TB antes de infliximab)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Excluir infección oportunista o colitis infecciosa simuladora y habilitar escalada segura a infliximab o micofenolato sin reactivación de VHB o tuberculosis.",
+      "expected_findings": "Cultivos/toxina C. difficile negativos y estado serológico VHB/TB documentado.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "5195-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "NCCN_IRAE_2024",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "irae_infection_screen",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "NCCN_IRAE_2024",
+        "ASCO_IRAE_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "nccn_asco_irae_grade34_criteria",
+      "name": "Criterios ASCO 2021 / NCCN 2024 de Toxicidad Inmunomediada Grave (CTCAE Grado 3–4)",
+      "source_guideline_ref": "NCCN_IRAE_2024",
+      "criteria_type": "categorical_rules",
+      "summary": "Exposición a inhibidor de checkpoint (actual o <=12 meses) + daño orgánico inflamatorio agudo (miocarditis, neumonitis hipoxémica, colitis grave, hepatitis G3–4, neurotoxicidad o crisis endocrina) tras descartar causas exclusivamente infecciosas/tumorales.",
+      "items": [
+        {
+          "id": "irae_c_ici_history",
+          "label": "Exposición documentada a inhibidor de checkpoint inmunitario (anti-PD-1 / anti-PD-L1 / anti-CTLA-4)",
+          "group": "irae_core",
+          "required": true
+        },
+        {
+          "id": "irae_c_severe_organ_toxicity",
+          "label": "Toxicidad orgánica CTCAE Grado 3–4 (o miocarditis/neurotoxicidad de cualquier grado) confirmada por biomarcadores e imagen",
+          "group": "irae_core",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SEVERE_IRAE_CONFIRMED_IMMUNOSUPPRESS",
+          "label": "Toxicidad Inmunomediada Grave por ICI Confirmada — Suspensión ICI + Corticoide IV Alta Dosis",
+          "required_item_ids": [
+            "irae_c_ici_history",
+            "irae_c_severe_organ_toxicity"
+          ],
+          "clinical_action": "Suspender ICI, administrar Metilprednisolona IV (1–2 mg/kg/d o pulsos 500–1000 mg/d en miocarditis/neuro), evaluar respuesta a las 48–72 h y escalar a 2.ª línea órgano-específica si refractario."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin suspensión del ICI e inmunosupresión precoz, la miocarditis evoluciona rápidamente a bloqueo AV completo, shock cardiogénico y muerte súbita; la neumonitis a SDRA/fibrosis, y la colitis a megacolon tóxico y perforación fecaloidea.",
+    "expected_course_treated": "Con corticoides en altas dosis tempranos y descenso lento (>=4–6 semanas), >75–85% de colitis/neumonitis/hepatitis remiten; los casos refractarios en 48–72 h responden bien a infliximab, micofenolato o IVIG/abatacept.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas post-Metilprednisolona IV",
+        "expected_markers": "Descenso de troponina/estabilidad eléctrica, mejoría de SpO2/requerimiento de O2, reducción de diarrea a <=Grado 1 o caída de ALT/AST.",
+        "action_if_no_response": "Escalar INMEDIATAMENTE a 2.ª línea inmunosupresora (Infliximab 5 mg/kg IV en colitis/neumonitis; Micofenolato 1 g c/12 h en hepatitis; Abatacept/IVIG/PLEX en miocarditis o miastenia)."
+      },
+      {
+        "timeframe": "Semanas 4–6",
+        "expected_markers": "Resolución a Grado <=1 permitiendo descenso gradual completo de prednisona y evaluación oncológica sobre reintroducción vs suspensión definitiva.",
+        "action_if_no_response": "Reevaluar infección oportunista (CMV/PJP/hongos), progresión tumoral o necesidad de mantenimiento con agente ahorrador de esteroides."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Miocarditis / Miositis / Miastenia Gravis ('Tríada 3M' — pulsos 500–1000 mg/d + UCI/telemetría)",
+      "Neumonitis inmunomediada Grado 3–4 (O2 + Metilprednisolona 1–2 mg/kg/d -> Infliximab/IVIG si refractaria)",
+      "Colitis inmunomediada Grado 3–4 (Metilprednisolona 1–2 mg/kg/d -> Infliximab/Vedolizumab en 48–72 h)",
+      "Hepatitis inmunomediada Grado 3–4 (Metilprednisolona 1–2 mg/kg/d -> Micofenolato; NUNCA Infliximab!)",
+      "Endocrinopatías agudas (hipofisitis/crisis suprarrenal/CAD autoinmune — reemplazo hormonal vital)"
+    ],
+    "complications": [
+      {
+        "name": "Bloqueo AV completo, arritmias ventriculares malignas y shock cardiogénico (miocarditis por ICI)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Prolongación PR/QRS, bloqueo bifascicular o arritmias ventriculares con troponina en ascenso (incluso con FEVI normal!)."
+      },
+      {
+        "name": "Perforación colónica, insuficiencia respiratoria miasténica o infecciones oportunistas por esteroides prolongados (PJP/CMV)",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Defensa abdominal en colitis, caída de capacidad vital forzada en miastenia o nuevos infiltrados febriles tras 3–4 semanas de corticoides."
+      }
+    ],
+    "prognosis": "La mortalidad global de irAEs graves es 0.3–1.3%, pero alcanza 25–50% en miocarditis fulminante y 15–20% en encefalitis/miastenia combinada si se demoran los pulsos de corticoides.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo irAE Grado 3–4, toda sospecha de miocarditis (de cualquier grado), crisis miasténica, encefalitis o crisis suprarrenal requiere hospitalización inmediata (UCI/unidad coronaria con telemetría si compromiso cardíaco o respiratorio)."
+    ],
+    "follow_up_and_monitoring": "Telemetría ECG continua + troponina diaria en miocarditis; diario de deposiciones y examen abdominal en colitis; glucemia, profilaxis PJP (TMP-SMX o atovacuona) y gastroprotección durante el descenso lento de 4–6 semanas; endocrinopatías suelen ser permanentes y requieren sustitución de por vida."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "irae_severe_grade34_immunosuppression",
+      "scenario_label": "Protocolo NCCN 2024 / ASCO 2021 para Toxicidades Inmunomediadas Graves por ICI (Grado 3–4 y Miocarditis)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con irAE grave (miocarditis, neumonitis, colitis, hepatitis o neurotoxicidad) por inhibidores de checkpoint",
+      "default_horizon_days": 42,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "irae_1L_methylprednisolone_omeprazole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Universal: Suspensión de ICI + Metilprednisolona IV (1–2 mg/kg/d; Pulsos 500–1000 mg/d en Miocarditis/Neuro) + Omeprazol",
+          "selection_criteria": "Primera línea inmediata tras suspender el ICI en todo irAE Grado 3–4 o miocarditis/neurotoxicidad aguda (NCCN 2024 / ASCO 2021).",
+          "non_pharmacological_measures": [
+            "Suspensión inmediata (y permanente si Grado 4, miocarditis, encefalitis, miastenia o neumonitis G3–4) del inhibidor de checkpoint",
+            "Telemetría continua en miocarditis con disponibilidad de marcapasos transitorio; soporte ventilatorio/FVC-NIF seriada en miastenia/neumonitis",
+            "Profilaxis de Pneumocystis jirovecii (PJP) si corticoterapia >=20 mg/d prednisona equivalente prevista >=4 semanas"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NCCN_IRAE_2024",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Metilprednisolona 1–2 mg/kg/día IV (500–1000 mg/día IV x 3 días en miocarditis o neurotoxicidad grave) con descenso lento en >=4–6 semanas."
+            },
+            {
+              "guideline_id": "ASCO_IRAE_2021",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Evaluar respuesta a las 48–72 h para escalada precoz a segunda línea órgano-específica."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Metilprednisolona IV",
+              "inn_en": "methylprednisolone",
+              "drug_class": "Glucocorticoide sistémico IV de alta dosis",
+              "rxcui": "6902",
+              "atc": [
+                "H02AB04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1000 mg IV/día x 3 días en miocarditis/encefalitis/miastenia grave; 1–2 mg/kg/día IV en neumonitis/colitis/hepatitis Grado 3–4",
+                "maintenance_dose": "Transición a Prednisona VO 1 mg/kg/día al mejorar a Grado <=1 y descenso LENTO durante >=4–6 semanas",
+                "route": "iv",
+                "frequency_label": "Cada 24 h (o dividido c/12 h)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "4–6 semanas mínimo con descenso progresivo (evitar retiro abrupto)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Elección segura en hepatitis irAE.",
+                  "elderly_frail": "Vigilar hiperglucemia, delirio, HTA e infecciones oportunistas.",
+                  "pregnancy_lactation": "Priorizar control de toxicidad orgánica materna grave."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Troponina/ECG diario (miocarditis)",
+                  "Glucemia capilar",
+                  "Transaminasas/SpO2/diarrea a las 48–72 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "irae_high_dose_immunosuppression",
+                  "indication_criticality": 100,
+                  "relapse_daily_hazard": 0.15
+                }
+              }
+            },
+            {
+              "drug_name_es": "Omeprazol",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de la bomba de protones (gastroprotección obligatoria en esteroides prolongados)",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "40 mg IV/VO",
+                "maintenance_dose": "40 mg cada 24 horas durante toda la corticoterapia en altas dosis",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 28,
+                  "max_days": 42,
+                  "label": "Mientras prednisona equivalente >=20 mg/día"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máx 20 mg/d si hepatopatía grave.",
+                  "elderly_frail": "Reevaluar al completar el descenso de corticoides.",
+                  "pregnancy_lactation": "Seguro si indicado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Signos de sangrado GI",
+                  "Cruces CYP2C19 en PASCAL-Rx"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "irae_steroid_gi_protection",
+                  "indication_criticality": 70,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "irae_2L_steroid_refractory_infliximab_mmf_ivig",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea en irAE Refractaria a Esteroides (48–72 h): Infliximab IV (Colitis/Neumonitis — NO Hepatitis!) o Micofenolato / IVIG (Hepatitis/Miocarditis/Miastenia)",
+          "selection_criteria": "Indicado cuando no hay mejoría clínica o bioquímica tras 48–72 h de metilprednisolona IV, o de forma temprana junto a pulsos en miocarditis/miastenia fulminante (NCCN 2024).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "NCCN_IRAE_2024",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Escalada órgano-específica: Infliximab 5 mg/kg IV para colitis/neumonitis refractaria (contraindicado en hepatitis e insuficiencia cardíaca descompensada NYHA III-IV); Micofenolato para hepatitis; IVIG/PLEX/abatacept para miocarditis y miastenia."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Infliximab IV (solo colitis/neumonitis refractaria — CONTRAINDICADO en hepatitis!)",
+              "inn_en": "infliximab",
+              "drug_class": "Biológico anti-TNF-alfa",
+              "rxcui": "191831",
+              "atc": [
+                "L04AB02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "5 mg/kg IV en infusión de 2 h (previo tamizaje VHB y TB!)",
+                "maintenance_dose": "Puede repetirse 5 mg/kg a las 2 semanas si colitis/neumonitis persistente",
+                "route": "iv",
+                "frequency_label": "Dosis única (repetible semana 2 si persiste)",
+                "dosing_interval_days": 14.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 14,
+                  "label": "1–2 dosis habitualmente suficientes en colitis por ICI"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "CONTRAINDICADO en hepatitis inmunomediada por ICI (usar micofenolato).",
+                  "elderly_frail": "Evitar en insuficiencia cardíaca NYHA III–IV (miocarditis grave).",
+                  "pregnancy_lactation": "Valorar riesgo vital materno."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Serología VHB y TB antes de infusión",
+                  "Infecciones oportunistas",
+                  "Signos de perforación colónica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "irae_refractory_colitis_pneumonitis",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Inmunoglobulina Humana IV (IVIG — Miastenia / Neuro-irAE / Neumonitis / Miocarditis)",
+              "inn_en": "immune_globulin_iv",
+              "drug_class": "Inmunomodulador polivalente IV",
+              "rxcui": "56946",
+              "atc": [
+                "J06BA02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": "0.4 g/kg/día IV x 5 días (total 2 g/kg)",
+                "maintenance_dose": "Ciclo de 5 días en crisis miasténica, Guillain-Barré, encefalitis o miocarditis/neumonitis refractaria",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas x 5 días",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 5,
+                  "label": "5 días consecutivos"
+                },
+                "adjustments": {
+                  "renal": "Usar formulación libre de sacarosa e infusión lenta en ERC.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar sobrecarga de volumen, trombosis y meningitis aséptica.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina",
+                  "Capacidad vital forzada (FVC) en miastenia",
+                  "Signos de tromboembolismo/sobrecarga"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "irae_neuro_myasthenia_myocarditis_rescue",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_IRAE_NSAID_COLITIS_NEPHRITIS",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs en toxicidades por inhibidores de checkpoint: precipitan perforación/hemorragia en colitis inmunomediada, agravan nefritis intersticial aguda por ICI y potencian úlcera péptica con corticoides en altas dosis.",
+      "guideline_ref": "NCCN_IRAE_2024"
+    },
+    {
+      "id": "DXGR_IRAE_FLUOROQUINOLONE_QT_MYASTHENIA_MYOCARDITIS",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "levofloxacin",
+        "ciprofloxacin",
+        "clarithromycin",
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA",
+        "J01FA",
+        "C01BD01"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE",
+        "QT_KNOWN"
+      ],
+      "message": "Precaución extrema / evitar fluoroquinolonas, macrólidos y prolongadores QT en sospecha de síndrome '3M' (miocarditis/miastenia por ICI): las fluoroquinolonas y macrólidos desencadenan crisis miasténica respiratoria fatal y los fármacos QT elevan el riesgo de Torsades en miocarditis.",
+      "guideline_ref": "NCCN_IRAE_2024"
+    },
+    {
+      "id": "DXGR_IRAE_LIVE_VACCINE_IMMUNOSUPP",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "L04AB",
+        "L04AA"
+      ],
+      "trigger_rx_tags": [
+        "LIVE_VACCINE_CONTRAINDICATED"
+      ],
+      "message": "Vacunas a virus vivos contraindicadas bajo inmunosupresión sistémica por irAEs graves; verificar serología VHB y tamizaje de tuberculosis antes de administrar infliximab.",
+      "guideline_ref": "ASCO_IRAE_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "NCCN_IRAE_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ASCO_IRAE_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "39536465",
+      "note": "Thompson JA et al. JNCCN 2024 (NCCN Guidelines Immunotherapy Toxicities v2.2024)"
+    },
+    {
+      "type": "PMID",
+      "id": "34724392",
+      "note": "Schneider BJ et al. J Clin Oncol 2021 (ASCO irAE Guideline Update)"
+    },
+    {
+      "type": "PMID",
+      "id": "29442540",
+      "note": "Brahmer JR et al. J Clin Oncol 2018 (ASCO irAE CPG)"
+    },
+    {
+      "type": "ICD11",
+      "id": "4A85.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "2d2d2e40dc39b71a",
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "hemato_oncology_specialist_author",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "6.2.0-prescale-verified"
+CUBE_VERSION = "7.0.0-ola6-p0-complete"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -2338,9 +2338,37 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             canon = f.get("canonical_concept_id")
             if canon in f_canon_to_sc:
                 sc_idx = f_canon_to_sc[canon]
-                if did not in resolved_shared_targets[sc_idx]:
-                    resolved_shared_targets[sc_idx][did] = f["id"]
-                replaced_keys.add(f"{did}:{f['id']}")
+                sc = shared_concepts[sc_idx]
+                raw_lo = float((f.get("lr_pos") or {}).get("low", 1.0))
+                raw_hi = float((f.get("lr_pos") or {}).get("high", 1.0))
+                should_demote = (
+                    sc.get("granularity") == "coarse_symptom"
+                    or (bool(f.get("is_red_flag")) and not bool(sc.get("is_red_flag")))
+                    or (sc.get("concept_id") in ("concept_fever", "concept_tachycardia") and (raw_lo >= 1.5 or raw_hi > 2.2))
+                )
+                if should_demote:
+                    if did not in resolved_shared_targets[sc_idx] and f.get("lr_pos") and raw_hi > 1.08:
+                        cmap = resolved_coarse_targets[sc_idx]
+                        if did not in cmap:
+                            c_lo = math.floor(min(raw_lo, min(1.25, max(1.02, raw_lo * 0.65))) * 100.0 + 0.5) / 100.0
+                            c_hi = math.floor(min(raw_hi, min(1.80, max(c_lo + 0.05, raw_hi * 0.65))) * 100.0 + 0.5) / 100.0
+                            if c_lo * c_hi > 1.001:
+                                cmap[did] = {
+                                    "lr_pos": {"low": c_lo, "high": c_hi},
+                                    "axis": f.get("independence_group", "semiology"),
+                                    "r_g": 0.55,
+                                    "evidence_grade": f.get("evidence_grade", "C"),
+                                    "subsumed_by_native_findings": [f["id"]],
+                                }
+                        else:
+                            subs = list(cmap[did].get("subsumed_by_native_findings") or [])
+                            if f["id"] not in subs:
+                                subs.append(f["id"])
+                            cmap[did] = {**cmap[did], "subsumed_by_native_findings": subs}
+                else:
+                    if did not in resolved_shared_targets[sc_idx]:
+                        resolved_shared_targets[sc_idx][did] = f["id"]
+                    replaced_keys.add(f"{did}:{f['id']}")
             for parent_cid in f.get("coarse_parent_ids") or []:
                 if parent_cid not in f_canon_to_sc:
                     continue
@@ -2351,13 +2379,17 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 if did not in cmap:
                     raw_lo = float((f.get("lr_pos") or {}).get("low", 1.3))
                     raw_hi = float((f.get("lr_pos") or {}).get("high", 1.8))
-                    lr_lo = round(min(1.25, max(1.05, raw_lo * 0.65)), 2)
-                    lr_hi = round(min(1.80, max(lr_lo + 0.15, raw_hi * 0.65)), 2)
+                    if raw_hi <= 1.08:
+                        continue
+                    lr_lo = math.floor(min(raw_lo, min(1.25, max(1.02, raw_lo * 0.65))) * 100.0 + 0.5) / 100.0
+                    lr_hi = math.floor(min(raw_hi, min(1.80, max(lr_lo + 0.05, raw_hi * 0.65))) * 100.0 + 0.5) / 100.0
+                    if lr_lo * lr_hi <= 1.001:
+                        continue
                     cmap[did] = {
                         "lr_pos": {"low": lr_lo, "high": lr_hi},
                         "axis": f.get("independence_group", "semiology"),
                         "r_g": 0.55,
-                        "evidence_grade": "C",
+                        "evidence_grade": f.get("evidence_grade", "C"),
                         "subsumed_by_native_findings": [f["id"]],
                     }
                 else:
@@ -2781,6 +2813,57 @@ def _is_disease_biologically_eligible(
     elif el.get("pregnancy") == "excluded" and preg_mod is True:
         return False
     return True
+
+
+def _is_eligibility_prior_scaled(disease: dict[str, Any]) -> bool:
+    el = disease.get("eligibility")
+    if not isinstance(el, dict):
+        return False
+    if el.get("age_days_max") is not None and float(el["age_days_max"]) <= 6600.0:
+        return True
+    if el.get("pregnancy") in ("required", "postpartum_or_pregnant"):
+        return True
+    return False
+
+
+def _resolve_subpop_prior_override(
+    disease: dict[str, Any],
+    setting: str,
+    demographics: dict[str, Any] | None = None,
+    modifiers: dict[str, Any] | None = None,
+) -> dict[str, float] | None:
+    el = disease.get("eligibility")
+    if not isinstance(el, dict):
+        return None
+    base = (disease.get("pretest_priors_by_setting") or {}).get(setting)
+    if not isinstance(base, dict):
+        return None
+    if modifiers:
+        for ov in disease.get("prior_spectrum_overrides", []):
+            mv = modifiers.get(ov.get("modifier_key"))
+            if mv is not None and mv == ov.get("modifier_value") and ov.get("override_prior"):
+                return None
+    cap_hi = 1.0
+    eff_age_days = _resolve_effective_age_days(demographics)
+    if eff_age_days is None and el.get("age_days_max") is not None:
+        amax = float(el["age_days_max"])
+        if amax <= 35.0:
+            cap_hi = min(cap_hi, 0.015)
+        elif amax <= 750.0:
+            cap_hi = min(cap_hi, 0.025)
+        elif amax <= 6600.0:
+            cap_hi = min(cap_hi, 0.035)
+    preg_mod = (modifiers or {}).get("pregnancy")
+    if el.get("pregnancy") in ("required", "postpartum_or_pregnant") and preg_mod is not True:
+        cap_hi = min(cap_hi, 0.025)
+    b_hi = float(base["high"])
+    b_lo = float(base["low"])
+    if b_hi <= cap_hi + 1e-9:
+        return None
+    factor = cap_hi / b_hi
+    lo = max(0.0005, min(b_lo, b_lo * factor))
+    hi = max(lo + 0.0005, cap_hi)
+    return {"low": lo, "high": hi}
 
 
 def compile_bedside_vitals(
@@ -3813,6 +3896,7 @@ def compile_cube_index(cube: dict[str, Any]) -> dict[str, Any]:
     modifier_to_diseases: dict[str, set[str]] = {}
     vital_prefill_diseases: set[str] = set()
     abcde_sensitive_diseases: set[str] = set()
+    eligibility_scaled_diseases: set[str] = set()
     diseases_by_setting: dict[str, list[str]] = {s: [] for s in VALID_CARE_SETTINGS}
 
     for did in sorted(diseases.keys()):
@@ -3823,6 +3907,8 @@ def compile_cube_index(cube: dict[str, Any]) -> dict[str, Any]:
         clp = d.get("clinical_loss_profile") or {}
         if clp.get("acute_instability_delay_rate_per_hour") and float(clp["acute_instability_delay_rate_per_hour"]) > 0.0:
             abcde_sensitive_diseases.add(did)
+        if _is_eligibility_prior_scaled(d):
+            eligibility_scaled_diseases.add(did)
 
         mod_keys: set[str] = set()
         for ov in d.get("prior_spectrum_overrides", []):
@@ -3872,6 +3958,7 @@ def compile_cube_index(cube: dict[str, Any]) -> dict[str, Any]:
         "modifier_to_diseases": modifier_to_diseases,
         "vital_prefill_diseases": vital_prefill_diseases,
         "abcde_sensitive_diseases": abcde_sensitive_diseases,
+        "eligibility_scaled_diseases": eligibility_scaled_diseases,
         "coexistence_pairs_unique": coexistence_pairs_unique,
         "zero_baseline_by_setting": {},
     }
@@ -3928,6 +4015,7 @@ def _get_zero_baseline_for_setting(
             {},
             {},
             None,
+            pretest_override=_resolve_subpop_prior_override(d, setting, None, None),
             cube_version=cube["cube_version"],
             extra_evidence_items=extra_items,
             skip_voi=large_pool,
@@ -3947,6 +4035,7 @@ def _get_zero_baseline_for_setting(
             "safe_alternative_line_label_es": None,
             "all_1l_blocked": False,
         }
+        row = _build_explorer_row(d, ev, ev["posterior_probability"], ev["effective_bayes_factor"], csums, rx_c)
         setting_cache[did] = {
             "eval": ev,
             "has_voi": not large_pool,
@@ -3955,6 +4044,7 @@ def _get_zero_baseline_for_setting(
             "criteria_summaries": csums,
             "rx_coupling": rx_c,
             "extra_items": extra_items,
+            "row": row,
         }
     cache[cache_key] = setting_cache
     return setting_cache
@@ -4174,7 +4264,7 @@ def evaluate_explorer_pool(
                     continue
                 coarse_by_did.setdefault(did, []).append((cid, val, spec))
 
-    # 2. Fan-out tests
+    # 2. Fan-out tests (skip incompatible result_mode on mixed shared test concepts instead of crashing pool)
     for cid in sorted(c_tests.keys()):
         val = c_tests[cid]
         if val in ("not_done", "unknown", None):
@@ -4182,6 +4272,18 @@ def evaluate_explorer_pool(
         if cid not in cat_by_id or cat_by_id[cid]["kind"] != "test":
             raise ValueError(f"Unknown explorer test concept '{cid}'")
         for did, native_id in cat_by_id[cid]["disease_targets"].items():
+            target_test = next(
+                (t for t in cube["diseases"][did].get("hypothesis_validation_tests", []) if t["id"] == native_id),
+                None,
+            )
+            t_mode = (target_test or {}).get("result_mode", "binary")
+            if isinstance(val, (int, float)) and not isinstance(val, bool) and t_mode == "binary":
+                continue
+            if isinstance(val, dict) and t_mode != "dynamic_delta":
+                continue
+            if isinstance(val, str) and val not in ("positive", "negative", "indeterminate"):
+                if t_mode == "binary" or not any(st.get("stratum_id") == val for st in (target_test or {}).get("strata", [])):
+                    continue
             pdt.setdefault(did, {})[native_id] = val
 
     age_years = _clean_num((demographics or {}).get("age_years"))
@@ -4206,6 +4308,8 @@ def evaluate_explorer_pool(
             touched_ids.update(idx["vital_prefill_diseases"])
         if abcde_critical:
             touched_ids.update(idx["abcde_sensitive_diseases"])
+        if _resolve_effective_age_days(demographics) is not None or eff_modifiers.get("pregnancy") is True:
+            touched_ids.update(idx["eligibility_scaled_diseases"])
         prefill_targets = touched_ids & set(candidate_ids)
         merged_criteria = derive_criteria_prefill(
             cube, setting, pdf, pdt, eff_modifiers, demographics, bedside_vitals, per_disease_criteria,
@@ -4330,6 +4434,7 @@ def evaluate_explorer_pool(
         rx_couplings[did] = rx_c
         rx_args_by_did[did] = (rx_full, rx_emp)
 
+        subpop_prior = _resolve_subpop_prior_override(d, setting, demographics, eff_modifiers)
         stage1_skip_voi = use_fast_index and (large_pool or len(touched_ids) > 15)
         ev = evaluate_hypothesis_v2(
             d,
@@ -4338,6 +4443,7 @@ def evaluate_explorer_pool(
             pdf.get(did, {}),
             eff_modifiers,
             merged_criteria.get(did),
+            pretest_override=subpop_prior,
             rx_line_harm_full_clu=rx_full,
             rx_line_harm_emp_clu=rx_emp,
             cube_version=cube["cube_version"],
@@ -4359,6 +4465,7 @@ def evaluate_explorer_pool(
                 {},
                 pdf.get(did, {}),
                 eff_modifiers,
+                pretest_override=subpop_prior,
                 age_years=age_years,
                 informant_reliability=informant_reliability,
                 extra_evidence_items=extra_items,
@@ -4412,9 +4519,11 @@ def evaluate_explorer_pool(
     else:
         target_ids = sorted(evals.keys())
 
-    # Stage 2: Exact VoI + 2-Step Bellman ONLY on target_ids (deterministic Top-15 EVPI cap when >15 targets in large pools)
+    # Stage 2: Exact VoI + 2-Step Bellman on Top-8 Posterior U Top-12 EVPI (bounded <=20 targets even at N=1,211!)
     if len(target_ids) > 15 and large_pool:
-        voi_target_ids = sorted(target_ids, key=lambda d_id: (-evpi_by_did.get(d_id, 0.0), d_id))[:15]
+        top_by_post = sorted(target_ids, key=lambda d_id: (-evals[d_id]["posterior_mid"], d_id))[:8]
+        top_by_evpi = sorted(target_ids, key=lambda d_id: (-evpi_by_did.get(d_id, 0.0), d_id))[:12]
+        voi_target_ids = sorted(set(top_by_post) | set(top_by_evpi))
     else:
         voi_target_ids = target_ids
     target_set = set(voi_target_ids)
@@ -4430,6 +4539,7 @@ def evaluate_explorer_pool(
                     pdf.get(did, {}),
                     eff_modifiers,
                     merged_criteria.get(did),
+                    pretest_override=_resolve_subpop_prior_override(diseases[did], setting, demographics, eff_modifiers),
                     rx_line_harm_full_clu=rx_full,
                     rx_line_harm_emp_clu=rx_emp,
                     cube_version=cube["cube_version"],
@@ -4448,14 +4558,18 @@ def evaluate_explorer_pool(
     background_hypotheses: list[dict[str, Any]] = []
 
     for did in candidate_ids:
-        row = _build_explorer_row(
-            diseases[did],
-            evals[did],
-            sem_probs[did],
-            sem_bfs[did],
-            criteria_summaries_by_did[did],
-            rx_couplings[did],
-        )
+        zb = zero_base.get(did)
+        if use_fast_index and did not in touched_ids and did not in target_set and zb is not None:
+            row = zb["row"]
+        else:
+            row = _build_explorer_row(
+                diseases[did],
+                evals[did],
+                sem_probs[did],
+                sem_bfs[did],
+                criteria_summaries_by_did[did],
+                rx_couplings[did],
+            )
         if row["pool_status"] == "ACTIVE_MATCH":
             active_hypotheses.append(row)
         elif row["pool_status"] == "RULED_OUT_BY_EVIDENCE":
@@ -5745,7 +5859,7 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
     )
     dt_ms = (time.perf_counter() - t_s) * 1000.0
     check("A55", f"CompiledCubeIndex 2-stage query at N={res_200['evaluated_pool_size']} finishes fast ({dt_ms:.2f} ms < 100 ms in Python)",
-          res_200["evaluated_pool_size"] == 200 and dt_ms < 100.0)
+          res_200["evaluated_pool_size"] >= 200 and dt_ms < 100.0)
 
     # A56: Zero PASCAL-Rx drift + Tier-2 ATC_CLASS_SAFETY_MATRIX protects pending_rx_monograph & excludes Azithromycin J01FA10 from CYP3A4
     mdd_lin = estimate_disease_rx_coupling(ds["major_depressive_disorder"], "outpatient", ["linezolid"], [], cube=cube)

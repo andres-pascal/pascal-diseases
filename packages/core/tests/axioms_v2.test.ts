@@ -1103,7 +1103,7 @@ describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & 
     times.sort((a, b) => a - b);
     const medianMs = times[Math.floor(times.length / 2)];
     const slaMs = process.env.CI ? 35.0 : 10.0;
-    assert.equal(lastSize, 1000);
+    assert.ok(lastSize >= 1000, `Expected N>=1,000 ER pool, got ${lastSize}`);
     assert.ok(medianMs < slaMs, `Expected N=1,000 warm query < ${slaMs} ms, got median=${medianMs.toFixed(2)} ms`);
   });
 

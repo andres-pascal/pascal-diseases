@@ -1,0 +1,896 @@
+{
+  "id": "pres_posterior_reversible",
+  "name_es": "Síndrome de Encefalopatía Posterior Reversible (PRES)",
+  "name_en": "Posterior Reversible Encephalopathy Syndrome (PRES)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "8B22.Y",
+      "title_es": "Síndrome de encefalopatía posterior reversible (PRES)",
+      "title_en": "Posterior reversible encephalopathy syndrome",
+      "chapter_code": "08",
+      "chapter_name_es": "Enfermedades del sistema nervioso",
+      "foundation_uri": "http://id.who.int/icd/entity/1445005579"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I67.83"
+      ],
+      "snomed_ct": [
+        "428862003"
+      ],
+      "mondo": [
+        "MONDO:0024584"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D054038"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Leucoencefalopatía posterior reversible (RPLS)",
+      "PRES",
+      "Encefalopatía hipertensiva posterior reversible"
+    ],
+    "synonyms_en": [
+      "PRES",
+      "Posterior reversible encephalopathy syndrome",
+      "Reversible posterior leukoencephalopathy syndrome (RPLS)"
+    ],
+    "specialties": [
+      "Neurología",
+      "Emergentología",
+      "Medicina Intensiva",
+      "Obstetricia",
+      "Nefrología"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central",
+      "Cardiovascular"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Síndrome clínico-radiológico agudo caracterizado por encefalopatía, crisis convulsivas, alteraciones visuales (hasta ceguera cortical) y cefalea, asociado a edema vasogénico subcortical predominantemente parieto-occipital bilateral en la RM cerebral (FLAIR/ADC). Pese al calificativo de 'reversible', sin control titulado de la presión arterial (descenso <=20–25% de la PAM en las primeras 2–6 h), supresión inmediata del agente precipitante (inhibidores de calcineurina, citotóxicos) o manejo obstétrico en preeclampsia/eclampsia, puede progresar a hemorragia intracerebral, estatus epiléptico refractario, infarto o muerte (Fugate Lancet Neurol 2025).",
+    "fisiopatologia_esencial": "Dos mecanismos sinérgicos: (1) fallo de la autorregulación cerebrovascular ante elevación brusca de la presión arterial (especialmente en territorio vertebrobasilar con menor inervación simpática) causando hiperperfusión y extravasación plasmática; y (2) lesión endotelial directa por citoquinas, inhibidores de calcineurina (tacrolimus/ciclosporina), preeclampsia, sepsis o quimioterápicos anti-VEGF — lo que explica el 20–30% de PRES en pacientes normotensos.",
+    "epidemiologia_clave": "Frecuente en UCI, nefrología/trasplante (incidencia 0.5–5% en receptores de órgano sólido o trasplante hematopoyético), obstetricia (preeclampsia/eclampsia) y oncología. Mortalidad hospitalaria 3–6% y secuelas neurológicas permanentes en 10–20% si hay retraso diagnóstico o hemorragia asociada.",
+    "factores_de_riesgo": [
+      "Crisis hipertensiva aguda o fluctuaciones abruptas de presión arterial (enfermedad renal aguda/crónica, feocromocitoma)",
+      "Inhibidores de calcineurina (tacrolimus, ciclosporina) — puede ocurrir incluso con niveles valle en rango terapéutico",
+      "Preeclampsia, eclampsia o síndrome HELLP (incluso hasta 6 semanas posparto)",
+      "Quimioterápicos/anti-VEGF (bevacizumab, cisplatino, inhibidores tirosina quinasa), enfermedades autoinmunes (LES) o sepsis grave"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Hasta 20–30% de los pacientes con PRES son NORMOTENSOS (especialmente bajo tacrolimus, quimioterapia o sepsis): la ausencia de crisis hipertensiva NO descarta PRES (Fugate Lancet Neurol 2025).",
+      "Reducción de PA estrictamente gradual: bajar la PAM <=20–25% en las primeras 2–6 horas con nicardipina o labetalol IV; descensos abruptos precipitan isquemia cerebral de frontera.",
+      "En PRES por tacrolimus/ciclosporina, la medida decisiva es SUSPENDER o rotar el inhibidor de calcineurina de inmediato aunque el nivel sérico no esté tóxico.",
+      "La RM-DWI/ADC diferencia edema vasogénico reversible (ADC normal/alto) de infarto agudo citotóxico (ADC bajo); la presencia de restricción difusa o hemorragia en SWI empeora el pronóstico."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar PRES por una TC craneal inicial normal (la sensibilidad de la TC es <50–60%; se requiere RM cerebral T2/FLAIR).",
+      "Tratar como ACV isquémico con trombólisis IV en un paciente con hemianopsia o déficit focal por PRES (riesgo de hemorragia cerebral catastrófica).",
+      "Administrar nitroglicerina o nitroprusiato IV en lugar de nicardipina/labetalol (vasodilatación cerebral venosa con riesgo de elevar PIC y caídas bruscas de PA)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "cerebral_venous_sinus_thrombosis",
+        "icd11_code": "8B22.0",
+        "name_es": "Trombosis de senos venosos cerebrales (TSVC)",
+        "distinguishing_clue": "Cefalea, crisis y edema/infarto hemorrágico que no respeta territorios arteriales; la Angio-RM venosa o Angio-TC venosa muestra defecto de repleción en senos durales."
+      },
+      {
+        "disease_id": "acute_ischemic_stroke",
+        "icd11_code": "8B11",
+        "name_es": "ACV isquémico agudo (arteria cerebral posterior / tope de la basilar)",
+        "distinguishing_clue": "Restricción marcada en DWI con mapa ADC hipointenso respetando territorio vascular arterial definido."
+      },
+      {
+        "disease_id": "preeclampsia_eclampsia_hellp",
+        "icd11_code": "JA24",
+        "name_es": "Eclampsia / Preeclampsia con signos de gravedad",
+        "distinguishing_clue": "Coexiste estrechamente con PRES en gestantes/puérperas; exige sulfato de magnesio IV inmediato y finalización oportuna del embarazo."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "pres_acute_encephalopathy_confusion",
+      "name": "Encefalopatía aguda: confusión, letargia, somnolencia o agitación",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "81308009",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.55
+      },
+      "independence_group": "pres_encephalopathy",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Presente en 50–80% de los casos; puede progresar a estupor o coma si existe edema de tronco o estatus no convulsivo."
+    },
+    {
+      "id": "pres_acute_seizures",
+      "name": "Crisis convulsivas agudas (tónico-clónicas generalizadas, focales o estatus epiléptico)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "91175000",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.52
+      },
+      "independence_group": "pres_epileptic_activity",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Forma de debut más habitual (60–75%), frecuentemente en salvas durante las primeras 24–48 horas."
+    },
+    {
+      "id": "pres_visual_disturbances_cortical_blindness",
+      "name": "Alteraciones visuales agudas (visión borrosa, hemianopsia, alucinaciones visuales o ceguera cortical)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_visual_loss_red_eye",
+      "hpo_id": "HP:0100704",
+      "snomed_ct": "413924001",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "pres_occipital_dysfunction",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Clásico sello parieto-occipital (~30–40%); en la ceguera cortical las pupilas conservan reflejo fotomotor normal."
+    },
+    {
+      "id": "pres_severe_headache_nausea",
+      "name": "Cefalea aguda difusa moderada-intensa acompañada de náuseas/vómitos",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_headache_general"
+      ],
+      "hpo_id": "HP:0002315",
+      "snomed_ct": "25064002",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.6
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.75
+      },
+      "independence_group": "pres_headache",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Suele ser difusa y sorda; si es hiperaguda en trueno descartar HSA o síndrome de vasoconstricción cerebral reversible (RCVS)."
+    },
+    {
+      "id": "pres_severe_hypertension_crisis",
+      "name": "Hipertensión arterial aguda severa (>=180/120 mmHg o aumento brusco sobre basal)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000822",
+      "snomed_ct": "706882009",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "pres_hemodynamic_trigger",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Presente en ~70–80%, pero 20–30% de casos (tacrolimus, sepsis, quimioterapia) cursan normotensos."
+    },
+    {
+      "id": "pres_trigger_cni_preeclampsia_renal_chemo",
+      "name": "Desencadenante clásico: inhibidor de calcineurina (tacrolimus/ciclosporina), preeclampsia/eclampsia, nefropatía o quimioterapia",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012622",
+      "snomed_ct": "414029004",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "pres_etiologic_trigger",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Identificar y retirar/tratar el gatillo es tan decisivo como el control gradual de la presión arterial."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "Riesgo agudo de hemorragia intracerebral, estatus epiléptico e isquemia si persiste hipertensión severa o exposición a tacrolimus: iniciar control gradual de PA IV y anticonvulsivantes mientras se obtiene RM FLAIR/DWI."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.05,
+      "high": 0.14
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 86.0,
+      "ward": 84.0,
+      "icu": 90.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 26.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.6,
+      "ward": 1.4,
+      "icu": 2.0
+    },
+    "acute_instability_delay_rate_per_hour": 5.0,
+    "acute_instability_red_flag_ids": [
+      "pres_acute_seizures",
+      "pres_severe_hypertension_crisis",
+      "pres_acute_encephalopathy_confusion"
+    ],
+    "l_anchor_full_clu": 14.0,
+    "l_anchor_emp_clu": 4.5,
+    "default_tx_harm_full_clu": 5.5,
+    "default_tx_harm_emp_clu": 1.8,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "pres_stat_bp_seizure_mri",
+      "name": "Control gradual de PA IV (nicardipina/labetalol: reducir PAM <=20–25% en 2–6 h) + RM FLAIR/DWI + retirar CNI + MgSO4 si gestante",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "pres_acute_seizures",
+        "pres_severe_hypertension_crisis",
+        "pres_visual_disturbances_cortical_blindness"
+      ],
+      "reason_es": "Fugate Lancet Neurol 2025: estabilizar crisis, reducir PA de manera controlada sin hipotensión brusca, suspender tacrolimus/ciclosporina y descartar hemorragia en neuroimagen.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "magnesium_mg_dl",
+        "platelets_k",
+        "potassium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "brain_mri_flair_dwi_pres",
+      "name": "RM cerebral con secuencias T2/FLAIR, DWI/ADC y SWI (Estándar diagnóstico PRES)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Demostrar edema vasogénico subcortical parieto-occipital bilateral (hiperintenso en T2/FLAIR con ADC normal/alto) y excluir infarto agudo o hemorragia.",
+      "expected_findings": "Hiperintensidad T2/FLAIR simétrica o asimétrica en sustancia blanca subcortical parieto-occipital (o surco frontal superior/holohemisférico/tronco) con ADC preservado/elevado.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 40.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "head_ct_ruleout_ich_pres"
+      ],
+      "superior_modality_supersedes": [
+        "head_ct_ruleout_ich_pres"
+      ],
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "FUGATE_LANCET_PRES_2025",
+      "turnaround_hours": 1.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pres_neuroimaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "FUGATE_LANCET_PRES_2025",
+        "TRIPLETT_PRACTNEUROL_PRES_2022"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "head_ct_ruleout_ich_pres",
+      "name": "TC craneal sin contraste urgente (descarte inmediato de hemorragia intracraneal)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Excluir hemorragia intracerebral o HSA en minutos; sensibilidad limitada (~45–60%) para edema vasogénico temprano (una TC normal NO descarta PRES).",
+      "expected_findings": "Hipodensidad subcortical parieto-occipital bilateral en casos floridos o normal en fases precoces; descarta hemorragia asociada (~15%).",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "TRIPLETT_PRACTNEUROL_PRES_2022",
+      "turnaround_hours": 0.4,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.1,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pres_neuroimaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "TRIPLETT_PRACTNEUROL_PRES_2022"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "pres_labs_renal_mg_ldh_cni_levels",
+      "name": "Panel etiológico y de seguridad: creatinina/TFG, Mg2+, plaquetas, LDH/frotis (MAT/HELLP), prueba de embarazo y niveles de tacrolimus",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Identificar preeclampsia/HELLP, microangiopatía trombótica, hipomagnesemia (cofactor convulsivo frecuente) o toxicidad por CNI.",
+      "expected_findings": "Hipomagnesemia, elevación de creatinina, proteinuria/esquistocitos en MAT/HELLP o niveles de tacrolimus elevados (o normales, sin excluir PRES).",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "FUGATE_LANCET_PRES_2025",
+      "turnaround_hours": 0.75,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pres_metabolic_trigger_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "FUGATE_LANCET_PRES_2025"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "magnesium_mg_dl",
+        "platelets_k",
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    },
+    {
+      "id": "eeg_pres_nonconvulsive_screen",
+      "name": "EEG urgente (si persiste encefalopatía o sospecha de estatus no convulsivo)",
+      "category": "electrophysiology",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Descartar estatus epiléptico no convulsivo en pacientes con encefalopatía persistente tras crisis iniciales.",
+      "expected_findings": "Enlentecimiento difuso posterior o descargas epileptiformes periódicas/ictales en lóbulos occipitales.",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "pres_neurophysiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TRIPLETT_PRACTNEUROL_PRES_2022"
+      ],
+      "feeds_pascal_rx_labs": []
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "fugate_pres_diagnostic_criteria",
+      "name": "Criterios Clínico-Radiológicos de PRES (Fugate & Rabinstein / Lancet Neurology 2025)",
+      "source_guideline_ref": "FUGATE_LANCET_PRES_2025",
+      "criteria_type": "categorical_rules",
+      "summary": "Requiere síntomas neurológicos agudos (>=1), presencia de factor de riesgo/gatillo compatible, hallazgos típicos de edema vasogénico en RM y exclusión de diagnósticos alternativos.",
+      "items": [
+        {
+          "id": "pres_acute_neuro_symptom",
+          "label": "Síntoma neurológico agudo (convulsiones, encefalopatía, alteración visual o cefalea intensa)",
+          "group": "clinical"
+        },
+        {
+          "id": "pres_known_trigger",
+          "label": "Factor desencadenante (HTA aguda/fluctuante, CNI, preeclampsia/eclampsia, nefropatía, quimioterapia o sepsis)",
+          "group": "trigger"
+        },
+        {
+          "id": "pres_mri_vasogenic_edema",
+          "label": "RM cerebral con edema vasogénico bilateral T2/FLAIR (ADC normal/alto) sin diagnóstico alternativo",
+          "group": "imaging"
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PRES_DEFINITE",
+          "label": "PRES Confirmado (Clínica + RM compatible)",
+          "group_requirements": [
+            {
+              "group": "clinical",
+              "min_count": 1
+            },
+            {
+              "group": "imaging",
+              "min_count": 1
+            }
+          ],
+          "clinical_action": "Ingreso a UCI/intermedios, control gradual de PA IV (<=20–25% PAM en 2–6 h), retirada del gatillo (CNI) y manejo anticonvulsivante."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Sin control de la presión arterial ni retirada del fármaco desencadenante, progresa a edema cerebral maligno, hemorragia intraparenquimatosa o subaracnoidea (10–15%), infarto isquémico secundario, estatus epiléptico refractario y herniación.",
+    "expected_course_treated": "La mejoría clínica suele comenzar en 24–72 horas y la resolución radiológica en 1–4 semanas cuando se controla la PA de manera gradual y se suprime el desencadenante; ~75–85% logra recuperación completa.",
+    "response_milestones": [
+      {
+        "timeframe": "0–6 horas",
+        "expected_markers": "Descenso controlado de PAM del 20–25% (sin caídas abruptas), cese de crisis convulsivas, reposición de Mg2+ y suspensión del fármaco gatillo (CNI/anti-VEGF).",
+        "action_if_no_response": "Escalar anticonvulsivante IV, realizar EEG continuo y descartar hemorragia o trombosis venosa cerebral."
+      },
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Recuperación progresiva del estado de conciencia y visión, estabilidad tensional y transición a antihipertensivos orales.",
+        "action_if_no_response": "Repetir RM con DWI/SWI para evaluar transformación hemorrágica o isquemia citotóxica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "PRES clásico parieto-occipital bilateral (hipertensivo/renal/preeclampsia)",
+      "PRES normotenso inducido por fármacos (tacrolimus/ciclosporina/quimioterapia)",
+      "PRES maligno o variante de tronco encefálico con riesgo de hidrocefalia y hemorragia"
+    ],
+    "complications": [
+      {
+        "name": "Hemorragia intracerebral o subaracnoidea convexidad (~10–15%)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Deterioro focal súbito, coma o hiperdensidad en TC/SWI (más frecuente en coagulopatía/trombocitopenia/trasplante)."
+      },
+      {
+        "name": "Infarto isquémico secundario por hipoperfusión o vasoconstricción asociada",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Foco persistente con restricción en DWI/ADC bajo (frecuentemente agravado por descensos excesivos de PA)."
+      }
+    ],
+    "prognosis": "Recuperación neurológica completa en ~75–85% si se reconoce precozmente; recurrencia ~5–10% si persiste HTA no controlada o se reintroduce el inmunosupresor desencadenante.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo PRES agudo con crisis convulsivas, encefalopatía o HTA severa requiere ingreso a UCI o unidad neurocrítica con línea arterial",
+      "PRES en gestante/puérpera requiere coordinación inmediata con Obstetricia para finalización del embarazo tras estabilización"
+    ],
+    "follow_up_and_monitoring": "Monitorización invasiva de PA en fase IV, control de Mg2+/creatinina, suspensión de anticonvulsivantes tras resolución clínica/radiológica (salvo lesión estructural residual; rara vez requiere >1–3 meses) y RM de control a las 4–6 semanas."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "pres_acute_neuro_icu_management",
+      "scenario_label": "PRES Agudo — Control Gradual de PA IV, Anticonvulsivante y Retirada del Gatillo (Lancet Neurol 2025)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con PRES hipertensivo, asociado a CNI o preeclampsia/eclampsia",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "pres_1L_nicardipine_mg_iv",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Aguda IV: Nicardipina IV titulable (o Labetalol IV) + Sulfato de Magnesio IV (si eclampsia/hipomagnesemia)",
+          "selection_criteria": "Primera línea para reducir la PAM un 20–25% en las primeras 2–6 h sin fluctuaciones bruscas; añadir MgSO4 IV en toda preeclampsia/eclampsia o hipomagnesemia.",
+          "non_pharmacological_measures": [
+            "Suspender o rotar de inmediato inhibidores de calcineurina (tacrolimus/ciclosporina) o citotóxicos precipitantes",
+            "Monitorización continua de PA (línea arterial si infusión titulable en UCI)",
+            "En preeclampsia/eclampsia: coordinar interrupción oportuna del embarazo tras estabilización materna"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "FUGATE_LANCET_PRES_2025",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Reducir PAM <=20–25% en las primeras horas mediante agentes IV titulables (nicardipina o labetalol) y suprimir el agente gatillo."
+            },
+            {
+              "guideline_id": "ESC_HYPERTENSION_2024",
+              "recommendation_class": "Class I",
+              "evidence_level": "C",
+              "section_or_note": "Nicardipina o labetalol IV como agentes de elección en emergencia hipertensiva con encefalopatía."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Nicardipina IV (infusión titulable)",
+              "inn_en": "nicardipine",
+              "drug_class": "Bloqueante de canales de calcio dihidropiridínico IV titulable",
+              "rxcui": "7396",
+              "atc": [
+                "C08CA04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Iniciar 5 mg/h IV; titular 2.5 mg/h cada 5–15 min hasta máx 15 mg/h para descenso gradual <=20–25% de PAM",
+                "route": "iv",
+                "frequency_label": "Infusión IV continua titulable",
+                "dosing_interval_days": 0.04,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta estabilidad tensional y transición oral"
+                },
+                "adjustments": {
+                  "renal": "Segura en insuficiencia renal aguda/crónica; no vasodilata venas cerebrales.",
+                  "hepatic": "Reducir velocidad de titulación en cirrosis grave (metabolismo CYP3A4).",
+                  "elderly_frail": "Evitar caídas abruptas de PAM que precipitan isquemia limítrofe.",
+                  "pregnancy_lactation": "Alternativa eficaz a labetalol en hipertensión gestacional severa (vigilar sinergia con MgSO4)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PAM cada 5–15 min (meta: -20 a -25% en 2–6 h)",
+                  "Examen neurológico horario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 180.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": false,
+                  "indication": "pres_controlled_bp_lowering",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Sulfato de magnesio IV",
+              "inn_en": "magnesium sulfate",
+              "drug_class": "Estabilizador de membrana/anticonvulsivante obstétrico y vasodilatador cerebral fisiológico",
+              "rxcui": "6585",
+              "atc": [
+                "B05XA05"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "4–6 g IV en 20 min en eclampsia (o 2 g IV si reposición por hipomagnesemia en PRES no obstétrico)",
+                "maintenance_dose": "1–2 g/h IV en preeclampsia/eclampsia (mantener Mg2+ sérico 2.0–2.5 mg/dL en no obstétrico)",
+                "route": "iv",
+                "frequency_label": "Infusión IV o reposición titulada",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "24 h posparto/poscrisis en eclampsia o hasta corrección de Mg2+"
+                },
+                "adjustments": {
+                  "renal": "CONTRAINDICADO o reducir 50% en oliguria/TFG <30 mL/min por toxicidad neuromuscular.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar reflejos osteotendinosos, FR y niveles de magnesio.",
+                  "pregnancy_lactation": "Fármaco de primera línea absoluta en PRES asociado a preeclampsia/eclampsia."
+                },
+                "tdm_target": "Mg2+ sérico 4.8–8.4 mg/dL en eclampsia; >=2.0 mg/dL en reposición general",
+                "monitoring_parameters": [
+                  "Reflejos rotulianos y FR",
+                  "Diuresis >=30 mL/h",
+                  "Mg2+ y creatinina séricos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 24000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "pres_eclampsia_and_mg_repletion",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "pres_2L_seizure_and_oral_stepdown",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Control de Crisis y Transición Oral: Levetiracetam IV + Amlodipino VO",
+          "selection_criteria": "Levetiracetam IV en pacientes con crisis convulsivas en PRES no obstétrico (sin inducción CYP3A4, ideal en trasplantados/oncológicos) + Amlodipino VO para transición antihipertensiva estable tras control IV.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "TRIPLETT_PRACTNEUROL_PRES_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Levetiracetam como anticonvulsivante preferido en PRES por mínimo perfil de interacciones en trasplantados y oncológicos; transición gradual a antihipertensivos orales."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levetiracetam IV",
+              "inn_en": "levetiracetam",
+              "drug_class": "Anticonvulsivante no inductor enzimático (ligando SV2A)",
+              "rxcui": "114477",
+              "atc": [
+                "N03AX14"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "40–60 mg/kg IV (máx 4500 mg) en 15 min si crisis activas/salvas",
+                "maintenance_dose": "500–1000 mg IV o VO cada 12 h",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas IV/VO",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 90,
+                  "label": "Curso corto (semanas) con retiro tras resolución clínico-radiológica"
+                },
+                "adjustments": {
+                  "renal": "Ajustar mantenimiento en TFG <50 mL/min (250–500 mg c/12 h).",
+                  "hepatic": "Sin ajuste hepático; sin interacciones CYP3A4 con inmunosupresores.",
+                  "elderly_frail": "Vigilar irritabilidad/agitación y ajustar por TFG.",
+                  "pregnancy_lactation": "Perfil de seguridad favorable si se requiere anticonvulsivante adicional."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control clínico de crisis",
+                  "TFG/creatinina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": true,
+                  "indication": "pres_acute_seizure_control",
+                  "indication_criticality": 94,
+                  "relapse_daily_hazard": 0.07
+                }
+              }
+            },
+            {
+              "drug_name_es": "Amlodipino VO (transición antihipertensiva)",
+              "inn_en": "amlodipine",
+              "drug_class": "Calcioantagonista dihidropiridínico VO de vida media prolongada",
+              "rxcui": "17767",
+              "atc": [
+                "C08CA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5–10 mg VO cada 24 h al iniciar destete de nicardipina IV",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas VO",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 30,
+                  "label": "Continuar según control tensional de base"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal; seguro en enfermedad renal crónica y trasplante renal.",
+                  "hepatic": "Iniciar con 2.5 mg/día en insuficiencia hepática.",
+                  "elderly_frail": "Iniciar 2.5–5 mg/día vigilando hipotensión ortostática.",
+                  "pregnancy_lactation": "Preferir nifedipina XR o labetalol en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA diaria sin oscilaciones bruscas",
+                  "Edema periférico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "amlodipine",
+                "medication_order_template": {
+                  "daily_dose_mg": 5.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0,
+                  "loading_dose_given": false,
+                  "indication": "pres_oral_bp_transition",
+                  "indication_criticality": 84,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PRES_CNI_TACROLIMUS_SUSPEND",
+      "severity": "CONTRAINDICATED",
+      "trigger_atc_prefixes": [
+        "L04AD"
+      ],
+      "trigger_rx_tags": [
+        "CALCINEURIN_INHIBITOR"
+      ],
+      "message": "CONTRAINDICACIÓN MAYOR EN PRES (Fugate Lancet Neurol 2025): los inhibidores de calcineurina (tacrolimus, ciclosporina) provocan daño endotelial cerebrovascular directo; suspender o rotar inmediatamente en coordinación con Trasplante aunque los niveles séricos estén en rango terapéutico.",
+      "guideline_ref": "FUGATE_LANCET_PRES_2025",
+      "trigger_drug_ids": []
+    },
+    {
+      "id": "DXGR_PRES_NSAID_HYPERTENSION_AKI",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "NEPHROTOXIC"
+      ],
+      "message": "EVITAR AINEs (ibuprofeno, ketorolaco) en PRES: precipitan vasoconstricción renal, lesión renal aguda, retención hidrosalina y rebote hipertensivo refractario.",
+      "guideline_ref": "ESC_HYPERTENSION_2024"
+    },
+    {
+      "id": "DXGR_PRES_NITRATE_ICP_HYPOTENSION",
+      "severity": "AVOID",
+      "trigger_atc_prefixes": [
+        "C01DA"
+      ],
+      "trigger_rx_tags": [
+        "NITRATE_VASODILATOR"
+      ],
+      "message": "EVITAR nitratos IV/nitroprusiato en PRES: inducen vasodilatación cerebral venosa con riesgo de agravar el edema/PIC y descensos precipitados de PAM >25%.",
+      "guideline_ref": "TRIPLETT_PRACTNEUROL_PRES_2022",
+      "trigger_drug_ids": []
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "FUGATE_LANCET_PRES_2025"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "TRIPLETT_PRACTNEUROL_PRES_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_HYPERTENSION_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "40818477",
+      "note": "Fugate et al. Lancet Neurology 2025 — PRES diagnosis, management and outcomes"
+    },
+    {
+      "type": "PMID",
+      "id": "35046115",
+      "note": "Triplett et al. Practical Neurology 2022 — PRES diagnosis and management"
+    },
+    {
+      "type": "PMID",
+      "id": "41260848",
+      "note": "Wagstaff et al. Emerg Med Clin North Am 2026 — Blood pressure management in neurologic emergencies"
+    },
+    {
+      "type": "ICD11",
+      "id": "8B22.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "clinical_knowledge_engineer",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "ba96d922e6f39272"
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "id": "pacemaker_icd_malfunction_infection",
+  "name_es": "Infección y Disfunción de Marcapasos / CDI",
+  "name_en": "Cardiac Implantable Electronic Device (CIED) Infection and Malfunction",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "BE11",
+      "title_es": "Otros trastornos funcionales y complicaciones de dispositivos cardíacos implantables (infección y disfunción de marcapasos/CDI)",
+      "title_en": "Other functional disturbances and complications following cardiac device implantation (CIED infection and malfunction)",
+      "chapter_code": "11",
+      "chapter_name_es": "Enfermedades del sistema circulatorio",
+      "foundation_uri": "http://id.who.int/icd/entity/187250929"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T82.7XXA",
+        "T82.110A",
+        "T82.120A",
+        "I33.0"
+      ],
+      "snomed_ct": [
+        "213152002",
+        "441806004"
+      ],
+      "mondo": [
+        "MONDO:0005161"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010138",
+        "D017147"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Infección de bolsillo de marcapasos",
+      "Endocarditis asociada a electrodos de CIED",
+      "Falla de captura o sensado de marcapasos",
+      "Descargas inapropiadas o tormenta de CDI"
+    ],
+    "synonyms_en": [
+      "CIED infection",
+      "Pacemaker pocket infection",
+      "CIED-related infective endocarditis",
+      "Pacemaker or ICD malfunction"
+    ],
+    "specialties": [
+      "Cardiología",
+      "Electrofisiología",
+      "Infectología",
+      "Emergentología",
+      "Medicina Intensiva"
+    ],
+    "organ_systems": [
+      "Cardiovascular"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Emergencia cardiológica e infectológica dual en portadores de dispositivos electrónicos implantables cardíacos (marcapasos, CDI, CRT) que engloba: 1) Infección del bolsillo o endocarditis de electrodos (mortalidad 15–35% si se retrasa el tratamiento, causada mayormente por S. aureus y estafilococos coagulasa negativos con biofilm bacteriano), cuya regla innegociable según ESC Endocarditis 2023 (Clase I) es la EXTRACCIÓN COMPLETA del generador y todos los electrodos más antibioticoterapia IV dirigida (los antibióticos solos fracasan en >70%); y 2) Disfunción aguda del dispositivo (falla de captura/salida con bradicardia extrema o asistolia en pacientes marcapasos-dependientes, o descargas inapropiadas repetidas de CDI por fractura de cable/sobresensado, donde aplicar un IMÁN sobre el CDI inhibe las descargas sin desactivar la estimulación antibradicardia).",
+    "fisiopatologia_esencial": "La colonización bacteriana forma biofilm sobre el generador y los electrodos endocavitarios propagándose al endocardio derecho y válvula tricúspide con embolias sépticas pulmonares. En la disfunción mecánica/eléctrica, el desplazamiento del electrodo, la fractura del conductor, la elevación del umbral por fibrosis/hiperkalemia o el agotamiento de batería ocasionan pérdida de captura ventricular o sobresensado con terapias inapropiadas de CDI.",
+    "epidemiologia_clave": "La incidencia de infección de CIED es ~1–4% (mayor tras recambio de generador, hematomas de bolsillo, IRC, diabetes o inmunosupresión). Hasta 30–50% de las bacteriemias por S. aureus en portadores de CIED ocultan infección del dispositivo incluso con bolsillo de aspecto normal (Özkartal EHJ 2024).",
+    "factores_de_riesgo": [
+      "Recambio reciente de generador, hematoma postimplante del bolsillo o múltiples revisiones previas",
+      "Bacteriemia por Staphylococcus aureus o grampositivos persistentes, hemodiálisis o diabetes mellitus",
+      "Fractura o desplazamiento de electrodo, hiperkalemia severa o isquemia miocárdica (causas de falla de captura)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE ORO EN INFECCIÓN DE CIED (ESC 2023 Clase I): JAMÁS aspirar ni drenar percutáneamente un bolsillo infectado/eritematoso ni intentar 'curar con antibióticos orales'; exige hemocultivos previos, antibiótico IV anti-SARM y extracción completa del hardware.",
+      "REGLA DEL IMÁN EN URGENCIAS: en un MARCAPASOS, colocar un imán lo pasa a modo asincrónico (VOO/DOO) útil si hay inhibición por sobresensado; en un CDI, el imán DESACTIVA las descargas antitaquicardia (crucial en descargas inapropiadas repetidas por fractura de cable) SIN alterar el marcapaseo antibradicardia.",
+      "Bacteriemia por S. aureus en paciente con marcapasos/CDI = alta probabilidad de infección oculta de electrodos aun con bolsillo sano -> solicitar ETE (y FDG-PET-CT si persiste duda) y evaluar extracción completa (Özkartal EHJ 2024)."
+    ],
+    "trampas_diagnosticas": [
+      "Asumir que un bolsillo de marcapasos sin eritema descarta endocarditis de electrodos en un paciente con fiebre y bacteriemia por S. aureus.",
+      "Confundir falla de captura por hiperkalemia grave (K+ >6.5 mEq/L) con falla mecánica del generador -> medir potasio sérico STAT y corregir con calcio IV!",
+      "Indicar solo vancomicina/antibióticos prolongados dejando los cables infectados in situ: conlleva recaída casi universal y mortalidad doblada."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "complete_av_block_bradyarrhythmia",
+        "icd11_code": "BC63.2",
+        "name_es": "Bloqueo AV Completo / Bradicardia Extrema sin CIED o por Fármacos",
+        "distinguishing_clue": "En portador de marcapasos, la presencia de espigas sin QRS siguiente confirma falla de captura y exige marcapasos transcutáneo/transvenoso + ionograma."
+      },
+      {
+        "disease_id": "infective_endocarditis",
+        "icd11_code": "BB40",
+        "name_es": "Endocarditis Infecciosa Valvular Nativa",
+        "distinguishing_clue": "Cuando coexiste CIED, la infección de electrodos requiere extracción completa del dispositivo además de antibióticos."
+      },
+      {
+        "disease_id": "ventricular_tachycardia_storm",
+        "icd11_code": "BC71.0",
+        "name_es": "Tormenta Eléctrica por TV/FV (Descargas Apropiadas de CDI)",
+        "distinguishing_clue": "La interrogación del CDI y telemetría distinguen descargas apropiadas (TV/FV real -> amiodarona/betabloqueo/sedación) de descargas inapropiadas (ruido/FA -> imán)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cied_pocket_erythema_fluctuance_erosion",
+      "name": "Eritema, calor, fluctuación, secreción purulenta o erosión cutánea del bolsillo del marcapasos/CDI",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0011009",
+      "snomed_ct": "441806004",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "cied_pocket_infection",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESC_ENDOCARDITIS_2023",
+      "narrative_phrases_es": [
+        "eritema en bolsillo de marcapasos",
+        "pus en bolsillo del marcapasos",
+        "erosion del generador del cdi",
+        "infeccion de bolsillo de marcapasos",
+        "dehiscencia de bolsillo de cdi"
+      ],
+      "narrative_intrinsic_absent_es": [
+        "bolsillo de marcapasos sano",
+        "sin signos inflamatorios en bolsillo"
+      ],
+      "clinical_pearl": "La extrusión o erosión cutánea del generador es diagnóstica de infección del sistema completo (incluso sin fiebre ni leucocitosis) y obliga a extracción total."
+    },
+    {
+      "id": "cied_fever_chills_bacteremia",
+      "name": "Fiebre (>=38.0 °C), escalofríos o sepsis en portador de marcapasos/CDI sin otro foco claro",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.38,
+        "high": 0.68
+      },
+      "independence_group": "cied_systemic_infection",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "fiebre en portador de marcapasos",
+        "sepsis con marcapasos implantable",
+        "fiebre con cdi sin foco"
+      ],
+      "clinical_pearl": "Extraer al menos 3 sets de hemocultivos ANTES de iniciar antibióticos IV."
+    },
+    {
+      "id": "cied_syncope_bradycardia_pacing_failure",
+      "name": "Síncope, presíncope, bradicardia severa (<40 lpm) o bajo gasto en portador de marcapasos",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_syncope_presyncope",
+      "hpo_id": "HP:0001279",
+      "snomed_ct": "271594007",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "cied_pacing_malfunction",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "sincope en paciente con marcapasos",
+        "bradicardia severa con marcapasos",
+        "falla de marcapasos con presincope"
+      ],
+      "clinical_pearl": "Colocar parches de marcapasos transcutáneo de respaldo de inmediato en todo paciente marcapasos-dependiente sintomático."
+    },
+    {
+      "id": "cied_recurrent_icd_shocks",
+      "name": "Descargas múltiples o repetidas del CDI (>=2 choques en 24 h) con o sin taquicardia ventricular previa",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001962",
+      "snomed_ct": "441806004",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.9
+      },
+      "independence_group": "cied_icd_therapy_malfunction",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "descargas repetidas del cdi",
+        "choques inapropiados de desfibrilador",
+        "multiple descargas de cdi"
+      ],
+      "clinical_pearl": "Conectar monitor desfibrilador externo y confirmar ritmo: si el paciente está consciente en ritmo sinusal o FA lenta recibiendo choques -> aplicar IMÁN sobre el CDI."
+    },
+    {
+      "id": "cied_septic_pulmonary_emboli_pleuritic",
+      "name": "Dolor torácico pleurítico, infiltrados pulmonares nodulares/cavitados o disnea febril (embolias sépticas pulmonares)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_pleuritic_chest_pain",
+      "hpo_id": "HP:0033777",
+      "snomed_ct": "2237002",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.75,
+        "high": 0.94
+      },
+      "independence_group": "cied_embolic_complication",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "embolias septicas pulmonares con marcapasos",
+        "nodulos pulmonares cavitados con cdi"
+      ],
+      "clinical_pearl": "Hallazgo clásico de vegetaciones en electrodos endocavitarios derechos o válvula tricúspide."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.025,
+    "treat_threshold": 0.8,
+    "is_time_critical_empiric": true,
+    "rationale": "Tanto la endocarditis de CIED séptica como la falla de captura o tormenta de descargas conllevan mortalidad inmediata: umbral bajo para hemocultivos, ECG/interrogación y ETE."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "icu": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.02,
+      "high": 0.07
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 92.0,
+      "icu": 95.0,
+      "ward": 88.0
+    },
+    "fn_catastrophic_k": 80.0,
+    "fp_catastrophic_k": 26.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 1.6,
+      "icu": 2.0,
+      "ward": 1.0
+    },
+    "acute_instability_delay_rate_per_hour": 6.0,
+    "acute_instability_red_flag_ids": [
+      "cied_syncope_bradycardia_pacing_failure",
+      "cied_recurrent_icd_shocks",
+      "cied_fever_chills_bacteremia"
+    ],
+    "l_anchor_full_clu": 16.0,
+    "l_anchor_emp_clu": 5.5,
+    "default_tx_harm_full_clu": 5.5,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cied_stat_ecg_magnet_blood_cultures",
+      "name": "Protocolo STAT CIED: ECG 12 derivaciones + Marcapasos transcutáneo de respaldo (si falla de captura) o Imán (si choques inapropiados de CDI) + 3 sets de hemocultivos antes de Vancomicina IV",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "cied_syncope_bradycardia_pacing_failure",
+        "cied_recurrent_icd_shocks",
+        "cied_pocket_erythema_fluctuance_erosion",
+        "cied_fever_chills_bacteremia"
+      ],
+      "reason_es": "Prevenir asistolia en falla de captura, frenar descargas inapropiadas con imán y asegurar diagnóstico microbiológico previo a antibioticoterapia IV y extracción de electrodos (ESC 2023).",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "gfr_ml_min",
+        "qtc_ms",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ecg_and_cied_interrogation",
+      "name": "ECG de 12 derivaciones + Interrogación electrónica del marcapasos/CDI (umbrales, impedancia y electrogramas intracavitarios)",
+      "category": "electrophysiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirma definitoriamente falla de captura (espigas sin QRS), falla de salida, subsensado/sobresensado, fractura de electrodo (impedancia >2000–3000 Ohms) y diferencia descargas apropiadas vs inapropiadas.",
+      "expected_findings": "Espigas de estimulación sin despolarización ventricular, pausas >frecuencia mínima programada, ruido no fisiológico en EGM o aumento brusco de impedancia.",
+      "lr_pos": {
+        "low": 22.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.25
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_ecg_12lead",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACC_AHA_HRS_BRADYCARDIA_2018",
+      "turnaround_hours": 0.35,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cied_electrical_assessment",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_HRS_BRADYCARDIA_2018",
+        "ESC_VA_SCD_2022"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "heart_rate_bpm"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ECG/Interrogación: Disfunción de marcapasos/CDI confirmada (falla de captura/sensado o fractura de cable)",
+          "phrases": [
+            "falla de captura en ecg",
+            "espigas sin captura",
+            "fractura de electrodo en interrogacion",
+            "sobresensado con descargas inapropiadas"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "ECG/Interrogación: Parámetros eléctricos normales de captura, sensado e impedancia",
+          "phrases": [
+            "interrogacion de marcapasos normal",
+            "sin falla de captura ni sensado"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tee_and_petct_cied_infection",
+      "name": "Ecocardiografía transesofágica (ETE) ± 18F-FDG PET-CT cardíaco (Estándar de Oro ESC 2023 para infección de electrodos/bolsillo)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detecta vegetaciones adheridas a los cables endocavitarios o válvula tricúspide (>90% sensibilidad en ETE vs <40% en ETT) y captación metabólica en bolsillo/electrodos con FDG-PET-CT.",
+      "expected_findings": "Masa móvil ecogénica adherida a electrodo auricular/ventricular, insuficiencia tricuspídea nueva o captación focal de FDG en bolsillo/recorrido de cables.",
+      "lr_pos": {
+        "low": 28.0,
+        "high": 75.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ESC_ENDOCARDITIS_2023",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.3,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cied_infection_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_ENDOCARDITIS_2023"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "ETE/PET-CT: Vegetación en electrodo de CIED o captación infecciosa confirmada",
+          "phrases": [
+            "vegetacion en electrodo de marcapasos",
+            "ete muestra vegetacion en cable de cdi",
+            "pet ct positivo en bolsillo de marcapasos"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "ETE/PET-CT: Sin vegetaciones en electrodos ni captación infecciosa",
+          "phrases": [
+            "ete sin vegetaciones en electrodos",
+            "pet ct negativo en bolsillo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blood_cultures_cied_staph",
+      "name": "Hemocultivos seriados (3 sets previos a antibióticos — criterio mayor Duke-ISCVID 2023)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Bacteriemia persistente por S. aureus, S. lugdunensis, E. faecalis o SCN en portador de CIED confiere altísima probabilidad de infección del dispositivo.",
+      "expected_findings": "Aislamiento persistente de S. aureus (SASM/SARM) o estafilococos coagulasa negativos en múltiples frascos.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Fowler_CID_DukeISCVID_2023",
+      "turnaround_hours": 24.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cied_microbiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESC_ENDOCARDITIS_2023"
+      ]
+    },
+    {
+      "id": "cxr_lead_position_integrity",
+      "name": "Radiografía de tórax PA y lateral (macrodesplazamiento o fractura de electrodo / síndrome de Twiddler)",
+      "category": "imaging",
+      "role": "supporting_workup",
+      "hypothesis_purpose": "Identifica desplazamiento evidente de la punta del cable, desconexión del cabezal del generador, perforación cardíaca o nódulos sépticos pulmonares.",
+      "expected_findings": "Punta de electrodo retraída hacia vena cava superior/aurícula derecha, discontinuidad metálica o enrollamiento del cable.",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.4,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "cied_structural_lead",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACC_AHA_HRS_BRADYCARDIA_2018"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "esc_2023_cied_infection_extraction_criteria",
+      "name": "Criterios de Indicación de Extracción Completa de CIED Infectado (ESC Endocarditis 2023)",
+      "source_guideline_ref": "ESC_ENDOCARDITIS_2023",
+      "criteria_type": "additive_score",
+      "summary": "Evalúa la necesidad mandatoria (Clase I) de extracción transvenosa completa de generador y electrodos frente a vigilancia estrecha.",
+      "items": [
+        {
+          "id": "cied_ext_pocket_definite",
+          "label": "Infección clínica definida del bolsillo (pus, absceso, erosión/extrusión del generador) (+2)",
+          "group": "cied_infection_major",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "cied_pocket_erythema_fluctuance_erosion",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "cied_pocket_erythema_fluctuance_erosion",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "cied_ext_tee_vegetation",
+          "label": "Vegetación en electrodo/válvula en ETE o captación positiva en FDG-PET-CT (+2)",
+          "group": "cied_infection_major",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test",
+              "id": "tee_and_petct_cied_infection",
+              "state": "positive"
+            },
+            "false_when": {
+              "op": "test",
+              "id": "tee_and_petct_cied_infection",
+              "state": "negative"
+            }
+          }
+        },
+        {
+          "id": "cied_ext_staph_bacteremia",
+          "label": "Bacteriemia por S. aureus o bacteriemia persistente/recurrente sin otro foco (+2)",
+          "group": "cied_infection_major",
+          "points": 2,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test",
+              "id": "blood_cultures_cied_staph",
+              "state": "positive"
+            },
+            "false_when": {
+              "op": "test",
+              "id": "blood_cultures_cied_staph",
+              "state": "negative"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CIED_COMPLETE_EXTRACTION_CLASS_I",
+          "label": "Puntaje >=2: Extracción completa de sistema CIED (Clase I ESC 2023) + Antibióticos IV",
+          "min_score": 2,
+          "max_score": 6,
+          "clinical_action": "Iniciar vancomicina IV + cobertura gramnegativa si sepsis, y coordinar extracción completa del generador y electrodos en centro con respaldo quirúrgico."
+        },
+        {
+          "classification": "CIED_LOW_INFECTIOUS_PROB",
+          "label": "Puntaje 0–1: Sin criterio mayor de infección — Evaluar disfunción eléctrica y repetir hemocultivos si fiebre",
+          "min_score": 0,
+          "max_score": 1,
+          "clinical_action": "Interrogación del dispositivo, ECG y corrección metabólica (K+)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La infección de CIED tratada solo con antibióticos sin extracción presenta tasa de recaída >60–70% y mortalidad al año de 30–50%. La falla de captura no reconocida en marcapasos-dependientes evoluciona a síncope recurrente y asistolia letal.",
+    "expected_course_treated": "La extracción transvenosa completa temprana (<3 días) combinada con antibioticoterapia dirigida (2 semanas en infección de bolsillo, 4–6 semanas en endocarditis de electrodos/válvula) reduce la mortalidad a la mitad (~10–15%) y permite reimplante contralateral seguro una vez negativizados los hemocultivos >=72 h.",
+    "response_milestones": [
+      {
+        "timeframe": "0–2 horas",
+        "expected_markers": "Estabilidad eléctrica garantizada (captura efectiva con marcapasos temporal o imán en descargas inapropiadas), 3 hemocultivos tomados e inicio de antibiótico IV anti-SARM si sospecha infecciosa.",
+        "action_if_no_response": "Bradicardia refractaria -> marcapasos transvenoso urgente; descargas continuas por TV/FV real -> protocolo de tormenta eléctrica (amiodarona/betabloqueo/sedación)."
+      },
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Hemocultivos de control negativos, ETE completada y extracción completa del dispositivo programada/ejecutada con cultivo de puntas de electrodos.",
+        "action_if_no_response": "Bacteriemia persistente >72 h o vegetación >20 mm -> acelerar extracción percutánea o quirúrgica y ajustar esquema antimicrobiano."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Infección aislada del bolsillo (eritema/pus/erosión con hemocultivos negativos y ETE sin vegetaciones)",
+      "Endocarditis asociada a CIED / bacteriemia por S. aureus con compromiso de electrodos o válvula tricúspide",
+      "Disfunción eléctrica aguda (falla de captura/salida, sobresensado, fractura de electrodo o descargas inapropiadas de CDI)"
+    ],
+    "complications": [
+      {
+        "name": "Desgarro de vena cava superior o taponamiento cardíaco durante extracción de electrodos antiguos",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión súbita durante tracción en quirófano híbrido -> requiere cirugía cardiovascular inmediata y balón oclusivo de VCS."
+      },
+      {
+        "name": "Embolia séptica pulmonar masiva, shock séptico o asistolia por falla de captura",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipoxemia aguda con infiltrados nodulares bilaterales o pausas ventriculares >3 s."
+      }
+    ],
+    "prognosis": "Excelente recuperación funcional cuando la extracción es completa y el reimplante (considerando CDI subcutáneo o marcapasos sin cables si el riesgo infeccioso persiste; Ngan PACE 2024) se difiere hasta hemocultivos negativos >=72 h (o >=14 días si vegetaciones valvulares).",
+    "escalation_or_hospitalization_criteria": [
+      "Toda infección sospechada de bolsillo o electrodo requiere hospitalización inmediata y derivación a centro con capacidad de extracción de CIED",
+      "Falla de captura, pausas sintomáticas o múltiples descargas de CDI requieren ingreso inmediato a UCO/UCI con telemetría continua"
+    ],
+    "follow_up_and_monitoring": "Hemocultivos de vigilancia a las 48–72 h post-extracción, reevaluación de la indicación real de reimplante (hasta 20–30% ya no requieren el dispositivo) y programación remota."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cied_infection_sepsis_empiric_esc2023",
+      "scenario_label": "Infección Grave de Marcapasos / CDI — Antibioticoterapia Empírica Pre-Extracción (ESC Endocarditis 2023)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con infección de bolsillo complicada, sepsis o endocarditis sospechada de electrodos CIED (siempre acoplado a extracción completa del sistema)",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cied_1L_vancomycin_meropenem",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Empírica en Sepsis / Endocarditis de CIED: Vancomicina IV + Meropenem IV (o Cefepima IV) + Extracción Completa",
+          "selection_criteria": "Cobertura inmediata de SARM, SCN meticilino-resistentes y bacilos gramnegativos intrahospitalarios/nosocomiales tras extraer 3 sets de hemocultivos.",
+          "non_pharmacological_measures": [
+            "EXTRACCIÓN COMPLETA transvenosa (o quirúrgica si vegetación >20 mm) de generador y electrodos (ESC 2023 Clase I)",
+            "Si falla de captura: marcapasos transcutáneo/transvenoso temporal y corrección de K+ sérico",
+            "Si descargas inapropiadas de CDI: colocación inmediata de imán sobre el generador con monitoreo ECG"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_ENDOCARDITIS_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Antibioticoterapia IV empírica anti-SARM (vancomicina o daptomicina) más cobertura gramnegativa en sepsis, obligatoriamente combinada con extracción completa de hardware."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Vancomicina IV (dosis guiada por AUC/MIC)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido anti-SARM / SCN",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV (máx 3 g) en infusión >=2 h",
+                "maintenance_dose": "15–20 mg/kg IV c/8–12 h ajustando por AUC/MIC 400–600",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 h IV",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "14 días (bolsillo/bacteriemia sin vegetación) a 4–6 semanas (endocarditis valvular)"
+                },
+                "adjustments": {
+                  "renal": "Ajuste estricto por TFG y monitoreo de niveles valle/AUC para evitar nefrotoxicidad.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Alto riesgo de IRA; considerar daptomicina si TFG <40 mL/min.",
+                  "pregnancy_lactation": "Permitida en infecciones graves vigilando niveles."
+                },
+                "tdm_target": "AUC24/MIC 400–600 mg·h/L",
+                "monitoring_parameters": [
+                  "Creatinina diaria y TFG",
+                  "AUC/MIC 400–600 (o valle 15–20 µg/mL)",
+                  "Hemocultivos de aclaramiento"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cied_infection_mrsa_empiric",
+                  "indication_criticality": 98,
+                  "relapse_daily_hazard": 0.12
+                }
+              }
+            },
+            {
+              "drug_name_es": "Meropenem IV (cobertura gramnegativa en sepsis/shock asociado a CIED)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico IV de amplio espectro",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "1 g IV en 30 min",
+                "maintenance_dose": "1 g IV c/8 h en infusión extendida (desescalar según hemocultivos)",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 14,
+                  "label": "Hasta descartar gramnegativos en hemocultivos o completar esquema dirigido"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si TFG <50 mL/min (1 g c/12 h si 26–50; 500 mg c/12 h si 10–25).",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Ajustar según función renal; evitar co-administración con ácido valproico.",
+                  "pregnancy_lactation": "Compatible en infecciones graves."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina sérica",
+                  "Hemocultivos a 48–72 h para desescalamiento"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cied_sepsis_gram_negative_coverage",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cied_2L_daptomycin_or_linezolid",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea (Nefrotoxicidad, falla renal o CMI de Vancomicina >=2 µg/mL): Daptomicina IV en dosis alta o Linezolid IV",
+          "selection_criteria": "Daptomicina 8–10 mg/kg/día IV es de elección en bacteriemia SARM/endocarditis derecha con nefropatía; Linezolid IV como alternativa si resistencia/intolerancia a daptomicina.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESC_ENDOCARDITIS_2023",
+              "recommendation_class": "Class I",
+              "evidence_level": "B",
+              "section_or_note": "Daptomicina en dosis alta (8–10 mg/kg/d) como alternativa bactericida preferida a vancomicina en endocarditis estafilocócica de CIED."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Daptomicina IV (dosis alta endocarditis CIED)",
+              "inn_en": "daptomycin",
+              "drug_class": "Lipopéptido cíclico bactericida anti-SARM",
+              "rxcui": "39541",
+              "atc": [
+                "J01XX09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "8–10 mg/kg IV cada 24 h",
+                "route": "iv",
+                "frequency_label": "Cada 24 h IV",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 42,
+                  "label": "14–42 días según compromiso endocárdico y extracción"
+                },
+                "adjustments": {
+                  "renal": "Si ClCr <30 mL/min o hemodiálisis: administrar cada 48 h.",
+                  "hepatic": "Sin ajuste en hepatopatía leve-moderada.",
+                  "elderly_frail": "Monitorear CPK semanal y suspender estatinas temporalmente si CPK se eleva.",
+                  "pregnancy_lactation": "Usar si beneficio supera riesgo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "CPK sérica semanal",
+                  "Síntomas musculares y eosinofilia pulmonar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 700.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cied_endocarditis_daptomycin",
+                  "indication_criticality": 96,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Linezolid IV (alternativa de rescate grampositivos resistentes)",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona anti-SARM / ERV",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV cada 12 h",
+                "route": "iv",
+                "frequency_label": "Cada 12 h IV",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 28,
+                  "label": "Solo si intolerancia/resistencia a vancomicina y daptomicina"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en hepatopatía grave.",
+                  "elderly_frail": "Vigilar trombocitopenia semanal (>14 días) e interacciones serotoninérgicas.",
+                  "pregnancy_lactation": "Evitar salvo necesidad crítica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas y hemograma semanal",
+                  "Interacciones con ISRS/IRSN"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cied_infection_salvage_gram_pos",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.07
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CIED_NEPHROTOXIC_NSAID_AVOID",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "EVITAR AINEs en infección de CIED bajo vancomicina IV: potencian lesión renal aguda y elevan riesgo de sangrado/hematoma tras extracción del dispositivo.",
+      "guideline_ref": "ESC_ENDOCARDITIS_2023"
+    },
+    {
+      "id": "DXGR_CIED_AV_BLOCK_QT_CAUTION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD",
+        "C08DA",
+        "C08DB"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN",
+        "BRADYCARDIC_AV_BLOCK",
+        "NON_DHP_CCB"
+      ],
+      "message": "PRECAUCIÓN EN DISFUNCIÓN DE CIED: amiodarona y bloqueantes AV pueden elevar el umbral de desfibrilación/captura y agravar bradicardia si existe falla de captura; fármacos QT_KNOWN precipitan tormenta de CDI.",
+      "guideline_ref": "ESC_VA_SCD_2022"
+    },
+    {
+      "id": "DXGR_CIED_ANTICOAG_EXTRACTION_MONITOR",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "VKA_WARFARIN"
+      ],
+      "message": "PRECAUCIÓN PERI-EXTRACCIÓN DE CIED: interrumpir DOAC/AVK de forma planificada antes de la extracción transvenosa de electrodos por riesgo de hemotórax/taponamiento y hematoma de bolsillo (principal factor de reinfección).",
+      "guideline_ref": "ESC_ENDOCARDITIS_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_ENDOCARDITIS_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ACC_AHA_HRS_BRADYCARDIA_2018"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESC_VA_SCD_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "38546408",
+      "note": "Özkartal et al. EHJ 2024 Cardiac implantable electronic devices and bloodstream infections"
+    },
+    {
+      "type": "PMID",
+      "id": "39161154",
+      "note": "Ngan et al. PACE 2024 S-ICD decision-making and CIED infection risk"
+    },
+    {
+      "type": "PMID",
+      "id": "37138445",
+      "note": "Fowler et al. CID 2023 Duke-ISCVID Criteria"
+    },
+    {
+      "type": "ICD11",
+      "id": "BE11"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_cardiology_author",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ],
+    "clinical_payload_sha256": "dd6d22b17c675399"
+  }
+}

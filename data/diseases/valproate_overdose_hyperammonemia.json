@@ -1,0 +1,983 @@
+{
+  "id": "valproate_overdose_hyperammonemia",
+  "name_es": "Intoxicación por Ácido Valproico / Encefalopatía Hiperamonémica",
+  "name_en": "Valproic Acid Overdose and Hyperammonemic Encephalopathy",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE60",
+      "title_es": "Efectos nocivos de sustancias, principalmente de uso medicinal (Ácido valproico)",
+      "title_en": "Harmful effects of drugs, medicaments or biological substances (Valproic acid)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1500915600"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T42.6X1A",
+        "T42.6X2A",
+        "E72.20"
+      ],
+      "snomed_ct": [
+        "291075007"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D014635"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Sobredosis de ácido valproico",
+      "Intoxicación por divalproato sódico",
+      "Encefalopatía hiperamonémica inducida por valproato",
+      "Toxicidad aguda por valproato"
+    ],
+    "synonyms_en": [
+      "Valproic acid overdose",
+      "Valproate-induced hyperammonemic encephalopathy",
+      "Divalproex toxicity"
+    ],
+    "specialties": [
+      "Toxicología Clínica",
+      "Emergentología",
+      "Terapia Intensiva",
+      "Neurología"
+    ],
+    "organ_systems": [
+      "Neurológico",
+      "Metabólico",
+      "Hepático"
+    ],
+    "etiology_category": "toxic_iatrogenic",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Intoxicación grave (>200 mg/kg en ingesta aguda) o encefalopatía hiperamonémica incluso a dosis terapéuticas caracterizada por depresión progresiva del SNC, coma, edema cerebral, acidosis metabólica con anión gap elevado, hipernatremia, hipocalcemia, trombocitopenia y shock hemodinámico. La hiperamonemia ocurre frecuentemente con transaminasas NORMALES por inhibición de carbamoil-fosfato sintetasa 1 (CPS-1) y depleción de carnitina. El manejo crítico integra vía aérea precoz, carbón activado (si ingesta temprana), L-carnitina IV, hemodiálisis intermitente según recomendaciones EXTRIP 2015 (>1300 mg/L o >900 mg/L con coma/shock/edema cerebral) y rescate farmacológico con meropenem IV cuando la diálisis se retrasa.",
+    "fisiopatologia_esencial": "La saturación de la unión a proteínas plasmáticas (~90% en rango terapéutico) dispara exponencialmente la fracción libre neurotóxica en sobredosis. El metabolito propionil-CoA y el 4-en-valproato inhiben la beta-oxidación mitocondrial y la enzima CPS-1 del ciclo de la urea, agotando los depósitos de carnitina y elevando el amonio plasmático con síntesis astrocitaria de glutamina y edema cerebral osmótico.",
+    "epidemiologia_clave": "Una de las intoxicaciones por anticonvulsivantes más frecuentes en servicios de urgencias y psiquiatría; las presentaciones de liberación prolongada (divalproato ER) muestran picos séricos diferidos hasta 18–24 horas post-ingesta.",
+    "factores_de_riesgo": [
+      "Ingesta aguda >200 mg/kg (>400 mg/kg conlleva alto riesgo de coma, edema cerebral y shock)",
+      "Formulaciones de liberación prolongada (absorción errática con picos tardíos >12–24 h)",
+      "Desnutrición, trastornos ocultos del ciclo de la urea, politerapia con topiramato/fenobarbital/fenitoína o hipoalbuminemia (aumenta fracción libre)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "icu",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "TRAMPA CLÁSICA: La encefalopatía hiperamonémica por valproato cursa con AST/ALT completamente NORMALES en >50% de los casos — medir SIEMPRE amonio venoso en frío ante cualquier somnolencia o confusión en paciente que toma valproato.",
+      "Criterios EXTRIP 2015 para hemodiálisis intermitente STAT: valproemia >1300 mg/L (independiente de síntomas), o >900 mg/L con coma/depresión respiratoria, o shock/edema cerebral/pH <7.10.",
+      "En sobredosis de formulaciones de liberación extendida, un nivel único temprano normal NO descarta toxicidad: repetir valproemia cada 4–6 horas hasta confirmar descenso sostenido en dos mediciones consecutivas.",
+      "El meropenem IV aprovecha terapéuticamente la inhibición de la acilpéptido hidrolasa para reducir la valproemia 60–90% en <24–48 h cuando no se dispone de hemodiálisis inmediata (vigilar riesgo de crisis en epilépticos de base)."
+    ],
+    "trampas_diagnosticas": [
+      "Dar de alta con una valproemia inicial baja a las 2–4 horas tras sobredosis de divalproato de liberación prolongada (puede formar bezoar y repuntar a >800 mg/L a las 12–18 horas).",
+      "Confundir la hiperamonemia con encefalopatía hepática cirrótica o atribuir la confusión a estado postictal y subir aún más la dosis de valproato.",
+      "Retrasar L-carnitina IV esperando confirmación de falla hepática cuando el amonio ya supera 100 µmol/L."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acetaminophen_overdose",
+        "icd11_code": "NE60",
+        "name_es": "Intoxicación aguda por paracetamol / falla hepática fulminante",
+        "distinguishing_clue": "Cursa con elevación masiva de AST/ALT >1000 U/L e INR prolongado; siempre dosar paracetamol en toda sobreingesta intencional."
+      },
+      {
+        "disease_id": "opioid_overdose_acute",
+        "icd11_code": "NE60",
+        "name_es": "Sobredosis aguda de opioides o benzodiacepinas",
+        "distinguishing_clue": "Miosis puntiforme y bradipnea reversible con naloxona sin hiperamonemia ni hipernatremia/acidosis láctica marcada."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "vpa_toxic_ingestion_or_chronic_exposure",
+      "name": "Exposición confirmada o sospechada a sobredosis de ácido valproico (>200 mg/kg) o terapia crónica con deterioro agudo",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "291075007",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "vpa_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "sobredosis de acido valproico",
+        "intoxicacion por valproato",
+        "tomo divalproato en exceso",
+        "encefalopatia por valproato"
+      ],
+      "clinical_pearl": "Precisar si la formulación es de liberación inmediata o prolongada (ER), pues los picos tardíos ocurren hasta 24 h después."
+    },
+    {
+      "id": "vpa_cns_depression_coma_encephalopathy",
+      "name": "Letargia progresiva, confusión aguda, asterixis, estupor o coma (GCS <15 — sospecha de edema cerebral)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_acute_confusion",
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "vpa_neuro_encephalopathy",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "coma por valproato",
+        "somnolencia progresiva con valproato",
+        "asterixis e hiperamonemia"
+      ],
+      "clinical_pearl": "La presencia de coma o deterioro neurológico progresivo con valproemia >900 mg/L constituye indicación directa EXTRIP de hemodiálisis."
+    },
+    {
+      "id": "vpa_respiratory_depression_hypoxemia",
+      "name": "Depresión respiratoria, hipoventilación o hipoxemia (SpO2 <92%)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypoxemia",
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "vpa_airway_resp",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Exige intubación endotraqueal temprana para proteger vía aérea y evitar hipercapnia que agrava el edema cerebral."
+    },
+    {
+      "id": "vpa_hypotension_shock",
+      "name": "Hipotensión arterial (PAS <90 mmHg) o shock distributivo/cardiogénico",
+      "kind": "vital_sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "45007003",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.72,
+        "high": 0.9
+      },
+      "independence_group": "vpa_hemodynamics",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "El shock refractario en intoxicación por valproato es indicación EXTRIP de hemodiálisis intermitente emergente."
+    },
+    {
+      "id": "vpa_gi_distress_pancreatitis_symptoms",
+      "name": "Náuseas, vómitos repetidos o dolor abdominal epigástrico (descartar pancreatitis tóxica)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting",
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002013",
+      "snomed_ct": "422587007",
+      "lr_pos": {
+        "low": 1.4,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "vpa_gi_pancreatitis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "El ácido valproico puede inducir pancreatitis necrohemorrágica aguda independiente del nivel sérico."
+    },
+    {
+      "id": "vpa_myoclonus_seizures_paradoxical",
+      "name": "Mioclonías o crisis convulsivas paradójicas por encefalopatía hiperamonémica/edema cerebral",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_seizure_convulsion",
+      "hpo_id": "HP:0001250",
+      "snomed_ct": "91175000",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.75,
+        "high": 0.92
+      },
+      "independence_group": "vpa_neuro_encephalopathy",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Jamás administrar dosis adicionales de valproato ante crisis en este contexto: tratar con benzodiacepinas IV, L-carnitina y descartar edema cerebral."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.015,
+    "treat_threshold": 0.6,
+    "is_time_critical_empiric": true,
+    "rationale": "La L-carnitina IV y el soporte de vía aérea se inician empíricamente ante sospecha clínica con encefalopatía/hiperamonemia mientras se confirman niveles seriados para decidir hemodiálisis EXTRIP."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "icu": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.008,
+      "high": 0.025
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 90.0,
+      "icu": 94.0,
+      "ward": 84.0
+    },
+    "fn_catastrophic_k": 82.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "emergency": 2.2,
+      "icu": 2.8,
+      "ward": 1.6
+    },
+    "acute_instability_delay_rate_per_hour": 7.5,
+    "acute_instability_red_flag_ids": [
+      "vpa_cns_depression_coma_encephalopathy",
+      "vpa_respiratory_depression_hypoxemia",
+      "vpa_hypotension_shock"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 2.8,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.1
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "vpa_stat_ammonia_level_airway_extrip",
+      "name": "Dosaje STAT de Valproemia seriada + Amonio venoso en frío + Gasometría/Lactato + Evaluación de vía aérea y activación de Hemodiálisis EXTRIP si >900–1300 mg/L",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "vpa_toxic_ingestion_or_chronic_exposure",
+        "vpa_cns_depression_coma_encephalopathy",
+        "vpa_hypotension_shock"
+      ],
+      "reason_es": "EXTRIP 2015: niveles >900 mg/L con coma/shock o >1300 mg/L exigen hemodiálisis intermitente inmediata y L-carnitina IV para prevenir edema cerebral herniario.",
+      "turnaround_hours": 0.4,
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "vpa_serum_level_mg_l",
+      "name": "Valproemia sérica cuantitativa seriada (mg/L — Umbrales EXTRIP 2015)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantificar gravedad toxicológica y definir indicación de hemodiálisis intermitente (EXTRIP 2015: >1300 mg/L o >900 mg/L con coma/shock/edema cerebral). Repetir cada 4–6 h en formulaciones ER.",
+      "expected_findings": "<100 mg/L rango terapéutico; 100–449 mg/L toxicidad leve-moderada; 450–849 mg/L toxicidad grave; >=850 mg/L toxicidad crítica / umbral EXTRIP.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 45.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.14
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "mg/L",
+      "default_positive_stratum": "vpa_ge_850_extrip_critical",
+      "default_negative_stratum": "vpa_lt_100_therapeutic",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "vpa_lt_100_therapeutic",
+          "label": "<100 mg/L (Rango terapéutico — NO descarta hiperamonemia idiosincrásica ni pico tardío ER)",
+          "numeric_min": 0.0,
+          "numeric_max": 100.0,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.15
+          },
+          "p_given_disease": 0.07,
+          "p_given_no_disease": 0.88
+        },
+        {
+          "stratum_id": "vpa_100_to_449_moderate",
+          "label": "100–449 mg/L (Toxicidad leve a moderada — monitorizar sensorio, amonio y tendencia)",
+          "numeric_min": 100.0,
+          "numeric_max": 450.0,
+          "sslr": {
+            "low": 1.8,
+            "high": 4.2
+          },
+          "p_given_disease": 0.25,
+          "p_given_no_disease": 0.09
+        },
+        {
+          "stratum_id": "vpa_450_to_849_severe",
+          "label": "450–849 mg/L (Toxicidad severa — alto riesgo de coma, acidosis y L-carnitina IV)",
+          "numeric_min": 450.0,
+          "numeric_max": 850.0,
+          "sslr": {
+            "low": 12.0,
+            "high": 28.0
+          },
+          "p_given_disease": 0.36,
+          "p_given_no_disease": 0.02
+        },
+        {
+          "stratum_id": "vpa_ge_850_extrip_critical",
+          "label": ">=850 mg/L (Toxicidad crítica — evaluar Hemodiálisis Intermitente EXTRIP / Meropenem rescate)",
+          "numeric_min": 850.0,
+          "numeric_max": 4000.0,
+          "sslr": {
+            "low": 22.0,
+            "high": 60.0
+          },
+          "p_given_disease": 0.32,
+          "p_given_no_disease": 0.01
+        }
+      ],
+      "loinc_code": "4086-5",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "EXTRIP_VALPROATE_2015",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "vpa_serum_level",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EXTRIP_VALPROATE_2015"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Valproemia",
+          "unit": " mg/L",
+          "prefix_re": "valproemia\\s+(?:de\\s+)?|acido\\s+valproico\\s+(?:serico\\s+)?(?:de\\s+)?",
+          "min": 10,
+          "max": 3500
+        }
+      ]
+    },
+    {
+      "id": "vpa_serum_ammonia_umol_l",
+      "name": "Amonio plasmático venoso en hielo (µmol/L — Diagnóstico de Encefalopatía Hiperamonémica)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificar encefalopatía hiperamonémica (incluso con valproemia terapéutica y hepatograma normal) e indicar L-carnitina IV inmediata.",
+      "expected_findings": "<50 µmol/L normal; 50–100 µmol/L elevación moderada; >100 µmol/L hiperamonemia severa con alto riesgo de edema cerebral.",
+      "lr_pos": {
+        "low": 5.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.38
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "ammonia_gt_100_severe",
+      "default_negative_stratum": "ammonia_normal",
+      "strata": [
+        {
+          "stratum_id": "ammonia_normal",
+          "label": "Normal (<50 µmol/L)",
+          "sslr": {
+            "low": 0.15,
+            "high": 0.38
+          },
+          "p_given_disease": 0.2,
+          "p_given_no_disease": 0.84
+        },
+        {
+          "stratum_id": "ammonia_50_to_100",
+          "label": "Hiperamonemia moderada (50–100 µmol/L)",
+          "sslr": {
+            "low": 1.6,
+            "high": 3.8
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.12
+        },
+        {
+          "stratum_id": "ammonia_gt_100_severe",
+          "label": "Hiperamonemia severa (>100 µmol/L — riesgo de edema cerebral -> L-carnitina IV STAT)",
+          "sslr": {
+            "low": 8.0,
+            "high": 20.0
+          },
+          "p_given_disease": 0.5,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "1845-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "vpa_ammonia_axis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EXTRIP_VALPROATE_2015"
+      ]
+    },
+    {
+      "id": "vpa_vbg_lactate_anion_gap_electrolytes",
+      "name": "Gasometría venosa/arterial, lactato, anión gap, Na+, K+, Ca2+ ionizado y osmolaridad",
+      "category": "laboratory",
+      "role": "severity_staging",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "hypothesis_purpose": "Detectar acidosis metabólica con anión gap alto, acidosis láctica mitocondrial, hipernatremia por sal sódica e hipocalcemia.",
+      "expected_findings": "pH <7.30, lactato elevado, hipernatremia >145 mEq/L e hipocalcemia.",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.25,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "vpa_metabolic_acidosis",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EXTRIP_VALPROATE_2015"
+      ],
+      "feeds_pascal_rx_labs": [
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "vpa_cbc_liver_lipase_platelets",
+      "name": "Hemograma (plaquetas), hepatograma, albúmina, lipasa y despistaje de coingestas (paracetamol/salicilatos)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": "test_shared_cbc_wbc_platelets",
+      "hypothesis_purpose": "Evaluar trombocitopenia tóxica, hipoalbuminemia (aumenta valproato libre), pancreatitis aguda y coingestas letales.",
+      "expected_findings": "Puede mostrar trombocitopenia diferida (días 2–5), elevación de lipasa o hepatograma normal en encefalopatía hiperamonémica pura.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "independence_group": "vpa_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EXTRIP_VALPROATE_2015"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "albumin_g_dl"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "extrip_2015_valproate_hd_criteria",
+      "name": "Criterios EXTRIP 2015 de Toxicidad Grave y Hemodiálisis en Intoxicación por Ácido Valproico",
+      "source_guideline_ref": "EXTRIP_VALPROATE_2015",
+      "criteria_type": "categorical_rules",
+      "summary": "La hemodiálisis intermitente se recomienda fuertemente si valproemia >1300 mg/L, edema cerebral o shock; y se sugiere si valproemia >900 mg/L, coma/depresión respiratoria que requiere ventilación, pH <7.10 o hiperamonemia sintomática severa.",
+      "items": [
+        {
+          "id": "vpa_crit_level_gt_900",
+          "label": "Valproemia sérica >=850–900 mg/L (o >1300 mg/L indicación absoluta EXTRIP)",
+          "group": "extrip_hd",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "vpa_serum_level_mg_l",
+              "values": [
+                "vpa_ge_850_extrip_critical"
+              ]
+            }
+          }
+        },
+        {
+          "id": "vpa_crit_coma_shock_cerebral_edema",
+          "label": "Coma / depresión respiratoria / edema cerebral o shock hemodinámico",
+          "group": "extrip_hd",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "vpa_cns_depression_coma_encephalopathy",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "vpa_hypotension_shock",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vpa_crit_hyperammonemia_severe",
+          "label": "Hiperamonemia severa (>100 µmol/L) con encefalopatía",
+          "group": "extrip_hd",
+          "required": false,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "vpa_serum_ammonia_umol_l",
+              "values": [
+                "ammonia_gt_100_severe"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "EXTRIP_HD_URGENT",
+          "label": "Toxicidad Grave por Valproato — L-Carnitina IV + Hemodiálisis Intermitente EXTRIP",
+          "required_item_ids": [
+            "vpa_crit_level_gt_900",
+            "vpa_crit_coma_shock_cerebral_edema"
+          ],
+          "clinical_action": "Iniciar L-carnitina IV STAT, asegurar vía aérea y activar hemodiálisis intermitente urgente (continuar hasta valproemia <100 mg/L y mejoría clínica)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Depresión neurológica progresiva hacia coma profundo, edema cerebral difuso con herniación transtentorial, acidosis láctica refractaria, depresión medular, pancreatitis y paro cardiorrespiratorio.",
+    "expected_course_treated": "Con L-carnitina IV, descontaminación temprana y hemodiálisis intermitente (EXTRIP) cuando está indicada, la valproemia cae rápidamente por debajo de 100 mg/L en 4–8 horas con recuperación neurológica progresiva en 24–72 horas.",
+    "response_milestones": [
+      {
+        "timeframe": "4–8 horas",
+        "expected_markers": "Descenso sostenido de valproemia en dos controles consecutivos (idealmente <100 mg/L post-HD), caída de amonio y normalización de pH/lactato.",
+        "action_if_no_response": "Descartar absorción continua por formulación ER/bezoar gástrico, repetir sesión de hemodiálisis intermitente o considerar meropenem IV como coadyuvante depurador."
+      },
+      {
+        "timeframe": "24–72 horas",
+        "expected_markers": "Recuperación del sensorio sin focalidad ni hipertensión intracraneal, estabilidad hemodinámica y vigilancia de nadir plaquetario tardío (días 3–5).",
+        "action_if_no_response": "Solicitar TC de encéfalo urgente para descartar edema cerebral difuso/herniación y reevaluar amonio, lipasa y hepatograma."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Sobredosis aguda moderada (200–400 mg/kg; valproemia 100–450 mg/L)",
+      "Sobredosis masiva con coma, acidosis láctica y criterio EXTRIP (>850–1300 mg/L)",
+      "Encefalopatía hiperamonémica crónica o subaguda con hepatograma normal"
+    ],
+    "complications": [
+      {
+        "name": "Edema cerebral difuso e hipertensión intracraneal (puede aparecer tardíamente a las 12–72 h)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Coma persistente o empeoramiento del GCS pese a descenso de valproemia, anisocoria o amonio >150 µmol/L."
+      },
+      {
+        "name": "Mielosupresión tardía (trombocitopenia/leucopenia) y pancreatitis aguda",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Caída de plaquetas a los 3–5 días post-sobredosis o dolor abdominal con lipasa elevada."
+      }
+    ],
+    "prognosis": "Favorable (>95% sobrevida) cuando se asegura la vía aérea y se aplica hemodiálisis EXTRIP y L-carnitina precozmente; la mortalidad se concentra en coma tardío con edema cerebral o shock.",
+    "escalation_or_hospitalization_criteria": [
+      "Todo paciente con ingesta >200 mg/kg, valproemia >450 mg/L, amonio >100 µmol/L, depresión del sensorio o formulación ER -> ingreso monitorizado/UCI",
+      "Cumplimiento de criterios EXTRIP 2015 (>1300 mg/L, >900 mg/L + coma/shock/pH <7.10) -> Nefrología urgente para hemodiálisis intermitente"
+    ],
+    "follow_up_and_monitoring": "Valproemia cada 4–6 h hasta dos valores consecutivos en descenso, amonio cada 6–8 h, hemograma/plaquetas por 3–5 días y valoración psiquiátrica/neurológica antes de definir nuevo antiepiléptico."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "vpa_overdose_acute_icu_protocol",
+      "scenario_label": "Intoxicación Aguda por Ácido Valproico / Hiperamonemia (EXTRIP 2015 + L-Carnitina + Rescate Carbapenémico)",
+      "care_settings": [
+        "emergency",
+        "icu",
+        "ward"
+      ],
+      "patient_population": "Adultos con sobredosis grave de ácido valproico o encefalopatía hiperamonémica",
+      "default_horizon_days": 3,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "vpa_1L_lcarnitine_supportive_hd",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea STAT: L-Carnitina IV + Soporte UCI / Carbón Activado (<2 h) + Hemodiálisis Intermitente EXTRIP",
+          "selection_criteria": "Indicado en toda intoxicación con hiperamonemia (>80–100 µmol/L), encefalopatía, hepatotoxicidad o sobredosis >400 mg/kg; activar hemodiálisis intermitente según umbrales EXTRIP 2015.",
+          "non_pharmacological_measures": [
+            "Suspender inmediatamente toda administración de ácido valproico/divalproato",
+            "Carbón activado 50 g VO/SNG si consulta <=2 h (o considerar irrigación intestinal en ingesta masiva de tabletas de liberación prolongada con vía aérea protegida)",
+            "Hemodiálisis intermitente (preferida sobre TRRC por mayor depuración de fracción libre) si valproemia >1300 mg/L o >900 mg/L con coma/shock/edema cerebral (EXTRIP 2015)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "EXTRIP_VALPROATE_2015",
+              "recommendation_class": "Strong (1D)",
+              "evidence_level": "Grade B",
+              "section_or_note": "Hemodiálisis intermitente recomendada en valproemia >1300 mg/L, edema cerebral o shock; sugerida si >900 mg/L, coma/depresión respiratoria o pH <7.10."
+            },
+            {
+              "guideline_id": "CTRC_CHARCOAL_2026",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Grade C",
+              "section_or_note": "Carbón activado temprano en ingesta oral reciente con vía aérea intacta o protegida."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "L-Carnitina (Levocarnitina) IV",
+              "inn_en": "levocarnitine",
+              "drug_class": "Cofactor metabólico mitocondrial (restaura beta-oxidación y ciclo de la urea)",
+              "rxcui": "2040",
+              "atc": [
+                "A16AA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "100 mg/kg IV (máximo 6 g) en 30 minutos",
+                "maintenance_dose": "50 mg/kg IV (máximo 3 g) cada 8 horas hasta normalizar amonio y recuperación clínica",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 4,
+                  "label": "Hasta normalización de amonio y mejoría neurológica"
+                },
+                "adjustments": {
+                  "renal": "Sin contraindicación en sobredosis aguda; reponer dosis tras sesión de hemodiálisis.",
+                  "hepatic": "Indicada especialmente en hepatotoxicidad/hiperamonemia.",
+                  "elderly_frail": "Seguro y bien tolerado.",
+                  "pregnancy_lactation": "Seguro; priorizar prevención de hipoxia y edema cerebral materno."
+                },
+                "tdm_target": "Amonio plasmático <50 µmol/L y resolución de encefalopatía",
+                "monitoring_parameters": [
+                  "Amonio venoso cada 6–8 h",
+                  "Valproemia cada 4–6 h",
+                  "Estado neurológico/GCS"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 12000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "valproate_hyperammonemia_lcarnitine_rescue",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            },
+            {
+              "drug_name_es": "Cristaloides Balanceados IV (Ringer Lactato / Plasma-Lyte)",
+              "inn_en": "balanced_crystalloid",
+              "drug_class": "Solución cristaloide isotónica de reanimación",
+              "rxcui": "35629",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": "500–1000 mL IV en bolo si hipotensión/hipovolemia",
+                "maintenance_dose": "Titulado a PAM >=65 mmHg evitando sobrecarga hídrica si hay edema cerebral",
+                "route": "iv",
+                "frequency_label": "Infusión IV guiada por metas hemodinámicas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Durante estabilización aguda"
+                },
+                "adjustments": {
+                  "renal": "Titular según diuresis y balance.",
+                  "hepatic": "Vigilar natremia.",
+                  "elderly_frail": "Bolos fraccionados 250–500 mL.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "PAM >=65 mmHg y aclaramiento de lactato",
+                "monitoring_parameters": [
+                  "PAM",
+                  "Na+ sérico (vigilar hipernatremia)",
+                  "Lactato y diuresis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "valproate_overdose_hemodynamic_support",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.05
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "vpa_2L_meropenem_pharmacologic_clearance_rescue",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Rescate Depurador Farmacológico: Meropenem IV (cuando HD no disponible de inmediato o rebote ER)",
+          "selection_criteria": "Opción de rescate toxicológico documentada (Muñoz-Pichuante 2020) que aprovecha deliberadamente la inhibición carbapenémica de la acilpéptido hidrolasa para reducir la valproemia 60–90% en <24–48 h cuando no hay acceso inmediato a hemodiálisis o ante rebote persistente; vigilar riesgo de crisis en epilépticos crónicos.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "EXTRIP_VALPROATE_2015",
+              "recommendation_class": "Conditional Adjunct",
+              "evidence_level": "Grade C",
+              "section_or_note": "No reemplaza la hemodiálisis intermitente en shock/coma extremo, pero acelera drásticamente el aclaramiento de valproato cuando la HD se demora."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (Rescate toxicológico acelerador del aclaramiento)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico (inhibe acilpéptido hidrolasa reduciendo valproemia)",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg IV en 30 minutos",
+                "maintenance_dose": "1000 mg IV cada 8 horas por 24–48 horas (máx 3–6 dosis) guiado por valproemia",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV (curso breve toxicológico)",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Curso breve 24–48 h hasta descenso seguro de valproemia"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo si TFG <50 mL/min (1 g c/12 h si TFG 26–50; 500 mg c/12 h si TFG 10–25).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar según TFG estimada.",
+                  "pregnancy_lactation": "Evaluar riesgo/beneficio en UCI."
+                },
+                "tdm_target": "Descenso rápido de valproemia <100 mg/L sin precipitar estatus epiléptico en pacientes con epilepsia basal",
+                "monitoring_parameters": [
+                  "Valproemia cada 4–6 h",
+                  "TFG",
+                  "Vigilancia de crisis epilépticas (cubrir con levetiracetam si epilepsia previa)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "valproate_overdose_carbapenem_clearance_rescue",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: aquí la interacción carbapenémico-valproato se emplea deliberadamente para depuración toxicológica tras suspender el valproato."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_VPA_CONTRAINDICATED_CONTINUE_VALPROATE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "CONTRAINDICACIÓN ABSOLUTA: suspender inmediatamente toda dosis de ácido valproico/divalproato ante sobredosis o encefalopatía hiperamonémica; rotar a levetiracetam si requiere cobertura anticonvulsivante.",
+      "guideline_ref": "EXTRIP_VALPROATE_2015"
+    },
+    {
+      "id": "DXGR_VPA_AVOID_CNS_DEPRESSANTS_UNPROTECTED",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "quetiapine",
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N05CD",
+        "N02A"
+      ],
+      "trigger_rx_tags": [
+        "CNS_RESP_DEPRESSANT",
+        "SEDATIVE_FRID",
+        "OPIOID"
+      ],
+      "message": "Evitar sedantes, opioides o benzodiacepinas no esenciales fuera de vía aérea protegida: potencian la depresión respiratoria y enmascaran la progresión a edema cerebral hiperamonémico.",
+      "guideline_ref": "EXTRIP_VALPROATE_2015"
+    },
+    {
+      "id": "DXGR_VPA_CAUTION_HEPATOTOXIC_DRUGS",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "acetaminophen",
+        "rifampin"
+      ],
+      "trigger_atc_prefixes": [
+        "N02BE01",
+        "J04A"
+      ],
+      "trigger_rx_tags": [
+        "HEPATOTOXIC_MONITOR",
+        "ANALGESIC_NON_NSAID"
+      ],
+      "message": "Precaución por toxicidad mitocondrial y hepática aditiva: vigilar transaminasas, INR y descartar coingesta de paracetamol.",
+      "guideline_ref": "EXTRIP_VALPROATE_2015"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "EXTRIP_VALPROATE_2015"
+    },
+    {
+      "type": "PMID",
+      "id": "25950372",
+      "note": "Ghannoum M et al., Clin Toxicol 2015 (EXTRIP Workgroup Valproic Acid Recommendations)"
+    },
+    {
+      "type": "PMID",
+      "id": "32609645",
+      "note": "Muñoz-Pichuante D et al., Drug Metab Pers Ther 2020 (Meropenem rescue in valproate overdose)"
+    },
+    {
+      "type": "PMID",
+      "id": "12475192",
+      "note": "Sztajnkrycer MD, J Toxicol Clin Toxicol 2002 (Valproic acid toxicity and L-carnitine)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE60"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_toxicologia_trauma",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "5e4bce2bf5098173"
+  }
+}

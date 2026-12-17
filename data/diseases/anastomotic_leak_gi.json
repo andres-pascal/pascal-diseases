@@ -1,0 +1,956 @@
+{
+  "id": "anastomotic_leak_gi",
+  "name_es": "Fuga Anastomótica Gastrointestinal",
+  "name_en": "Gastrointestinal Anastomotic Leak / Dehiscence",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-16",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE81.Y",
+      "title_es": "Otra complicación especificada de un procedimiento (fuga o dehiscencia anastomótica gastrointestinal)",
+      "title_en": "Other specified complications of procedures (gastrointestinal anastomotic leak)",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas",
+      "foundation_uri": "http://id.who.int/icd/entity/1445075049"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K91.89",
+        "T81.31XA"
+      ],
+      "snomed_ct": [
+        "236077008"
+      ],
+      "mondo": [
+        "MONDO:0005171"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D059032"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Dehiscencia de anastomosis intestinal",
+      "Fístula anastomótica postoperatoria",
+      "Fuga anastomótica colorrectal / esofágica / pancreatoduodenal"
+    ],
+    "synonyms_en": [
+      "Gastrointestinal anastomotic leak",
+      "Anastomotic dehiscence",
+      "Postoperative GI leak"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Cirugía Digestiva",
+      "Medicina Intensiva",
+      "Emergentología",
+      "Gastroenterología Intervencionista"
+    ],
+    "organ_systems": [
+      "Digestivo",
+      "Peritoneal"
+    ],
+    "etiology_category": "iatrogenic_surgical",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Complicación postoperatoria más temida tras cirugía esofágica, gástrica, bariátrica, pancreatobiliar o colorrectal (incidencia 3–15%, pico entre los días postoperatorios 3 y 10; mortalidad 10–30%). Perla clínica fundamental: la TAQUICARDIA SINUSAL PERSISTENTE (>100–110 lpm), fiebre/febrícula, fibrilación auricular de novo, taquipnea sutil o 'falta de progreso' postoperatorio (íleo persistente) suelen anteceder por 24–48 horas a la peritonitis franca! La trayectoria de PCR en los días postoperatorios 3–5 orienta el riesgo (>150–180 mg/L exige estudio inmediato), mientras que la TC abdominal con contraste IV + contraste hidrosoluble oral/rectal confirma extravasación o colección perianastomótica. El tratamiento escalonado combina reanimación + antibiótico IV de amplio espectro nosocomial con terapia endoscópica de vacío (EVT)/stents o drenaje percutáneo en fugas contenidas (Drefs 2022) y relaparotomía urgente con lavado y derivación (Hartmann/ileostomía) ante peritonitis difusa o shock séptico.",
+    "fisiopatologia_esencial": "La isquemia local en los bordes suturados, tensión mecánica anastomótica, desnutrición o alteraciones de la microbiota entérica (Zheng 2023) provocan dehiscencia parcial o total de la línea de sutura con extravasación de contenido gastrointestinal (ácido/bilis/enzimas pancreáticas/heces) hacia el mediastino o cavidad peritoneal, disparando peritonitis química y sepsis polimicrobiana nosocomial.",
+    "epidemiologia_clave": "Ocurre en ~3–8% de anastomosis colónicas, hasta 10–15% en resecciones rectales bajas y esofaguectomías y ~10–20% de fístulas pancreáticas/biliares tras duodenopancreatectomía; cada 24 h de retraso en reintervención o drenaje eleva marcadamente la mortalidad (Drefs 2022; ISGPS 2017).",
+    "factores_de_riesgo": [
+      "Anastomosis de alto riesgo (recto bajo <6 cm del margen anal, esofagogástrica/esofagoyeyunal, pancreatoyeyunal, cirugía de urgencia o contaminación fecal)",
+      "Factores del huésped: desnutrición/hipoalbuminemia (<3.0 g/dL), tabaquismo, radioterapia previa, uso de corticoides o AINEs postoperatorios",
+      "Hipotensión intraoperatoria, transfusión masiva o uso prolongado de vasopresores en el perioperatorio"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "NUNCA subestime una taquicardia sinusal inexplicada (>105–110 lpm) o una FA nueva en el día 4–6 post-colectomía o post-bypass gástrico: es fuga anastomótica hasta demostrar lo contrario con TC contrastada!",
+      "Una PCR en día postoperatorio 4–5 inferior a 100–120 mg/L tiene alto valor predictivo negativo; una PCR >180 mg/L o en ascenso vertical obliga a realizar TC abdominal con contraste IV e hidrosoluble luminal sin esperar peritonitis.",
+      "En fugas digestivas altas (esófago/estómago) o rectales contenidas sin peritonitis difusa, la terapia endoscópica de vacío (EVT) o prótesis cubiertas junto a drenaje percutáneo alcanzan tasas de cierre >75–85% evitando reoperaciones catastróficas (Drefs 2022)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en un drenaje abdominal 'limpio' o en una TC sin contraste hidrosoluble luminal: un drenaje mal posicionado o tapado jamás excluye una fuga anastomótica activa.",
+      "Atribuir la taquicardia, disnea y febrícula del día 5 postoperatorio a 'atelectasia basal' o 'dolor postoperatorio' retrasando la TC.",
+      "Prescribir AINEs (ketorolaco, diclofenaco, ibuprofeno) en el postoperatorio digestivo: inhiben la cicatrización de colágeno anastomótico y enmascaran la fiebre."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pulmonary_embolism",
+        "icd11_code": "BB00",
+        "name_es": "Tromboembolismo pulmonar postoperatorio",
+        "distinguishing_clue": "Causa taquicardia/hipoxemia en el mismo período postoperatorio; evaluar Angio-TC toracoabdominal combinada si hay disnea."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Infección del sitio quirúrgico superficial / neumonía postoperatoria",
+        "distinguishing_clue": "No explican colecciones perianastomóticas ni extravasación en TC abdominal."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "leak_recent_gi_anastomosis_pod_3_10",
+      "name": "Postoperatorio reciente (días 2–14) de cirugía con anastomosis esofágica, gástrica, pancreatobiliar o colorrectal",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031273",
+      "snomed_ct": "387713003",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.08
+      },
+      "independence_group": "leak_surgical_substrate",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "narrative_phrases_es": [
+        "postoperatorio de colectomia dia 5",
+        "postoperatorio de cirugia digestiva",
+        "fuga anastomotica"
+      ],
+      "clinical_pearl": "La ventana clásica de dehiscencia isquémica es del día postoperatorio 3 al 10 (aunque las fugas tardías pueden aparecer hasta el día 30)."
+    },
+    {
+      "id": "leak_persistent_tachycardia_failure_to_progress",
+      "name": "Taquicardia sinusal persistente (>100–110 lpm), FA de novo o 'falta de progreso' postoperatorio (íleo/intolerancia oral)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_tachycardia",
+      "hpo_id": "HP:0001649",
+      "snomed_ct": "3424008",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "independence_group": "leak_early_autonomic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Signo centinela más precoz (especialmente en cirugía bariátrica y colorrectal): precede en 24–48 h a la hipotensión y la peritonitis."
+    },
+    {
+      "id": "leak_fever_or_purulent_feculent_drain_output",
+      "name": "Fiebre (>=38.0 °C) o débito purulento, bilioso, turbio o fecaloideo por drenaje abdominal",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_fever",
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "independence_group": "leak_drain_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "El débito entérico/bilioso o amilasa >3x en drenaje es altamente específico de fuga anastomótica."
+    },
+    {
+      "id": "leak_peritoneal_rebound_guarding_pain",
+      "name": "Dolor abdominal intenso en aumento con defensa muscular o irritación peritoneal (Blumberg+)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_peritoneal_rebound_guarding",
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002586",
+      "snomed_ct": "48661000",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "leak_peritonitis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Ausente en fugas retroperitoneales, pélvicas bajas o en ancianos/obesos: su ausencia NO descarta la dehiscencia."
+    },
+    {
+      "id": "leak_septic_shock_oliguria_confusion",
+      "name": "Shock séptico postoperatorio (PAS <90 mmHg, oliguria, confusión o lactato elevado)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "canonical_concept_id": "concept_hypotension",
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "76571007",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "leak_peritonitis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Fuga Grado C: obliga a reanimación inmediata, antibióticos nosocomiales y reintervención quirúrgica emergente."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "El retraso en el drenaje o reintervención de una fuga anastomótica multiplica la mortalidad: TC contrastada STAT y antibiótico amplio precoz."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "emergency": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "ward": 94.0,
+      "emergency": 94.0,
+      "icu": 96.0
+    },
+    "fn_catastrophic_k": 84.0,
+    "fp_catastrophic_k": 24.0,
+    "delay_rate_per_hour_by_setting": {
+      "ward": 2.4,
+      "emergency": 2.6,
+      "icu": 3.0
+    },
+    "acute_instability_delay_rate_per_hour": 10.5,
+    "acute_instability_red_flag_ids": [
+      "leak_persistent_tachycardia_failure_to_progress",
+      "leak_fever_or_purulent_feculent_drain_output",
+      "leak_peritoneal_rebound_guarding_pain",
+      "leak_septic_shock_oliguria_confusion"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 4.8,
+    "default_tx_harm_full_clu": 5.0,
+    "default_tx_harm_emp_clu": 2.0,
+    "gamma_stop": 0.07
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "leak_stat_ct_abx_surgical_consult",
+      "name": "Protocolo STAT Fuga Anastomótica (SSC 2021 / Drefs 2022): NPO + Resucitación + Hemocultivos + Meropenem o Piperacilina-Tazobactam IV + TC abdominal con contraste IV e hidrosoluble oral/rectal + Evaluación inmediata por Cirugía",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "leak_persistent_tachycardia_failure_to_progress",
+        "leak_fever_or_purulent_feculent_drain_output",
+        "leak_peritoneal_rebound_guarding_pain",
+        "leak_septic_shock_oliguria_confusion"
+      ],
+      "reason_es": "Detener la progresión a peritonitis fecaloidea/mediastinitis letal mediante antibióticos nosocomiales tempranos y definición anatómica para drenaje, EVT o relaparotomía.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l",
+        "albumin_g_dl",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ct_abdomen_iv_and_water_soluble_contrast_leak",
+      "name": "TC de abdomen/pelvis (o tórax en esófago) con contraste IV + contraste hidrosoluble oral/rectal (Estándar Confirmatorio)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identifica extravasación de contraste hidrosoluble fuera del lumen, colección perianastomótica con burbujas de gas o neumoperitoneo creciente, guiando la elección entre drenaje/EVT y relaparotomía.",
+      "expected_findings": "Fuga de contraste hidrosoluble extraluminal, colección perianastomótica con nivel hidroaéreo o líquido libre difuso con neumoperitoneo.",
+      "lr_pos": {
+        "low": 16.0,
+        "high": 50.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "postop_crp_pod3_5_trajectory"
+      ],
+      "loinc_code": "30746-2",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Drefs_ViscMed_GILeaks_2022",
+      "turnaround_hours": 0.6,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "leak_ct_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SSC_SEPSIS_2021",
+        "ISGPS_PANCREATIC_LEAK_2017"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min"
+      ],
+      "narrative_qualitative_rules": [
+        {
+          "value": "positive",
+          "label_es": "TC con contraste hidrosoluble: Fuga anastomótica / colección perianastomótica confirmada",
+          "phrases": [
+            "extravasacion de contraste en anastomosis",
+            "coleccion perianastomotica con gas en tc",
+            "fuga anastomotica confirmada en tc"
+          ]
+        },
+        {
+          "value": "negative",
+          "label_es": "TC con contraste hidrosoluble: Anastomosis íntegra sin colecciones",
+          "phrases": [
+            "tc descarta fuga anastomotica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postop_crp_pod3_5_trajectory",
+      "name": "Proteína C Reactiva (PCR) sérica en días postoperatorios 3–5 (mg/L — marcador centinela de dehiscencia)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "En el postoperatorio normal la PCR desciende a partir del día 3; un valor >=180 mg/L o un repunte en días 3–5 obliga a descartar fuga anastomótica con TC inmediata.",
+      "expected_findings": "PCR >=150–180 mg/L en DPO 3–5 o ascenso persistente >50 mg/L en 24 h.",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.25
+      },
+      "result_mode": "continuous_cutoffs",
+      "canonical_concept_id": "test_shared_crp_procalcitonin",
+      "unit": "mg/L",
+      "strata": [
+        {
+          "stratum_id": "lt_100",
+          "label": "<100 mg/L en DPO 3–5 (Alto VPN para fuga mayor)",
+          "numeric_min": 0.0,
+          "numeric_max": 100.0,
+          "sslr": {
+            "low": 0.07,
+            "high": 0.25
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.62
+        },
+        {
+          "stratum_id": "100_to_179",
+          "label": "100–179 mg/L (Zona gris — repetir PCR en 24 h y evaluar clínica/TC)",
+          "numeric_min": 100.0,
+          "numeric_max": 180.0,
+          "sslr": {
+            "low": 0.75,
+            "high": 1.5
+          },
+          "p_given_disease": 0.3,
+          "p_given_no_disease": 0.28
+        },
+        {
+          "stratum_id": "ge_180",
+          "label": ">=180 mg/L en DPO 3–5 (Alerta crítica — realizar TC con contraste hidrosoluble STAT)",
+          "numeric_min": 180.0,
+          "numeric_max": 600.0,
+          "sslr": {
+            "low": 3.8,
+            "high": 10.0
+          },
+          "p_given_disease": 0.62,
+          "p_given_no_disease": 0.1
+        }
+      ],
+      "loinc_code": "1988-5",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "leak_inflammatory_marker",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SSC_SEPSIS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "PCR",
+          "unit": " mg/L",
+          "prefix_re": "(?:pcr|proteina\\s+c\\s+reactiva)",
+          "min": 1,
+          "max": 600
+        }
+      ]
+    },
+    {
+      "id": "leak_serum_lactate_and_cbc",
+      "name": "Lactato sérico, hemograma y albúmina (estratificación de sepsis postoperatoria)",
+      "category": "laboratory",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Identifica hipoperfusión oculta (lactato >2 mmol/L), leucocitosis/leucopenia séptica e hipoalbuminemia marcadora de riesgo nutricional.",
+      "expected_findings": "Lactato elevado, leucocitosis con desviación izquierda o trombocitopenia en sepsis grave.",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_serum_lactate",
+      "loinc_code": "2524-7",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "SSC_SEPSIS_2021",
+      "turnaround_hours": 0.3,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "leak_sepsis_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SSC_SEPSIS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "albumin_g_dl"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "gi_anastomotic_leak_severity_abc",
+      "name": "Clasificación Clínica de Gravedad de Fuga Anastomótica GI (Grados A / B / C — ISGPS / Consenso Quirúrgico)",
+      "source_guideline_ref": "ISGPS_PANCREATIC_LEAK_2017",
+      "criteria_type": "additive_score",
+      "summary": "Define la intervención requerida: Grado A (radiológica sin cambio terapéutico), Grado B (requiere antibióticos + drenaje percutáneo o terapia endoscópica EVT/stent sin relaparotomía), Grado C (requiere relaparotomía emergente).",
+      "items": [
+        {
+          "id": "leak_g_img",
+          "label": "Defecto anastomótico o colección perianastomótica documentada en TC/endoscopia (+1)",
+          "group": "leak_abc",
+          "points": 1
+        },
+        {
+          "id": "leak_g_interv",
+          "label": "Requerimiento de antibióticos IV, drenaje percutáneo o terapia endoscópica EVT/stent (+1)",
+          "group": "leak_abc",
+          "points": 1
+        },
+        {
+          "id": "leak_g_relap",
+          "label": "Peritonitis difusa, shock séptico o dehiscencia >50% que exige relaparotomía urgente (+2)",
+          "group": "leak_abc",
+          "points": 2
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "LEAK_GRADE_C_RELAPAROTOMY",
+          "label": "Fuga Grado C (>=3–4 pts): Relaparotomía urgente + lavado + derivación (Hartmann/ileostomía)",
+          "min_score": 3,
+          "max_score": 4,
+          "clinical_action": "Antibiótico nosocomial IV inmediato y reintervención quirúrgica sin demora."
+        },
+        {
+          "classification": "LEAK_GRADE_B_DRAIN_EVT",
+          "label": "Fuga Grado B (2 pts): Antibióticos IV + Drenaje percutáneo o Terapia Endoscópica (EVT/Stent)",
+          "min_score": 2,
+          "max_score": 2,
+          "clinical_action": "Drenaje percutáneo guiado por TC o terapia endoscópica de vacío (Drefs 2022) + soporte nutricional."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Evolución hacia peritonitis purulenta/fecaloidea o mediastinitis necrótica, shock séptico refractario y fallo multiorgánico con mortalidad >50–70%.",
+    "expected_course_treated": "El manejo oportuno mediante drenaje percutáneo/EVT en fugas Grado B o relaparotomía temprana con derivación en Grado C permite sobrevida del 75–90%, con cierre endoscópico en 2–4 semanas en fugas altas/rectales seleccionadas (Drefs 2022).",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas tras drenaje / EVT / relaparotomía",
+        "expected_markers": "Resolución de la taquicardia, caída de PCR y lactato, descenso de fiebre y reducción de requerimientos vasopresores.",
+        "action_if_no_response": "Falla de drenaje percutáneo o persistencia de sepsis a las 24–48 h -> escalar a relaparotomía quirúrgica y revisar cobertura antimicrobiana/antifúngica."
+      },
+      {
+        "timeframe": "2–6 semanas",
+        "expected_markers": "Cierre de cavidad/fístula documentado por endoscopia o estudio contrastado, recuperación nutricional (nutrición enteral distal o NPT) y retiro gradual de drenajes.",
+        "action_if_no_response": "Fístula enterocutánea crónica o estenosis anastomótica -> manejo por equipo de falla intestinal y cirugía reconstructiva diferida (>=3–6 meses)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Fuga contenida localizada (Grado B — manejable con antibióticos + drenaje percutáneo o terapia endoscópica EVT/stent)",
+      "Fuga libre con peritonitis difusa o mediastinitis (Grado C — relaparotomía/reintervención emergente)",
+      "Fístula pancreática o biliar postoperatoria de alto gasto"
+    ],
+    "complications": [
+      {
+        "name": "Peritonitis fecaloidea / mediastinitis y shock séptico refractario",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Taquicardia extrema, hipotensión vasopresor-dependiente, acidosis láctica y abdomen en tabla."
+      },
+      {
+        "name": "Fístula enterocutánea persistente, desnutrición severa y peor sobrevida oncológica",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Débito intestinal crónico >500 mL/día, hipoalbuminemia y sepsis recurrente por catéter."
+      }
+    ],
+    "prognosis": "La detección precoz (antes del shock séptico) es el principal predictor de supervivencia y preservación de la continuidad digestiva.",
+    "escalation_or_hospitalization_criteria": [
+      "Toda fuga anastomótica sospechada o confirmada requiere hospitalización quirúrgica inmediata (UCI si shock o fuga esofágica/mediastinitis)",
+      "Peritonitis difusa, isquemia del conducto o falla de manejo conservador -> relaparotomía inmediata"
+    ],
+    "follow_up_and_monitoring": "Cultivos de líquido peritoneal/colecciones para desescalar antimicrobianos, soporte nutricional temprano (sonda nasoyeyunal distal o NPT) y control endoscópico/contrastado antes de reiniciar vía oral."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "anastomotic_leak_sepsis_intervention_2022",
+      "scenario_label": "Fuga Anastomótica GI — Antimicrobianos Nosocomiales Amplios + Intervención Escalonada (SSC 2021 / Drefs 2022)",
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos con fuga anastomótica gastrointestinal postoperatoria Grado B o C",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "leak_1L_meropenem_plus_vanco_or_echino",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (Peritonitis Nosocomial / UCI / Fuga Grado C): Meropenem IV + Vancomicina IV (± Equinocandina en fuga digestiva alta/shock)",
+          "selection_criteria": "Cobertura postoperatoria nosocomial obligatoria frente a bacilos Gram negativos resistentes/BLEE, Pseudomonas, anaerobios y Enterococcus/SARM; añadir equinocandina si fuga esofágica/gástrica/pancreática en UCI (SSC 2021).",
+          "non_pharmacological_measures": [
+            "NPO, descompresión nasogástrica y resucitación hidroelectrolítica guiada",
+            "Drenaje percutáneo o terapia endoscópica de vacío EVT/stent en fugas Grado B contenidas (Drefs 2022)",
+            "Relaparotomía urgente con lavado peritoneal y derivación/desmantelamiento anastomótico en fugas Grado C con peritonitis difusa"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SSC_SEPSIS_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Antimicrobianos IV nosocomiales inmediatos en sepsis intraabdominal postoperatoria combinados con drenaje o cirugía urgente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (peritonitis nosocomial postoperatoria)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico y anti-anaerobio",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV en 30 min",
+                "maintenance_dose": "1 g IV cada 8 h en infusión extendida de 3 h",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "4–7 días tras drenaje o reparación quirúrgica efectiva (desescalar por cultivos)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <50 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar a TFG.",
+                  "pregnancy_lactation": "Seguro en emergencia quirúrgica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Cultivos intraoperatorios/drenaje",
+                  "TFG diaria",
+                  "Descartar valproato concomitante"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "postop_gi_anastomotic_leak_peritonitis",
+                  "indication_criticality": 97,
+                  "relapse_daily_hazard": 0.14
+                }
+              }
+            },
+            {
+              "drug_name_es": "Vancomicina IV (cobertura SARM / Enterococcus faecium postoperatorio)",
+              "inn_en": "vancomycin",
+              "drug_class": "Glucopéptido IV",
+              "rxcui": "11124",
+              "atc": [
+                "J01XA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "25–30 mg/kg IV en 2 h",
+                "maintenance_dose": "15–20 mg/kg IV cada 8–12 h guiado por AUC/MIC 400–600",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 h IV",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "Suspender a las 48–72 h si cultivos negativos para SARM/Enterococcus resistente"
+                },
+                "adjustments": {
+                  "renal": "Ajuste estricto por TDM y TFG.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar nefrotoxicidad.",
+                  "pregnancy_lactation": "Adecuada si sepsis grave."
+                },
+                "tdm_target": "AUC/MIC 400–600 mg·h/L",
+                "monitoring_parameters": [
+                  "AUC/MIC o valle",
+                  "Creatinina diaria"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "anastomotic_leak_gram_pos_coverage",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "leak_2L_cipro_metro_fentanyl",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea (Alergia Grave a Betalactámicos + Analgesia sin AINEs): Ciprofloxacino IV + Metronidazol IV + Fentanilo IV",
+          "selection_criteria": "Alternativa parenteral en anafilaxia comprobada a betalactámicos (ajustando siempre al mapa microbiológico local) junto a analgesia opioide libre de AINEs.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SSC_SEPSIS_2021",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Low",
+              "section_or_note": "Esquema alternativo no betalactámico cubriendo bacilos Gram negativos y anaerobios entéricos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ciprofloxacino IV",
+              "inn_en": "ciprofloxacin",
+              "drug_class": "Fluoroquinolona antipseudomónica",
+              "rxcui": "2551",
+              "atc": [
+                "J01MA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "400 mg IV cada 8–12 horas (+ Metronidazol IV)",
+                "route": "iv",
+                "frequency_label": "Cada 8–12 h IV",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días tras drenaje efectivo"
+                },
+                "adjustments": {
+                  "renal": "Ajustar si TFG <30 mL/min.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar QTc y delirio postoperatorio.",
+                  "pregnancy_lactation": "Evitar salvo ausencia de alternativas."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc",
+                  "TFG",
+                  "Cultivos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ciprofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 800.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "anastomotic_leak_betalactam_allergy",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.1
+                }
+              }
+            },
+            {
+              "drug_name_es": "Metronidazol IV",
+              "inn_en": "metronidazole",
+              "drug_class": "Nitroimidazol anti-anaerobios",
+              "rxcui": "6922",
+              "atc": [
+                "J01XD01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg IV cada 8 horas",
+                "route": "iv",
+                "frequency_label": "Cada 8 h IV",
+                "dosing_interval_days": 0.33,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días junto a ciprofloxacino"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Reducir 50% en cirrosis grave.",
+                  "elderly_frail": "Vigilar neurotoxicidad.",
+                  "pregnancy_lactation": "Evitar en 1.er trimestre."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hepatograma"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1500.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "anastomotic_leak_anaerobes",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.07
+                }
+              }
+            },
+            {
+              "drug_name_es": "Fentanilo IV (analgesia postoperatoria segura libre de AINEs)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide sintético IV",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "25–50 µg IV",
+                "maintenance_dose": "25–50 µg IV según dolor (ahorrando AINEs contraindicados)",
+                "route": "iv",
+                "frequency_label": "Titulado IV",
+                "dosing_interval_days": 0.08,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Fase perioperatoria aguda"
+                },
+                "adjustments": {
+                  "renal": "Seguro en IRA.",
+                  "hepatic": "Titular en cirrosis.",
+                  "elderly_frail": "Dosis inicial reducida.",
+                  "pregnancy_lactation": "Titular."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "EVA",
+                  "FR y sensorio"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.3,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "anastomotic_leak_pain_control",
+                  "indication_criticality": 78,
+                  "relapse_daily_hazard": 0.04
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_LEAK_NSAID_ANASTOMOTIC_DEHISCENCE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "BLEED_GI",
+        "NEPHROTOXIC"
+      ],
+      "message": "CONTRAINDICADO en Fuga Anastomótica GI: los AINEs inhiben la síntesis de colágeno y angiogénesis anastomótica (incrementan la dehiscencia), enmascaran la fiebre y precipitan IRA en sepsis postoperatoria.",
+      "guideline_ref": "SSC_SEPSIS_2021"
+    },
+    {
+      "id": "DXGR_LEAK_MEROPENEM_VALPROATE",
+      "severity": "CONTRAINDICATED",
+      "requires_proposed_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "CONTRAINDICACIÓN PK MAYOR: meropenem desploma los niveles séricos de ácido valproico >60–80% causando crisis convulsivas en el postoperatorio.",
+      "guideline_ref": "SSC_SEPSIS_2021"
+    },
+    {
+      "id": "DXGR_LEAK_SYSTEMIC_STEROID_HEALING",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "SYSTEMIC_CORTICOSTEROID",
+        "CORTICOSTEROID"
+      ],
+      "message": "PRECAUCIÓN QUIRÚRGICA: los corticoides sistémicos deterioran la cicatrización anastomótica y enmascaran signos peritoneales (reservar hidrocortisona exclusivamente si shock séptico refractario a vasopresores).",
+      "guideline_ref": "SSC_SEPSIS_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SSC_SEPSIS_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ISGPS_PANCREATIC_LEAK_2017"
+    },
+    {
+      "type": "PMID",
+      "id": "37970585",
+      "note": "Drefs M et al. Visc Med 2022 Endoscopic Treatment Options for Gastrointestinal Leaks"
+    },
+    {
+      "type": "PMID",
+      "id": "27692778",
+      "note": "Besselink MG et al. Surgery 2017 ISGPS consensus classification of postoperative leaks"
+    },
+    {
+      "type": "PMID",
+      "id": "36926517",
+      "note": "Zheng Z et al. Front Cell Infect Microbiol 2023 Gut microbiota in GI surgery recovery"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE81.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-17",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_gastro_cirugia",
+        "status": "verified",
+        "date": "2026-12-16"
+      }
+    ],
+    "clinical_payload_sha256": "ccb4be94ccba12ac"
+  }
+}

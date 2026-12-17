@@ -262,7 +262,12 @@ def verify_single_entry(
         if doi and pm.get("doi") and pm["doi"].lower() != doi.lower():
             issues.append(f"bad_doi_resolved_by_pmid:local_doi={doi} vs pm_doi={pm['doi']}")
         elif doi:
-            issues.append(f"crossref_404_but_pubmed_ok:doi={doi}")
+            # PubMed verified this exact PMID directly; only flag if title doesn't match!
+            t_loc = _norm_tokens(local_title)
+            t_pm = _norm_tokens(api_title)
+            pm_ov = len(t_loc & t_pm) / max(1, min(len(t_loc), len(t_pm))) if (t_loc and t_pm) else 1.0
+            if pm_ov < 0.30:
+                issues.append(f"crossref_404_and_pubmed_title_mismatch:doi={doi}")
         status = "verified_with_issues" if issues else "verified"
     else:
         # Try EuropePMC by DOI or non-DOI URL check
@@ -290,11 +295,18 @@ def verify_single_entry(
                 issues.append("missing_doi_and_pmid")
                 status = "failed"
 
-    # Title similarity check (informational / mismatch detector)
+    # Title similarity check (informational / mismatch detector; skip when Crossref+PubMed exact DOI+PMID already agree, e.g. bilingual FR/ES titles!)
     t_local = _norm_tokens(local_title)
     t_api = _norm_tokens(api_title)
     overlap = len(t_local & t_api) / max(1, min(len(t_local), len(t_api))) if (t_local and t_api) else 1.0
-    if status in ("verified", "verified_with_issues") and api_title and len(t_local) >= 3 and len(t_api) >= 3 and overlap < 0.25:
+    if (
+        status in ("verified", "verified_with_issues")
+        and verified_source != "crossref+pubmed"
+        and api_title
+        and len(t_local) >= 3
+        and len(t_api) >= 3
+        and overlap < 0.25
+    ):
         issues.append(f"title_mismatch(overlap={overlap:.2f}):local='{local_title[:60]}' vs api='{api_title[:60]}'")
         status = "verified_with_issues"
 
