@@ -44,6 +44,10 @@ export interface LibraryIndexItem {
   readonly synonyms_es: readonly string[];
   readonly care_settings: readonly CareSettingDx[];
   readonly summary_es: string;
+  readonly vector_maturity?: string;
+  readonly signs_count?: number;
+  readonly tests_count?: number;
+  readonly guideline_badges?: readonly string[];
 }
 
 export interface NosologyCoverageSummary {
@@ -134,6 +138,11 @@ export function stripDiseaseForEngineCore(d: DiseaseEntry): DiseaseEntry {
     const copy: Record<string, unknown> = { ...f };
     delete copy.clinical_pearl;
     delete copy.source_ref;
+    delete copy.frequency;
+    delete copy.phase;
+    if (copy.evidence_origin !== "expert_calibrated") delete copy.evidence_origin;
+    delete copy.hpo_id;
+    delete copy.snomed_ct;
     return copy;
   });
 
@@ -144,6 +153,10 @@ export function stripDiseaseForEngineCore(d: DiseaseEntry): DiseaseEntry {
     delete copy.limitations_and_pitfalls;
     delete copy.source_ref;
     delete copy.guideline_refs;
+    delete copy.sensitivity;
+    delete copy.specificity;
+    if (copy.evidence_origin !== "expert_calibrated") delete copy.evidence_origin;
+    delete copy.loinc_code;
     return copy;
   });
 
@@ -166,13 +179,10 @@ export function stripDiseaseForEngineCore(d: DiseaseEntry): DiseaseEntry {
       regimen_drugs: (ln.regimen_drugs ?? []).map((dr) => ({
         drug_name_es: dr.drug_name_es,
         inn_en: dr.inn_en,
-        rxcui: dr.rxcui,
         atc: dr.atc,
-        role_in_regimen: dr.role_in_regimen,
         pascal_concomitant_link: {
           link_status: dr.pascal_concomitant_link.link_status,
           pascal_rx_drug_id: dr.pascal_concomitant_link.pascal_rx_drug_id,
-          medication_order_template: dr.pascal_concomitant_link.medication_order_template,
         },
       })),
     })),
@@ -181,23 +191,15 @@ export function stripDiseaseForEngineCore(d: DiseaseEntry): DiseaseEntry {
   const out: Record<string, unknown> = {
     id: d.id,
     name_es: d.name_es,
-    name_en: d.name_en,
     declared_maturity_tier: d.declared_maturity_tier,
     diagnostic_paradigm: d.diagnostic_paradigm,
-    last_reviewed_at: d.last_reviewed_at,
     taxonomy: {
       icd11: {
         code: tax.icd11.code,
-        title_es: tax.icd11.title_es,
         chapter_code: tax.icd11.chapter_code,
-        chapter_name_es: tax.icd11.chapter_name_es,
       },
-      synonyms_es: tax.synonyms_es,
-      specialties: tax.specialties,
-      organ_systems: tax.organ_systems,
       etiology_category: tax.etiology_category,
       temporal_pattern: tax.temporal_pattern,
-      is_rare_disease: tax.is_rare_disease,
     },
     clinical_overview: {
       contextos_atencion: d.clinical_overview?.contextos_atencion ?? [],
@@ -216,6 +218,7 @@ export function stripDiseaseForEngineCore(d: DiseaseEntry): DiseaseEntry {
     drug_disease_guardrails: d.drug_disease_guardrails ?? [],
   };
 
+  if (d.eligibility) out.eligibility = d.eligibility;
   if (d.prior_spectrum_overrides) out.prior_spectrum_overrides = d.prior_spectrum_overrides;
   if (d.onset_tempo_overrides) out.onset_tempo_overrides = d.onset_tempo_overrides;
   if (d.definitional_gate) out.definitional_gate = d.definitional_gate;
@@ -269,6 +272,8 @@ export interface ShardedCubeStore {
   hasFullDisease(diseaseId: string): boolean;
   loadChapter(chapterCode: string): Promise<ChapterShardPayloadV3 | null>;
   getFullDisease(diseaseId: string): Promise<DiseaseEntry | null>;
+  getGuidelinesMap(): Record<string, unknown>;
+  getCitationsMap(): Record<string, unknown>;
   searchLibraryIndex(query?: string, chapterCode?: string): LibraryIndexItem[];
 }
 
@@ -292,13 +297,21 @@ export function createShardedCubeStore(opts: ShardedCubeStoreOptions): ShardedCu
   const baseUrl = (opts.shardBaseUrl ?? "./data/shards").replace(/\/+$/, "");
 
   const fullDiseaseCache = new Map<string, DiseaseEntry>();
+  const guidelinesMap: Record<string, unknown> = {
+    ...(fallbackFullCube?.guidelines_registry?.guidelines ?? {}),
+    ...(engineCore.guidelines_registry?.guidelines ?? {}),
+  };
+  const citationsMap: Record<string, unknown> = {
+    ...(fallbackFullCube?.citations_registry?.citations ?? {}),
+    ...(engineCore.citations_registry?.citations ?? {}),
+  };
   const loadedChapters = new Set<string>();
   const inflightChapters = new Map<string, Promise<ChapterShardPayloadV3 | null>>();
 
   const defaultFetcher = async (url: string): Promise<ChapterShardPayloadV3 | null> => {
     if (typeof fetch !== "function") return null;
     try {
-      const resp = await fetch(url, { cache: "no-cache" });
+      const resp = await fetch(url, { cache: "default" });
       if (!resp.ok) return null;
       return (await resp.json()) as ChapterShardPayloadV3;
     } catch {
@@ -328,6 +341,22 @@ export function createShardedCubeStore(opts: ShardedCubeStoreOptions): ShardedCu
           summary_es: (d.clinical_overview?.resumen_clinico ?? "").slice(0, 220),
         }));
 
+  // Pre-normalize Library search haystacks ONCE at store init (zero per-keystroke NFD cost!)
+  const preNormalizedHaystacks = fallbackIndex.map((item) =>
+    normalizeSearchStr(
+      [
+        item.id,
+        item.name_es,
+        item.name_en,
+        item.icd11_code,
+        item.chapter_name_es,
+        ...(item.synonyms_es ?? []),
+        ...(item.specialties ?? []),
+        item.summary_es,
+      ].join(" "),
+    ),
+  );
+
   async function loadChapter(chapterCode: string): Promise<ChapterShardPayloadV3 | null> {
     if (loadedChapters.has(chapterCode)) return null;
     const inflight = inflightChapters.get(chapterCode);
@@ -342,6 +371,12 @@ export function createShardedCubeStore(opts: ShardedCubeStoreOptions): ShardedCu
       if (payload && payload.diseases) {
         for (const [did, entry] of Object.entries(payload.diseases)) {
           fullDiseaseCache.set(did, entry);
+        }
+        if (payload.guidelines_subset) {
+          Object.assign(guidelinesMap, payload.guidelines_subset);
+        }
+        if (payload.citations_subset) {
+          Object.assign(citationsMap, payload.citations_subset);
         }
         loadedChapters.add(chapterCode);
         return payload;
@@ -394,22 +429,14 @@ export function createShardedCubeStore(opts: ShardedCubeStoreOptions): ShardedCu
 
   function searchLibraryIndex(query = "", chapterCode?: string): LibraryIndexItem[] {
     const q = normalizeSearchStr(query).trim();
-    return fallbackIndex.filter((item) => {
-      if (chapterCode && item.chapter_code !== chapterCode) return false;
-      if (!q) return true;
-      const hay = normalizeSearchStr(
-        [
-          item.name_es,
-          item.name_en,
-          item.icd11_code,
-          item.chapter_name_es,
-          ...item.synonyms_es,
-          ...item.specialties,
-          item.summary_es,
-        ].join(" "),
-      );
-      return hay.includes(q);
-    });
+    const out: LibraryIndexItem[] = [];
+    for (let i = 0; i < fallbackIndex.length; i++) {
+      const item = fallbackIndex[i];
+      if (chapterCode && item.chapter_code !== chapterCode) continue;
+      if (q && !preNormalizedHaystacks[i].includes(q)) continue;
+      out.push(item);
+    }
+    return out;
   }
 
   return {
@@ -420,6 +447,8 @@ export function createShardedCubeStore(opts: ShardedCubeStoreOptions): ShardedCu
     hasFullDisease,
     loadChapter,
     getFullDisease,
+    getGuidelinesMap: () => guidelinesMap,
+    getCitationsMap: () => citationsMap,
     searchLibraryIndex,
   };
 }

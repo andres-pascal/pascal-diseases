@@ -486,10 +486,14 @@ const POST_NEGATION_RE = /^\s*(?:es\s+|esta\s+|son\s+)?(?:ausente|ausentes|negat
 const TELEGRAPHIC_NO_POSITIVE_VERB_RE = /^\s*(?:puede|logra|necesita|disfruta|despierta|responde|cede|calma|mejora|se\s+descarta|descarta|excluye|sol[oa])\b/;
 const NUMERIC_VITAL_FOLLOW_RE = /^\s*(?:de\s+)?\d/;
 const AGE_RE = /\b(?:de\s+)?(\d{1,3})\s*(?:anos|a\b|yo\b)/g;
+const AGE_DAYS_RE = /\b(?:(?:neonato|recien\s+nacid[oa]|rn|bebe|lactante|nino|nina)\s+(?:de\s+)?(\d{1,2})\s*(?:dias|horas)|(?:de\s+)?(\d{1,2})\s*(?:dias|horas|d)\s+de\s+(?:vida|edad|nacid[oa]))\b/g;
+const AGE_WEEKS_RE = /\b(?:(?:neonato|recien\s+nacid[oa]|rn|bebe|lactante|nino|nina)\s+(?:de\s+)?(\d{1,2})\s*semanas|(?:de\s+)?(\d{1,2})\s*(?:semanas|sem)\s+de\s+(?:vida|edad))\b/g;
+const AGE_MONTHS_RE = /\b(?:(?:bebe|lactante|nino|nina|infante)\s+(?:de\s+)?(\d{1,2})\s*meses|(?:de\s+)?(\d{1,2})\s*meses\s+de\s+(?:vida|edad))\b/g;
+const NEONATE_CUE_RE = /\b(?:recien\s+nacid[oa]|neonato)\b/g;
 const FEM_RE = /\b(?:mujer|femenin[oa]|paciente\s+femenina|senora|embarazada|gestante)\b/g;
 const MALE_RE = /\b(?:varon|hombre|masculin[oa]|paciente\s+masculino|senor)\b/g;
-const WT_RE = /\b(?:peso\s*(?:de|:)?\s*)?(\d{2,3}(?:[.,]\d)?)\s*kg\b/g;
-const HT_RE = /\b(?:talla\s*(?:de|:)?\s*)?(1\d{2}|2[0-3]\d)\s*cm\b/g;
+const WT_RE = /\b(?:peso\s*(?:de|:)?\s*)?(\d{1,3}(?:[.,]\d)?)\s*kg\b/g;
+const HT_RE = /\b(?:talla\s*(?:de|:)?\s*)?(\d{2,3})\s*cm\b/g;
 const TEMP_RE = /\b(?:temp(?:eratura)?|t[°º]?|fiebre\s+de)\s*(?:de|:|=)?\s*(3[2-9]|4[0-3])(?:[.,](\d))?\s*(?:°?\s*c\b)?/g;
 const SPO2_RE = /\b(?:spo2|sat(?:uracion)?(?:\s*o2)?)\s*(?:de|:|=|en)?\s*(\d{2,3})\s*%?/g;
 const RR_RE = /\b(?:(?:fr|frecuencia\s+respiratoria)\s*(?:de|:|=)?\s*(\d{1,2})\s*(?:rpm)?|(\d{1,2})\s*rpm)\b/g;
@@ -1905,10 +1909,10 @@ const CONCEPT_TO_CC_HINT = {
     concept_elevated_jvp: "cc_edema_congestion",
     concept_fever: "cc_fever_infection",
     concept_fever_refractory: "cc_fever_infection",
-    concept_focal_neuro_weakness: "cc_focal_neuro_headache",
-    concept_facial_droop: "cc_focal_neuro_headache",
-    concept_speech_deficit: "cc_focal_neuro_headache",
-    concept_thunderclap_headache: "cc_focal_neuro_headache",
+    concept_focal_neuro_weakness: "cc_headache_focal_neuro",
+    concept_facial_droop: "cc_headache_focal_neuro",
+    concept_speech_deficit: "cc_headache_focal_neuro",
+    concept_thunderclap_headache: "cc_headache_focal_neuro",
     continuous_gtc_ge_5min: "cc_seizure_altered_mental",
     concept_acute_confusion: "cc_seizure_altered_mental",
     concept_depressed_mood: "cc_mood_suicidal",
@@ -2830,11 +2834,41 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
                 demographics.age_years = age;
                 pushMatch("demographic", "age_years", `Edad: ${age} años`, age, m.index, m.index + m[0].length);
             }
+        } else {
+            AGE_DAYS_RE.lastIndex = 0;
+            AGE_WEEKS_RE.lastIndex = 0;
+            AGE_MONTHS_RE.lastIndex = 0;
+            if ((m = AGE_DAYS_RE.exec(norm)) !== null) {
+                const rawN = Number(m[1] ?? m[2]);
+                const isHours = m[0].includes("horas");
+                const days = isHours ? Math.max(0.5, rawN / 24.0) : rawN;
+                if (days >= 0 && days <= 90) {
+                    demographics.age_days = Math.round(days * 10) / 10;
+                    demographics.age_years = Math.round(days / 365.25 * 1000) / 1000;
+                    pushMatch("demographic", "age_days", isHours ? `Edad: ${rawN} horas` : `Edad: ${rawN} días`, demographics.age_days, m.index, m.index + m[0].length);
+                }
+            } else if ((m = AGE_WEEKS_RE.exec(norm)) !== null) {
+                const wks = Number(m[1] ?? m[2]);
+                if (wks >= 1 && wks <= 52) {
+                    const days = wks * 7;
+                    demographics.age_days = days;
+                    demographics.age_years = Math.round(days / 365.25 * 1000) / 1000;
+                    pushMatch("demographic", "age_days", `Edad: ${wks} semanas`, days, m.index, m.index + m[0].length);
+                }
+            } else if ((m = AGE_MONTHS_RE.exec(norm)) !== null) {
+                const mos = Number(m[1] ?? m[2]);
+                if (mos >= 1 && mos <= 36) {
+                    const days = Math.round(mos * 30.4375);
+                    demographics.age_days = days;
+                    demographics.age_years = Math.round(days / 365.25 * 1000) / 1000;
+                    pushMatch("demographic", "age_days", `Edad: ${mos} meses`, days, m.index, m.index + m[0].length);
+                }
+            }
         }
         WT_RE.lastIndex = 0;
         if ((m = WT_RE.exec(norm)) !== null) {
             const kg = parseLocaleFloat(m[1]);
-            if (kg >= 20 && kg <= 260) {
+            if (kg >= 1.5 && kg <= 260) {
                 demographics.weight_kg = kg;
                 pushMatch("demographic", "weight_kg", `Peso: ${kg} kg`, kg, m.index, m.index + m[0].length);
             }
@@ -2842,10 +2876,18 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
         HT_RE.lastIndex = 0;
         if ((m = HT_RE.exec(norm)) !== null) {
             const cm = Number(m[1]);
-            if (cm >= 100 && cm <= 240) {
+            if (cm >= 35 && cm <= 240) {
                 demographics.height_cm = cm;
                 pushMatch("demographic", "height_cm", `Talla: ${cm} cm`, cm, m.index, m.index + m[0].length);
             }
+        }
+    }
+    if (demographics.age_years === undefined && demographics.age_days === undefined) {
+        NEONATE_CUE_RE.lastIndex = 0;
+        if ((m = NEONATE_CUE_RE.exec(norm)) !== null) {
+            demographics.age_days = 7;
+            demographics.age_years = Math.round(7 / 365.25 * 1000) / 1000;
+            pushMatch("demographic", "age_days", "Edad: Neonato (<28 días)", 7, m.index, m.index + m[0].length);
         }
     }
     FEM_RE.lastIndex = 0;
@@ -3632,7 +3674,7 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
     };
     const qCount = queryTokens.length;
     for(let ti = 0; ti < qCount; ti++){
-        scorePrefixToken(queryTokens[ti], ti, ti === qCount - 1 ? 64 : 24);
+        scorePrefixToken(queryTokens[ti], ti, ti === qCount - 1 ? 256 : 64);
     }
     const lastBit = 1 << qCount - 1;
     let effectiveQueryTokens = queryTokens;

@@ -1,21 +1,25 @@
 /**
- * Pascal Clínico v2.2.0 — Offline-First PWA Service Worker
- * Pre-caches the entire @pascal-dx/core v2.2.0 ESM engine and clinical cube so the app
- * runs 100% offline on Android Chrome, iOS Safari, and Desktop WebViews.
+ * Pascal Clínico v6.2 — Offline-First PWA Service Worker (Compact Core + LRU Chapter Shards)
+ * Pre-caches ONLY the slim @pascal-dx/core runtime + compact engine_core_v3 + manifest_v3 (<2.5 MB)
+ * so iOS Safari (50 MB quota) and Android WebViews stay fast and well within memory bounds at N=1,211+.
+ * Full chapter prose shards (ch01..ch26.json) are cached on-demand with an LRU cap of 8 chapters.
  * Returns structured JSON 503 (never HTML!) when a /data/* or .json request fails offline.
  */
 
-const CACHE_NAME = "pascal-clinico-v6.1.0-218L4";
+const CACHE_NAME = "pascal-clinico-v6.2.0-prescale";
+const SHARD_CACHE_NAME = "pascal-clinico-shards-v6.2.0";
+const MAX_CACHED_CHAPTER_SHARDS = 8;
 
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=6.1.0",
-  "./app.js?v=6.1.0",
+  "./styles.css?v=6.2.0",
+  "./app.js?v=6.2.0",
   "./pascal_mascot.js",
   "./manifest.json",
   "./icons/pascal-icon.svg",
-  "./core/index.js",
+  "./core/runtime.js",
+  "./core/rx_contract_v21.js",
   "./core/constants.js",
   "./core/types.js",
   "./core/sha256.js",
@@ -25,14 +29,10 @@ const PRECACHE_ASSETS = [
   "./core/explorer.js",
   "./core/criteria.js",
   "./core/concomitant_bridge.js",
-  "./core/cube.js",
   "./core/narrative.js",
   "./core/shards.js",
   "./core/engine_core_v3.js",
   "./core/manifest_v3.js",
-  "./core/cube_seed_v2.js",
-  "./data/shards/manifest_v3.json",
-  "./data/shards/engine_core_v3.json",
 ];
 
 self.addEventListener("install", (event) => {
@@ -56,17 +56,80 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== CACHE_NAME && k !== SHARD_CACHE_NAME)
+            .map((k) => caches.delete(k)),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });
+
+async function putShardWithLru(request, response) {
+  const cache = await caches.open(SHARD_CACHE_NAME);
+  await cache.delete(request);
+  await cache.put(request, response);
+  const keys = await cache.keys();
+  if (keys.length > MAX_CACHED_CHAPTER_SHARDS) {
+    const excess = keys.length - MAX_CACHED_CHAPTER_SHARDS;
+    for (let i = 0; i < excess; i += 1) {
+      await cache.delete(keys[i]);
+    }
+  }
+}
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const isChapterShard = /\/data\/shards\/ch[^/]+\.json$/i.test(url.pathname);
   const isDataRequest = url.pathname.includes("/data/") || url.pathname.endsWith(".json");
+  const isVersionedCore = url.pathname.includes("/core/");
+
+  if (isChapterShard) {
+    event.respondWith(
+      caches.open(SHARD_CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) return cached;
+          return fetch(event.request)
+            .then((response) => {
+              if (response && response.status === 200 && response.type === "basic") {
+                putShardWithLru(event.request, response.clone()).catch(() => {});
+              }
+              return response;
+            })
+            .catch(
+              () =>
+                new Response(
+                  JSON.stringify({ offline: true, error: "resource_unavailable_offline", path: url.pathname }),
+                  { status: 503, headers: { "Content-Type": "application/json; charset=utf-8" } },
+                ),
+            );
+        }),
+      ),
+    );
+    return;
+  }
+
+  if (isVersionedCore) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) return cached;
+          return fetch(event.request).then((response) => {
+            if (response && response.status === 200 && response.type === "basic") {
+              cache.put(event.request, response.clone());
+            }
+            return response;
+          });
+        }),
+      ),
+    );
+    return;
+  }
 
   event.respondWith(
     fetch(event.request)

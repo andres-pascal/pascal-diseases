@@ -226,8 +226,8 @@
       "icu": 90.0,
       "ward": 80.0
     },
-    "fn_catastrophic_k": 4.6,
-    "fp_catastrophic_k": 1.7,
+    "fn_catastrophic_k": 73.6,
+    "fp_catastrophic_k": 17.0,
     "delay_rate_per_hour_by_setting": {
       "emergency": 2.0,
       "icu": 2.2,
@@ -250,7 +250,12 @@
       "label": "STAT AIT (AHA/ASA 2021): Glucemia + TC craneal (descartar hemorragia) + ECG (descartar FA) + Doppler/Angio-TC carotídeo <24 h + DAPT 21 días (AAS + Clopidogrel) si ABCD2 ≥4 y sin FA — Previene hasta 80% de los ACV tempranos en las críticas primeras 48 horas.",
       "timing": "Minuto 0–30",
       "trigger_min_posterior": 0.12,
-      "guideline_ref": "AHA_TIA_2021"
+      "guideline_ref": "AHA_TIA_2021",
+      "name": "STAT AIT (AHA/ASA 2021): Glucemia + TC craneal (descartar hemorragia) + ECG (descartar FA) + Doppler/Angio-TC carotídeo <24 h + DAPT 21 días (AAS + Clopidogrel) si ABCD2 ≥4 y sin FA — Previene hasta 80% de los ACV tempranos en las críticas primeras 48 horas.",
+      "category": "life_saving_stat",
+      "reason_es": "Acción prioritaria (Minuto 0–30): STAT AIT (AHA/ASA 2021): Glucemia + TC craneal (descartar hemorragia) + ECG (descartar FA) + Doppler/Angio-TC carotídeo <24 h + DAPT 21 días (AAS + Clopidogrel) si ABCD2 ≥4 y sin FA — Previene hasta 80% de los ACV tempranos en las críticas primeras 48 horas..",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": []
     }
   ],
   "hypothesis_validation_tests": [
@@ -425,12 +430,12 @@
       {
         "timeframe": "Horas 0–24",
         "expected_markers": "TC negativa para hemorragia, inicio de DAPT (AAS + Clopidogrel) + Atorvastatina 80 mg + Doppler/Angio-TC carotídeo + ECG.",
-        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+        "action_if_no_response": "Reevaluar diagnóstico, control etiológico y soporte específico y escalada terapéutica."
       },
       {
         "timeframe": "Día 21 (Fin de DAPT)",
         "expected_markers": "Suspender uno de los antiagregantes para continuar monoterapia indefinida (evita sangrado mayor); cirugía carotídea <14 d si estenosis ≥70%.",
-        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+        "action_if_no_response": "Reevaluar diagnóstico, control etiológico y soporte específico y escalada terapéutica."
       }
     ],
     "stages_or_phenotypes": [
@@ -708,7 +713,7 @@
   "drug_disease_guardrails": [
     {
       "id": "DXGR_TIA_OMEPRAZOLE_CLOPIDOGREL_AND_NSAIDS_CONTRAINDICATED",
-      "severity": "HIGH_RISK",
+      "severity": "AVOID",
       "trigger_drug_ids": [
         "omeprazole",
         "ibuprofen",
@@ -742,7 +747,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "415718a00d00916a",
+    "clinical_payload_sha256": "25b695d4e3cda814",
     "last_verified_at": "2026-12-16",
     "next_review_due": "2027-12-16",
     "reviewers": [

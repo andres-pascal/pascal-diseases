@@ -223,8 +223,8 @@
       "ward": 48.0,
       "emergency": 48.0
     },
-    "fn_catastrophic_k": 1.6,
-    "fp_catastrophic_k": 1.2,
+    "fn_catastrophic_k": 25.6,
+    "fp_catastrophic_k": 12.0,
     "delay_rate_per_hour_by_setting": {
       "outpatient": 0.0,
       "ward": 0.0,
@@ -244,7 +244,12 @@
       "label": "Protocolo SMFM #53 Colestasis Obstétrica: Medir Ácidos Biliares Séricos Totales + Iniciar UDCA 300 mg VO c/8–12 h + Planificar parto a las 36+0 sem si pico ≥100 µmol/L (36–39 sem si <100 µmol/L) — Previene el óbito fetal súbito asociado a hipercolanemia severa ≥100 µmol/L.",
       "timing": "Minuto 0–30",
       "trigger_min_posterior": 0.12,
-      "guideline_ref": "SMFM_ICP_2021"
+      "guideline_ref": "SMFM_ICP_2021",
+      "name": "Protocolo SMFM #53 Colestasis Obstétrica: Medir Ácidos Biliares Séricos Totales + Iniciar UDCA 300 mg VO c/8–12 h + Planificar parto a las 36+0 sem si pico ≥100 µmol/L (36–39 sem si <100 µmol/L) — Previene el óbito fetal súbito asociado a hipercolanemia severa ≥100 µmol/L.",
+      "category": "life_saving_stat",
+      "reason_es": "Acción prioritaria (Minuto 0–30): Protocolo SMFM #53 Colestasis Obstétrica: Medir Ácidos Biliares Séricos Totales + Iniciar UDCA 300 mg VO c/8–12 h + Planificar parto a las 36+0 sem si pico ≥100 µmol/L (36–39 sem si <100 µmol/L) — Previene el óbito fetal súbito asociado a hipercolanemia severa ≥100 µmol/L..",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": []
     }
   ],
   "hypothesis_validation_tests": [
@@ -418,12 +423,12 @@
       {
         "timeframe": "Semanas 1–2 (UDCA)",
         "expected_markers": "Alivio progresivo del prurito materno y descenso de transaminasas; la semana de parto SIEMPRE se guía por el pico máximo de ácidos biliares!",
-        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+        "action_if_no_response": "Reevaluar diagnóstico, control etiológico y soporte específico y escalada terapéutica."
       },
       {
         "timeframe": "Semanas 6–12 Postparto",
         "expected_markers": "Normalización completa de ácidos biliares y ALT/AST (si persisten alterados -> estudiar hepatopatía crónica subyacente como CBP/VHC!).",
-        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+        "action_if_no_response": "Reevaluar diagnóstico, control etiológico y soporte específico y escalada terapéutica."
       }
     ],
     "stages_or_phenotypes": [
@@ -605,7 +610,7 @@
   "drug_disease_guardrails": [
     {
       "id": "DXGR_ICP_ESTROGENS_AND_HEPATOTOXIC_NSAIDS_CONTRAINDICATED",
-      "severity": "HIGH_RISK",
+      "severity": "AVOID",
       "trigger_drug_ids": [
         "ibuprofen",
         "atorvastatin",
@@ -640,7 +645,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "8891a4684a96132a",
+    "clinical_payload_sha256": "1e1e5b9fcfca6e85",
     "last_verified_at": "2026-12-16",
     "next_review_due": "2027-12-16",
     "reviewers": [
@@ -650,5 +655,11 @@
         "date": "2026-12-16"
       }
     ]
+  },
+  "eligibility": {
+    "age_days_min": 3652,
+    "age_days_max": 21915,
+    "sex": "female",
+    "pregnancy": "required"
   }
 }

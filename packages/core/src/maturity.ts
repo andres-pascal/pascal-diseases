@@ -62,10 +62,11 @@ export function auditDiseaseMaturityV2(
       dr.pascal_concomitant_link.link_status === "linked_verified" || inferTagsFromAtc(dr.atc, atcMatrix).size > 0,
   );
   const totalLines = schemes.reduce((acc, sc) => acc + sc.lines.length, 0);
-  const hasRx1 = schemes.length >= 1 && totalLines >= 2 && allDrugs.length >= 1;
+  const hasNonPharmModality = schemes.some((sc) => Boolean((sc as unknown as Record<string, unknown>).non_pharmacologic_modality));
+  const hasRx1 = schemes.length >= 1 && totalLines >= 2 && (allDrugs.length >= 1 || hasNonPharmModality);
   const hasRx2 =
     hasRx1 &&
-    (linkedDrugs.length >= 1 || tier2CoveredDrugs.length >= 1) &&
+    (linkedDrugs.length >= 1 || tier2CoveredDrugs.length >= 1 || hasNonPharmModality) &&
     (disease.drug_disease_guardrails?.length ?? 0) >= 1;
   const rxLevel = hasRx2 ? "Rx2" : hasRx1 ? "Rx1" : "Rx0";
 

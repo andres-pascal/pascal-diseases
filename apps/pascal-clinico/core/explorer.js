@@ -1,6 +1,6 @@
 import { ALLERGY_ATC_PREFIX_MAP, ATC_CLASS_SAFETY_MATRIX, GRADE_EPIST_ETA, PASCAL_RX_DRUG_CATALOG, PASCAL_RX_HARD_GUARDRAILS_EMBEDDED, SKJ_BETA_SEMIOLOGY, VALID_CARE_SETTINGS, inferTagsFromAtc } from "./constants.js";
 import { evaluateDiagnosticCriteria } from "./criteria.js";
-import { evaluateHypothesisV2, runHcclr } from "./diagnosis.js";
+import { evaluateHypothesisV2, resolveTestObservation, runHcclr } from "./diagnosis.js";
 import { computeAuditEnvelope, fmt6 } from "./sha256.js";
 function cmpAscii(a, b) {
     return a < b ? -1 : a > b ? 1 : 0;
@@ -81,6 +81,7 @@ export function buildExplorerConceptCatalog(cube) {
     const sortedDids = Object.keys(diseases).sort(cmpAscii);
     const replacedKeys = new Set();
     const resolvedSharedTargets = [];
+    const resolvedCoarseTargets = [];
     const findingIdToScIndices = new Map();
     const testIdToScIndices = new Map();
     const findingCanonToScIdx = new Map();
@@ -115,6 +116,18 @@ export function buildExplorerConceptCatalog(cube) {
             }
         }
         resolvedSharedTargets.push(targets);
+        const coarseCopy = {};
+        for (const [k, spec] of Object.entries(sc.coarse_evidence_targets ?? {})){
+            coarseCopy[k] = {
+                ...spec,
+                ...spec.subsumed_by_native_findings ? {
+                    subsumed_by_native_findings: [
+                        ...spec.subsumed_by_native_findings
+                    ]
+                } : {}
+            };
+        }
+        resolvedCoarseTargets.push(coarseCopy);
     }
     for (const did of sortedDids){
         const d = diseases[did];
@@ -131,6 +144,42 @@ export function buildExplorerConceptCatalog(cube) {
                 if (scIdx !== undefined) {
                     if (!(did in resolvedSharedTargets[scIdx])) resolvedSharedTargets[scIdx][did] = f.id;
                     replacedKeys.add(`${did}:${f.id}`);
+                }
+            }
+            if (f.coarse_parent_ids && f.coarse_parent_ids.length > 0) {
+                for (const parentCid of f.coarse_parent_ids){
+                    const scIdx = findingCanonToScIdx.get(parentCid);
+                    if (scIdx === undefined) continue;
+                    if (did in resolvedSharedTargets[scIdx]) continue;
+                    const cmap = resolvedCoarseTargets[scIdx];
+                    if (!(did in cmap)) {
+                        const rawLo = Number(f.lr_pos?.low ?? 1.3);
+                        const rawHi = Number(f.lr_pos?.high ?? 1.8);
+                        const lrLo = Math.round(Math.min(1.25, Math.max(1.05, rawLo * 0.65)) * 100) / 100;
+                        const lrHi = Math.round(Math.min(1.8, Math.max(lrLo + 0.15, rawHi * 0.65)) * 100) / 100;
+                        cmap[did] = {
+                            lr_pos: {
+                                low: lrLo,
+                                high: lrHi
+                            },
+                            axis: f.independence_group ?? "semiology",
+                            r_g: 0.55,
+                            evidence_grade: "C",
+                            subsumed_by_native_findings: [
+                                f.id
+                            ]
+                        };
+                    } else {
+                        const prev = cmap[did];
+                        const subs = [
+                            ...prev.subsumed_by_native_findings ?? []
+                        ];
+                        if (!subs.includes(f.id)) subs.push(f.id);
+                        cmap[did] = {
+                            ...prev,
+                            subsumed_by_native_findings: subs
+                        };
+                    }
                 }
             }
         }
@@ -181,7 +230,8 @@ export function buildExplorerConceptCatalog(cube) {
                 }
             }
         }
-        for (const did of Object.keys(sc.coarse_evidence_targets ?? {}).sort(cmpAscii)){
+        const coarseTargets = resolvedCoarseTargets[i];
+        for (const did of Object.keys(coarseTargets).sort(cmpAscii)){
             const d = diseases[did];
             if (d?.pretest_priors_by_setting) {
                 for (const s of Object.keys(d.pretest_priors_by_setting)){
@@ -243,8 +293,8 @@ export function buildExplorerConceptCatalog(cube) {
             care_settings: Array.from(settingsUnion).sort(cmpAscii),
             disease_targets: sortedTargets,
             target_propagation: sortedProp,
-            ...sc.coarse_evidence_targets ? {
-                coarse_evidence_targets: sc.coarse_evidence_targets
+            ...Object.keys(coarseTargets).length > 0 ? {
+                coarse_evidence_targets: coarseTargets
             } : {},
             synonyms_es: [
                 ...synMap[cid] ?? []
@@ -346,6 +396,133 @@ export function buildExplorerConceptCatalog(cube) {
     });
     return catalog;
 }
+function resolveEffectiveAgeDays(demo) {
+    if (!demo) return null;
+    const ageDays = cleanNum(demo.age_days);
+    if (ageDays !== null && ageDays >= 0) return ageDays;
+    const ageYears = cleanNum(demo.age_years);
+    if (ageYears !== null && ageYears >= 0) return ageYears * 365.25;
+    return null;
+}
+function getPediatricVitalCutoffs(effAgeDays) {
+    if (effAgeDays === null || effAgeDays >= 18.0 * 365.25) return null;
+    const ageY = effAgeDays / 365.25;
+    if (effAgeDays < 28.0) {
+        return {
+            hrHigh: 180,
+            hrNormMax: 160,
+            rrHigh: 60,
+            rrNormMax: 50,
+            rrCritHigh: 65,
+            rrCritLow: 25,
+            sbpHypo: 60,
+            sbpNormMin: 65,
+            dbpHypo: 30,
+            mapHypo: 35,
+            siCrit: 2.2,
+            gluHypo: 45
+        };
+    }
+    if (effAgeDays < 365.25) {
+        return {
+            hrHigh: 160,
+            hrNormMax: 150,
+            rrHigh: 50,
+            rrNormMax: 40,
+            rrCritHigh: 55,
+            rrCritLow: 20,
+            sbpHypo: 70,
+            sbpNormMin: 75,
+            dbpHypo: 35,
+            mapHypo: 45,
+            siCrit: 1.9,
+            gluHypo: 60
+        };
+    }
+    if (effAgeDays < 3.0 * 365.25) {
+        return {
+            hrHigh: 150,
+            hrNormMax: 135,
+            rrHigh: 40,
+            rrNormMax: 32,
+            rrCritHigh: 45,
+            rrCritLow: 16,
+            sbpHypo: 70 + 2 * ageY,
+            sbpNormMin: 80,
+            dbpHypo: 40,
+            mapHypo: 50,
+            siCrit: 1.5,
+            gluHypo: 60
+        };
+    }
+    if (effAgeDays < 6.0 * 365.25) {
+        return {
+            hrHigh: 140,
+            hrNormMax: 125,
+            rrHigh: 34,
+            rrNormMax: 28,
+            rrCritHigh: 38,
+            rrCritLow: 14,
+            sbpHypo: 70 + 2 * ageY,
+            sbpNormMin: 85,
+            dbpHypo: 45,
+            mapHypo: 55,
+            siCrit: 1.3,
+            gluHypo: 60
+        };
+    }
+    if (effAgeDays < 12.0 * 365.25) {
+        return {
+            hrHigh: 120,
+            hrNormMax: 110,
+            rrHigh: 30,
+            rrNormMax: 24,
+            rrCritHigh: 32,
+            rrCritLow: 12,
+            sbpHypo: Math.min(90, 70 + 2 * ageY),
+            sbpNormMin: 95,
+            dbpHypo: 50,
+            mapHypo: 60,
+            siCrit: 1.15,
+            gluHypo: 60
+        };
+    }
+    return {
+        hrHigh: 110,
+        hrNormMax: 100,
+        rrHigh: 26,
+        rrNormMax: 20,
+        rrCritHigh: 30,
+        rrCritLow: 10,
+        sbpHypo: 90,
+        sbpNormMin: 100,
+        dbpHypo: 55,
+        mapHypo: 65,
+        siCrit: 1.0,
+        gluHypo: 60
+    };
+}
+export function isDiseaseBiologicallyEligible(disease, demographics, modifiers) {
+    const el = disease.eligibility;
+    if (!el) return true;
+    const effAgeDays = resolveEffectiveAgeDays(demographics);
+    if (effAgeDays !== null) {
+        if (el.age_days_min !== undefined && el.age_days_min !== null && effAgeDays < el.age_days_min) return false;
+        if (el.age_days_max !== undefined && el.age_days_max !== null && effAgeDays > el.age_days_max) return false;
+    }
+    const sex = demographics?.sex;
+    if (el.sex === "female" && sex === "male") return false;
+    if (el.sex === "male" && sex === "female") return false;
+    const pregMod = modifiers?.pregnancy;
+    if (el.pregnancy === "required" || el.pregnancy === "postpartum_or_pregnant") {
+        if (sex === "male") return false;
+        if (effAgeDays !== null && (effAgeDays < 9.0 * 365.25 || effAgeDays > 60.0 * 365.25)) return false;
+        if (pregMod === false) return false;
+    } else if (el.pregnancy === "excluded" && pregMod === true) {
+        return false;
+    }
+    return true;
+}
 export function compileBedsideVitals(bedsideVitals, abcdeFlags, demographics, existingModifiers) {
     const v = bedsideVitals ?? {};
     const ab = abcdeFlags ?? {};
@@ -364,6 +541,8 @@ export function compileBedsideVitals(bedsideVitals, abcdeFlags, demographics, ex
     const avpu = avpuRaw === "A" || avpuRaw === "V" || avpuRaw === "P" || avpuRaw === "U" ? avpuRaw : null;
     const glucose = cleanNum(v.capillary_glucose_mg_dl);
     const ageYears = cleanNum(demo.age_years);
+    const effAgeDays = resolveEffectiveAgeDays(demo);
+    const pals = getPediatricVitalCutoffs(effAgeDays);
     const weightKg = cleanNum(demo.weight_kg);
     const heightCm = cleanNum(demo.height_cm);
     let bmi = null;
@@ -427,7 +606,7 @@ export function compileBedsideVitals(bedsideVitals, abcdeFlags, demographics, ex
     } else {
         qHi += 1;
     }
-    const qsofaInterval = qKnown >= 1 ? {
+    const qsofaInterval = pals === null && qKnown >= 1 ? {
         low: qLo,
         high: qHi
     } : null;
@@ -491,7 +670,7 @@ export function compileBedsideVitals(bedsideVitals, abcdeFlags, demographics, ex
     } else {
         nHi += 3;
     }
-    const news2Interval = nEntered >= 1 ? {
+    const news2Interval = pals === null && nEntered >= 1 ? {
         low: nLo,
         high: nHi,
         entered_params: nEntered
@@ -502,19 +681,27 @@ export function compileBedsideVitals(bedsideVitals, abcdeFlags, demographics, ex
         else if (tempC < 36.0) derivedFindings.concept_hypothermia = "present";
         else derivedFindings.concept_fever = "absent";
     }
+    const hrHigh = pals ? pals.hrHigh : 100.0;
+    const hrNormMax = pals ? pals.hrNormMax : 90.0;
     if (hrBpm !== null) {
-        if (hrBpm > 100.0) derivedFindings.concept_tachycardia = "present";
-        else if (hrBpm <= 90.0) derivedFindings.concept_tachycardia = "absent";
+        if (hrBpm > hrHigh) derivedFindings.concept_tachycardia = "present";
+        else if (hrBpm <= hrNormMax) derivedFindings.concept_tachycardia = "absent";
     }
+    const rrHigh = pals ? pals.rrHigh : 30.0;
+    const rrNormMax = pals ? pals.rrNormMax : 19.9999;
     if (rrBpm !== null) {
-        if (rrBpm >= 30.0) derivedFindings.concept_tachypnea = "present";
-        else if (rrBpm < 20.0) derivedFindings.concept_tachypnea = "absent";
+        if (rrBpm >= rrHigh) derivedFindings.concept_tachypnea = "present";
+        else if (pals ? rrBpm <= rrNormMax : rrBpm < 20.0) derivedFindings.concept_tachypnea = "absent";
     }
+    const sbpHypo = pals ? pals.sbpHypo : 90.0;
+    const sbpNormMin = pals ? pals.sbpNormMin : 100.0;
+    const dbpHypo = pals ? pals.dbpHypo : 60.0;
+    const mapHypo = pals ? pals.mapHypo : 65.0;
     if (sbpMmhg !== null || dbpMmhg !== null) {
-        const isHypo = sbpMmhg !== null && sbpMmhg < 90.0 || dbpMmhg !== null && dbpMmhg <= 60.0 || mapMmhg !== null && mapMmhg < 65.0;
+        const isHypo = sbpMmhg !== null && sbpMmhg < sbpHypo || dbpMmhg !== null && (pals ? dbpMmhg < dbpHypo : dbpMmhg <= 60.0) || mapMmhg !== null && mapMmhg < mapHypo;
         if (isHypo) {
             derivedFindings.concept_hypotension = "present";
-        } else if (sbpMmhg !== null && sbpMmhg >= 100.0 && (dbpMmhg === null || dbpMmhg > 60.0)) {
+        } else if (sbpMmhg !== null && sbpMmhg >= sbpNormMin && (dbpMmhg === null || dbpMmhg > dbpHypo)) {
             derivedFindings.concept_hypotension = "absent";
         }
     }
@@ -539,11 +726,15 @@ export function compileBedsideVitals(bedsideVitals, abcdeFlags, demographics, ex
     if (bmi !== null && bmi >= 30.0 && mods.obesity_bmi_ge_30 === undefined) {
         derivedModifiers.obesity_bmi_ge_30 = true;
     }
+    const rrCritHigh = pals ? pals.rrCritHigh : 30.0;
+    const rrCritLow = pals ? pals.rrCritLow : 8.0;
+    const siCrit = pals ? pals.siCrit : 1.0;
+    const gluHypo = pals ? pals.gluHypo : 70.0;
     const airwayCrit = Boolean(ab.airway_compromised) || gcsTotal !== null && gcsTotal <= 8 || avpu === "U";
-    const breathingCrit = Boolean(ab.breathing_distress) || spo2Pct !== null && spo2Pct < 90.0 || sfRatio !== null && sfRatio < 315.0 || rrBpm !== null && (rrBpm >= 30.0 || rrBpm <= 8.0);
-    const circulationCrit = Boolean(ab.circulation_shock_or_hypoperfusion) || sbpMmhg !== null && sbpMmhg < 90.0 || mapMmhg !== null && mapMmhg < 65.0 || shockIndex !== null && shockIndex >= 1.0;
+    const breathingCrit = Boolean(ab.breathing_distress) || spo2Pct !== null && spo2Pct < 90.0 || sfRatio !== null && sfRatio < 315.0 || rrBpm !== null && (rrBpm >= rrCritHigh || rrBpm <= rrCritLow);
+    const circulationCrit = Boolean(ab.circulation_shock_or_hypoperfusion) || sbpMmhg !== null && sbpMmhg < sbpHypo || mapMmhg !== null && mapMmhg < mapHypo || shockIndex !== null && shockIndex >= siCrit;
     const disabilityCrit = Boolean(ab.disability_acute_altered_mental) || gcsTotal !== null && gcsTotal <= 12 || avpu === "P" || avpu === "U";
-    const hypoglycemiaCrit = glucose !== null && glucose < 70.0;
+    const hypoglycemiaCrit = glucose !== null && glucose < gluHypo;
     const abcdeCritical = airwayCrit || breathingCrit || circulationCrit || disabilityCrit || hypoglycemiaCrit;
     const statVitalAlerts = [];
     if (hypoglycemiaCrit) {
@@ -630,18 +821,30 @@ function compareNum(actual, op, target) {
     if (op === "==") return Math.abs(actual - target) <= 1e-12;
     return false;
 }
-function evalPrefillExpr(expr, setting, fmap, tmap, modifiers, demo, vit) {
+function evalPrefillExpr(expr, setting, fmap, tmap, modifiers, demo, vit, disease) {
     switch(expr.op){
         case "any_of":
-            return (expr.rules ?? []).some((sub)=>evalPrefillExpr(sub, setting, fmap, tmap, modifiers, demo, vit));
+            return (expr.rules ?? []).some((sub)=>evalPrefillExpr(sub, setting, fmap, tmap, modifiers, demo, vit, disease));
         case "all_of":
-            return (expr.rules ?? []).every((sub)=>evalPrefillExpr(sub, setting, fmap, tmap, modifiers, demo, vit));
+            return (expr.rules ?? []).every((sub)=>evalPrefillExpr(sub, setting, fmap, tmap, modifiers, demo, vit, disease));
         case "finding":
             return expr.id !== undefined && fmap[expr.id] === expr.state;
         case "test_state":
             {
                 const val = expr.id !== undefined ? tmap[expr.id] : undefined;
                 return typeof val === "string" && (expr.values ?? []).includes(val);
+            }
+        case "test_stratum":
+            {
+                const rawVal = expr.id !== undefined ? tmap[expr.id] : undefined;
+                if (rawVal === undefined || rawVal === null || rawVal === "not_done" || rawVal === "unknown") return false;
+                const allowed = (expr.strata ?? expr.values ?? []).map(String);
+                if (typeof rawVal === "string" && allowed.includes(rawVal)) return true;
+                const tObj = disease?.hypothesis_validation_tests?.find((t)=>t.id === expr.id);
+                if (!tObj) return false;
+                const obs = resolveTestObservation(tObj, rawVal, modifiers, setting, cleanNum(demo.age_years));
+                const matchedId = obs.stateLabel.split("(")[0];
+                return allowed.includes(matchedId);
             }
         case "test_numeric_setting_cutoff":
             {
@@ -684,9 +887,9 @@ export function deriveCriteriaPrefillForDisease(disease, setting, fmap, tmap, mo
         for (const it of crit.items){
             const rule = it.prefill_rule;
             if (!rule) continue;
-            if (rule.true_when && evalPrefillExpr(rule.true_when, setting, fmap, tmap, modifiers, demo, vit)) {
+            if (rule.true_when && evalPrefillExpr(rule.true_when, setting, fmap, tmap, modifiers, demo, vit, disease)) {
                 auto[it.id] = "true";
-            } else if (rule.false_when && evalPrefillExpr(rule.false_when, setting, fmap, tmap, modifiers, demo, vit)) {
+            } else if (rule.false_when && evalPrefillExpr(rule.false_when, setting, fmap, tmap, modifiers, demo, vit, disease)) {
                 auto[it.id] = "false";
             }
         }
@@ -1130,16 +1333,40 @@ export function getOrCompileCubeIndex(cube, provided) {
     CUBE_INDEX_WEAK_CACHE.set(cube, fresh);
     return fresh;
 }
-function getZeroBaselineForSetting(cube, idx, setting) {
-    const existing = idx.zeroBaselineBySetting[setting];
+function getZeroBaselineForSetting(cube, idx, setting, activeTempo = null) {
+    const cacheKey = activeTempo ? `${setting}:${activeTempo.tempo_id}` : setting;
+    const existing = idx.zeroBaselineBySetting[cacheKey];
     if (existing) return existing;
     const diseases = cube.diseases;
     const largePool = idx.disease_count > 50;
     const map = new Map();
     for (const did of idx.diseasesBySetting[setting] ?? []){
         const d = diseases[did];
+        let extraItems;
+        if (activeTempo) {
+            const sslr = resolveTempoSslrForDisease(d, activeTempo);
+            if (sslr) {
+                extraItems = [
+                    {
+                        id: `hpi_temporal_course:${activeTempo.tempo_id}`,
+                        source_kind: "finding",
+                        state: activeTempo.tempo_id,
+                        axis: "temporal_course",
+                        r_g: 0.0,
+                        lr_used: {
+                            low: Number(sslr.low),
+                            high: Number(sslr.high)
+                        },
+                        beta: SKJ_BETA_SEMIOLOGY,
+                        eta: GRADE_EPIST_ETA.C,
+                        e_spec: 0.0
+                    }
+                ];
+            }
+        }
         const ev = evaluateHypothesisV2(d, setting, {}, {
             cubeVersion: cube.cube_version,
+            extraEvidenceItems: extraItems,
             skipVoi: largePool,
             skipAudit: largePool
         });
@@ -1162,10 +1389,11 @@ function getZeroBaselineForSetting(cube, idx, setting) {
             semEffBf: ev.effective_bayes_factor,
             criteriaSummaries: csums,
             rxCoupling: rxC,
+            extraItems,
             row
         });
     }
-    idx.zeroBaselineBySetting[setting] = map;
+    idx.zeroBaselineBySetting[cacheKey] = map;
     return map;
 }
 function buildExplorerRow(d, ev, semProb, semEffBf, criteriaSummaries, rxCoupling) {
@@ -1416,7 +1644,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
     const allowedSet = options.diseaseFilterIds ? new Set(options.diseaseFilterIds) : null;
     const hasRxInputs = (options.baselineDrugIds?.length ?? 0) > 0 || (options.baselineExternalDrugs?.length ?? 0) > 0 || (options.allergies?.length ?? 0) > 0;
     const baseCandidates = idx ? idx.diseasesBySetting[setting] ?? [] : Object.keys(diseases).sort(cmpAscii);
-    const candidateIds = baseCandidates.filter((did)=>(!allowedSet || allowedSet.has(did)) && Boolean(diseases[did]?.pretest_priors_by_setting?.[setting]));
+    const candidateIds = baseCandidates.filter((did)=>(!allowedSet || allowedSet.has(did)) && Boolean(diseases[did]?.pretest_priors_by_setting?.[setting]) && isDiseaseBiologicallyEligible(diseases[did], options.demographics, effModifiers));
     let touchedIds;
     let mergedCriteria;
     if (useFastIndex && idx) {
@@ -1437,9 +1665,6 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         if (abcdeCritical) {
             for (const did of idx.abcdeSensitiveDiseases)touchedIds.add(did);
         }
-        if (hasRxInputs || activeTempo !== null) {
-            for (const did of candidateIds)touchedIds.add(did);
-        }
         const candSet = new Set(candidateIds);
         const prefillTargets = Array.from(touchedIds).filter((did)=>candSet.has(did));
         mergedCriteria = deriveCriteriaPrefill(cube, setting, pdf, pdt, effModifiers, options.demographics, options.bedsideVitals, options.perDiseaseCriteria, prefillTargets);
@@ -1448,7 +1673,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         touchedIds = new Set(candidateIds);
         mergedCriteria = deriveCriteriaPrefill(cube, setting, pdf, pdt, effModifiers, options.demographics, options.bedsideVitals, options.perDiseaseCriteria);
     }
-    const zeroBase = useFastIndex && idx ? getZeroBaselineForSetting(cube, idx, setting) : null;
+    const zeroBase = useFastIndex && idx ? getZeroBaselineForSetting(cube, idx, setting, activeTempo) : null;
     const largePool = Object.keys(diseases).length > 50;
     const evals = new Map();
     const evalHasVoi = new Map();
@@ -1461,19 +1686,40 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
     for (const did of candidateIds){
         const d = diseases[did];
         const zb = zeroBase?.get(did);
+        let precomputedRxC = null;
         if (useFastIndex && !touchedIds.has(did) && zb) {
-            evals.set(did, zb.eval);
-            evalHasVoi.set(did, zb.hasVoi);
-            semProbs.set(did, zb.semProb);
-            semBfs.set(did, zb.semEffBf);
-            criteriaSummariesByDid.set(did, zb.criteriaSummaries);
-            rxCouplings.set(did, zb.rxCoupling);
-            extraItemsByDid.set(did, undefined);
-            rxArgsByDid.set(did, [
-                undefined,
-                undefined
-            ]);
-            continue;
+            if (!hasRxInputs) {
+                evals.set(did, zb.eval);
+                evalHasVoi.set(did, zb.hasVoi);
+                semProbs.set(did, zb.semProb);
+                semBfs.set(did, zb.semEffBf);
+                criteriaSummariesByDid.set(did, zb.criteriaSummaries);
+                rxCouplings.set(did, zb.rxCoupling);
+                extraItemsByDid.set(did, zb.extraItems);
+                rxArgsByDid.set(did, [
+                    undefined,
+                    undefined
+                ]);
+                continue;
+            }
+            precomputedRxC = estimateDiseaseRxCoupling(d, setting, options.baselineDrugIds, options.allergies, {
+                baselineExternalDrugs: options.baselineExternalDrugs,
+                cube
+            });
+            if (precomputedRxC.alerts.length === 0 && precomputedRxC.harm_delta_full_clu === 0 && precomputedRxC.harm_delta_emp_clu === 0 && !precomputedRxC.all_1l_blocked && precomputedRxC.safe_alternative_line_label_es === null) {
+                evals.set(did, zb.eval);
+                evalHasVoi.set(did, zb.hasVoi);
+                semProbs.set(did, zb.semProb);
+                semBfs.set(did, zb.semEffBf);
+                criteriaSummariesByDid.set(did, zb.criteriaSummaries);
+                rxCouplings.set(did, zb.rxCoupling);
+                extraItemsByDid.set(did, zb.extraItems);
+                rxArgsByDid.set(did, [
+                    undefined,
+                    undefined
+                ]);
+                continue;
+            }
         }
         let extraItems;
         if (activeTempo) {
@@ -1528,7 +1774,7 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         let rxFull;
         let rxEmp;
         if (hasRxInputs) {
-            rxC = estimateDiseaseRxCoupling(d, setting, options.baselineDrugIds, options.allergies, {
+            rxC = precomputedRxC ?? estimateDiseaseRxCoupling(d, setting, options.baselineDrugIds, options.allergies, {
                 baselineExternalDrugs: options.baselineExternalDrugs,
                 cube
             });
@@ -1683,11 +1929,17 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         if (b.posterior_mid !== a.posterior_mid) return b.posterior_mid - a.posterior_mid;
         return cmpAscii(a.disease_id, b.disease_id);
     });
+    const activeById = new Map(activeHypotheses.map((h)=>[
+            h.disease_id,
+            h
+        ]));
     const coexistenceAlerts = [];
     for (const [d1, d2, noteEs] of coexistencePairs){
+        const h1 = activeById.get(d1);
+        const h2 = activeById.get(d2);
         const e1 = evals.get(d1);
         const e2 = evals.get(d2);
-        if (e1 && e2) {
+        if (h1 && h2 && e1 && e2 && h1.log_bayes_factor > 0.0 && h2.log_bayes_factor > 0.0) {
             const a1 = e1.posterior_mid >= e1.stakes_clu.p_star || e1.decision === "RULED_IN_TREAT" || e1.decision === "EMPIRIC_TREAT_AND_TEST";
             const a2 = e2.posterior_mid >= e2.stakes_clu.p_star || e2.decision === "RULED_IN_TREAT" || e2.decision === "EMPIRIC_TREAT_AND_TEST";
             if (a1 && a2) {

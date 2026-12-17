@@ -223,8 +223,8 @@
       "ward": 42.0,
       "emergency": 42.0
     },
-    "fn_catastrophic_k": 1.6,
-    "fp_catastrophic_k": 1.2,
+    "fn_catastrophic_k": 25.6,
+    "fp_catastrophic_k": 12.0,
     "delay_rate_per_hour_by_setting": {
       "outpatient": 0.0,
       "ward": 0.0,
@@ -244,7 +244,12 @@
       "label": "Conducta Prioritaria NIA (Kidney Int): SUSPENDER INMEDIATAMENTE el fármaco sospechoso (Omeprazol, Ibuprofeno, antibiótico o checkpoint) + documentar alergia renal + monitorizar creatinina 3–7 días para decidir Prednisona/biopsia — La retirada precoz del gatillo evita la progresión a fibrosis intersticial y ERC terminal.",
       "timing": "Minuto 0–30",
       "trigger_min_posterior": 0.12,
-      "guideline_ref": "KI_AIN_2010"
+      "guideline_ref": "KI_AIN_2010",
+      "name": "Conducta Prioritaria NIA (Kidney Int): SUSPENDER INMEDIATAMENTE el fármaco sospechoso (Omeprazol, Ibuprofeno, antibiótico o checkpoint) + documentar alergia renal + monitorizar creatinina 3–7 días para decidir Prednisona/biopsia — La retirada precoz del gatillo evita la progresión a fibrosis intersticial y ERC terminal.",
+      "category": "life_saving_stat",
+      "reason_es": "Acción prioritaria (Minuto 0–30): Conducta Prioritaria NIA (Kidney Int): SUSPENDER INMEDIATAMENTE el fármaco sospechoso (Omeprazol, Ibuprofeno, antibiótico o checkpoint) + documentar alergia renal + monitorizar creatinina 3–7 días para decidir Prednisona/biopsia — La retirada precoz del gatillo evita la progresión a fibrosis intersticial y ERC terminal..",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": []
     }
   ],
   "hypothesis_validation_tests": [
@@ -429,12 +434,12 @@
       {
         "timeframe": "Días 3–7 (Post-retiro del fármaco culpable)",
         "expected_markers": "Descenso espontáneo de creatinina; si NO desciende o LRA es grave (estadio 2–3) -> iniciar Prednisona 1 mg/kg/d (idealmente <14 d)!",
-        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+        "action_if_no_response": "Reevaluar diagnóstico, control etiológico y soporte específico y escalada terapéutica."
       },
       {
         "timeframe": "Semanas 4–8 (Descenso de Prednisona)",
         "expected_markers": "Recuperación progresiva de TFG basal; descenso gradual de corticoides en 4–8 semanas (más lento en NIA por checkpoints!).",
-        "action_if_no_response": "Reevaluar diagnóstico, control de foco y escalada terapéutica."
+        "action_if_no_response": "Reevaluar diagnóstico, control etiológico y soporte específico y escalada terapéutica."
       }
     ],
     "stages_or_phenotypes": [
@@ -651,7 +656,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "ef6a004ec9f8b3c4",
+    "clinical_payload_sha256": "bcfada89251a41b1",
     "last_verified_at": "2026-12-16",
     "next_review_due": "2027-12-16",
     "reviewers": [

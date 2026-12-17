@@ -3,7 +3,7 @@
  * Strictly aligned 1:1 with scripts/verify_cube_v2.py and @pascal-rx/core v2.1.0.
  */
 
-import cubeSeedRaw from "./cube_seed_v2.json" with { type: "json" };
+import rxContractRaw from "./rx_contract_v21.json" with { type: "json" };
 import type {
   AtcClassSafetyMatrixV1,
   AxisCorrelationTier,
@@ -18,7 +18,7 @@ import type {
 
 export const ENGINE_VERSION = "2.2.0";
 export const SCHEMA_VERSION = "2.0.0" as const;
-export const CUBE_VERSION = "6.1.0-ola5-intellisense-nlp3";
+export const CUBE_VERSION = "6.2.0-prescale-verified";
 export const PASCAL_RX_CONTRACT_VERSION = "2.1.0" as const;
 
 export const LOG_ODDS_CLAMP = 20.0;
@@ -133,17 +133,21 @@ export const VALID_RX_LAB_FIELDS: ReadonlySet<string> = new Set([
   "potassium_meq_l", "magnesium_mg_dl", "sodium_meq_l",
   "platelets_k", "heart_rate_bpm",
 ]);
+export const VALID_TEMPORAL_PATTERNS: ReadonlySet<string> = new Set([
+  "hyperacute", "acute", "subacute", "chronic", "relapsing_remitting", "episodic_recurrent", "acute_on_chronic",
+]);
+export const VALID_GUARDRAIL_SEVERITIES: ReadonlySet<string> = new Set([
+  "CONTRAINDICATED", "AVOID", "CAUTION_MONITOR",
+]);
 
 export type EmbeddedPascalRxDrugInfo = RxContractSnapshotDrug;
 
-interface BundledRxContractCarrier {
-  readonly rx_contract: {
-    readonly snapshot: RxContractSnapshotV21;
-    readonly atc_class_matrix: AtcClassSafetyMatrixV1;
-  };
+interface BundledRxContract {
+  readonly snapshot: RxContractSnapshotV21;
+  readonly atc_class_matrix: AtcClassSafetyMatrixV1;
 }
 
-const BUNDLED_RX_CONTRACT = (cubeSeedRaw as unknown as BundledRxContractCarrier).rx_contract;
+const BUNDLED_RX_CONTRACT = rxContractRaw as unknown as BundledRxContract;
 
 /** Single-source PASCAL-Rx v2.1 contract snapshot synced directly from data/rx_contract/pascal_rx_snapshot_v21.json (zero drift). */
 export const RX_CONTRACT_SNAPSHOT: RxContractSnapshotV21 = BUNDLED_RX_CONTRACT.snapshot;
@@ -162,6 +166,17 @@ export const ALLERGY_ATC_PREFIX_MAP: Readonly<Record<string, { readonly label_es
 };
 
 export const PASCAL_RX_SEED_DRUGS_V21: ReadonlySet<string> = new Set(Object.keys(PASCAL_RX_DRUG_CATALOG));
+
+export const VALID_RX_TAGS: ReadonlySet<string> = (() => {
+  const s = new Set<string>();
+  for (const dr of Object.values(PASCAL_RX_DRUG_CATALOG)) {
+    for (const t of dr.tags ?? []) s.add(t);
+  }
+  for (const r of ATC_CLASS_SAFETY_MATRIX.atc_tag_rules ?? []) {
+    for (const t of r.inferred_tags ?? []) s.add(t);
+  }
+  return s;
+})();
 
 /** Tier-2 ATC/RxClass tag inference honoring explicit ATC-7 exclusions (e.g., J01FA10 Azithromycin). */
 export function inferTagsFromAtc(

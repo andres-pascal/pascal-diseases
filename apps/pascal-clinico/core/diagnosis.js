@@ -142,7 +142,7 @@ function matchDeltaRule(rule, t0, t1, absDelta) {
     if (rule.gt_abs_delta !== undefined && (absDelta === null || !(absDelta > rule.gt_abs_delta))) return false;
     return true;
 }
-function resolveTestObservation(test, rawVal, modifiers, setting, ageYears) {
+export function resolveTestObservation(test, rawVal, modifiers, setting, ageYears) {
     const overrides = [];
     if (rawVal === "not_done" || rawVal === "unknown" || rawVal === null || rawVal === undefined) {
         return {
@@ -1126,7 +1126,8 @@ export function evaluateHypothesisV2(disease, setting, testResults, options = {}
         }
     }
     let decision = best.decision;
-    const isZeroEvidence = hc.applied_evidence.length === 0 && !goldConfirmed && !definitionalExcluded;
+    const nonTemporalApplied = hc.applied_evidence.filter((ae)=>!ae.id.startsWith("hpi_temporal_course:"));
+    const isZeroEvidence = nonTemporalApplied.length === 0 && !goldConfirmed && !definitionalExcluded;
     if (goldConfirmed) {
         decision = "RULED_IN_TREAT";
         reasonCode = "DEFINITIONAL_GOLD_STANDARD_CONFIRMED";
@@ -1147,7 +1148,6 @@ export function evaluateHypothesisV2(disease, setting, testResults, options = {}
         reasonCode = "AWAITING_DEFINITIONAL_CRITERION";
     }
     if (!goldConfirmed && !definitionalExcluded && !isZeroEvidence && decision === "EMPIRIC_TREAT_AND_TEST" && activeRedFlags.length === 0 && !options.abcdeCritical && doneTests.size === 0) {
-        const nonTemporalApplied = hc.applied_evidence.filter((ae)=>!ae.id.startsWith("hpi_temporal_course:"));
         const allCoarseOnly = nonTemporalApplied.length > 0 && nonTemporalApplied.every((ae)=>ae.id.startsWith("coarse_symptom:"));
         let weakSingleNonRedFlag = false;
         if (nonTemporalApplied.length === 1) {
@@ -1314,7 +1314,15 @@ export function evaluateHypothesisV2(disease, setting, testResults, options = {}
         top_enbs2: nextTestsRaw.length > 0 ? fmt6(nextTestsRaw[0].enbs_2step_clu) : "0.000000"
     }, options.cubeVersion ?? CUBE_VERSION);
     const activeRfSet = new Set(activeRedFlags);
-    const statFiltered = (disease.mandatory_stat_actions ?? []).filter((sa)=>!sa.trigger_red_flag_ids || sa.trigger_red_flag_ids.length === 0 || sa.trigger_red_flag_ids.some((rf)=>activeRfSet.has(rf)));
+    const statFiltered = isZeroEvidence ? [] : (disease.mandatory_stat_actions ?? []).filter((sa)=>{
+        if (sa.trigger_red_flag_ids && sa.trigger_red_flag_ids.length > 0) {
+            return sa.trigger_red_flag_ids.some((rf)=>activeRfSet.has(rf));
+        }
+        if (typeof sa.trigger_min_posterior === "number") {
+            return hc.posterior_mid >= sa.trigger_min_posterior;
+        }
+        return true;
+    });
     return {
         disease_id: disease.id,
         setting,

@@ -19,6 +19,7 @@ import {
   auditDiseaseMaturityV2,
   buildEngineCoreFromCube,
   buildExplorerConceptCatalog,
+  compileBedsideVitals,
   compileCubeIndex,
   compileNarrativeIndex,
   compileTreatmentLineForPascalRx,
@@ -3595,5 +3596,76 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     const sepRow = rFev.active_hypotheses.find((h) => h.disease_id === "sepsis_septic_shock");
     assert.equal(sepRow?.decision, "TEST_TO_VALIDATE");
     assert.equal(sepRow?.reason_code, "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR");
+  });
+
+  it("A108: Biological Eligibility Pre-Filter — 80yo male excludes neonatal/obstetric/gyn & 30yo female excludes male urology", () => {
+    const ex80m = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_fever: "present" },
+      demographics: { age_years: 80, sex: "male" },
+      onsetTempo: "acute_on_chronic",
+    });
+    const all80m = new Set([...ex80m.active_hypotheses, ...ex80m.ruled_out_hypotheses, ...ex80m.background_hypotheses].map((h) => h.disease_id));
+    assert.ok(!all80m.has("neonatal_sepsis"));
+    assert.ok(!all80m.has("neonatal_jaundice_hyperbilirubinemia"));
+    assert.ok(!all80m.has("ectopic_pregnancy"));
+    assert.ok(!all80m.has("ovarian_torsion"));
+    assert.ok(!ex80m.coexistence_alerts.some((al) => al.diseases.includes("neonatal_sepsis")));
+
+    const ex30f = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_fever: "present" },
+      demographics: { age_years: 30, sex: "female" },
+    });
+    const all30f = new Set([...ex30f.active_hypotheses, ...ex30f.ruled_out_hypotheses, ...ex30f.background_hypotheses].map((h) => h.disease_id));
+    assert.ok(!all30f.has("testicular_torsion"));
+    assert.ok(!all30f.has("acute_bacterial_prostatitis"));
+    assert.ok(all30f.has("ectopic_pregnancy"));
+  });
+
+  it("A109: PALS Pediatric Vitals & Narrative age_days Parsing — healthy 3mo infant triggers 0 shock/tachy/qSOFA; neonate parses age_days", () => {
+    const vitHealthy = compileBedsideVitals(
+      { temp_c: 37.0, hr_bpm: 138, rr_bpm: 36, sbp_mmhg: 82, dbp_mmhg: 50, spo2_pct: 99 },
+      null,
+      { age_days: 90 },
+    );
+    assert.equal(vitHealthy.abcde_critical, false);
+    assert.equal(vitHealthy.qsofa_interval, null);
+    assert.equal(vitHealthy.news2_interval, null);
+    assert.equal(vitHealthy.derived_concept_findings.concept_tachycardia, "absent");
+    assert.equal(vitHealthy.derived_concept_findings.concept_tachypnea, "absent");
+    assert.equal(vitHealthy.derived_concept_findings.concept_hypotension, "absent");
+
+    const vitShock = compileBedsideVitals(
+      { temp_c: 39.1, hr_bpm: 182, rr_bpm: 58, sbp_mmhg: 62, dbp_mmhg: 32, spo2_pct: 88 },
+      null,
+      { age_days: 90 },
+    );
+    assert.equal(vitShock.abcde_critical, true);
+    assert.equal(vitShock.derived_concept_findings.concept_hypotension, "present");
+
+    const pNeo = parseClinicalNarrative("Neonato de 14 días con ictericia y fiebre 38.6 C", DEFAULT_CUBE_V2);
+    assert.equal(pNeo.demographics.age_days, 14);
+    const pFeverDays = parseClinicalNarrative("Paciente de 55 años con fiebre hace 3 días", DEFAULT_CUBE_V2);
+    assert.equal(pFeverDays.demographics.age_years, 55);
+    assert.equal(pFeverDays.demographics.age_days, undefined);
+  });
+
+  it("A110: Tempo-Only Zero-Evidence Guard + Active-Only Coexistence + test_stratum Prefill + cc_headache_focal_neuro Hint", () => {
+    const exTempo = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", { onsetTempo: "hyperacute_min" });
+    const badDec = [...exTempo.active_hypotheses, ...exTempo.background_hypotheses].filter(
+      (h) => h.decision === "EMPIRIC_TREAT_AND_TEST" || h.decision === "RULED_IN_TREAT",
+    );
+    assert.equal(badDec.length, 0);
+    assert.equal(exTempo.coexistence_alerts.length, 0);
+
+    const exNeoJ = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptTests: { neonatal_total_serum_bilirubin_mg_dl: 26 },
+      demographics: { age_days: 4 },
+    });
+    const njRow = exNeoJ.active_hypotheses.find((h) => h.disease_id === "neonatal_jaundice_hyperbilirubinemia");
+    assert.ok(njRow && njRow.criteria_summaries.length > 0);
+    assert.ok(!njRow.criteria_summaries[0].missing_item_ids.includes("nj_c_tsb"));
+
+    const pStroke = parseClinicalNarrative("Paciente de 68 años con hemiparesia derecha y disartria súbita", DEFAULT_CUBE_V2);
+    assert.ok(pStroke.suggested_chief_complaint_ids.includes("cc_headache_focal_neuro"));
   });
 });

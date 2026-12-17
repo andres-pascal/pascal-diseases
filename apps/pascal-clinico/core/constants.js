@@ -1,7 +1,7 @@
-import cubeSeedRaw from "./cube_seed_v2.js";
+import rxContractRaw from "./rx_contract_v21.js";
 export const ENGINE_VERSION = "2.2.0";
 export const SCHEMA_VERSION = "2.0.0";
-export const CUBE_VERSION = "6.1.0-ola5-intellisense-nlp3";
+export const CUBE_VERSION = "6.2.0-prescale-verified";
 export const PASCAL_RX_CONTRACT_VERSION = "2.1.0";
 export const LOG_ODDS_CLAMP = 20.0;
 export const KAPPA_LAMBDA_CLU = 1.0;
@@ -134,7 +134,21 @@ export const VALID_RX_LAB_FIELDS = new Set([
     "platelets_k",
     "heart_rate_bpm"
 ]);
-const BUNDLED_RX_CONTRACT = cubeSeedRaw.rx_contract;
+export const VALID_TEMPORAL_PATTERNS = new Set([
+    "hyperacute",
+    "acute",
+    "subacute",
+    "chronic",
+    "relapsing_remitting",
+    "episodic_recurrent",
+    "acute_on_chronic"
+]);
+export const VALID_GUARDRAIL_SEVERITIES = new Set([
+    "CONTRAINDICATED",
+    "AVOID",
+    "CAUTION_MONITOR"
+]);
+const BUNDLED_RX_CONTRACT = rxContractRaw;
 export const RX_CONTRACT_SNAPSHOT = BUNDLED_RX_CONTRACT.snapshot;
 export const ATC_CLASS_SAFETY_MATRIX = BUNDLED_RX_CONTRACT.atc_class_matrix;
 export const PASCAL_RX_DRUG_CATALOG = RX_CONTRACT_SNAPSHOT.drugs;
@@ -187,6 +201,16 @@ export const ALLERGY_ATC_PREFIX_MAP = {
     }
 };
 export const PASCAL_RX_SEED_DRUGS_V21 = new Set(Object.keys(PASCAL_RX_DRUG_CATALOG));
+export const VALID_RX_TAGS = (()=>{
+    const s = new Set();
+    for (const dr of Object.values(PASCAL_RX_DRUG_CATALOG)){
+        for (const t of dr.tags ?? [])s.add(t);
+    }
+    for (const r of ATC_CLASS_SAFETY_MATRIX.atc_tag_rules ?? []){
+        for (const t of r.inferred_tags ?? [])s.add(t);
+    }
+    return s;
+})();
 export function inferTagsFromAtc(atcs, atcMatrix = ATC_CLASS_SAFETY_MATRIX) {
     const tags = new Set();
     if (!atcs || atcs.length === 0) return tags;

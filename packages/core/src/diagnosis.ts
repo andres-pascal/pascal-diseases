@@ -201,7 +201,7 @@ function matchDeltaRule(rule: DeltaRuleSpec, t0: number, t1: number | null, absD
   return true;
 }
 
-function resolveTestObservation(
+export function resolveTestObservation(
   test: HypothesisTestSpec,
   rawVal: TestResultInput | null | undefined,
   modifiers: PatientModifiers,
@@ -1270,7 +1270,8 @@ export function evaluateHypothesisV2(
   }
 
   let decision: DiagnosticDecisionEnum = best.decision;
-  const isZeroEvidence = hc.applied_evidence.length === 0 && !goldConfirmed && !definitionalExcluded;
+  const nonTemporalApplied = hc.applied_evidence.filter((ae) => !ae.id.startsWith("hpi_temporal_course:"));
+  const isZeroEvidence = nonTemporalApplied.length === 0 && !goldConfirmed && !definitionalExcluded;
 
   if (goldConfirmed) {
     decision = "RULED_IN_TREAT";
@@ -1302,7 +1303,6 @@ export function evaluateHypothesisV2(
     !options.abcdeCritical &&
     doneTests.size === 0
   ) {
-    const nonTemporalApplied = hc.applied_evidence.filter((ae) => !ae.id.startsWith("hpi_temporal_course:"));
     const allCoarseOnly =
       nonTemporalApplied.length > 0 && nonTemporalApplied.every((ae) => ae.id.startsWith("coarse_symptom:"));
     let weakSingleNonRedFlag = false;
@@ -1486,9 +1486,17 @@ export function evaluateHypothesisV2(
       );
 
   const activeRfSet = new Set(activeRedFlags);
-  const statFiltered = (disease.mandatory_stat_actions ?? []).filter(
-    (sa) => !sa.trigger_red_flag_ids || sa.trigger_red_flag_ids.length === 0 || sa.trigger_red_flag_ids.some((rf) => activeRfSet.has(rf)),
-  );
+  const statFiltered = isZeroEvidence
+    ? []
+    : (disease.mandatory_stat_actions ?? []).filter((sa) => {
+        if (sa.trigger_red_flag_ids && sa.trigger_red_flag_ids.length > 0) {
+          return sa.trigger_red_flag_ids.some((rf) => activeRfSet.has(rf));
+        }
+        if (typeof sa.trigger_min_posterior === "number") {
+          return hc.posterior_mid >= sa.trigger_min_posterior;
+        }
+        return true;
+      });
 
   return {
     disease_id: disease.id,

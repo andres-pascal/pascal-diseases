@@ -223,8 +223,8 @@
       "icu": 94.0,
       "ward": 84.0
     },
-    "fn_catastrophic_k": 4.6,
-    "fp_catastrophic_k": 1.7,
+    "fn_catastrophic_k": 73.6,
+    "fp_catastrophic_k": 17.0,
     "delay_rate_per_hour_by_setting": {
       "emergency": 2.2,
       "icu": 2.8,
@@ -247,7 +247,12 @@
       "label": "STAT Endometritis Puerperal (Cochrane): Hemocultivos + Clindamicina 900 mg IV c/8 h + Gentamicina 5 mg/kg IV c/24 h (añadir Ampicilina si sepsis/no responde en 48 h) + Ecografía pélvica si sospecha de restos placentarios — Previene sepsis puerperal, absceso pélvico y shock séptico materno.",
       "timing": "Minuto 0–30",
       "trigger_min_posterior": 0.12,
-      "guideline_ref": "COCHRANE_ENDOMETRITIS_2015"
+      "guideline_ref": "COCHRANE_ENDOMETRITIS_2015",
+      "name": "STAT Endometritis Puerperal (Cochrane): Hemocultivos + Clindamicina 900 mg IV c/8 h + Gentamicina 5 mg/kg IV c/24 h (añadir Ampicilina si sepsis/no responde en 48 h) + Ecografía pélvica si sospecha de restos placentarios — Previene sepsis puerperal, absceso pélvico y shock séptico materno.",
+      "category": "life_saving_stat",
+      "reason_es": "Acción prioritaria (Minuto 0–30): STAT Endometritis Puerperal (Cochrane): Hemocultivos + Clindamicina 900 mg IV c/8 h + Gentamicina 5 mg/kg IV c/24 h (añadir Ampicilina si sepsis/no responde en 48 h) + Ecografía pélvica si sospecha de restos placentarios — Previene sepsis puerperal, absceso pélvico y shock séptico materno..",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": []
     }
   ],
   "hypothesis_validation_tests": [
@@ -666,7 +671,7 @@
   "drug_disease_guardrails": [
     {
       "id": "DXGR_ENDOMETRITIS_NSAIDS_WITH_GENTAMICIN_AKI_AND_DOXY_LACTATION",
-      "severity": "HIGH_RISK",
+      "severity": "AVOID",
       "trigger_drug_ids": [
         "ibuprofen",
         "doxycycline",
@@ -699,7 +704,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "29c6d8cf7a178248",
+    "clinical_payload_sha256": "19501499a37fb103",
     "last_verified_at": "2026-12-16",
     "next_review_due": "2027-12-16",
     "reviewers": [
@@ -709,5 +714,11 @@
         "date": "2026-12-16"
       }
     ]
+  },
+  "eligibility": {
+    "age_days_min": 3652,
+    "age_days_max": 21915,
+    "sex": "female",
+    "pregnancy": "postpartum_or_pregnant"
   }
 }

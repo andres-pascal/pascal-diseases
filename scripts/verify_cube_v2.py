@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "6.1.0-ola5-intellisense-nlp3"
+CUBE_VERSION = "6.2.0-prescale-verified"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -101,9 +101,16 @@ TAXONOMY_PATH = DATA_DIR / "taxonomy" / "icd11_chapters_skeleton.json"
 RX_SNAPSHOT_PATH = DATA_DIR / "rx_contract" / "pascal_rx_snapshot_v21.json"
 ATC_MATRIX_PATH = DATA_DIR / "rx_contract" / "atc_class_guardrails_v1.json"
 VIGNETTES_PATH = DATA_DIR / "vignettes" / "pilot_vignettes_v2.json"
+VERIFICATION_LOCK_PATH = DATA_DIR / "evidence" / "verification_lock_v1.json"
+RX_TAXONOMY_PATH = DATA_DIR / "rx_contract" / "rx_tag_taxonomy_v1.json"
+VALID_TEMPORAL_PATTERNS = {
+    "hyperacute", "acute", "subacute", "chronic", "relapsing_remitting", "episodic_recurrent", "acute_on_chronic",
+}
+VALID_GUARDRAIL_SEVERITIES = {"CONTRAINDICATED", "AVOID", "CAUTION_MONITOR"}
 REGIONAL_OVERLAYS_DIR = DATA_DIR / "regional_overlays"
 CUBE_SEED_V2_PATH = DATA_DIR / "cube_seed_v2.json"
 CORE_BUNDLED_CUBE_V2_PATH = REPO_ROOT / "packages" / "core" / "src" / "cube_seed_v2.json"
+CORE_RX_CONTRACT_PATH = REPO_ROOT / "packages" / "core" / "src" / "rx_contract_v21.json"
 SHARDS_DIR = DATA_DIR / "shards"
 GOLDEN_V2_PATH = DATA_DIR / "golden_vectors_v2.json"
 SIBLING_PASCAL_RX_KB_PATH = Path(r"D:\pascaldrugsapproach\data\kb_seed_v2.json")
@@ -113,6 +120,12 @@ RX_CONTRACT_SNAPSHOT: dict[str, Any] = json.loads(RX_SNAPSHOT_PATH.read_text(enc
 ATC_CLASS_SAFETY_MATRIX: dict[str, Any] = json.loads(ATC_MATRIX_PATH.read_text(encoding="utf-8"))
 PASCAL_RX_DRUG_CATALOG: dict[str, dict[str, Any]] = RX_CONTRACT_SNAPSHOT["drugs"]
 PASCAL_RX_HARD_GUARDRAILS_EMBEDDED: list[dict[str, Any]] = RX_CONTRACT_SNAPSHOT["hard_guardrails"]
+VALID_RX_TAGS: set[str] = (
+    set(json.loads(RX_TAXONOMY_PATH.read_text(encoding="utf-8")).get("canonical_tags", []))
+    if RX_TAXONOMY_PATH.exists()
+    else {t for dr in PASCAL_RX_DRUG_CATALOG.values() for t in dr.get("tags", [])}
+    | {t for r in ATC_CLASS_SAFETY_MATRIX.get("atc_tag_rules", []) for t in r.get("inferred_tags", [])}
+)
 
 ALLERGY_ATC_PREFIX_MAP: dict[str, tuple[str, list[str]]] = {
     "betalactam": ("Alergia a betalactámicos", ["J01C", "J01D"]),
@@ -561,6 +574,40 @@ def validate_disease_entry_v2(
                 elif link["link_status"] == "pending_rx_monograph" and link["pascal_rx_drug_id"] is not None:
                     errors.append(f"{did}.{dr['drug_name_es']}: pending_rx_monograph must have null id")
 
+    # V14–V16: Calibration, Anti-Template, Canonical Schema & Closed Rx Tag Taxonomy
+    clp = disease.get("clinical_loss_profile")
+    if isinstance(clp, dict) and clp.get("fn_catastrophic_k") is not None:
+        fk = float(clp["fn_catastrophic_k"])
+        if not (10.0 <= fk <= 100.0):
+            errors.append(f"{did}.clp: V14 fn_catastrophic_k ({fk}) outside calibrated [10, 100] scale")
+    if tax.get("etiology_category") != "infectious":
+        ov_evo = (json.dumps(disease.get("clinical_overview") or {}, ensure_ascii=False) + json.dumps(disease.get("evolution") or {}, ensure_ascii=False)).lower()
+        if "control de foco" in ov_evo:
+            errors.append(f"{did}: V14 non-infectious boilerplate 'control de foco' detected")
+    tp = tax.get("temporal_pattern")
+    if tp and tp not in VALID_TEMPORAL_PATTERNS:
+        errors.append(f"{did}: V15 invalid temporal_pattern '{tp}'")
+    for t in disease.get("hypothesis_validation_tests", []):
+        for lb in t.get("feeds_pascal_rx_labs", []):
+            if lb not in VALID_RX_LAB_FIELDS:
+                errors.append(f"{did}.test.{t['id']}: V15 invalid feeds_pascal_rx_labs field '{lb}'")
+    for sa in disease.get("mandatory_stat_actions", []):
+        if not sa.get("name") or not sa.get("category") or not sa.get("reason_es") or not isinstance(sa.get("turnaround_hours"), (int, float)):
+            errors.append(f"{did}.stat.{sa.get('id')}: V15 malformed mandatory_stat_actions schema")
+        for lb in sa.get("feeds_pascal_rx_labs", []):
+            if lb not in VALID_RX_LAB_FIELDS:
+                errors.append(f"{did}.stat.{sa.get('id')}: V15 invalid feeds_pascal_rx_labs field '{lb}'")
+    el = disease.get("eligibility")
+    if isinstance(el, dict) and el.get("age_days_min") is not None and el.get("age_days_max") is not None:
+        if float(el["age_days_min"]) > float(el["age_days_max"]):
+            errors.append(f"{did}.eligibility: V15 age_days_min > age_days_max")
+    for gr in disease.get("drug_disease_guardrails", []):
+        if gr.get("severity") not in VALID_GUARDRAIL_SEVERITIES:
+            errors.append(f"{did}.guardrail.{gr.get('id')}: V15 invalid severity '{gr.get('severity')}'")
+        for rtag in gr.get("trigger_rx_tags") or []:
+            if rtag not in VALID_RX_TAGS:
+                errors.append(f"{did}.guardrail.{gr.get('id')}: V16 unknown trigger_rx_tag '{rtag}' not in closed Rx taxonomy")
+
     # V10: Editorial governance cryptographic seal verification (when present)
     eg = disease.get("editorial_governance")
     if isinstance(eg, dict) and eg.get("clinical_payload_sha256"):
@@ -585,6 +632,18 @@ def validate_cube_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None =
         if entry.get("id") != did:
             errors.append(f"key '{did}' != id '{entry.get('id')}'")
         errors.extend(validate_disease_entry_v2(entry, gmap, pascal_rx_kb, cmap))
+    # V13: API-Verified Bibliographic Lockfile Gate (zero hallucinated DOIs/PMIDs!)
+    if VERIFICATION_LOCK_PATH.exists():
+        vlock = json.loads(VERIFICATION_LOCK_PATH.read_text(encoding="utf-8")).get("entries", {})
+        for gid in gmap:
+            rec = vlock.get(f"guideline:{gid}")
+            if not rec or rec.get("verified_status") not in ("verified", "verified_official_url"):
+                errors.append(f"guideline.{gid}: V13 not API-verified in verification_lock_v1.json")
+        for cid in (cmap or {}):
+            rec = vlock.get(f"citation:{cid}")
+            if not rec or rec.get("verified_status") not in ("verified", "verified_official_url"):
+                errors.append(f"citation.{cid}: V13 not API-verified in verification_lock_v1.json")
+
     for sid, syn in cube.get("syndromes", {}).items():
         for cid in syn.get("candidate_disease_ids", []):
             if cid not in diseases:
@@ -1726,7 +1785,8 @@ def evaluate_hypothesis_v2(
     decision = best["decision"]
 
     # Apply Capa 0 Hard Clinical Guardrails
-    is_zero_evidence = (len(hc["applied_evidence"]) == 0) and (not gold_confirmed) and (not definitional_excluded)
+    non_temporal_applied = [ae for ae in hc["applied_evidence"] if not str(ae["id"]).startswith("hpi_temporal_course:")]
+    is_zero_evidence = (len(non_temporal_applied) == 0) and (not gold_confirmed) and (not definitional_excluded)
     if gold_confirmed:
         decision = "RULED_IN_TREAT"
         reason_code = "DEFINITIONAL_GOLD_STANDARD_CONFIRMED"
@@ -1755,7 +1815,6 @@ def evaluate_hypothesis_v2(
         and (not abcde_critical)
         and len(done_tests) == 0
     ):
-        non_temporal_applied = [ae for ae in hc["applied_evidence"] if not str(ae["id"]).startswith("hpi_temporal_course:")]
         all_coarse_only = len(non_temporal_applied) > 0 and all(str(ae["id"]).startswith("coarse_symptom:") for ae in non_temporal_applied)
         weak_single_non_rf = False
         if len(non_temporal_applied) == 1:
@@ -1929,10 +1988,17 @@ def evaluate_hypothesis_v2(
     )
 
     active_rf_set = set(active_red_flags)
-    stat_filtered = [
-        sa for sa in disease.get("mandatory_stat_actions", [])
-        if not sa.get("trigger_red_flag_ids") or any(rf in active_rf_set for rf in sa["trigger_red_flag_ids"])
-    ]
+    stat_filtered: list[dict[str, Any]] = []
+    if not is_zero_evidence:
+        for sa in disease.get("mandatory_stat_actions", []):
+            if sa.get("trigger_red_flag_ids"):
+                if any(rf in active_rf_set for rf in sa["trigger_red_flag_ids"]):
+                    stat_filtered.append(sa)
+            elif isinstance(sa.get("trigger_min_posterior"), (int, float)):
+                if hc["posterior_mid"] >= float(sa["trigger_min_posterior"]):
+                    stat_filtered.append(sa)
+            else:
+                stat_filtered.append(sa)
 
     return {
         "disease_id": disease["id"],
@@ -2233,6 +2299,7 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
 
     replaced_keys: set[str] = set()
     resolved_shared_targets: list[dict[str, str]] = []
+    resolved_coarse_targets: list[dict[str, dict[str, Any]]] = []
     f_id_to_sc: dict[str, list[int]] = {}
     t_id_to_sc: dict[str, list[int]] = {}
     f_canon_to_sc: dict[str, int] = {}
@@ -2253,6 +2320,13 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             for nid in sc.get("matches_native_test_ids") or []:
                 t_id_to_sc.setdefault(nid, []).append(idx_sc)
         resolved_shared_targets.append(targets)
+        coarse_copy: dict[str, dict[str, Any]] = {}
+        for k, spec in (sc.get("coarse_evidence_targets") or {}).items():
+            sc_spec = dict(spec)
+            if "subsumed_by_native_findings" in sc_spec and sc_spec["subsumed_by_native_findings"] is not None:
+                sc_spec["subsumed_by_native_findings"] = list(sc_spec["subsumed_by_native_findings"])
+            coarse_copy[k] = sc_spec
+        resolved_coarse_targets.append(coarse_copy)
 
     for did in sorted(diseases.keys()):
         d = diseases[did]
@@ -2267,6 +2341,30 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 if did not in resolved_shared_targets[sc_idx]:
                     resolved_shared_targets[sc_idx][did] = f["id"]
                 replaced_keys.add(f"{did}:{f['id']}")
+            for parent_cid in f.get("coarse_parent_ids") or []:
+                if parent_cid not in f_canon_to_sc:
+                    continue
+                sc_idx = f_canon_to_sc[parent_cid]
+                if did in resolved_shared_targets[sc_idx]:
+                    continue
+                cmap = resolved_coarse_targets[sc_idx]
+                if did not in cmap:
+                    raw_lo = float((f.get("lr_pos") or {}).get("low", 1.3))
+                    raw_hi = float((f.get("lr_pos") or {}).get("high", 1.8))
+                    lr_lo = round(min(1.25, max(1.05, raw_lo * 0.65)), 2)
+                    lr_hi = round(min(1.80, max(lr_lo + 0.15, raw_hi * 0.65)), 2)
+                    cmap[did] = {
+                        "lr_pos": {"low": lr_lo, "high": lr_hi},
+                        "axis": f.get("independence_group", "semiology"),
+                        "r_g": 0.55,
+                        "evidence_grade": "C",
+                        "subsumed_by_native_findings": [f["id"]],
+                    }
+                else:
+                    subs = list(cmap[did].get("subsumed_by_native_findings") or [])
+                    if f["id"] not in subs:
+                        subs.append(f["id"])
+                    cmap[did] = {**cmap[did], "subsumed_by_native_findings": subs}
         for t in d.get("hypothesis_validation_tests", []):
             for sc_idx in t_id_to_sc.get(t["id"], ()):
                 if did not in resolved_shared_targets[sc_idx]:
@@ -2299,11 +2397,12 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
     catalog: list[dict[str, Any]] = []
     for idx_sc, sc in enumerate(shared_concepts):
         targets = resolved_shared_targets[idx_sc]
+        coarse_targets = resolved_coarse_targets[idx_sc]
         settings_union: set[str] = set()
         for did in targets.keys():
             if did in diseases:
                 settings_union.update(diseases[did].get("pretest_priors_by_setting", {}).keys())
-        for did in (sc.get("coarse_evidence_targets") or {}).keys():
+        for did in coarse_targets.keys():
             if did in diseases:
                 settings_union.update(diseases[did].get("pretest_priors_by_setting", {}).keys())
         default_layer = "objective_physical_exam" if sc["kind"] == "finding" else "diagnostic_test"
@@ -2355,8 +2454,8 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
         }
         if sc.get("granularity"):
             sc_entry["granularity"] = sc["granularity"]
-        if sc.get("coarse_evidence_targets"):
-            sc_entry["coarse_evidence_targets"] = sc["coarse_evidence_targets"]
+        if coarse_targets:
+            sc_entry["coarse_evidence_targets"] = coarse_targets
         catalog.append(sc_entry)
 
     for did in sorted(diseases.keys()):
@@ -2623,6 +2722,67 @@ def _clean_num(val: Any) -> float | None:
     return None
 
 
+def _resolve_effective_age_days(demo: dict[str, Any] | None) -> float | None:
+    if not demo:
+        return None
+    age_days = _clean_num(demo.get("age_days"))
+    if age_days is not None and age_days >= 0.0:
+        return age_days
+    age_years = _clean_num(demo.get("age_years"))
+    if age_years is not None and age_years >= 0.0:
+        return age_years * 365.25
+    return None
+
+
+def _get_pediatric_vital_cutoffs(eff_age_days: float | None) -> dict[str, float] | None:
+    if eff_age_days is None or eff_age_days >= 18.0 * 365.25:
+        return None
+    age_y = eff_age_days / 365.25
+    if eff_age_days < 28.0:
+        return {"hr_high": 180.0, "hr_norm_max": 160.0, "rr_high": 60.0, "rr_norm_max": 50.0, "rr_crit_high": 65.0, "rr_crit_low": 25.0, "sbp_hypo": 60.0, "sbp_norm_min": 65.0, "dbp_hypo": 30.0, "map_hypo": 35.0, "si_crit": 2.2, "glu_hypo": 45.0}
+    if eff_age_days < 365.25:
+        return {"hr_high": 160.0, "hr_norm_max": 150.0, "rr_high": 50.0, "rr_norm_max": 40.0, "rr_crit_high": 55.0, "rr_crit_low": 20.0, "sbp_hypo": 70.0, "sbp_norm_min": 75.0, "dbp_hypo": 35.0, "map_hypo": 45.0, "si_crit": 1.9, "glu_hypo": 60.0}
+    if eff_age_days < 3.0 * 365.25:
+        return {"hr_high": 150.0, "hr_norm_max": 135.0, "rr_high": 40.0, "rr_norm_max": 32.0, "rr_crit_high": 45.0, "rr_crit_low": 16.0, "sbp_hypo": 70.0 + 2.0 * age_y, "sbp_norm_min": 80.0, "dbp_hypo": 40.0, "map_hypo": 50.0, "si_crit": 1.5, "glu_hypo": 60.0}
+    if eff_age_days < 6.0 * 365.25:
+        return {"hr_high": 140.0, "hr_norm_max": 125.0, "rr_high": 34.0, "rr_norm_max": 28.0, "rr_crit_high": 38.0, "rr_crit_low": 14.0, "sbp_hypo": 70.0 + 2.0 * age_y, "sbp_norm_min": 85.0, "dbp_hypo": 45.0, "map_hypo": 55.0, "si_crit": 1.3, "glu_hypo": 60.0}
+    if eff_age_days < 12.0 * 365.25:
+        return {"hr_high": 120.0, "hr_norm_max": 110.0, "rr_high": 30.0, "rr_norm_max": 24.0, "rr_crit_high": 32.0, "rr_crit_low": 12.0, "sbp_hypo": min(90.0, 70.0 + 2.0 * age_y), "sbp_norm_min": 95.0, "dbp_hypo": 50.0, "map_hypo": 60.0, "si_crit": 1.15, "glu_hypo": 60.0}
+    return {"hr_high": 110.0, "hr_norm_max": 100.0, "rr_high": 26.0, "rr_norm_max": 20.0, "rr_crit_high": 30.0, "rr_crit_low": 10.0, "sbp_hypo": 90.0, "sbp_norm_min": 100.0, "dbp_hypo": 55.0, "map_hypo": 65.0, "si_crit": 1.0, "glu_hypo": 60.0}
+
+
+def _is_disease_biologically_eligible(
+    disease: dict[str, Any],
+    demographics: dict[str, Any] | None = None,
+    modifiers: dict[str, Any] | None = None,
+) -> bool:
+    el = disease.get("eligibility")
+    if not isinstance(el, dict):
+        return True
+    eff_age_days = _resolve_effective_age_days(demographics)
+    if eff_age_days is not None:
+        if el.get("age_days_min") is not None and eff_age_days < float(el["age_days_min"]):
+            return False
+        if el.get("age_days_max") is not None and eff_age_days > float(el["age_days_max"]):
+            return False
+    sex = (demographics or {}).get("sex")
+    if el.get("sex") == "female" and sex == "male":
+        return False
+    if el.get("sex") == "male" and sex == "female":
+        return False
+    preg_mod = (modifiers or {}).get("pregnancy")
+    if el.get("pregnancy") in ("required", "postpartum_or_pregnant"):
+        if sex == "male":
+            return False
+        if eff_age_days is not None and (eff_age_days < 9.0 * 365.25 or eff_age_days > 60.0 * 365.25):
+            return False
+        if preg_mod is False:
+            return False
+    elif el.get("pregnancy") == "excluded" and preg_mod is True:
+        return False
+    return True
+
+
 def compile_bedside_vitals(
     bedside_vitals: dict[str, Any] | None = None,
     abcde_flags: dict[str, Any] | None = None,
@@ -2654,6 +2814,8 @@ def compile_bedside_vitals(
     glucose = _clean_num(v.get("capillary_glucose_mg_dl"))
 
     age_years = _clean_num(demo.get("age_years"))
+    eff_age_days = _resolve_effective_age_days(demo)
+    pals = _get_pediatric_vital_cutoffs(eff_age_days)
     weight_kg = _clean_num(demo.get("weight_kg"))
     height_cm = _clean_num(demo.get("height_cm"))
 
@@ -2712,7 +2874,7 @@ def compile_bedside_vitals(
             q_hi += 1
     else:
         q_hi += 1
-    qsofa_interval = {"low": q_lo, "high": q_hi} if q_known >= 1 else None
+    qsofa_interval = {"low": q_lo, "high": q_hi} if (pals is None and q_known >= 1) else None
 
     # NEWS2 partial interval [low, high] (7 parameters; max 20)
     n_entered = 0
@@ -2768,9 +2930,9 @@ def compile_bedside_vitals(
         n_hi += pts
     else:
         n_hi += 3
-    news2_interval = {"low": n_lo, "high": n_hi, "entered_params": n_entered} if n_entered >= 1 else None
+    news2_interval = {"low": n_lo, "high": n_hi, "entered_params": n_entered} if (pals is None and n_entered >= 1) else None
 
-    # Derived canonical vital concept findings (anti-conflict, gray-zone safe & zero Disease #6 collisions)
+    # Derived canonical vital concept findings (anti-conflict, gray-zone safe & PALS age-stratified for <18y)
     derived_findings: dict[str, str] = {}
     if temp_c is not None:
         if temp_c >= 38.0:
@@ -2780,27 +2942,35 @@ def compile_bedside_vitals(
         else:
             derived_findings["concept_fever"] = "absent"
 
+    hr_high = pals["hr_high"] if pals else 100.0
+    hr_norm_max = pals["hr_norm_max"] if pals else 90.0
     if hr_bpm is not None:
-        if hr_bpm > 100.0:
+        if hr_bpm > hr_high:
             derived_findings["concept_tachycardia"] = "present"
-        elif hr_bpm <= 90.0:
+        elif hr_bpm <= hr_norm_max:
             derived_findings["concept_tachycardia"] = "absent"
 
+    rr_high = pals["rr_high"] if pals else 30.0
+    rr_norm_max = pals["rr_norm_max"] if pals else 19.9999
     if rr_bpm is not None:
-        if rr_bpm >= 30.0:
+        if rr_bpm >= rr_high:
             derived_findings["concept_tachypnea"] = "present"
-        elif rr_bpm < 20.0:
+        elif (rr_bpm <= rr_norm_max) if pals else (rr_bpm < 20.0):
             derived_findings["concept_tachypnea"] = "absent"
 
+    sbp_hypo = pals["sbp_hypo"] if pals else 90.0
+    sbp_norm_min = pals["sbp_norm_min"] if pals else 100.0
+    dbp_hypo = pals["dbp_hypo"] if pals else 60.0
+    map_hypo = pals["map_hypo"] if pals else 65.0
     if sbp_mmhg is not None or dbp_mmhg is not None:
         is_hypotensive = (
-            (sbp_mmhg is not None and sbp_mmhg < 90.0)
-            or (dbp_mmhg is not None and dbp_mmhg <= 60.0)
-            or (map_mmhg is not None and map_mmhg < 65.0)
+            (sbp_mmhg is not None and sbp_mmhg < sbp_hypo)
+            or (dbp_mmhg is not None and (dbp_mmhg < dbp_hypo if pals else dbp_mmhg <= 60.0))
+            or (map_mmhg is not None and map_mmhg < map_hypo)
         )
         if is_hypotensive:
             derived_findings["concept_hypotension"] = "present"
-        elif sbp_mmhg is not None and sbp_mmhg >= 100.0 and (dbp_mmhg is None or dbp_mmhg > 60.0):
+        elif sbp_mmhg is not None and sbp_mmhg >= sbp_norm_min and (dbp_mmhg is None or dbp_mmhg > dbp_hypo):
             derived_findings["concept_hypotension"] = "absent"
 
     if spo2_pct is not None or on_supp_o2:
@@ -2832,26 +3002,30 @@ def compile_bedside_vitals(
     if bmi is not None and bmi >= 30.0 and mods.get("obesity_bmi_ge_30") is None:
         derived_modifiers["obesity_bmi_ge_30"] = True
 
-    # ABCDE instability & immediate STAT alerts
+    # ABCDE instability & immediate STAT alerts (PALS age-adjusted for <18y)
+    rr_crit_high = pals["rr_crit_high"] if pals else 30.0
+    rr_crit_low = pals["rr_crit_low"] if pals else 8.0
+    si_crit = pals["si_crit"] if pals else 1.0
+    glu_hypo = pals["glu_hypo"] if pals else 70.0
     airway_crit = bool(ab.get("airway_compromised")) or (gcs_total is not None and gcs_total <= 8) or (avpu == "U")
     breathing_crit = (
         bool(ab.get("breathing_distress"))
         or (spo2_pct is not None and spo2_pct < 90.0)
         or (sf_ratio is not None and sf_ratio < 315.0)
-        or (rr_bpm is not None and (rr_bpm >= 30.0 or rr_bpm <= 8.0))
+        or (rr_bpm is not None and (rr_bpm >= rr_crit_high or rr_bpm <= rr_crit_low))
     )
     circulation_crit = (
         bool(ab.get("circulation_shock_or_hypoperfusion"))
-        or (sbp_mmhg is not None and sbp_mmhg < 90.0)
-        or (map_mmhg is not None and map_mmhg < 65.0)
-        or (shock_index is not None and shock_index >= 1.0)
+        or (sbp_mmhg is not None and sbp_mmhg < sbp_hypo)
+        or (map_mmhg is not None and map_mmhg < map_hypo)
+        or (shock_index is not None and shock_index >= si_crit)
     )
     disability_crit = (
         bool(ab.get("disability_acute_altered_mental"))
         or (gcs_total is not None and gcs_total <= 12)
         or (avpu in ("P", "U"))
     )
-    hypoglycemia_crit = glucose is not None and glucose < 70.0
+    hypoglycemia_crit = glucose is not None and glucose < glu_hypo
     abcde_critical = airway_crit or breathing_crit or circulation_crit or disability_crit or hypoglycemia_crit
 
     stat_vital_alerts: list[dict[str, Any]] = []
@@ -2944,17 +3118,33 @@ def _eval_prefill_expr(
     modifiers: dict[str, Any],
     demo: dict[str, Any],
     vit: dict[str, Any],
+    disease: dict[str, Any] | None = None,
 ) -> bool:
     op = expr.get("op")
     if op == "any_of":
-        return any(_eval_prefill_expr(sub, setting, fmap, tmap, modifiers, demo, vit) for sub in expr.get("rules", []))
+        return any(_eval_prefill_expr(sub, setting, fmap, tmap, modifiers, demo, vit, disease) for sub in expr.get("rules", []))
     if op == "all_of":
-        return all(_eval_prefill_expr(sub, setting, fmap, tmap, modifiers, demo, vit) for sub in expr.get("rules", []))
+        return all(_eval_prefill_expr(sub, setting, fmap, tmap, modifiers, demo, vit, disease) for sub in expr.get("rules", []))
     if op == "finding":
         return fmap.get(expr["id"]) == expr["state"]
     if op == "test_state":
         val = tmap.get(expr["id"])
         return isinstance(val, str) and val in expr.get("values", [])
+    if op == "test_stratum":
+        raw_val = tmap.get(expr["id"])
+        if raw_val in ("not_done", "unknown", None):
+            return False
+        allowed = [str(x) for x in (expr.get("strata") or expr.get("values") or [])]
+        if isinstance(raw_val, str) and raw_val in allowed:
+            return True
+        if disease is None:
+            return False
+        t_obj = next((t for t in disease.get("hypothesis_validation_tests", []) if t["id"] == expr["id"]), None)
+        if t_obj is None:
+            return False
+        _, _, st_label, _ = _resolve_test_observation(t_obj, raw_val, modifiers, setting, _clean_num(demo.get("age_years")))
+        matched_id = st_label.split("(")[0]
+        return matched_id in allowed
     if op == "test_numeric_setting_cutoff":
         val = tmap.get(expr["id"])
         if not isinstance(val, (int, float)) or isinstance(val, bool):
@@ -2995,9 +3185,9 @@ def derive_criteria_prefill_for_disease(
             rule = it.get("prefill_rule")
             if not isinstance(rule, dict):
                 continue
-            if rule.get("true_when") and _eval_prefill_expr(rule["true_when"], setting, fmap, tmap, modifiers, demo, vit):
+            if rule.get("true_when") and _eval_prefill_expr(rule["true_when"], setting, fmap, tmap, modifiers, demo, vit, disease):
                 auto[it["id"]] = "true"
-            elif rule.get("false_when") and _eval_prefill_expr(rule["false_when"], setting, fmap, tmap, modifiers, demo, vit):
+            elif rule.get("false_when") and _eval_prefill_expr(rule["false_when"], setting, fmap, tmap, modifiers, demo, vit, disease):
                 auto[it["id"]] = "false"
     merged = dict(auto)
     for k, v in (manual_ans or {}).items():
@@ -3705,15 +3895,32 @@ def _get_zero_baseline_for_setting(
     cube: dict[str, Any],
     idx: dict[str, Any],
     setting: str,
+    active_tempo: dict[str, Any] | None = None,
 ) -> dict[str, dict[str, Any]]:
     cache = idx["zero_baseline_by_setting"]
-    if setting in cache:
-        return cache[setting]
+    cache_key = f"{setting}:{active_tempo['tempo_id']}" if active_tempo is not None else setting
+    if cache_key in cache:
+        return cache[cache_key]
     diseases = cube["diseases"]
     large_pool = len(diseases) > 50
     setting_cache: dict[str, dict[str, Any]] = {}
     for did in idx["diseases_by_setting"].get(setting, []):
         d = diseases[did]
+        extra_items: list[dict[str, Any]] | None = None
+        if active_tempo is not None:
+            sslr = _resolve_tempo_sslr_for_disease(d, active_tempo)
+            if sslr is not None:
+                extra_items = [{
+                    "id": f"hpi_temporal_course:{active_tempo['tempo_id']}",
+                    "source_kind": "finding",
+                    "state": active_tempo["tempo_id"],
+                    "axis": "temporal_course",
+                    "r_g": 0.0,
+                    "lr_used": {"low": float(sslr["low"]), "high": float(sslr["high"])},
+                    "beta": SKJ_BETA_SEMIOLOGY,
+                    "eta": GRADE_EPIST_ETA["C"],
+                    "e_spec": 0.0,
+                }]
         ev = evaluate_hypothesis_v2(
             d,
             setting,
@@ -3722,6 +3929,7 @@ def _get_zero_baseline_for_setting(
             {},
             None,
             cube_version=cube["cube_version"],
+            extra_evidence_items=extra_items,
             skip_voi=large_pool,
             skip_audit=large_pool,
         )
@@ -3746,8 +3954,9 @@ def _get_zero_baseline_for_setting(
             "sem_eff_bf": ev["effective_bayes_factor"],
             "criteria_summaries": csums,
             "rx_coupling": rx_c,
+            "extra_items": extra_items,
         }
-    cache[setting] = setting_cache
+    cache[cache_key] = setting_cache
     return setting_cache
 
 
@@ -3984,6 +4193,7 @@ def evaluate_explorer_pool(
         did for did in (idx["diseases_by_setting"].get(setting, []) if idx is not None else sorted(diseases.keys()))
         if (allowed_set is None or did in allowed_set)
         and setting in diseases[did].get("pretest_priors_by_setting", {})
+        and _is_disease_biologically_eligible(diseases[did], demographics, eff_modifiers)
     ]
 
     # 2B. Determine touched diseases & declarative criteria prefill
@@ -3996,8 +4206,6 @@ def evaluate_explorer_pool(
             touched_ids.update(idx["vital_prefill_diseases"])
         if abcde_critical:
             touched_ids.update(idx["abcde_sensitive_diseases"])
-        if has_rx_inputs or active_tempo is not None:
-            touched_ids.update(candidate_ids)
         prefill_targets = touched_ids & set(candidate_ids)
         merged_criteria = derive_criteria_prefill(
             cube, setting, pdf, pdt, eff_modifiers, demographics, bedside_vitals, per_disease_criteria,
@@ -4010,8 +4218,8 @@ def evaluate_explorer_pool(
             cube, setting, pdf, pdt, eff_modifiers, demographics, bedside_vitals, per_disease_criteria,
         )
 
-    # 3. Stage 1: Exact screening across all candidate diseases (O(1) baseline hit for untouched diseases)
-    zero_base = _get_zero_baseline_for_setting(cube, idx, setting) if (use_fast_index and idx is not None) else {}
+    # 3. Stage 1: Exact screening across all candidate diseases (O(1) baseline hit incl. cached tempo & Rx-clean!)
+    zero_base = _get_zero_baseline_for_setting(cube, idx, setting, active_tempo) if (use_fast_index and idx is not None) else {}
     large_pool = len(diseases) > 50
     evals: dict[str, dict[str, Any]] = {}
     eval_has_voi: dict[str, bool] = {}
@@ -4024,17 +4232,39 @@ def evaluate_explorer_pool(
 
     for did in candidate_ids:
         d = diseases[did]
+        precomputed_rx_c: dict[str, Any] | None = None
         if use_fast_index and did not in touched_ids and did in zero_base:
             zb = zero_base[did]
-            evals[did] = zb["eval"]
-            eval_has_voi[did] = zb["has_voi"]
-            sem_probs[did] = zb["sem_prob"]
-            sem_bfs[did] = zb["sem_eff_bf"]
-            criteria_summaries_by_did[did] = zb["criteria_summaries"]
-            rx_couplings[did] = zb["rx_coupling"]
-            extra_items_by_did[did] = None
-            rx_args_by_did[did] = (None, None)
-            continue
+            if not has_rx_inputs:
+                evals[did] = zb["eval"]
+                eval_has_voi[did] = zb["has_voi"]
+                sem_probs[did] = zb["sem_prob"]
+                sem_bfs[did] = zb["sem_eff_bf"]
+                criteria_summaries_by_did[did] = zb["criteria_summaries"]
+                rx_couplings[did] = zb["rx_coupling"]
+                extra_items_by_did[did] = zb["extra_items"]
+                rx_args_by_did[did] = (None, None)
+                continue
+            precomputed_rx_c = estimate_disease_rx_coupling(
+                d, setting, baseline_drug_ids, allergies,
+                baseline_external_drugs=baseline_external_drugs, cube=cube,
+            )
+            if (
+                not precomputed_rx_c["alerts"]
+                and precomputed_rx_c["harm_delta_full_clu"] == 0.0
+                and precomputed_rx_c["harm_delta_emp_clu"] == 0.0
+                and not precomputed_rx_c["all_1l_blocked"]
+                and precomputed_rx_c["safe_alternative_line_label_es"] is None
+            ):
+                evals[did] = zb["eval"]
+                eval_has_voi[did] = zb["has_voi"]
+                sem_probs[did] = zb["sem_prob"]
+                sem_bfs[did] = zb["sem_eff_bf"]
+                criteria_summaries_by_did[did] = zb["criteria_summaries"]
+                rx_couplings[did] = zb["rx_coupling"]
+                extra_items_by_did[did] = zb["extra_items"]
+                rx_args_by_did[did] = (None, None)
+                continue
 
         extra_items: list[dict[str, Any]] | None = None
         if active_tempo is not None:
@@ -4076,7 +4306,7 @@ def evaluate_explorer_pool(
         extra_items_by_did[did] = extra_items
 
         if has_rx_inputs:
-            rx_c = estimate_disease_rx_coupling(
+            rx_c = precomputed_rx_c if precomputed_rx_c is not None else estimate_disease_rx_coupling(
                 d, setting, baseline_drug_ids, allergies,
                 baseline_external_drugs=baseline_external_drugs, cube=cube,
             )
@@ -4238,10 +4468,13 @@ def evaluate_explorer_pool(
     ruled_out_hypotheses.sort(key=lambda x: (-x["posterior_mid"], x["disease_id"]))
     background_hypotheses.sort(key=lambda x: (-x["posterior_mid"], x["disease_id"]))
 
-    # 5. Coexistence alerts across all declared syndrome pairs
+    # 5. Coexistence alerts across all declared syndrome pairs (strictly active evidence-supported pairs only!)
+    active_by_id = {h["disease_id"]: h for h in active_hypotheses}
     coexistence_alerts: list[dict[str, Any]] = []
     for d1, d2, note_es in coexistence_pairs:
-        if d1 in evals and d2 in evals:
+        h1 = active_by_id.get(d1)
+        h2 = active_by_id.get(d2)
+        if h1 is not None and h2 is not None and d1 in evals and d2 in evals and h1["log_bayes_factor"] > 0.0 and h2["log_bayes_factor"] > 0.0:
             e1, e2 = evals[d1], evals[d2]
             a1 = e1["posterior_mid"] >= e1["stakes_clu"]["p_star"] or e1["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
             a2 = e2["posterior_mid"] >= e2["stakes_clu"]["p_star"] or e2["decision"] in ("RULED_IN_TREAT", "EMPIRIC_TREAT_AND_TEST")
@@ -4509,8 +4742,9 @@ def audit_disease_maturity_v2(
         if dr["pascal_concomitant_link"]["link_status"] == "linked_verified"
         or len(infer_tags_from_atc(dr.get("atc"))) > 0
     ]
-    has_rx1 = len(schemes) >= 1 and sum(len(sc["lines"]) for sc in schemes) >= 2 and len(all_drugs) >= 1
-    has_rx2 = has_rx1 and (len(linked_drugs) >= 1 or len(tier2_covered) >= 1) and len(disease.get("drug_disease_guardrails", [])) >= 1
+    has_non_pharm = any(bool(sc.get("non_pharmacologic_modality")) for sc in schemes)
+    has_rx1 = len(schemes) >= 1 and sum(len(sc["lines"]) for sc in schemes) >= 2 and (len(all_drugs) >= 1 or has_non_pharm)
+    has_rx2 = has_rx1 and (len(linked_drugs) >= 1 or len(tier2_covered) >= 1 or has_non_pharm) and len(disease.get("drug_disease_guardrails", [])) >= 1
     rx_level = "Rx2" if has_rx2 else ("Rx1" if has_rx1 else "Rx0")
 
     if d_level == "D3" and e_level == "E1" and rx_level == "Rx2" and has_golden_parity:
@@ -4545,8 +4779,14 @@ def audit_disease_maturity_v2(
 # 8. 30 FORMAL CLINICAL & MATHEMATICAL AXIOMS (CLOSING D1-D8) + GOLDEN VECTORS
 # =============================================================================
 
+_VIGNETTE_RUN_CACHE: dict[str, dict[str, Any]] = {}
+
+
 def run_declarative_vignettes_v2(cube: dict[str, Any]) -> dict[str, Any]:
-    """Executes all declarative per-disease clinical vignettes from data/vignettes/pilot_vignettes_v2.json."""
+    """Executes all declarative per-disease clinical vignettes from data/vignettes/pilot_vignettes_v2.json (memoized per cube build)."""
+    cache_key = f"{cube.get('cube_version')}:{len(cube.get('diseases', {}))}"
+    if cache_key in _VIGNETTE_RUN_CACHE:
+        return _VIGNETTE_RUN_CACHE[cache_key]
     ds = cube["diseases"]
     rx_catalog, _, _ = _resolve_rx_contract(cube)
     vdata = json.loads(VIGNETTES_PATH.read_text(encoding="utf-8"))
@@ -4608,7 +4848,27 @@ def run_declarative_vignettes_v2(cube: dict[str, Any]) -> dict[str, Any]:
                 "alert_ids": [a["id"] for a in pkg["disease_drug_alerts"]],
                 "output_sha256_prefix": pkg["audit_envelope"]["output_sha256_prefix"],
             }
+    _VIGNETTE_RUN_CACHE[cache_key] = results
     return results
+
+
+def summarize_explorer_for_golden(res: dict[str, Any]) -> dict[str, Any]:
+    """
+    Compresses `background_hypotheses` into a cryptographic digest `{background_count, background_sha256}`
+    while keeping 100% of active_hypotheses, ruled_out_hypotheses, VoI recommendations, coexistence alerts,
+    STAT actions, and audit_envelope intact so golden_vectors_v2.json stays <1 MB even at N=1,211+.
+    """
+    out = dict(res)
+    bg = out.pop("background_hypotheses", [])
+    bg_digest_rows = [
+        [h["disease_id"], h["decision"], fmt6(float(h["posterior_mid"])), fmt6(float(h["evpi_clu"]))]
+        for h in bg
+    ]
+    out["background_count"] = len(bg)
+    out["background_sha256"] = hashlib.sha256(
+        json.dumps(bg_digest_rows, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    ).hexdigest()[:16]
+    return out
 
 
 def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) -> dict[str, Any]:
@@ -4699,7 +4959,7 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
             for did, entry in sorted(ds.items())
         },
         "gv8_global_explorer_pool": {
-            "er_mixed_dyspnea_immunocompetent": evaluate_explorer_pool(
+            "er_mixed_dyspnea_immunocompetent": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={
@@ -4709,41 +4969,41 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                     "elevated_jvp_hepatojugular": "present",
                 },
                 patient_modifiers={"host_immune_status": "immunocompetent"},
-            ),
-            "outpatient_depression_phq9_14": evaluate_explorer_pool(
+            )),
+            "outpatient_depression_phq9_14": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "outpatient",
                 concept_findings={"depressed_mood_2w": "present", "suicidal_ideation_or_plan": "present"},
                 concept_tests={"phq9_screen": 14},
-            ),
-            "er_active_seizure_stat_lane": evaluate_explorer_pool(
+            )),
+            "er_active_seizure_stat_lane": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={"continuous_gtc_ge_5min": "present"},
-            ),
-            "ward_febrile_ic_hrct_pos": evaluate_explorer_pool(
+            )),
+            "ward_febrile_ic_hrct_pos": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "ward",
                 concept_findings={"concept_fever_refractory": "present"},
                 concept_tests={"hrct_chest": "positive"},
                 chief_complaint_id="cc_fever_infection",
-            ),
-            "er_dyspnea_cc_with_seizure_no_tunnel_vision": evaluate_explorer_pool(
+            )),
+            "er_dyspnea_cc_with_seizure_no_tunnel_vision": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={"continuous_gtc_ge_5min": "present"},
                 chief_complaint_id="cc_dyspnea_respiratory",
-            ),
+            )),
         },
         "gv9_sprint12_propedeutics_and_rx_coupling": {
-            "er_vitals_grayzone_hypoglycemia_stat": evaluate_explorer_pool(
+            "er_vitals_grayzone_hypoglycemia_stat": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 bedside_vitals={"temp_c": 38.6, "hr_bpm": 112, "rr_bpm": 26, "sbp_mmhg": 108, "dbp_mmhg": 66, "spo2_pct": 90, "capillary_glucose_mg_dl": 52},
                 demographics={"age_years": 78, "weight_kg": 92, "height_cm": 170},
                 chief_complaint_id="cc_dyspnea_respiratory",
-            ),
-            "ward_ipa_rifampin_rx_coupling": evaluate_explorer_pool(
+            )),
+            "ward_ipa_rifampin_rx_coupling": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "ward",
                 concept_findings={"concept_fever_refractory": "present"},
@@ -4752,8 +5012,8 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                 onset_tempo="subacute_weeks",
                 baseline_drug_ids=["rifampin"],
                 chief_complaint_id="cc_fever_infection",
-            ),
-            "outpatient_hfref_echo_unlocks_blue": evaluate_explorer_pool(
+            )),
+            "outpatient_hfref_echo_unlocks_blue": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "outpatient",
                 concept_findings={"orthopnea": "present", "elevated_jvp_hepatojugular": "present"},
@@ -4761,8 +5021,8 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                 demographics={"age_years": 68},
                 onset_tempo="chronic_months",
                 chief_complaint_id="cc_edema_congestion",
-            ),
-            "er_hfref_abcde_shock_and_limited_informant": evaluate_explorer_pool(
+            )),
+            "er_hfref_abcde_shock_and_limited_informant": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={"orthopnea": "absent", "pulmonary_crackles": "present"},
@@ -4771,11 +5031,11 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                 abcde_flags={"circulation_shock_or_hypoperfusion": True},
                 informant_reliability="limited_altered_sensorium",
                 chief_complaint_id="cc_dyspnea_respiratory",
-            ),
+            )),
         },
         "gv10_declarative_vignettes": run_declarative_vignettes_v2(cube),
         "gv11_coarse_subsumption_and_empiric_cap": {
-            "er_80yo_coarse_multisystem": evaluate_explorer_pool(
+            "er_80yo_coarse_multisystem": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={
@@ -4788,8 +5048,8 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                 },
                 demographics={"age_years": 80},
                 onset_tempo="acute_on_chronic",
-            ),
-            "er_hfref_coarse_plus_fine_subsumption": evaluate_explorer_pool(
+            )),
+            "er_hfref_coarse_plus_fine_subsumption": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={
@@ -4798,12 +5058,12 @@ def generate_golden_vectors_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any
                     "concept_bilateral_peripheral_edema": "present",
                     "concept_peripheral_edema": "present",
                 },
-            ),
-            "er_isolated_fever_cap_no_red": evaluate_explorer_pool(
+            )),
+            "er_isolated_fever_cap_no_red": summarize_explorer_for_golden(evaluate_explorer_pool(
                 cube,
                 "emergency",
                 concept_findings={"concept_fever": "present"},
-            ),
+            )),
         },
     }
 
@@ -7197,19 +7457,94 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         and any("lookbehind" in e.lower() for e in lb_errs),
     )
 
+    # A104: Biological Eligibility Pre-Filter (80yo male excludes neonatal/obstetric/gyn; 30yo female excludes male-uro)
+    ex_elig_80m = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"concept_fever": "present"},
+        demographics={"age_years": 80, "sex": "male"},
+        onset_tempo="acute_on_chronic",
+    )
+    all_80m_ids = {h["disease_id"] for h in (ex_elig_80m["active_hypotheses"] + ex_elig_80m["ruled_out_hypotheses"] + ex_elig_80m["background_hypotheses"])}
+    ex_elig_30f = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_findings={"concept_fever": "present"},
+        demographics={"age_years": 30, "sex": "female"},
+    )
+    all_30f_ids = {h["disease_id"] for h in (ex_elig_30f["active_hypotheses"] + ex_elig_30f["ruled_out_hypotheses"] + ex_elig_30f["background_hypotheses"])}
+    check(
+        "A104",
+        "Biological Eligibility Pre-Filter: 80yo male excludes neonatal/obstetric/gyn & 0 neonatal coexistence; 30yo female excludes male urology",
+        "neonatal_sepsis" not in all_80m_ids
+        and "neonatal_jaundice_hyperbilirubinemia" not in all_80m_ids
+        and "ectopic_pregnancy" not in all_80m_ids
+        and "ovarian_torsion" not in all_80m_ids
+        and not any("neonatal_sepsis" in al["diseases"] for al in ex_elig_80m["coexistence_alerts"])
+        and "testicular_torsion" not in all_30f_ids
+        and "acute_bacterial_prostatitis" not in all_30f_ids
+        and "ectopic_pregnancy" in all_30f_ids,
+    )
+
+    # A105: PALS Age-Stratified Pediatric Vitals (healthy 3mo infant = zero shock/tachy/tachypnea; adult qSOFA/NEWS2 disabled <18y)
+    vit_3mo_healthy = compile_bedside_vitals(
+        {"temp_c": 37.0, "hr_bpm": 138, "rr_bpm": 36, "sbp_mmhg": 82, "dbp_mmhg": 50, "spo2_pct": 99},
+        None,
+        {"age_days": 90},
+    )
+    vit_3mo_shock = compile_bedside_vitals(
+        {"temp_c": 39.1, "hr_bpm": 182, "rr_bpm": 58, "sbp_mmhg": 62, "dbp_mmhg": 32, "spo2_pct": 88},
+        None,
+        {"age_days": 90},
+    )
+    check(
+        "A105",
+        "PALS Pediatric Vitals: healthy 3mo infant (HR 138, RR 36, SBP 82) triggers 0 shock/tachy/tachypnea & disables adult qSOFA/NEWS2; septic 3mo triggers ABCDE",
+        not vit_3mo_healthy["abcde_critical"]
+        and vit_3mo_healthy["qsofa_interval"] is None
+        and vit_3mo_healthy["news2_interval"] is None
+        and vit_3mo_healthy["derived_concept_findings"].get("concept_tachycardia") == "absent"
+        and vit_3mo_healthy["derived_concept_findings"].get("concept_tachypnea") == "absent"
+        and vit_3mo_healthy["derived_concept_findings"].get("concept_hypotension") == "absent"
+        and vit_3mo_shock["abcde_critical"]
+        and vit_3mo_shock["derived_concept_findings"].get("concept_hypotension") == "present",
+    )
+
+    # A106: Tempo-Only Zero-Evidence Guard + Active-Only Coexistence + test_stratum Prefill (Neonatal Jaundice TSB 26)
+    ex_tempo_only = evaluate_explorer_pool(cube, "emergency", onset_tempo="hyperacute_min")
+    tempo_reds = [h for h in (ex_tempo_only["active_hypotheses"] + ex_tempo_only["background_hypotheses"]) if h["decision"] in ("EMPIRIC_TREAT_AND_TEST", "RULED_IN_TREAT")]
+    ex_neoj_tsb = evaluate_explorer_pool(
+        cube, "emergency",
+        concept_tests={"neonatal_total_serum_bilirubin_mg_dl": 26},
+        demographics={"age_days": 4},
+    )
+    neoj_row = next(h for h in ex_neoj_tsb["active_hypotheses"] if h["disease_id"] == "neonatal_jaundice_hyperbilirubinemia")
+    nj_crit = neoj_row["criteria_summaries"][0] if neoj_row["criteria_summaries"] else None
+    check(
+        "A106",
+        f"Tempo-Only Zero-Evidence Guard (0 Red/Blue, 0 coexistence on tempo-only) + test_stratum prefill (Neonatal TSB=26 prefills nj_c_tsb)",
+        len(tempo_reds) == 0
+        and len(ex_tempo_only["coexistence_alerts"]) == 0
+        and nj_crit is not None
+        and "nj_c_tsb" not in nj_crit["missing_item_ids"],
+    )
+
     return passed, total
 
 
 def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
     """
     Mirrors packages/core/src/shards.ts `stripDiseaseForEngineCore`: removes heavy editorial/library prose
-    while keeping 100% of fields needed for exact 0.0-drift inference, criteria prefill, narrative parsing,
-    and Tier-1/Tier-2 ATC Rx coupling.
+    and unused display/ontology metadata while keeping 100% of fields needed for exact 0.0-drift inference,
+    criteria prefill, narrative parsing, and Tier-1/Tier-2 ATC Rx coupling.
     """
     tax = d["taxonomy"]
     compact_findings: list[dict[str, Any]] = []
     for f in d.get("signs_and_symptoms", []):
-        fc = {k: v for k, v in f.items() if k not in ("clinical_pearl", "source_ref")}
+        fc = {
+            k: v
+            for k, v in f.items()
+            if k not in ("clinical_pearl", "source_ref", "frequency", "phase", "hpo_id", "snomed_ct")
+            and not (k == "evidence_origin" and v != "expert_calibrated")
+        }
         compact_findings.append(fc)
 
     compact_tests: list[dict[str, Any]] = []
@@ -7217,7 +7552,11 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
         tc = {
             k: v
             for k, v in t.items()
-            if k not in ("hypothesis_purpose", "expected_findings", "limitations_and_pitfalls", "source_ref", "guideline_refs")
+            if k not in (
+                "hypothesis_purpose", "expected_findings", "limitations_and_pitfalls",
+                "source_ref", "guideline_refs", "sensitivity", "specificity", "loinc_code",
+            )
+            and not (k == "evidence_origin" and v != "expert_calibrated")
         }
         compact_tests.append(tc)
 
@@ -7236,13 +7575,10 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
                 compact_drugs.append({
                     "drug_name_es": dr["drug_name_es"],
                     "inn_en": dr["inn_en"],
-                    "rxcui": dr["rxcui"],
                     "atc": dr["atc"],
-                    "role_in_regimen": dr.get("role_in_regimen", "primary"),
                     "pascal_concomitant_link": {
                         "link_status": pcl.get("link_status"),
                         "pascal_rx_drug_id": pcl.get("pascal_rx_drug_id"),
-                        "medication_order_template": pcl.get("medication_order_template"),
                     },
                 })
             compact_lines.append({
@@ -7262,23 +7598,15 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {
         "id": d["id"],
         "name_es": d["name_es"],
-        "name_en": d["name_en"],
         "declared_maturity_tier": d["declared_maturity_tier"],
         "diagnostic_paradigm": d["diagnostic_paradigm"],
-        "last_reviewed_at": d["last_reviewed_at"],
         "taxonomy": {
             "icd11": {
                 "code": tax["icd11"]["code"],
-                "title_es": tax["icd11"]["title_es"],
                 "chapter_code": tax["icd11"]["chapter_code"],
-                "chapter_name_es": tax["icd11"]["chapter_name_es"],
             },
-            "synonyms_es": tax.get("synonyms_es", []),
-            "specialties": tax.get("specialties", []),
-            "organ_systems": tax.get("organ_systems", []),
             "etiology_category": tax["etiology_category"],
             "temporal_pattern": tax["temporal_pattern"],
-            "is_rare_disease": tax.get("is_rare_disease", False),
         },
         "clinical_overview": {
             "contextos_atencion": d.get("clinical_overview", {}).get("contextos_atencion", []),
@@ -7296,6 +7624,8 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
         "treatment_schemes": compact_schemes,
         "drug_disease_guardrails": d.get("drug_disease_guardrails", []),
     }
+    if "eligibility" in d and d["eligibility"]:
+        out["eligibility"] = d["eligibility"]
     if "prior_spectrum_overrides" in d and d["prior_spectrum_overrides"]:
         out["prior_spectrum_overrides"] = d["prior_spectrum_overrides"]
     if "onset_tempo_overrides" in d and d["onset_tempo_overrides"]:
@@ -7368,6 +7698,27 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
         by_chapter.setdefault(ch, []).append(did)
         chapter_names[ch] = icd["chapter_name_es"]
         disease_to_chapter[did] = ch
+        mat = audit_disease_maturity_v2(d, all_guidelines, None, True, all_citations)
+        g_seen: list[str] = []
+        def _add_gid(gid: str | None) -> None:
+            if gid and gid not in g_seen and gid in all_guidelines:
+                g_seen.append(gid)
+        for p in d.get("provenance", []):
+            if p.get("type") == "GUIDELINE":
+                _add_gid(p.get("id"))
+        for t in d.get("hypothesis_validation_tests", []):
+            for gid in t.get("guideline_refs", []):
+                _add_gid(gid)
+        for sc in d.get("treatment_schemes", []):
+            for ln in sc.get("lines", []):
+                for gr in ln.get("guideline_recommendations", []):
+                    _add_gid(gr.get("guideline_id"))
+        for gr in d.get("drug_disease_guardrails", []):
+            _add_gid(gr.get("guideline_ref"))
+        g_badges = [
+            f"{all_guidelines[gid]['organization']} {all_guidelines[gid]['year']}"
+            for gid in g_seen[:2]
+        ]
         library_index.append({
             "id": d["id"],
             "name_es": d["name_es"],
@@ -7383,6 +7734,10 @@ def export_sharded_cube_v3(cube: dict[str, Any], full_cube_bytes: int) -> dict[s
             "synonyms_es": d["taxonomy"].get("synonyms_es", []),
             "care_settings": d.get("clinical_overview", {}).get("contextos_atencion", []),
             "summary_es": d.get("clinical_overview", {}).get("resumen_clinico", "")[:220],
+            "vector_maturity": mat["vector_maturity"],
+            "signs_count": len(d.get("signs_and_symptoms", [])),
+            "tests_count": len(d.get("hypothesis_validation_tests", [])),
+            "guideline_badges": g_badges,
         })
 
     chapters_meta: dict[str, Any] = {}
@@ -7544,7 +7899,11 @@ def main() -> int:
     CUBE_SEED_V2_PATH.write_text(cube_str, encoding="utf-8")
     CORE_BUNDLED_CUBE_V2_PATH.parent.mkdir(parents=True, exist_ok=True)
     CORE_BUNDLED_CUBE_V2_PATH.write_text(cube_str, encoding="utf-8")
-    print(f"Wrote consolidated v2 cube: {CUBE_SEED_V2_PATH} (+ synced {CORE_BUNDLED_CUBE_V2_PATH})")
+    CORE_RX_CONTRACT_PATH.write_text(
+        json.dumps(cube["rx_contract"], separators=(",", ":"), ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Wrote consolidated v2 cube: {CUBE_SEED_V2_PATH} (+ synced {CORE_BUNDLED_CUBE_V2_PATH} & {CORE_RX_CONTRACT_PATH})")
 
     manifest_v3 = export_sharded_cube_v3(cube, full_cube_bytes)
     print(
@@ -7556,8 +7915,9 @@ def main() -> int:
     passed, total = run_30_axioms_v2(cube, pascal_rx_kb)
 
     gv = generate_golden_vectors_v2(cube, pascal_rx_kb)
-    GOLDEN_V2_PATH.write_text(json.dumps(gv, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote v2 golden vectors: {GOLDEN_V2_PATH}")
+    gv_str = json.dumps(gv, separators=(",", ":"), ensure_ascii=False) + "\n"
+    GOLDEN_V2_PATH.write_text(gv_str, encoding="utf-8")
+    print(f"Wrote v2 golden vectors: {GOLDEN_V2_PATH} ({len(gv_str.encode('utf-8'))/1024:.1f} KB)")
 
     elapsed = time.perf_counter() - t0
     print("-" * 80)

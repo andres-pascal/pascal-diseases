@@ -1,4 +1,4 @@
-import { PASCAL_RX_SEED_DRUGS_V21, SCHEMA_VERSION, VALID_CARE_SETTINGS, VALID_DIAGNOSTIC_PARADIGMS, VALID_EVIDENCE_GRADES, VALID_EVIDENCE_ORIGINS, VALID_ICD11_CHAPTERS, VALID_INFUSION_MODES_RX, VALID_ROUTES_RX, VALID_THERAPY_STATUS_RX } from "./constants.js";
+import { PASCAL_RX_SEED_DRUGS_V21, SCHEMA_VERSION, VALID_CARE_SETTINGS, VALID_DIAGNOSTIC_PARADIGMS, VALID_EVIDENCE_GRADES, VALID_EVIDENCE_ORIGINS, VALID_GUARDRAIL_SEVERITIES, VALID_ICD11_CHAPTERS, VALID_INFUSION_MODES_RX, VALID_ROUTES_RX, VALID_RX_LAB_FIELDS, VALID_RX_TAGS, VALID_TEMPORAL_PATTERNS, VALID_THERAPY_STATUS_RX } from "./constants.js";
 import { computeClinicalPayloadSha256 } from "./sha256.js";
 const SNAKE_ID_RE = /^[a-z][a-z0-9_]{2,63}$/;
 function hasDirectedCycle(adj) {
@@ -274,6 +274,52 @@ export function validateDiseaseEntryV2(disease, guidelinesMap, pascalRxKb, citat
     }
     for (const gr of disease.drug_disease_guardrails ?? []){
         if (gr.guideline_ref) checkGuidelineRef(gr.guideline_ref, `${did}.guardrail.${gr.id}`);
+        if (!VALID_GUARDRAIL_SEVERITIES.has(gr.severity)) {
+            errors.push(`${did}.guardrail.${gr.id}: V15 invalid severity '${gr.severity}'`);
+        }
+        for (const rtag of gr.trigger_rx_tags ?? []){
+            if (!VALID_RX_TAGS.has(rtag)) {
+                errors.push(`${did}.guardrail.${gr.id}: V16 unknown trigger_rx_tag '${rtag}' not in closed Rx taxonomy`);
+            }
+        }
+    }
+    if (clp && clp.fn_catastrophic_k !== undefined) {
+        if (!(typeof clp.fn_catastrophic_k === "number" && clp.fn_catastrophic_k >= 10.0 && clp.fn_catastrophic_k <= 100.0)) {
+            errors.push(`${did}.clp: V14 fn_catastrophic_k (${clp.fn_catastrophic_k}) outside calibrated [10, 100] scale`);
+        }
+    }
+    if (tax?.etiology_category !== "infectious") {
+        const ovStr = JSON.stringify(disease.clinical_overview ?? {}).toLowerCase();
+        const evoStr = JSON.stringify(disease.evolution ?? {}).toLowerCase();
+        if (ovStr.includes("control de foco") || evoStr.includes("control de foco")) {
+            errors.push(`${did}: V14 non-infectious boilerplate 'control de foco' detected`);
+        }
+    }
+    if (tax?.temporal_pattern && !VALID_TEMPORAL_PATTERNS.has(tax.temporal_pattern)) {
+        errors.push(`${did}: V15 invalid temporal_pattern '${tax.temporal_pattern}'`);
+    }
+    for (const t of disease.hypothesis_validation_tests ?? []){
+        for (const lb of t.feeds_pascal_rx_labs ?? []){
+            if (!VALID_RX_LAB_FIELDS.has(lb)) {
+                errors.push(`${did}.test.${t.id}: V15 invalid feeds_pascal_rx_labs field '${lb}'`);
+            }
+        }
+    }
+    for (const sa of disease.mandatory_stat_actions ?? []){
+        if (!sa.name || !sa.category || !sa.reason_es || typeof sa.turnaround_hours !== "number") {
+            errors.push(`${did}.stat.${sa.id}: V15 malformed mandatory_stat_actions schema`);
+        }
+        for (const lb of sa.feeds_pascal_rx_labs ?? []){
+            if (!VALID_RX_LAB_FIELDS.has(lb)) {
+                errors.push(`${did}.stat.${sa.id}: V15 invalid feeds_pascal_rx_labs field '${lb}'`);
+            }
+        }
+    }
+    if (disease.eligibility) {
+        const el = disease.eligibility;
+        if (el.age_days_min != null && el.age_days_max != null && el.age_days_min > el.age_days_max) {
+            errors.push(`${did}.eligibility: V15 age_days_min > age_days_max`);
+        }
     }
     if (disease.editorial_governance?.clinical_payload_sha256) {
         const expectedSha = computeClinicalPayloadSha256(disease);

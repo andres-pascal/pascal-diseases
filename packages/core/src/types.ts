@@ -43,6 +43,7 @@ export type TemporalPattern =
   | "subacute"
   | "chronic"
   | "relapsing_remitting"
+  | "episodic_recurrent"
   | "acute_on_chronic";
 
 export type EtiologyCategory =
@@ -235,6 +236,7 @@ export interface MandatoryStatActionSpec {
   readonly name: string;
   readonly category: "mimic_ruleout" | "stabilization" | "rx_safety_baseline" | "life_saving_stat";
   readonly trigger_red_flag_ids?: readonly string[];
+  readonly trigger_min_posterior?: number;
   readonly reason_es: string;
   readonly turnaround_hours: number;
   readonly feeds_pascal_rx_labs?: readonly PascalRxLabField[];
@@ -421,6 +423,7 @@ export interface ClinicalFinding {
   readonly evidence_origin?: EvidenceOrigin;
   readonly source_ref?: string;
   readonly spectrum_overrides?: readonly SpectrumOverrideSpec[];
+  readonly coarse_parent_ids?: readonly string[];
   readonly narrative_phrases_es?: readonly string[];
   readonly narrative_intrinsic_absent_es?: readonly string[];
   readonly clinical_pearl?: string;
@@ -534,6 +537,7 @@ export interface PrefillExpr {
     | "all_of"
     | "finding"
     | "test_state"
+    | "test_stratum"
     | "test_numeric_setting_cutoff"
     | "vital"
     | "vital_absent_or"
@@ -544,6 +548,7 @@ export interface PrefillExpr {
   readonly id?: string;
   readonly state?: FindingObservationState;
   readonly values?: readonly (string | number | boolean)[];
+  readonly strata?: readonly string[];
   readonly compare?: NumCompareOp;
   readonly default_cutoff?: number;
   readonly by_setting?: Readonly<Partial<Record<CareSettingDx, number>>>;
@@ -700,6 +705,7 @@ export interface TreatmentScenario {
   readonly patient_population: string;
   readonly default_horizon_days: number;
   readonly has_applicable_guidelines: boolean;
+  readonly non_pharmacologic_modality?: boolean;
   readonly lines: readonly TreatmentLine[];
 }
 
@@ -723,6 +729,13 @@ export interface EditorialGovernanceSpec {
   readonly reviewers?: readonly { readonly role: string; readonly status: string; readonly date: string }[];
 }
 
+export interface BiologicalEligibility {
+  readonly age_days_min?: number | null;
+  readonly age_days_max?: number | null;
+  readonly sex?: "female" | "male" | "any";
+  readonly pregnancy?: "required" | "postpartum_or_pregnant" | "excluded" | "any";
+}
+
 export interface DiseaseEntry {
   readonly id: string;
   readonly name_es: string;
@@ -730,6 +743,7 @@ export interface DiseaseEntry {
   readonly declared_maturity_tier: MaturityTier;
   readonly diagnostic_paradigm: DiagnosticParadigm;
   readonly last_reviewed_at: string;
+  readonly eligibility?: BiologicalEligibility;
   readonly taxonomy: TaxonomyBlock;
   readonly clinical_overview?: ClinicalOverview;
   readonly signs_and_symptoms?: readonly ClinicalFinding[];
@@ -819,6 +833,7 @@ export type AllergyId =
 
 export interface PatientDemographics {
   readonly age_years?: number | null;
+  readonly age_days?: number | null;
   readonly sex?: "female" | "male" | "other" | "unknown";
   readonly weight_kg?: number | null;
   readonly height_cm?: number | null;

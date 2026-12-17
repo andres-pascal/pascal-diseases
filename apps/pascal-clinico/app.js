@@ -12,10 +12,7 @@
 
 import {
   ALLERGY_ATC_PREFIX_MAP,
-  DEFAULT_CUBE_V2,
   PASCAL_RX_DRUG_CATALOG,
-  auditDiseaseMaturityV2,
-  buildExplorerConceptCatalog,
   compileCubeIndex,
   compileNarrativeIndex,
   compileTreatmentLineForPascalRx,
@@ -23,21 +20,20 @@ import {
   evaluateDiagnosticCriteria,
   evaluateExplorerPool,
   parseClinicalNarrative,
-  queryCube,
   suggestClinicalTerms,
-} from "./core/index.js";
+} from "./core/runtime.js";
 import ENGINE_CORE_V3 from "./core/engine_core_v3.js";
 import MANIFEST_V3 from "./core/manifest_v3.js";
 import { renderPascalMascotSvg } from "./pascal_mascot.js";
 
-const CUBE = DEFAULT_CUBE_V2;
 const ENGINE_CUBE = ENGINE_CORE_V3;
 const SHARD_STORE = createShardedCubeStore({
   engineCore: ENGINE_CORE_V3,
   manifest: MANIFEST_V3,
-  fallbackFullCube: DEFAULT_CUBE_V2,
+  fallbackFullCube: null,
   shardBaseUrl: "./data/shards",
 });
+const LIBRARY_INDEX_BY_ID = new Map((MANIFEST_V3?.library_index ?? []).map((it) => [it.id, it]));
 const COMPILED_INDEX = compileCubeIndex(ENGINE_CUBE);
 const NARRATIVE_INDEX = compileNarrativeIndex(ENGINE_CUBE, { compiledCubeIndex: COMPILED_INDEX });
 const CATALOG = COMPILED_INDEX.catalog;
@@ -46,8 +42,12 @@ const CHIEF_COMPLAINTS = ENGINE_CUBE.explorer_concepts?.chief_complaints ?? [];
 const ONSET_TEMPOS = ENGINE_CUBE.explorer_concepts?.onset_tempo_strata ?? [];
 const MODALITY_BUNDLES = ENGINE_CUBE.explorer_concepts?.modality_bundles ?? [];
 const BUNDLE_BY_ID = new Map(MODALITY_BUNDLES.map((b) => [b.bundle_id, b]));
-const GMAP = { ...(CUBE.guidelines_registry?.guidelines ?? {}) };
-const CMAP = { ...(CUBE.citations_registry?.citations ?? {}) };
+const GMAP = {};
+const CMAP = {};
+function syncRegistriesFromShardStore() {
+  Object.assign(GMAP, SHARD_STORE.getGuidelinesMap());
+  Object.assign(CMAP, SHARD_STORE.getCitationsMap());
+}
 const REGIONAL_OVERLAYS = ENGINE_CUBE.regional_overlays ?? {};
 
 const CONCOMITANT_PASCAL_BASE_URL = "https://drugsconcomitant.com/";
@@ -665,7 +665,9 @@ const state = {
   libraryChapter: "all",
   librarySpecialty: "all",
   libraryPriority: "all", // "all" | "P0_CRITICAL_ER" | "P1_CORE_HOSPITAL_APS"
+  libraryPageLimit: 36,
   selectedDiseaseId: null,
+  shardLoadError: null,
   diseaseSection: "overview",
   selectedScenarioIdx: 0,
   selectedLineIdx: 0,
@@ -788,6 +790,7 @@ function switchTab(nextTab) {
 function openDiseaseSheet(diseaseId, section = "overview") {
   state.selectedDiseaseId = diseaseId;
   state.diseaseSection = section;
+  state.shardLoadError = null;
   const d = SHARD_STORE.getDiseaseImmediate(diseaseId);
   const schemes = d?.treatment_schemes ?? [];
   const matchingIdx = schemes.findIndex((s) => (s.care_settings ?? []).includes(state.setting));
@@ -796,12 +799,22 @@ function openDiseaseSheet(diseaseId, section = "overview") {
   if (state.demographics.weight_kg && state.demographics.weight_kg >= 20) {
     state.patientWeightKg = state.demographics.weight_kg;
   }
-  // Pre-warm ICD-11 chapter shard asynchronously (for scaled 100..2,500+ offline catalog)
-  SHARD_STORE.getFullDisease(diseaseId).then((hydrated) => {
-    if (hydrated && state.tab === "library" && state.selectedDiseaseId === diseaseId && !d?.evolution && hydrated.evolution) {
-      render();
-    }
-  });
+  // Hydrate full ICD-11 chapter prose + guidelines/citations shard lazily (offline-safe)
+  SHARD_STORE.getFullDisease(diseaseId)
+    .then((hydrated) => {
+      syncRegistriesFromShardStore();
+      if (hydrated && state.tab === "library" && state.selectedDiseaseId === diseaseId) {
+        if (!d?.evolution && hydrated.evolution) {
+          render();
+        }
+      }
+    })
+    .catch(() => {
+      if (state.tab === "library" && state.selectedDiseaseId === diseaseId) {
+        state.shardLoadError = "No se pudo cargar el capítulo CIE-11 completo sin conexión. Conectate una vez para guardarlo en caché local.";
+        render();
+      }
+    });
   switchTab("library");
 }
 
@@ -1080,7 +1093,7 @@ function renderCredalBar(hyp) {
 function renderHypothesisCard(hyp, idx, isCompact = false, poolRes = null) {
   const b = hyp.pascal_badge;
   const ebl = hyp.evidence_by_layer;
-  const dObj = CUBE.diseases[hyp.disease_id];
+  const dObj = ENGINE_CUBE.diseases[hyp.disease_id];
   const fLayerById = new Map(
     (dObj?.signs_and_symptoms ?? []).map((f) => [
       f.id,
@@ -1678,7 +1691,7 @@ function renderExplorerStepPanel(res) {
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
                     <div style="flex:1;min-width:170px;">
                       <div style="font-size:0.83rem;font-weight:700;">${esc(f.label_es)}</div>
-                      <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${f.diseases_informed.map((d) => esc(CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
+                      <span class="voi-enbs">${fmtClu(f.joint_enbs_clu)} · ${f.diseases_informed.map((d) => esc(ENGINE_CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
                     </div>
                     <div class="tri-toggle">
                       <button class="tri-btn" data-finding="${esc(f.concept_id)}" data-val="present">+ Sí</button>
@@ -1890,7 +1903,7 @@ function renderExplorerStepPanel(res) {
                 recommendedIds.add(tid);
                 return `
                   <div style="border-top:1px solid var(--border);padding-top:7px;margin-top:7px;">
-                    <div class="small" style="font-weight:700;">${esc(subC.label_es)} <span class="pill pill-slate mono">${esc(CUBE.diseases[did]?.taxonomy.icd11.code ?? did)}</span></div>
+                    <div class="small" style="font-weight:700;">${esc(subC.label_es)} <span class="pill pill-slate mono">${esc(ENGINE_CUBE.diseases[did]?.taxonomy.icd11.code ?? did)}</span></div>
                     ${renderTestControlBlock(subC)}
                   </div>`;
               })
@@ -1907,7 +1920,7 @@ function renderExplorerStepPanel(res) {
               </div>
             </div>
             <div style="font-weight:800;font-size:0.9rem;margin-top:6px;">${esc(rec.label_es)}</div>
-            <div class="small muted">Informa simultáneamente: ${rec.diseases_informed.map((d) => esc(CUBE.diseases[d]?.name_es ?? d)).join(" + ")} (una sola carga procedural).</div>
+            <div class="small muted">Informa simultáneamente: ${rec.diseases_informed.map((d) => esc(ENGINE_CUBE.diseases[d]?.name_es ?? d)).join(" + ")} (una sola carga procedural).</div>
             ${subControls}
           </div>
         `;
@@ -1931,7 +1944,7 @@ function renderExplorerStepPanel(res) {
               <span class="pill ${rec.is_actionable ? "pill-teal" : "pill-slate"}">#${visibleRank} · ${fmtClu(rec.joint_enbs_clu)}</span>
               <span class="pill pill-slate">${rec.turnaround_hours} h · ${esc(rec.invasiveness)}</span>
             </div>
-            <span class="small mono muted">${rec.diseases_informed.map((d) => esc(CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
+            <span class="small mono muted">${rec.diseases_informed.map((d) => esc(ENGINE_CUBE.diseases[d]?.taxonomy.icd11.code ?? d)).join(", ")}</span>
           </div>
           <div style="font-weight:800;font-size:0.87rem;margin-top:6px;">${esc(c.label_es)}</div>
           <div class="small muted">EVSI: ${rec.joint_evsi_clu.toFixed(2)} CLU · Carga/demora: ${rec.shared_burden_clu.toFixed(2)} CLU ${rec.is_actionable ? "· Accionable" : "· Baja ganancia actual"}</div>
@@ -2807,7 +2820,7 @@ function renderExplorerDynamicZones() {
           .map(
             (al) => `
           <div class="alert-box alert-coexist">
-            <strong>⚠ Posible coexistencia simultánea (${al.diseases.map((d) => esc(CUBE.diseases[d]?.name_es ?? d)).join(" + ")}):</strong><br/>
+            <strong>⚠ Posible coexistencia simultánea (${al.diseases.map((d) => esc(ENGINE_CUBE.diseases[d]?.name_es ?? d)).join(" + ")}):</strong><br/>
             ${esc(al.clinical_note_es)}
           </div>`,
           )
@@ -2912,6 +2925,7 @@ function renderExplorerDynamicZones() {
                 <summary>Resto del pool en ${esc(SETTING_LABELS[state.setting])} sin evidencia ingresada (${res.background_hypotheses.length})</summary>
                 <div style="margin-top:10px;">
                   ${res.background_hypotheses
+                    .slice(0, 25)
                     .map(
                       (h) => `
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap;">
@@ -2924,6 +2938,11 @@ function renderExplorerDynamicZones() {
                     </div>`,
                     )
                     .join("")}
+                  ${
+                    res.background_hypotheses.length > 25
+                      ? `<div class="small muted" style="padding:10px 4px;">Mostrando las 25 prioridades basales principales de ${res.background_hypotheses.length}. Usá la Biblioteca para explorar el cubo completo.</div>`
+                      : ""
+                  }
                 </div>
               </details>`
             : ""
@@ -2947,7 +2966,30 @@ function renderExplorerDynamicZones() {
 }
 
 function renderDiseaseDetail(disease) {
-  const mat = auditDiseaseMaturityV2(disease, GMAP, null, true, CMAP);
+  syncRegistriesFromShardStore();
+  const idxMeta = LIBRARY_INDEX_BY_ID.get(disease.id);
+  const vectorMatLabel = idxMeta?.vector_maturity ?? disease.declared_maturity_tier;
+  if (!disease.evolution || !disease.clinical_overview?.resumen_clinico) {
+    return `
+      <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-sm" id="btn-back-library">← Volver a la Biblioteca</button>
+        <button class="btn btn-sm btn-primary" id="btn-jump-explorer">Evaluar en Modo Explorador →</button>
+      </div>
+      <section class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <span class="pill pill-teal mono">CIE-11 ${esc(disease.taxonomy.icd11.code)}</span>
+          <span class="pill pill-slate">Cap. ${esc(disease.taxonomy.icd11.chapter_code)}</span>
+          <span class="pill pill-teal">${esc(vectorMatLabel)}</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:1.25rem;">${esc(disease.name_es)}</h2>
+        ${
+          state.shardLoadError
+            ? `<div class="alert-box alert-coexist">${esc(state.shardLoadError)}</div>`
+            : `<p class="small muted" style="margin:0;">Cargando ficha clínica completa del capítulo CIE-11 ${esc(disease.taxonomy.icd11.chapter_code)} (epidemiología, guías, criterios y posología)…</p>`
+        }
+      </section>
+    `;
+  }
   const ov = disease.clinical_overview;
   const evo = disease.evolution;
   const sec = state.diseaseSection;
@@ -2994,7 +3036,7 @@ function renderDiseaseDetail(disease) {
         <div style="display:flex;flex-direction:column;gap:8px;">
           ${ov.diagnosticos_diferenciales
             .map((df) => {
-              const inCube = df.disease_id && CUBE.diseases[df.disease_id];
+              const inCube = df.disease_id && ENGINE_CUBE.diseases[df.disease_id];
               return `
               <div class="kv-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
                 <div>
@@ -3608,7 +3650,7 @@ function renderDiseaseDetail(disease) {
         <span class="pill pill-teal mono">CIE-11 ${esc(disease.taxonomy.icd11.code)}</span>
         <span class="pill pill-slate">Cap. ${esc(disease.taxonomy.icd11.chapter_code)}</span>
         <span class="pill pill-blue">${esc(PARADIGM_LABELS[disease.diagnostic_paradigm] ?? disease.diagnostic_paradigm)}</span>
-        <span class="pill pill-teal">${esc(mat.vector_maturity)} · L4 Verificado</span>
+        <span class="pill pill-teal">${esc(vectorMatLabel)} · ${esc(disease.declared_maturity_tier)} Verificado</span>
         <span class="pill pill-blue">${diseaseGuidelines.length} guía(s)</span>
       </div>
       <h2 style="margin:0 0 4px;font-size:1.25rem;">${esc(disease.name_es)}</h2>
@@ -3644,7 +3686,7 @@ function renderLibraryView() {
   const d2p = MANIFEST_V3?.disease_to_priority ?? {};
   const specMetaById = new Map(specialtyCatalog.map((s) => [s.specialty_id, s]));
 
-  let results = queryCube(CUBE, {
+  let results = SHARD_STORE.searchLibraryIndex({
     chapterCode: state.libraryChapter === "all" ? undefined : state.libraryChapter,
     textQuery: state.librarySearch || undefined,
   });
@@ -3655,6 +3697,8 @@ function renderLibraryView() {
   if (state.libraryPriority !== "all") {
     results = results.filter((d) => d2p[d.id] === state.libraryPriority);
   }
+  const visibleResults = results.slice(0, state.libraryPageLimit);
+  const remainingCount = Math.max(0, results.length - visibleResults.length);
 
   const activeChaptersCount = Object.keys(MANIFEST_V3?.chapters ?? {}).length;
   const nosoCov = MANIFEST_V3?.nosology_coverage ?? null;
@@ -3737,7 +3781,8 @@ function renderLibraryView() {
 
       <div class="chip-row" style="margin-top:8px;">
         <button class="chip ${state.libraryChapter === "all" ? "active" : ""}" data-lib-ch="all">Todos los capítulos</button>
-        ${CUBE.icd11_chapters_covered
+        ${Object.keys(MANIFEST_V3?.chapters ?? {})
+          .sort()
           .map((ch) => `<button class="chip ${state.libraryChapter === ch ? "active" : ""}" data-lib-ch="${esc(ch)}">Cap. ${esc(ch)}</button>`)
           .join("")}
       </div>
@@ -3782,38 +3827,47 @@ function renderLibraryView() {
 
     <div class="disease-grid">
       ${
-        results.length
-          ? results
+        visibleResults.length
+          ? visibleResults
               .map((d) => {
-                const mat = auditDiseaseMaturityV2(d, GMAP, null, true, CMAP);
-                const gList = collectDiseaseGuidelines(d);
                 const spId = d2s[d.id];
                 const spLabel = spId ? specMetaById.get(spId)?.short_es ?? spId : null;
                 const prio = d2p[d.id];
                 const prioLabel = prio ? PRIORITY_LABELS[prio] ?? prio : null;
+                const gBadges = d.guideline_badges ?? [];
+                const vectorMat = d.vector_maturity ?? d.declared_maturity_tier;
+                const sCnt = d.signs_count ?? (ENGINE_CUBE.diseases[d.id]?.signs_and_symptoms?.length ?? 0);
+                const tCnt = d.tests_count ?? (ENGINE_CUBE.diseases[d.id]?.hypothesis_validation_tests?.length ?? 0);
                 return `
           <article class="disease-card" data-open-disease="${esc(d.id)}" data-open-section="overview">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
               <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-                <span class="pill pill-teal mono">${esc(d.taxonomy.icd11.code)}</span>
+                <span class="pill pill-teal mono">${esc(d.icd11_code)}</span>
                 ${spLabel ? `<span class="pill pill-blue">${esc(spLabel)}</span>` : ""}
                 ${prioLabel ? `<span class="pill ${prio === "P0_CRITICAL_ER" ? "pill-red" : "pill-amber"}">${esc(prioLabel)}</span>` : ""}
               </div>
-              <span class="pill pill-slate">${esc(mat.vector_maturity)}</span>
+              <span class="pill pill-slate">${esc(vectorMat)}</span>
             </div>
             <h3 style="margin:2px 0;font-size:1.02rem;">${esc(d.name_es)}</h3>
-            <p class="small muted" style="margin:0;line-height:1.45;">${esc(d.clinical_overview?.resumen_clinico.slice(0, 145) ?? "")}...</p>
+            <p class="small muted" style="margin:0;line-height:1.45;">${esc((d.summary_es ?? "").slice(0, 145))}...</p>
             <div class="chip-row" style="margin-top:auto;padding-top:6px;">
               <span class="pill pill-blue">${esc(PARADIGM_LABELS[d.diagnostic_paradigm] ?? d.diagnostic_paradigm)}</span>
-              <span class="pill pill-slate">${(d.signs_and_symptoms ?? []).length} signos · ${(d.hypothesis_validation_tests ?? []).length} tests</span>
-              ${gList.slice(0, 2).map((g) => `<span class="pill pill-teal">${esc(g.entry ? `${g.entry.organization} ${g.entry.year}` : g.guideline_id)}</span>`).join("")}
+              <span class="pill pill-slate">${sCnt} signos · ${tCnt} tests</span>
+              ${gBadges.map((gb) => `<span class="pill pill-teal">${esc(gb)}</span>`).join("")}
             </div>
           </article>`;
               })
               .join("")
-          : `<section class="card" style="grid-column:1/-1;"><p class="small muted" style="margin:0;">Sin fichas L4 coincidentes con este filtro todavía. Probá cambiar el nivel (P0/P1) o explorar el mapa de la especialidad arriba.</p></section>`
+          : `<section class="card" style="grid-column:1/-1;"><p class="small muted" style="margin:0;">Sin fichas coincidentes con este filtro todavía. Probá cambiar el nivel (P0/P1/P2/P3) o explorar el mapa de la especialidad arriba.</p></section>`
       }
     </div>
+    ${
+      remainingCount > 0
+        ? `<div style="text-align:center;margin-top:14px;">
+            <button type="button" class="btn btn-primary" id="btn-lib-load-more">Mostrar más (${Math.min(36, remainingCount)} más · quedan ${remainingCount} de ${results.length})</button>
+          </div>`
+        : ""
+    }
   `;
 }
 
@@ -4394,6 +4448,7 @@ function bindLibraryEvents() {
   if (libSearch) {
     libSearch.addEventListener("input", (e) => {
       state.librarySearch = e.target.value;
+      state.libraryPageLimit = 36;
       const pos = e.target.selectionStart;
       render();
       const next = document.getElementById("library-search");
@@ -4407,6 +4462,7 @@ function bindLibraryEvents() {
   root.querySelectorAll("[data-lib-ch]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.libraryChapter = btn.dataset.libCh;
+      state.libraryPageLimit = 36;
       render();
     });
   });
@@ -4415,6 +4471,7 @@ function bindLibraryEvents() {
     btn.addEventListener("click", () => {
       const target = btn.dataset.libSpec;
       state.librarySpecialty = state.librarySpecialty === target && target !== "all" ? "all" : target;
+      state.libraryPageLimit = 36;
       render();
     });
   });
@@ -4422,9 +4479,18 @@ function bindLibraryEvents() {
   root.querySelectorAll("[data-lib-prio]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.libraryPriority = btn.dataset.libPrio;
+      state.libraryPageLimit = 36;
       render();
     });
   });
+
+  const btnLibMore = document.getElementById("btn-lib-load-more");
+  if (btnLibMore) {
+    btnLibMore.addEventListener("click", () => {
+      state.libraryPageLimit += 36;
+      render();
+    });
+  }
 
   const btnBack = document.getElementById("btn-back-library");
   if (btnBack) {

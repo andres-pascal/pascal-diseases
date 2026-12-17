@@ -20,8 +20,9 @@ export function auditDiseaseMaturityV2(disease, guidelinesMap, pascalRxKb, hasGo
     const linkedDrugs = allDrugs.filter((dr)=>dr.pascal_concomitant_link.link_status === "linked_verified");
     const tier2CoveredDrugs = allDrugs.filter((dr)=>dr.pascal_concomitant_link.link_status === "linked_verified" || inferTagsFromAtc(dr.atc, atcMatrix).size > 0);
     const totalLines = schemes.reduce((acc, sc)=>acc + sc.lines.length, 0);
-    const hasRx1 = schemes.length >= 1 && totalLines >= 2 && allDrugs.length >= 1;
-    const hasRx2 = hasRx1 && (linkedDrugs.length >= 1 || tier2CoveredDrugs.length >= 1) && (disease.drug_disease_guardrails?.length ?? 0) >= 1;
+    const hasNonPharmModality = schemes.some((sc)=>Boolean(sc.non_pharmacologic_modality));
+    const hasRx1 = schemes.length >= 1 && totalLines >= 2 && (allDrugs.length >= 1 || hasNonPharmModality);
+    const hasRx2 = hasRx1 && (linkedDrugs.length >= 1 || tier2CoveredDrugs.length >= 1 || hasNonPharmModality) && (disease.drug_disease_guardrails?.length ?? 0) >= 1;
     const rxLevel = hasRx2 ? "Rx2" : hasRx1 ? "Rx1" : "Rx0";
     let tier;
     if (dLevel === "D3" && eLevel === "E1" && rxLevel === "Rx2" && hasGoldenParity) {

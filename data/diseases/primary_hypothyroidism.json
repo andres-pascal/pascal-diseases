@@ -226,8 +226,8 @@
       "outpatient": 32.0,
       "ward": 30.0
     },
-    "fn_catastrophic_k": 1.4,
-    "fp_catastrophic_k": 1.2,
+    "fn_catastrophic_k": 22.4,
+    "fp_catastrophic_k": 12.0,
     "delay_rate_per_hour_by_setting": {
       "outpatient": 0.0,
       "ward": 0.0
@@ -649,7 +649,7 @@
   "drug_disease_guardrails": [
     {
       "id": "DXGR_HYPO_CALCIUM_PPI_LEVOTHYROXINE_MALABSORPTION_CAUTION",
-      "severity": "CAUTION",
+      "severity": "CAUTION_MONITOR",
       "trigger_drug_ids": [
         "calcium_carbonate",
         "omeprazole"
@@ -668,7 +668,7 @@
     },
     {
       "id": "DXGR_HYPO_RIFAMPIN_PHENYTOIN_T4_CLEARANCE_CAUTION",
-      "severity": "CAUTION",
+      "severity": "CAUTION_MONITOR",
       "trigger_drug_ids": [
         "rifampin",
         "phenytoin"
@@ -678,7 +678,7 @@
         "N03AB02"
       ],
       "trigger_rx_tags": [
-        "STRONG_CYP3A4_INDUCER"
+        "CYP3A4_STRONG_IND"
       ],
       "message": "Inductores enzimáticos (rifampicina, fenitoína) aceleran el metabolismo hepático de Levotiroxina -> suele requerirse aumento de dosis y control de TSH!",
       "guideline_ref": "ATA_HYPOTHYROIDISM_2014"
@@ -702,7 +702,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "f9ed6e9d52aea014",
+    "clinical_payload_sha256": "94aa1eeaed362ef7",
     "last_verified_at": "2026-12-15",
     "next_review_due": "2027-12-15",
     "reviewers": [
