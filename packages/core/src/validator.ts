@@ -3,6 +3,7 @@
  */
 
 import {
+  PASCAL_RX_DRUG_CATALOG,
   PASCAL_RX_SEED_DRUGS_V21,
   SCHEMA_VERSION,
   VALID_CARE_SETTINGS,
@@ -26,6 +27,7 @@ import type {
   GuidelineEntry,
   Interval,
   PascalRxKbSubset,
+  SemiologyDictionaryV1,
 } from "./types.ts";
 
 const SNAKE_ID_RE = /^[a-z][a-z0-9_]{2,63}$/;
@@ -492,6 +494,175 @@ export function validateCubeV2(cube: DiseaseCubeV2, pascalRxKb?: PascalRxKbSubse
         if (!diseases[did]) {
           errors.push(`explorer_concepts.chief_complaint.${cc.complaint_id}: unknown disease '${did}'`);
         }
+      }
+    }
+  }
+  return errors;
+}
+
+const V17_VALID_CATEGORIES = new Set([
+  "symptom",
+  "physical_sign",
+  "syndrome",
+  "diagnostic_test",
+  "vital_sign",
+  "antecedent",
+  "drug",
+]);
+const V17_VALID_MAPS_TO = new Set(["finding", "test", "vital", "modifier", "drug", "semiology"]);
+const V17_VALID_VITALS = new Set([
+  "spo2_pct",
+  "sbp_mmhg",
+  "temp_c",
+  "rr_bpm",
+  "hr_bpm",
+  "gcs_total",
+  "capillary_glucose_mg_dl",
+]);
+const V17_VALID_MODIFIERS = new Set([
+  "obesity_bmi_ge_30",
+  "pregnancy",
+  "ckd_gfr_lt_30",
+  "atrial_fibrillation",
+  "prior_antimicrobial_or_antifungal",
+  "host_immune_status:severe_neutropenia_hsct",
+  "host_immune_status:non_neutropenic_ic",
+  "host_immune_status:immunocompetent",
+]);
+const V17_BARE_DISEASE_BLOCKLIST = new Set([
+  "malaria",
+  "paludismo",
+  "migrana",
+  "pericarditis",
+  "diseccion",
+  "neumotorax",
+  "urticaria",
+  "dolor lumbar",
+  "epilepsia",
+  "neumonia",
+  "meningitis",
+  "apendicitis",
+  "pancreatitis",
+  "anafilaxia",
+  "cirrosis",
+]);
+const V17_LOOKBEHIND_RE = /\(\?<[=!]/;
+
+function foldV17(s: string): string {
+  return s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+/**
+ * V17 Gate: Validates the curated Spanish Clinical Semiology Dictionary v1 against the active DiseaseCubeV2.
+ * Mirrors `validate_semiology_dictionary_v1` in scripts/verify_cube_v2.py.
+ */
+export function validateSemiologyDictionaryV1(
+  dict: SemiologyDictionaryV1,
+  cube: DiseaseCubeV2,
+): string[] {
+  const errors: string[] = [];
+  if (!dict || typeof dict !== "object") return ["V17: dictionary object missing"];
+  if (dict.schema_version !== "1.0.0") {
+    errors.push(`V17: expected schema_version '1.0.0', got '${String(dict.schema_version)}'`);
+  }
+  const entries = dict.entries ?? [];
+  if (!Array.isArray(entries) || entries.length < 600) {
+    errors.push(`V17: expected >= 600 dictionary entries, got ${Array.isArray(entries) ? entries.length : 0}`);
+    return errors;
+  }
+
+  // Collect all valid finding & test concept IDs from cube (shared_concepts + disease-native IDs)
+  const validFindings = new Set<string>();
+  const validTests = new Set<string>();
+  for (const sc of cube.explorer_concepts?.shared_concepts ?? []) {
+    if (sc.kind === "finding") validFindings.add(sc.concept_id);
+    else if (sc.kind === "test") validTests.add(sc.concept_id);
+  }
+  for (const d of Object.values(cube.diseases ?? {})) {
+    for (const f of d.signs_and_symptoms ?? []) validFindings.add(f.id);
+    for (const t of d.hypothesis_validation_tests ?? []) validTests.add(t.id);
+  }
+
+  const seenIds = new Set<string>();
+  for (const e of entries) {
+    const id = e.id;
+    if (!id || !SNAKE_ID_RE.test(id)) {
+      errors.push(`V17.${String(id)}: invalid snake_case id`);
+      continue;
+    }
+    if (seenIds.has(id)) {
+      errors.push(`V17.${id}: duplicate dictionary id`);
+    }
+    seenIds.add(id);
+
+    if (!V17_VALID_CATEGORIES.has(e.category)) {
+      errors.push(`V17.${id}: invalid category '${String(e.category)}'`);
+    }
+    if (!V17_VALID_MAPS_TO.has(e.maps_to_kind)) {
+      errors.push(`V17.${id}: invalid maps_to_kind '${String(e.maps_to_kind)}'`);
+    }
+    if (!e.term_es || e.term_es.trim().length < 2 || e.term_es.trim().length > 90) {
+      errors.push(`V17.${id}: term_es length out of bounds [2..90]`);
+    }
+    if (!e.insert_text_es || e.insert_text_es.trim().length < 2 || e.insert_text_es.trim().length > 80) {
+      errors.push(`V17.${id}: insert_text_es length out of bounds [2..80]`);
+    }
+    if (!e.brief_def_es || e.brief_def_es.trim().length < 15 || e.brief_def_es.trim().length > 320) {
+      errors.push(`V17.${id}: brief_def_es length out of bounds [15..320]`);
+    }
+    if (!e.exam_cue_es || e.exam_cue_es.trim().length < 10 || e.exam_cue_es.trim().length > 300) {
+      errors.push(`V17.${id}: exam_cue_es length out of bounds [10..300]`);
+    }
+    if (e.insert_negated_es && /^(?:sin|niega|no)\s+/i.test(e.insert_negated_es.trim())) {
+      errors.push(`V17.${id}: insert_negated_es must not start with sin/niega/no ('${e.insert_negated_es}')`);
+    }
+    if (e.insert_template_es !== null && e.insert_template_es !== undefined) {
+      if (
+        typeof e.cursor_offset !== "number" ||
+        !Number.isInteger(e.cursor_offset) ||
+        e.cursor_offset < 0 ||
+        e.cursor_offset > e.insert_template_es.length
+      ) {
+        errors.push(`V17.${id}: invalid cursor_offset (${String(e.cursor_offset)}) for template length ${e.insert_template_es.length}`);
+      }
+    }
+    const textBlob = `${e.term_es} ${e.insert_text_es} ${e.brief_def_es} ${e.exam_cue_es} ${e.red_flag_note_es ?? ""}`;
+    if (V17_LOOKBEHIND_RE.test(textBlob)) {
+      errors.push(`V17.${id}: forbidden ES2018 lookbehind pattern`);
+    }
+
+    // Referential integrity by maps_to_kind
+    const cid = e.maps_to_concept_id;
+    if (e.maps_to_kind === "semiology") {
+      if (cid !== null && cid !== undefined) {
+        errors.push(`V17.${id}: semiology entry must have maps_to_concept_id=null`);
+      }
+      if (e.engine_linked !== false) {
+        errors.push(`V17.${id}: semiology entry must have engine_linked=false`);
+      }
+    } else {
+      if (!cid) {
+        errors.push(`V17.${id}: maps_to_kind='${e.maps_to_kind}' requires non-null maps_to_concept_id`);
+      } else if (e.maps_to_kind === "finding") {
+        if (!validFindings.has(cid)) errors.push(`V17.${id}: unknown finding concept '${cid}'`);
+        if (V17_BARE_DISEASE_BLOCKLIST.has(foldV17(e.insert_text_es))) {
+          errors.push(`V17.${id}: bare disease name '${e.insert_text_es}' forbidden as finding insert_text_es`);
+        }
+      } else if (e.maps_to_kind === "test") {
+        if (!validTests.has(cid)) errors.push(`V17.${id}: unknown test concept '${cid}'`);
+      } else if (e.maps_to_kind === "vital") {
+        if (!V17_VALID_VITALS.has(cid)) errors.push(`V17.${id}: unknown vital id '${cid}'`);
+      } else if (e.maps_to_kind === "modifier") {
+        if (!V17_VALID_MODIFIERS.has(cid)) errors.push(`V17.${id}: unknown modifier id '${cid}'`);
+      } else if (e.maps_to_kind === "drug") {
+        if (!(cid in PASCAL_RX_DRUG_CATALOG)) errors.push(`V17.${id}: unknown PASCAL-Rx drug id '${cid}'`);
+      }
+      if (e.engine_linked !== true) {
+        errors.push(`V17.${id}: mapped entry '${e.maps_to_kind}:${String(cid)}' must have engine_linked=true`);
       }
     }
   }

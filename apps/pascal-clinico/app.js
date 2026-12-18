@@ -13,12 +13,15 @@
 import {
   ALLERGY_ATC_PREFIX_MAP,
   PASCAL_RX_DRUG_CATALOG,
+  SEMIOLOGY_CATEGORY_LABELS_ES,
   compileCubeIndex,
   compileNarrativeIndex,
   compileTreatmentLineForPascalRx,
   createShardedCubeStore,
   evaluateDiagnosticCriteria,
   evaluateExplorerPool,
+  getInsertPhraseForConcept,
+  lookupSemiologyDoc,
   parseClinicalNarrative,
   suggestClinicalTerms,
 } from "./core/runtime.js";
@@ -490,12 +493,18 @@ function createEmptyPatientState() {
   };
 }
 
-// Transient UI state for Clinical IntelliSense (never persisted into patient clinical state)
+// Transient UI state for Clinical IntelliSense v2 (never persisted into patient clinical state)
 const intellisense = {
   open: false,
   suppressedUntilDelimiter: false,
   mobileNegate: false,
+  userNavigated: false,
   activeIdx: 0,
+  previewIdx: 0,
+  mobilePreviewIdx: null,
+  isComposing: false,
+  scopeMode: "semiology_only", // "semiology_only" | "all"
+  inspectedChip: null, // { kind, id, label, matchedText }
   response: null,
   lastPoolRes: null,
   touchStartX: 0,
@@ -504,6 +513,7 @@ const intellisense = {
 };
 
 let narrativeDebounceTimer = null;
+let narrativeBackdropObserver = null;
 
 /**
  * Revokes narrative ownership whenever the clinician edits a field manually in the Explorer.
@@ -2010,7 +2020,7 @@ function renderExplorerStepPanel(res) {
 
 function isMobileIntelliSenseMode() {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(max-width: 919px), (pointer: coarse)").matches;
+  return window.matchMedia("(max-width: 919px), (hover: none) and (pointer: coarse)").matches;
 }
 
 function getAlreadyEnteredIdSet() {
@@ -2031,7 +2041,7 @@ function getAlreadyEnteredIdSet() {
   return s;
 }
 
-function buildIntelliSenseContext(forceProactive = false) {
+function buildIntelliSenseContext(forceProactive = false, overrides = {}) {
   const res = intellisense.lastPoolRes;
   const activeCc = CHIEF_COMPLAINTS.find((cc) => cc.complaint_id === state.chiefComplaintId);
   return {
@@ -2041,11 +2051,13 @@ function buildIntelliSenseContext(forceProactive = false) {
     recommendedFindings: res ? res.recommended_pool_findings.slice(0, 14) : [],
     recommendedTests: res ? res.recommended_pool_tests.slice(0, 10) : [],
     alreadyEnteredIds: getAlreadyEnteredIdSet(),
-    maxResults: isMobileIntelliSenseMode() ? 6 : 7,
-    includeZeroQueryProactive: true,
+    maxResults: isMobileIntelliSenseMode() ? 6 : 8,
+    includeZeroQueryProactive: Boolean(forceProactive),
+    includeSpecificCatalog: intellisense.scopeMode === "all",
+    minQueryLength: 3,
     narrativeIndex: NARRATIVE_INDEX,
     compiledIndex: COMPILED_INDEX,
-    ...(forceProactive ? { includeZeroQueryProactive: true } : {}),
+    ...overrides,
   };
 }
 
@@ -2084,19 +2096,164 @@ function highlightQueryInLabel(label, query) {
 }
 
 function suggestionKindMeta(s) {
+  const cat = s.category;
+  if (cat && SEMIOLOGY_CATEGORY_LABELS_ES[cat]) {
+    const clsMap = {
+      symptom: "is-kind-subj",
+      physical_sign: "is-kind-obj",
+      syndrome: "is-kind-syn",
+      diagnostic_test: "is-kind-test",
+      vital_sign: "is-kind-vital",
+      antecedent: "is-kind-mod",
+      drug: "is-kind-drug",
+    };
+    return { cls: clsMap[cat] ?? "is-kind-subj", label: SEMIOLOGY_CATEGORY_LABELS_ES[cat] };
+  }
   if (s.kind === "vital") return { cls: "is-kind-vital", label: "Vital" };
-  if (s.kind === "test") return { cls: "is-kind-test", label: "Test" };
-  if (s.kind === "drug") return { cls: "is-kind-drug", label: "Rx" };
-  if (s.kind === "modifier") return { cls: "is-kind-mod", label: "Antec" };
-  if (s.semiology_layer === "objective_physical_exam") return { cls: "is-kind-obj", label: "Ex.Fís" };
+  if (s.kind === "test") return { cls: "is-kind-test", label: "Examen" };
+  if (s.kind === "drug") return { cls: "is-kind-drug", label: "Fármaco" };
+  if (s.kind === "modifier") return { cls: "is-kind-mod", label: "Antec." };
+  if (s.semiology_layer === "objective_physical_exam" || s.semiology_layer === "objective_exam") {
+    return { cls: "is-kind-obj", label: "Signo" };
+  }
   if (s.semiology_layer === "objective_vitals") return { cls: "is-kind-vital", label: "Vital" };
-  return { cls: "is-kind-subj", label: "Subj" };
+  return { cls: "is-kind-subj", label: "Síntoma" };
+}
+
+function formatSuggestionInsertPreview(s, effectiveNeg) {
+  if (s.insert_template_es) {
+    const off = typeof s.cursor_offset === "number" ? s.cursor_offset : s.insert_template_es.length;
+    return `${s.insert_template_es.slice(0, off)}|${s.insert_template_es.slice(off)}`;
+  }
+  const base = (effectiveNeg && s.negatable !== false && s.insert_negated_es) ? s.insert_negated_es : s.insert_text_es;
+  const clean = String(base ?? s.label_es ?? "").trim();
+  if (effectiveNeg && s.negatable !== false && (s.kind === "finding" || s.kind === "semiology")) {
+    return `sin ${clean}`;
+  }
+  return clean;
+}
+
+/**
+ * Shared VS Code-style Semiological Quick-Doc card.
+ * Used both inside the Desktop Split Doc Pane (#is-doc-pane) and the Post-Insertion Inspector (#narrative-term-inspector).
+ */
+function renderSemiologyDocCard(s, effectiveNeg = false, opts = {}) {
+  if (!s) {
+    return `<div class="is-doc-empty">Seleccioná o pasá el cursor sobre un término para ver su explicación semiológica.</div>`;
+  }
+  const km = suggestionKindMeta(s);
+  const docFallback = (!s.brief_def_es && s.id) ? lookupSemiologyDoc(s.kind, s.id) : null;
+  const defText = s.brief_def_es ?? docFallback?.brief_def_es ?? null;
+  const cueText = s.exam_cue_es ?? docFallback?.exam_cue_es ?? null;
+  const rfNote = s.red_flag_note_es ?? docFallback?.red_flag_note_es ?? null;
+  const specialty = s.specialty ?? docFallback?.specialty ?? s.domain ?? null;
+  const engineLinked = s.engine_linked !== undefined ? s.engine_linked : (s.kind !== "semiology");
+  const insertPreview = formatSuggestionInsertPreview(s, effectiveNeg);
+
+  return `
+    <div class="is-doc-card">
+      <div class="is-doc-top">
+        <div class="is-doc-badges">
+          <span class="is-kind-pill ${km.cls}">${esc(km.label)}</span>
+          ${
+            engineLinked
+              ? `<span class="is-doc-link-badge linked" title="Al insertarlo actualiza automáticamente las probabilidades H-CCLR">⚡ Motor Dx</span>`
+              : `<span class="is-doc-link-badge glossary" title="Referencia semiológica de glosario (no fuerza diagnóstico automáticamente)">📖 Glosario</span>`
+          }
+          ${specialty ? `<span class="is-doc-spec">${esc(String(specialty).replace(/_/g, " "))}</span>` : ""}
+        </div>
+        ${opts.closable ? `<button type="button" class="is-doc-close" id="btn-close-term-inspector" aria-label="Cerrar ficha semiológica">×</button>` : ""}
+      </div>
+      <div class="is-doc-title">${esc(s.label_es ?? s.term_es ?? "")}</div>
+      ${
+        defText
+          ? `<div class="is-doc-section">
+               <div class="is-doc-label">Definición semiológica</div>
+               <p class="is-doc-text">${esc(defText)}</p>
+             </div>`
+          : `<div class="is-doc-section">
+               <div class="is-doc-label">Hallazgo del catálogo clínico</div>
+               <p class="is-doc-text">Concepto específico de ficha clínica del cubo PASCAL-Dx (${esc(s.domain ?? "medicina interna")}).</p>
+             </div>`
+      }
+      ${
+        cueText
+          ? `<div class="is-doc-section">
+               <div class="is-doc-label">Clínica / Maniobra / Corte</div>
+               <p class="is-doc-text">${esc(cueText)}</p>
+             </div>`
+          : ""
+      }
+      ${
+        rfNote
+          ? `<div class="is-doc-rf"><strong>🔴 Bandera roja:</strong> ${esc(rfNote)}</div>`
+          : ""
+      }
+      <div class="is-doc-insert-line">
+        <span>Inserta en texto:</span>
+        <code>${esc(insertPreview)}</code>
+      </div>
+      ${
+        opts.matchedText
+          ? `<div class="is-doc-meta-foot">Reconocido en tu relato como “${esc(opts.matchedText)}”</div>`
+          : ""
+      }
+    </div>
+  `;
+}
+
+function renderNarrativeTermInspector() {
+  const host = document.getElementById("narrative-term-inspector");
+  if (!host) return;
+  const ic = intellisense.inspectedChip;
+  if (!ic) {
+    host.innerHTML = "";
+    return;
+  }
+  const doc = lookupSemiologyDoc(ic.kind, ic.id);
+  const payload = doc
+    ? {
+        kind: doc.maps_to_kind,
+        id: doc.maps_to_concept_id ?? doc.id,
+        label_es: doc.term_es,
+        insert_text_es: doc.insert_text_es,
+        insert_negated_es: doc.insert_negated_es,
+        insert_template_es: doc.insert_template_es,
+        cursor_offset: doc.cursor_offset,
+        negatable: doc.negatable,
+        category: doc.category,
+        specialty: doc.specialty,
+        brief_def_es: doc.brief_def_es,
+        exam_cue_es: doc.exam_cue_es,
+        red_flag_note_es: doc.red_flag_note_es,
+        engine_linked: doc.engine_linked,
+      }
+    : {
+        kind: ic.kind,
+        id: ic.id,
+        label_es: ic.label,
+        insert_text_es: ic.matchedText || ic.label,
+        domain: CATALOG_BY_ID.get(ic.id)?.domain,
+        semiology_layer: CATALOG_BY_ID.get(ic.id)?.semiology_layer,
+        engine_linked: true,
+      };
+  host.innerHTML = `<div class="term-inspector-shell">${renderSemiologyDocCard(payload, false, { closable: true, matchedText: ic.matchedText })}</div>`;
+  const closeBtn = host.querySelector("#btn-close-term-inspector");
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      intellisense.inspectedChip = null;
+      renderNarrativeTermInspector();
+    });
+  }
 }
 
 function closeIntelliSense(suppressUntilDelimiter = false) {
   intellisense.open = false;
   intellisense.response = null;
+  intellisense.userNavigated = false;
   intellisense.activeIdx = 0;
+  intellisense.previewIdx = 0;
+  intellisense.mobilePreviewIdx = null;
   if (suppressUntilDelimiter) intellisense.suppressedUntilDelimiter = true;
   const host = document.getElementById("narrative-intellisense-host");
   if (host) host.innerHTML = "";
@@ -2104,6 +2261,45 @@ function closeIntelliSense(suppressUntilDelimiter = false) {
   if (el) {
     el.setAttribute("aria-expanded", "false");
     el.removeAttribute("aria-activedescendant");
+    el.removeAttribute("aria-controls");
+  }
+}
+
+function updateDesktopIntelliSenseSelection(scrollIntoView = false) {
+  const host = document.getElementById("narrative-intellisense-host");
+  const el = document.getElementById("clinical-narrative-input");
+  const resp = intellisense.response;
+  if (!host || !el || !resp || !resp.suggestions?.length) return;
+
+  const list = resp.suggestions;
+  const effectiveNeg = Boolean(resp.in_negation_scope);
+  const rows = host.querySelectorAll(".is-row[data-is-idx]");
+  rows.forEach((row) => {
+    const idx = Number(row.dataset.isIdx);
+    const isArmed = intellisense.userNavigated && idx === intellisense.activeIdx;
+    const isPreview = idx === intellisense.previewIdx;
+    row.classList.toggle("active", isPreview);
+    row.classList.toggle("armed", isArmed);
+    row.setAttribute("aria-selected", isArmed ? "true" : "false");
+    const kbdEl = row.querySelector(".is-row-kbd-hint");
+    if (kbdEl) {
+      kbdEl.textContent = isArmed ? "↵ / Tab" : isPreview ? "Tab" : "";
+      kbdEl.style.display = isArmed || isPreview ? "inline-block" : "none";
+    }
+    if (scrollIntoView && isPreview && typeof row.scrollIntoView === "function") {
+      row.scrollIntoView({ block: "nearest" });
+    }
+  });
+
+  if (intellisense.userNavigated) {
+    el.setAttribute("aria-activedescendant", `is-opt-${intellisense.activeIdx}`);
+  } else {
+    el.removeAttribute("aria-activedescendant");
+  }
+
+  const docPane = host.querySelector("#is-doc-pane");
+  if (docPane) {
+    docPane.innerHTML = renderSemiologyDocCard(list[intellisense.previewIdx] ?? list[0], effectiveNeg);
   }
 }
 
@@ -2116,95 +2312,154 @@ function renderIntelliSenseHost() {
     host.innerHTML = "";
     el.setAttribute("aria-expanded", "false");
     el.removeAttribute("aria-activedescendant");
+    el.removeAttribute("aria-controls");
     return;
   }
 
   const list = resp.suggestions;
   if (intellisense.activeIdx >= list.length) intellisense.activeIdx = 0;
+  if (intellisense.previewIdx >= list.length) intellisense.previewIdx = 0;
+  if (intellisense.mobilePreviewIdx !== null && intellisense.mobilePreviewIdx >= list.length) {
+    intellisense.mobilePreviewIdx = null;
+  }
   const mobile = isMobileIntelliSenseMode();
   const effectiveNeg = Boolean(resp.in_negation_scope || (mobile && intellisense.mobileNegate));
 
   el.setAttribute("aria-expanded", "true");
+  el.setAttribute("aria-controls", "is-listbox");
 
   if (mobile) {
+    const previewItem = intellisense.mobilePreviewIdx !== null ? list[intellisense.mobilePreviewIdx] : null;
+    const previewHtml = previewItem
+      ? `<div class="is-mobile-preview" role="region" aria-label="Explicación semiológica" tabindex="-1">
+           <div class="is-mp-head">
+             <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;">
+               <span class="is-kind-pill ${suggestionKindMeta(previewItem).cls}">${esc(suggestionKindMeta(previewItem).label)}</span>
+               <strong class="is-mp-title">${esc(previewItem.label_es)}</strong>
+             </div>
+             <button type="button" class="is-mp-insert" data-is-idx="${intellisense.mobilePreviewIdx}" tabindex="-1">Insertar</button>
+             <button type="button" class="is-mp-close" id="btn-is-mp-close" tabindex="-1" aria-label="Cerrar explicación">×</button>
+           </div>
+           <div class="is-mp-body">
+             ${previewItem.brief_def_es ? `<div>${esc(previewItem.brief_def_es)}</div>` : ""}
+             ${previewItem.exam_cue_es ? `<div class="is-mp-cue"><strong>Clínica:</strong> ${esc(previewItem.exam_cue_es)}</div>` : ""}
+             ${previewItem.red_flag_note_es ? `<div class="is-mp-rf">🔴 ${esc(previewItem.red_flag_note_es)}</div>` : ""}
+           </div>
+         </div>`
+      : "";
+
     host.innerHTML = `
-      <div class="intellisense-ribbon" role="listbox" aria-label="Sugerencias clínicas">
-        <button type="button" class="is-neg-toggle ${effectiveNeg ? "active" : ""}" id="btn-is-mobile-neg" title="Insertar negado (sin ...)">
-          ${effectiveNeg ? "− Sin" : "± Sin"}
-        </button>
-        ${list
-          .map((s, idx) => {
-            const shortLbl = s.insert_text_es.trim().length > 26 ? `${s.insert_text_es.trim().slice(0, 24)}…` : s.insert_text_es.trim();
-            const pillCls = `is-pill ${s.is_red_flag ? "rf" : ""} ${effectiveNeg && s.kind === "finding" ? "neg" : ""}`;
-            const enbsHtml = s.joint_enbs_clu && s.joint_enbs_clu > 0 ? ` <span style="color:#047857;">⚡+${s.joint_enbs_clu.toFixed(1)}</span>` : "";
-            const prefix = effectiveNeg && s.kind === "finding" ? "− " : s.is_red_flag ? "🔴 " : "";
-            return `<button type="button" class="${pillCls}" role="option" data-is-idx="${idx}">${prefix}${esc(shortLbl)}${enbsHtml}</button>`;
-          })
-          .join("")}
+      ${previewHtml}
+      <div class="intellisense-ribbon" role="toolbar" aria-label="Sugerencias semiológicas">
+        <div class="is-ribbon-sticky">
+          <button type="button" class="is-neg-toggle ${effectiveNeg ? "active" : ""}" id="btn-is-mobile-neg" tabindex="-1" aria-pressed="${effectiveNeg ? "true" : "false"}" title="Insertar negado (sin ...)">
+            ${effectiveNeg ? "− Sin" : "± Sin"}
+          </button>
+          <button type="button" class="is-scope-mini ${intellisense.scopeMode === "all" ? "active" : ""}" id="btn-is-mobile-scope" tabindex="-1" title="Alternar diccionario semiológico vs todas las fichas">
+            ${intellisense.scopeMode === "all" ? "+Fichas" : "📖 Dict"}
+          </button>
+        </div>
+        <div class="is-ribbon-list" id="is-listbox" role="listbox" aria-label="Términos sugeridos">
+          ${list
+            .map((s, idx) => {
+              const rawLbl = (s.label_es || s.insert_text_es).trim();
+              const shortLbl = rawLbl.length > 24 ? `${rawLbl.slice(0, 22)}…` : rawLbl;
+              const canNeg = effectiveNeg && s.negatable !== false && (s.kind === "finding" || s.kind === "semiology");
+              const pillCls = `is-pill ${s.is_red_flag ? "rf" : ""} ${canNeg ? "neg" : ""}`;
+              const enbsHtml = s.joint_enbs_clu && s.joint_enbs_clu > 0 ? ` <span class="is-pill-enbs">⚡+${s.joint_enbs_clu.toFixed(1)}</span>` : "";
+              const prefix = canNeg ? "− " : s.is_red_flag ? "🔴 " : "";
+              const infoOpen = intellisense.mobilePreviewIdx === idx;
+              return `
+                <span class="is-pill-group">
+                  <button type="button" class="${pillCls}" role="option" tabindex="-1" data-is-idx="${idx}">${prefix}${esc(shortLbl)}${enbsHtml}</button>
+                  <button type="button" class="is-pill-info ${infoOpen ? "active" : ""}" tabindex="-1" data-is-info="${idx}" aria-label="Ver definición de ${esc(rawLbl)}" aria-expanded="${infoOpen ? "true" : "false"}">ⓘ</button>
+                </span>`;
+            })
+            .join("")}
+        </div>
       </div>
     `;
     bindIntelliSenseHostEvents(host, el);
     return;
   }
 
-  // Desktop VS Code Command Popover (auto-flips above textarea if viewport bottom is tight)
+  // Desktop VS Code Split Popover (header-aware flip + clamped --is-body-max-h)
   const rect = el.getBoundingClientRect();
-  const spaceBelow = window.innerHeight - rect.bottom;
-  const flipCls = spaceBelow < 260 && rect.top > 280 ? " flip-above" : "";
-  const activeOptionId = `is-opt-${intellisense.activeIdx}`;
-  el.setAttribute("aria-activedescendant", activeOptionId);
+  const appHeader = document.querySelector(".app-header");
+  const headerBottom = appHeader ? appHeader.getBoundingClientRect().bottom : 0;
+  const spaceBelow = window.innerHeight - rect.bottom - 12;
+  const spaceAbove = rect.top - headerBottom - 12;
+  const flipAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
+  const availH = Math.max(180, Math.min(340, (flipAbove ? spaceAbove : spaceBelow) - 66));
+  const flipCls = flipAbove ? " flip-above" : "";
+
+  if (intellisense.userNavigated) {
+    el.setAttribute("aria-activedescendant", `is-opt-${intellisense.activeIdx}`);
+  } else {
+    el.removeAttribute("aria-activedescendant");
+  }
 
   const headerTitle = resp.query
-    ? `Clinical IntelliSense · “${esc(resp.query)}”${effectiveNeg ? " · ámbito negado (−No)" : ""}`
+    ? `Semiología VS Code · “${esc(resp.query)}”${effectiveNeg ? " · ámbito negado (−No)" : ""}`
     : `🎯 Sugerencias proactivas ENBS${effectiveNeg ? " · ámbito negado (−No)" : ""}`;
 
   host.innerHTML = `
-    <div class="intellisense-popover${flipCls}" role="listbox" aria-label="Clinical IntelliSense">
+    <div class="intellisense-popover${flipCls}" style="--is-body-max-h:${Math.round(availH)}px;">
       <div class="is-header">
-        <span>${headerTitle}</span>
-        <span>${list.length} término(s) · 100% offline</span>
+        <span class="is-header-title">${headerTitle}</span>
+        <div class="is-scope-group" role="group" aria-label="Fuente de sugerencias">
+          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "semiology_only" ? "active" : ""}" data-is-scope="semiology_only" tabindex="-1" aria-pressed="${intellisense.scopeMode === "semiology_only" ? "true" : "false"}">📖 Diccionario semiológico</button>
+          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "all" ? "active" : ""}" data-is-scope="all" tabindex="-1" aria-pressed="${intellisense.scopeMode === "all" ? "true" : "false"}">+ Hallazgos de fichas</button>
+        </div>
       </div>
-      <div class="is-list">
-        ${list
-          .map((s, idx) => {
-            const active = idx === intellisense.activeIdx;
-            const km = suggestionKindMeta(s);
-            const showAlias = s.matched_alias && normalizeSearch(s.matched_alias) !== normalizeSearch(s.label_es);
-            const subLine = showAlias
-              ? `≈ “${esc(s.matched_alias)}” · inserta: <code>${esc(s.insert_text_es.trim())}</code>`
-              : `Inserta: <code>${esc(s.insert_text_es.trim())}</code>${s.domain ? ` · ${esc(s.domain)}` : ""}`;
-            return `
-              <button
-                type="button"
-                id="is-opt-${idx}"
-                role="option"
-                aria-selected="${active ? "true" : "false"}"
-                class="is-row ${active ? "active" : ""} ${s.already_entered ? "entered" : ""}"
-                data-is-idx="${idx}"
-              >
-                <div class="is-row-left">
-                  <span class="is-kind-pill ${km.cls}">${km.label}</span>
-                  <div class="is-label-col">
-                    <div class="is-label-main">${highlightQueryInLabel(s.label_es, resp.query)}</div>
-                    <div class="is-label-sub">${subLine}</div>
+      <div class="is-split-body">
+        <div class="is-list" id="is-listbox" role="listbox" aria-label="Diccionario de semiología clínica">
+          ${list
+            .map((s, idx) => {
+              const isArmed = intellisense.userNavigated && idx === intellisense.activeIdx;
+              const isPreview = idx === intellisense.previewIdx;
+              const km = suggestionKindMeta(s);
+              const showAlias = s.matched_alias && normalizeSearch(s.matched_alias) !== normalizeSearch(s.label_es);
+              const insDisp = formatSuggestionInsertPreview(s, effectiveNeg);
+              const subLine = showAlias
+                ? `≈ “${esc(s.matched_alias)}” · <code>${esc(insDisp)}</code>`
+                : `<code>${esc(insDisp)}</code>${s.specialty ? ` · ${esc(String(s.specialty).replace(/_/g, " "))}` : ""}`;
+              return `
+                <button
+                  type="button"
+                  id="is-opt-${idx}"
+                  role="option"
+                  tabindex="-1"
+                  aria-selected="${isArmed ? "true" : "false"}"
+                  class="is-row ${isPreview ? "active" : ""} ${isArmed ? "armed" : ""} ${s.already_entered ? "entered" : ""}"
+                  data-is-idx="${idx}"
+                >
+                  <div class="is-row-left">
+                    <span class="is-kind-pill ${km.cls}">${esc(km.label)}</span>
+                    <div class="is-label-col">
+                      <div class="is-label-main">${highlightQueryInLabel(s.label_es, resp.query)}</div>
+                      <div class="is-label-sub">${subLine}</div>
+                    </div>
                   </div>
-                </div>
-                <div class="is-row-right">
-                  ${effectiveNeg && s.kind === "finding" ? `<span class="is-neg-badge">−No</span>` : ""}
-                  ${s.is_red_flag ? `<span class="is-rf-badge">Bandera roja</span>` : ""}
-                  ${s.granularity === "coarse_symptom" ? `<span class="is-coarse-badge">Basal</span>` : ""}
-                  ${s.already_entered ? `<span class="is-neg-badge">✓ cargado</span>` : ""}
-                  ${s.joint_enbs_clu && s.joint_enbs_clu > 0 ? `<span class="is-enbs-badge">⚡ +${s.joint_enbs_clu.toFixed(1)} CLU</span>` : ""}
-                  ${active ? `<span class="is-kbd">Tab</span>` : ""}
-                </div>
-              </button>
-            `;
-          })
-          .join("")}
+                  <div class="is-row-right">
+                    ${effectiveNeg && s.negatable !== false && (s.kind === "finding" || s.kind === "semiology") ? `<span class="is-neg-badge">−No</span>` : ""}
+                    ${s.is_red_flag ? `<span class="is-rf-badge">Alarma</span>` : ""}
+                    ${s.already_entered ? `<span class="is-neg-badge">✓ cargado</span>` : ""}
+                    ${s.joint_enbs_clu && s.joint_enbs_clu > 0 ? `<span class="is-enbs-badge">⚡+${s.joint_enbs_clu.toFixed(1)}</span>` : ""}
+                    <span class="is-kbd is-row-kbd-hint" style="${isArmed || isPreview ? "" : "display:none;"}">${isArmed ? "↵ / Tab" : "Tab"}</span>
+                  </div>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+        <aside id="is-doc-pane" class="is-doc-pane" role="region" aria-label="Explicación semiológica">
+          ${renderSemiologyDocCard(list[intellisense.previewIdx] ?? list[0], effectiveNeg)}
+        </aside>
       </div>
       <div class="is-footer">
-        <span><span class="is-kbd">↑↓</span> navegar · <span class="is-kbd">Tab</span>/<span class="is-kbd">↵</span> insertar · <span class="is-kbd">Shift+Tab</span> negar</span>
-        <span><span class="is-kbd">Ctrl+Espacio</span> sugerir ENBS · <span class="is-kbd">Esc</span> cerrar</span>
+        <span><span class="is-kbd">Tab</span> insertar · <span class="is-kbd">↑↓</span> elegir + <span class="is-kbd">↵</span> · <span class="is-kbd">↵</span> solo = salto de línea · <span class="is-kbd">Shift+Tab</span> negar</span>
+        <span><span class="is-kbd">Ctrl+Espacio</span> ENBS · <span class="is-kbd">Esc</span> cerrar</span>
       </div>
     </div>
   `;
@@ -2212,17 +2467,62 @@ function renderIntelliSenseHost() {
 }
 
 function bindIntelliSenseHostEvents(host, el) {
+  // Prevent any click inside popover/ribbon from blurring <textarea> (preserves mobile keyboard & desktop focus!)
+  host.querySelectorAll("button, .is-mobile-preview, .is-doc-pane").forEach((node) => {
+    node.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+    });
+  });
+
   const negBtn = host.querySelector("#btn-is-mobile-neg");
   if (negBtn) {
-    negBtn.addEventListener("mousedown", (e) => {
+    negBtn.addEventListener("click", (e) => {
       e.preventDefault();
       intellisense.mobileNegate = !intellisense.mobileNegate;
       renderIntelliSenseHost();
     });
   }
 
+  const mobScopeBtn = host.querySelector("#btn-is-mobile-scope");
+  if (mobScopeBtn) {
+    mobScopeBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      intellisense.scopeMode = intellisense.scopeMode === "all" ? "semiology_only" : "all";
+      intellisense.mobilePreviewIdx = null;
+      updateIntelliSenseFromInput(el, false);
+    });
+  }
+
+  const mpClose = host.querySelector("#btn-is-mp-close");
+  if (mpClose) {
+    mpClose.addEventListener("click", (e) => {
+      e.preventDefault();
+      intellisense.mobilePreviewIdx = null;
+      renderIntelliSenseHost();
+    });
+  }
+
+  host.querySelectorAll("[data-is-scope]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const nextScope = btn.dataset.isScope;
+      if (nextScope && nextScope !== intellisense.scopeMode) {
+        intellisense.scopeMode = nextScope;
+        updateIntelliSenseFromInput(el, false);
+      }
+    });
+  });
+
+  host.querySelectorAll("[data-is-info]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const idx = Number(btn.dataset.isInfo);
+      intellisense.mobilePreviewIdx = intellisense.mobilePreviewIdx === idx ? null : idx;
+      renderIntelliSenseHost();
+    });
+  });
+
   host.querySelectorAll("[data-is-idx]").forEach((btn) => {
-    // Preserve textarea focus on desktop click & mobile tap without blocking horizontal ribbon swipe!
     btn.addEventListener("pointerdown", (e) => {
       intellisense.touchStartX = e.clientX;
       intellisense.touchStartY = e.clientY;
@@ -2239,10 +2539,17 @@ function bindIntelliSenseHostEvents(host, el) {
         intellisense.touchMoved = true;
       }
     });
-    btn.addEventListener("mousedown", (e) => {
-      // Prevent textarea blur so iOS/Android virtual keyboard never flickers or dismisses!
-      e.preventDefault();
-    });
+    // Desktop hover previews the Doc Pane WITHOUT arming Enter (Monaco UX!)
+    if (btn.classList.contains("is-row")) {
+      btn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const idx = Number(btn.dataset.isIdx);
+        if (Number.isFinite(idx) && idx !== intellisense.previewIdx) {
+          intellisense.previewIdx = idx;
+          updateDesktopIntelliSenseSelection(false);
+        }
+      });
+    }
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       if (intellisense.touchMoved) return;
@@ -2276,7 +2583,7 @@ function updateIntelliSenseFromInput(el, forceProactive = false) {
   const resp = suggestClinicalTerms(val, start, ENGINE_CUBE, buildIntelliSenseContext(forceProactive));
   const shouldShow =
     resp.suggestions.length > 0 &&
-    (forceProactive || resp.query.length >= 2 || (resp.in_negation_scope && resp.suggestions.length > 0));
+    (forceProactive || resp.query.length >= 3);
 
   if (!shouldShow) {
     closeIntelliSense(false);
@@ -2284,7 +2591,10 @@ function updateIntelliSenseFromInput(el, forceProactive = false) {
   }
   intellisense.response = resp;
   intellisense.open = true;
+  intellisense.userNavigated = false;
   intellisense.activeIdx = 0;
+  intellisense.previewIdx = 0;
+  intellisense.mobilePreviewIdx = null;
   renderIntelliSenseHost();
 }
 
@@ -2292,45 +2602,75 @@ function acceptIntelliSenseSuggestion(el, idx, forceNegate = false) {
   const resp = intellisense.response;
   if (!el || !resp || !resp.suggestions[idx]) return;
   const s = resp.suggestions[idx];
-  const rawInsert = String(s.insert_text_es ?? s.label_es);
-  const isNumericTemplate = rawInsert.endsWith(" ");
-  let phrase = rawInsert.trim();
+  const curVal = el.value;
 
-  const repStart = resp.replace_start;
-  const repEnd = resp.replace_end;
-  const prefixBefore = el.value.slice(0, repStart);
-  const atSentenceStart = prefixBefore.trim().length === 0 || /[.!?\n]\s*$/.test(prefixBefore);
+  // Gboard IME reconciliation: clamp replace bounds safely against live textarea value
+  const repStart = Math.max(0, Math.min(curVal.length, resp.replace_start));
+  const liveCaret = el.selectionStart ?? curVal.length;
+  const repEnd = Math.max(repStart, Math.min(curVal.length, Math.max(resp.replace_end, liveCaret)));
 
-  const shouldNegate =
-    s.kind === "finding" &&
-    !resp.in_negation_scope &&
-    (forceNegate || (isMobileIntelliSenseMode() && intellisense.mobileNegate));
-
-  if (shouldNegate) {
-    phrase = `sin ${phrase.charAt(0).toLowerCase()}${phrase.slice(1)}`;
-  } else if (!isNumericTemplate && !atSentenceStart) {
-    // Keep clinical acronyms uppercase (SpO2, NT-proBNP, ECG, EPOC, TA, FC, FR, GCS, PCR, RAN, PIO, TUG, PHQ-9)
-    if (!/^[A-Z]{2,}|^NT-|^SpO|^PHQ|^HbA|^PaO|^FiO|^PaCO/.test(phrase)) {
-      phrase = phrase.charAt(0).toLowerCase() + phrase.slice(1);
+  // Case 1: Numeric template with explicit cursor_offset (e.g. "SpO2 |" inside "SpO2 %", "Temp | °C")
+  if (s.insert_template_es && typeof s.cursor_offset === "number") {
+    const tpl = String(s.insert_template_es);
+    const caretOffset = Math.max(0, Math.min(tpl.length, s.cursor_offset));
+    if (typeof el.setRangeText === "function") {
+      el.setRangeText(tpl, repStart, repEnd, "end");
+    } else {
+      el.value = curVal.slice(0, repStart) + tpl + curVal.slice(repEnd);
     }
-  } else if (atSentenceStart && phrase.length > 0 && !/^[A-Z]/.test(phrase)) {
-    phrase = phrase.charAt(0).toUpperCase() + phrase.slice(1);
-  }
-
-  const suffix = isNumericTemplate ? " " : ", ";
-  const fullInsert = phrase + suffix;
-
-  // Clean prose insertion preserving native Undo stack & focus!
-  if (typeof el.setRangeText === "function") {
-    el.setRangeText(fullInsert, repStart, repEnd, "end");
+    const targetCaret = repStart + caretOffset;
+    if (typeof el.setSelectionRange === "function") {
+      el.setSelectionRange(targetCaret, targetCaret);
+    }
   } else {
-    el.value = el.value.slice(0, repStart) + fullInsert + el.value.slice(repEnd);
-    const nextPos = repStart + fullInsert.length;
-    el.setSelectionRange(nextPos, nextPos);
+    const rawInsert = String(s.insert_text_es ?? s.label_es);
+    const isNumericSuffix = rawInsert.endsWith(" ");
+    const canNegate = s.negatable !== false && (s.kind === "finding" || s.kind === "semiology");
+    const shouldPrependSin =
+      canNegate &&
+      !resp.in_negation_scope &&
+      (forceNegate || (isMobileIntelliSenseMode() && intellisense.mobileNegate));
+
+    let phrase = (canNegate && (resp.in_negation_scope || shouldPrependSin) && s.insert_negated_es)
+      ? String(s.insert_negated_es).trim()
+      : rawInsert.trim();
+
+    const prefixBefore = curVal.slice(0, repStart);
+    const atSentenceStart = prefixBefore.trim().length === 0 || /[.!?\n]\s*$/.test(prefixBefore);
+
+    if (shouldPrependSin) {
+      if (!/^[A-Z]{2,}|^NT-|^SpO|^PHQ|^HbA|^PaO|^FiO|^PaCO/.test(phrase)) {
+        phrase = phrase.charAt(0).toLowerCase() + phrase.slice(1);
+      }
+      phrase = `sin ${phrase}`;
+    } else if (!isNumericSuffix && !atSentenceStart) {
+      if (!/^[A-Z]{2,}|^NT-|^SpO|^PHQ|^HbA|^PaO|^FiO|^PaCO/.test(phrase)) {
+        phrase = phrase.charAt(0).toLowerCase() + phrase.slice(1);
+      }
+    } else if (atSentenceStart && phrase.length > 0 && !/^[A-Z]/.test(phrase)) {
+      phrase = phrase.charAt(0).toUpperCase() + phrase.slice(1);
+    }
+
+    const afterChar = curVal[repEnd] ?? "";
+    const hasFollowingPunct = /^[,;:.!?\n)]/.test(afterChar);
+    const suffix = isNumericSuffix ? " " : hasFollowingPunct ? "" : ", ";
+    const fullInsert = phrase + suffix;
+
+    if (typeof el.setRangeText === "function") {
+      el.setRangeText(fullInsert, repStart, repEnd, "end");
+    } else {
+      el.value = curVal.slice(0, repStart) + fullInsert + curVal.slice(repEnd);
+      const nextPos = repStart + fullInsert.length;
+      if (typeof el.setSelectionRange === "function") {
+        el.setSelectionRange(nextPos, nextPos);
+      }
+    }
   }
 
   // Clear any stale dismissal for this concept so it immediately activates
-  state.narrativeDismissed.delete(`${s.kind}:${s.id}`);
+  if (s.kind !== "semiology") {
+    state.narrativeDismissed.delete(`${s.kind}:${s.id}`);
+  }
   intellisense.mobileNegate = false;
   intellisense.suppressedUntilDelimiter = false;
   closeIntelliSense(false);
@@ -2344,6 +2684,16 @@ function acceptIntelliSenseSuggestion(el, idx, forceNegate = false) {
   renderExplorerDynamicZones();
 }
 
+function syncNarrativeBackdropGeometry() {
+  const backdrop = document.getElementById("narrative-backdrop");
+  const el = document.getElementById("clinical-narrative-input");
+  if (!backdrop || !el) return;
+  if (isMobileIntelliSenseMode()) return;
+  backdrop.style.width = `${el.clientWidth}px`;
+  backdrop.style.height = `${el.clientHeight}px`;
+  backdrop.scrollTop = el.scrollTop;
+}
+
 function syncNarrativeBackdrop() {
   const backdrop = document.getElementById("narrative-backdrop");
   const el = document.getElementById("clinical-narrative-input");
@@ -2352,6 +2702,7 @@ function syncNarrativeBackdrop() {
     backdrop.innerHTML = "";
     return;
   }
+  syncNarrativeBackdropGeometry();
   const text = el.value;
   if (!text) {
     backdrop.innerHTML = "";
@@ -2392,8 +2743,7 @@ function syncNarrativeBackdrop() {
 
 function appendRefinementToNarrative(conceptId, polarity) {
   const el = document.getElementById("clinical-narrative-input");
-  const entry = NARRATIVE_INDEX._entryByKindId.get(`finding:${conceptId}`);
-  const phraseRaw = entry?.insert_text_es?.trim() || CATALOG_BY_ID.get(conceptId)?.label_es || conceptId;
+  const phraseRaw = getInsertPhraseForConcept(NARRATIVE_INDEX, "finding", conceptId);
   let phrase = phraseRaw;
   if (!/^[A-Z]{2,}|^NT-|^SpO|^PHQ/.test(phrase)) {
     phrase = phrase.charAt(0).toLowerCase() + phrase.slice(1);
@@ -2417,7 +2767,7 @@ function appendRefinementToNarrative(conceptId, polarity) {
   renderExplorerDynamicZones();
 }
 
-function renderNarrativeHeaderMeta(res, totalEntered) {
+function renderNarrativeHeaderMeta(_res, totalEntered) {
   const featuredBtns = FEATURED_NARRATIVE_EXAMPLE_KEYS.map((ek) => {
     const ex = NARRATIVE_EXAMPLES[ek];
     return ex ? `<button type="button" class="chip chip-preset" data-narrative-example="${esc(ek)}">${esc(ex.label)}</button>` : "";
@@ -2429,15 +2779,10 @@ function renderNarrativeHeaderMeta(res, totalEntered) {
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <strong style="font-size:1rem;color:#0f172a;">✍️ Enfermedad Actual</strong>
-          <span class="pill pill-teal">Clinical IntelliSense · 100% Offline</span>
-          ${
-            state.narrativeMatches.length > 0
-              ? `<span class="pill pill-blue">${state.narrativeMatches.length} dato(s) reconocido(s) → ${res.active_hypotheses.length} dx posible(s)</span>`
-              : ""
-          }
+          <span class="pill pill-teal">Diccionario Semiológico · 733 términos</span>
         </div>
         <div class="small muted" style="margin-top:2px;">
-          Escribí libremente (o presioná <span class="is-kbd">Tab</span> / tocá sugerencias) con síntomas, negaciones (<em>“sin fiebre”</em>), vitales, curso ALICIA, estudios o medicación.
+          Escribí <strong>≥3 letras</strong> para abrir el diccionario semiológico con explicación al instante (<span class="is-kbd">Tab</span> inserta · <span class="is-kbd">↵</span> salta de línea).
         </div>
       </div>
       <div class="examples-bar">
@@ -2463,11 +2808,17 @@ function renderNarrativeFeedbackTray(res) {
     return true;
   });
 
+  const liveSummaryPill =
+    activeMatches.length > 0
+      ? `<span class="pill pill-blue" style="margin-left:6px;">${activeMatches.length} dato(s) → ${res.active_hypotheses.length} dx posible(s)</span>`
+      : "";
+
   const chipsHtml =
     activeMatches.length > 0
       ? `<div class="narrative-chips-wrap">
-          <div class="small muted" style="margin-bottom:5px;font-weight:700;">
-            Palabras clave reconocidas (${activeMatches.length}) — clic en un hallazgo para invertir +Sí/−No o × para quitar:
+          <div class="small muted" style="margin-bottom:5px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+            <span>Palabras clave reconocidas (${activeMatches.length}) — clic en hallazgo para invertir +Sí/−No, ⓘ para definición o × para quitar:</span>
+            ${liveSummaryPill}
           </div>
           <div class="narrative-chips">
             ${activeMatches
@@ -2510,6 +2861,11 @@ function renderNarrativeFeedbackTray(res) {
                   mt.kind === "finding"
                     ? `data-narrative-flip="${esc(mt.id)}" title="Clic para cambiar entre Presente (+Sí) y Ausente (−No) · Detectado en: &quot;${esc(mt.matched_text)}&quot;"`
                     : `title="Detectado en: &quot;${esc(mt.matched_text)}&quot;"`;
+                const hasDoc = Boolean(lookupSemiologyDoc(mt.kind, mt.id) || mt.kind === "finding" || mt.kind === "test" || mt.kind === "drug");
+                const isInspected = intellisense.inspectedChip?.kind === mt.kind && intellisense.inspectedChip?.id === mt.id;
+                const infoBtn = hasDoc
+                  ? `<button type="button" class="nchip-info ${isInspected ? "active" : ""}" data-inspect-kind="${esc(mt.kind)}" data-inspect-id="${esc(mt.id)}" data-inspect-label="${esc(mt.label_es)}" data-inspect-text="${esc(mt.matched_text)}" aria-label="Ver definición semiológica de ${esc(shortLbl)}" title="Ver explicación semiológica">ⓘ</button>`
+                  : "";
                 return `
                   <span class="${cls}">
                     <button type="button" class="nchip-main" ${flipAttr}>
@@ -2517,6 +2873,7 @@ function renderNarrativeFeedbackTray(res) {
                       <span>${esc(shortLbl)}</span>
                       <span class="nchip-quote">“${esc(mt.matched_text)}”</span>
                     </button>
+                    ${infoBtn}
                     <button type="button" class="nchip-x" data-dismiss-narrative="${esc(key)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar de la evaluación">×</button>
                   </span>`;
               })
@@ -2524,8 +2881,8 @@ function renderNarrativeFeedbackTray(res) {
           </div>
         </div>`
       : state.narrativeText.trim().length >= 8
-        ? `<div class="small muted" style="margin-top:6px;">Todavía sin términos semiológicos reconocidos — probá escribir síntomas con el autocompletado (<span class="is-kbd">Ctrl+Espacio</span>), signos vitales (<code>SpO2 89%</code>, <code>TA 85/50</code>, <code>38.8 °C</code>), tiempos o fármacos.</div>`
-        : `<div class="small muted" style="margin-top:6px;">Autocompletado estilo VS Code + reconocimiento offline de síntomas, <strong>negaciones</strong> (<em>“sin fiebre”</em>, <em>“niega rigidez de nuca”</em>), vitales numéricos, curso ALICIA, estudios y medicación basal para <strong>Concomitant Pascal</strong>.</div>`;
+        ? `<div class="small muted" style="margin-top:6px;">Todavía sin términos semiológicos reconocidos — probá escribir ≥3 letras para abrir el diccionario (<span class="is-kbd">Ctrl+Espacio</span> para ENBS), signos vitales (<code>SpO2 89%</code>, <code>TA 85/50</code>, <code>38.8 °C</code>), tiempos o fármacos.</div>`
+        : `<div class="small muted" style="margin-top:6px;">Diccionario semiológico estilo VS Code (733 términos en 16 especialidades) + reconocimiento offline de síntomas, <strong>negaciones</strong> (<em>“sin fiebre”</em>, <em>“niega rigidez de nuca”</em>), vitales, curso ALICIA, estudios y medicación para <strong>Concomitant Pascal</strong>.</div>`;
 
   // Suggested Chief Complaint quick-focus chip if narrative inferred one while in open pool
   const ccHintHtml =
@@ -2588,9 +2945,12 @@ function renderOmniboxResultsHtml(res, activeCc) {
   if (normOmni.length < 2) return "";
 
   const sugResp = suggestClinicalTerms(rawQ, rawQ.length, ENGINE_CUBE, {
-    ...buildIntelliSenseContext(false),
-    maxResults: 8,
-    includeZeroQueryProactive: false,
+    ...buildIntelliSenseContext(false, {
+      maxResults: 8,
+      includeZeroQueryProactive: false,
+      includeSpecificCatalog: true,
+      minQueryLength: 2,
+    }),
   });
 
   const matchedConcepts = [];
@@ -2649,6 +3009,7 @@ function mountExplorerShell(root) {
           <div id="narrative-intellisense-host"></div>
         </div>
         <div id="narrative-feedback-tray"></div>
+        <div id="narrative-term-inspector"></div>
       </section>
 
       <section class="card" style="margin-bottom:14px;">
@@ -2705,12 +3066,24 @@ function renderExplorerDynamicZones() {
   const totalEntered = cov.active_antecedents_count + cov.subjective_count + objTotal + cov.tests_count;
   const activeCc = CHIEF_COMPLAINTS.find((cc) => cc.complaint_id === res.chief_complaint_id);
 
-  // Preserve step panel scroll & #explorer-search focus if active
+  // Preserve step panel scroll & ANY focused dynamic input across re-renders (vitals, demographics, tests, search)
   const stepHost = document.getElementById("explorer-step-host");
   const prevList = stepHost?.querySelector(".concept-list");
   const savedScrollTop = prevList && lastStepRendered === state.explorerStep ? prevList.scrollTop : 0;
-  const searchWasFocused = document.activeElement?.id === "explorer-search";
-  const searchSelPos = searchWasFocused ? document.activeElement.selectionStart : null;
+  const activeEl = document.activeElement;
+  let savedFocusSelector = null;
+  let savedSelStart = null;
+  if (activeEl && activeEl !== document.body && activeEl.id !== "clinical-narrative-input" && activeEl.id !== "explorer-omnibox") {
+    if (activeEl.id) savedFocusSelector = `#${CSS.escape(activeEl.id)}`;
+    else if (activeEl.dataset?.vital) savedFocusSelector = `[data-vital="${CSS.escape(activeEl.dataset.vital)}"]`;
+    else if (activeEl.dataset?.demo) savedFocusSelector = `[data-demo="${CSS.escape(activeEl.dataset.demo)}"]`;
+    else if (activeEl.dataset?.numTest) savedFocusSelector = `[data-num-test="${CSS.escape(activeEl.dataset.numTest)}"]`;
+    else if (activeEl.dataset?.deltaT0) savedFocusSelector = `[data-delta-t0="${CSS.escape(activeEl.dataset.deltaT0)}"]`;
+    else if (activeEl.dataset?.deltaT1) savedFocusSelector = `[data-delta-t1="${CSS.escape(activeEl.dataset.deltaT1)}"]`;
+    if (savedFocusSelector && typeof activeEl.selectionStart === "number") {
+      savedSelStart = activeEl.selectionStart;
+    }
+  }
   lastStepRendered = state.explorerStep;
 
   // 1. Pulse bar
@@ -2748,6 +3121,7 @@ function renderExplorerDynamicZones() {
 
   const trayHost = document.getElementById("narrative-feedback-tray");
   if (trayHost) trayHost.innerHTML = renderNarrativeFeedbackTray(res);
+  renderNarrativeTermInspector();
 
   syncNarrativeBackdrop();
 
@@ -2956,11 +3330,17 @@ function renderExplorerDynamicZones() {
 
   const nextList = stepHost?.querySelector(".concept-list");
   if (nextList && savedScrollTop > 0) nextList.scrollTop = savedScrollTop;
-  if (searchWasFocused) {
-    const nextSearch = document.getElementById("explorer-search");
-    if (nextSearch) {
-      nextSearch.focus();
-      if (searchSelPos !== null) nextSearch.setSelectionRange(searchSelPos, searchSelPos);
+  if (savedFocusSelector) {
+    const nextFocused = shell.querySelector(savedFocusSelector);
+    if (nextFocused && typeof nextFocused.focus === "function") {
+      nextFocused.focus();
+      if (savedSelStart !== null && typeof nextFocused.setSelectionRange === "function") {
+        try {
+          nextFocused.setSelectionRange(savedSelStart, savedSelStart);
+        } catch {
+          // number/select inputs don't support setSelectionRange
+        }
+      }
     }
   }
 }
@@ -3305,7 +3685,7 @@ function renderDiseaseDetail(disease) {
         ? compileTreatmentLineForPascalRx(disease, scenario.scenario_id, line.line_id, {
             baselineOrders,
             patientWeightKg: effWeight,
-            cube: CUBE,
+            cube: ENGINE_CUBE,
           })
         : null;
 
@@ -3893,6 +4273,8 @@ function setNarrativeTextareaProgrammatically(nextText) {
   if (el && el.value !== nextText) {
     el.value = nextText;
   }
+  intellisense.inspectedChip = null;
+  renderNarrativeTermInspector();
   closeIntelliSense(false);
 }
 
@@ -3903,19 +4285,39 @@ function setNarrativeTextareaProgrammatically(nextText) {
 function bindPersistentExplorerInputEvents() {
   const narrativeInput = document.getElementById("clinical-narrative-input");
   if (narrativeInput) {
+    if (narrativeBackdropObserver) {
+      narrativeBackdropObserver.disconnect();
+      narrativeBackdropObserver = null;
+    }
+    if (typeof ResizeObserver === "function") {
+      narrativeBackdropObserver = new ResizeObserver(() => {
+        syncNarrativeBackdropGeometry();
+      });
+      narrativeBackdropObserver.observe(narrativeInput);
+    }
+
     narrativeInput.addEventListener("focus", () => {
       document.body.classList.add("narrative-focused");
     });
 
     narrativeInput.addEventListener("blur", () => {
-      document.body.classList.remove("narrative-focused");
       setTimeout(() => {
         const active = document.activeElement;
         const frame = document.getElementById("narrative-editor-frame");
         if (!frame || !active || !frame.contains(active)) {
+          document.body.classList.remove("narrative-focused");
           closeIntelliSense(false);
         }
       }, 120);
+    });
+
+    narrativeInput.addEventListener("compositionstart", () => {
+      intellisense.isComposing = true;
+    });
+
+    narrativeInput.addEventListener("compositionend", () => {
+      intellisense.isComposing = false;
+      updateIntelliSenseFromInput(narrativeInput, false);
     });
 
     narrativeInput.addEventListener("scroll", () => {
@@ -3924,6 +4326,9 @@ function bindPersistentExplorerInputEvents() {
     });
 
     narrativeInput.addEventListener("keydown", (e) => {
+      // Never intercept keys during active IME composition (Gboard, iOS accent picker, CJK/dead keys)
+      if (e.isComposing || e.keyCode === 229 || intellisense.isComposing) return;
+
       // Ctrl+Space opens proactive ENBS Clinical IntelliSense even on empty query
       if (e.ctrlKey && e.code === "Space") {
         e.preventDefault();
@@ -3936,28 +4341,57 @@ function bindPersistentExplorerInputEvents() {
         return;
       }
 
+      // Mobile touch keyboards: NEVER intercept Enter/Arrows so Return always inserts a newline cleanly
+      if (isMobileIntelliSenseMode()) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeIntelliSense(true);
+        }
+        return;
+      }
+
       const count = intellisense.response.suggestions.length;
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        intellisense.activeIdx = (intellisense.activeIdx + 1) % count;
-        renderIntelliSenseHost();
+        if (!intellisense.userNavigated) {
+          intellisense.userNavigated = true;
+          intellisense.activeIdx = 0;
+          intellisense.previewIdx = 0;
+        } else {
+          intellisense.activeIdx = (intellisense.activeIdx + 1) % count;
+          intellisense.previewIdx = intellisense.activeIdx;
+        }
+        updateDesktopIntelliSenseSelection(true);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        intellisense.activeIdx = (intellisense.activeIdx - 1 + count) % count;
-        renderIntelliSenseHost();
+        if (!intellisense.userNavigated) {
+          intellisense.userNavigated = true;
+          intellisense.activeIdx = count - 1;
+          intellisense.previewIdx = intellisense.activeIdx;
+        } else {
+          intellisense.activeIdx = (intellisense.activeIdx - 1 + count) % count;
+          intellisense.previewIdx = intellisense.activeIdx;
+        }
+        updateDesktopIntelliSenseSelection(true);
       } else if (e.key === "Tab") {
         e.preventDefault();
-        acceptIntelliSenseSuggestion(narrativeInput, intellisense.activeIdx, e.shiftKey);
+        const acceptIdx = intellisense.userNavigated ? intellisense.activeIdx : intellisense.previewIdx;
+        acceptIntelliSenseSuggestion(narrativeInput, acceptIdx, e.shiftKey);
       } else if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        acceptIntelliSenseSuggestion(narrativeInput, intellisense.activeIdx, false);
+        if (intellisense.userNavigated) {
+          e.preventDefault();
+          acceptIntelliSenseSuggestion(narrativeInput, intellisense.activeIdx, false);
+        } else {
+          // Normal prose Enter: close popover cleanly and let native newline insert!
+          closeIntelliSense(true);
+        }
       } else if (e.key === "Escape") {
         e.preventDefault();
         closeIntelliSense(true);
       }
     });
 
-    // Two-Tier Offline Reactive Loop (handles e.isComposing === true cleanly for Gboard!)
+    // Two-Tier Offline Reactive Loop (handles Gboard IME + dictation + paste safely)
     narrativeInput.addEventListener("input", (e) => {
       const val = narrativeInput.value;
       state.narrativeText = val;
@@ -3969,10 +4403,15 @@ function bindPersistentExplorerInputEvents() {
       }
 
       const isPaste = e.inputType === "insertFromPaste";
-      if (isPaste) {
+      const isBulkOrReplace =
+        isPaste ||
+        e.inputType === "insertReplacementText" ||
+        (typeof e.data === "string" && e.data.length > 4);
+
+      if (isBulkOrReplace) {
         closeIntelliSense(false);
       } else {
-        // Tier 1 (0 ms synchronous): Clinical IntelliSense suggestions (<0.3 ms)
+        // Tier 1 (0 ms synchronous): Semiology Dictionary IntelliSense (<0.2 ms)
         updateIntelliSenseFromInput(narrativeInput, false);
       }
 
@@ -4226,6 +4665,29 @@ function bindDynamicExplorerEvents() {
       state.conceptFindings[fid] = cur === "present" ? "absent" : "present";
       claimManualOwnership("findings", fid, false);
       render();
+    });
+  });
+
+  root.querySelectorAll("[data-inspect-kind]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.inspectKind;
+      const id = btn.dataset.inspectId;
+      if (!kind || !id) return;
+      if (intellisense.inspectedChip?.kind === kind && intellisense.inspectedChip?.id === id) {
+        intellisense.inspectedChip = null;
+      } else {
+        intellisense.inspectedChip = {
+          kind,
+          id,
+          label: btn.dataset.inspectLabel || id,
+          matchedText: btn.dataset.inspectText || "",
+        };
+      }
+      renderNarrativeTermInspector();
+      root.querySelectorAll(".nchip-info").forEach((el) => {
+        const match = el.dataset.inspectKind === intellisense.inspectedChip?.kind && el.dataset.inspectId === intellisense.inspectedChip?.id;
+        el.classList.toggle("active", match);
+      });
     });
   });
 

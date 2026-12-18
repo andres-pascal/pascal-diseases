@@ -15,4 +15,5 @@ export * from "./explorer.ts";
 export * from "./criteria.ts";
 export * from "./concomitant_bridge.ts";
 export * from "./narrative.ts";
+export * from "./semiology_dictionary.ts";
 export * from "./shards.ts";

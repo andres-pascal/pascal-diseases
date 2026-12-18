@@ -1351,3 +1351,47 @@ export interface PascalRxKbSubset {
     readonly message: string;
   }[];
 }
+
+export type SemiologyDictionaryCategory =
+  | "symptom"
+  | "physical_sign"
+  | "syndrome"
+  | "diagnostic_test"
+  | "vital_sign"
+  | "antecedent"
+  | "drug";
+
+export type SemiologyMapsToKind = "finding" | "test" | "vital" | "modifier" | "drug" | "semiology";
+
+export interface SemiologyDictionaryEntry {
+  readonly id: string;
+  readonly term_es: string;
+  readonly category: SemiologyDictionaryCategory;
+  readonly semiology_layer: SemiologyLayer;
+  readonly exam_system: ExamSystem;
+  readonly exam_technique: ExamTechnique;
+  readonly specialties: readonly string[];
+  readonly insert_text_es: string;
+  readonly insert_negated_es: string | null;
+  readonly insert_template_es: string | null;
+  readonly cursor_offset: number | null;
+  readonly negatable: boolean;
+  readonly brief_def_es: string;
+  readonly exam_cue_es: string | null;
+  readonly red_flag_note_es: string | null;
+  readonly is_red_flag: boolean;
+  readonly aliases_es: readonly string[];
+  readonly maps_to_kind: SemiologyMapsToKind;
+  readonly maps_to_concept_id: string | null;
+  readonly engine_linked: boolean;
+}
+
+export interface SemiologyDictionaryV1 {
+  readonly dictionary_version: string;
+  readonly schema_version: string;
+  readonly last_updated: string;
+  readonly language: "es";
+  readonly description_es: string;
+  readonly entry_count: number;
+  readonly entries: readonly SemiologyDictionaryEntry[];
+}

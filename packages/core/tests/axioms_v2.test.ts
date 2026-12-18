@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import {
   DEFAULT_CUBE_V2,
   PASCAL_RX_DRUG_CATALOG,
+  SEMIOLOGY_DICTIONARY_V1,
   auditDiseaseMaturityV2,
   buildEngineCoreFromCube,
   buildExplorerConceptCatalog,
@@ -31,9 +32,11 @@ import {
   evaluateExplorerPool,
   evaluateHypothesisV2,
   getDiseaseByIcd11,
+  getInsertPhraseForConcept,
   getSyndromePanel,
   inferTagsFromAtc,
   kishLpExponent,
+  lookupSemiologyDoc,
   lpNormAndEulerWeights,
   parseClinicalNarrative,
   queryCube,
@@ -42,6 +45,7 @@ import {
   suggestClinicalTerms,
   validateCubeV2,
   validateDiseaseEntryV2,
+  validateSemiologyDictionaryV1,
 } from "../src/index.ts";
 import type { DiseaseCubeV2, DiseaseEntry, PascalRxKbSubset, PascalRxMedicationOrder } from "../src/types.ts";
 
@@ -3391,7 +3395,7 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
   it("A106: iOS Safari Zero-Lookbehind Gate + NFD Dictation Span Parity + Negative Score + IPA Engine-Core Fix + Synthetic N=1,211 (<2 ms parse, <1 ms suggest)", () => {
     const isCi = Boolean(process.env.CI);
 
-    // 1. Static zero-lookbehind gate across packages/core/src/ & apps/pascal-clinico/ + all 218 prefix_re
+    // 1. Static zero-lookbehind gate across packages/core/src/, apps/pascal-clinico/, semiology_dictionary_v1.json & all prefix_re
     for (const dirRel of ["packages/core/src", "apps/pascal-clinico"]) {
       const absDir = path.join(ROOT, dirRel);
       for (const f of fs.readdirSync(absDir)) {
@@ -3401,6 +3405,8 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
         assert.equal(/\(\?<[=!]/.test(stripped), false, `ES2018 lookbehind found in ${dirRel}/${f}`);
       }
     }
+    const semDictRawText = fs.readFileSync(path.join(ROOT, "data", "concepts", "semiology_dictionary_v1.json"), "utf-8");
+    assert.equal(/\(\?<[=!]/.test(semDictRawText), false, "ES2018 lookbehind found in semiology_dictionary_v1.json");
     for (const [did, d] of Object.entries(DS)) {
       for (const t of d.hypothesis_validation_tests ?? []) {
         for (const nr of t.narrative_numeric_prefixes ?? []) {
@@ -3667,5 +3673,147 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
 
     const pStroke = parseClinicalNarrative("Paciente de 68 años con hemiparesia derecha y disartria súbita", DEFAULT_CUBE_V2);
     assert.ok(pStroke.suggested_chief_complaint_ids.includes("cc_headache_focal_neuro"));
+  });
+
+  it("A111: Semiology Dictionary v1 (V17, 733/733 Round-Trip, Negated Qual Tests, Shared-Test Quarantine, Two-Tier CSR SLA & sw.js Sync)", () => {
+    const isCi = Boolean(process.env.CI);
+
+    // 1. V17 schema & referential integrity gate
+    const v17Errs = validateSemiologyDictionaryV1(SEMIOLOGY_DICTIONARY_V1, DEFAULT_CUBE_V2);
+    assert.deepEqual(v17Errs, [], `V17 errors: ${v17Errs.slice(0, 5).join("; ")}`);
+    assert.ok(SEMIOLOGY_DICTIONARY_V1.entries.length >= 600);
+    assert.ok(lookupSemiologyDoc("finding", "concept_fever")?.brief_def_es);
+
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    assert.equal(ni._catalogIndex, null, "Tier 2 catalog index must remain lazy (null) at boot!");
+
+    // 2. 100% round-trip across ALL 733 dictionary entries (affirmative, negated, vitals, modifiers, drugs, tests, zero-leak semiology)
+    const INTRINSIC_ABSENT = new Set(["sem_vital_afebrile", "sem_vital_eupneic", "sem_vital_normotensive", "sem_lucido_orientado"]);
+    const SAMPLE_VITAL: Record<string, string> = {
+      spo2_pct: "92",
+      sbp_mmhg: "110/70",
+      temp_c: "38.5",
+      rr_bpm: "24",
+      hr_bpm: "108",
+      gcs_total: "13",
+      capillary_glucose_mg_dl: "240",
+    };
+
+    for (const e of SEMIOLOGY_DICTIONARY_V1.entries) {
+      if (e.maps_to_kind === "semiology") {
+        const p = parseClinicalNarrative(e.insert_text_es, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+        assert.deepEqual(p.concept_findings, {}, `Semiology leak (finding) on ${e.id}: "${e.insert_text_es}"`);
+        assert.deepEqual(p.concept_tests, {}, `Semiology leak (test) on ${e.id}: "${e.insert_text_es}"`);
+        assert.deepEqual(p.baseline_drug_ids, [], `Semiology leak (drug) on ${e.id}: "${e.insert_text_es}"`);
+      } else if (e.maps_to_kind === "finding") {
+        const cid = e.maps_to_concept_id!;
+        const p = parseClinicalNarrative(e.insert_text_es, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+        const exp = INTRINSIC_ABSENT.has(e.id) ? "absent" : "present";
+        assert.equal(p.concept_findings[cid], exp, `Finding positive round-trip failed for ${e.id} -> ${cid}`);
+        if (e.negatable) {
+          const negBase = e.insert_negated_es || e.insert_text_es;
+          const pn = parseClinicalNarrative(`sin ${negBase}`, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+          assert.equal(pn.concept_findings[cid], "absent", `Finding negative round-trip failed for ${e.id} ("sin ${negBase}")`);
+        }
+      } else if (e.maps_to_kind === "drug") {
+        const p = parseClinicalNarrative(e.insert_text_es, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+        assert.ok(p.baseline_drug_ids.includes(e.maps_to_concept_id!), `Drug round-trip failed for ${e.id}`);
+      } else if (e.maps_to_kind === "modifier") {
+        const p = parseClinicalNarrative(e.insert_text_es, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+        const [mk, mv] = e.maps_to_concept_id!.split(":");
+        const actual = (p.patient_modifiers as Record<string, unknown>)[mk];
+        assert.equal(actual, mv ?? true, `Modifier round-trip failed for ${e.id}`);
+      } else if (e.maps_to_kind === "vital") {
+        const cid = e.maps_to_concept_id!;
+        const tpl = e.insert_template_es || `${e.insert_text_es} `;
+        const off = e.cursor_offset ?? tpl.length;
+        const probe = tpl.slice(0, off) + SAMPLE_VITAL[cid] + tpl.slice(off);
+        const p = parseClinicalNarrative(probe, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+        assert.notEqual((p.bedside_vitals as Record<string, unknown>)[cid], undefined, `Vital round-trip failed for ${e.id} ("${probe}")`);
+      } else if (e.maps_to_kind === "test") {
+        const cid = e.maps_to_concept_id!;
+        let probe = e.insert_text_es;
+        if (e.insert_template_es) {
+          let sampleVal = "10";
+          for (const arr of ni._numTestsByAnchor.values()) {
+            const hit = arr.find((nt) => nt.testId === cid && Number.isFinite(nt.min) && Number.isFinite(nt.max));
+            if (hit) {
+              sampleVal = String(Math.round(((hit.min + hit.max) / 2) * 10) / 10);
+              break;
+            }
+          }
+          const off = e.cursor_offset ?? e.insert_template_es.length;
+          probe = e.insert_template_es.slice(0, off) + sampleVal + e.insert_template_es.slice(off);
+        }
+        const p = parseClinicalNarrative(probe, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+        assert.ok(cid in p.concept_tests, `Test round-trip failed for ${e.id} ("${probe}")`);
+      }
+    }
+
+    // 3. Negated qualitative tests MUST NEVER assert positive!
+    const pNegTests = parseClinicalNarrative(
+      "Sin supradesnivel del segmento ST ni líneas B en ecografía pulmonar; niega consolidación en eco.",
+      DEFAULT_CUBE_V2,
+      { narrativeIndex: ni },
+    );
+    assert.deepEqual(pNegTests.concept_tests, {});
+
+    // 4. Live negation scope precision (pseudo-negation & terminators!)
+    assert.equal(suggestClinicalTerms("Sin mejoría de la dis", 21, DEFAULT_CUBE_V2, { narrativeIndex: ni }).in_negation_scope, false);
+    assert.equal(suggestClinicalTerms("Niega fiebre pero presenta ortop", 32, DEFAULT_CUBE_V2, { narrativeIndex: ni }).in_negation_scope, false);
+    assert.equal(suggestClinicalTerms("Sin rig", 7, DEFAULT_CUBE_V2, { narrativeIndex: ni }).in_negation_scope, true);
+
+    // 5. Clean basal-first ranking & shared-test quarantine ("fie", "ede", "hep", "dol") + 3-letter & stopword hygiene
+    const sFie = suggestClinicalTerms("fie", 3, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(sFie.suggestions[0]?.id, "concept_fever");
+    assert.equal(sFie.suggestions[0]?.insert_text_es, "fiebre");
+
+    const sEde = suggestClinicalTerms("ede", 3, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(sEde.suggestions[0]?.id, "concept_bilateral_peripheral_edema");
+    assert.ok(!sEde.suggestions[0]?.insert_text_es.includes("subio de peso"));
+
+    const sHep = suggestClinicalTerms("hep", 3, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(sHep.suggestions[0]?.insert_text_es, "hepatograma");
+    assert.ok(sHep.suggestions.every((s) => !s.insert_text_es.toLowerCase().includes("clif")));
+    assert.ok(!getInsertPhraseForConcept(ni, "test", "test_shared_liver_panel_bilirubin").toLowerCase().includes("clif"));
+
+    const sDol = suggestClinicalTerms("dol", 3, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(sDol.suggestions[0]?.id, "concept_chest_pain_unspecified");
+    assert.ok(!sDol.suggestions[0]?.insert_text_es.toLowerCase().includes("glaucoma"));
+
+    // 3-letter gate, pure numeric suppression, Spanish stopword suppression, trailing-space dismiss
+    assert.equal(suggestClinicalTerms("fi", 2, DEFAULT_CUBE_V2, { narrativeIndex: ni, includeZeroQueryProactive: false }).suggestions.length, 0);
+    assert.equal(suggestClinicalTerms("120", 3, DEFAULT_CUBE_V2, { narrativeIndex: ni, includeZeroQueryProactive: false }).suggestions.length, 0);
+    assert.equal(suggestClinicalTerms("para", 4, DEFAULT_CUBE_V2, { narrativeIndex: ni, includeZeroQueryProactive: false }).suggestions.length, 0);
+    assert.equal(suggestClinicalTerms("fiebre ", 7, DEFAULT_CUBE_V2, { narrativeIndex: ni, includeZeroQueryProactive: false }).suggestions.length, 0);
+    // Omnibox minQueryLength=2 override still works
+    assert.ok(suggestClinicalTerms("fi", 2, DEFAULT_CUBE_V2, { narrativeIndex: ni, minQueryLength: 2, includeZeroQueryProactive: false }).suggestions.length >= 1);
+
+    // 6. Tier-1 latency SLA at real N=1,211 (without triggering Tier 2!)
+    assert.equal(ni._catalogIndex, null, "Tier 1 queries must NOT build lazy Tier 2 index!");
+    const tLat: number[] = [];
+    const probes = ["fie", "ede", "hep", "dol", "ortop", "cre", "pericard"];
+    for (let i = 0; i < 70; i++) {
+      const q = probes[i % probes.length];
+      const t0 = performance.now();
+      suggestClinicalTerms(q, q.length, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+      tLat.push(performance.now() - t0);
+    }
+    tLat.sort((a, b) => a - b);
+    assert.ok(tLat[35] < (isCi ? 1.5 : 0.6), `Tier-1 median latency ${tLat[35].toFixed(3)} ms exceeded SLA`);
+
+    // 7. Service Worker PRECACHE_ASSETS disk-sync verification
+    const swSrc = fs.readFileSync(path.join(ROOT, "apps", "pascal-clinico", "sw.js"), "utf-8");
+    const mArr = /const\s+PRECACHE_ASSETS\s*=\s*\[([\s\S]*?)\];/.exec(swSrc);
+    assert.ok(mArr, "PRECACHE_ASSETS not found in sw.js");
+    const assets = Array.from(mArr[1].matchAll(/"([^"]+)"/g)).map((m) => m[1]);
+    assert.ok(assets.includes("./core/semiology_dictionary.js"), "sw.js missing ./core/semiology_dictionary.js");
+    assert.ok(assets.includes("./core/semiology_dictionary_v1.js"), "sw.js missing ./core/semiology_dictionary_v1.js");
+    for (const a of assets) {
+      if (a === "./") continue;
+      const cleanRel = a.replace(/^\.\//, "").replace(/\?.*$/, "");
+      const fullPath = path.join(ROOT, "apps", "pascal-clinico", cleanRel);
+      assert.ok(fs.existsSync(fullPath), `sw.js PRECACHE_ASSETS missing on disk: ${cleanRel}`);
+    }
   });
 });

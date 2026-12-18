@@ -8,6 +8,7 @@ export * from "./explorer.js";
 export * from "./criteria.js";
 export * from "./concomitant_bridge.js";
 export * from "./narrative.js";
+export * from "./semiology_dictionary.js";
 export * from "./shards.js";
 
 

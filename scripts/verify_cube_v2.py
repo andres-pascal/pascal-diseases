@@ -30,7 +30,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "10.0.0-full-cube-1211-complete"
+CUBE_VERSION = "10.1.0-semiology-intellisense-v2"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -97,6 +97,8 @@ GUIDELINES_PATH = DATA_DIR / "guidelines" / "guidelines_registry_v1.json"
 CITATIONS_PATH = DATA_DIR / "evidence" / "citations_registry_v1.json"
 SYNDROMES_PATH = DATA_DIR / "syndromes" / "syndromes_seed_v2.json"
 EXPLORER_CONCEPTS_PATH = DATA_DIR / "concepts" / "explorer_concepts_v2.json"
+SEMIOLOGY_DICT_PATH = DATA_DIR / "concepts" / "semiology_dictionary_v1.json"
+CORE_SEMIOLOGY_DICT_PATH = REPO_ROOT / "packages" / "core" / "src" / "semiology_dictionary_v1.json"
 TAXONOMY_PATH = DATA_DIR / "taxonomy" / "icd11_chapters_skeleton.json"
 RX_SNAPSHOT_PATH = DATA_DIR / "rx_contract" / "pascal_rx_snapshot_v21.json"
 ATC_MATRIX_PATH = DATA_DIR / "rx_contract" / "atc_class_guardrails_v1.json"
@@ -7641,7 +7643,119 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         and "nj_c_tsb" not in nj_crit["missing_item_ids"],
     )
 
+    # A107: V17 Curated Spanish Clinical Semiology Dictionary Integrity Gate (733 terms, 0 dangling refs, 0 lookbehinds)
+    sem_dict_data = json.loads(SEMIOLOGY_DICT_PATH.read_text(encoding="utf-8")) if SEMIOLOGY_DICT_PATH.exists() else {}
+    v17_errs = validate_semiology_dictionary_v1(sem_dict_data, cube)
+    sem_entries = sem_dict_data.get("entries", [])
+    err_preview = f" [{'; '.join(v17_errs[:3])}]" if v17_errs else ""
+    check(
+        "A107",
+        f"V17 Semiology Dictionary v1 integrity ({len(sem_entries)} terms, {sum(1 for e in sem_entries if e.get('engine_linked'))} engine-linked, {len(v17_errs)} errors){err_preview}",
+        len(sem_entries) >= 600 and len(v17_errs) == 0,
+    )
+
     return passed, total
+
+
+def validate_semiology_dictionary_v1(dict_data: dict[str, Any], cube: dict[str, Any]) -> list[str]:
+    """V17 Gate (mirrors TS validateSemiologyDictionaryV1): validates curated Spanish semiology dictionary."""
+    import unicodedata
+
+    errors: list[str] = []
+    if not isinstance(dict_data, dict):
+        return ["V17: dictionary object missing"]
+    if dict_data.get("schema_version") != "1.0.0":
+        errors.append(f"V17: expected schema_version '1.0.0', got {dict_data.get('schema_version')!r}")
+    entries = dict_data.get("entries", [])
+    if not isinstance(entries, list) or len(entries) < 600:
+        errors.append(f"V17: expected >=600 dictionary entries, got {len(entries) if isinstance(entries, list) else 0}")
+        return errors
+
+    valid_cats = {"symptom", "physical_sign", "syndrome", "diagnostic_test", "vital_sign", "antecedent", "drug"}
+    valid_maps = {"finding", "test", "vital", "modifier", "drug", "semiology"}
+    valid_vitals = {"spo2_pct", "sbp_mmhg", "temp_c", "rr_bpm", "hr_bpm", "gcs_total", "capillary_glucose_mg_dl"}
+    valid_mods = {
+        "obesity_bmi_ge_30", "pregnancy", "ckd_gfr_lt_30", "atrial_fibrillation",
+        "prior_antimicrobial_or_antifungal", "host_immune_status:severe_neutropenia_hsct",
+        "host_immune_status:non_neutropenic_ic", "host_immune_status:immunocompetent",
+    }
+    bare_block = {
+        "malaria", "paludismo", "migrana", "pericarditis", "diseccion", "neumotorax", "urticaria",
+        "dolor lumbar", "epilepsia", "neumonia", "meningitis", "apendicitis", "pancreatitis",
+        "anafilaxia", "cirrosis",
+    }
+    valid_findings: set[str] = set()
+    valid_tests: set[str] = set()
+    for sc in cube.get("explorer_concepts", {}).get("shared_concepts", []):
+        if sc.get("kind") == "finding":
+            valid_findings.add(sc["concept_id"])
+        elif sc.get("kind") == "test":
+            valid_tests.add(sc["concept_id"])
+    for d in cube.get("diseases", {}).values():
+        for f in d.get("signs_and_symptoms", []):
+            valid_findings.add(f["id"])
+        for t in d.get("hypothesis_validation_tests", []):
+            valid_tests.add(t["id"])
+
+    def _fold(s: str) -> str:
+        return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower().strip()
+
+    seen_ids: set[str] = set()
+    id_re = re.compile(r"^[a-z][a-z0-9_]{2,63}$")
+    neg_pref_re = re.compile(r"^(?:sin|niega|no)\s+", re.IGNORECASE)
+    lb_re = re.compile(r"\(\?<[=!]")
+
+    for e in entries:
+        eid = e.get("id", "")
+        if not id_re.match(str(eid)):
+            errors.append(f"V17.{eid}: invalid snake_case id")
+            continue
+        if eid in seen_ids:
+            errors.append(f"V17.{eid}: duplicate id")
+        seen_ids.add(eid)
+        if e.get("category") not in valid_cats:
+            errors.append(f"V17.{eid}: invalid category {e.get('category')!r}")
+        m_kind = e.get("maps_to_kind")
+        if m_kind not in valid_maps:
+            errors.append(f"V17.{eid}: invalid maps_to_kind {m_kind!r}")
+        for fld, lo, hi in (("term_es", 2, 90), ("insert_text_es", 2, 80), ("brief_def_es", 15, 320), ("exam_cue_es", 10, 300)):
+            val = str(e.get(fld) or "").strip()
+            if not (lo <= len(val) <= hi):
+                errors.append(f"V17.{eid}: {fld} length {len(val)} not in [{lo}..{hi}]")
+        ineg = e.get("insert_negated_es")
+        if ineg and neg_pref_re.match(str(ineg).strip()):
+            errors.append(f"V17.{eid}: insert_negated_es must not start with sin/niega/no")
+        tpl = e.get("insert_template_es")
+        if tpl is not None:
+            off = e.get("cursor_offset")
+            if not isinstance(off, int) or isinstance(off, bool) or not (0 <= off <= len(tpl)):
+                errors.append(f"V17.{eid}: invalid cursor_offset {off!r} for template length {len(tpl)}")
+        blob = f"{e.get('term_es','')} {e.get('insert_text_es','')} {e.get('brief_def_es','')} {e.get('exam_cue_es','')} {e.get('red_flag_note_es') or ''}"
+        if lb_re.search(blob):
+            errors.append(f"V17.{eid}: forbidden ES2018 lookbehind")
+        cid = e.get("maps_to_concept_id")
+        if m_kind == "semiology":
+            if cid is not None or e.get("engine_linked") is not False:
+                errors.append(f"V17.{eid}: semiology entry must have maps_to_concept_id=None & engine_linked=False")
+        else:
+            if not cid:
+                errors.append(f"V17.{eid}: mapped entry missing maps_to_concept_id")
+            elif m_kind == "finding":
+                if cid not in valid_findings:
+                    errors.append(f"V17.{eid}: unknown finding concept '{cid}'")
+                if _fold(str(e.get("insert_text_es", ""))) in bare_block:
+                    errors.append(f"V17.{eid}: bare disease name forbidden in finding insert_text_es")
+            elif m_kind == "test" and cid not in valid_tests:
+                errors.append(f"V17.{eid}: unknown test concept '{cid}'")
+            elif m_kind == "vital" and cid not in valid_vitals:
+                errors.append(f"V17.{eid}: unknown vital '{cid}'")
+            elif m_kind == "modifier" and cid not in valid_mods:
+                errors.append(f"V17.{eid}: unknown modifier '{cid}'")
+            elif m_kind == "drug" and cid not in PASCAL_RX_DRUG_CATALOG:
+                errors.append(f"V17.{eid}: unknown PASCAL-Rx drug '{cid}'")
+            if e.get("engine_linked") is not True:
+                errors.append(f"V17.{eid}: mapped entry must have engine_linked=True")
+    return errors
 
 
 def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
@@ -8017,7 +8131,13 @@ def main() -> int:
         json.dumps(cube["rx_contract"], separators=(",", ":"), ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"Wrote consolidated v2 cube: {CUBE_SEED_V2_PATH} (+ synced {CORE_BUNDLED_CUBE_V2_PATH} & {CORE_RX_CONTRACT_PATH})")
+    if SEMIOLOGY_DICT_PATH.exists():
+        sem_dict = json.loads(SEMIOLOGY_DICT_PATH.read_text(encoding="utf-8"))
+        CORE_SEMIOLOGY_DICT_PATH.write_text(
+            json.dumps(sem_dict, separators=(",", ":"), ensure_ascii=False),
+            encoding="utf-8",
+        )
+    print(f"Wrote consolidated v2 cube: {CUBE_SEED_V2_PATH} (+ synced {CORE_BUNDLED_CUBE_V2_PATH}, {CORE_RX_CONTRACT_PATH} & {CORE_SEMIOLOGY_DICT_PATH})")
 
     manifest_v3 = export_sharded_cube_v3(cube, full_cube_bytes)
     print(

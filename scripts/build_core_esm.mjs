@@ -28,12 +28,20 @@ function emitJsonParseEsm(comment, minJson) {
   return `// ${comment}\nconst data = JSON.parse(${JSON.stringify(minJson)});\nexport default data;\n`;
 }
 
-// 1. Emit lightweight rx_contract_v21.js (~35 KB) to BOTH dist/ and apps/pascal-clinico/core/
+// 1. Emit lightweight rx_contract_v21.js (~35 KB) & semiology_dictionary_v1.js to BOTH dist/ and apps/pascal-clinico/core/
 const rxContractPath = path.join(SRC_DIR, "rx_contract_v21.json");
 const rxMin = JSON.stringify(JSON.parse(fs.readFileSync(rxContractPath, "utf-8")));
 const rxJsContent = emitJsonParseEsm("Auto-generated from packages/core/src/rx_contract_v21.json", rxMin);
 fs.writeFileSync(path.join(DIST_DIR, "rx_contract_v21.js"), rxJsContent, "utf-8");
 fs.writeFileSync(path.join(APP_CORE_DIR, "rx_contract_v21.js"), rxJsContent, "utf-8");
+
+const semDictPath = path.join(SRC_DIR, "semiology_dictionary_v1.json");
+if (fs.existsSync(semDictPath)) {
+  const semMin = JSON.stringify(JSON.parse(fs.readFileSync(semDictPath, "utf-8")));
+  const semJsContent = emitJsonParseEsm("Auto-generated from packages/core/src/semiology_dictionary_v1.json", semMin);
+  fs.writeFileSync(path.join(DIST_DIR, "semiology_dictionary_v1.js"), semJsContent, "utf-8");
+  fs.writeFileSync(path.join(APP_CORE_DIR, "semiology_dictionary_v1.js"), semJsContent, "utf-8");
+}
 
 // 1a. Emit cube_seed_v2.js ONLY into packages/core/dist/ (Node/library consumers); NEVER bloat PWA!
 const cubeJsonPath = path.join(SRC_DIR, "cube_seed_v2.json");
@@ -91,6 +99,10 @@ for (const file of files) {
   js = js.replace(
     /from\s+["']\.\/rx_contract_v21\.json["']\s+with\s*\{\s*type\s*:\s*["']json["']\s*\}/g,
     'from "./rx_contract_v21.js"',
+  );
+  js = js.replace(
+    /from\s+["']\.\/semiology_dictionary_v1\.json["']\s+with\s*\{\s*type\s*:\s*["']json["']\s*\}/g,
+    'from "./semiology_dictionary_v1.js"',
   );
   js = js.replace(/(from\s+["']\.\/[^"']+)\.ts(["'])/g, "$1.js$2");
 
