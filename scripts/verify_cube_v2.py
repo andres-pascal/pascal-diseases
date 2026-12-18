@@ -21,6 +21,7 @@ import math
 import re
 import sys
 import time
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +31,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "10.1.0-semiology-intellisense-v2"
+CUBE_VERSION = "10.2.0-semiology-cloud-precision"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -713,6 +714,21 @@ def validate_cube_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None =
         for did in cc.get("focus_disease_ids", []):
             if did not in diseases:
                 errors.append(f"explorer_concepts.chief_complaint.{cc['complaint_id']}: unknown disease '{did}'")
+
+    # V18: Ontology & Coarse-Binding Hygiene Gate (prevent bare fever/coarse hijack by refractory or invalid parent bindings)
+    known_shared_cids = {sc.get("concept_id") for sc in ec.get("shared_concepts", []) if sc.get("concept_id")}
+    for did, entry in diseases.items():
+        for f in entry.get("signs_and_symptoms", []):
+            cid_can = f.get("canonical_concept_id")
+            if cid_can == "concept_fever":
+                fname_low = unicodedata.normalize("NFD", str(f.get("name", ""))).encode("ascii", "ignore").decode("ascii").lower()
+                if "fiebre refractaria" in fname_low or "refractaria a antibioticos" in fname_low:
+                    errors.append(
+                        f"{did}.finding.{f['id']}: V18 refractory fever finding must bind to 'concept_fever_refractory', not 'concept_fever'"
+                    )
+            for cpid in f.get("coarse_parent_ids") or []:
+                if cpid not in known_shared_cids:
+                    errors.append(f"{did}.finding.{f['id']}: V18 unknown coarse_parent_id '{cpid}'")
     return errors
 
 
@@ -1807,7 +1823,7 @@ def evaluate_hypothesis_v2(
             decision = "TEST_TO_VALIDATE"
         reason_code = "AWAITING_DEFINITIONAL_CRITERION"
 
-    # Capa 0B: Coarse-Evidence & Weak Single-Vital Empiric-Red Specificity Gate (anti-alarm-fatigue)
+    # Capa 0B: Coarse-Evidence & Weak Non-Red-Flag Empiric-Red Specificity Gate (anti-alarm-fatigue)
     if (
         (not gold_confirmed)
         and (not definitional_excluded)
@@ -1819,13 +1835,26 @@ def evaluate_hypothesis_v2(
     ):
         all_coarse_only = len(non_temporal_applied) > 0 and all(str(ae["id"]).startswith("coarse_symptom:") for ae in non_temporal_applied)
         weak_single_non_rf = False
-        if len(non_temporal_applied) == 1:
-            ae = non_temporal_applied[0]
-            finding_bf = math.exp(
+        non_temporal_log_bf = 0.0
+        all_coarse_or_weak = len(non_temporal_applied) > 0
+        for ae in non_temporal_applied:
+            ae_log_bf = (
                 float(ae["beta_skj"]) * float(ae["weight_euler"]) * 0.5 * (math.log(float(ae["lr_used"]["low"])) + math.log(float(ae["lr_used"]["high"])))
             )
-            weak_single_non_rf = finding_bf < 2.0
-        if all_coarse_only or weak_single_non_rf:
+            non_temporal_log_bf += ae_log_bf
+            if (not str(ae["id"]).startswith("coarse_symptom:")) and math.exp(ae_log_bf) >= 1.8:
+                all_coarse_or_weak = False
+        non_temporal_bf = math.exp(non_temporal_log_bf)
+        if len(non_temporal_applied) == 1:
+            weak_single_non_rf = non_temporal_bf < 2.0
+        multi_weak_non_rf = all_coarse_or_weak and non_temporal_bf < 2.5
+        emp_anchor_tid = best["test_id"] or next((a["test_id"] for a in action_specs if a["kind"] == "EMPIRIC_AND_TEST"), None)
+        emp_anchor_t_emp: float | None = None
+        if emp_anchor_tid and emp_anchor_tid in test_channel_cache:
+            se_p, sp_p, se_o, sp_o, l_test, tau_h = test_channel_cache[emp_anchor_tid]
+            emp_anchor_t_emp = compute_4_action_cuts_nominal(0.5 * (se_p + se_o), 0.5 * (sp_p + sp_o), l_test, tau_h, stakes)["t_emp"]
+        epistemic_width_only_red = (emp_anchor_t_emp is not None) and (hc["posterior_mid"] < emp_anchor_t_emp) and (non_temporal_bf < 3.0)
+        if all_coarse_only or weak_single_non_rf or multi_weak_non_rf or epistemic_width_only_red:
             decision = "TEST_TO_VALIDATE"
             reason_code = "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR"
 
@@ -2330,6 +2359,19 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
             coarse_copy[k] = sc_spec
         resolved_coarse_targets.append(coarse_copy)
 
+    def _is_eligible_for_dynamic_coarse(sc_obj: dict[str, Any], f_obj: dict[str, Any]) -> bool:
+        if bool(sc_obj.get("is_red_flag")):
+            return False
+        if bool(f_obj.get("is_red_flag")):
+            return False
+        if f_obj.get("phase") == "severe_complicated" or f_obj.get("frequency") == "rare":
+            return False
+        r_lo = float((f_obj.get("lr_pos") or {}).get("low", 1.0))
+        r_hi = float((f_obj.get("lr_pos") or {}).get("high", 1.0))
+        if r_lo < 1.0 or r_hi <= 1.08:
+            return False
+        return True
+
     for did in sorted(diseases.keys()):
         d = diseases[did]
         for f in d.get("signs_and_symptoms", []):
@@ -2346,10 +2388,10 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 should_demote = (
                     sc.get("granularity") == "coarse_symptom"
                     or (bool(f.get("is_red_flag")) and not bool(sc.get("is_red_flag")))
-                    or (sc.get("concept_id") in ("concept_fever", "concept_tachycardia") and (raw_lo >= 1.5 or raw_hi > 2.2))
+                    or sc.get("concept_id") in ("concept_fever", "concept_tachycardia")
                 )
                 if should_demote:
-                    if did not in resolved_shared_targets[sc_idx] and f.get("lr_pos") and raw_hi > 1.08:
+                    if did not in resolved_shared_targets[sc_idx] and f.get("lr_pos") and _is_eligible_for_dynamic_coarse(sc, f):
                         cmap = resolved_coarse_targets[sc_idx]
                         if did not in cmap:
                             c_lo = math.floor(min(raw_lo, min(1.25, max(1.02, raw_lo * 0.65))) * 100.0 + 0.5) / 100.0
@@ -2377,12 +2419,13 @@ def build_explorer_concept_catalog(cube: dict[str, Any]) -> list[dict[str, Any]]
                 sc_idx = f_canon_to_sc[parent_cid]
                 if did in resolved_shared_targets[sc_idx]:
                     continue
+                sc = shared_concepts[sc_idx]
+                if not _is_eligible_for_dynamic_coarse(sc, f):
+                    continue
                 cmap = resolved_coarse_targets[sc_idx]
                 if did not in cmap:
                     raw_lo = float((f.get("lr_pos") or {}).get("low", 1.3))
                     raw_hi = float((f.get("lr_pos") or {}).get("high", 1.8))
-                    if raw_hi <= 1.08:
-                        continue
                     lr_lo = math.floor(min(raw_lo, min(1.25, max(1.02, raw_lo * 0.65))) * 100.0 + 0.5) / 100.0
                     lr_hi = math.floor(min(raw_hi, min(1.80, max(lr_lo + 0.05, raw_hi * 0.65))) * 100.0 + 0.5) / 100.0
                     if lr_lo * lr_hi <= 1.001:
@@ -3563,9 +3606,12 @@ def estimate_disease_rx_coupling(
     if not first_lines and line_severities:
         first_lines = [line_severities[0]]
 
+    preferred_1l = [(ln, sev) for ln, sev in first_lines if str(ln.get("line_kind", "")) == "1L_preferred"]
+    preferred_1l_clean = bool(preferred_1l) and all(sev == "CLEAN" for _, sev in preferred_1l)
+
     all_1l_blocked = bool(first_lines) and all(sev == "BLOCKED" for _, sev in first_lines)
-    any_1l_blocked = any(sev == "BLOCKED" for _, sev in first_lines)
-    any_1l_caution = any(sev == "CAUTION" for _, sev in first_lines)
+    any_1l_blocked = (not preferred_1l_clean) and any(sev == "BLOCKED" for _, sev in first_lines)
+    any_1l_caution = (not preferred_1l_clean) and any(sev == "CAUTION" for _, sev in first_lines)
     clean_alt = next((ln["line_label"] for ln, sev in line_severities if sev == "CLEAN"), None)
 
     delta_full = 0.0
@@ -4059,6 +4105,7 @@ def _build_explorer_row(
     sem_eff_bf: float,
     criteria_summaries: list[dict[str, Any]],
     rx_coupling: dict[str, Any],
+    cat_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     f_layer_by_id = {f["id"]: _finding_semiology_layer(f) for f in d.get("signs_and_symptoms", [])}
     ev_by_layer = {
@@ -4070,13 +4117,19 @@ def _build_explorer_row(
     }
     clinical_ev_count = len(ev["subsumed_evidence"])
     for ae in ev["applied_evidence"]:
+        ae_id = str(ae["id"])
         if ae["source_kind"] == "test":
             ev_by_layer["diagnostic_test"] += 1
             clinical_ev_count += 1
-        elif str(ae["id"]).startswith("hpi_temporal_course:"):
+        elif ae_id.startswith("hpi_temporal_course:"):
             ev_by_layer["subjective_anamnesis"] += 1
+        elif ae_id.startswith("coarse_symptom:"):
+            cid = ae_id[len("coarse_symptom:"):]
+            lay = (cat_by_id.get(cid) or {}).get("semiology_layer", "subjective_anamnesis") if cat_by_id else "subjective_anamnesis"
+            ev_by_layer[lay] += 1
+            clinical_ev_count += 1
         else:
-            lay = f_layer_by_id.get(ae["id"], "objective_physical_exam")
+            lay = f_layer_by_id.get(ae_id, "objective_physical_exam")
             ev_by_layer[lay] += 1
             clinical_ev_count += 1
 
@@ -4521,10 +4574,62 @@ def evaluate_explorer_pool(
     else:
         target_ids = sorted(evals.keys())
 
-    # Stage 2: Exact VoI + 2-Step Bellman on Top-8 Posterior U Top-12 EVPI (bounded <=20 targets even at N=1,211!)
+    # Evidence-specificity tiering (mirrors explorer.ts 1:1 for clean ranking & relevance-weighted ENBS)
+    active_cc_focus_set = set(
+        active_cc.get("focus_disease_ids", []) if (active_cc and active_cc.get("complaint_id") != "cc_open_pool") else []
+    )
+    evidence_tier_by_did: dict[str, int] = {}
+    clinical_log_bf_by_did: dict[str, float] = {}
+    active_ids_pre_set = set(active_ids_pre)
+    non_specific_systemic_ids = {"fever_gt_38", "tachycardia_gt_100", "fever_or_hypothermia"}
+    tier0_active_count = 0
+    for did in candidate_ids:
+        ev = evals[did]
+        has_specific_pos = ev["reason_code"] == "DEFINITIONAL_GOLD_STANDARD_CONFIRMED"
+        clin_log_bf = 0.0
+        pos_clinical_ev_count = 0
+        for ae in ev["applied_evidence"]:
+            ae_id = str(ae["id"])
+            if ae_id.startswith("hpi_temporal_course:"):
+                continue
+            ae_log = float(ae["beta_skj"]) * float(ae["weight_euler"]) * 0.5 * (
+                math.log(float(ae["lr_used"]["low"])) + math.log(float(ae["lr_used"]["high"]))
+            )
+            clin_log_bf += ae_log
+            if float(ae["lr_used"]["low"]) * float(ae["lr_used"]["high"]) > 1.01:
+                pos_clinical_ev_count += 1
+                if (not ae_id.startswith("coarse_symptom:")) and (ae_id not in non_specific_systemic_ids):
+                    has_specific_pos = True
+        is_tier0 = (
+            has_specific_pos
+            or len(ev["pascal_badge"]["active_red_flags"]) > 0
+            or (pos_clinical_ev_count >= 2 and clin_log_bf >= 0.60)
+            or clin_log_bf >= 0.95
+            or did in active_cc_focus_set
+            or ev["decision"] in ("EMPIRIC_TREAT_AND_TEST", "RULED_IN_TREAT")
+        )
+        evidence_tier_by_did[did] = 0 if is_tier0 else 1
+        clinical_log_bf_by_did[did] = clin_log_bf
+        if is_tier0 and did in active_ids_pre_set:
+            tier0_active_count += 1
+
+    max_target_log_bf = 0.85
+    for did in target_ids:
+        lb = clinical_log_bf_by_did.get(did, 0.0)
+        if lb > max_target_log_bf:
+            max_target_log_bf = lb
+    rel_weight_by_did: dict[str, float] = {}
+    for did in target_ids:
+        if tier0_active_count == 0 or evidence_tier_by_did.get(did, 1) == 0:
+            rel_weight_by_did[did] = 1.0
+        else:
+            lb = max(0.0, clinical_log_bf_by_did.get(did, 0.0))
+            rel_weight_by_did[did] = 0.20 * min(1.0, max(0.05, lb) / max_target_log_bf)
+
+    # Stage 2: Exact VoI + 2-Step Bellman on Relevance-Weighted Top-8 Posterior U Top-12 EVPI (bounded <=20 targets even at N=1,211!)
     if len(target_ids) > 15 and large_pool:
-        top_by_post = sorted(target_ids, key=lambda d_id: (-evals[d_id]["posterior_mid"], d_id))[:8]
-        top_by_evpi = sorted(target_ids, key=lambda d_id: (-evpi_by_did.get(d_id, 0.0), d_id))[:12]
+        top_by_post = sorted(target_ids, key=lambda d_id: (-(evals[d_id]["posterior_mid"] * rel_weight_by_did.get(d_id, 1.0)), d_id))[:8]
+        top_by_evpi = sorted(target_ids, key=lambda d_id: (-(evpi_by_did.get(d_id, 0.0) * rel_weight_by_did.get(d_id, 1.0)), d_id))[:12]
         voi_target_ids = sorted(set(top_by_post) | set(top_by_evpi))
     else:
         voi_target_ids = target_ids
@@ -4571,6 +4676,7 @@ def evaluate_explorer_pool(
                 sem_bfs[did],
                 criteria_summaries_by_did[did],
                 rx_couplings[did],
+                cat_by_id,
             )
         if row["pool_status"] == "ACTIVE_MATCH":
             active_hypotheses.append(row)
@@ -4580,7 +4686,7 @@ def evaluate_explorer_pool(
             background_hypotheses.append(row)
 
     dec_prio = {"EMPIRIC_TREAT_AND_TEST": 0, "RULED_IN_TREAT": 1, "TEST_TO_VALIDATE": 2, "RULED_OUT_EXCLUDE": 3}
-    active_hypotheses.sort(key=lambda x: (dec_prio[x["decision"]], -x["posterior_mid"], x["disease_id"]))
+    active_hypotheses.sort(key=lambda x: (dec_prio[x["decision"]], evidence_tier_by_did.get(x["disease_id"], 1), -x["posterior_mid"], x["disease_id"]))
     ruled_out_hypotheses.sort(key=lambda x: (-x["posterior_mid"], x["disease_id"]))
     background_hypotheses.sort(key=lambda x: (-x["posterior_mid"], x["disease_id"]))
 
@@ -4626,7 +4732,8 @@ def evaluate_explorer_pool(
                 continue
             match = target_finding_voi[did].get(native_id)
             if match:
-                sum_evsi += match["evsi_pascal_clu"]
+                w_rel = rel_weight_by_did.get(did, 1.0)
+                sum_evsi += w_rel * match["evsi_pascal_clu"]
                 max_burden = max(max_burden, match["test_burden_clu"])
                 covered.append(did)
         if covered:
@@ -4666,7 +4773,8 @@ def evaluate_explorer_pool(
                 continue
             match = target_test_voi[did].get(native_id)
             if match:
-                sum_evsi += match["evsi_pascal_clu"]
+                w_rel = rel_weight_by_did.get(did, 1.0)
+                sum_evsi += w_rel * match["evsi_pascal_clu"]
                 max_burden = max(max_burden, match["test_burden_clu"])
                 covered.append(did)
         if len(covered) >= 2:
@@ -4704,9 +4812,10 @@ def evaluate_explorer_pool(
                 continue
             match = target_test_voi[did].get(native_id)
             if match:
-                sum_evsi += match["evsi_pascal_clu"]
+                w_rel = rel_weight_by_did.get(did, 1.0)
+                sum_evsi += w_rel * match["evsi_pascal_clu"]
                 max_burden = max(max_burden, match["test_burden_clu"])
-                sum_enbs2 += match["enbs_2step_clu"]
+                sum_enbs2 += w_rel * match["enbs_2step_clu"]
                 covered.append(did)
                 turnaround_h = match["turnaround_hours"]
                 invasiveness = match["invasiveness"]
@@ -7654,6 +7763,98 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         len(sem_entries) >= 600 and len(v17_errs) == 0,
     )
 
+    # A108: Clinician Real UTI Vignette Hygiene (Pyelonephritis #1 ER, Cystitis #1 Outpatient, 0 Splenic Abscess, clean ENBS)
+    uti_er = evaluate_explorer_pool(
+        cube,
+        "emergency",
+        concept_findings={"concept_dysuria_luts": "present", "concept_abdominal_pain_acute": "present", "concept_fever": "present"},
+        onset_tempo="acute_hours_days",
+    )
+    uti_op = evaluate_explorer_pool(
+        cube,
+        "outpatient",
+        concept_findings={"concept_dysuria_luts": "present", "concept_abdominal_pain_acute": "present", "concept_fever": "present"},
+        onset_tempo="acute_hours_days",
+    )
+    uti_er_top3 = [h["disease_id"] for h in uti_er["active_hypotheses"][:3]]
+    uti_op_top3 = [h["disease_id"] for h in uti_op["active_hypotheses"][:3]]
+    uti_er_ids = {h["disease_id"] for h in uti_er["active_hypotheses"]}
+    uti_enbs_top5 = [f["concept_id"] for f in uti_er["recommended_pool_findings"][:5]]
+    check(
+        "A108",
+        f"UTI Vignette Hygiene: ER top3={uti_er_top3}, OP top3={uti_op_top3}, splenic_abscess absent, ENBS urinary-focused",
+        uti_er_top3[0] == "acute_pyelonephritis"
+        and "uncomplicated_cystitis" in uti_er_top3
+        and uti_op_top3[0] == "uncomplicated_cystitis"
+        and "splenic_abscess" not in uti_er_ids
+        and any("dysuria" in c or "cys_" in c for c in uti_enbs_top5)
+        and all("clozap" not in c and "delir" not in c for c in uti_enbs_top5),
+    )
+
+    # A109: Bare Fever Clinical Hygiene + V18 Red-Flag Coarse Exclusion + Coarse Layer Attribution + 1L-Preferred Rx Guard
+    bare_fev_er = evaluate_explorer_pool(cube, "emergency", concept_findings={"concept_fever": "present"})
+    bare_fev_ids = {h["disease_id"] for h in bare_fev_er["active_hypotheses"]}
+    absurd_fever_dids = [
+        "patellofemoral_meniscal_tear",
+        "substance_induced_psychosis",
+        "acute_calcific_tendinitis",
+        "acute_respiratory_alkalosis",
+        "antipsychotic_extrapyramidal_akathisia",
+        "clozapine_myocarditis_neutropenia",
+        "hemorrhoidal_disease",
+        "syncope_brugada_arrhythmic",
+        "aorto_caval_fistula",
+        "splenic_abscess",
+    ]
+    bad_hits = [d for d in absurd_fever_dids if d in bare_fev_ids]
+    cat_v18 = build_explorer_concept_catalog(cube)
+    rf_with_coarse = [c["concept_id"] for c in cat_v18 if c.get("is_red_flag") and c.get("coarse_evidence_targets")]
+    # Verify coarse layer attribution (coarse_symptom:concept_fever -> objective_vitals, coarse_symptom:concept_abdominal_pain_acute -> subjective_anamnesis)
+    fev_coarse_row = next(
+        (h for h in bare_fev_er["active_hypotheses"] if any(ae["id"] == "coarse_symptom:concept_fever" for ae in h["applied_evidence"])),
+        None,
+    )
+    abd_only_er = evaluate_explorer_pool(cube, "emergency", concept_findings={"concept_abdominal_pain_acute": "present"})
+    abd_coarse_row = next(
+        (h for h in abd_only_er["active_hypotheses"] if any(ae["id"] == "coarse_symptom:concept_abdominal_pain_acute" for ae in h["applied_evidence"])),
+        None,
+    )
+    # Verify 1L_preferred clean Rx guard (splenic_abscess 1L_preferred Meropenem+Vanco is clean with Amiodarone!)
+    spl_rx_amio = estimate_disease_rx_coupling(cube["diseases"]["splenic_abscess"], "emergency", ["amiodarone"], [], cube=cube)
+    check(
+        "A109",
+        f"Bare Fever Hygiene (0/10 absurd hits, active={len(bare_fev_ids)}), 0 RF coarse concepts, exact coarse layer attribution & clean 1L_preferred Rx guard",
+        len(bad_hits) == 0
+        and len(rf_with_coarse) == 0
+        and fev_coarse_row is not None
+        and fev_coarse_row["evidence_by_layer"]["objective_vitals"] >= 1
+        and fev_coarse_row["evidence_by_layer"]["objective_physical_exam"] == 0
+        and abd_coarse_row is not None
+        and abd_coarse_row["evidence_by_layer"]["subjective_anamnesis"] >= 1
+        and abd_coarse_row["evidence_by_layer"]["objective_physical_exam"] == 0
+        and spl_rx_amio["harm_delta_emp_clu"] == 0.0
+        and spl_rx_amio["harm_delta_full_clu"] == 0.0,
+    )
+
+    # A110: Engine Core v3 Exact Parity on Dynamic Coarse Filtering (frequency/phase preserved)
+    ec_v3_path = SHARDS_DIR / "engine_core_v3.json"
+    ec_v3 = json.loads(ec_v3_path.read_text(encoding="utf-8"))
+    uti_ec_v3 = evaluate_explorer_pool(
+        ec_v3,
+        "emergency",
+        concept_findings={"concept_dysuria_luts": "present", "concept_abdominal_pain_acute": "present", "concept_fever": "present"},
+        onset_tempo="acute_hours_days",
+    )
+    fev_ec_v3 = evaluate_explorer_pool(ec_v3, "emergency", concept_findings={"concept_fever": "present"})
+    check(
+        "A110",
+        "Engine Core v3 exact SHA-256 & count parity with Full Cube on UTI and Bare Fever pools (frequency/phase preserved)",
+        len(uti_ec_v3["active_hypotheses"]) == len(uti_er["active_hypotheses"])
+        and uti_ec_v3["audit_envelope"]["output_sha256_prefix"] == uti_er["audit_envelope"]["output_sha256_prefix"]
+        and len(fev_ec_v3["active_hypotheses"]) == len(bare_fev_er["active_hypotheses"])
+        and fev_ec_v3["audit_envelope"]["output_sha256_prefix"] == bare_fev_er["audit_envelope"]["output_sha256_prefix"],
+    )
+
     return passed, total
 
 
@@ -7770,7 +7971,7 @@ def strip_disease_for_engine_core(d: dict[str, Any]) -> dict[str, Any]:
         fc = {
             k: v
             for k, v in f.items()
-            if k not in ("clinical_pearl", "source_ref", "frequency", "phase", "hpo_id", "snomed_ct")
+            if k not in ("clinical_pearl", "source_ref", "hpo_id", "snomed_ct")
             and not (k == "evidence_origin" and v != "expert_calibrated")
         }
         compact_findings.append(fc)

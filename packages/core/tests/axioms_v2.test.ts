@@ -3816,4 +3816,174 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
       assert.ok(fs.existsSync(fullPath), `sw.js PRECACHE_ASSETS missing on disk: ${cleanRel}`);
     }
   });
+
+  it("A112: Clinician Real UTI Vignette E2E (Multi-Mention Highlighting, Opposite-Polarity Safety, Vital-Superseded Underline, #1 Pyelonephritis/#2 Cystitis, 0 Splenic Abscess & Clean ENBS)", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    const txt =
+      "paciente con cuadro clinico consistente en disuria, dolor abdominal agudo, fiebre, urgencia miccional, con 48 horas de evolucion.";
+    const parsed = parseClinicalNarrative(txt, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+
+    assert.equal(parsed.concept_findings.concept_dysuria_luts, "present");
+    assert.equal(parsed.concept_findings.concept_abdominal_pain_acute, "present");
+    assert.equal(parsed.concept_findings.concept_fever, "present");
+    assert.equal(parsed.onset_tempo, "acute_hours_days");
+    assert.ok(parsed.suggested_chief_complaint_ids.includes("cc_urinary_flank_pain"));
+    assert.ok(parsed.suggested_chief_complaint_ids.includes("cc_abdominal_gi_pain"));
+
+    // Multi-mention preservation without double-counting: BOTH "disuria" and "urgencia miccional" highlighted, 1 deduplicated finding match
+    const lutsMatch = parsed.matches.find((m) => m.kind === "finding" && m.id === "concept_dysuria_luts");
+    assert.ok(lutsMatch, "Missing deduplicated concept_dysuria_luts match");
+    assert.equal(lutsMatch!.mentions?.length, 2, "Both 'disuria' and 'urgencia miccional' must be recorded in mentions");
+    const lutsHighlights = parsed.highlight_spans.filter((h) => h.kind === "finding" && h.id === "concept_dysuria_luts");
+    assert.equal(lutsHighlights.length, 2);
+    assert.ok(lutsHighlights.some((h) => h.matched_text.toLowerCase() === "disuria"));
+    assert.ok(lutsHighlights.some((h) => h.matched_text.toLowerCase() === "urgencia miccional"));
+
+    // Opposite-polarity clinical safety: "sin urgencia miccional, pero con disuria" MUST resolve "present" with polarity_conflict=true!
+    const pConflict = parseClinicalNarrative("paciente sin urgencia miccional, pero con disuria y fiebre", DEFAULT_CUBE_V2, {
+      narrativeIndex: ni,
+    });
+    assert.equal(pConflict.concept_findings.concept_dysuria_luts, "present");
+    assert.equal(
+      pConflict.matches.find((m) => m.id === "concept_dysuria_luts")?.polarity_conflict,
+      true,
+    );
+
+    // Vital-superseded highlight preservation: "fiebre" stays underlined even alongside "temperatura 39.2 °C", with zero double-counting!
+    const pVital = parseClinicalNarrative("paciente con fiebre y temperatura 39.2 °C", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pVital.bedside_vitals.temp_c, 39.2);
+    assert.equal(pVital.concept_findings.concept_fever, undefined);
+    assert.ok(
+      pVital.highlight_spans.some((h) => h.kind === "finding" && h.id === "concept_fever" && h.superseded_by_vital === true),
+      "Vital-superseded symptom must remain underlined in highlight_spans",
+    );
+
+    // Full Explorer evaluation in Emergency & Outpatient
+    const resEr = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: parsed.concept_findings,
+      onsetTempo: parsed.onset_tempo,
+    });
+    const resOp = evaluateExplorerPool(DEFAULT_CUBE_V2, "outpatient", {
+      conceptFindings: parsed.concept_findings,
+      onsetTempo: parsed.onset_tempo,
+    });
+    assert.equal(resEr.active_hypotheses[0]?.disease_id, "acute_pyelonephritis");
+    assert.ok(resEr.active_hypotheses.slice(0, 3).some((h) => h.disease_id === "uncomplicated_cystitis"));
+    assert.equal(resOp.active_hypotheses[0]?.disease_id, "uncomplicated_cystitis");
+    assert.ok(!resEr.active_hypotheses.some((h) => h.disease_id === "splenic_abscess"), "splenic_abscess must NOT activate on bare fever+UTI");
+    assert.ok(!resOp.active_hypotheses.some((h) => h.disease_id === "splenic_abscess"));
+    const top5Enbs = resEr.recommended_pool_findings.slice(0, 5).map((f) => f.concept_id);
+    assert.ok(top5Enbs.some((c) => c.includes("dysuria") || c.startsWith("cys_")), `Expected urinary discriminator in top ENBS, got ${top5Enbs.join(",")}`);
+    assert.ok(top5Enbs.every((c) => !c.includes("clozap") && !c.includes("delir")));
+  });
+
+  it("A113: Bare Fever Clinical Hygiene + V18 Ontology Gate + Coarse Layer Parity + 1L-Preferred Rx Guard + ENGINE_CORE_V3 SHA Parity", () => {
+    const bareFev = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_fever: "present" },
+    });
+    const activeIds = new Set(bareFev.active_hypotheses.map((h) => h.disease_id));
+    const forbiddenOnBareFever = [
+      "patellofemoral_meniscal_tear",
+      "substance_induced_psychosis",
+      "acute_calcific_tendinitis",
+      "acute_respiratory_alkalosis",
+      "antipsychotic_extrapyramidal_akathisia",
+      "clozapine_myocarditis_neutropenia",
+      "hemorrhoidal_disease",
+      "syncope_brugada_arrhythmic",
+      "aorto_caval_fistula",
+      "splenic_abscess",
+    ];
+    for (const bad of forbiddenOnBareFever) {
+      assert.ok(!activeIds.has(bad), `Disease '${bad}' must NOT activate on bare fever`);
+    }
+
+    // V18: zero red-flag catalog concepts may carry coarse_evidence_targets, and mutating a refractory fever finding to concept_fever must fail V18
+    const cat = buildExplorerConceptCatalog(DEFAULT_CUBE_V2);
+    assert.deepEqual(
+      cat.filter((c) => c.is_red_flag && c.coarse_evidence_targets && Object.keys(c.coarse_evidence_targets).length > 0),
+      [],
+    );
+    const badCube = structuredClone(DEFAULT_CUBE_V2);
+    const splF = badCube.diseases.splenic_abscess.signs_and_symptoms.find((f) => f.id === "splabs_fever_persistent_chills");
+    assert.ok(splF);
+    (splF as unknown as Record<string, unknown>).canonical_concept_id = "concept_fever";
+    const v18Errs = validateCubeV2(badCube);
+    assert.ok(v18Errs.some((e) => e.includes("V18")), `Expected V18 error on refractory fever bound to concept_fever, got: ${v18Errs.join("; ")}`);
+
+    // Coarse layer attribution: coarse_symptom:concept_fever -> objective_vitals, coarse_symptom:concept_abdominal_pain_acute -> subjective_anamnesis
+    const fevRow = bareFev.active_hypotheses.find((h) => h.applied_evidence.some((ae) => ae.id === "coarse_symptom:concept_fever"));
+    assert.ok(fevRow);
+    assert.ok(fevRow!.evidence_by_layer.objective_vitals >= 1);
+    assert.equal(fevRow!.evidence_by_layer.objective_physical_exam, 0);
+
+    const abdOnly = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: { concept_abdominal_pain_acute: "present" },
+    });
+    const abdRow = abdOnly.active_hypotheses.find((h) =>
+      h.applied_evidence.some((ae) => ae.id === "coarse_symptom:concept_abdominal_pain_acute"),
+    );
+    assert.ok(abdRow);
+    assert.ok(abdRow!.evidence_by_layer.subjective_anamnesis >= 1);
+    assert.equal(abdRow!.evidence_by_layer.objective_physical_exam, 0);
+
+    // 1L_preferred clean Rx guard: splenic_abscess 1L_preferred Meropenem+Vanco + Amiodarone must yield 0 harm delta
+    const splRx = estimateDiseaseRxCoupling(DEFAULT_CUBE_V2.diseases.splenic_abscess, "emergency", ["amiodarone"], [], {
+      cube: DEFAULT_CUBE_V2,
+    });
+    assert.equal(splRx.harm_delta_emp_clu, 0);
+    assert.equal(splRx.harm_delta_full_clu, 0);
+
+    // ENGINE_CORE_V3 exact SHA-256 parity on bare fever & UTI
+    const ecV3 = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "engine_core_v3.json"), "utf-8"));
+    const bareFevCore = evaluateExplorerPool(ecV3, "emergency", { conceptFindings: { concept_fever: "present" } });
+    assert.equal(bareFevCore.active_hypotheses.length, bareFev.active_hypotheses.length);
+    assert.equal(bareFevCore.audit_envelope.output_sha256_prefix, bareFev.audit_envelope.output_sha256_prefix);
+  });
+
+  it("A114: Pure Semiology Capture Mode Hygiene (Zero Test/Drug/Antecedent Leaks under allowedCategories) & Zero Lookbehind Audit", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    const pureCats = ["symptom", "physical_sign", "vital_sign", "syndrome"] as const;
+    const pureSet = new Set<string>(pureCats);
+
+    // 1. Prefix query with active high-ENBS diagnostic test must NOT leak any test, drug, or antecedent
+    const sTac = suggestClinicalTerms("paciente con tac", 16, DEFAULT_CUBE_V2, {
+      narrativeIndex: ni,
+      allowedCategories: pureCats,
+      recommendedTests: [{ concept_id: "ct_abdomen_pelvis_contrast", joint_enbs_clu: 9.2 }],
+      recommendedFindings: [{ concept_id: "concept_dysuria_flank_pain", joint_enbs_clu: 3.1 }],
+    });
+    assert.ok(sTac.suggestions.length >= 1);
+    assert.ok(
+      sTac.suggestions.every((s) => s.category && pureSet.has(s.category)),
+      `Leaked non-semiology categories: ${sTac.suggestions.map((s) => `${s.category}:${s.id}`).join(", ")}`,
+    );
+
+    // 2. "dis" ranks Disuria #1 cleanly in pure mode
+    const sDis = suggestClinicalTerms("paciente con dis", 16, DEFAULT_CUBE_V2, {
+      narrativeIndex: ni,
+      allowedCategories: pureCats,
+    });
+    assert.equal(sDis.suggestions[0]?.id, "concept_dysuria_luts");
+    assert.ok(sDis.suggestions.every((s) => s.category && pureSet.has(s.category)));
+
+    // 3. Proactive zero-query ENBS after ", " filters out diagnostic tests cleanly
+    const sPro = suggestClinicalTerms("paciente con fiebre, ", 21, DEFAULT_CUBE_V2, {
+      narrativeIndex: ni,
+      allowedCategories: pureCats,
+      includeZeroQueryProactive: true,
+      recommendedTests: [{ concept_id: "ct_abdomen_pelvis_contrast", joint_enbs_clu: 9.2 }],
+      recommendedFindings: [{ concept_id: "concept_dysuria_flank_pain", joint_enbs_clu: 3.1 }],
+    });
+    assert.ok(sPro.suggestions.some((s) => s.id === "concept_dysuria_flank_pain"));
+    assert.ok(sPro.suggestions.every((s) => s.kind !== "test" && s.category && pureSet.has(s.category)));
+
+    // 4. iOS Safari zero-lookbehind safety audit on narrative.ts and app.js
+    const appSrc = fs.readFileSync(path.join(ROOT, "apps", "pascal-clinico", "app.js"), "utf-8");
+    const narSrc = fs.readFileSync(path.join(ROOT, "packages", "core", "src", "narrative.ts"), "utf-8");
+    assert.ok(!/\(\?<[=!]/.test(appSrc), "Forbidden ES2018 lookbehind in apps/pascal-clinico/app.js");
+    // narrative.ts itself holds a lookbehind detector regex literal for V11, so check non-detector lines only
+    const narNonDetector = narSrc.replace(/LOOKBEHIND_DETECT_RE\s*=\s*\/[^/]+\//g, "");
+    assert.ok(!/\(\?<[=!]/.test(narNonDetector), "Forbidden ES2018 lookbehind in packages/core/src/narrative.ts");
+  });
 });

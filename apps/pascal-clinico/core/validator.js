@@ -432,6 +432,22 @@ export function validateCubeV2(cube, pascalRxKb) {
                 }
             }
         }
+        const knownSharedCids = new Set((ec.shared_concepts ?? []).map((sc)=>sc.concept_id));
+        for (const [did, entry] of Object.entries(diseases)){
+            for (const f of entry.signs_and_symptoms ?? []){
+                if (f.canonical_concept_id === "concept_fever") {
+                    const fnameLow = foldV17(f.name ?? "");
+                    if (fnameLow.includes("fiebre refractaria") || fnameLow.includes("refractaria a antibioticos")) {
+                        errors.push(`${did}.finding.${f.id}: V18 refractory fever finding must bind to 'concept_fever_refractory', not 'concept_fever'`);
+                    }
+                }
+                for (const cpid of f.coarse_parent_ids ?? []){
+                    if (!knownSharedCids.has(cpid)) {
+                        errors.push(`${did}.finding.${f.id}: V18 unknown coarse_parent_id '${cpid}'`);
+                    }
+                }
+            }
+        }
     }
     return errors;
 }

@@ -1162,9 +1162,33 @@ summary {
   .nhl-test { background: rgba(59, 130, 246, 0.11); box-shadow: inset 0 -2px 0 #2563eb; }
   .nhl-drug { background: rgba(239, 68, 68, 0.10); box-shadow: inset 0 -2px 0 #dc2626; }
   .nhl-meta { background: rgba(20, 184, 166, 0.10); box-shadow: inset 0 -2px 0 #0f766e; }
+  .nhl-glossary { background: rgba(100, 116, 139, 0.08); border-bottom: 1.5px dotted #64748b; }
 }
 
-/* Desktop VS Code-Style Clinical IntelliSense v2 Split Popover */
+/* Zero-footprint cached caret coordinate mirror */
+.caret-mirror-wrap {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.caret-mirror {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.caret-mirror-marker {
+  display: inline;
+}
+
+/* Desktop VS Code-Style Clinical IntelliSense v2.1 Caret-Anchored Floating Cloud */
 .intellisense-popover {
   position: absolute;
   top: calc(100% + 5px);
@@ -1176,6 +1200,213 @@ summary {
   border-radius: 12px;
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
   overflow: hidden;
+}
+
+.intellisense-popover.caret-cloud {
+  right: auto;
+  overflow: visible;
+}
+
+.intellisense-popover.caret-cloud::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--cloud-arrow-x, 24px);
+  width: 10px;
+  height: 10px;
+  background: #f0fdfa;
+  border-top: 1.5px solid #0f766e;
+  border-left: 1.5px solid #0f766e;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.intellisense-popover.caret-cloud.flip-above::before {
+  top: auto;
+  bottom: -6px;
+  background: #f8fafc;
+  border-top: none;
+  border-left: none;
+  border-right: 1.5px solid #0f766e;
+  border-bottom: 1.5px solid #0f766e;
+}
+
+.intellisense-popover.caret-cloud > .is-header {
+  border-radius: 10px 10px 0 0;
+}
+
+.intellisense-popover.caret-cloud > .is-footer {
+  border-radius: 0 0 10px 10px;
+}
+
+/* Hover / Caret-Rest Semiology Definition & Refinement Cloud */
+.semio-hover-cloud {
+  position: absolute;
+  z-index: 72;
+  background: #ffffff;
+  border: 1.5px solid #0f766e;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.semio-hover-cloud::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--cloud-arrow-x, 22px);
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-top: 1.5px solid #0f766e;
+  border-left: 1.5px solid #0f766e;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.semio-hover-cloud.flip-above::before {
+  top: auto;
+  bottom: -6px;
+  border-top: none;
+  border-left: none;
+  border-right: 1.5px solid #0f766e;
+  border-bottom: 1.5px solid #0f766e;
+}
+
+.shc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.shc-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.shc-quote {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #475569;
+  font-style: italic;
+}
+
+.shc-def {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: #1e293b;
+}
+
+.shc-cue {
+  font-size: 0.74rem;
+  line-height: 1.38;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+
+.shc-refine {
+  padding-top: 6px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.shc-refine-lbl {
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #0f766e;
+  margin-bottom: 5px;
+}
+
+.shc-refine-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.shc-refine-btn {
+  border: 1px solid #99f6e4;
+  background: #f0fdfa;
+  color: #115e59;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shc-refine-btn:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.shc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.shc-act-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shc-act-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.shc-act-btn.danger:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+/* Mobile 2-line non-blurring live cloud peek above ribbon */
+.is-mobile-cloud-peek {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 10px;
+  max-height: 60px;
+  overflow: hidden;
+  border-top: 1px solid #99f6e4;
+  background: #f0fdfa;
+  font-size: 0.74rem;
+  line-height: 1.32;
+  color: #1e293b;
+}
+
+.is-mcp-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nchip-conflict {
+  color: #b45309;
+  font-weight: 800;
 }
 
 .intellisense-popover.flip-above {

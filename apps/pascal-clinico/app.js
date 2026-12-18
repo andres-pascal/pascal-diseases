@@ -473,6 +473,8 @@ function createEmptyPatientState() {
     conceptSearch: "",
     narrativeText: "",
     narrativeMatches: [],
+    narrativeHighlightSpans: [],
+    narrativeGlossaryTerms: [],
     narrativeDismissed: new Set(),
     narrativeLastParsedKeys: new Set(),
     narrativeSuggestedCcs: [],
@@ -493,7 +495,55 @@ function createEmptyPatientState() {
   };
 }
 
-// Transient UI state for Clinical IntelliSense v2 (never persisted into patient clinical state)
+const PURE_SEMIOLOGY_CATEGORIES = ["symptom", "physical_sign", "vital_sign", "syndrome"];
+
+const SEMIO_CONTEXT_REFINEMENTS = {
+  concept_fever: [
+    { label: "+ con escalofríos", text: "escalofríos febriles" },
+    { label: "+ >72h refractaria", text: "fiebre persistente refractaria" },
+    { label: "+ rigidez de nuca", text: "rigidez de nuca" },
+    { label: "+ puñopercusión (+)", text: "puñopercusión lumbar positiva" },
+  ],
+  concept_abdominal_pain_acute: [
+    { label: "+ en flanco / puñopercusión", text: "puñopercusión lumbar positiva" },
+    { label: "+ en FID (McBurney)", text: "dolor en fosa ilíaca derecha" },
+    { label: "+ rebote / defensa", text: "signo de Blumberg positivo" },
+    { label: "+ en hipocondrio der.", text: "signo de Murphy positivo" },
+  ],
+  concept_dysuria_luts: [
+    { label: "+ puñopercusión (+)", text: "puñopercusión lumbar positiva" },
+    { label: "+ hematuria", text: "hematuria macroscópica" },
+    { label: "+ sin fiebre ni flanco", text: "sin fiebre ni dolor lumbar" },
+  ],
+  concept_chest_pain_unspecified: [
+    { label: "+ opresivo retroesternal", text: "dolor torácico opresivo" },
+    { label: "+ pleurítico", text: "dolor torácico pleurítico" },
+    { label: "+ irradiado a brazo", text: "irradiado a brazo izquierdo" },
+    { label: "+ reproducible palpación", text: "dolor reproducible a la palpación" },
+  ],
+  concept_dyspnea_progressive: [
+    { label: "+ ortopnea", text: "ortopnea" },
+    { label: "+ crepitantes focales", text: "crepitantes focales" },
+    { label: "+ sibilancias", text: "sibilancias espiratorias" },
+  ],
+  concept_acute_worsening_dyspnea: [
+    { label: "+ ortopnea", text: "ortopnea" },
+    { label: "+ crepitantes bilaterales", text: "crepitantes bilaterales" },
+    { label: "+ ingurgitación yugular", text: "ingurgitación yugular" },
+  ],
+  concept_bilateral_peripheral_edema: [
+    { label: "+ ingurgitación yugular", text: "ingurgitación yugular" },
+    { label: "+ ortopnea", text: "ortopnea" },
+    { label: "+ galope S3", text: "galope S3" },
+  ],
+  concept_productive_cough: [
+    { label: "+ esputo purulento", text: "esputo purulento" },
+    { label: "+ hemoptisis", text: "hemoptisis" },
+    { label: "+ crepitantes focales", text: "crepitantes focales" },
+  ],
+};
+
+// Transient UI state for Clinical IntelliSense v2.1 (never persisted into patient clinical state)
 const intellisense = {
   open: false,
   suppressedUntilDelimiter: false,
@@ -503,8 +553,13 @@ const intellisense = {
   previewIdx: 0,
   mobilePreviewIdx: null,
   isComposing: false,
-  scopeMode: "semiology_only", // "semiology_only" | "all"
+  scopeMode: "symptoms_signs", // "symptoms_signs" | "all_dict" | "all_catalog"
   inspectedChip: null, // { kind, id, label, matchedText }
+  hoverSpanIdx: null,
+  hoverRect: null,
+  hoverOpenTimer: null,
+  hoverCloseTimer: null,
+  hoverPinnedByPointer: false,
   response: null,
   lastPoolRes: null,
   touchStartX: 0,
@@ -662,6 +717,13 @@ function syncNarrativeToState(rawText) {
   state.narrativeMatches = parsed.matches.filter((mt) => {
     if (dismissed.has(`${mt.kind}:${mt.id}`)) return false;
     if (mt.kind === "finding" && !(mt.id in state.conceptFindings)) return false;
+    return true;
+  });
+  state.narrativeGlossaryTerms = parsed.recorded_glossary_terms ?? [];
+  state.narrativeHighlightSpans = (parsed.highlight_spans ?? []).filter((sp) => {
+    if (sp.kind === "semiology_glossary") return true;
+    if (dismissed.has(`${sp.kind}:${sp.id}`)) return false;
+    if (sp.kind === "finding" && !sp.superseded_by_vital && !(sp.id in state.conceptFindings)) return false;
     return true;
   });
 }
@@ -1212,17 +1274,40 @@ function renderHypothesisCard(hyp, idx, isCompact = false, poolRes = null) {
     </div>
   `;
 
+  const resolveEvidenceDisplay = (evId, evSourceKind, evState) => {
+    if (evId.startsWith("hpi_temporal_course:")) {
+      return {
+        layerTxt: "ALICIA",
+        displayName: `Curso temporal (${evId.split(":")[1] ?? evState ?? ""})`,
+        isCoarse: false,
+      };
+    }
+    if (evId.startsWith("coarse_symptom:")) {
+      const cid = evId.slice("coarse_symptom:".length);
+      const cat = CATALOG_BY_ID.get(cid);
+      const layerTxt =
+        cat?.semiology_layer === "objective_vitals"
+          ? "Vitales"
+          : cat?.semiology_layer === "objective_physical_exam"
+            ? "Ex. Físico"
+            : "Subjetiva";
+      return {
+        layerTxt,
+        displayName: cat?.label_es ?? cid.replace(/^concept_/, "").replace(/_/g, " "),
+        isCoarse: true,
+      };
+    }
+    const layerTxt = evSourceKind === "test" ? "Test" : fLayerById.get(evId) ?? "Signo";
+    return {
+      layerTxt,
+      displayName: evNameById.get(evId) ?? CATALOG_BY_ID.get(evId)?.label_es ?? evId,
+      isCoarse: false,
+    };
+  };
+
   const evidenceRows = hyp.applied_evidence
     .map((ev) => {
-      const layerTxt =
-        ev.source_kind === "test"
-          ? "Test"
-          : ev.id.startsWith("hpi_temporal_course:")
-            ? "ALICIA"
-            : fLayerById.get(ev.id) ?? "Signo";
-      const displayName = ev.id.startsWith("hpi_temporal_course:")
-        ? `Curso temporal (${ev.id.split(":")[1] ?? ev.state})`
-        : evNameById.get(ev.id) ?? ev.id;
+      const disp = resolveEvidenceDisplay(ev.id, ev.source_kind, ev.state);
       const stateLabel =
         ev.state === "present"
           ? "Presente"
@@ -1233,10 +1318,13 @@ function renderHypothesisCard(hyp, idx, isCompact = false, poolRes = null) {
               : ev.state === "negative"
                 ? "Negativo"
                 : ev.state;
+      const coarseTag = disp.isCoarse
+        ? ` <span class="pill pill-amber" style="font-size:0.65rem;vertical-align:middle;">Síntoma basal</span>`
+        : "";
       return `
       <tr>
-        <td><span class="pill pill-slate">${esc(layerTxt)}</span></td>
-        <td><strong>${esc(displayName)}</strong> <span class="small muted">(${esc(stateLabel)})</span></td>
+        <td><span class="pill pill-slate">${esc(disp.layerTxt)}</span></td>
+        <td><strong>${esc(disp.displayName)}</strong>${coarseTag} <span class="small muted">(${esc(stateLabel)})</span></td>
         <td>${esc(ev.independence_group)}</td>
         <td class="mono">${fmtIntervalLr(ev.lr_used)}</td>
         <td class="mono">${ev.weight_euler.toFixed(2)}</td>
@@ -1247,7 +1335,10 @@ function renderHypothesisCard(hyp, idx, isCompact = false, poolRes = null) {
   const subsumedNote =
     hyp.subsumed_evidence.length > 0
       ? `<p class="small muted" style="margin:6px 0 0;">Subsumidos sin doble conteo: ${hyp.subsumed_evidence
-          .map((s) => `<strong>${esc(evNameById.get(s.id) ?? s.id)}</strong> ← <strong>${esc(evNameById.get(s.subsumed_by) ?? s.subsumed_by)}</strong>`)
+          .map(
+            (s) =>
+              `<strong>${esc(resolveEvidenceDisplay(s.id, "finding", "").displayName)}</strong> ← <strong>${esc(resolveEvidenceDisplay(s.subsumed_by, "finding", "").displayName)}</strong>`,
+          )
           .join(", ")}</p>`
       : "";
 
@@ -1274,7 +1365,11 @@ function renderHypothesisCard(hyp, idx, isCompact = false, poolRes = null) {
     } else if (hasMissingDef && pMidPct >= tConfPct) {
       gapSummaryHtml = `La probabilidad actual (<strong>${pMidPct.toFixed(1)}%</strong>) <strong>ya supera</strong> el corte de confirmación (<strong>&ge; ${tConfPct.toFixed(1)}%</strong>), pero el motor exige validar el criterio definitorio obligatorio antes de confirmar.`;
     } else if (hyp.decision === "EMPIRIC_TREAT_AND_TEST") {
-      gapSummaryHtml = `Sospecha actual <strong>${pMidPct.toFixed(1)}%</strong> supera el corte empírico (${tEmpPct !== null ? `&ge; ${tEmpPct.toFixed(1)}%` : "activo"}): iniciar conducta empírica hoy y completar el estudio confirmatorio (meta <strong>&ge; ${tConfPct.toFixed(1)}%</strong>${hasMissingDef ? " + criterio definitorio" : ""}).`;
+      if (tEmpPct !== null && pMidPct < tEmpPct) {
+        gapSummaryHtml = `Intervalo de sospecha <strong>${fmtIntervalPct(hyp.posterior_probability)}</strong> (punto medio <strong>${pMidPct.toFixed(1)}%</strong>; la cota superior supera el corte empírico <strong>&ge; ${tEmpPct.toFixed(1)}%</strong> por asimetría de Pascal): iniciar conducta empírica hoy y completar el estudio confirmatorio (meta <strong>&ge; ${tConfPct.toFixed(1)}%</strong>${hasMissingDef ? " + criterio definitorio" : ""}).`;
+      } else {
+        gapSummaryHtml = `Sospecha actual <strong>${pMidPct.toFixed(1)}%</strong> supera el corte empírico (${tEmpPct !== null ? `&ge; ${tEmpPct.toFixed(1)}%` : "activo"}): iniciar conducta empírica hoy y completar el estudio confirmatorio (meta <strong>&ge; ${tConfPct.toFixed(1)}%</strong>${hasMissingDef ? " + criterio definitorio" : ""}).`;
+      }
     } else {
       const empChunk = tEmpPct !== null && pMidPct < tEmpPct ? ` · corte empírico: <strong>&ge; ${tEmpPct.toFixed(1)}%</strong>` : "";
       gapSummaryHtml = `Sospecha actual <strong>${pMidPct.toFixed(1)}%</strong> · meta de confirmación: <strong>&ge; ${tConfPct.toFixed(1)}%</strong>${gapToConf > 0 ? ` (faltan <strong>+${gapToConf.toFixed(1)} pts</strong>)` : ""}${empChunk}.`;
@@ -2053,7 +2148,8 @@ function buildIntelliSenseContext(forceProactive = false, overrides = {}) {
     alreadyEnteredIds: getAlreadyEnteredIdSet(),
     maxResults: isMobileIntelliSenseMode() ? 6 : 8,
     includeZeroQueryProactive: Boolean(forceProactive),
-    includeSpecificCatalog: intellisense.scopeMode === "all",
+    includeSpecificCatalog: intellisense.scopeMode === "all_catalog",
+    allowedCategories: intellisense.scopeMode === "symptoms_signs" ? PURE_SEMIOLOGY_CATEGORIES : undefined,
     minQueryLength: 3,
     narrativeIndex: NARRATIVE_INDEX,
     compiledIndex: COMPILED_INDEX,
@@ -2247,6 +2343,313 @@ function renderNarrativeTermInspector() {
   }
 }
 
+// Cached 3-TextNode mirror for sub-millisecond (<0.15 ms) VS Code caret-anchored cloud coordinates
+let _mirrorNodeCache = null;
+
+function ensureCaretMirrorNodes(el) {
+  const mirror = document.getElementById("narrative-caret-mirror");
+  if (!mirror || !el) return null;
+  if (!_mirrorNodeCache || _mirrorNodeCache.mirror !== mirror) {
+    mirror.textContent = "";
+    const beforeNode = document.createTextNode("");
+    const markerSpan = document.createElement("span");
+    markerSpan.className = "caret-mirror-marker";
+    const afterNode = document.createTextNode("");
+    mirror.appendChild(beforeNode);
+    mirror.appendChild(markerSpan);
+    mirror.appendChild(afterNode);
+    _mirrorNodeCache = { mirror, beforeNode, markerSpan, afterNode, lastWidth: -1 };
+  }
+  const cw = el.clientWidth;
+  if (_mirrorNodeCache.lastWidth !== cw) {
+    const cs = window.getComputedStyle(el);
+    const mStyle = mirror.style;
+    mStyle.width = `${cw}px`;
+    mStyle.font = cs.font;
+    mStyle.fontFamily = cs.fontFamily;
+    mStyle.fontSize = cs.fontSize;
+    mStyle.fontWeight = cs.fontWeight;
+    mStyle.lineHeight = cs.lineHeight;
+    mStyle.letterSpacing = cs.letterSpacing;
+    mStyle.paddingTop = cs.paddingTop;
+    mStyle.paddingRight = cs.paddingRight;
+    mStyle.paddingBottom = cs.paddingBottom;
+    mStyle.paddingLeft = cs.paddingLeft;
+    mStyle.borderWidth = "0px";
+    _mirrorNodeCache.lastWidth = cw;
+  }
+  return _mirrorNodeCache;
+}
+
+function measureTextareaRangeCoords(el, startIdx, endIdx) {
+  const cache = ensureCaretMirrorNodes(el);
+  if (!cache) return null;
+  const val = el.value ?? "";
+  const s = Math.max(0, Math.min(val.length, startIdx));
+  const e = Math.max(s, Math.min(val.length, endIdx));
+  cache.beforeNode.nodeValue = val.slice(0, s);
+  cache.markerSpan.textContent = e > s ? val.slice(s, e) : "\u200b";
+  cache.afterNode.nodeValue = val.slice(e) + (val.endsWith("\n") ? " " : "");
+  const mRect = cache.markerSpan.getBoundingClientRect();
+  const mirrorRect = cache.mirror.getBoundingClientRect();
+  const elRect = el.getBoundingClientRect();
+  const relLeft = mRect.left - mirrorRect.left - el.scrollLeft;
+  const relTop = mRect.top - mirrorRect.top - el.scrollTop;
+  const height = Math.max(18, mRect.height || 22);
+  const width = Math.max(6, mRect.width || 6);
+  return {
+    left: elRect.left + relLeft,
+    right: elRect.left + relLeft + width,
+    top: elRect.top + relTop,
+    bottom: elRect.top + relTop + height,
+    width,
+    height,
+  };
+}
+
+function positionFloatingCloud(cloudEl, frameEl, anchorRect, opts = {}) {
+  if (!cloudEl || !frameEl || !anchorRect) return;
+  const frameRect = frameEl.getBoundingClientRect();
+  const appHeader = document.querySelector(".app-header");
+  const headerBottom = appHeader ? appHeader.getBoundingClientRect().bottom + 6 : 8;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const maxCloudW = Math.min(opts.maxWidth ?? 660, Math.max(320, frameRect.width), vw - 24);
+  cloudEl.style.width = `${Math.round(maxCloudW)}px`;
+
+  const desiredLeft = anchorRect.left - frameRect.left;
+  const minLeft = Math.max(0, 12 - frameRect.left);
+  const maxLeft = Math.min(frameRect.width - maxCloudW, vw - 12 - frameRect.left - maxCloudW);
+  const clampedLeft = Math.max(minLeft, Math.min(Math.max(minLeft, maxLeft), desiredLeft));
+  cloudEl.style.left = `${Math.round(clampedLeft)}px`;
+
+  const arrowX = Math.max(16, Math.min(maxCloudW - 18, anchorRect.left - (frameRect.left + clampedLeft) + Math.min(18, anchorRect.width * 0.4)));
+  cloudEl.style.setProperty("--cloud-arrow-x", `${Math.round(arrowX)}px`);
+
+  const spaceBelow = vh - anchorRect.bottom - 14;
+  const spaceAbove = anchorRect.top - headerBottom - 10;
+  const minWanted = opts.minHeight ?? 250;
+  const flipAbove = spaceBelow < minWanted && spaceAbove > spaceBelow;
+  cloudEl.classList.toggle("flip-above", flipAbove);
+
+  const availH = Math.max(160, Math.min(opts.maxBodyHeight ?? 320, (flipAbove ? spaceAbove : spaceBelow) - 70));
+  cloudEl.style.setProperty("--is-body-max-h", `${Math.round(availH)}px`);
+
+  if (flipAbove) {
+    cloudEl.style.top = "auto";
+    const bottomOffset = frameRect.bottom - anchorRect.top + 8;
+    cloudEl.style.bottom = `${Math.round(bottomOffset)}px`;
+  } else {
+    cloudEl.style.bottom = "auto";
+    const topOffset = anchorRect.bottom - frameRect.top + 8;
+    cloudEl.style.top = `${Math.round(topOffset)}px`;
+  }
+}
+
+function clearHoverCloudTimers() {
+  if (intellisense.hoverOpenTimer) {
+    clearTimeout(intellisense.hoverOpenTimer);
+    intellisense.hoverOpenTimer = null;
+  }
+  if (intellisense.hoverCloseTimer) {
+    clearTimeout(intellisense.hoverCloseTimer);
+    intellisense.hoverCloseTimer = null;
+  }
+}
+
+function closeHoverCloud() {
+  clearHoverCloudTimers();
+  intellisense.hoverSpanIdx = null;
+  intellisense.hoverRect = null;
+  intellisense.hoverPinnedByPointer = false;
+  const host = document.getElementById("semio-hover-cloud-host");
+  if (host) host.innerHTML = "";
+}
+
+function scheduleCloseHoverCloud(delayMs = 240) {
+  if (intellisense.hoverCloseTimer) clearTimeout(intellisense.hoverCloseTimer);
+  intellisense.hoverCloseTimer = setTimeout(() => {
+    intellisense.hoverCloseTimer = null;
+    if (!intellisense.hoverPinnedByPointer) closeHoverCloud();
+  }, delayMs);
+}
+
+function appendPhraseToNarrativeEditor(phrase) {
+  const el = document.getElementById("clinical-narrative-input");
+  const clean = String(phrase ?? "").trim();
+  if (!clean || !el) return;
+  const cur = el.value.trimEnd();
+  const sep = cur.length === 0 ? "" : /[,;:.]\s*$/.test(cur) ? " " : ", ";
+  el.value = cur + sep + clean;
+  closeHoverCloud();
+  closeIntelliSense(false);
+  syncNarrativeToState(el.value);
+  renderExplorerDynamicZones();
+  el.focus();
+}
+
+function renderHoverCloud(spanIdx, anchorRect) {
+  const host = document.getElementById("semio-hover-cloud-host");
+  const frame = document.getElementById("narrative-editor-frame");
+  if (!host || !frame || isMobileIntelliSenseMode() || intellisense.open) {
+    closeHoverCloud();
+    return;
+  }
+  const sp = state.narrativeHighlightSpans[spanIdx];
+  if (!sp) {
+    closeHoverCloud();
+    return;
+  }
+  intellisense.hoverSpanIdx = spanIdx;
+  intellisense.hoverRect = anchorRect;
+
+  const doc = sp.kind === "semiology_glossary"
+    ? lookupSemiologyDoc("semiology", sp.dictionary_id || sp.id)
+    : lookupSemiologyDoc(sp.kind, sp.id);
+  const cat = CATALOG_BY_ID.get(sp.id);
+  const curVal = sp.kind === "finding" ? state.conceptFindings[sp.id] : null;
+  const isGlossary = sp.kind === "semiology_glossary";
+  const isSuperseded = Boolean(sp.superseded_by_vital);
+  const isCoarse = sp.kind === "finding" && sp.granularity === "coarse_symptom";
+
+  const statusBadge = isGlossary
+    ? `<span class="is-doc-link-badge glossary">📖 Glosario semiológico</span>`
+    : isSuperseded
+      ? `<span class="is-doc-link-badge linked">🩺 Cubierto por signo vital</span>`
+      : isCoarse
+        ? `<span class="is-coarse-badge">⚡ Motor Dx · Síntoma basal</span>`
+        : `<span class="is-doc-link-badge linked">⚡ Motor Dx · Específico</span>`;
+
+  const km = suggestionKindMeta({
+    kind: isGlossary ? "semiology" : sp.kind,
+    category: doc?.category,
+    semiology_layer: cat?.semiology_layer,
+  });
+
+  const refinements = !isGlossary && sp.kind === "finding" && curVal !== "absent"
+    ? (SEMIO_CONTEXT_REFINEMENTS[sp.id] ?? [])
+    : [];
+
+  const titleEs = doc?.term_es ?? sp.label_es;
+  const defEs = doc?.brief_def_es ?? (cat ? `Hallazgo clínico vinculado al motor H-CCLR (${cat.domain}).` : null);
+  const cueEs = doc?.exam_cue_es ?? null;
+  const rfNote = doc?.red_flag_note_es ?? null;
+
+  host.innerHTML = `
+    <div class="semio-hover-cloud" role="dialog" aria-label="Nube semiológica de ${esc(titleEs)}">
+      <div class="shc-head">
+        <div class="is-doc-badges">
+          <span class="is-kind-pill ${km.cls}">${esc(km.label)}</span>
+          ${statusBadge}
+        </div>
+        <button type="button" class="is-doc-close" id="btn-close-hover-cloud" tabindex="-1" aria-label="Cerrar nube">×</button>
+      </div>
+      <div class="shc-title">${esc(titleEs)} <span class="shc-quote">“${esc(sp.matched_text)}”</span></div>
+      ${defEs ? `<p class="shc-def">${esc(defEs)}</p>` : ""}
+      ${cueEs ? `<div class="shc-cue"><strong>Clínica / Maniobra:</strong> ${esc(cueEs)}</div>` : ""}
+      ${rfNote ? `<div class="is-doc-rf" style="margin-top:4px;"><strong>🔴 Bandera roja:</strong> ${esc(rfNote)}</div>` : ""}
+      ${
+        refinements.length > 0
+          ? `<div class="shc-refine">
+               <div class="shc-refine-lbl">Precisar en el relato (1 clic):</div>
+               <div class="shc-refine-row">
+                 ${refinements
+                   .map((r) => `<button type="button" class="shc-refine-btn" data-shc-append="${esc(r.text)}" tabindex="-1">${esc(r.label)}</button>`)
+                   .join("")}
+               </div>
+             </div>`
+          : ""
+      }
+      ${
+        !isGlossary && !isSuperseded
+          ? `<div class="shc-actions">
+               ${
+                 sp.kind === "finding"
+                   ? `<button type="button" class="shc-act-btn" data-shc-flip="${esc(sp.id)}" tabindex="-1">${curVal === "absent" ? "+ Marcar presente" : "− Marcar ausente"}</button>`
+                   : ""
+               }
+               <button type="button" class="shc-act-btn danger" data-shc-dismiss="${esc(`${sp.kind}:${sp.id}`)}" tabindex="-1">× Quitar del análisis</button>
+             </div>`
+          : ""
+      }
+    </div>
+  `;
+
+  const cloudEl = host.querySelector(".semio-hover-cloud");
+  if (cloudEl) {
+    positionFloatingCloud(cloudEl, frame, anchorRect, { maxWidth: 420, minHeight: 190, maxBodyHeight: 260 });
+    cloudEl.addEventListener("pointerenter", () => {
+      intellisense.hoverPinnedByPointer = true;
+      clearHoverCloudTimers();
+    });
+    cloudEl.addEventListener("pointerleave", () => {
+      intellisense.hoverPinnedByPointer = false;
+      scheduleCloseHoverCloud(220);
+    });
+    cloudEl.querySelectorAll("button").forEach((b) => {
+      b.addEventListener("mousedown", (e) => e.preventDefault());
+    });
+    cloudEl.querySelector("#btn-close-hover-cloud")?.addEventListener("click", () => closeHoverCloud());
+    cloudEl.querySelectorAll("[data-shc-append]").forEach((btn) => {
+      btn.addEventListener("click", () => appendPhraseToNarrativeEditor(btn.dataset.shcAppend));
+    });
+    cloudEl.querySelectorAll("[data-shc-flip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fid = btn.dataset.shcFlip;
+        if (!fid) return;
+        const cur = state.conceptFindings[fid] ?? "present";
+        state.conceptFindings[fid] = cur === "present" ? "absent" : "present";
+        claimManualOwnership("findings", fid, false);
+        closeHoverCloud();
+        renderExplorerDynamicZones();
+      });
+    });
+    cloudEl.querySelectorAll("[data-shc-dismiss]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.shcDismiss;
+        if (!key) return;
+        state.narrativeDismissed.add(key);
+        closeHoverCloud();
+        syncNarrativeToState(state.narrativeText);
+        renderExplorerDynamicZones();
+      });
+    });
+  }
+}
+
+function hitTestHighlightSpanAtPoint(clientX, clientY) {
+  const backdrop = document.getElementById("narrative-backdrop");
+  if (!backdrop) return null;
+  const nodes = backdrop.querySelectorAll(".nhl[data-span-idx]");
+  for (let i = 0; i < nodes.length; i++) {
+    const rects = nodes[i].getClientRects();
+    for (let r = 0; r < rects.length; r++) {
+      const rc = rects[r];
+      if (clientX >= rc.left - 2 && clientX <= rc.right + 2 && clientY >= rc.top - 2 && clientY <= rc.bottom + 2) {
+        return { spanIdx: Number(nodes[i].dataset.spanIdx), rect: rc };
+      }
+    }
+  }
+  return null;
+}
+
+function maybeOpenCaretHoverCloud(el) {
+  if (!el || isMobileIntelliSenseMode() || intellisense.open) return;
+  const s = el.selectionStart;
+  const e = el.selectionEnd;
+  if (s !== e) return;
+  const spans = state.narrativeHighlightSpans ?? [];
+  for (let i = 0; i < spans.length; i++) {
+    const sp = spans[i];
+    if (s > sp.start && s <= sp.end) {
+      const rect = measureTextareaRangeCoords(el, sp.start, sp.end);
+      if (rect) renderHoverCloud(i, rect);
+      return;
+    }
+  }
+  if (!intellisense.hoverPinnedByPointer) closeHoverCloud();
+}
+
 function closeIntelliSense(suppressUntilDelimiter = false) {
   intellisense.open = false;
   intellisense.response = null;
@@ -2330,6 +2733,14 @@ function renderIntelliSenseHost() {
 
   if (mobile) {
     const previewItem = intellisense.mobilePreviewIdx !== null ? list[intellisense.mobilePreviewIdx] : null;
+    const topItem = list[0];
+    const topDoc = topItem?.brief_def_es ? topItem : (topItem ? lookupSemiologyDoc(topItem.kind, topItem.id) : null);
+    const mobilePeekHtml = !previewItem && topItem && topDoc?.brief_def_es
+      ? `<div class="is-mobile-cloud-peek" role="status" aria-live="polite" tabindex="-1">
+           <span class="is-kind-pill ${suggestionKindMeta(topItem).cls}">${esc(suggestionKindMeta(topItem).label)}</span>
+           <span class="is-mcp-text"><strong>${esc(topItem.label_es)}:</strong> ${esc(topDoc.brief_def_es)}</span>
+         </div>`
+      : "";
     const previewHtml = previewItem
       ? `<div class="is-mobile-preview" role="region" aria-label="Explicación semiológica" tabindex="-1">
            <div class="is-mp-head">
@@ -2346,7 +2757,14 @@ function renderIntelliSenseHost() {
              ${previewItem.red_flag_note_es ? `<div class="is-mp-rf">🔴 ${esc(previewItem.red_flag_note_es)}</div>` : ""}
            </div>
          </div>`
-      : "";
+      : mobilePeekHtml;
+
+    const mobScopeLabel =
+      intellisense.scopeMode === "symptoms_signs"
+        ? "🩺 Sínt/Sig"
+        : intellisense.scopeMode === "all_dict"
+          ? "+Ex/Rx"
+          : "+Fichas";
 
     host.innerHTML = `
       ${previewHtml}
@@ -2355,8 +2773,8 @@ function renderIntelliSenseHost() {
           <button type="button" class="is-neg-toggle ${effectiveNeg ? "active" : ""}" id="btn-is-mobile-neg" tabindex="-1" aria-pressed="${effectiveNeg ? "true" : "false"}" title="Insertar negado (sin ...)">
             ${effectiveNeg ? "− Sin" : "± Sin"}
           </button>
-          <button type="button" class="is-scope-mini ${intellisense.scopeMode === "all" ? "active" : ""}" id="btn-is-mobile-scope" tabindex="-1" title="Alternar diccionario semiológico vs todas las fichas">
-            ${intellisense.scopeMode === "all" ? "+Fichas" : "📖 Dict"}
+          <button type="button" class="is-scope-mini ${intellisense.scopeMode !== "symptoms_signs" ? "active" : ""}" id="btn-is-mobile-scope" tabindex="-1" title="Cambiar filtro: Síntomas/Signos -> +Exámenes/Rx -> +Fichas">
+            ${mobScopeLabel}
           </button>
         </div>
         <div class="is-ribbon-list" id="is-listbox" role="listbox" aria-label="Términos sugeridos">
@@ -2383,15 +2801,12 @@ function renderIntelliSenseHost() {
     return;
   }
 
-  // Desktop VS Code Split Popover (header-aware flip + clamped --is-body-max-h)
-  const rect = el.getBoundingClientRect();
-  const appHeader = document.querySelector(".app-header");
-  const headerBottom = appHeader ? appHeader.getBoundingClientRect().bottom : 0;
-  const spaceBelow = window.innerHeight - rect.bottom - 12;
-  const spaceAbove = rect.top - headerBottom - 12;
-  const flipAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
-  const availH = Math.max(180, Math.min(340, (flipAbove ? spaceAbove : spaceBelow) - 66));
-  const flipCls = flipAbove ? " flip-above" : "";
+  // Desktop VS Code Caret-Anchored Floating Cloud (anchored to replace_start -> zero horizontal jitter!)
+  closeHoverCloud();
+  const frame = document.getElementById("narrative-editor-frame");
+  const anchorRect =
+    measureTextareaRangeCoords(el, resp.replace_start ?? (el.selectionStart ?? 0), resp.replace_end ?? (el.selectionStart ?? 0)) ??
+    el.getBoundingClientRect();
 
   if (intellisense.userNavigated) {
     el.setAttribute("aria-activedescendant", `is-opt-${intellisense.activeIdx}`);
@@ -2404,12 +2819,13 @@ function renderIntelliSenseHost() {
     : `🎯 Sugerencias proactivas ENBS${effectiveNeg ? " · ámbito negado (−No)" : ""}`;
 
   host.innerHTML = `
-    <div class="intellisense-popover${flipCls}" style="--is-body-max-h:${Math.round(availH)}px;">
+    <div class="intellisense-popover caret-cloud">
       <div class="is-header">
         <span class="is-header-title">${headerTitle}</span>
-        <div class="is-scope-group" role="group" aria-label="Fuente de sugerencias">
-          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "semiology_only" ? "active" : ""}" data-is-scope="semiology_only" tabindex="-1" aria-pressed="${intellisense.scopeMode === "semiology_only" ? "true" : "false"}">📖 Diccionario semiológico</button>
-          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "all" ? "active" : ""}" data-is-scope="all" tabindex="-1" aria-pressed="${intellisense.scopeMode === "all" ? "true" : "false"}">+ Hallazgos de fichas</button>
+        <div class="is-scope-group" role="group" aria-label="Filtro de captura semiológica">
+          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "symptoms_signs" ? "active" : ""}" data-is-scope="symptoms_signs" tabindex="-1" aria-pressed="${intellisense.scopeMode === "symptoms_signs" ? "true" : "false"}">🩺 Síntomas y signos</button>
+          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "all_dict" ? "active" : ""}" data-is-scope="all_dict" tabindex="-1" aria-pressed="${intellisense.scopeMode === "all_dict" ? "true" : "false"}">+ Exámenes / Rx</button>
+          <button type="button" class="is-scope-btn ${intellisense.scopeMode === "all_catalog" ? "active" : ""}" data-is-scope="all_catalog" tabindex="-1" aria-pressed="${intellisense.scopeMode === "all_catalog" ? "true" : "false"}">+ Fichas</button>
         </div>
       </div>
       <div class="is-split-body">
@@ -2463,12 +2879,16 @@ function renderIntelliSenseHost() {
       </div>
     </div>
   `;
+  const popEl = host.querySelector(".intellisense-popover");
+  if (popEl && frame) {
+    positionFloatingCloud(popEl, frame, anchorRect, { maxWidth: 680, minHeight: 260, maxBodyHeight: 310 });
+  }
   bindIntelliSenseHostEvents(host, el);
 }
 
 function bindIntelliSenseHostEvents(host, el) {
   // Prevent any click inside popover/ribbon from blurring <textarea> (preserves mobile keyboard & desktop focus!)
-  host.querySelectorAll("button, .is-mobile-preview, .is-doc-pane").forEach((node) => {
+  host.querySelectorAll("button, .is-mobile-preview, .is-mobile-cloud-peek, .is-doc-pane").forEach((node) => {
     node.addEventListener("mousedown", (e) => {
       e.preventDefault();
     });
@@ -2487,7 +2907,12 @@ function bindIntelliSenseHostEvents(host, el) {
   if (mobScopeBtn) {
     mobScopeBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      intellisense.scopeMode = intellisense.scopeMode === "all" ? "semiology_only" : "all";
+      intellisense.scopeMode =
+        intellisense.scopeMode === "symptoms_signs"
+          ? "all_dict"
+          : intellisense.scopeMode === "all_dict"
+            ? "all_catalog"
+            : "symptoms_signs";
       intellisense.mobilePreviewIdx = null;
       updateIntelliSenseFromInput(el, false);
     });
@@ -2708,32 +3133,36 @@ function syncNarrativeBackdrop() {
     backdrop.innerHTML = "";
     return;
   }
-  const spans = state.narrativeMatches
-    .filter((mt) => Number.isFinite(mt.start) && Number.isFinite(mt.end) && mt.end > mt.start && mt.end <= text.length)
-    .sort((a, b) => a.start - b.start || b.end - a.end);
+  const rawSpans = state.narrativeHighlightSpans.length > 0 ? state.narrativeHighlightSpans : state.narrativeMatches;
+  const indexedSpans = rawSpans
+    .map((sp, idx) => ({ sp, idx }))
+    .filter(({ sp }) => Number.isFinite(sp.start) && Number.isFinite(sp.end) && sp.end > sp.start && sp.end <= text.length)
+    .sort((a, b) => a.sp.start - b.sp.start || b.sp.end - a.sp.end);
 
   let html = "";
   let pos = 0;
-  for (const mt of spans) {
-    if (mt.start < pos) continue;
-    if (mt.start > pos) html += esc(text.slice(pos, mt.start));
-    const curVal = mt.kind === "finding" ? state.conceptFindings[mt.id] : mt.value;
+  for (const { sp, idx } of indexedSpans) {
+    if (sp.start < pos) continue;
+    if (sp.start > pos) html += esc(text.slice(pos, sp.start));
+    const curVal = sp.kind === "finding" ? (state.conceptFindings[sp.id] ?? sp.polarity) : sp.value;
     const hlCls =
-      mt.kind === "finding"
-        ? curVal === "absent"
-          ? "nhl nhl-absent"
-          : mt.granularity === "coarse_symptom"
-            ? "nhl nhl-coarse"
-            : "nhl nhl-present"
-        : mt.kind === "vital"
-          ? "nhl nhl-vital"
-          : mt.kind === "test"
-            ? "nhl nhl-test"
-            : mt.kind === "drug"
-              ? "nhl nhl-drug"
-              : "nhl nhl-meta";
-    html += `<span class="${hlCls}">${esc(text.slice(mt.start, mt.end))}</span>`;
-    pos = mt.end;
+      sp.kind === "semiology_glossary"
+        ? "nhl nhl-glossary"
+        : sp.kind === "finding"
+          ? curVal === "absent"
+            ? "nhl nhl-absent"
+            : sp.granularity === "coarse_symptom"
+              ? "nhl nhl-coarse"
+              : "nhl nhl-present"
+          : sp.kind === "vital"
+            ? "nhl nhl-vital"
+            : sp.kind === "test"
+              ? "nhl nhl-test"
+              : sp.kind === "drug"
+                ? "nhl nhl-drug"
+                : "nhl nhl-meta";
+    html += `<span class="${hlCls}" data-span-idx="${idx}">${esc(text.slice(sp.start, sp.end))}</span>`;
+    pos = sp.end;
   }
   if (pos < text.length) html += esc(text.slice(pos));
   if (text.endsWith("\n")) html += " ";
@@ -2782,7 +3211,7 @@ function renderNarrativeHeaderMeta(_res, totalEntered) {
           <span class="pill pill-teal">Diccionario Semiológico · 733 términos</span>
         </div>
         <div class="small muted" style="margin-top:2px;">
-          Escribí <strong>≥3 letras</strong> para abrir el diccionario semiológico con explicación al instante (<span class="is-kbd">Tab</span> inserta · <span class="is-kbd">↵</span> salta de línea).
+          Captura centrada en <strong>síntomas y signos</strong>: escribí <strong>≥3 letras</strong> para abrir la nube semiológica (<span class="is-kbd">Tab</span> inserta · <span class="is-kbd">↵</span> salta de línea) o pasá el cursor sobre cualquier término subrayado.
         </div>
       </div>
       <div class="examples-bar">
@@ -2808,16 +3237,23 @@ function renderNarrativeFeedbackTray(res) {
     return true;
   });
 
+  const narrativeDrugIds = new Set(activeMatches.filter((m) => m.kind === "drug").map((m) => m.id));
+  const manualDrugs = Array.from(state.baselineDrugIds)
+    .filter((d) => !narrativeDrugIds.has(d) && Boolean(PASCAL_RX_DRUG_CATALOG[d]))
+    .sort();
+  const manualAllergies = Array.from(state.allergies).sort();
+  const totalChipCount = activeMatches.length + manualDrugs.length + manualAllergies.length;
+
   const liveSummaryPill =
-    activeMatches.length > 0
-      ? `<span class="pill pill-blue" style="margin-left:6px;">${activeMatches.length} dato(s) → ${res.active_hypotheses.length} dx posible(s)</span>`
+    totalChipCount > 0
+      ? `<span class="pill pill-blue" style="margin-left:6px;">${totalChipCount} dato(s) → ${res.active_hypotheses.length} dx posible(s)</span>`
       : "";
 
   const chipsHtml =
-    activeMatches.length > 0
+    totalChipCount > 0
       ? `<div class="narrative-chips-wrap">
           <div class="small muted" style="margin-bottom:5px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
-            <span>Palabras clave reconocidas (${activeMatches.length}) — clic en hallazgo para invertir +Sí/−No, ⓘ para definición o × para quitar:</span>
+            <span>Palabras clave reconocidas (${totalChipCount}) — clic en hallazgo para invertir +Sí/−No, ⓘ para definición o × para quitar:</span>
             ${liveSummaryPill}
           </div>
           <div class="narrative-chips">
@@ -2857,26 +3293,59 @@ function renderNarrativeFeedbackTray(res) {
                             ? "⏱"
                             : "👤";
                 const shortLbl = mt.label_es.length > 48 ? `${mt.label_es.slice(0, 46)}…` : mt.label_es;
+                const uniqueMentions =
+                  mt.mentions && mt.mentions.length > 1
+                    ? Array.from(new Set(mt.mentions.map((mn) => mn.matched_text)))
+                    : [mt.matched_text];
+                const quoteText = uniqueMentions.map((q) => `“${esc(q)}”`).join(" · ");
+                const conflictBadge = mt.polarity_conflict
+                  ? ` <span class="nchip-conflict" title="Aparecieron menciones opuestas en el relato; por seguridad clínica prevalece Presente (+Sí)">⚠</span>`
+                  : "";
                 const flipAttr =
                   mt.kind === "finding"
-                    ? `data-narrative-flip="${esc(mt.id)}" title="Clic para cambiar entre Presente (+Sí) y Ausente (−No) · Detectado en: &quot;${esc(mt.matched_text)}&quot;"`
-                    : `title="Detectado en: &quot;${esc(mt.matched_text)}&quot;"`;
+                    ? `data-narrative-flip="${esc(mt.id)}" title="Clic para cambiar entre Presente (+Sí) y Ausente (−No) · Detectado en: &quot;${esc(uniqueMentions.join(", "))}&quot;"`
+                    : `title="Detectado en: &quot;${esc(uniqueMentions.join(", "))}&quot;"`;
                 const hasDoc = Boolean(lookupSemiologyDoc(mt.kind, mt.id) || mt.kind === "finding" || mt.kind === "test" || mt.kind === "drug");
                 const isInspected = intellisense.inspectedChip?.kind === mt.kind && intellisense.inspectedChip?.id === mt.id;
                 const infoBtn = hasDoc
-                  ? `<button type="button" class="nchip-info ${isInspected ? "active" : ""}" data-inspect-kind="${esc(mt.kind)}" data-inspect-id="${esc(mt.id)}" data-inspect-label="${esc(mt.label_es)}" data-inspect-text="${esc(mt.matched_text)}" aria-label="Ver definición semiológica de ${esc(shortLbl)}" title="Ver explicación semiológica">ⓘ</button>`
+                  ? `<button type="button" class="nchip-info ${isInspected ? "active" : ""}" data-inspect-kind="${esc(mt.kind)}" data-inspect-id="${esc(mt.id)}" data-inspect-label="${esc(mt.label_es)}" data-inspect-text="${esc(uniqueMentions.join(" · "))}" aria-label="Ver definición semiológica de ${esc(shortLbl)}" title="Ver explicación semiológica">ⓘ</button>`
                   : "";
                 return `
                   <span class="${cls}">
                     <button type="button" class="nchip-main" ${flipAttr}>
                       <span class="nchip-tag">${icon}</span>
-                      <span>${esc(shortLbl)}</span>
-                      <span class="nchip-quote">“${esc(mt.matched_text)}”</span>
+                      <span>${esc(shortLbl)}${conflictBadge}</span>
+                      <span class="nchip-quote">${quoteText}</span>
                     </button>
                     ${infoBtn}
                     <button type="button" class="nchip-x" data-dismiss-narrative="${esc(key)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar de la evaluación">×</button>
                   </span>`;
               })
+              .join("")}
+            ${manualDrugs
+              .map((did) => {
+                const nameEs = PASCAL_RX_DRUG_CATALOG[did]?.name_es ?? did;
+                return `
+                  <span class="nchip nchip-drug" title="Fármaco basal seleccionado manualmente en Paso 1 (acoplado a Concomitant Pascal)">
+                    <span class="nchip-main" style="cursor:default;">
+                      <span class="nchip-tag">💊 Manual</span>
+                      <span>${esc(nameEs)}</span>
+                    </span>
+                    <button type="button" class="nchip-x" data-remove-manual-drug="${esc(did)}" aria-label="Quitar fármaco basal ${esc(nameEs)}" title="Quitar fármaco basal">×</button>
+                  </span>`;
+              })
+              .join("")}
+            ${manualAllergies
+              .map(
+                (aid) => `
+                  <span class="nchip nchip-drug" title="Alergia activa seleccionada manualmente en Paso 1">
+                    <span class="nchip-main" style="cursor:default;">
+                      <span class="nchip-tag">⚠ Alergia</span>
+                      <span>${esc(aid.replace(/_/g, " "))}</span>
+                    </span>
+                    <button type="button" class="nchip-x" data-remove-manual-allergy="${esc(aid)}" aria-label="Quitar alergia ${esc(aid)}" title="Quitar alergia">×</button>
+                  </span>`,
+              )
               .join("")}
           </div>
         </div>`
@@ -2949,6 +3418,7 @@ function renderOmniboxResultsHtml(res, activeCc) {
       maxResults: 8,
       includeZeroQueryProactive: false,
       includeSpecificCatalog: true,
+      allowedCategories: undefined,
       minQueryLength: 2,
     }),
   });
@@ -2992,6 +3462,9 @@ function mountExplorerShell(root) {
         <div id="narrative-header-meta"></div>
         <div class="narrative-editor-frame" id="narrative-editor-frame">
           <div class="narrative-editor-stack">
+            <div class="caret-mirror-wrap" aria-hidden="true">
+              <div id="narrative-caret-mirror" class="caret-mirror"></div>
+            </div>
             <div id="narrative-backdrop" class="narrative-backdrop" aria-hidden="true"></div>
             <textarea
               id="clinical-narrative-input"
@@ -3003,10 +3476,11 @@ function mountExplorerShell(root) {
               autocomplete="off"
               autocorrect="off"
               spellcheck="false"
-              placeholder="Escribí aquí la enfermedad actual... Ej: 'Paciente de 80 años con disnea progresiva, tos esputo, fiebre, limitación para la marcha, empeoramiento súbito y edema en ambos pies; SpO2 89%, sin hemoptisis.'"
+              placeholder="Escribí aquí la enfermedad actual... Ej: 'Paciente con disuria, dolor abdominal agudo, fiebre, urgencia miccional, con 48 horas de evolución.'"
             >${esc(state.narrativeText)}</textarea>
           </div>
           <div id="narrative-intellisense-host"></div>
+          <div id="semio-hover-cloud-host"></div>
         </div>
         <div id="narrative-feedback-tray"></div>
         <div id="narrative-term-inspector"></div>
@@ -4307,6 +4781,7 @@ function bindPersistentExplorerInputEvents() {
         if (!frame || !active || !frame.contains(active)) {
           document.body.classList.remove("narrative-focused");
           closeIntelliSense(false);
+          closeHoverCloud();
         }
       }, 120);
     });
@@ -4323,6 +4798,49 @@ function bindPersistentExplorerInputEvents() {
     narrativeInput.addEventListener("scroll", () => {
       const backdrop = document.getElementById("narrative-backdrop");
       if (backdrop) backdrop.scrollTop = narrativeInput.scrollTop;
+      closeHoverCloud();
+      if (intellisense.open && !isMobileIntelliSenseMode()) {
+        const frame = document.getElementById("narrative-editor-frame");
+        const popEl = document.querySelector("#narrative-intellisense-host .intellisense-popover");
+        const resp = intellisense.response;
+        if (frame && popEl && resp) {
+          const anchor = measureTextareaRangeCoords(narrativeInput, resp.replace_start ?? 0, resp.replace_end ?? 0);
+          if (anchor) positionFloatingCloud(popEl, frame, anchor, { maxWidth: 680, minHeight: 260, maxBodyHeight: 310 });
+        }
+      }
+    });
+
+    narrativeInput.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || isMobileIntelliSenseMode() || intellisense.open) return;
+      const hit = hitTestHighlightSpanAtPoint(e.clientX, e.clientY);
+      if (!hit) {
+        if (intellisense.hoverOpenTimer) {
+          clearTimeout(intellisense.hoverOpenTimer);
+          intellisense.hoverOpenTimer = null;
+        }
+        if (intellisense.hoverSpanIdx !== null && !intellisense.hoverPinnedByPointer) {
+          scheduleCloseHoverCloud(240);
+        }
+        return;
+      }
+      if (intellisense.hoverCloseTimer) {
+        clearTimeout(intellisense.hoverCloseTimer);
+        intellisense.hoverCloseTimer = null;
+      }
+      if (intellisense.hoverSpanIdx === hit.spanIdx) return;
+      if (intellisense.hoverOpenTimer) clearTimeout(intellisense.hoverOpenTimer);
+      intellisense.hoverOpenTimer = setTimeout(() => {
+        intellisense.hoverOpenTimer = null;
+        if (!intellisense.open) renderHoverCloud(hit.spanIdx, hit.rect);
+      }, 180);
+    });
+
+    narrativeInput.addEventListener("pointerleave", () => {
+      if (intellisense.hoverOpenTimer) {
+        clearTimeout(intellisense.hoverOpenTimer);
+        intellisense.hoverOpenTimer = null;
+      }
+      if (intellisense.hoverSpanIdx !== null) scheduleCloseHoverCloud(240);
     });
 
     narrativeInput.addEventListener("keydown", (e) => {
@@ -4338,6 +4856,10 @@ function bindPersistentExplorerInputEvents() {
       }
 
       if (!intellisense.open || !intellisense.response || intellisense.response.suggestions.length === 0) {
+        if (e.key === "Escape" && intellisense.hoverSpanIdx !== null) {
+          e.preventDefault();
+          closeHoverCloud();
+        }
         return;
       }
 
@@ -4393,6 +4915,7 @@ function bindPersistentExplorerInputEvents() {
 
     // Two-Tier Offline Reactive Loop (handles Gboard IME + dictation + paste safely)
     narrativeInput.addEventListener("input", (e) => {
+      closeHoverCloud();
       const val = narrativeInput.value;
       state.narrativeText = val;
       const caret = narrativeInput.selectionStart ?? val.length;
@@ -4435,11 +4958,13 @@ function bindPersistentExplorerInputEvents() {
     narrativeInput.addEventListener("keyup", (e) => {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Home" || e.key === "End") {
         updateIntelliSenseFromInput(narrativeInput, false);
+        if (!intellisense.open) maybeOpenCaretHoverCloud(narrativeInput);
       }
     });
 
     narrativeInput.addEventListener("click", () => {
       updateIntelliSenseFromInput(narrativeInput, false);
+      if (!intellisense.open) maybeOpenCaretHoverCloud(narrativeInput);
     });
   }
 
@@ -4653,6 +5178,25 @@ function bindDynamicExplorerEvents() {
       if (!key) return;
       state.narrativeDismissed.add(key);
       syncNarrativeToState(state.narrativeText);
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-remove-manual-drug]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const did = btn.dataset.removeManualDrug;
+      if (!did) return;
+      state.baselineDrugIds.delete(did);
+      claimManualOwnership("drugs", did, true);
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-remove-manual-allergy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const aid = btn.dataset.removeManualAllergy;
+      if (!aid) return;
+      state.allergies.delete(aid);
       render();
     });
   });

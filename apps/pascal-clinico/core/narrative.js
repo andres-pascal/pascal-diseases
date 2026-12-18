@@ -944,7 +944,6 @@ const NARRATIVE_FINDING_RULES = [
     {
         conceptId: "concept_fever_refractory",
         phrases: [
-            "fiebre persistente",
             "fiebre refractaria",
             "fiebre neutropenica",
             "no responde a antibioticos",
@@ -1917,8 +1916,25 @@ const CONCEPT_TO_CC_HINT = {
     continuous_gtc_ge_5min: "cc_seizure_altered_mental",
     concept_acute_confusion: "cc_seizure_altered_mental",
     concept_depressed_mood: "cc_mood_suicidal",
-    concept_suicidal_ideation: "cc_mood_suicidal"
+    concept_suicidal_ideation: "cc_mood_suicidal",
+    concept_dysuria_luts: "cc_urinary_flank_pain",
+    concept_dysuria_flank_pain: "cc_urinary_flank_pain",
+    concept_hematuria: "cc_urinary_flank_pain",
+    concept_oliguria_anuria: "cc_urinary_flank_pain",
+    concept_abdominal_pain_acute: "cc_abdominal_gi_pain",
+    concept_peritoneal_rebound_guarding: "cc_abdominal_gi_pain",
+    concept_nausea_vomiting: "cc_abdominal_gi_pain",
+    concept_diarrhea_acute: "cc_abdominal_gi_pain",
+    concept_jaundice_icterus: "cc_abdominal_gi_pain",
+    concept_gi_bleeding_hematemesis_melena: "cc_abdominal_gi_pain",
+    concept_vaginal_bleeding_pelvic_pain: "cc_obstetric_gynecologic"
 };
+function catToDictCategory(cat) {
+    if (cat.kind === "test") return "diagnostic_test";
+    if (cat.semiology_layer === "objective_vitals") return "vital_sign";
+    if (cat.semiology_layer === "objective_physical_exam") return "physical_sign";
+    return "symptom";
+}
 function insertPhraseIntoTrie(root, tokens, payload) {
     if (tokens.length === 0) return 0;
     let node = root;
@@ -2228,7 +2244,7 @@ export function compileNarrativeIndex(cube, opts) {
             value: rule.intrinsicPolarity ?? "present",
             intrinsicPolarity: rule.intrinsicPolarity ?? "present",
             allowNegation: rule.allowNegation !== false,
-            matchTier: 2,
+            matchTier: 3,
             ruleOrder: ruleOrderSeq++
         };
         for (const p of rule.phrases){
@@ -2252,7 +2268,7 @@ export function compileNarrativeIndex(cube, opts) {
                 value: "present",
                 intrinsicPolarity: "present",
                 allowNegation: true,
-                matchTier: 2,
+                matchTier: 3,
                 ruleOrder: scOrder
             });
         }
@@ -2267,7 +2283,7 @@ export function compileNarrativeIndex(cube, opts) {
                 value: "absent",
                 intrinsicPolarity: "absent",
                 allowNegation: false,
-                matchTier: 2,
+                matchTier: 3,
                 ruleOrder: scAbsOrder
             });
         }
@@ -2380,6 +2396,7 @@ export function compileNarrativeIndex(cube, opts) {
             }
         }
     }
+    const drugTermSet = new Set();
     for (const drug of DRUG_LEXICON){
         const payload = {
             kind: "drug",
@@ -2392,6 +2409,7 @@ export function compileNarrativeIndex(cube, opts) {
             ruleOrder: ruleOrderSeq++
         };
         for (const term of drug.terms){
+            drugTermSet.add(term);
             pushTrie(term, payload);
         }
     }
@@ -2401,6 +2419,7 @@ export function compileNarrativeIndex(cube, opts) {
         if (de.maps_to_kind === "finding" && de.maps_to_concept_id && compiledCubeIdx.catById.has(de.maps_to_concept_id)) {
             const cat = compiledCubeIdx.catById.get(de.maps_to_concept_id);
             const isIntrinsicAbsent = de.negatable === false && (de.id === "sem_vital_afebrile" || de.id === "sem_vital_eupneic" || de.id === "sem_vital_normotensive" || de.id === "sem_lucido_orientado");
+            const dictTier = de.maps_to_concept_id.startsWith("concept_") ? 3 : 2;
             if (!isIntrinsicAbsent) addRawHint(de.maps_to_concept_id, de.insert_text_es);
             pushTrie(de.insert_text_es, {
                 kind: "finding",
@@ -2409,7 +2428,7 @@ export function compileNarrativeIndex(cube, opts) {
                 value: isIntrinsicAbsent ? "absent" : "present",
                 intrinsicPolarity: isIntrinsicAbsent ? "absent" : "present",
                 allowNegation: !isIntrinsicAbsent,
-                matchTier: 2,
+                matchTier: dictTier,
                 ruleOrder: ruleOrderSeq++
             });
             if (de.negatable && de.insert_negated_es) {
@@ -2422,7 +2441,7 @@ export function compileNarrativeIndex(cube, opts) {
                         value: "absent",
                         intrinsicPolarity: "absent",
                         allowNegation: false,
-                        matchTier: 2,
+                        matchTier: dictTier,
                         ruleOrder: ruleOrderSeq++
                     };
                     pushTrie(`sin ${de.insert_negated_es}`, negPayload);
@@ -2440,6 +2459,17 @@ export function compileNarrativeIndex(cube, opts) {
                     intrinsicPolarity: "present",
                     allowNegation: false,
                     matchTier: 2,
+                    ruleOrder: ruleOrderSeq++
+                });
+            } else if (insToks.length === 1 && normIns.length >= 5 && !drugTermSet.has(normIns) && !SPANISH_STOPWORDS.has(normIns)) {
+                pushTrie(de.insert_text_es, {
+                    kind: "noop_shield",
+                    id: de.id,
+                    labelEs: de.term_es,
+                    value: "noop",
+                    intrinsicPolarity: "present",
+                    allowNegation: false,
+                    matchTier: 0,
                     ruleOrder: ruleOrderSeq++
                 });
             }
@@ -2625,7 +2655,7 @@ export function compileNarrativeIndex(cube, opts) {
                 primaryTokens: tokenizePhraseStrings(normPrimary),
                 aliasesNorm,
                 aliasesRaw,
-                category: c.kind === "test" ? "diagnostic_test" : c.semiology_layer === "objective_exam" ? "physical_sign" : "symptom",
+                category: catToDictCategory(c),
                 negatable: c.kind === "finding",
                 engine_linked: true,
                 source_tier: "cube_catalog"
@@ -3325,7 +3355,8 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
                                 ruleOrder: pl.ruleOrder,
                                 intrinsicPolarity: "present",
                                 allowNegation: false,
-                                isNoopShield: true
+                                isNoopShield: true,
+                                labelEs: pl.labelEs
                             });
                         }
                     }
@@ -3531,15 +3562,38 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
     if (bedsideVitals.hr_bpm !== undefined) vitalLockedConcept.add("concept_tachycardia");
     if (bedsideVitals.sbp_mmhg !== undefined) vitalLockedConcept.add("concept_hypotension");
     if (bedsideVitals.capillary_glucose_mg_dl !== undefined) vitalLockedConcept.add("concept_hyperglycemia_ge_200");
+    const recordedGlossaryTerms = [];
+    const extraHighlightSpans = [];
+    const mentionsByConcept = new Map();
     for(let i = 0; i < findingCandidates.length; i++){
         const c = findingCandidates[i];
         if (c.isNoopShield) {
-            if (!overlaps(c.start, c.end)) markSpan(c.start, c.end);
+            if (!overlaps(c.start, c.end)) {
+                markSpan(c.start, c.end);
+                const [rs, re] = toRawSpan(c.start, c.end);
+                const matchedTxt = text.slice(rs, re);
+                const lbl = c.labelEs ?? c.conceptId;
+                recordedGlossaryTerms.push({
+                    dictionary_id: c.conceptId,
+                    label_es: lbl,
+                    matched_text: matchedTxt,
+                    start: rs,
+                    end: re
+                });
+                extraHighlightSpans.push({
+                    kind: "semiology_glossary",
+                    id: c.conceptId,
+                    dictionary_id: c.conceptId,
+                    label_es: lbl,
+                    matched_text: matchedTxt,
+                    start: rs,
+                    end: re
+                });
+            }
             continue;
         }
         if (!catById.has(c.conceptId)) continue;
-        if (vitalLockedConcept.has(c.conceptId)) continue;
-        if (c.conceptId in conceptFindings) continue;
+        if (!vitalLockedConcept.has(c.conceptId) && mentionsByConcept.has(c.conceptId)) continue;
         if (overlaps(c.start, c.end)) continue;
         const verdict = evaluateSpanContext(getClauseCtxForPos(c.start), c.start, c.end, c.conceptId);
         if (verdict === "hypothetical" || verdict === "family" || verdict === "remote_past") {
@@ -3551,11 +3605,90 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
             polarity = polarity === "present" ? "absent" : "present";
         }
         markSpan(c.start, c.end);
-        conceptFindings[c.conceptId] = polarity;
-        const catEntry = catById.get(c.conceptId);
-        pushMatch("finding", c.conceptId, catEntry?.label_es ?? c.conceptId, polarity, c.start, c.end, {
-            polarity: polarity === "absent" ? "absent" : "present",
-            granularity: narIndex._coarseConceptIds.has(c.conceptId) ? "coarse_symptom" : "atomic"
+        const [rs, re] = toRawSpan(c.start, c.end);
+        const matchedTxt = text.slice(rs, re);
+        if (vitalLockedConcept.has(c.conceptId)) {
+            const catEntry = catById.get(c.conceptId);
+            extraHighlightSpans.push({
+                kind: "finding",
+                id: c.conceptId,
+                label_es: catEntry?.label_es ?? c.conceptId,
+                matched_text: matchedTxt,
+                start: rs,
+                end: re,
+                polarity,
+                granularity: narIndex._coarseConceptIds.has(c.conceptId) ? "coarse_symptom" : "atomic",
+                superseded_by_vital: true
+            });
+            continue;
+        }
+        mentionsByConcept.set(c.conceptId, [
+            {
+                normStart: c.start,
+                normEnd: c.end,
+                rawStart: rs,
+                rawEnd: re,
+                matched_text: matchedTxt,
+                polarity
+            }
+        ]);
+    }
+    for(let i = 0; i < findingCandidates.length; i++){
+        const c = findingCandidates[i];
+        if (c.isNoopShield || vitalLockedConcept.has(c.conceptId)) continue;
+        const bucket = mentionsByConcept.get(c.conceptId);
+        if (!bucket) continue;
+        if (overlaps(c.start, c.end)) continue;
+        const verdict = evaluateSpanContext(getClauseCtxForPos(c.start), c.start, c.end, c.conceptId);
+        if (verdict === "hypothetical" || verdict === "family" || verdict === "remote_past") {
+            markSpan(c.start, c.end);
+            continue;
+        }
+        let polarity = c.intrinsicPolarity;
+        if (c.allowNegation && verdict === "negated") {
+            polarity = polarity === "present" ? "absent" : "present";
+        }
+        markSpan(c.start, c.end);
+        const [rs, re] = toRawSpan(c.start, c.end);
+        bucket.push({
+            normStart: c.start,
+            normEnd: c.end,
+            rawStart: rs,
+            rawEnd: re,
+            matched_text: text.slice(rs, re),
+            polarity
+        });
+    }
+    for (const [cid, list] of mentionsByConcept.entries()){
+        list.sort((a, b)=>a.rawStart - b.rawStart || a.rawEnd - b.rawEnd);
+        const hasPresent = list.some((mItem)=>mItem.polarity === "present");
+        const hasAbsent = list.some((mItem)=>mItem.polarity === "absent");
+        const finalPolarity = hasPresent ? "present" : "absent";
+        const polarityConflict = hasPresent && hasAbsent;
+        const rep = list.find((mItem)=>mItem.polarity === finalPolarity) ?? list[0];
+        conceptFindings[cid] = finalPolarity;
+        const catEntry = catById.get(cid);
+        const gran = narIndex._coarseConceptIds.has(cid) ? "coarse_symptom" : "atomic";
+        matches.push({
+            kind: "finding",
+            id: cid,
+            label_es: catEntry?.label_es ?? cid,
+            value: finalPolarity,
+            polarity: finalPolarity,
+            granularity: gran,
+            source: "narrative_auto",
+            matched_text: rep.matched_text,
+            start: rep.rawStart,
+            end: rep.rawEnd,
+            mentions: list.map((mItem)=>({
+                    matched_text: mItem.matched_text,
+                    start: mItem.rawStart,
+                    end: mItem.rawEnd,
+                    polarity: mItem.polarity
+                })),
+            ...polarityConflict ? {
+                polarity_conflict: true
+            } : {}
         });
     }
     const seenDrugs = new Set();
@@ -3580,6 +3713,48 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
     }
     const suggestedChiefComplaintIds = Array.from(ccSet);
     matches.sort((a, b)=>a.start - b.start || cmpStr(a.id, b.id));
+    recordedGlossaryTerms.sort((a, b)=>a.start - b.start || cmpStr(a.dictionary_id, b.dictionary_id));
+    const highlightSpans = [];
+    for(let mi = 0; mi < matches.length; mi++){
+        const mt = matches[mi];
+        if (mt.mentions && mt.mentions.length > 0) {
+            for (const mn of mt.mentions){
+                highlightSpans.push({
+                    kind: mt.kind,
+                    id: mt.id,
+                    label_es: mt.label_es,
+                    matched_text: mn.matched_text,
+                    start: mn.start,
+                    end: mn.end,
+                    polarity: mn.polarity,
+                    ...mt.granularity ? {
+                        granularity: mt.granularity
+                    } : {},
+                    match_index: mi
+                });
+            }
+        } else {
+            highlightSpans.push({
+                kind: mt.kind,
+                id: mt.id,
+                label_es: mt.label_es,
+                matched_text: mt.matched_text,
+                start: mt.start,
+                end: mt.end,
+                ...mt.polarity ? {
+                    polarity: mt.polarity
+                } : {},
+                ...mt.granularity ? {
+                    granularity: mt.granularity
+                } : {},
+                match_index: mi
+            });
+        }
+    }
+    for(let ei = 0; ei < extraHighlightSpans.length; ei++){
+        highlightSpans.push(extraHighlightSpans[ei]);
+    }
+    highlightSpans.sort((a, b)=>a.start - b.start || b.end - a.end || cmpStr(a.id, b.id));
     return {
         raw_text: text,
         concept_findings: conceptFindings,
@@ -3590,7 +3765,9 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
         baseline_drug_ids: baselineDrugIds,
         onset_tempo: onsetTempo,
         suggested_chief_complaint_ids: suggestedChiefComplaintIds,
-        matches
+        matches,
+        highlight_spans: highlightSpans,
+        recorded_glossary_terms: recordedGlossaryTerms
     };
 }
 const DL_MAX_LEN = 48;
@@ -3950,6 +4127,8 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
         enbsMap.set(r.concept_id, Math.max(enbsMap.get(r.concept_id) ?? 0, r.joint_enbs_clu));
     }
     const enteredSet = context?.alreadyEnteredIds instanceof Set ? context.alreadyEnteredIds : new Set(context?.alreadyEnteredIds ?? []);
+    const allowedCatSet = context?.allowedCategories && context.allowedCategories.length > 0 ? new Set(context.allowedCategories) : null;
+    const isCategoryAllowed = (cat)=>!allowedCatSet || cat !== undefined && allowedCatSet.has(cat);
     const isNegationCueOnly = wordSpans.length > 0 && trailingWhitespace && ACTIVE_NEG_TAIL_RE.test(segNorm) && inNegationScope;
     if (wordSpans.length === 0 || trailingWhitespace && (isNegationCueOnly || segRaw.trim().length === 0)) {
         if (!includeProactive || enbsMap.size === 0) {
@@ -3967,11 +4146,14 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
             if (enteredSet.has(cid)) continue;
             const dictE = idx._dictIndex.entryByKindId.get(`finding:${cid}`) ?? idx._dictIndex.entryByKindId.get(`test:${cid}`);
             if (dictE) {
+                if (!isCategoryAllowed(dictE.category)) continue;
                 const score = 100 + Math.min(45, 18 * Math.log1p(Math.max(0, enbs))) + (dictE.is_red_flag ? 6 : 0);
                 proactive.push(entryToSuggestion(dictE, dictE.label_es, "proactive_enbs", score, enbs, true, false));
             } else {
                 const cat = idx.compiled_cube_index.catById.get(cid);
                 if (!cat) continue;
+                const catKind = catToDictCategory(cat);
+                if (!isCategoryAllowed(catKind)) continue;
                 const score = 100 + Math.min(45, 18 * Math.log1p(Math.max(0, enbs))) + (cat.is_red_flag ? 6 : 0);
                 proactive.push({
                     kind: cat.kind,
@@ -3988,7 +4170,7 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
                     joint_enbs_clu: Math.round(enbs * 100) / 100,
                     informs_active_hypotheses: true,
                     already_entered: false,
-                    category: cat.kind === "test" ? "diagnostic_test" : cat.semiology_layer === "objective_exam" ? "physical_sign" : "symptom",
+                    category: catKind,
                     negatable: cat.kind === "finding",
                     engine_linked: true,
                     source_tier: "cube_catalog"
@@ -4157,7 +4339,10 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
         }
         let lastTokHits = 0;
         for(let i = 0; i < touched.length; i++){
-            if (sub.scratchTokenMask[touched[i]] & lastBit) lastTokHits++;
+            const eid = touched[i];
+            if (sub.scratchTokenMask[eid] & lastBit && isCategoryAllowed(sub.entries[eid].category)) {
+                lastTokHits++;
+            }
         }
         const nonFuzzyHits = lastTokHits;
         if (lastTokHits < maxResults && lastTok.length >= 4) {
@@ -4241,6 +4426,7 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
             const mask = sub.scratchTokenMask[eid];
             if (!(mask & lastBit)) continue;
             const e = sub.entries[eid];
+            if (!isCategoryAllowed(e.category)) continue;
             let score = sub.scratchScore[eid] + tierBonus;
             const mkCode = sub.scratchMatchKind[eid];
             let matchedCount = 0;
@@ -4349,6 +4535,8 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
             if (seenIds.has(cid)) continue;
             const cat = idx.compiled_cube_index.catById.get(cid);
             if (!cat) continue;
+            const catKind = catToDictCategory(cat);
+            if (!isCategoryAllowed(catKind)) continue;
             const normLbl = normalizeNarrativeEs(cat.label_es);
             if (!normLbl.includes(lastTok)) continue;
             const alreadyEntered = enteredSet.has(cid);
@@ -4368,7 +4556,7 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
                 joint_enbs_clu: Math.round(enbsVal * 100) / 100,
                 informs_active_hypotheses: true,
                 already_entered: alreadyEntered,
-                category: cat.kind === "test" ? "diagnostic_test" : cat.semiology_layer === "objective_exam" ? "physical_sign" : "symptom",
+                category: catKind,
                 negatable: cat.kind === "finding",
                 engine_linked: true,
                 source_tier: "cube_catalog"

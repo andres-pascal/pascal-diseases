@@ -1293,7 +1293,7 @@ export function evaluateHypothesisV2(
     reasonCode = "AWAITING_DEFINITIONAL_CRITERION";
   }
 
-  // Capa 0B: Coarse-Evidence & Weak Single-Vital Empiric-Red Specificity Gate (anti-alarm-fatigue)
+  // Capa 0B: Coarse-Evidence & Weak Non-Red-Flag Empiric-Red Specificity Gate (anti-alarm-fatigue)
   if (
     !goldConfirmed &&
     !definitionalExcluded &&
@@ -1306,14 +1306,28 @@ export function evaluateHypothesisV2(
     const allCoarseOnly =
       nonTemporalApplied.length > 0 && nonTemporalApplied.every((ae) => ae.id.startsWith("coarse_symptom:"));
     let weakSingleNonRedFlag = false;
-    if (nonTemporalApplied.length === 1) {
-      const ae = nonTemporalApplied[0];
-      const findingBf = Math.exp(
-        ae.beta_skj * ae.weight_euler * 0.5 * (Math.log(ae.lr_used.low) + Math.log(ae.lr_used.high)),
-      );
-      weakSingleNonRedFlag = findingBf < 2.0;
+    let nonTemporalLogBf = 0.0;
+    let allCoarseOrWeak = nonTemporalApplied.length > 0;
+    for (const ae of nonTemporalApplied) {
+      const aeLogBf = ae.beta_skj * ae.weight_euler * 0.5 * (Math.log(ae.lr_used.low) + Math.log(ae.lr_used.high));
+      nonTemporalLogBf += aeLogBf;
+      if (!ae.id.startsWith("coarse_symptom:") && Math.exp(aeLogBf) >= 1.8) {
+        allCoarseOrWeak = false;
+      }
     }
-    if (allCoarseOnly || weakSingleNonRedFlag) {
+    const nonTemporalBf = Math.exp(nonTemporalLogBf);
+    if (nonTemporalApplied.length === 1) {
+      weakSingleNonRedFlag = nonTemporalBf < 2.0;
+    }
+    const multiWeakNonRedFlag = allCoarseOrWeak && nonTemporalBf < 2.5;
+    const empAnchorTid = best.test_id ?? actionSpecs.find((a) => a.kind === "EMPIRIC_AND_TEST")?.test_id ?? null;
+    let empAnchorTEmp: number | null = null;
+    if (empAnchorTid && testChannelCache.has(empAnchorTid)) {
+      const [seP, spP, seO, spO, lTest, tauH] = testChannelCache.get(empAnchorTid)!;
+      empAnchorTEmp = compute4ActionCutsNominal(0.5 * (seP + seO), 0.5 * (spP + spO), lTest, tauH, stakes).t_emp;
+    }
+    const epistemicWidthOnlyRed = empAnchorTEmp !== null && hc.posterior_mid < empAnchorTEmp && nonTemporalBf < 3.0;
+    if (allCoarseOnly || weakSingleNonRedFlag || multiWeakNonRedFlag || epistemicWidthOnlyRed) {
       decision = "TEST_TO_VALIDATE";
       reasonCode = "COARSE_EVIDENCE_AWAITING_DISCRIMINATOR";
     }

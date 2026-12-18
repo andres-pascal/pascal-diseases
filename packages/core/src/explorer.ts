@@ -217,6 +217,22 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
     resolvedCoarseTargets.push(coarseCopy);
   }
 
+  const isEligibleForDynamicCoarse = (
+    sc: NonNullable<DiseaseCubeV2["explorer_concepts"]>["shared_concepts"][number],
+    f: DiseaseEntry["signs_and_symptoms"][number],
+  ): boolean => {
+    // Enforce V12 dynamically: never synthesize coarse targets on red-flag shared concepts
+    if (Boolean(sc.is_red_flag)) return false;
+    // Never auto-promote disease-level red flags (complication/mimic alarms) into positive coarse triggers
+    if (Boolean(f.is_red_flag)) return false;
+    // Never auto-promote severe_complicated or rare findings into generic baseline screening triggers
+    if (f.phase === "severe_complicated" || f.frequency === "rare") return false;
+    const rLo = Number(f.lr_pos?.low ?? 1.0);
+    const rHi = Number(f.lr_pos?.high ?? 1.0);
+    if (rLo < 1.0 || rHi <= 1.08) return false;
+    return true;
+  };
+
   for (const did of sortedDids) {
     const d = diseases[did];
     for (const f of d.signs_and_symptoms ?? []) {
@@ -236,9 +252,10 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
           const shouldDemoteToCoarse =
             sc.granularity === "coarse_symptom" ||
             (Boolean(f.is_red_flag) && !Boolean(sc.is_red_flag)) ||
-            ((sc.concept_id === "concept_fever" || sc.concept_id === "concept_tachycardia") && (rawLo >= 1.5 || rawHi > 2.2));
+            sc.concept_id === "concept_fever" ||
+            sc.concept_id === "concept_tachycardia";
           if (shouldDemoteToCoarse) {
-            if (!(did in resolvedSharedTargets[scIdx]) && f.lr_pos && rawHi > 1.08) {
+            if (!(did in resolvedSharedTargets[scIdx]) && f.lr_pos && isEligibleForDynamicCoarse(sc, f)) {
               const cmap = resolvedCoarseTargets[scIdx];
               if (!(did in cmap)) {
                 const cLo = Math.floor(Math.min(rawLo, Math.min(1.25, Math.max(1.02, rawLo * 0.65))) * 100.0 + 0.5) / 100.0;
@@ -270,11 +287,12 @@ export function buildExplorerConceptCatalog(cube: DiseaseCubeV2): ExplorerConcep
           const scIdx = findingCanonToScIdx.get(parentCid);
           if (scIdx === undefined) continue;
           if (did in resolvedSharedTargets[scIdx]) continue;
+          const sc = sharedConcepts[scIdx];
+          if (!isEligibleForDynamicCoarse(sc, f)) continue;
           const cmap = resolvedCoarseTargets[scIdx];
           if (!(did in cmap)) {
             const rawLo = Number(f.lr_pos?.low ?? 1.3);
             const rawHi = Number(f.lr_pos?.high ?? 1.8);
-            if (rawHi <= 1.08) continue;
             const lrLo = Math.floor(Math.min(rawLo, Math.min(1.25, Math.max(1.02, rawLo * 0.65))) * 100.0 + 0.5) / 100.0;
             const lrHi = Math.floor(Math.min(rawHi, Math.min(1.8, Math.max(lrLo + 0.05, rawHi * 0.65))) * 100.0 + 0.5) / 100.0;
             if (lrLo * lrHi <= 1.001) continue;
@@ -1374,9 +1392,12 @@ export function estimateDiseaseRxCoupling(
   );
   if (firstLines.length === 0 && lineSevs.length > 0) firstLines = [lineSevs[0]];
 
+  const preferred1L = firstLines.filter(({ line }) => String(line.line_kind ?? "") === "1L_preferred");
+  const preferred1LClean = preferred1L.length > 0 && preferred1L.every(({ sev }) => sev === "CLEAN");
+
   const all1lBlocked = firstLines.length > 0 && firstLines.every(({ sev }) => sev === "BLOCKED");
-  const any1lBlocked = firstLines.some(({ sev }) => sev === "BLOCKED");
-  const any1lCaution = firstLines.some(({ sev }) => sev === "CAUTION");
+  const any1lBlocked = !preferred1LClean && firstLines.some(({ sev }) => sev === "BLOCKED");
+  const any1lCaution = !preferred1LClean && firstLines.some(({ sev }) => sev === "CAUTION");
   const cleanAlt = lineSevs.find(({ sev }) => sev === "CLEAN")?.line.line_label ?? null;
 
   let deltaFull = 0.0;
@@ -1657,6 +1678,7 @@ function buildExplorerRow(
   semEffBf: number,
   criteriaSummaries: readonly CriteriaEvaluationResponse[],
   rxCoupling: DiseaseRxCouplingSummary,
+  catById?: ReadonlyMap<string, ExplorerConceptCatalogEntry>,
 ): ExplorerHypothesisEntry {
   const fLayerById = new Map<string, SemiologyLayer>(
     (d.signs_and_symptoms ?? []).map((f) => [f.id, findingSemiologyLayer(f)]),
@@ -1673,6 +1695,13 @@ function buildExplorerRow(
       clinicalEvCount += 1;
     } else if (ae.id.startsWith("hpi_temporal_course:")) {
       subjCnt += 1;
+    } else if (ae.id.startsWith("coarse_symptom:")) {
+      const cid = ae.id.slice("coarse_symptom:".length);
+      const lay = catById?.get(cid)?.semiology_layer ?? "subjective_anamnesis";
+      if (lay === "subjective_anamnesis") subjCnt += 1;
+      else if (lay === "objective_vitals") vitCnt += 1;
+      else physCnt += 1;
+      clinicalEvCount += 1;
     } else {
       const lay = fLayerById.get(ae.id) ?? "objective_physical_exam";
       if (lay === "subjective_anamnesis") subjCnt += 1;
@@ -2229,20 +2258,78 @@ export function evaluateExplorerPool(
     targetIds = Array.from(evals.keys()).sort(cmpAscii);
   }
 
-  // Stage 2: Exact VoI + 2-Step Bellman on Top-8 Posterior U Top-12 EVPI (bounded <=20 targets even at N=1,211!)
+  // Evidence-specificity tiering (Tier 0 = specific positive finding/test, red flag, strong clinicalLogBf >= 0.85,
+  // active chief complaint, or RED/BLUE; Tier 1 = coarse-only hitchhiker) for clean ranking & relevance-weighted ENBS!
+  const activeCcFocusSet = new Set<string>(
+    activeCc && activeCc.complaint_id !== "cc_open_pool" ? (activeCc.focus_disease_ids ?? []) : [],
+  );
+  const evidenceTierByDid = new Map<string, number>();
+  const clinicalLogBfByDid = new Map<string, number>();
+  const activeIdsPreSet = new Set<string>(activeIdsPre);
+  const nonSpecificSystemicIds = new Set<string>(["fever_gt_38", "tachycardia_gt_100", "fever_or_hypothermia"]);
+  let tier0ActiveCount = 0;
+  for (const did of candidateIds) {
+    const ev = evals.get(did)!;
+    let hasSpecificPos = ev.reason_code === "DEFINITIONAL_GOLD_STANDARD_CONFIRMED";
+    let clinLogBf = 0.0;
+    let posClinicalEvCount = 0;
+    for (const ae of ev.applied_evidence) {
+      if (ae.id.startsWith("hpi_temporal_course:")) continue;
+      const aeLog = ae.beta_skj * ae.weight_euler * 0.5 * (Math.log(ae.lr_used.low) + Math.log(ae.lr_used.high));
+      clinLogBf += aeLog;
+      if (ae.lr_used.low * ae.lr_used.high > 1.01) {
+        posClinicalEvCount += 1;
+        if (!ae.id.startsWith("coarse_symptom:") && !nonSpecificSystemicIds.has(ae.id)) {
+          hasSpecificPos = true;
+        }
+      }
+    }
+    const isTier0 =
+      hasSpecificPos ||
+      ev.pascal_badge.active_red_flags.length > 0 ||
+      (posClinicalEvCount >= 2 && clinLogBf >= 0.60) ||
+      clinLogBf >= 0.95 ||
+      activeCcFocusSet.has(did) ||
+      ev.decision === "EMPIRIC_TREAT_AND_TEST" ||
+      ev.decision === "RULED_IN_TREAT";
+    evidenceTierByDid.set(did, isTier0 ? 0 : 1);
+    clinicalLogBfByDid.set(did, clinLogBf);
+    if (isTier0 && activeIdsPreSet.has(did)) tier0ActiveCount += 1;
+  }
+
+  let maxTargetLogBf = 0.85;
+  for (const did of targetIds) {
+    const lb = clinicalLogBfByDid.get(did) ?? 0.0;
+    if (lb > maxTargetLogBf) maxTargetLogBf = lb;
+  }
+  const relWeightByDid = new Map<string, number>();
+  for (const did of targetIds) {
+    if (tier0ActiveCount === 0 || evidenceTierByDid.get(did) === 0) {
+      relWeightByDid.set(did, 1.0);
+    } else {
+      const lb = Math.max(0.0, clinicalLogBfByDid.get(did) ?? 0.0);
+      relWeightByDid.set(did, 0.20 * Math.min(1.0, Math.max(0.05, lb) / maxTargetLogBf));
+    }
+  }
+
+  // Stage 2: Exact VoI + 2-Step Bellman on Relevance-Weighted Top-8 Posterior U Top-12 EVPI (bounded <=20 targets even at N=1,211!)
   let voiTargetIds: string[];
   if (targetIds.length > 15 && largePool) {
     const topByPost = targetIds
       .slice()
       .sort((a, b) => {
-        const diff = (evals.get(b)?.posterior_mid ?? 0) - (evals.get(a)?.posterior_mid ?? 0);
+        const wa = (evals.get(a)?.posterior_mid ?? 0) * (relWeightByDid.get(a) ?? 1.0);
+        const wb = (evals.get(b)?.posterior_mid ?? 0) * (relWeightByDid.get(b) ?? 1.0);
+        const diff = wb - wa;
         return diff !== 0 ? diff : cmpAscii(a, b);
       })
       .slice(0, 8);
     const topByEvpi = targetIds
       .slice()
       .sort((a, b) => {
-        const diff = (evpiByDid.get(b) ?? 0) - (evpiByDid.get(a) ?? 0);
+        const wa = (evpiByDid.get(a) ?? 0) * (relWeightByDid.get(a) ?? 1.0);
+        const wb = (evpiByDid.get(b) ?? 0) * (relWeightByDid.get(b) ?? 1.0);
+        const diff = wb - wa;
         return diff !== 0 ? diff : cmpAscii(a, b);
       })
       .slice(0, 12);
@@ -2296,6 +2383,7 @@ export function evaluateExplorerPool(
             semBfs.get(did)!,
             criteriaSummariesByDid.get(did) ?? [],
             rxCouplings.get(did)!,
+            catById,
           );
     if (row.pool_status === "ACTIVE_MATCH") activeHypotheses.push(row);
     else if (row.pool_status === "RULED_OUT_BY_EVIDENCE") ruledOutHypotheses.push(row);
@@ -2305,6 +2393,8 @@ export function evaluateExplorerPool(
   activeHypotheses.sort((a, b) => {
     const dp = DEC_PRIO[a.decision] - DEC_PRIO[b.decision];
     if (dp !== 0) return dp;
+    const tp = (evidenceTierByDid.get(a.disease_id) ?? 1) - (evidenceTierByDid.get(b.disease_id) ?? 1);
+    if (tp !== 0) return tp;
     if (b.posterior_mid !== a.posterior_mid) return b.posterior_mid - a.posterior_mid;
     return cmpAscii(a.disease_id, b.disease_id);
   });
@@ -2386,7 +2476,8 @@ export function evaluateExplorerPool(
       if (!targetSet.has(did)) continue;
       const match = targetFindingVoi.get(did)?.get(c.disease_targets[did]);
       if (match) {
-        sumEvsi += match.evsi_pascal_clu;
+        const wRel = relWeightByDid.get(did) ?? 1.0;
+        sumEvsi += wRel * match.evsi_pascal_clu;
         maxBurden = Math.max(maxBurden, match.test_burden_clu);
         covered.push(did);
       }
@@ -2433,7 +2524,8 @@ export function evaluateExplorerPool(
       if (!targetSet.has(did)) continue;
       const match = targetTestVoi.get(did)?.get(b.disease_targets[did]);
       if (match) {
-        sumEvsi += match.evsi_pascal_clu;
+        const wRel = relWeightByDid.get(did) ?? 1.0;
+        sumEvsi += wRel * match.evsi_pascal_clu;
         maxBurden = Math.max(maxBurden, match.test_burden_clu);
         covered.push(did);
       }
@@ -2473,9 +2565,10 @@ export function evaluateExplorerPool(
       if (!targetSet.has(did)) continue;
       const match = targetTestVoi.get(did)?.get(c.disease_targets[did]);
       if (match) {
-        sumEvsi += match.evsi_pascal_clu;
+        const wRel = relWeightByDid.get(did) ?? 1.0;
+        sumEvsi += wRel * match.evsi_pascal_clu;
         maxBurden = Math.max(maxBurden, match.test_burden_clu);
-        sumEnbs2 += match.enbs_2step_clu;
+        sumEnbs2 += wRel * match.enbs_2step_clu;
         covered.push(did);
         turnaroundH = match.turnaround_hours;
         invasiveness = match.invasiveness;

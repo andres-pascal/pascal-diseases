@@ -6,8 +6,6 @@ export function stripDiseaseForEngineCore(d) {
         };
         delete copy.clinical_pearl;
         delete copy.source_ref;
-        delete copy.frequency;
-        delete copy.phase;
         if (copy.evidence_origin !== "expert_calibrated") delete copy.evidence_origin;
         delete copy.hpo_id;
         delete copy.snomed_ct;
