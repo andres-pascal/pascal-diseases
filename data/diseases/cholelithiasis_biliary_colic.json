@@ -1,0 +1,876 @@
+{
+  "id": "cholelithiasis_biliary_colic",
+  "name_es": "Colelitiasis Sintomática y Cólico Biliar",
+  "name_en": "Symptomatic Cholelithiasis and Biliary Colic",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "DC11.0",
+      "title_es": "Cálculo de la vesícula biliar sin colecistitis",
+      "title_en": "Calculus of gallbladder without cholecystitis",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1521061500"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K80.20",
+        "K80.2"
+      ],
+      "snomed_ct": [
+        "235919008",
+        "266474003"
+      ],
+      "mondo": [
+        "MONDO:0001056"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002769",
+        "D041781"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Litiasis vesicular sintomática",
+      "Cólico biliar no complicado",
+      "Cálculos biliares sintomáticos"
+    ],
+    "synonyms_en": [
+      "Symptomatic gallstones",
+      "Uncomplicated biliary colic",
+      "Cholelithiasis"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Gastroenterología y Hepatología",
+      "Emergentología",
+      "Medicina Familiar / APS"
+    ],
+    "organ_systems": [
+      "Hepatobiliar"
+    ],
+    "etiology_category": "structural_mechanical",
+    "temporal_pattern": "episodic_recurrent",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Episodios de dolor visceral intenso y constante en hipocondrio derecho o epigastrio (duración típica de 30 minutos a <6 horas, frecuentemente posprandial o nocturno) causados por la impactación transitoria de un cálculo biliar en el cuello vesicular o conducto cístico SIN inflamación parietal ni obstrucción ductal persistente. El diagnóstico se confirma mediante ecografía abdominal de hipocondrio derecho (sensibilidad >95% para litiasis vesicular) junto a laboratorio hepático, pancreático e inflamatorio normales. El manejo agudo de 1.ª línea son los AINEs y el tratamiento definitivo es la colecistectomía laparoscópica electiva temprana.",
+    "fisiopatologia_esencial": "Sobresaturación biliar de colesterol (cálculos de colesterol ~80%) o precipitación de bilirrubinato cálcico (cálculos pigmentarios en hemólisis/cirrosis) combinada con hipomotilidad vesicular; al contraerse la vesícula por estímulo de colecistoquinina posprandial frente a un cálculo enclavado en el cuello, aumenta la presión intraluminal desencadenando dolor visceral hasta que el cálculo se desimpacta.",
+    "epidemiologia_clave": "Prevalencia del 10–20% en adultos (muy elevada en Latinoamérica); ~80% permanecen asintomáticos (no requieren cirugía profiláctica), pero tras el primer cólico biliar la tasa de recurrencia alcanza 30–50% anual y el riesgo de complicaciones (colecistitis, coledocolitiasis, pancreatitis) es ~1–3% por año.",
+    "factores_de_riesgo": [
+      "Sexo femenino, embarazo/multiparidad y terapia con estrógenos",
+      "Edad >40 años, obesidad, síndrome metabólico y diabetes",
+      "Descenso rápido de peso (>1.5 kg/semana) o cirugía bariátrica",
+      "Hemólisis crónica, cirrosis hepática o enfermedad ileal (Crohn/resección ileal)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "A pesar de llamarse 'cólico', el dolor biliar es CONSTANTE y sostenido (alcanza una meseta intensa en 15–30 min y cede en <6 horas), NO ondulatorio de segundos.",
+      "En urgencias, los AINEs (ibuprofeno, diclofenaco o ketorolaco si función renal y estómago sanos) proporcionan analgesia equivalente o superior a los opioides y REDUCEN el riesgo de progresión a colecistitis aguda al inhibir prostaglandinas vesiculares (Biesterveld 2021).",
+      "Un dolor que supera las 6 horas, se acompaña de fiebre, signo de Murphy positivo, leucocitosis o elevación de bilirrubina/lipasa YA NO es un cólico biliar simple: descartar colecistitis aguda (TG18), coledocolitiasis o pancreatitis biliar.",
+      "La colelitiasis estrictamente ASINTOMÁTICA no tiene indicación de colecistectomía salvo excepciones (vesícula en porcelana, pólipo >=10 mm o cálculo >3 cm en áreas de alto riesgo de cáncer vesicular)."
+    ],
+    "trampas_diagnosticas": [
+      "Dar de alta como 'cólico biliar simple' a un paciente con dolor >6 h, taquicardia, febrícula o BT/FA elevadas sin descartar colecistitis temprana o coledocolitiasis.",
+      "Atribuir dispepsia inespecífica, pirosis o distensión crónica a cálculos biliares incidentales en ecografía (hasta 30% persisten sintomáticos tras colecistectomía cuando los síntomas no eran cólicos biliares típicos — Shenoy 2022).",
+      "Omitir ECG en adultos mayores o diabéticos con dolor epigástrico/HCD agudo (imitador coronario inferior)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_cholecystitis_cholangitis",
+        "icd11_code": "DC12.0",
+        "name_es": "Colecistitis Aguda Calculosa",
+        "distinguishing_clue": "Dolor persistente >6 horas, fiebre, signo de Murphy ecográfico/clínico, leucocitosis/PCR alta y pared vesicular >3 mm con líquido pericolecístico (TG18)."
+      },
+      {
+        "disease_id": "choledocholithiasis",
+        "icd11_code": "DC11.3",
+        "name_es": "Coledocolitiasis",
+        "distinguishing_clue": "Ictericia, coluria, elevación de bilirrubina/fosfatasa alcalina/GGT y dilatación del colédoco >6 mm."
+      },
+      {
+        "disease_id": "acute_pancreatitis",
+        "icd11_code": "DC31",
+        "name_es": "Pancreatitis Aguda Biliar / Úlcera Péptica / SCA Inferior",
+        "distinguishing_clue": "Dolor en cinturón irradiado al dorso con lipasa >=3× LSN en pancreatitis; ECG/troponina si factores de riesgo coronario."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "biliary_colic_ruq_epigastric_pain_30m_to_6h",
+      "name": "Dolor intenso constante en hipocondrio derecho o epigastrio de 30 min a <6 horas, posprandial o nocturno, irradiado a escápula derecha",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "301716002",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "independence_group": "biliary_typical_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "SHENOY_CHOLELITHIASIS_2022",
+      "clinical_pearl": "Mejor predictor clínico de alivio sintomático definitivo tras colecistectomía laparoscópica."
+    },
+    {
+      "id": "biliary_colic_nausea_vomiting_episode",
+      "name": "Náuseas, vómitos o diaforesis acompañando el episodio doloroso",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_nausea_vomiting"
+      ],
+      "hpo_id": "HP:0002018",
+      "snomed_ct": "422587007",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.6
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "biliary_autonomic_emesis",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Los vómitos biliosos incoercibles o persistentes exigen descartar pancreatitis biliar o íleo biliar."
+    },
+    {
+      "id": "biliary_colic_recurrent_stereotyped_attacks",
+      "name": "Episodios previos estereotipados autolimitados con intervalos libres de dolor y sin fiebre",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002574",
+      "snomed_ct": "266474003",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.7
+      },
+      "independence_group": "biliary_recurrence_pattern",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Los ataques recurrentes confirman el diagnóstico sindrómico e indican derivación quirúrgica programada precoz."
+    },
+    {
+      "id": "biliary_colic_risk_4f_weight_loss_pregnancy",
+      "name": "Perfil litogénico (edad >40 años, sexo femenino/embarazo/estrógenos, obesidad o descenso rápido de peso)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001513",
+      "snomed_ct": "235919008",
+      "lr_pos": {
+        "low": 1.4,
+        "high": 2.3
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "biliary_lithogenic_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Las pérdidas rápidas de peso post-cirugía bariátrica o dietas muy hipocalóricas elevan marcadamente el riesgo de litiasis sintomática."
+    },
+    {
+      "id": "biliary_colic_fever_murphy_prolonged_gt6h",
+      "name": "Alarma de complicación: fiebre >=38 °C, signo de Murphy positivo, defensa en HCD o dolor persistente >6 horas (sospechar colecistitis aguda)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_fever",
+        "concept_peritoneal_rebound_guarding"
+      ],
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "76581006",
+      "lr_pos": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "lr_neg": {
+        "low": 1.08,
+        "high": 1.3
+      },
+      "independence_group": "biliary_complication_inflammatory",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "TG18_CHOLECYSTITIS_2018",
+      "clinical_pearl": "LR inverso para cólico simple: desplaza el diagnóstico hacia colecistitis aguda calculosa (TG18), que requiere internación, antibióticos IV y colecistectomía precoz."
+    },
+    {
+      "id": "biliary_colic_jaundice_choluria_acholia",
+      "name": "Alarma ductal: ictericia, coluria o acolia (sospechar coledocolitiasis o colangitis aguda)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_jaundice_icterus"
+      ],
+      "hpo_id": "HP:0000952",
+      "snomed_ct": "18165001",
+      "lr_pos": {
+        "low": 0.25,
+        "high": 0.55
+      },
+      "lr_neg": {
+        "low": 1.05,
+        "high": 1.25
+      },
+      "independence_group": "biliary_complication_ductal",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ASGE_CHOLEDOCHOLITHIASIS_2019",
+      "clinical_pearl": "Exige hepatograma completo y estratificación ASGE 2019 de coledocolitiasis."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Analgesia precoz en urgencias mientras se confirma litiasis vesicular no complicada por ecografía y se descartan complicaciones agudas con laboratorio."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "emergency": {
+      "low": 0.07,
+      "high": 0.16
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.12
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 32.0,
+      "emergency": 38.0,
+      "ward": 36.0
+    },
+    "fn_catastrophic_k": 48.0,
+    "fp_catastrophic_k": 22.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.004,
+      "emergency": 0.04,
+      "ward": 0.02
+    },
+    "acute_instability_delay_rate_per_hour": 0.3,
+    "acute_instability_red_flag_ids": [
+      "biliary_colic_fever_murphy_prolonged_gt6h",
+      "biliary_colic_jaundice_choluria_acholia"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 1.2,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 0.6,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "biliary_stat_ruleout_cholecystitis_cholangitis",
+      "name": "Ecografía HCD + hepatograma, lipasa, hemograma y PCR STAT ante fiebre, Murphy+, dolor >6 h o ictericia",
+      "category": "mimic_ruleout",
+      "trigger_red_flag_ids": [
+        "biliary_colic_fever_murphy_prolonged_gt6h",
+        "biliary_colic_jaundice_choluria_acholia"
+      ],
+      "reason_es": "Diferenciar de inmediato un cólico biliar simple de colecistitis aguda (TG18), colangitis ascendente o pancreatitis biliar aguda.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "biliary_ruq_ultrasound_gallstones",
+      "name": "Ecografía abdominal de hipocondrio derecho: litiasis vesicular móvil con sombra acústica SIN signos de colecistitis ni dilatación biliar",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro de 1.ª línea (sensibilidad >95% para cálculos >=2 mm) para confirmar colelitiasis y descartar engrosamiento mural >3 mm o vía biliar dilatada.",
+      "expected_findings": "Imágenes hiperecogénicas intravesiculares móviles con sombra acústica posterior, pared <=3 mm, sin líquido pericolecístico, colédoco <=6 mm y Murphy ecográfico negativo.",
+      "lr_pos": {
+        "low": 14.0,
+        "high": 35.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "24558-9",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "SHENOY_CHOLELITHIASIS_2022",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "biliary_ultrasound",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SHENOY_CHOLELITHIASIS_2022",
+        "TG18_CHOLECYSTITIS_2018"
+      ]
+    },
+    {
+      "id": "biliary_liver_panel_lipase_cbc_normal",
+      "name": "Laboratorio basal normal (bilirrubina, FA/GGT, transaminasas, lipasa y hemograma/PCR dentro de límites normales)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Confirmar naturaleza NO complicada del cólico biliar y excluir pancreatitis biliar, coledocolitiasis o colecistitis aguda.",
+      "expected_findings": "Positivo (perfil normal): respalda cólico biliar simple; Negativo (alterado): reevaluar complicación biliar/pancreática.",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "result_mode": "binary",
+      "loinc_code": "24325-3",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "TG18_CHOLECYSTITIS_2018",
+      "turnaround_hours": 1.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "biliary_lab_uncomplicated",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "TG18_CHOLECYSTITIS_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    },
+    {
+      "id": "biliary_eus_or_mrcp_occult_microlithiasis",
+      "name": "Ecoendoscopía (EUS) o Colangio-RM ante cólico típico recurrente con ecografía abdominal negativa (microlitiasis / barro biliar)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detectar microlitiasis (<3 mm) o barro biliar oculto cuando persiste sospecha clínica alta pese a ecografía transabdominal normal.",
+      "expected_findings": "Microlitiasis o barro biliar vesicular sin estenosis ni litiasis coledociana.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 20.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.2
+      },
+      "result_mode": "binary",
+      "loinc_code": "36264-0",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "SHENOY_CHOLELITHIASIS_2022",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "biliary_advanced_imaging",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "SHENOY_CHOLELITHIASIS_2022"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "biliary_colic_uncomplicated_criteria",
+      "name": "Criterios Clínico-Ecográficos de Cólico Biliar No Complicado",
+      "source_guideline_ref": "SHENOY_CHOLELITHIASIS_2022",
+      "criteria_type": "categorical_rules",
+      "summary": "Dolor biliar típico <6 h + litiasis vesicular en ecografía + ausencia de inflamación vesicular aguda, colestasis o pancreatitis.",
+      "items": [
+        {
+          "id": "biliary_crit_pain",
+          "label": "Dolor biliar típico en HCD/epigastrio (30 min–6 h) autolimitado o resuelto con analgesia",
+          "group": "major",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "biliary_colic_ruq_epigastric_pain_30m_to_6h",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "biliary_crit_us_stones",
+          "label": "Litiasis vesicular demostrada en ecografía sin signos de colecistitis aguda ni dilatación coledociana",
+          "group": "major",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "biliary_ruq_ultrasound_gallstones",
+              "values": [
+                "positive"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SYMPTOMATIC_CHOLELITHIASIS_CONFIRMED",
+          "label": "Colelitiasis Sintomática / Cólico Biliar No Complicado Confirmado",
+          "required_item_ids": [
+            "biliary_crit_pain",
+            "biliary_crit_us_stones"
+          ],
+          "clinical_action": "Controlar el dolor con AINEs (si sin contraindicaciones), indicar pautas de alarma estrictas y programar colecistectomía laparoscópica electiva temprana."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Recurrencia de episodios dolorosos en 30–50% al año; riesgo acumulativo de complicaciones graves (colecistitis aguda, coledocolitiasis, colangitis o pancreatitis biliar) del 1–3% anual.",
+    "expected_course_treated": "El episodio agudo suele ceder en <6 horas con analgesia AINE; la colecistectomía laparoscópica electiva resuelve definitivamente el dolor biliar típico en >85–90% de los pacientes seleccionados.",
+    "response_milestones": [
+      {
+        "timeframe": "1–4 horas en urgencias",
+        "expected_markers": "Resolución completa del dolor tras analgesia, tolerancia oral restablecida y laboratorio hepatopancreático normal.",
+        "action_if_no_response": "Si el dolor persiste >6 horas o reaparece con fiebre/Murphy+, hospitalizar y reevaluar para colecistitis aguda."
+      },
+      {
+        "timeframe": "2–6 semanas (Cirugía electiva)",
+        "expected_markers": "Colecistectomía laparoscópica electiva sin incidentes y prevención de nuevos ingresos de urgencia.",
+        "action_if_no_response": "Si persiste dolor tras cirugía, investigar litiasis residual coledociana, disfunción del esfínter de Oddi o causa extrabiliar (ERGE/SII)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Litiasis vesicular asintomática (conducta expectante)",
+      "Cólico biliar no complicado (indicación de colecistectomía laparoscópica electiva)",
+      "Colelitiasis complicada (colecistitis aguda, coledocolitiasis, pancreatitis biliar, síndrome de Mirizzi)"
+    ],
+    "complications": [
+      {
+        "name": "Progresión a colecistitis aguda calculosa",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Dolor persistente >6 horas, fiebre, signo de Murphy positivo y leucocitosis."
+      },
+      {
+        "name": "Migración litiásica a vía biliar (coledocolitiasis, colangitis o pancreatitis aguda biliar)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Ictericia, coluria, fiebre con escalofríos o dolor epigástrico severo con lipasa >=3× LSN."
+      }
+    ],
+    "prognosis": "Excelente con colecistectomía laparoscópica electiva (mortalidad <0.2% en pacientes de bajo riesgo quirúrgico).",
+    "escalation_or_hospitalization_criteria": [
+      "Dolor intratable pese a analgesia IV o vómitos incoercibles",
+      "Fiebre, ictericia, signo de Murphy positivo, elevación de bilirrubina/lipasa o embarazo con episodios recurrentes refractarios"
+    ],
+    "follow_up_and_monitoring": "Derivación precoz a cirugía general con pautas estrictas de dieta hipograsa transitoria y consulta inmediata ante fiebre, ictericia o dolor >6 horas."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "biliary_colic_acute_analgesia_and_cholecystectomy",
+      "scenario_label": "Analgesia del Cólico Biliar Agudo y Manejo Definitivo de la Colelitiasis Sintomática",
+      "care_settings": [
+        "emergency",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con cólico biliar no complicado confirmado",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "biliary_1L_nsaid_and_elective_lap_chole",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Aguda: Ibuprofeno VO/IV (AINE) + Derivación a Colecistectomía Laparoscópica Electiva Temprana",
+          "selection_criteria": "Los AINEs constituyen la analgesia de 1.ª línea en cólico biliar sin contraindicación renal/hemorrágica y disminuyen la progresión a colecistitis aguda; el tratamiento definitivo es quirúrgico (Shenoy 2022 / Biesterveld 2021).",
+          "non_pharmacological_measures": [
+            "Derivación programada temprana a colecistectomía laparoscópica (reduce recurrencias y complicaciones urgentes)",
+            "Dieta baja en grasas transitoria hasta la cirugía",
+            "Pautas estrictas de reconsulta inmediata ante fiebre, ictericia o dolor >6 horas"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SHENOY_CHOLELITHIASIS_2022",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Colecistectomía laparoscópica como tratamiento definitivo de elección en colelitiasis con cólico biliar típico; AINEs como analgesia aguda preferente."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ibuprofeno VO (o AINE IV equivalente en urgencias)",
+              "inn_en": "ibuprofen",
+              "drug_class": "Antiinflamatorio no esteroideo (AINE)",
+              "rxcui": "5640",
+              "atc": [
+                "M01AE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "400–600 mg VO dosis inicial (o diclofenaco/ketorolaco IV si intolerancia oral)",
+                "maintenance_dose": "400 mg VO cada 8 horas por 1–3 días PRN (máximo 1200–1800 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Ciclo breve solo durante el episodio agudo"
+                },
+                "adjustments": {
+                  "renal": "Evitar si TFG <30–45 mL/min o AKI.",
+                  "hepatic": "Evitar en cirrosis descompensada.",
+                  "elderly_frail": "Usar la menor dosis y duración; evitar en frágiles o antecedentes ulcerosos.",
+                  "pregnancy_lactation": "Evitar especialmente a partir de las 20 semanas de gestación."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Resolución del dolor en 2–4 h",
+                  "Creatinina/TFG y riesgo hemorrágico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ibuprofen",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "biliary_colic_acute_analgesia",
+                  "indication_criticality": 65,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1 (NSAID, NEPHROTOXIC, BLEED_GI): alerta ante anticoagulantes (apixabán) y ERC."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "biliary_2L_acetaminophen_ondansetron_nsaid_contra",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea (si AINE contraindicado: anticoagulación, ERC, úlcera o embarazo): Paracetamol VO/IV + Ondansetrón PRN",
+          "selection_criteria": "Alternativa segura cuando AINEs están contraindicados; reservar rescate con fentanilo IV titulado únicamente para dolor severo refractario en guardia monitorizada tras descartar complicación.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SHENOY_CHOLELITHIASIS_2022",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Low",
+              "section_or_note": "Analgesia no AINE y control antiemético en pacientes con contraindicación a AINEs."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol (Acetaminofeno) VO",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1000 mg VO dosis inicial",
+                "maintenance_dose": "500–1000 mg VO cada 6–8 horas (máximo 3000 mg/día; <=2000 mg/d si hepatopatía)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Ciclo breve sintomático"
+                },
+                "adjustments": {
+                  "renal": "Seguro en ERC.",
+                  "hepatic": "Máximo 2000 mg/día en cirrosis o alcoholismo crónico.",
+                  "elderly_frail": "Primera elección segura en adultos mayores y anticoagulados.",
+                  "pregnancy_lactation": "Analgésico de elección en el embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Dosis diaria acumulada",
+                  "Persistencia de dolor >6 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "biliary_colic_non_nsaid_analgesia",
+                  "indication_criticality": 60,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón IV/VO (si náuseas/vómitos)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "4 mg VO cada 8 horas PRN (máximo 12 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "Solo durante episodio emético"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máximo 8 mg/día en Child-Pugh C.",
+                  "elderly_frail": "Vigilar QTc si fármacos concomitantes.",
+                  "pregnancy_lactation": "Usar con cautela solo si vómitos refractarios."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc basal si polifarmacia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "biliary_colic_emesis_control",
+                  "indication_criticality": 40,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "biliary_3L_udca_non_surgical",
+          "line_kind": "alternative_special_pop",
+          "line_rank": 3,
+          "line_label": "Alternativa No Quirúrgica Selectiva (riesgo quirúrgico prohibitivo, cálculos colesterol <5–10 mm): Ácido Ursodesoxicólico VO",
+          "selection_criteria": "Solo para pacientes no candidatos a cirugía con cálculos pequeños no calcificados y vesícula funcionante (alta tasa de recurrencia tras suspender).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SHENOY_CHOLELITHIASIS_2022",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Low",
+              "section_or_note": "Disolución farmacológica reservada exclusivamente a candidatos no operables o prevención durante pérdida rápida de peso post-bariátrica."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ácido ursodesoxicólico VO",
+              "inn_en": "ursodiol",
+              "drug_class": "Ácido biliar hidrofílico",
+              "rxcui": "11006",
+              "atc": [
+                "A05AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "8–10 mg/kg/día VO dividido en 2 tomas (600–900 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "6–12 meses con control ecográfico"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Seguro en hepatopatía colestásica.",
+                  "elderly_frail": "Bien tolerado.",
+                  "pregnancy_lactation": "Perfil favorable en embarazo (colestasis intrahepática)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Ecografía cada 6 meses"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "non_surgical_cholesterol_gallstone_dissolution",
+                  "indication_criticality": 45,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BILIARY_NSAID_ANTICOAG_BLEED_AKI",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AE"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT"
+      ],
+      "message": "Evitar AINEs (ibuprofeno/ketorolaco) en cólico biliar si el paciente recibe anticoagulantes (apixabán, warfarina, dabigatrán) por alto riesgo de sangrado mayor y AKI; rotar a paracetamol.",
+      "guideline_ref": "SHENOY_CHOLELITHIASIS_2022",
+      "requires_proposed_drug_ids": [
+        "ibuprofen"
+      ]
+    },
+    {
+      "id": "DXGR_BILIARY_ESTROGEN_LITHO_RISK",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "G03AA",
+        "G03C"
+      ],
+      "trigger_rx_tags": [
+        "ESTROGEN_PROTHROMBOTIC"
+      ],
+      "message": "Los estrógenos orales incrementan la saturación biliar de colesterol y precipitan recurrencias litiásicas; revisar terapia hormonal o anticonceptiva.",
+      "guideline_ref": "SHENOY_CHOLELITHIASIS_2022"
+    },
+    {
+      "id": "DXGR_BILIARY_OPIOID_MASKING_COMPLICATION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID"
+      ],
+      "message": "La necesidad de opioides repetidos o dolor persistente >6 horas en supuesto cólico biliar obliga a descartar colecistitis aguda, coledocolitiasis o pancreatitis biliar antes de externar.",
+      "guideline_ref": "TG18_CHOLECYSTITIS_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "SHENOY_CHOLELITHIASIS_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "TG18_CHOLECYSTITIS_2018"
+    },
+    {
+      "type": "PMID",
+      "id": "36510302",
+      "note": "Shenoy R et al. Syst Rev 2022 (Symptomatic Cholelithiasis)"
+    },
+    {
+      "type": "PMID",
+      "id": "32471330",
+      "note": "Biesterveld BE et al. Surg Infect 2021"
+    },
+    {
+      "type": "ICD11",
+      "id": "DC11.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "7737d74393604a73",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_gastro_cirugia",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

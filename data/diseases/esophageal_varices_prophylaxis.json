@@ -1,0 +1,785 @@
+{
+  "id": "esophageal_varices_prophylaxis",
+  "name_es": "Várices Esofagogástricas (Profilaxis Primaria/Secundaria)",
+  "name_en": "Esophagogastric Varices (Primary and Secondary Prophylaxis)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "DA26.0",
+      "title_es": "Várices esofágicas",
+      "title_en": "Oesophageal varices",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo"
+    },
+    "cross_maps": {
+      "icd10": [
+        "I85.00",
+        "I85.10",
+        "I86.4"
+      ],
+      "snomed_ct": [
+        "28670008",
+        "95432009"
+      ],
+      "mondo": [
+        "MONDO:0001592"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D004932"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Várices esofágicas sin hemorragia",
+      "Profilaxis primaria variceal",
+      "Profilaxis secundaria de hemorragia variceal",
+      "Hipertensión portal clínicamente significativa (CSPH)"
+    ],
+    "synonyms_en": [
+      "Esophageal varices prophylaxis",
+      "Gastroesophageal varices",
+      "Clinically significant portal hypertension"
+    ],
+    "specialties": [
+      "Hepatología",
+      "Gastroenterología",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Hepatobiliar-Portal",
+      "Digestivo-Esofagogástrico"
+    ],
+    "etiology_category": "vascular",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Colaterales venosas portosistémicas dilatadas en la submucosa del esófago distal y/o estómago proximal secundarias a hipertensión portal clínicamente significativa (HVPG >=10 mmHg; riesgo de ruptura con HVPG >=12 mmHg). El estándar de oro diagnóstico es la videoendoscopía digestiva alta (VEDA), complementada por la regla no invasiva Baveno VII (elastografía hepática LSM >=25 kPa confirma CSPH y permite iniciar carvedilol profiláctico sin VEDA previa en cirrosis compensada). La profilaxis primaria reduce hemorragia y descompensación mediante carvedilol (o propranolol/ligadura en intolerantes), mientras que la profilaxis secundaria exige combinación obligatoria de NSBB + ligadura endoscópica (EVL).",
+    "fisiopatologia_esencial": "Incremento de la resistencia vascular intrahepática (fibrosis cirrótica + disfunción endotelial sinusoidal) sumado a vasodilatación arteriolar esplácnica hiperdinámica mediada por óxido nítrico -> apertura de colaterales coronarias gástricas hacia plexo esofágico distal con aumento de tensión parietal (ley de Laplace) y riesgo de ruptura.",
+    "epidemiologia_clave": "Presentes en ~30–40% de pacientes con cirrosis compensada y hasta 60–85% en cirrosis descompensada. El primer episodio de sangrado variceal ocurre en ~10–15%/año en várices grandes con signos rojos y conlleva mortalidad a 6 semanas del 15–20%; sin profilaxis secundaria, el resangrado alcanza 60% al año.",
+    "factores_de_riesgo": [
+      "Cirrosis hepática avanzada (Child-Pugh B/C) o hipertensión portal no cirrótica",
+      "Elastografía hepática (LSM) >=20–25 kPa y trombocitopenia (<150.000/µL)",
+      "Consumo activo de alcohol, hepatopatía viral no tratada o trombosis de la vena porta",
+      "Signos endoscópicos de alto riesgo (várices grandes >=5 mm y signos de color rojo / red wale marks)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "Consenso Baveno VII 2022: carvedilol (6.25 mg/día -> 12.5 mg/día) es el betabloqueante no selectivo de elección en cirrosis compensada con CSPH porque bloquea receptores beta-1/2 y alfa-1 intrahepáticos, logrando mayor caída del HVPG que propranolol.",
+      "Regla de oro de profilaxis secundaria (ESGE 2022 / Baveno VII): tras sobrevivir a un sangrado variceal, combinar SIEMPRE betabloqueante no selectivo + sesiones seriadas de ligadura endoscópica (EVL) cada 2–4 semanas hasta erradicación.",
+      "Ventana terapéutica de los NSBB en cirrosis descompensada: reducir dosis o suspender transitoriamente carvedilol/propranolol si PAS <90 mmHg, hiponatremia severa (Na+ <130 mEq/L) o injuria renal aguda (AKI).",
+      "Tras una sesión de ligadura endoscópica (EVL), un ciclo corto de 10–14 días de omeprazol reduce el tamaño de las úlceras post-ligadura y el riesgo de sangrado tardío, evitando perpetuar IBP innecesariamente en cirrosis."
+    ],
+    "trampas_diagnosticas": [
+      "Indicar betabloqueantes cardioselectivos (bisoprolol, atenolol, metoprolol) para profilaxis variceal: NO reducen eficazmente la presión portal porque no bloquean los receptores beta-2 esplácnicos.",
+      "Realizar VEDA de cribado innecesaria en cirrosis compensada con LSM <20 kPa y plaquetas >150.000/µL (criterio Baveno VII con <5% probabilidad de várices que requieran tratamiento).",
+      "Administrar AINEs o antiagregación/anticoagulación sin evaluar várices de alto riesgo previas: precipitan hemorragia digestiva masiva y síndrome hepatorrenal."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "upper_gi_bleeding",
+        "icd11_code": "ME24.90",
+        "name_es": "Hemorragia Digestiva Alta Variceal Aguda (Emergencia)",
+        "distinguishing_clue": "Hematemesis activa, melena o inestabilidad hemodinámica: desplaza la profilaxis ambulatoria por vasoactivos IV (terlipresina/octreótido) + ceftriaxona + VEDA <12 h."
+      },
+      {
+        "disease_id": "chronic_liver_cirrhosis_screening",
+        "icd11_code": "DB93.1",
+        "name_es": "Cirrosis Compensada sin CSPH (solo Tamizaje Periódico)",
+        "distinguishing_clue": "LSM <20 kPa y plaquetas >150.000/µL sin várices en VEDA: vigilancia anual de elastografía/plaquetas y ecografía semestral de CHC sin NSBB aún."
+      },
+      {
+        "disease_id": "decompensated_cirrhosis_ascites",
+        "icd11_code": "DB93.1",
+        "name_es": "Gastropatía de la Hipertensión Portal / Ectasia Vascular Antral (GAVE)",
+        "distinguishing_clue": "Patrón mucoso en mosaico o 'estómago en sandía' en VEDA que causa anemia ferropénica crónica más que hemorragia masiva en chorro."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "evp_cirrhosis_portal_htn_stigmata",
+      "name": "Cirrosis hepática confirmada con estigmas de hipertensión portal (esplenomegalia, circulación colateral abdominal o telangiectasias)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 3.5,
+        "high": 6.8
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "independence_group": "evp_portal_stigmata",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La esplenomegalia con trombocitopenia (<150.000/µL) es el marcador clínico más temprano de hipertensión portal significativa."
+    },
+    {
+      "id": "evp_prior_variceal_bleed_history",
+      "name": "Antecedente documentado de hemorragia digestiva alta variceal previa (indicación obligatoria de profilaxis secundaria combinada)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 6.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "evp_prior_bleed",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Sin profilaxis secundaria (NSBB + EVL), el riesgo de resangrado al año alcanza ~60%.",
+      "coarse_parent_ids": [
+        "concept_gi_bleeding_hematemesis_melena"
+      ],
+      "narrative_phrases_es": [
+        "antecedente de sangrado variceal en profilaxis secundaria",
+        "varices esofagicas en cirrosis con hipertension portal"
+      ]
+    },
+    {
+      "id": "evp_ascites_or_decompensation",
+      "name": "Ascitis clínica o descompensación hepática Child-Pugh B/C (prevalencia de várices de alto riesgo 60–85%)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.6
+      },
+      "lr_neg": {
+        "low": 0.4,
+        "high": 0.65
+      },
+      "independence_group": "evp_decompensation",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Exige vigilancia estrecha de la presión arterial sistólica (>=90 mmHg) y función renal al titular betabloqueantes no selectivos."
+    },
+    {
+      "id": "evp_active_hematemesis_melena_red_flag",
+      "name": "Hematemesis activa, melena reciente o hipotensión ortostática (bandera roja de hemorragia variceal aguda)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 3.2,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "evp_active_bleed_rf",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Suspende el protocolo ambulatorio y activa de inmediato reanimación restrictiva, vasoactivo IV, antibiótico profiláctico y VEDA <12 h.",
+      "coarse_parent_ids": [
+        "concept_gi_bleeding_hematemesis_melena",
+        "concept_hypotension"
+      ]
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "La confirmación de várices de alto riesgo por VEDA o CSPH por criterios Baveno VII (LSM >=25 kPa) define el inicio de profilaxis con carvedilol/NSBB y/o EVL; si hay sangrado activo pasa a protocolo emergente."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.15,
+      "high": 0.35
+    },
+    "ward": {
+      "low": 0.2,
+      "high": 0.4
+    },
+    "emergency": {
+      "low": 0.06,
+      "high": 0.15
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 55.0,
+      "ward": 62.0,
+      "emergency": 68.0
+    },
+    "fn_catastrophic_k": 66.0,
+    "fp_catastrophic_k": 26.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.008,
+      "ward": 0.04,
+      "emergency": 0.12
+    },
+    "acute_instability_delay_rate_per_hour": 0.5,
+    "acute_instability_red_flag_ids": [
+      "evp_active_hematemesis_melena_red_flag"
+    ],
+    "l_anchor_full_clu": 10.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.2
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "evp_stat_acute_variceal_protocol",
+      "name": "Activar protocolo de hemorragia variceal aguda (vasoactivo IV + ceftriaxona + transfusión umbral Hb 7 g/dL + VEDA <12 h)",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "evp_active_hematemesis_melena_red_flag"
+      ],
+      "reason_es": "Guía ESGE 2022 y Baveno VII: la hemorragia variceal activa exige inicio inmediato de terlipresina/octreótido IV, antibiótico profiláctico y hemostasia endoscópica dentro de las 12 horas.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "evp_upper_endoscopy_varices_grading",
+      "name": "Videoendoscopía digestiva alta (VEDA) con clasificación de tamaño variceal y signos de color rojo",
+      "category": "endoscopy",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Estándar de oro para confirmar presencia, calibre (pequeñas <5 mm vs grandes >=5 mm), signos rojos (red wale marks) y várices gástricas GOV/IGV.",
+      "expected_findings": "Várices esofágicas grandes (>=5 mm) o pequeñas con signos rojos/Child-Pugh C indican profilaxis obligatoria.",
+      "lr_pos": {
+        "low": 18.0,
+        "high": 60.0
+      },
+      "lr_neg": {
+        "low": 0.01,
+        "high": 0.05
+      },
+      "result_mode": "ordinal_strata",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 24.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.45,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "evp_veda_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ESGE_VARICEAL_HEMORRHAGE_2022",
+        "BAVENO_VII_2022"
+      ],
+      "source_ref": "ESGE_VARICEAL_HEMORRHAGE_2022",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "no_varices",
+          "label": "Sin várices esofagogástricas en VEDA",
+          "sslr": {
+            "low": 0.01,
+            "high": 0.05
+          },
+          "p_given_disease": 0.02,
+          "p_given_no_disease": 0.88
+        },
+        {
+          "stratum_id": "small_low_risk_varices",
+          "label": "Várices pequeñas (<5 mm) sin signos rojos",
+          "sslr": {
+            "low": 1.8,
+            "high": 4.5
+          },
+          "p_given_disease": 0.28,
+          "p_given_no_disease": 0.1
+        },
+        {
+          "stratum_id": "high_risk_large_or_red_signs",
+          "label": "Várices grandes (>=5 mm) o signos rojos de alto riesgo",
+          "sslr": {
+            "low": 18.0,
+            "high": 60.0
+          },
+          "p_given_disease": 0.7,
+          "p_given_no_disease": 0.02
+        }
+      ],
+      "default_positive_stratum": "high_risk_large_or_red_signs",
+      "default_negative_stratum": "no_varices"
+    },
+    {
+      "id": "evp_baveno_vii_lsm_platelets",
+      "name": "Elastografía hepática transitoria (LSM kPa) + recuento plaquetario (Regla Baveno VII)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Estratificar no invasivamente el riesgo de várices que requieren tratamiento (LSM <20 kPa + plaquetas >150k excluye) y confirmar CSPH (LSM >=25 kPa).",
+      "expected_findings": "LSM >=25 kPa (o LSM >=20 kPa + plaquetas <150.000/µL) confirma CSPH e indica profilaxis con carvedilol.",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "result_mode": "ordinal_strata",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 12.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "evp_baveno_elastography",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BAVENO_VII_2022"
+      ],
+      "source_ref": "BAVENO_VII_2022",
+      "strata": [
+        {
+          "stratum_id": "baveno_rule_out_low_risk",
+          "label": "Bajo riesgo Baveno VII (LSM <20 kPa y plaquetas >150.000/µL)",
+          "sslr": {
+            "low": 0.03,
+            "high": 0.12
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.68
+        },
+        {
+          "stratum_id": "baveno_gray_zone",
+          "label": "Zona gris (LSM 20–24.9 kPa o plaquetas 100–150.000/µL)",
+          "sslr": {
+            "low": 0.85,
+            "high": 1.6
+          },
+          "p_given_disease": 0.28,
+          "p_given_no_disease": 0.24
+        },
+        {
+          "stratum_id": "baveno_csph_high_risk",
+          "label": "CSPH confirmado (LSM >=25 kPa o LSM >=20 kPa + plaquetas <150k)",
+          "sslr": {
+            "low": 5.5,
+            "high": 14.0
+          },
+          "p_given_disease": 0.68,
+          "p_given_no_disease": 0.08
+        }
+      ],
+      "default_positive_stratum": "baveno_csph_high_risk",
+      "default_negative_stratum": "baveno_rule_out_low_risk",
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "evp_baseline_hemodynamics_renal_liver",
+      "name": "Control basal de FC, PA sistólica, creatinina/TFG, Na+, K+ y albúmina previo a titulación de NSBB",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Verificar ventana hemodinámica segura (PAS >=90 mmHg, Na+ >=130 mEq/L, sin AKI ni bradicardia <55 lpm) antes de iniciar o escalar carvedilol/propranolol.",
+      "expected_findings": "Estabilidad hemodinámica y electrolítica habilita inicio y titulación ambulatoria de NSBB.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "independence_group": "evp_rx_safety_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BAVENO_VII_2022"
+      ],
+      "source_ref": "BAVENO_VII_2022",
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm",
+        "sodium_meq_l",
+        "potassium_meq_l",
+        "gfr_ml_min",
+        "albumin_g_dl"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Dilatación progresiva del calibre variceal (~7–8%/año), ruptura con hemorragia digestiva alta masiva, encefalopatía hepática, infección bacteriana/PBE y mortalidad elevada a 6 semanas.",
+    "expected_course_treated": "Con carvedilol o propranolol + EVL (en profilaxis secundaria) y tratamiento etiológico de la cirrosis, el riesgo de primer sangrado y descompensación cae ~40–50% y mejora la sobrevida global.",
+    "response_milestones": [
+      {
+        "timeframe": "2–4 semanas de inicio de NSBB",
+        "expected_markers": "Tolerancia hemodinámica con PAS >=90 mmHg, ausencia de mareos/AKI/hiponatremia y alcance de dosis objetivo (carvedilol 12.5 mg/día o FC 55–60 lpm con propranolol).",
+        "action_if_no_response": "Si intolerancia hemodinámica o broncoespasmo grave, rotar a profilaxis endoscópica con ligadura con bandas (EVL) en várices grandes."
+      },
+      {
+        "timeframe": "Cada 2–4 semanas (EVL) -> vigilancia cada 3–6 meses",
+        "expected_markers": "Erradicación endoscópica de cordones variceales en profilaxis secundaria sin episodios de resangrado.",
+        "action_if_no_response": "Ante resangrado refractario a NSBB + EVL, evaluar derivación portosistémica intrahepática transyugular (TIPS)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "CSPH compensada sin várices grandes (carvedilol profiláctico para prevenir descompensación)",
+      "Profilaxis primaria de várices grandes o signos rojos (carvedilol preferido o EVL si contraindicación a NSBB)",
+      "Profilaxis secundaria post-hemorragia variceal (combinación obligatoria NSBB + EVL seriada)"
+    ],
+    "complications": [
+      {
+        "name": "Hemorragia digestiva alta variceal aguda",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hematemesis roja rutilante, melena y descompensación hemodinámica rápida."
+      },
+      {
+        "name": "Hipotensión, bradicardia sintomática o precipitación de AKI en ascitis refractaria por exceso de NSBB",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "PAS <90 mmHg, Na+ <130 mEq/L o ascenso de creatinina >=0.3 mg/dL durante titulación."
+      }
+    ],
+    "prognosis": "Significativamente mejorado cuando se combina supresión etiológica (abstinencia alcohólica, curación VHC/control VHB) con profilaxis protocolizada Baveno VII.",
+    "escalation_or_hospitalization_criteria": [
+      "Cualquier episodio de hematemesis, melena o síncope -> ingreso inmediato a urgencias/UCI con protocolo de hemorragia variceal aguda",
+      "Resangrado a pesar de profilaxis secundaria adecuada (NSBB + EVL) -> evaluación urgente de TIPS en centro hepatológico"
+    ],
+    "follow_up_and_monitoring": "Control de PA, FC, creatinina y Na+ a las 2 semanas de iniciar/titular NSBB y luego cada 3 meses; en profilaxis secundaria, VEDA cada 2–4 semanas hasta erradicación y luego control a 3–6 meses y anual."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "evp_primary_secondary_prophylaxis",
+      "scenario_label": "Profilaxis Primaria y Secundaria de Várices Esofagogástricas (Baveno VII / ESGE 2022)",
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "patient_population": "Adultos con cirrosis e hipertensión portal clínicamente significativa o várices esofagogástricas",
+      "default_horizon_days": 180,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "evp_1L_carvedilol_baveno",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (Baveno VII): Carvedilol VO (NSBB + Alfa-1 Bloqueante Preferido para Profilaxis Primaria y CSPH)",
+          "selection_criteria": "Betabloqueante de primera elección en cirrosis compensada con CSPH o várices de alto riesgo (superior a propranolol en reducción de HVPG y prevención de descompensación); en profilaxis secundaria combinar con EVL.",
+          "non_pharmacological_measures": [
+            "Abstinencia absoluta de alcohol y tratamiento etiológico antiviral/metabólico de la cirrosis",
+            "En profilaxis secundaria, asociar ligadura endoscópica con bandas (EVL) cada 2–4 semanas hasta erradicación",
+            "Educación sobre signos de alarma de sangrado (melena/hematemesis) y suspensión temporal si PAS <90 mmHg o AKI"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BAVENO_VII_2022",
+              "recommendation_class": "Strong Recommendation (A1)",
+              "evidence_level": "Grade A",
+              "section_or_note": "Carvedilol es el betabloqueante no selectivo preferido en cirrosis compensada con CSPH por mayor eficacia en reducción del HVPG y prevención de descompensación."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Carvedilol",
+              "inn_en": "carvedilol",
+              "drug_class": "Betabloqueante no selectivo con bloqueo alfa-1 adrenérgico",
+              "rxcui": "20352",
+              "atc": [
+                "C07AG02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Iniciar 6.25 mg VO cada 24 h (3.125 mg c/12h si PA limítrofe); titular a 12.5 mg/día tras 3–7 días si PAS >=90 mmHg y FC >=55 lpm",
+                "route": "oral",
+                "frequency_label": "Cada 12–24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "Tratamiento crónico indefinido mientras persista CSPH y tolerancia hemodinámica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal directo; suspender temporalmente en AKI/síndrome hepatorrenal.",
+                  "hepatic": "Dosis objetivo máxima 12.5 mg/día en cirrosis (menor aclaramiento de primer paso; evitar >=25 mg/día en ascitis).",
+                  "elderly_frail": "Titular lentamente vigilando ortostatismo y bradicardia.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio; monitorizar crecimiento fetal y bradicardia neonatal."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "PA sistólica (>=90 mmHg)",
+                  "FC (>=55 lpm)",
+                  "Creatinina y Na+ sérico (>=130 mEq/L)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 12.5,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "esophageal_varices_primary_secondary_prophylaxis",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.025
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (C07A -> BETA_BLOCKER, BRADYCARDIC_AV_BLOCK): vigilar bradicardia con amiodarona/verapamilo/diltiazem y ventana hemodinámica en cirrosis."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "evp_2L_propranolol_evl_omeprazole",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Post-EVL: Propranolol VO + Ligadura Endoscópica (EVL) + Omeprazol Corto Post-Ligadura (10–14 días)",
+          "selection_criteria": "Alternativa a carvedilol cuando la presión arterial sistólica es limítrofe (menor efecto hipotensor alfa-1) o en combinación con sesiones de EVL (profilaxis secundaria o úlcera post-ligadura).",
+          "non_pharmacological_measures": [
+            "Sesiones seriadas de ligadura endoscópica con bandas (EVL) cada 2–4 semanas hasta obliteración variceal",
+            "Suspender omeprazol al completar 10–14 días post-EVL si no existe otra indicación estricta (evitar riesgo de PBE/encefalopatía por IBP crónico en cirrosis)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ESGE_VARICEAL_HEMORRHAGE_2022",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "High Quality",
+              "section_or_note": "Combinación NSBB + EVL en profilaxis secundaria y curso breve de IBP post-EVL para reducir el tamaño de úlceras post-ligadura."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Propranolol",
+              "inn_en": "propranolol",
+              "drug_class": "Betabloqueante no selectivo (beta-1/beta-2)",
+              "rxcui": "8787",
+              "atc": [
+                "C07AA05"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "Iniciar 20 mg VO cada 12 horas; titular cada 3–5 días hasta FC en reposo 55–60 lpm (máximo 160 mg/día en cirrosis con ascitis)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 365,
+                  "label": "Terapia crónica indefinida mientras se mantenga tolerancia"
+                },
+                "adjustments": {
+                  "renal": "Suspender transitoriamente si AKI o PAS <90 mmHg.",
+                  "hepatic": "Iniciar dosis bajas por biodisponibilidad aumentada en cirrosis; no exceder 80–160 mg/día si ascitis.",
+                  "elderly_frail": "Vigilar fatiga, bradicardia y caídas.",
+                  "pregnancy_lactation": "Usar si indicación imperiosa con vigilancia fetal."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Frecuencia cardíaca objetivo 55–60 lpm",
+                  "PA sistólica >=90 mmHg",
+                  "Exacerbación de asma/EPOC"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 80.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "esophageal_varices_nsbb_prophylaxis",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.025
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (C07AA -> NONSELECTIVE_BETA_BLOCKER, BRONCHOSPASM_RISK, BRADYCARDIC_AV_BLOCK)."
+              }
+            },
+            {
+              "drug_name_es": "Omeprazol (curso breve post-ligadura EVL)",
+              "inn_en": "omeprazole",
+              "drug_class": "Inhibidor de la bomba de protones (protección de úlcera post-EVL)",
+              "rxcui": "7646",
+              "atc": [
+                "A02BC01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg VO cada 24 horas SOLO durante 10–14 días tras cada sesión de ligadura endoscópica (EVL)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 10,
+                  "max_days": 14,
+                  "label": "10 a 14 días estrictos post-EVL (no cronificar sin indicación)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "No superar 20–40 mg/día; evitar uso crónico innecesario en cirrosis por mayor riesgo de PBE.",
+                  "elderly_frail": "Limitar estrictamente al período post-EVL.",
+                  "pregnancy_lactation": "Seguro en ciclo breve."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Fecha de suspensión a los 14 días post-EVL",
+                  "Signos de sangrado diferido post-ligadura"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "omeprazole",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "post_evl_ulcer_healing_short_course",
+                  "indication_criticality": 55,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: curso acotado post-ligadura; recordar desprescripción para reducir riesgo infeccioso en cirrosis."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_EVP_NSAIDS_VARICEAL_BLEED_HRS",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "AINEs contraindicados en pacientes con várices esofagogástricas e hipertensión portal: precipitan hemorragia digestiva alta, ascitis refractaria y síndrome hepatorrenal.",
+      "guideline_ref": "BAVENO_VII_2022"
+    },
+    {
+      "id": "DXGR_EVP_DOAC_HIGH_RISK_VARICES",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT",
+        "DOAC"
+      ],
+      "message": "Anticoagulantes (apixabán/DOAC/warfarina) en várices de alto riesgo no tratadas o Child-Pugh C: completar profilaxis/ligadura antes de anticoagular (si indicación trombótica) y evitar DOAC en Child-Pugh C.",
+      "guideline_ref": "BAVENO_VII_2022"
+    },
+    {
+      "id": "DXGR_EVP_AMIODARONE_BRADYCARDIA",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "C08DA",
+        "C08DB"
+      ],
+      "trigger_rx_tags": [
+        "BRADYCARDIC_AV_BLOCK"
+      ],
+      "message": "Asociación de carvedilol/propranolol con amiodarona o calcioantagonistas no dihidropiridínicos: riesgo de bradicardia sintomática y bloqueo AV; controlar FC y ECG basal.",
+      "guideline_ref": "BAVENO_VII_2022"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BAVENO_VII_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESGE_VARICEAL_HEMORRHAGE_2022"
+    },
+    {
+      "type": "PMID",
+      "id": "36174643",
+      "note": "Gralnek et al. Endoscopy 2022 (ESGE Variceal Hemorrhage Guideline)"
+    },
+    {
+      "type": "PMID",
+      "id": "40178492",
+      "note": "Brown et al. Hepatol Commun 2025 (Portal hypertension & varices perspectives)"
+    },
+    {
+      "type": "PMID",
+      "id": "32620275",
+      "note": "Jakab & Garcia-Tsao. Clin Liver Dis 2020 (Esophageal/gastric varices)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DA26.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "606ed89f51f1903e",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_gastro_cirugia",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

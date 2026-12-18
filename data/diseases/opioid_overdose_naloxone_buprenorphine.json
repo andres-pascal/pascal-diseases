@@ -1,0 +1,959 @@
+{
+  "id": "opioid_overdose_naloxone_buprenorphine",
+  "name_es": "Inicio de Buprenorfina en Urgencias (Trastorno por Opioides)",
+  "name_en": "Emergency Department Buprenorphine Initiation & Post-Naloxone Bridge (OUD)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "6C43.2",
+      "title_es": "Dependencia de opioides (protocolo de inicio de buprenorfina en urgencias y puente post-naloxona)",
+      "title_en": "Opioid dependence (ED-initiated buprenorphine and post-naloxone bridge protocol)",
+      "chapter_code": "06",
+      "chapter_name_es": "Trastornos mentales, del comportamiento y del neurodesarrollo",
+      "foundation_uri": "http://id.who.int/icd/entity/1566039538"
+    },
+    "cross_maps": {
+      "icd10": [
+        "F11.20",
+        "F11.23",
+        "T40.411A"
+      ],
+      "snomed_ct": [
+        "75544000",
+        "87132004"
+      ],
+      "mondo": [
+        "MONDO:0005165"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D009293"
+      ],
+      "dsm5_tr": [
+        "304.00"
+      ]
+    },
+    "synonyms_es": [
+      "Inicio de buprenorfina en urgencias",
+      "Puente MOUD post-naloxona",
+      "Inducción de buprenorfina-naloxona en guardia",
+      "Protocolo ED-Buprenorfina"
+    ],
+    "synonyms_en": [
+      "ED-initiated buprenorphine",
+      "Post-naloxone buprenorphine bridge",
+      "Emergency department MOUD initiation"
+    ],
+    "specialties": [
+      "Emergentología",
+      "Psiquiatría",
+      "Medicina de Adicciones",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Sistema Nervioso Central",
+      "Salud Mental",
+      "Toxicología"
+    ],
+    "etiology_category": "toxic_drug",
+    "temporal_pattern": "acute_on_chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Protocolo asistencial agudo de **inicio de Buprenorfina-Naloxona directamente en el Servicio de Urgencias o internación hospitalaria** tras la reversión con naloxona de una sobredosis opioide o ante consulta por abstinencia aguda de opioides (ASAM 2020; Herscher 2020; Kampman 2015; Duggirala 2022; BAP 2026). El período inmediato post-sobredosis conlleva un riesgo extremo de muerte recurrente (>5% mortalidad al año si se da el alta sin MOUD); iniciar Buprenorfina en urgencias duplica la retención en tratamiento a 30 días y reduce la mortalidad global en >50%. **ALGORITMO DE INDUCCIÓN SEGURA**: 1) Confirmar TUO DSM-5-TR y evaluar el último opioide consumido (heroína/oxicodona vs **fentanilo lipofílico** o **metadona**); 2) Cuantificar objetivamente la abstinencia con **escala COWS** -> iniciar **Buprenorfina-Naloxona SL 4–8 mg** únicamente con **COWS >=8** (o **>=12–13** tras fentanilo ilícito/metadona; o de forma inmediata tras abstinencia clara inducida por naloxona), titulando hasta **16 mg/día** en urgencias; 3) Si **COWS <8**, NO precipitar abstinencia con dosis estándar: ofrecer soporte sintomático (**Ondansetrón**, clonidina) hasta alcanzar COWS >=8–12 o protocolo de **microinducción de dosis bajas (Bernese)**; 4) **PAQUETE OBLIGATORIO AL ALTA**: prescripción puente de 3–7 días de buprenorfina, entrega en mano de **kit de Naloxona de rescate** y enlace cálido ambulatorio <=72 h.",
+    "fisiopatologia_esencial": "La buprenorfina es un agonista parcial de receptores opioides mu de altísima afinidad y lenta disociación que suprime el craving y la hiperactividad noradrenérgica del locus coeruleus con efecto techo sobre la depresión respiratoria. Sin embargo, si se administra cuando un agonista pleno (fentanilo/heroína/metadona) todavía ocupa los receptores (COWS <8), lo desplaza abruptamente precipitando una abstinencia aguda severa.",
+    "epidemiologia_clave": "Un episodio de sobredosis no fatal atendido en urgencias es el predictor más potente de muerte por sobredosis en los meses siguientes. La inducción de buprenorfina en urgencias es una intervención P1 de máximo impacto sanitario en urgencias y hospitales generales.",
+    "factores_de_riesgo": [
+      "Sobredosis opioide reciente revertida con naloxona (ventana de máximo riesgo fatal en los primeros 30 días)",
+      "Exposición a fentanilo ilícito de alta potencia y cinética lipofílica prolongada",
+      "Uso concomitante de benzodiacepinas, alcohol o xilacina, o pérdida reciente de tolerancia (alta hospitalaria/carcelaria)",
+      "Adultos mayores con polifarmacia, insuficiencia renal o benzodiacepinas concomitantes (Duggirala 2022)"
+    ],
+    "contextos_atencion": [
+      "emergency",
+      "ward",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "NO EXIGIR PRUEBAS DE LABORATORIO NI CONSULTA PSIQUIÁTRICA PREVIA PARA DAR LA 1.ª DOSIS DE BUPRENORFINA EN URGENCIAS: basta el diagnóstico clínico de TUO y un COWS >=8–12 objetivo (Herscher 2020; ASAM 2020).",
+      "ERA DEL FENTANILO: por su alta lipofilicidad y acumulación tisular, el fentanilo puede prolongar la ventana de riesgo de abstinencia precipitada -> esperar COWS >=12–13 o utilizar inducción a dosis bajas (Bernese); si ocurre abstinencia precipitada, tratar con dosis adicionales de buprenorfina (macrodosis) + ondansetrón/clonidina, NO abandonar MOUD!",
+      "BENZODIACEPINAS CONCOMITANTES (FDA / ASAM): la coexistencia de benzodiacepinas aumenta el riesgo de sedación pero NUNCA justifica negar buprenorfina (el riesgo de morir sin MOUD es muy superior!); entregar siempre Naloxona y monitorizar.",
+      "ADULTOS MAYORES (Duggirala 2022): la buprenorfina es la opción MOUD más segura por su efecto techo respiratorio y mínimo impacto sobre el QTc en comparación con metadona."
+    ],
+    "trampas_diagnosticas": [
+      "Dar el alta tras revertir una sobredosis con naloxona sin ofrecer buprenorfina ni entregar kit de naloxona domiciliaria.",
+      "Administrar buprenorfina estándar 8 mg SL a un paciente somnoliento o con COWS <8 que usó fentanilo/metadona recientemente -> abstinencia precipitada severa que destruye la confianza terapéutica.",
+      "Prescribir rifampicina o fenitoína (inductores fuertes CYP3A4) sin advertir caída brusca de niveles de buprenorfina/metadona y riesgo de recaída."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "opioid_overdose_acute",
+        "icd11_code": "NE61",
+        "name_es": "Sobredosis Aguda de Opioides Activa (Reversión Inicial con Naloxona)",
+        "distinguishing_clue": "Miosis puntiforme, FR <12 rpm, hipoxemia y estupor/coma: prioridad absoluta es ventilación y Naloxona IV/IM/IN titulada antes de evaluar transición a buprenorfina."
+      },
+      {
+        "disease_id": "alcohol_withdrawal_delirium_tremens",
+        "icd11_code": "6C40.4",
+        "name_es": "Abstinencia Alcohólica / Benzodiacepínica Concomitante",
+        "distinguishing_clue": "La abstinencia opioide rara vez causa delirium o convulsiones; si aparecen temblor severo, alucinaciones o convulsiones, sospechar abstinencia simultánea de alcohol/benzodiacepinas."
+      },
+      {
+        "disease_id": "opioid_use_disorder_withdrawal",
+        "icd11_code": "6C43.4",
+        "name_es": "Trastorno por Consumo de Opioides Ambulatorio / Mantenimiento Crónico",
+        "distinguishing_clue": "Entidad complementaria para el manejo longitudinal ambulatorio (buprenorfina vs metadona crónica) tras completar el puente agudo de urgencias."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "edbup_recent_overdose_naloxone_or_acute_oud_ed",
+      "name": "Consulta en urgencias/hospital tras reversión de sobredosis opioide con naloxona O búsqueda activa de manejo de abstinencia aguda con historia de TUO (DSM-5-TR)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030955",
+      "snomed_ct": "75544000",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "independence_group": "edbup_presentation",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Herscher_MCNA_HospitalOUD_2020",
+      "clinical_pearl": "Representa la ventana crítica de oportunidad para iniciar buprenorfina en urgencias y reducir mortalidad a 30–365 días."
+    },
+    {
+      "id": "edbup_objective_withdrawal_mydriasis_piloerection_gi",
+      "name": "Signos objetivos de abstinencia opioide instalada: midriasis, piloerección, rinorrea/lagrimeo, diaforesis, bostezos, taquicardia y náuseas/vómitos/diarrea",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_tachycardia",
+        "concept_nausea_vomiting",
+        "concept_diarrhea_acute"
+      ],
+      "hpo_id": "HP:0011499",
+      "snomed_ct": "87132004",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 16.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "edbup_objective_wd",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Kampman_JAM_ASAM_OUD_2015",
+      "clinical_pearl": "Los signos autonómicos objetivos (midriasis, piloerección, taquicardia) confirman desocupación parcial de receptores mu para inducción segura."
+    },
+    {
+      "id": "edbup_fentanyl_or_methadone_precipitated_wd_risk_history",
+      "name": "Exposición reciente (<24–48 h) a fentanilo ilícito de alta lipofilicidad o metadona de vida media prolongada (elevado riesgo de abstinencia precipitada si COWS <12)",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0030955",
+      "snomed_ct": "87132004",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "edbup_fentanyl_strat",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Herscher_MCNA_HospitalOUD_2020",
+      "clinical_pearl": "Obliga a exigir COWS >=12–13 para inducción estándar o elegir protocolo de microinducción de dosis bajas (Bernese)."
+    },
+    {
+      "id": "edbup_red_flag_respiratory_relapse_or_precipitated_wd_storm",
+      "name": "Bandera roja en urgencias: recurrencia de depresión respiratoria/sedación post-naloxona (SpO2 <92% / FR <12 rpm) O abstinencia precipitada grave/policonsumo con benzodiacepinas",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_hypoxemia",
+        "concept_acute_confusion"
+      ],
+      "hpo_id": "HP:0002093",
+      "snomed_ct": "271825005",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "edbup_acute_respiratory_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Sinclair_JPsychopharm_BAP_Subst_2026",
+      "clinical_pearl": "Si reaparece depresión respiratoria (vida media de naloxona 30–60 min < opioide!), administrar nueva dosis/infusión de naloxona antes de reanudar inducción."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": false,
+    "rationale": "La escala COWS determina en minutos el momento exacto seguro para administrar la primera dosis sublingual de buprenorfina-naloxona en urgencias sin esperar resultados de laboratorio."
+  },
+  "pretest_priors_by_setting": {
+    "emergency": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "ward": {
+      "low": 0.06,
+      "high": 0.14
+    },
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "emergency": 58.0,
+      "ward": 52.0,
+      "outpatient": 44.0
+    },
+    "fn_catastrophic_k": 66.0,
+    "fp_catastrophic_k": 24.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.008,
+      "ward": 0.04,
+      "emergency": 0.12
+    },
+    "acute_instability_delay_rate_per_hour": 0.4,
+    "acute_instability_red_flag_ids": [
+      "edbup_red_flag_respiratory_relapse_or_precipitated_wd_storm"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 1.2,
+    "default_tx_harm_full_clu": 3.0,
+    "default_tx_harm_emp_clu": 0.8,
+    "gamma_stop": 0.2
+  },
+  "definitional_gate": {
+    "criteria_id": "asam_ed_buprenorphine_initiation_criteria",
+    "required_item_ids": [
+      "edbup_crit_oud_confirmed_no_resp_depression",
+      "edbup_crit_cows_ready_or_bridge_plan"
+    ],
+    "blocking_message_es": "Confirmar TUO con ventilación/sensorio estables (sin depresión respiratoria activa) y estratificar escala COWS para elegir inducción estándar (>=8–12) vs espera sintomática/microinducción."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "edbup_stat_airway_naloxone_rescue_and_obs",
+      "name": "Soporte ventilatorio + Naloxona IV/IM/IN titulada STAT y observación monitorizada >=2–4 h ante renarcotización post-naloxona",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "edbup_red_flag_respiratory_relapse_or_precipitated_wd_storm"
+      ],
+      "reason_es": "La vida media de naloxona (30–60 min) es menor que la de fentanilo/metadona/oxicodona LP; la reaparición de bradipnea/hipoxemia exige rescate inmediato antes de considerar buprenorfina.",
+      "turnaround_hours": 0.05,
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm"
+      ]
+    },
+    {
+      "id": "edbup_stat_pregnancy_hiv_hcv_and_qtc_if_ondansetron",
+      "name": "Test de embarazo (buprenorfina ES segura y recomendada!), serologías VIH/VHC/VHB, hepatograma y ECG QTc si se usa ondansetrón/metadona (SIN retrasar 1.ª dosis SL!)",
+      "category": "rx_safety_baseline",
+      "trigger_min_posterior": 0.3,
+      "reason_es": "El laboratorio basal NO debe demorar la 1.ª dosis de buprenorfina en urgencias; detecta infecciones tratables y previene prolongación QTc cuando se coadministra ondansetrón.",
+      "turnaround_hours": 2.0,
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "potassium_meq_l",
+        "magnesium_mg_dl"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "edbup_cows_induction_readiness_scale",
+      "name": "Escala Clínica de Abstinencia de Opioides (COWS, 0–48 pts) para decisión inmediata de inducción en urgencias",
+      "category": "clinical_score",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantificar objetivamente la abstinencia en urgencias para decidir inducción estándar inmediata (COWS >=8–12 / >=12–13 si fentanilo) vs espera sintomática o microinducción.",
+      "expected_findings": "COWS <8: no administrar dosis estándar (riesgo de abstinencia precipitada); COWS 8–12: apto para opioides cortos; COWS >=13: inducción inmediata 4–8 mg SL.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "continuous_cutoffs",
+      "unit": "puntos",
+      "default_positive_stratum": "cows_ge_13_ready_immediate",
+      "default_negative_stratum": "cows_lt_8_not_ready_wait",
+      "is_gold_standard": true,
+      "subsumes_ids": [
+        "edbup_objective_withdrawal_mydriasis_piloerection_gi"
+      ],
+      "strata": [
+        {
+          "stratum_id": "cows_lt_8_not_ready_wait",
+          "label": "COWS <8 puntos (Abstinencia insuficiente — esperar/soporte sintomático o microinducción; entregar Naloxona)",
+          "numeric_min": 0.0,
+          "numeric_max": 8.0,
+          "sslr": {
+            "low": 0.04,
+            "high": 0.14
+          },
+          "p_given_disease": 0.07,
+          "p_given_no_disease": 0.84
+        },
+        {
+          "stratum_id": "cows_8_to_12_mild_mod_ready",
+          "label": "COWS 8–12 puntos (Abstinencia leve-moderada — apto para inducción estándar si opioide corto; precaución si fentanilo)",
+          "numeric_min": 8.0,
+          "numeric_max": 13.0,
+          "sslr": {
+            "low": 2.5,
+            "high": 6.5
+          },
+          "p_given_disease": 0.38,
+          "p_given_no_disease": 0.1
+        },
+        {
+          "stratum_id": "cows_ge_13_ready_immediate",
+          "label": "COWS >=13 puntos (Abstinencia moderada-grave — Buprenorfina-Naloxona 4–8 mg SL INMEDIATA en urgencias)",
+          "numeric_min": 13.0,
+          "numeric_max": 48.0,
+          "sslr": {
+            "low": 6.5,
+            "high": 16.0
+          },
+          "p_given_disease": 0.55,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Herscher_MCNA_HospitalOUD_2020",
+      "turnaround_hours": 0.1,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "edbup_cows",
+      "axis_correlation_tier": "same_pathophysiology",
+      "limitations_and_pitfalls": "Repetir COWS a los 45–60 minutos de la 1.ª dosis SL para evaluar respuesta o necesidad de segunda dosis/rescate.",
+      "guideline_refs": [
+        "ASAM_OUD_2020",
+        "MCNA_HOSPITAL_OUD_2020",
+        "BAP_SUBSTANCE_DEPENDENCE_2026"
+      ],
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm"
+      ],
+      "narrative_numeric_prefixes": [
+        {
+          "label_es": "Escala COWS",
+          "unit": " pts",
+          "prefix_re": "(?:escala\\s+cows|cows)\\s*(?:de\\s+)?",
+          "min": 0,
+          "max": 48
+        }
+      ]
+    },
+    {
+      "id": "edbup_dsm5_oud_and_fentanyl_history_check",
+      "name": "Verificación rápida DSM-5-TR de TUO + tiempo desde último opioide (heroína/fentanilo/metadona) y descarte de alergia/contraindicaciones",
+      "category": "bedside_physical",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar elegibilidad para MOUD en urgencias y decidir entre inducción estándar, dosis alta post-naloxona o microinducción Bernese.",
+      "expected_findings": "TUO DSM-5-TR positivo, ausencia de sedación/depresión respiratoria activa y deseo del paciente de iniciar buprenorfina.",
+      "lr_pos": {
+        "low": 7.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "binary",
+      "subsumes_ids": [
+        "edbup_recent_overdose_naloxone_or_acute_oud_ed"
+      ],
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Kampman_JAM_ASAM_OUD_2015",
+      "turnaround_hours": 0.2,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "independence_group": "edbup_eligibility",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "No excluir por falta de seguro médico, consumo concomitante de benzodiacepinas o embarazo.",
+      "guideline_refs": [
+        "ASAM_OUD_2020",
+        "MCNA_HOSPITAL_OUD_2020"
+      ],
+      "feeds_pascal_rx_labs": []
+    },
+    {
+      "id": "edbup_baseline_ecg_qtc_and_infectious_panel",
+      "name": "ECG QTc (si coadyuvantes como ondansetrón o consideración de metadona) + serologías VIH/VHC/VHB, test de embarazo y hepatograma (no demoradores)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": "test_shared_ecg_12lead",
+      "hypothesis_purpose": "Vigilar seguridad QTc si se emplea ondansetrón adyuvante y aprovechar la consulta de urgencias para pesquisar VHC/VIH tratables.",
+      "expected_findings": "QTc normal (<450–470 ms) y cribado serológico/gestacional documentado.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "Herscher_MCNA_HospitalOUD_2020",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "edbup_baseline_labs",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "NUNCA retrasar la primera dosis de buprenorfina SL esperando resultados de laboratorio.",
+      "guideline_refs": [
+        "ASAM_OUD_2020",
+        "MCNA_HOSPITAL_OUD_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "qtc_ms",
+        "potassium_meq_l",
+        "magnesium_mg_dl"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "asam_ed_buprenorphine_initiation_criteria",
+      "name": "Criterios de Inicio de Buprenorfina en Urgencias y Puente Post-Naloxona (ASAM / Herscher 2020)",
+      "source_guideline_ref": "ASAM_OUD_2020",
+      "criteria_type": "categorical_rules",
+      "summary": "TUO confirmado sin depresión respiratoria activa + evaluación COWS (>=8–12 para inducción estándar; >=12–13 si fentanilo) -> Buprenorfina-Naloxona SL + kit de Naloxona + enlace <=72 h.",
+      "items": [
+        {
+          "id": "edbup_crit_oud_confirmed_no_resp_depression",
+          "label": "TUO confirmado (o post-reversión de sobredosis con naloxona) con vía aérea/respiración estables",
+          "group": "core",
+          "points": 2,
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "edbup_recent_overdose_naloxone_or_acute_oud_ed",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "edbup_recent_overdose_naloxone_or_acute_oud_ed",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "edbup_crit_cows_ready_or_bridge_plan",
+          "label": "Abstinencia objetiva instalada (COWS >=8–12 / >=12–13 si fentanilo) o plan estructurado de espera sintomática/microinducción",
+          "group": "readiness",
+          "points": 2,
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "edbup_cows_induction_readiness_scale",
+              "values": [
+                "cows_8_to_12_mild_mod_ready",
+                "cows_ge_13_ready_immediate"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "edbup_cows_induction_readiness_scale",
+              "values": [
+                "cows_lt_8_not_ready_wait"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "ED_BUPRENORPHINE_READY",
+          "label": "APTO PARA INICIO DE BUPRENORFINA EN URGENCIAS + KIT NALOXONA (ASAM)",
+          "min_score": 4,
+          "max_score": 4,
+          "required_item_ids": [
+            "edbup_crit_oud_confirmed_no_resp_depression",
+            "edbup_crit_cows_ready_or_bridge_plan"
+          ],
+          "clinical_action": "Administrar Buprenorfina-Naloxona 4–8 mg SL (reevaluar 45–60 min hasta 16 mg día 1), entregar kit de Naloxona y receta puente 3–7 días con turno ambulatorio <=72 h."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "El alta de urgencias tras sobredosis o abstinencia sin MOUD conlleva tasas de recaída >80% en la primera semana y mortalidad elevada a 30–365 días por sobredosis recurrente de fentanilo.",
+    "expected_course_treated": "La inducción directa de buprenorfina en urgencias logra alivio de la abstinencia en 45–90 minutos, duplica la vinculación ambulatoria a 30 días y reduce la mortalidad por todas las causas en >50%.",
+    "response_milestones": [
+      {
+        "timeframe": "45–60 minutos post-1.ª dosis SL",
+        "expected_markers": "Reducción clara de síntomas autonómicos (descenso COWS >=4–6 pts o COWS <5) y alivio del craving sin precipitación de abstinencia.",
+        "action_if_no_response": "Si persiste abstinencia sin empeoramiento súbito: dar 4–8 mg SL adicionales (hasta 16 mg). Si empeoramiento brusco (abstinencia precipitada): rescate con dosis más altas de buprenorfina + ondansetrón + clonidina."
+      },
+      {
+        "timeframe": "72 horas – 30 días (Puente Ambulatorio)",
+        "expected_markers": "Asistencia a clínica puente/APS, continuidad de buprenorfina 16 mg/d, disponibilidad de Naloxona y abordaje de VHC/VIH/salud mental.",
+        "action_if_no_response": "Ajustar dosis (hasta 24 mg/d), ofrecer buprenorfina depot mensual o derivar a programa de metadona."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Inducción estándar en urgencias (COWS >=8–12 / >=12–13 en fentanilo): Buprenorfina-Naloxona 4–8 mg SL -> 16 mg día 1",
+      "Post-reversión con naloxona en abstinencia aguda manifiesta: inducción temprana supervisada en urgencias",
+      "COWS <8 con uso muy reciente de fentanilo/metadona: soporte sintomático (ondansetrón/clonidina) + microinducción Bernese o receta de inducción domiciliaria con Naloxona"
+    ],
+    "complications": [
+      {
+        "name": "Abstinencia precipitada por inducción prematura con agonista pleno activo (fentanilo/metadona)",
+        "timing": "acute",
+        "severity": "severe",
+        "clinical_clue": "Escalada súbita de vómitos, diarrea, diaforesis y agitación a los 15–45 min post-buprenorfina -> tratar con dosis de rescate de buprenorfina + ondansetrón + clonidina."
+      },
+      {
+        "name": "Renarcotización y depresión respiratoria recurrente tras naloxona inicial",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Caída de FR <12 rpm o SpO2 <92% a los 30–90 min de la naloxona inicial -> nueva dosis/infusión de naloxona."
+      }
+    ],
+    "prognosis": "Intervención de altísimo impacto en supervivencia: mantener MOUD continuo y disponibilidad de naloxona transforma el pronóstico vital.",
+    "escalation_or_hospitalization_criteria": [
+      "Renarcotización recurrente que requiere infusión de naloxona, edema pulmonar no cardiogénico o neumonía aspirativa -> hospitalización/UCI",
+      "Abstinencia severa concomitante de alcohol/benzodiacepinas, embarazo con complicaciones o endocarditis/sepsis -> ingreso hospitalario"
+    ],
+    "follow_up_and_monitoring": "COWS pre-inducción y a los 45–60 min, enlace ambulatorio confirmado <=72 h (con receta puente 3–7 días), verificación de portación de Naloxona y seguimiento de serologías VIH/VHC."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ed_buprenorphine_induction_and_naloxone_bridge_asam",
+      "scenario_label": "Protocolo de Inicio de Buprenorfina en Urgencias, Soporte Sintomático Puente y Kit de Naloxona al Alta (ASAM 2020 / Herscher 2020 / BAP 2026)",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "patient_population": "Adultos (incluyendo embarazadas y adultos mayores) con TUO en Urgencias o post-sobredosis",
+      "default_horizon_days": 30,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "edbup_1L_buprenorphine_naloxone_sl_plus_takehome_naloxone",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea en Urgencias (COWS >=8–12; >=12–13 si Fentanilo): Buprenorfina-Naloxona SL (4–8 mg inicial -> hasta 16 mg día 1 + puente 3–7 días) + Kit de Naloxona de Rescate",
+          "selection_criteria": "Estándar salvavidas de 1.ª línea en urgencias tras confirmar abstinencia objetiva y ausencia de depresión respiratoria; efecto techo respiratorio con máximo margen de seguridad (también preferida en adultos mayores y segura en embarazo).",
+          "non_pharmacological_measures": [
+            "Entrega en mano de kit de Naloxona de rescate (IM/intranasal) con capacitación a paciente y acompañantes",
+            "Enlace cálido ('warm handoff') a clínica de adicciones / APS en <=72 horas sin exigir requisitos punitivos",
+            "Consejería de reducción de daños (no consumir a solas, tiras reactivas de fentanilo, cribado VIH/VHC)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASAM_OUD_2020",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Iniciar buprenorfina directamente en urgencias con COWS adecuado y entregar naloxona reduce mortalidad y duplica retención."
+            },
+            {
+              "guideline_id": "BAP_SUBSTANCE_DEPENDENCE_2026",
+              "recommendation_class": "Strong",
+              "evidence_level": "High",
+              "section_or_note": "Buprenorfina y distribución de naloxona son intervenciones de 1.ª línea para prevenir muerte por sobredosis."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Buprenorfina-Naloxona Sublingual (Solo con COWS >=8–12 / >=12–13 si fentanilo)",
+              "inn_en": "buprenorphine_naloxone",
+              "drug_class": "Agonista parcial mu de alta afinidad (MOUD 1.ª línea)",
+              "rxcui": "352362",
+              "atc": [
+                "N07BC51"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "4–8 mg SL inicial -> reevaluar a 45–60 min y añadir 4–8 mg SL hasta 16 mg día 1",
+                "maintenance_dose": "16 mg SL cada 24 h (puente 3–7 días hasta consulta ambulatoria; rango 8–24 mg/d)",
+                "route": "sublingual",
+                "frequency_label": "Cada 24 horas (disolver bajo la lengua sin tragar)",
+                "dosing_interval_days": 1.0,
+                "max_daily_dose_text": "24 mg/día",
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 365,
+                  "label": "Puente 3–7 días desde urgencias + mantenimiento indefinido ambulatorio"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (gran ventaja en mayores).",
+                  "hepatic": "Usar buprenorfina sola (sin naloxona) si cirrosis Child-Pugh C.",
+                  "elderly_frail": "Iniciar 2–4 mg SL y titular suavemente.",
+                  "pregnancy_lactation": "SEGURA y recomendada en embarazo (evitar abstinencia fetal)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "COWS a 45–60 min",
+                  "Respiración/sedación",
+                  "Retención en clínica puente <=72 h"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 16.0,
+                  "route": "sublingual",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": true,
+                  "indication": "ed_buprenorphine_initiation",
+                  "indication_criticality": 95.0,
+                  "relapse_daily_hazard": 0.03
+                }
+              }
+            },
+            {
+              "drug_name_es": "Naloxona de Rescate IM/Intranasal (Kit domiciliario obligatorio al alta)",
+              "inn_en": "naloxone",
+              "drug_class": "Antagonista competitivo de receptores opioides (antídoto)",
+              "rxcui": "7242",
+              "atc": [
+                "V03AB15"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.4–2 mg IM (o 4 mg intranasal en kit comunitario) PRN ante signos de sobredosis respiratoria; repetir c/2–3 min si no responde y llamar a emergencias",
+                "route": "im",
+                "frequency_label": "Rescate de emergencia PRN",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Portación continua comunitaria/domiciliaria"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Seguro.",
+                  "pregnancy_lactation": "Seguro y salvavidas en sobredosis materna."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Educación de uso a familiares/pares",
+                  "Vigencia del kit"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "take_home_naloxone_overdose_rescue",
+                  "indication_criticality": 96.0,
+                  "relapse_daily_hazard": 0.02
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "edbup_2L_symptomatic_wait_bridge_ondansetron_clonidine",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Puente de Espera (cuando COWS <8 / exposición reciente a fentanilo mientras se alcanza ventana segura o microinducción): Ondansetrón VO + Clonidina VO + Kit de Naloxona",
+          "selection_criteria": "Control sintomático puente de náuseas/vómitos y síntomas noradrenérgicos mientras el paciente alcanza COWS >=8–12 (o completa protocolo Bernese de microinducción) — NUNCA como 'desintoxicación' aislada sin plan de MOUD ni Naloxona!",
+          "non_pharmacological_measures": [
+            "Instrucciones claras de inducción domiciliaria de buprenorfina al alcanzar COWS >=8–12 o esquema Bernese escrito",
+            "Entrega obligatoria de kit de Naloxona y control QTc/TA antes de ondansetrón y clonidina"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "MCNA_HOSPITAL_OUD_2020",
+              "recommendation_class": "Conditional",
+              "evidence_level": "Moderate",
+              "section_or_note": "Ondansetrón y clonidina alivian síntomas durante la ventana previa a buprenorfina o manejo de abstinencia precipitada sin sustituir MOUD."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ondansetrón VO (Control de vómitos en abstinencia/espera puente; vigilar QTc)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": "4–8 mg VO dosis inicial",
+                "maintenance_dose": "4–8 mg VO cada 8 h PRN náuseas/vómitos (máx 12–16 mg/día si factores de riesgo QTc)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas PRN",
+                "dosing_interval_days": 0.33,
+                "max_daily_dose_text": "16–24 mg/día (limitar si QTc limítrofe)",
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Solo durante ventana aguda de inducción (1–5 días)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Máximo 8 mg/día en insuficiencia hepática grave (Child-Pugh C).",
+                  "elderly_frail": "Vigilar QTc y estreñimiento.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio en primer trimestre."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG QTc",
+                  "K+ y Mg2+ si vómitos severos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "opioid_withdrawal_bridge_antiemetic",
+                  "indication_criticality": 58.0,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            },
+            {
+              "drug_name_es": "Clonidina VO (Atenuación noradrenérgica puente; controlar TA/FC)",
+              "inn_en": "clonidine",
+              "drug_class": "Agonista alfa-2 adrenérgico central",
+              "rxcui": "2599",
+              "atc": [
+                "C02AC01"
+              ],
+              "role_in_regimen": "adjunct",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.1 mg VO cada 6–8 h PRN síntomas autonómicos (retener si PAS <90 mmHg o FC <55 lpm)",
+                "route": "oral",
+                "frequency_label": "Cada 6–8 horas PRN",
+                "dosing_interval_days": 0.33,
+                "max_daily_dose_text": "0.4–0.6 mg/día",
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 5,
+                  "label": "Uso puente breve (1–5 días)"
+                },
+                "adjustments": {
+                  "renal": "Iniciar dosis bajas.",
+                  "hepatic": "Precaución.",
+                  "elderly_frail": "Alto riesgo de hipotensión ortostática y bradicardia.",
+                  "pregnancy_lactation": "Priorizar MOUD directo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "TA y FC antes de cada dosis"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.3,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 0.0,
+                  "loading_dose_given": false,
+                  "indication": "opioid_withdrawal_autonomic_bridge",
+                  "indication_criticality": 55.0,
+                  "relapse_daily_hazard": 0.005
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_EDBUP_FULL_AGONIST_PRECIPITATED_WD",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N01AH",
+        "N02A"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID"
+      ],
+      "message": "ALERTA CRÍTICA DE INDUCCIÓN (ASAM / Herscher 2020): presencia activa de agonista opioide pleno (Fentanilo/morfina/metadona) con COWS <8–12 durante inducción estándar de Buprenorfina SL PRECIPITA ABSTINENCIA OPIOIDE AGUDA SEVERA -> esperar COWS >=12–13 o aplicar microinducción Bernese (nunca negar MOUD ni Naloxona!).",
+      "guideline_ref": "ASAM_OUD_2020"
+    },
+    {
+      "id": "DXGR_EDBUP_CYP3A4_INDUCER_WITHDRAWAL",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "EVITAR inductores potentes CYP3A4 (Rifampicina, Fenitoína) sin ajuste estrecho bajo Buprenorfina o Metadona: aceleran su aclaramiento y precipitan abstinencia intercurrente y recaída.",
+      "guideline_ref": "ASAM_OUD_2020"
+    },
+    {
+      "id": "DXGR_EDBUP_BZD_OVERDOSE_CAUTION_NEVER_DENY_MOUD",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N05CD"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "CNS_RESP_DEPRESSANT"
+      ],
+      "message": "PRECAUCIÓN RESPIRATORIA (ASAM / FDA): el co-uso de benzodiacepinas aumenta el riesgo de depresión respiratoria -> entregar Naloxona y monitorizar estrechamente, pero NUNCA negar ni suspender Buprenorfina salvavidas.",
+      "guideline_ref": "ASAM_OUD_2020"
+    },
+    {
+      "id": "DXGR_EDBUP_QT_STACK_ONDANSETRON_METHADONE",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA09",
+        "J01MA12"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "VIGILANCIA QTc: al emplear Ondansetrón puente (o considerar Metadona) junto a fármacos prolongadores del QTc, realizar ECG basal y reponer K+/Mg2+ para prevenir Torsades de Pointes.",
+      "guideline_ref": "MCNA_HOSPITAL_OUD_2020"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ASAM_OUD_2020"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "MCNA_HOSPITAL_OUD_2020"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "BAP_SUBSTANCE_DEPENDENCE_2026"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AHA_OPIOID_OVERDOSE_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "32505261",
+      "note": "Herscher M et al. Diagnosis and Management of OUD in Hospitalized Patients (Med Clin North Am 2020)"
+    },
+    {
+      "type": "PMID",
+      "id": "34794701",
+      "note": "Duggirala R et al. OUD in Older Adults (Clin Geriatr Med 2022)"
+    },
+    {
+      "type": "PMID",
+      "id": "26406300",
+      "note": "Kampman K et al. ASAM National Practice Guideline for OUD (J Addict Med 2015)"
+    },
+    {
+      "type": "ICD11",
+      "id": "6C43.2"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "98a177ef7b567494",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_psychiatry",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

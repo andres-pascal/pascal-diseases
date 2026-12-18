@@ -1,0 +1,964 @@
+{
+  "id": "urinary_catheter_associated_uti",
+  "name_es": "ITU Asociada a Catéter Vesical (CAUTI)",
+  "name_en": "Catheter-Associated Urinary Tract Infection (CAUTI)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "eligibility": {
+    "age_days_min": 0,
+    "age_days_max": null,
+    "sex": "any",
+    "pregnancy": "allowed"
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "GC08.Y",
+      "title_es": "Infección especificada de las vías urinarias (ITU asociada a catéter vesical)",
+      "title_en": "Specified urinary tract infection (Catheter-associated urinary tract infection)",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "http://id.who.int/icd/entity/1442498924"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T83.511A",
+        "N39.0"
+      ],
+      "snomed_ct": [
+        "427029009"
+      ],
+      "mondo": [
+        "MONDO:0005249"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D014552"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "CAUTI",
+      "Infección urinaria asociada a sonda vesical",
+      "ITU relacionada con catéter urinario"
+    ],
+    "synonyms_en": [
+      "CAUTI",
+      "Catheter-associated urinary tract infection",
+      "Indwelling urinary catheter UTI"
+    ],
+    "specialties": [
+      "Infectología",
+      "Urología",
+      "Medicina Interna",
+      "Terapia Intensiva",
+      "Geriatría"
+    ],
+    "organ_systems": [
+      "Genitourinario",
+      "Renal"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección sintomática del tracto urinario en un paciente con catéter vesical permanente (>48 h o retirado en las 48 h previas) definida por la tríada IDSA: (1) **síntomas o signos compatibles SIN otro foco infeccioso identificado** (fiebre, escalofríos, dolor lumbar/suprapúbico, puñopercusión positiva, hematuria aguda o deterioro hemodinámico/confusional agudo), (2) **bacteriuria significativa (>=10³ UFC/mL de >=1 uropatógeno)** y (3) recolección adecuada (Guía IDSA CAUTI; AJKD Core Curriculum 2024; Gupta 2017). La regla cardinal de stewardship es **NUNCA tratar la bacteriuria asintomática asociada a catéter (CA-ASB)**: casi el 100% de las sondas >30 días forman biopelícula bacteriana con piuria y orina turbia/maloliente, hallazgos que **NO diagnostican CAUTI**. Si la sonda lleva **>2 semanas colocada**, debe **retirarse o recambiarse ANTES de tomar el urocultivo e iniciar antibióticos** para eliminar la biopelícula y acelerar la resolución clínica.",
+    "fisiopatologia_esencial": "Los uropatógenos (*E. coli*, *Klebsiella*, *Proteus*, *Pseudomonas aeruginosa*, *Enterococcus*, *Candida*) ascienden extraluminal o intraluminalmente formando biopelículas adheridas a la superficie del catéter resistentes a antimicrobianos y defensas del huésped; la obstrucción o reflujo desencadena invasión urotelial/parenquimatosa y bacteriemia urinaria.",
+    "epidemiologia_clave": "Una de las infecciones asociadas al cuidado de la salud más frecuentes en hospitales y residencias geriátricas; el riesgo diario de colonización bacteriúrica es 3–7%/día de cateterismo (casi universal al mes), pero la mayoría son CA-ASB que no deben recibir antibióticos.",
+    "factores_de_riesgo": [
+      "Duración prolongada de la sonda vesical permanente (principal factor modificable; reevaluar necesidad cada día)",
+      "Sexo femenino, diabetes mellitus, edad avanzada, colonización previa por gérmenes BLEE/MDR y ruptura del sistema de drenaje cerrado",
+      "Obstrucción o incrustación del catéter (frecuente con Proteus mirabilis productor de ureasa -> orina alcalina)",
+      "Uso reciente de antibióticos de amplio espectro (selecciona Pseudomonas, Enterococcus y Enterobacterales resistentes)"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "emergency",
+      "icu",
+      "outpatient"
+    ],
+    "perlas_clinicas": [
+      "PROHIBICIÓN ESTRICTA DE TRATAR CA-ASB (IDSA): Ni la piuria, ni la orina turbia, ni el olor fétido, ni un urocultivo positivo en un paciente sondado afebril y asintomático justifican antibióticos (salvo gestación o procedimiento urológico con sangrado mucoso).",
+      "RECAMBIO DE SONDA ANTES DE CULTIVAR (>2 SEMANAS): Tomar un urocultivo de una sonda vieja (>14 días) aísla flora polimicrobiana de biopelícula falsa; retirar la sonda si ya no es necesaria o colocar una nueva y cultivar la muestra recién obtenida ANTES del antibiótico.",
+      "NUNCA USAR NITROFURANTOÍNA EN CAUTI FEBRIL/COMPLICADA: Alcanza niveles nulos en parénquima renal/sangre y está contraindicada con TFGe <30 mL/min.",
+      "DURACIÓN RACIONAL (IDSA / AJKD 2024): 7 días en pacientes con respuesta clínica rápida (5 días si se usa levofloxacino en cuadro leve no séptico tras retiro de sonda); 10–14 días solo en respuesta tardía o bacteriemia/pielonefritis complicada."
+    ],
+    "trampas_diagnosticas": [
+      "Solicitar 'orina completa y urocultivo de rutina' ante delirium aislado o cambio de olor de la orina en un anciano sondado sin buscar neumonía, fármacos anticolinérgicos, deshidratación o constipación -> sobretratamiento masivo de CA-ASB, infección por C. difficile y resistencia MDR.",
+      "Prescribir meropenem en un paciente epiléptico o neurocrítico que recibe ácido valproico -> desploma la valproemia >70% en 48 h precipitando estatus epiléptico refractario.",
+      "Mantener la sonda vesical obstruida o incrustada durante días mientras se administran antibióticos -> fracaso terapéutico y shock séptico."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_pyelonephritis",
+        "icd11_code": "GB51",
+        "name_es": "Pielonefritis Aguda (ITU Superior en Paciente sin Catéter)",
+        "distinguishing_clue": "Fiebre y dolor lumbar en paciente sin catéter vesical permanente (menor proporción de Pseudomonas/Enterococcus/BLEE nosocomiales)."
+      },
+      {
+        "disease_id": "catheter_related_bloodstream_infection",
+        "icd11_code": "1G40",
+        "name_es": "Bacteriemia Relacionada a Catéter Venoso Central (foco alternativo en paciente febril hospitalizado)",
+        "distinguishing_clue": "En pacientes hospitalizados con fiebre y sonda vesical, SIEMPRE excluir foco venoso central, pulmonar o abdominal antes de culpar a la bacteriuria."
+      },
+      {
+        "disease_id": "acute_bacterial_prostatitis",
+        "icd11_code": "GA91.Y",
+        "name_es": "Prostatitis Bacteriana Aguda (puede complicar cateterismo en varones)",
+        "distinguishing_clue": "Dolor perineal intenso y próstata caliente/dolorosa; exige 14–28 días de antibiótico con penetración prostática."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "cauti_indwelling_catheter_gt48h_or_recent_removal",
+      "name": "Catéter vesical permanente colocado >48 horas (o retirado dentro de las 48 horas previas)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000010",
+      "snomed_ct": "427029009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.12
+      },
+      "independence_group": "cauti_device_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Hooton_CID_IDSA_CAUTI_2010",
+      "clinical_pearl": "Evaluar diariamente si persiste una indicación médica real para el catéter (retención, medición crítica horaria, cirugía urológica); retirarlo lo antes posible."
+    },
+    {
+      "id": "cauti_new_fever_rigors_without_alternate_source",
+      "name": "Fiebre nueva (>=38.0 °C) o escalofríos sin otro foco infeccioso alternativo identificado (pulmonar, catéter vascular, piel/abdomen)",
+      "kind": "vital_sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_fever"
+      ],
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.42
+      },
+      "independence_group": "cauti_systemic_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Hooton_CID_IDSA_CAUTI_2010",
+      "clinical_pearl": "La presencia de fiebre o síntomas focales diferencia CAUTI verdadera de bacteriuria asintomática asociada a sonda (CA-ASB)."
+    },
+    {
+      "id": "cauti_flank_cva_suprapubic_pain_or_acute_hematuria",
+      "name": "Dolor lumbar/puñopercusión positiva, sensibilidad suprapúbica, hematuria aguda o disuria tras retiro reciente de sonda",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_dysuria_flank_pain",
+        "concept_hematuria"
+      ],
+      "hpo_id": "HP:0100518",
+      "snomed_ct": "427029009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "cauti_local_signs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "AlLawati_AJKD_UTICore_2024",
+      "clinical_pearl": "En lesionados medulares, el aumento de espasticidad o la disreflexia autonómica son equivalentes clínicos válidos de CAUTI."
+    },
+    {
+      "id": "cauti_urosepsis_hypotension_or_acute_confusion",
+      "name": "Bandera roja de urosepsis: hipotensión arterial (PAS <90 / PAM <65), taquicardia/taquipnea o alteración aguda del sensorio con signos sistémicos",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_hypotension",
+        "concept_acute_confusion",
+        "concept_tachycardia"
+      ],
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "91302008",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.6
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "cauti_sepsis_severity",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "AlLawati_AJKD_UTICore_2024",
+      "clinical_pearl": "Activa bundle de sepsis en la primera hora (hemocultivos, recambio de sonda, antibiótico IV antipseudomónico/anti-BLEE y reanimación)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "Exige signos/síntomas compatibles para evitar tratar CA-ASB; una vez sospechada CAUTI sintomática/febril, recambiar sonda >14 días, obtener urocultivo/hemocultivos e iniciar antibiótico IV sin retraso."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.18
+    },
+    "emergency": {
+      "low": 0.06,
+      "high": 0.15
+    },
+    "icu": {
+      "low": 0.1,
+      "high": 0.22
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 48.0,
+      "ward": 58.0,
+      "emergency": 64.0,
+      "icu": 72.0
+    },
+    "fn_catastrophic_k": 64.0,
+    "fp_catastrophic_k": 25.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.02,
+      "ward": 0.25,
+      "emergency": 0.35,
+      "icu": 0.5
+    },
+    "acute_instability_delay_rate_per_hour": 0.5,
+    "acute_instability_red_flag_ids": [
+      "cauti_urosepsis_hypotension_or_acute_confusion",
+      "cauti_new_fever_rigors_without_alternate_source"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 4.2,
+    "default_tx_harm_emp_clu": 1.3,
+    "gamma_stop": 0.15
+  },
+  "definitional_gate": {
+    "criteria_id": "idsa_cauti_diagnostic_criteria",
+    "required_item_ids": [
+      "cauti_crit_catheter_and_compatible_symptoms",
+      "cauti_crit_significant_culture_ge10e3"
+    ],
+    "gold_standard_item_ids": [
+      "cauti_crit_significant_culture_ge10e3"
+    ],
+    "blocking_message_es": "Bloqueo definitorio IDSA CAUTI: se requiere presencia simultánea de síntomas/signos compatibles sin otro foco alternativo Y bacteriuria significativa (>=10³ UFC/mL en muestra recién recolectada) para diferenciar CAUTI de CA-ASB (no tratar colonización asintomática!)."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "cauti_stat_replace_catheter_and_cultures_before_abx",
+      "name": "Retirar o recambiar sonda vesical (si >2 semanas) ANTES de recolectar urocultivo + hemocultivos x2 (si fiebre/sepsis) e iniciar antibiótico IV",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "cauti_new_fever_rigors_without_alternate_source",
+        "cauti_urosepsis_hypotension_or_acute_confusion"
+      ],
+      "reason_es": "Eliminar la biopelícula de una sonda >14 días mejora la sensibilidad diagnóstica del urocultivo, acorta la fiebre y previene recaídas tempranas (IDSA).",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l"
+      ]
+    },
+    {
+      "id": "cauti_stat_renal_and_ddi_baseline_before_abx",
+      "name": "Creatinina/TFGe, lactato (si sepsis) y cruce de fármacos (ácido valproico si carbapenémico; QTc si fluoroquinolona)",
+      "category": "rx_safety_baseline",
+      "trigger_min_posterior": 0.25,
+      "reason_es": "Garantiza ajuste renal de betalactámicos/fluoroquinolonas y evita la interacción letal meropenem + ácido valproico.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l",
+        "potassium_meq_l",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "cauti_fresh_catheter_quantitative_urine_culture",
+      "name": "Urocultivo cuantitativo con antibiograma obtenido tras recambio de sonda (si >14 d) o del puerto de muestreo limpio",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar bacteriuria significativa (>=10³ UFC/mL) por uropatógeno verdadero (evitando biopelícula vieja) y guiar desescalada frente a BLEE/Pseudomonas/Enterococcus.",
+      "expected_findings": ">=10³ UFC/mL de 1–2 uropatógenos típicos en muestra limpia; cultivos polimicrobianos de sonda vieja reflejan colonización de biopelícula.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.1
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "significant_ge10e3_fresh_specimen_uropathogen",
+      "default_negative_stratum": "no_growth_or_lt_10e3_cfu",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "no_growth_or_lt_10e3_cfu",
+          "label": "Sin desarrollo bacteriano o <10³ UFC/mL sin antibióticos previos (descarta CAUTI)",
+          "sslr": {
+            "low": 0.02,
+            "high": 0.1
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.82
+        },
+        {
+          "stratum_id": "polymicrobial_old_catheter_colonization",
+          "label": "Flora polimicrobiana (>=3 especies) tomada de sonda antigua sin recambio (sospechar contaminación/biopelícula)",
+          "sslr": {
+            "low": 0.8,
+            "high": 2.0
+          },
+          "p_given_disease": 0.16,
+          "p_given_no_disease": 0.13
+        },
+        {
+          "stratum_id": "significant_ge10e3_fresh_specimen_uropathogen",
+          "label": "Urocultivo positivo >=10³ UFC/mL de uropatógeno definido en muestra recién recolectada con clínica compatible",
+          "sslr": {
+            "low": 10.0,
+            "high": 30.0
+          },
+          "p_given_disease": 0.8,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "loinc_code": "630-4",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "IDSA_CAUTI_2009",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cauti_urine_culture",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CAUTI_2009",
+        "AJKD_UTI_CORE_2024"
+      ]
+    },
+    {
+      "id": "cauti_urinalysis_pyuria_negative_ruleout",
+      "name": "Sedimento urinario (la AUSENCIA total de piuria ayuda a descartar CAUTI, pero la presencia de piuria NO la confirma!)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Descartar CAUTI cuando no existe piuria en paciente inmunocompetente (alto valor predictivo negativo); nunca usar piuria aislada para iniciar antibióticos.",
+      "expected_findings": "Ausencia de leucocituria hace improbable CAUTI; piuria positiva es extremadamente inespecífica en portadores de sonda.",
+      "lr_pos": {
+        "low": 1.1,
+        "high": 1.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.4
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": "test_shared_urinalysis_sediment",
+      "loinc_code": "24356-8",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "IDSA_CAUTI_2009",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cauti_pyuria",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CAUTI_2009"
+      ]
+    },
+    {
+      "id": "cauti_blood_cultures_and_inflammatory_markers",
+      "name": "Hemocultivos x2 (en CAUTI febril/hospitalizada) + PCR/hemograma/lactato + búsqueda de focos alternativos",
+      "category": "microbiology",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Documentar bacteriemia urinaria secundaria (~15–20% en CAUTI febril), evaluar severidad séptica y descartar focos extraurinarios.",
+      "expected_findings": "Hemocultivos concordantes con el aislado urinario confirman origen urinario invasivo.",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.78
+      },
+      "result_mode": "binary",
+      "loinc_code": "600-7",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AJKD_UTI_CORE_2024",
+      "turnaround_hours": 18.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "cauti_blood_cultures",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_CAUTI_2009",
+        "AJKD_UTI_CORE_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l"
+      ]
+    },
+    {
+      "id": "cauti_baseline_renal_electrolytes_qtc_safety",
+      "name": "Creatinina/TFGe, ionograma y ECG (ajuste renal de antimicrobianos y seguridad de quinolonas/carbapenémicos)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Ajustar dosificación de meropenem/cefepime/fluoroquinolonas a la TFG actual y monitorizar QTc basal.",
+      "expected_findings": "TFG y QTc basales antes de terapia antimicrobiana empírica y desescalada oral.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "AJKD_UTI_CORE_2024",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "cauti_baseline_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "AJKD_UTI_CORE_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "idsa_cauti_diagnostic_criteria",
+      "name": "Criterios Diagnósticos IDSA de CAUTI en Adultos (Excluyendo Bacteriuria Asintomática CA-ASB)",
+      "source_guideline_ref": "IDSA_CAUTI_2009",
+      "criteria_type": "categorical_rules",
+      "summary": "Requiere catéter vesical (>48 h o retirado <=48 h) + síntomas/signos compatibles sin otra causa identificada + bacteriuria >=10³ UFC/mL en muestra adecuadamente recolectada.",
+      "items": [
+        {
+          "id": "cauti_crit_catheter_and_compatible_symptoms",
+          "label": "Portador de catéter vesical (>48 h / retirado <=48 h) CON síntomas o signos compatibles (fiebre, dolor lumbar/suprapúbico, escalofríos, hematuria aguda o sepsis sin otro foco)",
+          "group": "cauti_clinical",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "all_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "cauti_indwelling_catheter_gt48h_or_recent_removal",
+                  "state": "present"
+                },
+                {
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "finding",
+                      "id": "cauti_new_fever_rigors_without_alternate_source",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "cauti_flank_cva_suprapubic_pain_or_acute_hematuria",
+                      "state": "present"
+                    },
+                    {
+                      "op": "finding",
+                      "id": "cauti_urosepsis_hypotension_or_acute_confusion",
+                      "state": "present"
+                    }
+                  ]
+                }
+              ]
+            },
+            "false_when": {
+              "op": "all_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "cauti_new_fever_rigors_without_alternate_source",
+                  "state": "absent"
+                },
+                {
+                  "op": "finding",
+                  "id": "cauti_flank_cva_suprapubic_pain_or_acute_hematuria",
+                  "state": "absent"
+                },
+                {
+                  "op": "finding",
+                  "id": "cauti_urosepsis_hypotension_or_acute_confusion",
+                  "state": "absent"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "cauti_crit_significant_culture_ge10e3",
+          "label": "Urocultivo positivo >=10³ UFC/mL de uropatógeno significativo obtenido tras retiro/recambio de sonda (>14 d) o puerto estéril",
+          "group": "cauti_micro",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "cauti_fresh_catheter_quantitative_urine_culture",
+              "values": [
+                "significant_ge10e3_fresh_specimen_uropathogen"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "cauti_fresh_catheter_quantitative_urine_culture",
+              "values": [
+                "no_growth_or_lt_10e3_cfu"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "CAUTI_CONFIRMED_IDSA",
+          "label": "ITU Asociada a Catéter Vesical (CAUTI) Confirmada — Tratar y Retirar/Recambiar Sonda",
+          "required_item_ids": [
+            "cauti_crit_catheter_and_compatible_symptoms",
+            "cauti_crit_significant_culture_ge10e3"
+          ],
+          "clinical_action": "Retirar/recambiar catéter (>14 días), iniciar antibioticoterapia empírica según riesgo MDR/BLEE y desescalar según antibiograma durante 7 días (10–14 d si respuesta tardía)."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "La CAUTI sintomática no tratada (especialmente con catéter obstruido o biopelícula antigua) progresa a pielonefritis complicada, bacteriemia por Gram negativos, shock séptico, formación de abscesos renales/prostáticos y muerte.",
+    "expected_course_treated": "Con retiro o recambio del catéter y antibiótico activo dirigido, la fiebre y los síntomas suelen ceder en 48–72 horas y se logra curación clínica con cursos de 7 días.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Defervescencia, estabilidad hemodinámica y revisión del antibiograma para desescalar de IV de amplio espectro a terapia oral dirigida.",
+        "action_if_no_response": "Confirmar permeabilidad/recambio de la sonda, revisar sensibilidad antimicrobiana (BLEE/Pseudomonas/Enterococcus) y realizar ecografía/TC renal para descartar obstrucción o absceso."
+      },
+      {
+        "timeframe": "Día 7 (o Día 10–14 si respuesta tardía)",
+        "expected_markers": "Resolución clínica completa; NO repetir urocultivo de 'prueba de curación' si el paciente está asintomático y continúa sondado (generaría tratamiento indebido de recolonización).",
+        "action_if_no_response": "Reevaluar anomalías urológicas estructurales, litiasis incrustada o foco infeccioso extraurinario."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "CAUTI leve sin sepsis (candidata a retiro de sonda y paso oral precoz de 5–7 días)",
+      "CAUTI febril / hospitalaria moderada (ceftriaxona o cefepime IV -> desescalada por cultivo, 7–10 días)",
+      "CAUTI séptica / riesgo BLEE o Pseudomonas (meropenem o piperacilina-tazobactam IV + control de biopelícula/sonda)",
+      "Diagnóstico diferencial clave a NO tratar: Bacteriuria asintomática asociada a sonda (CA-ASB)"
+    ],
+    "complications": [
+      {
+        "name": "Bacteriemia urinaria secundaria y shock séptico por bacilos Gram negativos MDR/BLEE",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión, lactato elevado, escalofríos y hemocultivos positivos concordantes con el urocultivo."
+      },
+      {
+        "name": "Infección por Clostridioides difficile y selección de resistencia antimicrobiana por sobretratamiento de CA-ASB",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Diarrea nosocomial tras cursos innecesarios o prolongados de fluoroquinolonas/cefalosporinas/carbapenémicos."
+      }
+    ],
+    "prognosis": "Favorable cuando se combina retiro/recambio oportuno del catéter con terapia dirigida y desescalada temprana; mayor mortalidad en ancianos frágiles con urosepsis nosocomial.",
+    "escalation_or_hospitalization_criteria": [
+      "Fiebre alta con inestabilidad hemodinámica, bacteriemia sospechada, obstrucción urinaria, intolerancia oral o sospecha de patógeno MDR -> manejo hospitalario IV",
+      "Shock séptico o fallo orgánico -> UCI y antibiótico IV antipseudomónico/anti-BLEE en la primera hora"
+    ],
+    "follow_up_and_monitoring": "Auditoría diaria de necesidad de sonda vesical (recordatorio automático de retiro); reevaluación microbiológica a las 48 h para desescalar; NO realizar urocultivos de control en pacientes asintomáticos."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "cauti_stratified_antimicrobial_stewardship_idsa_ajkd2024",
+      "scenario_label": "Terapia Antimicrobiana Estratificada + Recambio/Retiro de Sonda en CAUTI (IDSA & AJKD 2024)",
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu",
+        "outpatient"
+      ],
+      "patient_population": "Adultos con CAUTI sintomática confirmada (NUNCA bacteriuria asintomática CA-ASB)",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "cauti_1L_iv_meropenem_septic_esbl_or_ceftriaxone",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Hospitalaria / Séptica o Riesgo BLEE-MDR: Meropenem IV (si shock/BLEE/UCI) o Ceftriaxona IV (si sin riesgo Pseudomonas/BLEE) + Retiro/Recambio de Sonda",
+          "selection_criteria": "En pacientes hospitalizados graves, sépticos o con aislamiento previo BLEE/uso reciente de antibióticos, iniciar meropenem IV (1 g c/8 h ajustado a TFG) y desescalar a las 48 h con urocultivo; en CAUTI hospitalaria sin riesgo de Pseudomonas/BLEE, ceftriaxona IV es opción de menor espectro.",
+          "non_pharmacological_measures": [
+            "Retirar definitivamente la sonda si ya no tiene indicación médica estricta (alternativa: cateterismo intermitente limpio o colector externo)",
+            "Si la sonda debe mantenerse y lleva >14 días, recambiarla ANTES de cultivar e iniciar antibióticos",
+            "Desescalar obligatoriamente a las 48–72 h según antibiograma y limitar la duración a 7 días si la respuesta clínica es rápida"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CAUTI_2009",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "Recambiar catéter >2 semanas al iniciar tratamiento de CAUTI; 7 días de tratamiento para pacientes con resolución pronta de síntomas."
+            },
+            {
+              "guideline_id": "AJKD_UTI_CORE_2024",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade B",
+              "section_or_note": "Reservar carbapenémicos (meropenem) para urosepsis grave o riesgo documentado de Enterobacterales productoras de BLEE, desescalando al recibir susceptibilidad."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV (empírico en CAUTI séptica / riesgo BLEE o Pseudomonas)",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico y anti-BLEE",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IV dosis inicial en infusión de 30 min (o extendida 3 h en shock séptico)",
+                "maintenance_dose": "1 g IV cada 8 horas (si CrCl 26–50 mL/min: 1 g c/12 h; si CrCl 10–25 mL/min: 500 mg c/12 h) -> desescalar a 48 h",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas IV (ajustar por TFG)",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "Desescalar a las 48–72 h hasta completar 7 días totales"
+                },
+                "adjustments": {
+                  "renal": "Ajuste obligatorio si CrCl <=50 mL/min para evitar neurotoxicidad/convulsiones.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Ajustar estrictamente según TFG real.",
+                  "pregnancy_lactation": "Seguro en sepsis grave materna."
+                },
+                "tdm_target": "Defervescencia en 48–72 h y desescalada según antibiograma",
+                "monitoring_parameters": [
+                  "TFG diaria",
+                  "Urocultivo/hemocultivos a 48 h",
+                  "CRUCE OBLIGATORIO con ácido valproico"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "cauti_septic_or_esbl_risk_empiric",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.12
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: CONTRAINDICACIÓN ABSOLUTA con ácido valproico (caída >60–90% de valproemia -> estatus epiléptico)."
+              }
+            },
+            {
+              "drug_name_es": "Ceftriaxona IV (opción dirigida de espectro acotado si sin riesgo Pseudomonas ni BLEE)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina de 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "alternative_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1–2 g IV cada 24 horas en CAUTI comunitaria/sin factores de riesgo de Pseudomonas o BLEE",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "Hasta paso a vía oral según antibiograma (7 d totales)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste aislado.",
+                  "elderly_frail": "Bien tolerada; vigilar C. difficile.",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Sensibilidad del urocultivo",
+                  "Curva térmica"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cauti_non_esbl_non_pseudomonas",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.08
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "cauti_2L_oral_stepdown_levofloxacin_or_ciprofloxacin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Paso Oral Dirigido / CAUTI Leve Sensible: Levofloxacino 750 mg VO c/24 h × 5 días (o Ciprofloxacino 500 mg c/12 h × 7 días según antibiograma)",
+          "selection_criteria": "Desescalada oral una vez afebril y con susceptibilidad confirmada a fluoroquinolonas (o manejo ambulatorio en CAUTI leve no séptica con resistencia local <10%); alternativa TMP-SMX si sensible.",
+          "non_pharmacological_measures": [
+            "Confirmar susceptibilidad en antibiograma antes de completar vía oral con fluoroquinolona",
+            "Separar >=2–4 h de calcio, hierro y antiácidos y vigilar tendinopatía/QTc en mayores de 65 años"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_CAUTI_2009",
+              "recommendation_class": "Moderate",
+              "evidence_level": "Grade B",
+              "section_or_note": "Un curso de 5 días de levofloxacino 750 mg/día puede considerarse en pacientes con CAUTI no severa y aislado susceptible."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Levofloxacino VO (paso oral dirigido según antibiograma)",
+              "inn_en": "levofloxacin",
+              "drug_class": "Fluoroquinolona de alta biodisponibilidad urinaria",
+              "rxcui": "82122",
+              "atc": [
+                "J01MA12"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "750 mg VO cada 24 horas por 5 días (si CrCl 20–49 mL/min: 750 mg c/48 h)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas (ajustar si CrCl <50)",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días totales"
+                },
+                "adjustments": {
+                  "renal": "Ajuste obligatorio si CrCl <50 mL/min (750 mg cada 48 h).",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Vigilar delirium, tendinopatía y QTc; preferir TMP-SMX o betalactámico si sensible en frágiles.",
+                  "pregnancy_lactation": "Evitar en embarazo."
+                },
+                "tdm_target": "Resolución clínica sostenida",
+                "monitoring_parameters": [
+                  "Susceptibilidad del cultivo",
+                  "QTc",
+                  "Separación de cationes divalentes"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "levofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 750.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "cauti_oral_stepdown_susceptible",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.06
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_CAUTI_MEROPENEM_VALPROATE_SEIZURE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "requires_proposed_drug_ids": [
+        "meropenem"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "Interacción farmacocinética crítica en CAUTI: meropenem reduce en >60–90% las concentraciones séricas de ácido valproico en 24–48 h causando crisis convulsivas y estatus epiléptico refractario. Sustituir carbapenémico (ej. cefepime o piperacilina-tazobactam según antibiograma) o cambiar antiepiléptico con Neurología.",
+      "guideline_ref": "AJKD_UTI_CORE_2024"
+    },
+    {
+      "id": "DXGR_CAUTI_NITROFURANTOIN_INADEQUATE_TISSUE",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "J01XE01"
+      ],
+      "trigger_rx_tags": [
+        "NITROFURANTOIN",
+        "URINARY_ANTISEPTIC"
+      ],
+      "message": "Evitar nitrofurantoína en CAUTI febril/complicada: carece de penetración parenquimatosa renal y niveles séricos terapéuticos, y está contraindicada con TFGe <30 mL/min.",
+      "guideline_ref": "IDSA_CAUTI_2009"
+    },
+    {
+      "id": "DXGR_CAUTI_FQ_QT_AND_CATION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "calcium_carbonate",
+        "clarithromycin"
+      ],
+      "requires_proposed_drug_ids": [
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "A12AA",
+        "J01FA"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN",
+        "POLYVALENT_CATION"
+      ],
+      "message": "Riesgo de Torsades de Pointes (suma QT_KNOWN con amiodarona/macrólidos) y quelación intestinal por carbonato de calcio con levofloxacino oral: vigilar QTc o cambiar a alternativa dirigida, y separar cationes >=2–4 h.",
+      "guideline_ref": "AJKD_UTI_CORE_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_CAUTI_2009"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AJKD_UTI_CORE_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "20175247",
+      "note": "Hooton et al. CID 2010 (IDSA CAUTI Clinical Practice Guidelines)"
+    },
+    {
+      "type": "PMID",
+      "id": "37906240",
+      "note": "Al Lawati et al. AJKD 2024 (Urinary Tract Infections Core Curriculum 2024)"
+    },
+    {
+      "type": "PMID",
+      "id": "28973215",
+      "note": "Gupta et al. Ann Intern Med 2017 (Urinary Tract Infection)"
+    },
+    {
+      "type": "PMID",
+      "id": "39283848",
+      "note": "Fletke et al. Am Fam Physician 2024 (Urinary Catheter Management)"
+    },
+    {
+      "type": "ICD11",
+      "id": "GC08.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "0cd494478d0c4dfc",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_nephrology_urology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

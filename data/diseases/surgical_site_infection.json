@@ -1,0 +1,874 @@
+{
+  "id": "surgical_site_infection",
+  "name_es": "Infección de Sitio Quirúrgico (Superficial / Profunda / Órgano-Espacio)",
+  "name_en": "Surgical Site Infection (Superficial, Deep, and Organ/Space)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "NE81.2",
+      "title_es": "Infección del sitio quirúrgico",
+      "title_en": "Surgical site infection",
+      "chapter_code": "22",
+      "chapter_name_es": "Traumatismos, intoxicaciones u otras consecuencias de causas externas"
+    },
+    "cross_maps": {
+      "icd10": [
+        "T81.41XA",
+        "T81.42XA",
+        "T81.43XA"
+      ],
+      "snomed_ct": [
+        "432119003",
+        "270496005"
+      ],
+      "mondo": [
+        "MONDO:0024586"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D013530"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "ISQ",
+      "Infección de herida quirúrgica",
+      "Infección incisional superficial o profunda",
+      "Infección quirúrgica de órgano-espacio"
+    ],
+    "synonyms_en": [
+      "Surgical site infection",
+      "SSI",
+      "Postoperative wound infection",
+      "Organ-space surgical site infection"
+    ],
+    "specialties": [
+      "Cirugía General",
+      "Infectología",
+      "Terapia Intensiva",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Piel y Tejidos Blandos",
+      "Digestivo-Abdominal"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección nosocomial o post-alta que compromete el sitio operatorio dentro de los 30 días posteriores a un procedimiento quirúrgico (o 90 días cuando se implanta prótesis o malla), clasificada por criterios CDC/NHSN en: (1) incisional superficial (piel y tejido subcutáneo), (2) incisional profunda (fascia y planos musculares) y (3) órgano/espacio (colección o absceso intraabdominal, fuga anastomótica o empiema). Según la guía IDSA SSTI, el pilar innegociable es el control de foco mecánico (apertura de suturas, drenaje y desbridamiento o drenaje percutáneo/quirúrgico), reservando antibióticos sistémicos para celulitis >5 cm, fiebre/SIRS (>38.5 °C o FC >110), plano profundo u órgano-espacio, con microbiología guiada por el tipo de cirugía (S. aureus/estreptococos en cirugía limpia; enterobacterias + Bacteroides anaerobios en cirugía gastrointestinal/colorrectal).",
+    "fisiopatologia_esencial": "Contaminación bacteriana endógena (flora cutánea o mucosa digestiva/biliar/genitourinaria) o exógena del lecho quirúrgico favorecida por isquemia tisular local, hematomas/seromas, cuerpos extraños (mallas/prótesis), hiperglucemia perioperatoria e inmunodepresión -> proliferación polimicrobiana, supuración y riesgo de sepsis.",
+    "epidemiologia_clave": "Afecta globalmente al 2–5% de las cirugías limpias y hasta 10–25% de la cirugía gastrointestinal/colorrectal; constituye una de las principales causas de reingreso quirúrgico, estancia prolongada y mortalidad postoperatoria cuando progresa a ISQ órgano-espacio o sepsis.",
+    "factores_de_riesgo": [
+      "Cirugía limpia-contaminada, contaminada o sucia (especialmente colorrectal, hepatobiliar y urgencias abdominales)",
+      "Diabetes mellitus / hiperglucemia perioperatoria (>180 mg/dL), obesidad, desnutrición e hipoalbuminemia",
+      "Tabaquismo, inmunosupresión/corticoides, tiempo operatorio prolongado o transfusión masiva",
+      "Presencia de implantes/mallas protésicas o falla en la profilaxis antibiótica preincisional"
+    ],
+    "contextos_atencion": [
+      "ward",
+      "outpatient",
+      "emergency",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "Regla de oro IDSA SSTI: la apertura y drenaje de una ISQ incisional superficial es la intervención primaria; si el eritema es <5 cm, la temperatura <38.5 °C y FC <110 lpm sin compromiso fascial, suele resolver sin antibióticos sistémicos.",
+      "Reloj microbiológico postoperatorio: una infección de herida que irrumpe en las PRIMERAS 24–48 horas con fiebre alta, dolor extremo o secreción en 'agua de lavado de carne' obliga a descartar inmediatamente Streptococcus pyogenes (grupo A) o Clostridium perfringens necrotizantes.",
+      "Nunca enviar hisopado superficial de piel intacta o bordes cutáneos para cultivo (refleja colonización): tomar aspirado con jeringa o tejido profundo tras lavar la herida.",
+      "En cirugía gastrointestinal/colorrectal, toda ISQ profunda o de órgano-espacio requiere cobertura contra Enterobacterales (incluido riesgo BLEE si hospitalización prolongada) + Bacteroides fragilis anaerobio + control de foco (drenaje percutáneo guiado por TC o relaparotomía)."
+    ],
+    "trampas_diagnosticas": [
+      "Tratar una herida quirúrgica fluctuante y purulenta SOLO con antibióticos orales sin abrir los puntos ni drenar el pus: garantiza fracaso clínico y extensión hacia planos fasciales.",
+      "Confundir un hematoma/seroma postoperatorio no infectado o un eritema reaccional leve en los puntos (<2 cm en días 1–3) con una ISQ bacteriana.",
+      "Subestimar una ISQ de órgano-espacio (fuga anastomótica/absceso intraabdominal) cuando la incisión cutánea luce aparentemente sana pero el paciente presenta íleo, taquicardia y PCR >150 mg/L en día 4–6."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "acute_abdominal_wall_necrotizing",
+        "icd11_code": "1B70.Y",
+        "name_es": "Infección Necrotizante de Pared Abdominal / Fascitis Necrotizante",
+        "distinguishing_clue": "Dolor desproporcionado, aparición hiperaguda (<48 h), bullas hemorrágicas, crepitación/gas subcutáneo y shock séptico (emergencia quirúrgica de desbridamiento)."
+      },
+      {
+        "disease_id": "postoperative_ileus",
+        "icd11_code": "DA93.0",
+        "name_es": "Íleo Paralítico Postoperatorio No Complicado",
+        "distinguishing_clue": "Detención del tránsito sin fiebre ni colección intraabdominal o fuga en la TC abdominopélvica con contraste."
+      },
+      {
+        "disease_id": "sepsis_septic_shock",
+        "icd11_code": "1G40",
+        "name_es": "Sepsis Postoperatoria de Otro Foco (NAVM, ITU por Sonda, Bacteriemia por Catéter)",
+        "distinguishing_clue": "Herida limpia y TC abdominal sin colecciones; foco localizado en pulmón, catéter venoso central o vía urinaria."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ssi_purulent_incisional_drainage",
+      "name": "Drenaje purulento espontáneo o al abrir la incisión quirúrgica dentro de los 30 días (o 90 días con malla/prótesis)",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 10.0,
+        "high": 24.0
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "independence_group": "ssi_purulence",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Criterio definitorio directo de ISQ según CDC/NHSN; exige apertura inmediata, lavado y toma de muestra profunda si es grave.",
+      "snomed_ct": "432119003",
+      "narrative_phrases_es": [
+        "drenaje purulento de herida quirurgica postoperatoria",
+        "infeccion de sitio quirurgico con pus y dehiscencia"
+      ]
+    },
+    {
+      "id": "ssi_wound_erythema_induration_dehiscence",
+      "name": "Eritema progresivo (>5 cm desde los bordes), induración, calor local, dolor incisional creciente o dehiscencia espontánea",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 4.0,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.34
+      },
+      "independence_group": "ssi_local_inflammation",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Un eritema que avanza >5 cm de los bordes o se acompaña de induración tensa indica celulitis asociada que requiere antibiótico adyuvante al drenaje."
+    },
+    {
+      "id": "ssi_postop_fever_day5_plus",
+      "name": "Fiebre postoperatoria (>=38.0 °C) típica a partir del día 4–10 (si <48 h, alerta máxima de infección necrotizante estreptocócica/clostridial)",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.6
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.62
+      },
+      "independence_group": "ssi_fever_axis",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La fiebre postoperatoria más allá de las 72–96 h exige inspeccionar minuciosamente la herida y evaluar colecciones profundas.",
+      "coarse_parent_ids": [
+        "concept_fever"
+      ]
+    },
+    {
+      "id": "ssi_red_flag_sepsis_deep_organ_space_crepitus",
+      "name": "Shock séptico/hipotensión (PAS <90 mmHg), defensa peritoneal (ISQ órgano-espacio) o crepitación/bullas hemorrágicas (sospecha necrotizante)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.58,
+        "high": 0.82
+      },
+      "independence_group": "ssi_critical_sepsis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Obliga a paquete sepsis (<1 h antibiótico IV amplio espectro), TC urgente y drenaje/desbridamiento quirúrgico emergente.",
+      "coarse_parent_ids": [
+        "concept_hypotension",
+        "concept_peritoneal_rebound_guarding"
+      ]
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": true,
+    "rationale": "En ISQ con sepsis, plano profundo u órgano-espacio no se debe demorar la antibioticoterapia IV ni el control de foco mientras aguardan resultados de cultivo (48 h)."
+  },
+  "pretest_priors_by_setting": {
+    "ward": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.11
+    },
+    "emergency": {
+      "low": 0.05,
+      "high": 0.13
+    },
+    "icu": {
+      "low": 0.08,
+      "high": 0.2
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "ward": 62.0,
+      "outpatient": 52.0,
+      "emergency": 65.0,
+      "icu": 75.0
+    },
+    "fn_catastrophic_k": 68.0,
+    "fp_catastrophic_k": 26.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.015,
+      "ward": 0.14,
+      "emergency": 0.22,
+      "icu": 0.4
+    },
+    "acute_instability_delay_rate_per_hour": 0.5,
+    "acute_instability_red_flag_ids": [
+      "ssi_red_flag_sepsis_deep_organ_space_crepitus"
+    ],
+    "l_anchor_full_clu": 9.5,
+    "l_anchor_emp_clu": 2.2,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.2
+  },
+  "definitional_gate": {
+    "criteria_id": "cdc_idsa_ssi_criteria",
+    "required_item_ids": [
+      "ssi_crit_within_30_90_days",
+      "ssi_crit_clinical_imaging_or_micro"
+    ],
+    "gold_standard_item_ids": [
+      "ssi_crit_clinical_imaging_or_micro"
+    ],
+    "blocking_message_es": "Criterios CDC/IDSA de ISQ: confirmar ventana postoperatoria (30 días o 90 días con prótesis) y evidencia de drenaje purulento, colección en imagen o cultivo profundo positivo."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ssi_stat_wound_opening_sepsis_bundle",
+      "name": "Apertura/drenaje de herida + hemocultivos + antibiótico IV de amplio espectro (<1 h si sepsis) y evaluación quirúrgica por colección órgano-espacio o fascitis",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "ssi_red_flag_sepsis_deep_organ_space_crepitus"
+      ],
+      "reason_es": "Guías IDSA SSTI y Surviving Sepsis Campaign 2021: en ISQ complicada con sepsis o compromiso profundo/órgano-espacio, el control de foco precoz y antibióticos IV reducen drásticamente la mortalidad.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ssi_deep_wound_fluid_culture",
+      "name": "Cultivo microbiológico de aspirado profundo, tejido o colección drenada (evitar hisopado cutáneo superficial)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar patógeno causal (S. aureus/SARM, Enterobacterales BLEE, Pseudomonas o Bacteroides) y dirigir el desescalamiento antibiótico.",
+      "expected_findings": "Aislamiento de flora monomicrobiana (cirugía limpia) o polimicrobiana aerobio-anaerobia (cirugía GI) con antibiograma.",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 25.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "ward",
+        "outpatient",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "ssi_microbiology",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_SSTI_2014"
+      ],
+      "source_ref": "IDSA_SSTI_2014",
+      "is_gold_standard": true,
+      "limitations_and_pitfalls": "El hisopado superficial arroja colonizantes cutáneos y carece de valor; no retrasar antibióticos empíricos en sepsis esperando el cultivo."
+    },
+    {
+      "id": "ssi_ct_or_us_deep_collection",
+      "name": "TC abdominopélvica con contraste (ISQ profunda/órgano-espacio) o ecografía de pared abdominal",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Detectar absceso drenable de pared, dehiscencia fascial, fuga anastomótica, colección intraabdominal o gas subcutáneo necrotizante.",
+      "expected_findings": "Colección líquida con realce periférico en anillo, burbujas de gas patológicas o disrupción de planos fasciales/anastomóticos.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.15,
+      "care_settings": [
+        "ward",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "ssi_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "IDSA_SSTI_2014",
+        "SSC_SEPSIS_2021"
+      ],
+      "source_ref": "IDSA_SSTI_2014"
+    },
+    {
+      "id": "ssi_crp_wbc_lactate_renal_panel",
+      "name": "Hemograma, PCR sérica (>150 mg/L en día 3–5), lactato y creatinina/TFG basal",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Identificar inflamación secundaria desproporcionada al trauma quirúrgico basal, disfunción orgánica séptica y ajustar dosis antibióticas por TFG.",
+      "expected_findings": "Leucocitosis con neutrofilia y segundo pico de PCR ascendente tras el día 3 postoperatorio.",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.6
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 1.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "ward",
+        "outpatient",
+        "emergency",
+        "icu"
+      ],
+      "independence_group": "ssi_inflam_panel",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "SSC_SEPSIS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "cdc_idsa_ssi_criteria",
+      "name": "Criterios Diagnósticos de Infección de Sitio Quirúrgico (CDC / IDSA SSTI)",
+      "source_guideline_ref": "IDSA_SSTI_2014",
+      "criteria_type": "categorical_rules",
+      "summary": "Infección dentro de los 30 días postoperatorios (90 días con implante/malla) confirmada por drenaje purulento, colección en imagen, apertura quirúrgica con signos inflamatorios o aislamiento microbiológico profundo.",
+      "items": [
+        {
+          "id": "ssi_crit_within_30_90_days",
+          "label": "Aparición dentro de los 30 días posteriores a la cirugía (o 90 días si involucra malla/prótesis profunda)",
+          "group": "ssi_time",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "ssi_purulent_incisional_drainage",
+                  "state": "present"
+                },
+                {
+                  "op": "finding",
+                  "id": "ssi_wound_erythema_induration_dehiscence",
+                  "state": "present"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ssi_crit_clinical_imaging_or_micro",
+          "label": "Drenaje purulento, dehiscencia/eritema con apertura, absceso en TC/ecografía o cultivo profundo positivo",
+          "group": "ssi_confirm",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "ssi_purulent_incisional_drainage",
+                  "state": "present"
+                },
+                {
+                  "op": "test_state",
+                  "id": "ssi_ct_or_us_deep_collection",
+                  "values": [
+                    "positive"
+                  ]
+                },
+                {
+                  "op": "test_state",
+                  "id": "ssi_deep_wound_fluid_culture",
+                  "values": [
+                    "positive"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "SSI_CONFIRMED",
+          "label": "Infección de Sitio Quirúrgico Confirmada",
+          "required_item_ids": [
+            "ssi_crit_within_30_90_days",
+            "ssi_crit_clinical_imaging_or_micro"
+          ],
+          "clinical_action": "Asegurar control de foco (apertura/drenaje de herida o drenaje percutáneo/quirúrgico), clasificar plano (superficial vs profunda/órgano-espacio) e iniciar antibióticos dirigidos si celulitis >5 cm, SIRS o plano profundo."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Extensión desde el plano subcutáneo hacia fascia (eventración/dehiscencia eviscerada), abscesos intraabdominales complejos, bacteriemia secundaria, shock séptico y muerte.",
+    "expected_course_treated": "Con control de foco oportuno y antibioticoterapia adecuada a la flora quirúrgica, la fiebre y el eritema ceden en 48–72 h; las heridas abiertas granulan por segunda intención o con terapia de presión negativa (VAC).",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Apyrexia, descenso de PCR/leucocitos, reducción del eritema perilesional y ajuste dirigido según cultivo profundo.",
+        "action_if_no_response": "Reexplorar herida o repetir TC abdominal buscando colección residual no drenada, fuga anastomótica, infección de malla o patógeno resistente (SARM/BLEE)."
+      },
+      {
+        "timeframe": "7–14 días",
+        "expected_markers": "Resolución infecciosa que permite suspender antibióticos (4–7 días tras control de foco completo en órgano-espacio) y continuidad de curaciones locales.",
+        "action_if_no_response": "Descartar fístula enterocutánea, cuerpo extraño/malla infectada que requiera explante o infección fúngica en UCI."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "ISQ Incisional Superficial (piel/subcutáneo: apertura + drenaje; antibióticos solo si celulitis >5 cm o SIRS)",
+      "ISQ Incisional Profunda (fascia/músculo: exploración/desbridamiento + antibióticos sistémicos)",
+      "ISQ de Órgano-Espacio (absceso intraabdominal/fuga: drenaje percutáneo/quirúrgico + antibióticos IV amplio espectro)"
+    ],
+    "complications": [
+      {
+        "name": "Sepsis / shock séptico postoperatorio y falla multiorgánica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipotensión, lactato >2 mmol/L, oliguria y confusión aguda."
+      },
+      {
+        "name": "Dehiscencia fascial aguda (evisceración), eventración tardía o infección crónica de malla protésica",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Salida repentina de líquido asalmonado abundante por la incisión o fístula crónica sobre malla."
+      }
+    ],
+    "prognosis": "Favorable en ISQ superficiales; mortalidad significativa (10–30%) en ISQ órgano-espacio con sepsis grave o demora en el control de foco.",
+    "escalation_or_hospitalization_criteria": [
+      "ISQ profunda u órgano-espacio, fiebre alta/SIRS, inmunosupresión, implante/malla infectada o sospecha necrotizante -> internación, antibióticos IV y manejo quirúrgico/intervencionista",
+      "ISQ superficial estable sin SIRS -> manejo ambulatorio con apertura, curaciones y control a las 48 h"
+    ],
+    "follow_up_and_monitoring": "Inspección diaria de herida, demarcación del borde de eritema con marcador, vigilancia de glucemia (<180 mg/dL) y desescalamiento antibiótico al disponer de cultivos profundos."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ssi_stratified_superficial_deep_organ_space",
+      "scenario_label": "Terapia Estratificada de ISQ: Control de Foco + Cobertura según Cirugía y Gravedad (IDSA SSTI / SSC 2021)",
+      "care_settings": [
+        "ward",
+        "outpatient",
+        "emergency",
+        "icu"
+      ],
+      "patient_population": "Adultos con infección de sitio quirúrgico (superficial con celulitis/SIRS, profunda u órgano-espacio)",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ssi_1L_superficial_gi_amoxclav_or_cipro",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (ISQ Superficial con Celulitis >5 cm / Fiebre tras Apertura y Drenaje en Cirugía GI): Amoxicilina-Clavulánico VO o Ciprofloxacino VO (+ Metronidazol)",
+          "selection_criteria": "Pacientes estables con ISQ incisional superficial tras cirugía gastrointestinal/biliar con celulitis >5 cm o fiebre moderada una vez abierta y drenada la herida (en cirugía limpia no-GI, cefalexina/cefazolina cubre S. aureus).",
+          "non_pharmacological_measures": [
+            "Apertura de puntos en la zona fluctuante/eritematosa, evacuación de pus/hematoma, lavado abundante con solución fisiológica y curación húmeda (control de foco obligatorio)",
+            "Control estricto de glucemia (<180 mg/dL) y soporte nutricional",
+            "Revisar evolución a las 48 horas y desescalar según cultivo profundo"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "IDSA_SSTI_2014",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "High Quality",
+              "section_or_note": "Apertura y drenaje primario; en cirugía de tracto intestinal/genital con SIRS o celulitis >5 cm añadir cobertura frente a bacilos Gram-negativos y anaerobios."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amoxicilina / Ácido clavulánico",
+              "inn_en": "amoxicillin_clavulanate",
+              "drug_class": "Betalactámico/inhibidor de betalactamasas (cobertura mixta GI/cutánea)",
+              "rxcui": "19711",
+              "atc": [
+                "J01CR02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "875/125 mg VO cada 12 horas durante 5–7 días tras apertura de herida",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5 a 7 días tras control de foco local"
+                },
+                "adjustments": {
+                  "renal": "Ajustar a 500/125 mg c/12–24 h si TFG <30 mL/min.",
+                  "hepatic": "Vigilar hepatotoxicidad colestásica si antecedente.",
+                  "elderly_frail": "Vigilar diarrea por C. difficile.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Regresión de eritema demarcado a 48 h",
+                  "Apyrexia y cultivo profundo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1750.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ssi_superficial_gi_polymicrobial",
+                  "indication_criticality": 75,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J01CR -> PENICILLIN_BLI, BETA_LACTAM_HYDROPHILIC, ANTIMICROBIAL)."
+              }
+            },
+            {
+              "drug_name_es": "Ciprofloxacino (alternativa en alergia a betalactámicos, asociado a metronidazol)",
+              "inn_en": "ciprofloxacin",
+              "drug_class": "Fluoroquinolona antienterobacterias (QT_KNOWN)",
+              "rxcui": "2551",
+              "atc": [
+                "J01MA02"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO cada 12 horas (asociar siempre metronidazol 500 mg c/8h para cobertura anaerobia en cirugía GI)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5 a 7 días en alergia confirmada a betalactámicos"
+                },
+                "adjustments": {
+                  "renal": "Reducir a 500 mg c/24 h si TFG <30 mL/min.",
+                  "hepatic": "Sin ajuste mayor.",
+                  "elderly_frail": "Vigilar tendinopatía, delirium y QTc.",
+                  "pregnancy_lactation": "Evitar en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Separación >=2–4 h de calcio/hierro/antiácidos",
+                  "QTc y función renal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ciprofloxacin",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ssi_superficial_gi_betalactam_allergy",
+                  "indication_criticality": 72,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar quelación con cationes y prolongación de QT."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ssi_2L_deep_organ_space_meropenem_linezolid",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea (ISQ Profunda / Órgano-Espacio Nosocomial o Sepsis): Drenaje Percutáneo/Quirúrgico + Meropenem IV + Linezolid IV (si riesgo SARM/AKI)",
+          "selection_criteria": "Infección quirúrgica profunda, absceso intraabdominal/órgano-espacio nosocomial o paciente séptico con riesgo de Enterobacterales BLEE, Pseudomonas y SARM (desescalar a las 48–72 h según cultivos).",
+          "non_pharmacological_measures": [
+            "Drenaje percutáneo guiado por TC o relaparotomía/desbridamiento urgente para control de foco definitivo",
+            "Desescalar a esquema dirigido (4–7 días tras control de foco efectivo según ensayo STOP-IT) al recibir antibiograma"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "SSC_SEPSIS_2021",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Moderate to High Quality",
+              "section_or_note": "Antibioticoterapia IV de amplio espectro en <1 h en sepsis postoperatoria acoplada a control de foco inmediato y desescalamiento microbiológico."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Meropenem IV",
+              "inn_en": "meropenem",
+              "drug_class": "Carbapenémico antipseudomónico y antianaerobio de amplio espectro",
+              "rxcui": "29561",
+              "atc": [
+                "J01DH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "1000 mg IV cada 8 horas en infusión extendida (3 horas) si shock séptico o UCI",
+                "route": "iv",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "4 a 7 días tras control de foco adecuado (desescalar según cultivos)"
+                },
+                "adjustments": {
+                  "renal": "TFG 26–50: 1 g c/12h; TFG 10–25: 500 mg c/12h; TFG <10: 500 mg c/24h.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Ajustar por TFG estimada.",
+                  "pregnancy_lactation": "Seguro cuando está indicado por sepsis grave."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos y cultivo de colección para desescalar",
+                  "TFG/creatinina diaria",
+                  "Verificar ausencia de valproato basal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "meropenem",
+                "medication_order_template": {
+                  "daily_dose_mg": 3000.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ssi_organ_space_nosocomial_sepsis",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.08
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: CONTRAINDICACIÓN ABSOLUTA con ácido valproico (caída 60–90% de valproatemia en <48 h)."
+              }
+            },
+            {
+              "drug_name_es": "Linezolid IV (cobertura SARM si riesgo o nefrotoxicidad por vancomicina)",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona anti-SARM (inhibidor MAO reversible)",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV cada 12 horas (pasar a VO 600 mg c/12h si estable; suspender si cultivos descartan SARM)",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 4,
+                  "max_days": 7,
+                  "label": "Suspender en 48–72 h si cultivos negativos para SARM; 5–7 días si confirmado"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (ventaja sobre vancomicina en AKI séptica).",
+                  "hepatic": "Precaución en cirrosis avanzada (vigilar plaquetopenia/lactato).",
+                  "elderly_frail": "Vigilar plaquetas y riesgo serotoninérgico con ISRS/fentanilo.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio frente a vancomicina."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Recuento plaquetario si >7–10 días",
+                  "Cruce obligatorio contra ISRS/IRSN/opioides serotoninérgicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ssi_mrsa_nosocomial_coverage",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: CONTRAINDICACIÓN FDA con ISRS/IRSN (paroxetina/venlafaxina) por síndrome serotoninérgico grave."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_SSI_MEROPENEM_VALPROATE_SEIZURE",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "valproate"
+      ],
+      "trigger_atc_prefixes": [
+        "N03AG01"
+      ],
+      "trigger_rx_tags": [
+        "VALPROATE"
+      ],
+      "message": "Contraindicación crítica: meropenem combinado con ácido valproico desploma niveles séricos de valproato 60–90% en <48 h precipitando estatus epiléptico; sustituir carbapenémico por piperacilina-tazobactam o cefepime + metronidazol.",
+      "guideline_ref": "SSC_SEPSIS_2021",
+      "requires_proposed_drug_ids": [
+        "meropenem"
+      ]
+    },
+    {
+      "id": "DXGR_SSI_LINEZOLID_SSRI_SEROTONIN",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "paroxetine",
+        "venlafaxine",
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX16"
+      ],
+      "trigger_rx_tags": [
+        "SSRI_OR_SNRI"
+      ],
+      "message": "Alerta FDA de síndrome serotoninérgico grave: evitar linezolid en pacientes bajo ISRS/IRSN (paroxetina, venlafaxina) u opioides serotoninérgicos (fentanilo); seleccionar vancomicina o daptomicina para cobertura SARM.",
+      "guideline_ref": "IDSA_SSTI_2014",
+      "requires_proposed_drug_ids": [
+        "linezolid"
+      ]
+    },
+    {
+      "id": "DXGR_SSI_CIPRO_CATION_QT",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "calcium_carbonate",
+        "amiodarone"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA",
+        "C01BD01"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION",
+        "QT_KNOWN"
+      ],
+      "message": "Ciprofloxacino con cationes polivalentes (carbonato de calcio) o fármacos QT_KNOWN (amiodarona): separar >=2–4 horas de cationes para evitar fracaso terapéutico y vigilar intervalo QTc.",
+      "guideline_ref": "IDSA_SSTI_2014",
+      "requires_proposed_drug_ids": [
+        "ciprofloxacin"
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "IDSA_SSTI_2014"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "SSC_SEPSIS_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "36964747",
+      "note": "Mengistu et al. Inquiry 2023 (Global Incidence of SSI meta-analysis)"
+    },
+    {
+      "type": "PMID",
+      "id": "34465107",
+      "note": "Stryja. Rozhl Chir 2021 (SSI local wound management meta-analysis)"
+    },
+    {
+      "type": "PMID",
+      "id": "31557586",
+      "note": "Tan et al. Spine J 2020 (Postoperative SSI prevention systematic review)"
+    },
+    {
+      "type": "ICD11",
+      "id": "NE81.2"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "76ef9b6e5c07b3d5",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_gastro_cirugia",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

@@ -6,8 +6,8 @@
  * Returns structured JSON 503 (never HTML!) when a /data/* or .json request fails offline.
  */
 
-const CACHE_NAME = "pascal-clinico-v7.0.0-448L4";
-const SHARD_CACHE_NAME = "pascal-clinico-shards-v7.0.0";
+const CACHE_NAME = "pascal-clinico-v8.0.0-773L4";
+const SHARD_CACHE_NAME = "pascal-clinico-shards-v8.0.0";
 const MAX_CACHED_CHAPTER_SHARDS = 8;
 
 const PRECACHE_ASSETS = [

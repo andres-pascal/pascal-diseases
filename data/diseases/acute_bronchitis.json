@@ -1,0 +1,783 @@
+{
+  "id": "acute_bronchitis",
+  "name_es": "Bronquitis Aguda",
+  "name_en": "Acute Bronchitis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "clinical_pattern_recognition",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "CA42.Z",
+      "title_es": "Bronquitis aguda, sin especificación",
+      "title_en": "Acute bronchitis, unspecified",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071201"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J20.9",
+        "J20.8"
+      ],
+      "snomed_ct": [
+        "10509002"
+      ],
+      "mondo": [
+        "MONDO:0005344"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001991"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Bronquitis aguda no complicada",
+      "Traqueobronquitis aguda viral",
+      "Tos aguda bronquial"
+    ],
+    "synonyms_en": [
+      "Acute bronchitis",
+      "Acute viral tracheobronchitis"
+    ],
+    "specialties": [
+      "Neumonología",
+      "Atención Primaria",
+      "Medicina Interna",
+      "Emergentología"
+    ],
+    "organ_systems": [
+      "Respiratorio"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Inflamación aguda autolimitada del árbol traqueobronquial de origen viral en >90% de los adultos inmunocompetentes (rinovirus, coronavirus, influenza, parainfluenza, VSR, metapneumovirus), caracterizada por tos aguda (<3 semanas, duración habitual 10–21 días) con o sin expectoración purulenta, en ausencia de neumonía ni EPOC descompensado (Guía CHEST 2018 — Irwin et al.). El eje diagnóstico es EXCLUIR clínicamente neumonía adquirida en la comunidad (NAC) mediante signos vitales normales (FC <=100 lpm, FR <=24 rpm, T <38 °C, SpO2 >=94%) y ausencia de consolidación focal. REGLA DE STEWARDSHIP: el esputo verde o amarillo refleja mieloperoxidasa neutrofílica y NO indica infección bacteriana; los antibióticos de rutina NO están indicados (salvo sospecha documentada de tos ferina por Bordetella pertussis).",
+    "fisiopatologia_esencial": "Infección viral del epitelio respiratorio traqueobronquial -> descamación epitelial, edema mucoso, hipersecreción mucosa e hiperreactividad bronquial transitoria mediada por exposición de terminaciones sensitivas tusígenas que puede persistir 2–3 semanas tras la aclaración viral.",
+    "epidemiologia_clave": "Uno de los cinco motivos más frecuentes de consulta en atención primaria (incidencia anual ~5% en adultos) y causa principal de sobreprescripción antibiótica ambulatoria injustificada (>60–70% reciben antibióticos innecesariamente pese a evidencia Grado A en contra).",
+    "factores_de_riesgo": [
+      "Exposición estacional a virus respiratorios (otoño-invierno) y contacto con convivientes sintomáticos",
+      "Tabaquismo activo/pasivo y exposición laboral a irritantes inhalados (prolongan la hiperreactividad bronquial)",
+      "Ausencia de vacunación actualizada contra influenza, COVID-19 y Tdap (riesgo de pertussis)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "El color verde/amarillo de la flema NO diferencia infección viral de bacteriana (CHEST 2018): refleja destrucción de neutrófilos y mieloperoxidasa.",
+      "En adultos <75 años con signos vitales normales (T <38 °C, FC <=100 lpm, FR <=24 rpm, SpO2 >=94%) y auscultación sin focos crepitantes/egofonía, la probabilidad de NAC es <1–2% y NO se requiere radiografía de tórax.",
+      "Explicar proactivamente que la tos dura en promedio 14–18 días reduce reconsultas y expectativa de antibióticos sin empeorar desenlaces.",
+      "Sospechar Bordetella pertussis si tos paroxística >2 semanas, gallo inspiratorio, vómito postusígeno o contacto epidemiológico (único escenario antibiótico con macrólido)."
+    ],
+    "trampas_diagnosticas": [
+      "Prescribir amoxicilina, claritromicina o levofloxacino en bronquitis aguda viral simple: aporta <0.5 días de reducción de tos a cambio de diarrea, candidiasis, prolongación QT y resistencia bacteriana.",
+      "Omitir radiografía de tórax en adultos mayores (>=75 años) o pacientes con taquicardia/taquipnea/fiebre persistente: la NAC geriátrica puede cursar afebril o con síntomas sutiles.",
+      "Rotular episodios recurrentes de 'bronquitis aguda' con sibilancias nocturnas sin evaluar asma bronquial no diagnosticada mediante espirometría."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40.0",
+        "name_es": "Neumonía Adquirida en la Comunidad (NAC)",
+        "distinguishing_clue": "Fiebre >=38 °C, taquipnea, taquicardia, hipoxemia, crepitantes focales, PCR >=100 mg/L o infiltrado en Rx de tórax."
+      },
+      {
+        "disease_id": "copd_acute_exacerbation",
+        "icd11_code": "CA22.0",
+        "name_es": "Exacerbación Aguda de EPOC",
+        "distinguishing_clue": "Fumador con EPOC conocido y aumento de disnea, volumen y purulencia del esputo (criterios Anthonisen -> sí puede requerir antibiótico y corticoides)."
+      },
+      {
+        "disease_id": "acute_severe_asthma",
+        "icd11_code": "CA23",
+        "name_es": "Exacerbación de Asma Bronquial",
+        "distinguishing_clue": "Sibilancias difusas recurrentes, opresión torácica, pico flujo reducido y antecedente atópico/asmático."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ab_acute_cough_lt_3_weeks_post_urti",
+      "name": "Tos aguda (<3 semanas, habitualmente 5–21 días) con o sin expectoración mucosa/purulenta tras pródromo viral",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "independence_group": "ab_cough",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Síntoma pivote; la duración media real de la tos viral es 14–18 días y el color del esputo no predice etiología bacteriana.",
+      "source_ref": "CHEST_COUGH_ALGORITHMS_2018",
+      "hpo_id": "HP:0012735",
+      "snomed_ct": "10509002",
+      "coarse_parent_ids": [
+        "concept_cough_unspecified",
+        "concept_productive_cough"
+      ],
+      "narrative_phrases_es": [
+        "tos aguda menor de 3 semanas",
+        "bronquitis aguda con flema",
+        "tos tras resfrio"
+      ]
+    },
+    {
+      "id": "ab_normal_vitals_no_focal_consolidation",
+      "name": "Ausencia de fiebre alta (>=38 °C), taquipnea (FR >24 rpm), taquicardia (FC >100 lpm) y crepitantes focales a la auscultación",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "independence_group": "ab_vitals_benign",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "La tríada de signos vitales normales + examen pulmonar sin consolidación focal excluye NAC con alto valor predictivo negativo en <75 años.",
+      "source_ref": "CHEST_COUGH_ALGORITHMS_2018",
+      "snomed_ct": "162864005",
+      "narrative_phrases_es": [
+        "signos vitales normales sin focos pulmonares",
+        "afebril sin crepitantes"
+      ]
+    },
+    {
+      "id": "ab_retrosternal_burning_transient_wheeze_rhonchi",
+      "name": "Ardor retroesternal con la tos, roncus móviles que aclaran al toser o sibilancias leves transitorias",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.6,
+        "high": 3.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "ab_tracheobronchial",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Los roncus difusos que modifican con la tos reflejan secreciones traqueobronquiales y NO consolidación alveolar.",
+      "source_ref": "CHEST_COUGH_ALGORITHMS_2018",
+      "hpo_id": "HP:0030828",
+      "snomed_ct": "56018004",
+      "coarse_parent_ids": [
+        "concept_wheezing_bronchospasm"
+      ]
+    },
+    {
+      "id": "ab_red_flag_pneumonia_hypoxemia_tachypnea_fever",
+      "name": "Bandera Roja de Neumonía/Complicación: fiebre >=38 °C persistente, FR >=24–30 rpm, FC >100 lpm, SpO2 <94% o crepitantes focales",
+      "kind": "vital_sign",
+      "frequency": "rare",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 0.15,
+        "high": 0.45
+      },
+      "lr_neg": {
+        "low": 1.15,
+        "high": 1.45
+      },
+      "independence_group": "ab_pneumonia_redflag",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "clinical_pearl": "Presencia de alteración de signos vitales o foco auscultatorio obliga a descartar NAC con Rx de tórax y NO asumir bronquitis simple.",
+      "source_ref": "van_Vugt_BMJ_2013",
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "271823003",
+      "coarse_parent_ids": [
+        "concept_fever",
+        "concept_tachypnea",
+        "concept_hypoxemia"
+      ]
+    },
+    {
+      "id": "ab_paroxysmal_cough_whoop_pertussis_clue",
+      "name": "Tos paroxística en accesos con vómito postusígeno o gallo inspiratorio (>14 días — sospecha de Bordetella pertussis)",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 1.3,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.75,
+        "high": 0.95
+      },
+      "independence_group": "ab_pertussis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Si se sospecha tos ferina en las primeras 3 semanas, solicitar PCR nasofaríngea y considerar macrólido para cortar transmisibilidad.",
+      "source_ref": "CHEST_COUGH_ALGORITHMS_2018",
+      "hpo_id": "HP:0031245",
+      "snomed_ct": "27836007"
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.08,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": false,
+    "rationale": "Diagnóstico clínico de patrón tras excluir NAC mediante signos vitales y examen físico; Rx de tórax y PCR reservados a signos vitales anormales, ancianos (>=75 años) o duda diagnóstica."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.06,
+      "high": 0.12
+    },
+    "emergency": {
+      "low": 0.08,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 18.0,
+      "emergency": 22.0
+    },
+    "fn_catastrophic_k": 45.0,
+    "fp_catastrophic_k": 24.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "emergency": 0.01
+    },
+    "acute_instability_delay_rate_per_hour": 0.35,
+    "acute_instability_red_flag_ids": [
+      "ab_red_flag_pneumonia_hypoxemia_tachypnea_fever"
+    ],
+    "l_anchor_full_clu": 3.0,
+    "l_anchor_emp_clu": 0.5,
+    "default_tx_harm_full_clu": 0.5,
+    "default_tx_harm_emp_clu": 0.3,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "ab_stat_cap_sepsis_ruleout",
+      "name": "Oximetría de pulso + Radiografía de tórax + PCR sérica ante signos vitales anormales (descarte obligatorio de NAC/sepsis)",
+      "category": "mimic_ruleout",
+      "reason_es": "La presencia de fiebre >=38 °C, taquipnea, taquicardia, hipoxemia o foco crepitante invalida el diagnóstico presuntivo de bronquitis aguda benigna y obliga a descartar neumonía adquirida en la comunidad (CHEST 2018 / ATS-IDSA 2019).",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l",
+        "heart_rate_bpm"
+      ],
+      "trigger_red_flag_ids": [
+        "ab_red_flag_pneumonia_hypoxemia_tachypnea_fever"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ab_clinical_vital_sign_pneumonia_screen",
+      "name": "Tamizaje Clínico Estructurado de Signos Vitales y Auscultación Pulmonar (Exclusión de NAC — CHEST 2018)",
+      "category": "clinical_exam",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Verificar normalidad de FC, FR, temperatura, SpO2 y ausencia de consolidación focal para sustentar bronquitis aguda sin irradiación ni antibióticos.",
+      "expected_findings": "T <38 °C, FC <=100 lpm, FR <=24 rpm, SpO2 >=94% y ausencia de egofonía/crepitantes focales.",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 0.1,
+      "invasiveness": "bedside_sign",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "ab_vitals_screen",
+      "axis_correlation_tier": "same_organ_system",
+      "guideline_refs": [
+        "CHEST_COUGH_ALGORITHMS_2018",
+        "ATS_IDSA_CAP_2019"
+      ],
+      "feeds_pascal_rx_labs": [],
+      "source_ref": "CHEST_COUGH_ALGORITHMS_2018"
+    },
+    {
+      "id": "ab_crp_pneumonia_stratification",
+      "name": "Proteína C Reactiva (PCR) cuantitativa en tos aguda en APS (estratificación viral vs NAC — van Vugt BMJ 2013)",
+      "category": "laboratory",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Cuando existe incertidumbre clínica, una PCR <20 mg/L respalda fuertemente bronquitis aguda viral autolimitada y evita antibióticos innecesarios, mientras PCR >=100 mg/L obliga a investigar NAC.",
+      "expected_findings": "PCR <20 mg/L favorece bronquitis aguda viral; PCR >=100 mg/L descarta bronquitis simple y orienta a NAC bacteriana.",
+      "lr_pos": {
+        "low": 1.8,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.25
+      },
+      "result_mode": "continuous_cutoffs",
+      "canonical_concept_id": null,
+      "evidence_grade": "B",
+      "evidence_origin": "cohort_study_dta",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "ab_inflammation",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CHEST_COUGH_ALGORITHMS_2018"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l"
+      ],
+      "source_ref": "van_Vugt_BMJ_2013",
+      "loinc_code": "1988-5",
+      "strata": [
+        {
+          "stratum_id": "crp_lt_20",
+          "label": "PCR baja (<20 mg/L — favorece bronquitis aguda viral, evitar antibióticos)",
+          "numeric_min": 0.0,
+          "numeric_max": 19.99,
+          "sslr": {
+            "low": 1.8,
+            "high": 4.2
+          },
+          "p_given_disease": 0.7,
+          "p_given_no_disease": 0.25
+        },
+        {
+          "stratum_id": "crp_20_to_99",
+          "label": "PCR intermedia (20–99 mg/L — zona gris, reevaluar clínicamente y según edad/vitales)",
+          "numeric_min": 20.0,
+          "numeric_max": 99.99,
+          "sslr": {
+            "low": 0.45,
+            "high": 0.95
+          },
+          "p_given_disease": 0.26,
+          "p_given_no_disease": 0.4
+        },
+        {
+          "stratum_id": "crp_ge_100",
+          "label": "PCR elevada (>=100 mg/L — en contra de bronquitis simple, sospechar NAC y solicitar Rx)",
+          "numeric_min": 100.0,
+          "numeric_max": null,
+          "sslr": {
+            "low": 0.06,
+            "high": 0.25
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.35
+        }
+      ],
+      "default_positive_stratum": "crp_lt_20",
+      "default_negative_stratum": "crp_ge_100"
+    },
+    {
+      "id": "ab_cxr_if_abnormal_vitals_or_elderly",
+      "name": "Radiografía de Tórax PA y Lateral (solo si vitales anormales, edad >=75 años o foco auscultatorio — ausencia de infiltrado)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar ausencia de consolidación parenquimatosa en pacientes con banderas rojas clínicas o duda de NAC.",
+      "expected_findings": "Parénquima pulmonar sin infiltrados alveolares nuevos (descarta NAC).",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.25,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "ab_cxr",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATS_IDSA_CAP_2019",
+        "CHEST_COUGH_ALGORITHMS_2018"
+      ],
+      "feeds_pascal_rx_labs": [],
+      "source_ref": "ATS_IDSA_CAP_2019",
+      "loinc_code": "36643-5",
+      "limitations_and_pitfalls": "NO solicitar de rutina en adultos <75 años con signos vitales normales y examen torácico sin consolidación."
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Resolución espontánea en la gran mayoría de los adultos inmunocompetentes en 10–21 días; la tos postinfecciosa puede persistir hasta 3–4 semanas sin implicar sobreinfección bacteriana.",
+    "expected_course_treated": "Con manejo sintomático, hidratación, educación sobre la evolución temporal y abstinencia tabáquica, los síntomas generales remiten en 3–5 días y la tos disminuye progresivamente en 2–3 semanas.",
+    "response_milestones": [
+      {
+        "timeframe": "3–5 días",
+        "expected_markers": "Resolución de febrícula/malestar general, signos vitales estables, sin disnea ni dolor pleurítico.",
+        "action_if_no_response": "Si aparece fiebre nueva >=38 °C, disnea o empeoramiento bifásico, reevaluar y realizar Rx de tórax para descartar NAC secundaria."
+      },
+      {
+        "timeframe": "14–21 días",
+        "expected_markers": "Mejoría sustancial o resolución completa de la tos sin sibilancias persistentes.",
+        "action_if_no_response": "Si la tos persiste >3–4 semanas, reclasificar como tos subaguda (evaluar tos postinfecciosa, pertussis, asma oculta o UACS)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Bronquitis aguda viral no complicada (<3 semanas, signos vitales normales)",
+      "Bronquitis aguda con hiperreactividad bronquial transitoria (sibilancias leves sin asma previa)",
+      "Sospecha de tos ferina por Bordetella pertussis (tos paroxística/emetizante)"
+    ],
+    "complications": [
+      {
+        "name": "Neumonía adquirida en la comunidad (NAC) secundaria o no reconocida",
+        "timing": "acute",
+        "severity": "moderate",
+        "clinical_clue": "Fiebre nueva o persistente >=38 °C, taquipnea, hipoxemia o foco crepitante."
+      },
+      {
+        "name": "Tos postinfecciosa prolongada (3–8 semanas) o desenmascaramiento de asma",
+        "timing": "subacute",
+        "severity": "mild",
+        "clinical_clue": "Tos seca persistente >3 semanas con hiperreactividad al aire frío o ejercicio."
+      }
+    ],
+    "prognosis": "Excelente y autolimitada en adultos sanos; el principal daño evitable es la iatrogenia por antibióticos innecesarios.",
+    "escalation_or_hospitalization_criteria": [
+      "SpO2 <92–94%, FR >=24–30 rpm, inestabilidad hemodinámica o sospecha de NAC -> derivación a guardia y Rx de tórax",
+      "Hemoptisis franca, inmunosupresión severa o descompensación de EPOC/insuficiencia cardíaca subyacente"
+    ],
+    "follow_up_and_monitoring": "Pautas de alarma claras por escrito (fiebre >=38 °C, falta de aire, dolor torácico, hemoptisis o tos >3 semanas sin tendencia a mejorar)."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "acute_bronchitis_adult_stewardship",
+      "scenario_label": "Manejo Sintomático y Stewardship Antimicrobiano en Bronquitis Aguda del Adulto (CHEST 2018)",
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "patient_population": "Adultos inmunocompetentes con bronquitis aguda viral sin NAC ni EPOC descompensado",
+      "default_horizon_days": 7,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ab_1L_symptomatic_zero_antibiotics",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (CHEST 2018): Manejo Sintomático (Paracetamol + Hidratación/Miel) — SIN Antibióticos de Rutina",
+          "selection_criteria": "Estándar de cuidado en >90% de los adultos con bronquitis aguda viral y signos vitales normales; educar sobre duración esperada de 2–3 semanas.",
+          "non_pharmacological_measures": [
+            "CERO antibióticos empíricos de rutina (no acortan significativamente la evolución y aumentan eventos adversos y resistencia)",
+            "Hidratación oral adecuada, miel nocturna (en adultos) y humidificación ambiental",
+            "Suspensión estricta de tabaco y evitación de humo/irritantes respiratorios",
+            "Entregar pautas de alarma claras (fiebre >=38 °C, disnea, hemoptisis o empeoramiento)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CHEST_COUGH_ALGORITHMS_2018",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "No prescribir antibióticos ni mucoactivos/corticoides sistémicos de rutina en bronquitis aguda no complicada; abordar expectativas del paciente con educación estructurada."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Paracetamol",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico / antipirético no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500–1000 mg VO cada 6–8 horas PRN (máximo 3 g/día; <=2 g/día si hepatopatía/alcohol)",
+                "route": "oral",
+                "frequency_label": "Cada 6–8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 7,
+                  "label": "3–7 días según fiebre leve, mialgias o molestia retroesternal"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste habitual (espaciar cada 8 h si TFG <30 mL/min).",
+                  "hepatic": "Limitar a <=2 g/día en cirrosis/hepatopatía crónica; evitar en falla hepática aguda.",
+                  "elderly_frail": "Preferir <=2–3 g/día vigilando duplicación con antigripales combinados.",
+                  "pregnancy_lactation": "Analgésico/antipirético de elección en embarazo y lactancia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Evitar duplicación con medicamentos combinados de venta libre",
+                  "Vigilar signos de alarma de NAC"
+                ],
+                "max_daily_dose_text": "3000 mg/día (2000 mg/día si hepatopatía o bajo peso)"
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_bronchitis_symptomatic_care",
+                  "indication_criticality": 45,
+                  "relapse_daily_hazard": 0.002
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: evita el riesgo de broncoespasmo o toxicidad GI/renal de los AINEs."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ab_adj_bronchodilator_or_pertussis_exception",
+          "line_kind": "adjunctive",
+          "line_rank": 2,
+          "line_label": "Adyuvante Selectivo: Salbutamol Inhalado (SOLO si sibilancias) o Claritromicina (SOLO si sospecha confirmada/epidemiológica de Pertussis)",
+          "selection_criteria": "Salbutamol únicamente en subgrupo con broncoespasmo/sibilancias audibles; macrólido EXCLUSIVAMENTE si sospecha clínica/epidemiológica de Bordetella pertussis.",
+          "non_pharmacological_measures": [
+            "Si sibilancias recurrentes tras bronquitis viral, programar espirometría diferida para descartar asma subyacente",
+            "En sospecha de tos ferina, indicar aislamiento respiratorio de gotas durante 5 días de macrólido y profilaxis a contactos vulnerables"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "CHEST_COUGH_ALGORITHMS_2018",
+              "recommendation_class": "Conditional Exception",
+              "evidence_level": "Grade B",
+              "section_or_note": "No usar beta-2 agonistas de rutina salvo sibilancias documentadas; reservar macrólidos exclusivamente para Bordetella pertussis."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Salbutamol inhalado (aerosol con aerocámara)",
+              "inn_en": "salbutamol",
+              "drug_class": "Broncodilatador beta-2 agonista de acción corta (SABA)",
+              "rxcui": "435",
+              "atc": [
+                "R03AC02"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "200 mcg (2 inhalaciones) cada 4–6 horas PRN solo si sibilancias o broncoespasmo",
+                "route": "inhaled",
+                "frequency_label": "Cada 4–6 horas PRN",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 10,
+                  "label": "Solo mientras persistan sibilancias audibles"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste hepático.",
+                  "elderly_frail": "Vigilar temblor, taquicardia e hipokalemia si cardiopatía isquémica.",
+                  "pregnancy_lactation": "Seguro durante embarazo y lactancia."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Frecuencia cardíaca",
+                  "Auscultación de sibilancias"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "inhaled",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_bronchitis_wheezing_rescue",
+                  "indication_criticality": 35,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (R03AC -> BRONCHODILATOR_BETA2, SABA): alerta antagonismo con betabloqueantes no selectivos."
+              }
+            },
+            {
+              "drug_name_es": "Claritromicina (EXCLUSIVO si sospecha de Bordetella pertussis)",
+              "inn_en": "clarithromycin",
+              "drug_class": "Antibiótico macrólido (inhibidor potente CYP3A4 / QT_KNOWN)",
+              "rxcui": "21212",
+              "atc": [
+                "J01FA09"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500 mg VO cada 12 horas por 7 días (SOLO en tos ferina; NO en bronquitis viral común)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 7,
+                  "label": "7 días (exclusivamente para erradicación de pertussis)"
+                },
+                "adjustments": {
+                  "renal": "Reducir dosis 50% si TFG <30 mL/min.",
+                  "hepatic": "Precaución en hepatopatía severa.",
+                  "elderly_frail": "Verificar QTc y estatinas/anticoagulantes CYP3A4 en Concomitant Pascal.",
+                  "pregnancy_lactation": "Preferir azitromicina si se requiere macrólido en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Revisión obligatoria de interacciones CYP3A4 (simvastatina, apixabán, colchicina)",
+                  "QTc basal si factores de riesgo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "clarithromycin",
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "acute_bronchitis_pertussis_exception",
+                  "indication_criticality": 55,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: inhibidor potente CYP3A4/P-gp y QT_KNOWN."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_AB_AVOID_ROUTINE_MACROLIDE_QT",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "levofloxacin",
+        "ciprofloxacin",
+        "clarithromycin"
+      ],
+      "trigger_atc_prefixes": [
+        "J01MA",
+        "J01FA"
+      ],
+      "trigger_rx_tags": [
+        "FLUOROQUINOLONE",
+        "MACROLIDE"
+      ],
+      "message": "Stewardship CHEST 2018: NO prescribir fluoroquinolonas (levofloxacino/ciprofloxacino) ni macrólidos de rutina en bronquitis aguda viral no complicada (sin beneficio clínico, riesgo de prolongación QT, tendinopatía, C. difficile y resistencia). Reservar macrólido exclusivamente para sospecha de Bordetella pertussis.",
+      "guideline_ref": "CHEST_COUGH_ALGORITHMS_2018"
+    },
+    {
+      "id": "DXGR_AB_NONSEL_BB_BRONCHOSPASM",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C07AA"
+      ],
+      "trigger_rx_tags": [
+        "NONSELECTIVE_BETA_BLOCKER",
+        "BRONCHOSPASM_RISK"
+      ],
+      "message": "Betabloqueante no selectivo (propranolol/carvedilol/nadolol) en bronquitis aguda con hiperreactividad bronquial: antagoniza receptores beta-2 y empeora la tos y el broncoespasmo postviral.",
+      "guideline_ref": "CHEST_COUGH_ALGORITHMS_2018"
+    },
+    {
+      "id": "DXGR_AB_NSAID_GI_BRONCHOSPASM",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "AINEs (ibuprofeno) en bronquitis aguda: pueden desencadenar broncoespasmo en pacientes con asma oculta/hiperreactividad bronquial y conllevan riesgo GI/renal; preferir paracetamol para alivio sintomático.",
+      "guideline_ref": "CHEST_COUGH_ALGORITHMS_2018"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "CHEST_COUGH_ALGORITHMS_2018"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ATS_IDSA_CAP_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "29080708",
+      "note": "Irwin RS et al. Chest 2018 (CHEST Cough Classification & Management Algorithms)"
+    },
+    {
+      "type": "PMID",
+      "id": "23633005",
+      "note": "van Vugt SF et al. BMJ 2013 (CRP in acute cough primary care to rule out CAP)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CA42.Z"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "d31e808fe9dc4700",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_pulmonology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

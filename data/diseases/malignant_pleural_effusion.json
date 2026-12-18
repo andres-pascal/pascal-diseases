@@ -1,0 +1,787 @@
+{
+  "id": "malignant_pleural_effusion",
+  "name_es": "Derrame Pleural Maligno",
+  "name_en": "Malignant Pleural Effusion (MPE)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "CB27.Y",
+      "title_es": "Otro derrame pleural especificado (Derrame pleural maligno)",
+      "title_en": "Other specified pleural effusion (Malignant pleural effusion)",
+      "chapter_code": "12",
+      "chapter_name_es": "Enfermedades del sistema respiratorio",
+      "foundation_uri": "http://id.who.int/icd/entity/1445071209"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J91.0"
+      ],
+      "snomed_ct": [
+        "109901000119102",
+        "60046008"
+      ],
+      "mondo": [
+        "MONDO:0024542"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D010996"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Derrame pleural neoplásico",
+      "Derrame pleural tumoral / carcinomatosis pleural",
+      "Derrame pleural maligno recurrente"
+    ],
+    "synonyms_en": [
+      "Malignant pleural effusion (MPE)",
+      "Neoplastic pleural effusion"
+    ],
+    "specialties": [
+      "Neumonología",
+      "Oncología",
+      "Cirugía Torácica",
+      "Cuidados Paliativos"
+    ],
+    "organ_systems": [
+      "Respiratorio / Pleura"
+    ],
+    "etiology_category": "neoplastic",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Presencia de células neoplásicas en el líquido pleural o en la pleura parietal confirmada por citología o biopsia pleural, indicando habitualmente enfermedad oncológica avanzada (cáncer de pulmón ~35–40%, mama ~25%, linfoma, ovario, mesotelioma; Guía BTS 2023 — Roberts et al.; Curr Oncol 2024 — Orlandi et al.; AJM 2022 — Gayen). Toda toracocentesis debe realizarse OBLIGATORIAMENTE bajo guía ecográfica (POCUS), enviando >=50 mL para citología + bloque celular (biomarcadores EGFR/ALK/PD-L1) junto a criterios de Light, glucosa y pH pleural. PERLA DIAGNÓSTICA: la sensibilidad de la primera citología es solo ~50–60% (y <10–30% en mesotelioma); si es negativa con alta sospecha, realizar toracoscopia médica con biopsia pleural (>90–95%). MANEJO DEFINITIVO (BTS 2023): limitar drenaje inicial a <=1.5 L (evitar edema pulmonar por reexpansión), evaluar si existe pulmón no expandible ('atrapado') y ofrecer CATÉTER PLEURAL TUNELIZADO (IPC — obligatorio si pulmón atrapado) o PLEURODESIS CON TALCO si hay reexpansión completa.",
+    "fisiopatologia_esencial": "Diseminación hematógena, linfática o por contigüidad de células malignas a la pleura visceral/parietal -> obstrucción del drenaje linfático estomático parietal y aumento de permeabilidad microvascular mediado por VEGF -> exudado frecuentemente serohemático y recurrente.",
+    "epidemiologia_clave": "Afecta a ~15% de los pacientes con cáncer avanzado; la mediana de supervivencia oscila entre 3 y 12 meses según el tumor primario, estado funcional (ECOG) y puntajes pronósticos LENT / PROMISE.",
+    "factores_de_riesgo": [
+      "Neoplasia pulmonar, mamaria, ovárica, gastrointestinal o hematológica (linfoma) conocida o sospechada",
+      "Exposición ocupacional o ambiental previa a asbesto (mesotelioma pleural maligno)",
+      "Tabaquismo intenso y pérdida ponderal subaguda con derrame pleural unilateral grande"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "BTS 2023: Limitar la evacuación pleural inicial a <=1.5 litros (o detener de inmediato ante tos incoercible o dolor opresivo torácico) para prevenir el edema pulmonar por reexpansión potencialmente fatal.",
+      "NUNCA intentar pleurodesis con talco en un PULMÓN NO EXPANDIBLE ('pulmón atrapado'): sin aposición pleural el talco fracasa y provoca empiema/dolor; en pulmón atrapado la elección definitiva es el catéter pleural tunelizado (IPC).",
+      "Si la citología inicial es negativa en un exudado unilateral sospechoso (especialmente en sospecha de mesotelioma o necesidad de perfil genómico EGFR/ALK), avanzar a toracoscopia médica (LAT) o biopsia guiada por imagen en vez de repetir punciones indefinidamente.",
+      "Los derrames malignos asintomáticos NO requieren drenaje ni pleurodesis preventiva: el objetivo primordial es el alivio duradero de la disnea con mínima hospitalización."
+    ],
+    "trampas_diagnosticas": [
+      "Descartar malignidad con una sola citología pleural negativa (falsos negativos ~40–50%, y >70% en mesotelioma).",
+      "Realizar toracocentesis o inserción de IPC sin suspender anticoagulación terapéutica ni verificar plaquetas >=50.000/µL -> riesgo de hemotórax masivo.",
+      "Confundir un derrame paramaligno (por atelectasia obstructiva o hipoalbuminemia sin siembra pleural) con derrame maligno citológicamente probado."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "pleural_effusion_empyema",
+        "icd11_code": "CB27",
+        "name_es": "Derrame Paraneumónico Complicado / Empiema Pleural",
+        "distinguishing_clue": "Cuadro febril agudo, predominio neutrofílico, pH <7.20 con Gram/cultivo positivo o pus franco."
+      },
+      {
+        "disease_id": "pulmonary_tuberculosis",
+        "icd11_code": "1B10",
+        "name_es": "Pleuritis Tuberculosa",
+        "distinguishing_clue": "Exudado linfocitario unilateral con ADA >40 U/L; biopsia pleural muestra granulomas caseificantes."
+      },
+      {
+        "disease_id": "heart_failure_reduced_ef",
+        "icd11_code": "BD10.0",
+        "name_es": "Derrame Pleural Trasudativo por Insuficiencia Cardíaca",
+        "distinguishing_clue": "Habitualmente bilateral, trasudado por criterios de Light y NT-proBNP elevado."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "mpe_progressive_dyspnea_and_unilateral_large_effusion",
+      "name": "Disnea progresiva subaguda (semanas) con matidez pétrea unilateral y abolición del murmullo vesicular",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 3.4,
+        "high": 7.2
+      },
+      "lr_neg": {
+        "low": 0.1,
+        "high": 0.28
+      },
+      "independence_group": "mpe_effusion_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Presente en >75% de los pacientes al momento del diagnóstico; el volumen del derrame frecuentemente supera medio hemitórax.",
+      "source_ref": "BTS_PLEURAL_2023",
+      "hpo_id": "HP:0002202",
+      "snomed_ct": "60046008",
+      "coarse_parent_ids": [
+        "concept_dyspnea_progressive"
+      ],
+      "narrative_phrases_es": [
+        "derrame pleural unilateral grande disnea progresiva",
+        "matidez petrea derrame maligno"
+      ]
+    },
+    {
+      "id": "mpe_known_malignancy_or_constitutional_weight_loss",
+      "name": "Antecedente de neoplasia activa/previa (pulmón, mama, linfoma, ovario) o síndrome constitucional (pérdida de peso, astenia, anorexia)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 3.2,
+        "high": 7.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "independence_group": "mpe_oncologic_host",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Hasta en el 25% de los casos el derrame pleural maligno es la primera manifestación clínica de una neoplasia oculta.",
+      "source_ref": "CURRONCOL_MPE_2024",
+      "coarse_parent_ids": [
+        "concept_lymphadenopathy_weight_loss"
+      ]
+    },
+    {
+      "id": "mpe_dull_chest_pain_hemorrhagic_fluid_clue",
+      "name": "Dolor torácico sordo persistente (infiltración parietal/mesotelioma) o antecedente de exposición a asbesto",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "mpe_parietal",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "El dolor torácico persistente en un exudado unilateral en paciente con exposición a asbesto obliga a priorizar biopsia pleural por sospecha de mesotelioma.",
+      "source_ref": "FelsElliott_SPC_Mesothelioma_2020",
+      "coarse_parent_ids": [
+        "concept_pleuritic_chest_pain"
+      ]
+    },
+    {
+      "id": "mpe_red_flag_massive_mediastinal_shift_hypoxemia",
+      "name": "Bandera Roja Respiratoria: disnea de reposo severa, hipoxemia (SpO2 <90%), taquipnea >=30 rpm o desviación mediastinal contralateral por derrame masivo",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.85
+      },
+      "independence_group": "mpe_redflag",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "clinical_pearl": "Exige toracocentesis evacuadora guiada por POCUS (máximo 1.5 L iniciales) tras verificar coagulación/plaquetas.",
+      "source_ref": "BTS_PLEURAL_2023",
+      "coarse_parent_ids": [
+        "concept_hypoxemia",
+        "concept_tachypnea",
+        "concept_acute_worsening_dyspnea"
+      ]
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.75,
+    "is_time_critical_empiric": false,
+    "rationale": "Estándar definitorio BTS 2023: la confirmación de malignidad pleural exige citología pleural positiva (bloque celular) o biopsia pleural histopatológica."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.04,
+      "high": 0.12
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "ward": {
+      "low": 0.08,
+      "high": 0.2
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 50.0,
+      "emergency": 58.0,
+      "ward": 55.0
+    },
+    "fn_catastrophic_k": 60.0,
+    "fp_catastrophic_k": 32.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "emergency": 0.08,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.45,
+    "acute_instability_red_flag_ids": [
+      "mpe_red_flag_massive_mediastinal_shift_hypoxemia"
+    ],
+    "l_anchor_full_clu": 11.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 4.0,
+    "default_tx_harm_emp_clu": 1.2,
+    "gamma_stop": 0.12
+  },
+  "definitional_gate": {
+    "criteria_id": "bts_2023_mpe_histocytology_criteria",
+    "required_item_ids": [
+      "mpe_cytology_or_pleural_biopsy_positive"
+    ],
+    "gold_standard_item_ids": [
+      "mpe_cytology_or_pleural_biopsy_positive"
+    ],
+    "blocking_message_es": "Bloqueo definitorio BTS 2023: el diagnóstico definitivo de derrame pleural maligno requiere identificación citológica (bloque celular >=50 mL) o biopsia pleural histopatológica positiva."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "mpe_stat_massive_effusion_pocus_coag",
+      "name": "Ecografía pleural POCUS + verificación de plaquetas/coagulación/anticoagulantes + toracocentesis evacuadora controlada (<=1.5 L) ante hipoxemia o disnea severa",
+      "category": "stabilization",
+      "reason_es": "BTS 2023: en derrame masivo con hipoxemia o compromiso hemodinámico, la punción guiada por POCUS alivia inmediatamente la disnea, respetando el límite <=1.5 L para evitar edema pulmonar por reexpansión y asegurando hemostasia segura.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "albumin_g_dl",
+        "gfr_ml_min"
+      ],
+      "trigger_red_flag_ids": [
+        "mpe_red_flag_massive_mediastinal_shift_hypoxemia"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "mpe_pleural_cytology_and_biopsy",
+      "name": "Citología de Líquido Pleural (>=50 mL + Bloque Celular Molecular) y/o Biopsia Pleural por Toracoscopia Médica (Estándar Definitorio BTS 2023)",
+      "category": "pathology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar invasión pleural maligna, tipificar inmunohistoquímica y obtener tejido para biomarcadores oncológicos (EGFR/ALK/ROS1/PD-L1).",
+      "expected_findings": "Presencia de células neoplásicas en citología/bloque celular o infiltración pleural parietal en biopsia toracoscópica.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.16
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 72.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.2,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mpe_histo_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023",
+        "CURRONCOL_MPE_2024"
+      ],
+      "feeds_pascal_rx_labs": [],
+      "source_ref": "BTS_PLEURAL_2023",
+      "is_gold_standard": true,
+      "limitations_and_pitfalls": "Primera citología tiene sensibilidad ~50–60% (<30% en mesotelioma); si es negativa con sospecha alta, avanzar a biopsia pleural toracoscópica o guiada por TC/POCUS."
+    },
+    {
+      "id": "mpe_pocus_and_thoracentesis_light_ph",
+      "name": "Ecografía Torácica POCUS (nodularidad pleural/diafragmática) + Toracocentesis Bioquímica (Criterios de Light, Glucosa, pH y Albúmina)",
+      "category": "imaging",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Guiar punción segura, documentar exudado (frecuentemente hemático/linfocitario), detectar nodularidad pleural ecográfica y calcular pH/glucosa y puntaje pronóstico LENT.",
+      "expected_findings": "Exudado por criterios de Light (proteínas >0.5 o LDH >0.6), nodularidad pleural en POCUS; pH <7.30 o glucosa <60 mg/dL asocian mayor carga tumoral.",
+      "lr_pos": {
+        "low": 3.8,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.15,
+        "high": 0.35
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mpe_pocus_biochem",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "BTS_PLEURAL_2023",
+        "DA_PLEURAL_EFFUSION_2019"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "albumin_g_dl"
+      ],
+      "source_ref": "BTS_PLEURAL_2023"
+    },
+    {
+      "id": "mpe_contrast_ct_chest_pleural_nodularity",
+      "name": "TC de Tórax con Contraste en Fase Venosa Pleural (engrosamiento pleural nodular/circunferencial/mediastinal >1 cm + estadificación primaria)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Identificar engrosamiento pleural maligno (especificidad >90% si nodular o mediastinal), localizar tumor primario y valorar reexpansión pulmonar/anatomía previa a toracoscopia.",
+      "expected_findings": "Engrosamiento pleural parietal nodular o circunferencial (>1 cm), compromiso mediastinal y/o masa pulmonar/adenopatías primarias.",
+      "lr_pos": {
+        "low": 5.5,
+        "high": 14.0
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.38
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "mpe_ct",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "CURRONCOL_MPE_2024",
+        "BTS_PLEURAL_2023"
+      ],
+      "feeds_pascal_rx_labs": [],
+      "source_ref": "CURRONCOL_MPE_2024",
+      "loinc_code": "24627-2"
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bts_2023_mpe_histocytology_criteria",
+      "name": "Criterio Definitorio BTS 2023 de Derrame Pleural Maligno",
+      "source_guideline_ref": "BTS_PLEURAL_2023",
+      "criteria_type": "categorical_rules",
+      "summary": "Requiere demostración de células malignas en citología de líquido pleural (bloque celular) o en tejido de biopsia pleural.",
+      "items": [
+        {
+          "id": "mpe_cytology_or_pleural_biopsy_positive",
+          "label": "Citología de líquido pleural (bloque celular) O biopsia pleural toracoscópica/guiada positiva para neoplasia maligna",
+          "group": "mpe_gold",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "MPE_CONFIRMED_BTS_2023",
+          "label": "Derrame Pleural Maligno Confirmado Histocitológicamente (BTS 2023)",
+          "required_item_ids": [
+            "mpe_cytology_or_pleural_biopsy_positive"
+          ],
+          "clinical_action": "Evaluar síntomas y reexpansión pulmonar post-drenaje: si recurrente sintomático ofrecer IPC (obligatorio si pulmón atrapado) o pleurodesis con talco (si pulmón expandible), integrado a terapia oncológica sistémica y cuidados paliativos."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Reacumulación rápida del derrame tras punciones evacuadoras simples (>50% recurre en 30 días), disnea incapacitante progresiva, caquexia, hospitalizaciones repetidas y progresión tumoral.",
+    "expected_course_treated": "El manejo pleural definitivo (catéter pleural tunelizado IPC o pleurodesis con talco en pulmón expandible) proporciona alivio duradero de la disnea, reduce días de internación y permite continuar terapia oncológica sistémica (especialmente terapias dirigidas EGFR/ALK/inmunoterapia).",
+    "response_milestones": [
+      {
+        "timeframe": "24–48 horas post-drenaje inicial",
+        "expected_markers": "Alivio objetivo de la disnea y evaluación de reexpansión pulmonar en Rx de tórax (expandible vs pulmón atrapado).",
+        "action_if_no_response": "Si no alivia la disnea tras drenar el líquido, investigar linfangitis carcinomatosa, TEP concomitante, atelectasia obstructiva o pulmón atrapado."
+      },
+      {
+        "timeframe": "30–90 días (Post-IPC o pleurodesis)",
+        "expected_markers": "Control ambulatorio de disnea sin reingresos hospitalarios; pleurodesis espontánea en ~40–50% de usuarios de IPC con drenaje diario/agresivo.",
+        "action_if_no_response": "Si falla pleurodesis con talco -> insertar IPC; vigilar signos de infección de tracto o espacio pleural del IPC."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "DPM asintomático (observación activa y terapia sistémica oncológica sin procedimiento pleural invasivo)",
+      "DPM sintomático con pulmón expandible (IPC o pleurodesis con talco según preferencia del paciente y pronóstico)",
+      "DPM sintomático con pulmón no expandible / atrapado (IPC como única intervención definitiva eficaz)"
+    ],
+    "complications": [
+      {
+        "name": "Edema pulmonar por reexpansión tras evacuación rápida excesiva (>1.5 L)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Tos súbita, dolor torácico, hipoxemia aguda e infiltrado alveolar ipsilateral tras toracocentesis."
+      },
+      {
+        "name": "Infección pleural asociada a catéter tunelizado (IPC) o hemotórax post-procedimiento",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Fiebre, líquido turbio/purulento por el IPC o caída brusca de hemoglobina tras punción."
+      }
+    ],
+    "prognosis": "Supervivencia mediana 3–12 meses (mejor en cáncer de mama/linfoma y adenocarcinoma pulmonar con mutación accionable EGFR/ALK; más corta en puntaje LENT alto).",
+    "escalation_or_hospitalization_criteria": [
+      "Hipoxemia aguda, disnea de reposo o sospecha de edema por reexpansión -> guardia/internación inmediata",
+      "Recurrencia rápida sintomática -> derivación temprana a Neumonología Intervencionista / Cirugía Torácica para IPC o pleurodesis"
+    ],
+    "follow_up_and_monitoring": "Integración temprana de Oncología, Neumonología Pleural y Cuidados Paliativos; monitorización ambulatoria de débito y sitio de salida del IPC."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "mpe_bts_2023_definitive_palliation",
+      "scenario_label": "Intervención Pleural Definitiva (IPC / Talco) y Paliación Multimodal de Disnea y Dolor en DPM (BTS 2023)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Adultos con derrame pleural maligno sintomático confirmado",
+      "default_horizon_days": 14,
+      "has_applicable_guidelines": true,
+      "non_pharmacologic_modality": true,
+      "lines": [
+        {
+          "line_id": "mpe_1L_ipc_or_talc_plus_analgesia_dyspnea_palliation",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (BTS 2023): Catéter Pleural Tunelizado (IPC) o Pleurodesis con Talco (si pulmón expandible) + Analgesia/Paliación de Disnea (Paracetamol + Fentanilo Titulado)",
+          "selection_criteria": "Pacientes con DPM sintomático recurrente; IPC obligatorio en pulmón atrapado y opción de primera línea equivalente al talco en pulmón expandible (menos días de internación).",
+          "non_pharmacological_measures": [
+            "Toracocentesis evacuadora siempre guiada por POCUS limitando el volumen inicial a <=1.5 L (detener si tos o dolor opresivo)",
+            "Verificar reexpansión pulmonar en Rx post-drenaje antes de decidir entre pleurodesis con talco estéril graduado vs catéter pleural tunelizado (IPC)",
+            "Asegurar suspensión segura de anticoagulantes y plaquetas >=50.000/µL antes de cualquier procedimiento pleural",
+            "Abanico facial / aire fresco y rehabilitación respiratoria paliativa como coadyuvantes no farmacológicos de la disnea"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "BTS_PLEURAL_2023",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Ofrecer IPC o pleurodesis con talco como manejo definitivo de primera línea en DPM sintomático con pulmón expandible; usar IPC exclusivamente en pulmón no expandible."
+            },
+            {
+              "guideline_id": "CURRONCOL_MPE_2024",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "Combinar intervención pleural definitiva con manejo paliativo integral del dolor procedimental y la disnea refractaria."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Fentanilo (analgesia procedimental / paliación titulada de disnea refractaria oncológica)",
+              "inn_en": "fentanyl",
+              "drug_class": "Opioide potente agonista mu (CYP3A4_SUBSTRATE / HIGH_EH)",
+              "rxcui": "4337",
+              "atc": [
+                "N01AH01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "25–50 mcg IV lento PRN peri-procedimiento (pleurodesis/toracoscopia) o parche transdérmico solo en pacientes tolerantes a opioides",
+                "route": "iv",
+                "frequency_label": "Titulado PRN bajo monitorización",
+                "dosing_interval_days": 0.25,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 7,
+                  "label": "Peri-procedimiento o según plan paliativo oncológico"
+                },
+                "adjustments": {
+                  "renal": "Opioide preferido en ERC avanzada/TFG <30 mL/min (sin metabolitos activos renales a diferencia de morfina).",
+                  "hepatic": "Reducir dosis y espaciar intervalos en cirrosis avanzada (alto índice de extracción hepática).",
+                  "elderly_frail": "Iniciar a 50% de dosis habitual vigilando saturación de O2, frecuencia respiratoria y sedación.",
+                  "pregnancy_lactation": "Usar solo bajo monitorización especializada."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Oximetría continua y frecuencia respiratoria",
+                  "Cruce estricto con inhibidores potentes CYP3A4 y benzodiacepinas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "fentanyl",
+                "medication_order_template": {
+                  "daily_dose_mg": 0.3,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mpe_procedural_analgesia_dyspnea_palliation",
+                  "indication_criticality": 80,
+                  "relapse_daily_hazard": 0.03
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: sustrato CYP3A4 de alto riesgo respiratorio con claritromicina/azoles/benzodiacepinas."
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico basal no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500–1000 mg VO cada 8 horas (máx 3 g/d; <=2 g/d si metástasis hepáticas extensas)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 14,
+                  "label": "Durante fase dolorosa post-pleurodesis o inserción de IPC"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste habitual.",
+                  "hepatic": "Limitar a <=2 g/día si compromiso hepático metastásico o caquexia severa.",
+                  "elderly_frail": "Ahorrador de opioides seguro sin riesgo de sangrado pleural.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Control de dolor pleurítico",
+                  "Hepatograma basal en pacientes oncológicos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mpe_multimodal_pleural_analgesia",
+                  "indication_criticality": 65,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: reduce dosis requerida de opioides sin interferir con la coagulación."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "mpe_adj_ondansetron_opioid_chemo_nausea",
+          "line_kind": "adjunctive",
+          "line_rank": 2,
+          "line_label": "Adyuvante Sintomático Oncológico: Ondansetrón (Control de Emesis por Opioides/Quimioterapia) + Terapia Sistémica Dirigida",
+          "selection_criteria": "Profilaxis y tratamiento de náuseas/vómitos inducidos por opioides analgésicos o quimioterapia sistémica concomitante, verificando QTc y potasemia.",
+          "non_pharmacological_measures": [
+            "Derivar bloque celular pleural a Oncología para terapias dirigidas (inhibidores EGFR/ALK, inmunoterapia o quimioterapia)"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AJM_MPE_2022",
+              "recommendation_class": "Supportive Care",
+              "evidence_level": "Grade C",
+              "section_or_note": "Integrar manejo sintomático antiemético/analgésico con terapia oncológica sistémica dirigida según perfil molecular."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ondansetrón",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3 (QT_KNOWN)",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "4–8 mg VO cada 8–12 horas PRN (máximo 16 mg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 8–12 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 7,
+                  "label": "Según necesidad durante analgesia opioide o ciclos oncológicos"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Máximo 8 mg/día en insuficiencia hepática grave.",
+                  "elderly_frail": "Vigilar estreñimiento (sumado a opioides) y QTc.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "QTc basal si recibe otros fármacos QT_KNOWN",
+                  "Perfil electrolítico (K+, Mg2+)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "mpe_opioid_chemo_emesis_control",
+                  "indication_criticality": 50,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: vigilar carga QT_KNOWN y riesgo serotoninérgico con fentanilo."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_MPE_ANTICOAG_THORACENTESIS_IPC_BLEED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AA",
+        "B01AB"
+      ],
+      "trigger_rx_tags": [
+        "ANTICOAGULANT",
+        "DOAC",
+        "VKA_WARFARIN"
+      ],
+      "message": "Anticoagulante terapéutico (apixabán, DOAC, warfarina, heparina) activo previo a toracocentesis, inserción de catéter pleural tunelizado (IPC) o toracoscopia médica: alto riesgo de hemotórax grave. Suspender según ventana segura BTS 2023 (DOAC >=48 h según TFG; warfarina RIN <=1.5).",
+      "guideline_ref": "BTS_PLEURAL_2023"
+    },
+    {
+      "id": "DXGR_MPE_FENTANYL_CYP3A4_STRONG_INH",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "clarithromycin",
+        "voriconazole",
+        "posaconazole_susp"
+      ],
+      "trigger_atc_prefixes": [],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_INH"
+      ],
+      "message": "Fentanilo + inhibidor potente CYP3A4 (claritromicina, voriconazol, posaconazol): bloqueo del metabolismo hepático de fentanilo con elevación prolongada de niveles plasmáticos y riesgo de depresión respiratoria fatal en pacientes con reserva ventilatoria reducida por DPM.",
+      "guideline_ref": "CURRONCOL_MPE_2024",
+      "requires_proposed_drug_ids": [
+        "fentanyl"
+      ]
+    },
+    {
+      "id": "DXGR_MPE_OPIOID_BZD_RESP_DEPRESSION",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "N05BA",
+        "N05CD"
+      ],
+      "trigger_rx_tags": [
+        "BENZODIAZEPINE",
+        "CNS_RESP_DEPRESSANT"
+      ],
+      "message": "Benzodiacepinas concomitantes con fentanilo en derrame pleural maligno con compromiso restrictivo: sinergia de depresión respiratoria e hipercapnia aguda; monitorizar estrictamente oximetría y evitar combinación salvo sedación paliativa terminal protocolizada.",
+      "guideline_ref": "AJM_MPE_2022",
+      "requires_proposed_drug_ids": [
+        "fentanyl"
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "BTS_PLEURAL_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "CURRONCOL_MPE_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AJM_MPE_2022"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "DA_PLEURAL_EFFUSION_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "39590138",
+      "note": "Orlandi R et al. Curr Oncol 2024 (MPE Diagnosis & Treatment)"
+    },
+    {
+      "type": "PMID",
+      "id": "35576996",
+      "note": "Gayen S. Am J Med 2022 (MPE Presentation & Management)"
+    },
+    {
+      "type": "PMID",
+      "id": "32005436",
+      "note": "Fels Elliott DR, Jones KD. Surg Pathol Clin 2020 (Diagnosis of Mesothelioma)"
+    },
+    {
+      "type": "ICD11",
+      "id": "CB27.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "6065e0b36985cd7a",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_pulmonology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

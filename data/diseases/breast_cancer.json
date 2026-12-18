@@ -1,0 +1,963 @@
+{
+  "id": "breast_cancer",
+  "name_es": "Cáncer de Mama",
+  "name_en": "Breast Cancer",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "definitional_gold_standard",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "2C61",
+      "title_es": "Carcinoma invasivo de la mama",
+      "title_en": "Invasive carcinoma of breast",
+      "chapter_code": "02",
+      "chapter_name_es": "Neoplasias",
+      "foundation_uri": "https://icd.who.int/browse/2024-01/mms/en#code/2C61"
+    },
+    "cross_maps": {
+      "icd10": [
+        "C50.919",
+        "C50.929"
+      ],
+      "snomed_ct": [
+        "254837009"
+      ],
+      "mondo": [
+        "MONDO:0007254"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D001943"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Cáncer de mama",
+      "Carcinoma ductal invasivo",
+      "Carcinoma lobulillar invasivo",
+      "Cáncer de mama masculino"
+    ],
+    "synonyms_en": [
+      "Breast cancer",
+      "Invasive ductal carcinoma",
+      "Invasive lobular carcinoma",
+      "Male breast cancer"
+    ],
+    "specialties": [
+      "Oncología Clínica",
+      "Mastología",
+      "Ginecología",
+      "Cirugía Oncológica",
+      "Atención Primaria"
+    ],
+    "organ_systems": [
+      "Mamario",
+      "Oncológico",
+      "Endocrino"
+    ],
+    "etiology_category": "neoplastic",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Neoplasia maligna más diagnosticada en mujeres a nivel mundial (y también presente en varones en ~1% de los casos — ASCO Male Breast Cancer 2020), cuyo estándar diagnóstico innegociable es la TRIPLE EVALUACIÓN (examen clínico + mamografía diagnóstica/ecografía BI-RADS + BIOPSIA CON AGUJA GRUESA [core-biopsy] con inmunohistoquímica obligatoria de Receptores de Estrógeno [RE], Progesterona [RP], HER2 [IHQ + ISH si 2+] y Ki-67 — Katsura 2022). El manejo se estratifica por subtipo biológico (HR+/HER2- ~70%, HER2+ ~15–20%, Triple Negativo ~10–15% — Consenso ABC 6 y 7, Cardoso 2024). REGLA CRÍTICA PASCAL-Rx (CYP2D6): JAMÁS co-prescribir PAROXETINA (ni fluoxetina/bupropión — inhibidores potentes CYP2D6) junto a TAMOXIFENO: bloquean su bioactivación a endoxifeno y aumentan la recaída tumoral y mortalidad! Sustituir por VENLAFAXINA (mínima inhibición CYP2D6 y además trata sofocos).",
+    "fisiopatologia_esencial": "Proliferación clonal del epitelio ductal (~80%) o lobulillar (~10–15%) impulsada por señalización estrogénica (ER/PR), amplificación del receptor ERBB2/HER2 o deficiencia de recombinación homóloga (BRCA1/2, PALB2), con diseminación inicial a ganglios axilares y posterior metástasis ósea, pulmonar, hepática o cerebral.",
+    "epidemiologia_clave": "Riesgo acumulado de por vida ~1 de cada 8 mujeres en países occidentales; la detección precoz mamográfica y las terapias dirigidas (endocrina + inhibidores CDK4/6, anti-HER2/ADC, inmunoterapia en triple negativo) logran supervivencia a 5 años >90% en estadios localizados.",
+    "factores_de_riesgo": [
+      "Edad creciente, sexo femenino y mutaciones germinales de alta penetrancia (BRCA1, BRCA2, PALB2, TP53, CHEK2)",
+      "Exposición estrogénica prolongada (menarquia precoz, menopausia tardía, nuliparidad, terapia hormonal combinada prolongada)",
+      "Antecedente personal de carcinoma in situ/hiperplasia atípica, densidad mamaria elevada, radiación torácica juvenil, obesidad posmenopáusica y alcohol",
+      "En varones (ASCO 2020): mutación BRCA2, síndrome de Klinefelter y edad avanzada (~90% son RE positivos -> Tamoxifeno de elección!)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "INTERACCIÓN DE ORO PASCAL-Rx (RNPGx 2017): Paroxetina + Tamoxifeno está CONTRAINDICADA (inhibición irreversible CYP2D6 -> caída de endoxifeno activo y pérdida de protección oncológica). Usar Venlafaxina para depresión o sofocos bajo tamoxifeno!",
+      "NUNCA conformarse con punción-aspiración con aguja fina (PAAF) en un nódulo sospechoso: la core-biopsy es indispensable para diferenciar carcinoma in situ vs invasor y obtener RE, RP, HER2 y Ki-67 antes de cirugía o neoadyuvancia.",
+      "Cáncer de Mama Inflamatorio: ante eritema difuso y edema en 'piel de naranja' (>=1/3 de la mama) que NO mejora tras 7–10 días de antibióticos para 'mastitis', realizar biopsia cutánea/core URGENTE (NUNCA operar de inicio sin quimioterapia neoadyuvante!).",
+      "ASCO 2020 (Cáncer de Mama Masculino): ofrecer asesoramiento y estudio genético BRCA1/2 a TODOS los varones con cáncer de mama, y preferir Tamoxifeno como terapia endocrina (no usar inhibidores de aromatasa en monoterapia en hombres sin agonista GnRH!)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar en una mamografía negativa ante un nódulo mamario palpable duro o sospechoso (10–15% de carcinomas lobulillares o en mamas densas son ocultos a la mamografía -> ecografía + biopsia core obligatoria!).",
+      "Tratar una erupción eccematosa unilateral persistente del pezón con cremas de corticoides durante meses sin biopsia para descartar Enfermedad de Paget mamaria.",
+      "Iniciar Trastuzumab o antraciclinas sin ecocardiograma FEVI basal ni vigilancia trimestral de cardiotoxicidad, o iniciar Ribociclib sin controlar ECG/QTc."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": null,
+        "icd11_code": "GB20",
+        "name_es": "Enfermedad Fibroquística / Fibroadenoma Benigno",
+        "distinguishing_clue": "Nódulo bien delimitado, móvil, BI-RADS 2–3 en ecografía; cualquier discordancia clínico-radiológica obliga a core-biopsy."
+      },
+      {
+        "disease_id": null,
+        "icd11_code": "GB21",
+        "name_es": "Mastitis Infecciosa / Absceso Mamario (imitador peligroso del cáncer inflamatorio!)",
+        "distinguishing_clue": "Fiebre, dolor agudo y resolución rápida en 7–10 días de antibióticos; si persiste eritema/piel de naranja -> biopsia urgente!"
+      },
+      {
+        "disease_id": "hypercalcemic_crisis",
+        "icd11_code": "5B91.0",
+        "name_es": "Hipercalcemia Tumoral (complicación frecuente en metástasis óseas de cáncer de mama)",
+        "distinguishing_clue": "Calcio corregido elevado con PTH suprimida -> hidratación IV + bifosfonato/denosumab + terapia sistémica."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "bc_painless_hard_irregular_breast_lump",
+      "name": "Nódulo mamario palpable duro, indoloro, de bordes irregulares y poco móvil o adherido a planos profundos/piel",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [],
+      "hpo_id": "HP:0003002",
+      "snomed_ct": "254837009",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "independence_group": "bc_palpable_mass",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Katsura_BJHM_BreastCancer_2022",
+      "clinical_pearl": "Incluso con mamografía negativa, todo nódulo palpable clínicamente sospechoso requiere ecografía y core-biopsy.",
+      "narrative_phrases_es": [
+        "nodulo mamario duro indoloro sospechoso",
+        "cancer de mama tumor palpable birads"
+      ]
+    },
+    {
+      "id": "bc_skin_dimpling_nipple_retraction_bloody_discharge",
+      "name": "Retracción cutánea o inversión reciente del pezón, telorrea sanguinolenta unilateral espontánea o eccema ulcerado persistente del pezón (enfermedad de Paget)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [],
+      "hpo_id": "HP:0003186",
+      "snomed_ct": "254837009",
+      "lr_pos": {
+        "low": 4.5,
+        "high": 11.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "bc_nipple_skin_signs",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Katsura_BJHM_BreastCancer_2022",
+      "clinical_pearl": "La inversión adquirida unilateral del pezón y la telorrea hemática uniorificial exigen estudio diagnóstico inmediato."
+    },
+    {
+      "id": "bc_peau_dorange_inflammatory_red_flag",
+      "name": "Eritema difuso, calor y edema cutáneo en 'piel de naranja' (>=1/3 de la mama) de rápida evolución refractario a antibióticos (sospecha de carcinoma inflamatorio)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [
+        "concept_rash_exanthem"
+      ],
+      "hpo_id": "HP:0001072",
+      "snomed_ct": "254837009",
+      "lr_pos": {
+        "low": 6.0,
+        "high": 15.0
+      },
+      "lr_neg": {
+        "low": 0.8,
+        "high": 0.94
+      },
+      "independence_group": "bc_inflammatory_carcinoma",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "ABC_6_7_BREAST_CANCER_2024",
+      "clinical_pearl": "El carcinoma inflamatorio (T4d) es una presentación agresiva: biopsia urgente (incluyendo punch dérmico) y quimioterapia neoadyuvante inmediata antes de cirugía!"
+    },
+    {
+      "id": "bc_axillary_supraclavicular_lymphadenopathy",
+      "name": "Adenopatía axilar o supraclavicular ipsilateral dura, indolora o fija a planos profundos",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [
+        "concept_lymphadenopathy_weight_loss"
+      ],
+      "hpo_id": "HP:0002716",
+      "snomed_ct": "254837009",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.5
+      },
+      "lr_neg": {
+        "low": 0.58,
+        "high": 0.82
+      },
+      "independence_group": "bc_nodal_spread",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Katsura_BJHM_BreastCancer_2022",
+      "clinical_pearl": "Exige ecografía axilar con biopsia/PAAF ganglionar antes de decidir ganglio centinela frente a terapia sistémica neoadyuvante."
+    },
+    {
+      "id": "bc_brca_family_history_or_metastatic_bone_pain",
+      "name": "Portador conocido/historia familiar intensa de BRCA1/2 o PALB2, o signos de enfermedad metastásica (dolor óseo axial persistente, hipercalcemia, disnea o hepatomegalia)",
+      "kind": "risk_factor",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": true,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [
+        "concept_lymphadenopathy_weight_loss"
+      ],
+      "hpo_id": "HP:0002653",
+      "snomed_ct": "254837009",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.5
+      },
+      "lr_neg": {
+        "low": 0.6,
+        "high": 0.84
+      },
+      "independence_group": "bc_hereditary_metastatic",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "ABC_6_7_BREAST_CANCER_2024",
+      "clinical_pearl": "En enfermedad metastásica HR+/HER2-, la combinación de terapia endocrina + inhibidor CDK4/6 es el estándar 1.ª línea sobre quimioterapia salvo crisis visceral (ABC 6&7 2024)."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.82,
+    "is_time_critical_empiric": false,
+    "rationale": "La cirugía oncológica, radioterapia o terapia endocrina/sistémica exigen confirmación histopatológica mediante core-biopsy con determinación de RE, RP y HER2."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.015,
+      "high": 0.045
+    },
+    "ward": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 60.0,
+      "ward": 58.0
+    },
+    "fn_catastrophic_k": 62.0,
+    "fp_catastrophic_k": 36.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "ward": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [
+      "bc_peau_dorange_inflammatory_red_flag",
+      "bc_brca_family_history_or_metastatic_bone_pain"
+    ],
+    "l_anchor_full_clu": 15.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 7.0,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "bc_stat_urgent_core_biopsy_and_staging",
+      "name": "Derivación rápida a core-biopsy diagnóstica (descartar carcinoma inflamatorio) + calcio/función renal/hemograma si sospecha metastásica",
+      "category": "mimic_ruleout",
+      "trigger_red_flag_ids": [
+        "bc_peau_dorange_inflammatory_red_flag",
+        "bc_brca_family_history_or_metastatic_bone_pain"
+      ],
+      "reason_es": "Evitar retrasos en carcinoma inflamatorio confundido con mastitis refractaria y detectar hipercalcemia tumoral o crisis visceral tempranamente.",
+      "turnaround_hours": 24.0,
+      "feeds_pascal_rx_labs": [
+        "platelets_k",
+        "gfr_ml_min"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bc_core_needle_biopsy_er_pr_her2",
+      "name": "Biopsia con aguja gruesa (core-biopsy) con histología e inmunohistoquímica obligatoria (RE, RP, HER2 [ISH si 2+], Ki-67)",
+      "category": "pathology",
+      "role": "confirmatory_rule_in",
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Estándar de oro obligatorio que confirma invasión tumoral y clasifica el subtipo biológico (HR+/HER2-, HER2+, Triple Negativo) para guiar toda la terapéutica.",
+      "expected_findings": "Carcinoma ductal o lobulillar invasivo confirmado con porcentaje RE/RP, score HER2 (0, 1+/HER2-low, 2+->ISH, 3+) y Ki-67.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 70.0
+      },
+      "lr_neg": {
+        "low": 0.015,
+        "high": 0.06
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "50578-4",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Katsura_BJHM_BreastCancer_2022",
+      "turnaround_hours": 72.0,
+      "invasiveness": "invasive",
+      "procedural_harm_clu": 0.25,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "bc_pathology_gold",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ABC_6_7_BREAST_CANCER_2024",
+        "ASCO_MALE_BREAST_CANCER_2020"
+      ],
+      "strata": [
+        {
+          "stratum_id": "core_benign_concordant",
+          "label": "Histología benigna concordante con imagen (fibroadenoma, cambios fibroquísticos)",
+          "sslr": {
+            "low": 0.015,
+            "high": 0.06
+          },
+          "p_given_disease": 0.03,
+          "p_given_no_disease": 0.9
+        },
+        {
+          "stratum_id": "core_atypia_or_discordant",
+          "label": "Lesión de alto riesgo (atipia/CDIS) o resultado discordante con BI-RADS 4–5 (requiere escisión)",
+          "sslr": {
+            "low": 1.1,
+            "high": 2.2
+          },
+          "p_given_disease": 0.11,
+          "p_given_no_disease": 0.08
+        },
+        {
+          "stratum_id": "core_invasive_carcinoma_ihc",
+          "label": "Carcinoma invasivo de mama confirmado con perfil RE/RP/HER2/Ki-67 completo",
+          "sslr": {
+            "low": 35.0,
+            "high": 65.0
+          },
+          "p_given_disease": 0.86,
+          "p_given_no_disease": 0.02
+        }
+      ],
+      "default_positive_stratum": "core_invasive_carcinoma_ihc",
+      "default_negative_stratum": "core_benign_concordant",
+      "is_gold_standard": true
+    },
+    {
+      "id": "bc_diagnostic_mammography_ultrasound_birads",
+      "name": "Mamografía diagnóstica bilateral y ecografía mamaria/axilar con categorización BI-RADS",
+      "category": "imaging",
+      "role": "diagnostic_discrimination",
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Evaluar morfología tumoral, microcalcificaciones pleomórficas, multifocalidad y estado axilar para indicar biopsia dirigida.",
+      "expected_findings": "BI-RADS 1–2 benigno; BI-RADS 3–4A sospecha baja; BI-RADS 4B–5 sospecha alta/muy alta (>50–95% probabilidad de malignidad).",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.06,
+        "high": 0.18
+      },
+      "result_mode": "ordinal_strata",
+      "loinc_code": "24606-6",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Katsura_BJHM_BreastCancer_2022",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "bc_birads_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ABC_6_7_BREAST_CANCER_2024"
+      ],
+      "strata": [
+        {
+          "stratum_id": "birads_1_2_benign",
+          "label": "BI-RADS 1–2 (sin hallazgos sospechosos; realizar eco/biopsia si nódulo palpable discordante)",
+          "sslr": {
+            "low": 0.06,
+            "high": 0.16
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "birads_3_4a_indeterminate",
+          "label": "BI-RADS 3–4A (sospecha baja/intermedia — vigilancia estrecha o core-biopsy)",
+          "sslr": {
+            "low": 1.0,
+            "high": 2.0
+          },
+          "p_given_disease": 0.2,
+          "p_given_no_disease": 0.14
+        },
+        {
+          "stratum_id": "birads_4b_5_high_suspicion",
+          "label": "BI-RADS 4B–5 (masa espiculada o microcalcificaciones sospechosas -> core-biopsy obligatoria)",
+          "sslr": {
+            "low": 9.0,
+            "high": 18.0
+          },
+          "p_given_disease": 0.72,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "default_positive_stratum": "birads_4b_5_high_suspicion",
+      "default_negative_stratum": "birads_1_2_benign"
+    },
+    {
+      "id": "bc_staging_ct_bone_echo_her2",
+      "name": "Evaluación basal pre-terapia: Ecocardiograma FEVI (antes de anti-HER2/antraciclinas), ECG/QTc (antes de ribociclib), hemograma y estadificación si estadio >=IIB",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Prevenir cardiotoxicidad por trastuzumab/antraciclinas, vigilar QTc bajo inhibidores CDK4/6 y descartar metástasis en estadios localmente avanzados.",
+      "expected_findings": "FEVI >=50%, QTc <450 ms, hemograma y función renal/hepática basales.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "18010-9",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ABC_6_7_BREAST_CANCER_2024",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "bc_baseline_rx",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ABC_6_7_BREAST_CANCER_2024"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k",
+        "qtc_ms"
+      ]
+    },
+    {
+      "id": "bc_germline_brca_palb2_genetic_testing",
+      "name": "Estudio genético germinal (BRCA1, BRCA2, PALB2) y genómica tumoral (PIK3CA/ESR1 en avanzado)",
+      "category": "laboratory",
+      "role": "staging_prognostic",
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Indicado en todo cáncer de mama masculino (ASCO 2020), mujeres <=50 años, triple negativo o historia familiar; habilita inhibidores PARP (olaparib) y decisiones quirúrgicas preventivas.",
+      "expected_findings": "Identificación de mutaciones patogénicas germinales o somáticas accionables.",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "result_mode": "binary",
+      "loinc_code": "55233-1",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "ASCO_MALE_BREAST_CANCER_2020",
+      "turnaround_hours": 168.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient"
+      ],
+      "independence_group": "bc_genetics",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ASCO_MALE_BREAST_CANCER_2020",
+        "ABC_6_7_BREAST_CANCER_2024"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "bc_triple_assessment_biopsy_criteria",
+      "name": "Criterios Diagnósticos Histopatológicos de Cáncer de Mama (Triple Evaluación / ABC 2024)",
+      "source_guideline_ref": "ABC_6_7_BREAST_CANCER_2024",
+      "criteria_type": "categorical_rules",
+      "summary": "Confirmación histopatológica de carcinoma invasivo de mama mediante core-biopsy con determinación obligatoria de receptores hormonales (RE/RP) y HER2.",
+      "items": [
+        {
+          "id": "bc_core_biopsy_confirmed",
+          "label": "Core-biopsy positiva para carcinoma invasivo de mama con perfil inmunohistoquímico completo (RE, RP, HER2)",
+          "group": "gold_standard",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "BREAST_CANCER_CONFIRMED",
+          "label": "Cáncer de Mama Invasivo Confirmado",
+          "required_item_ids": [
+            "bc_core_biopsy_confirmed"
+          ],
+          "clinical_action": "Definir manejo multidisciplinario según estadio y subtipo: cirugía conservadora/mastectomía + ganglio centinela + radioterapia + terapia endocrina (Tamoxifeno o IA ± CDK4/6) / anti-HER2 / quimioinmunoterapia."
+        }
+      ]
+    }
+  ],
+  "definitional_gate": {
+    "criteria_id": "bc_triple_assessment_biopsy_criteria",
+    "required_item_ids": [
+      "bc_core_biopsy_confirmed"
+    ],
+    "gold_standard_item_ids": [
+      "bc_core_biopsy_confirmed"
+    ],
+    "blocking_message_es": "Confirmar diagnóstico y receptores RE/RP/HER2 mediante core-biopsy antes de iniciar cirugía oncológica, hormonoterapia o quimioterapia."
+  },
+  "evolution": {
+    "natural_history_untreated": "Crecimiento local progresivo con ulceración cutánea, linfedema axilar y diseminación metastásica ósea, visceral y cerebral con desenlace fatal.",
+    "expected_course_treated": "Estadios I–II presentan supervivencia a 5 años de 85–98% con cirugía + radioterapia + terapia adyuvante dirigida por subtipo; en enfermedad avanzada HR+/HER2-, terapia endocrina + CDK4/6 supera los 5 años de mediana de supervivencia global.",
+    "response_milestones": [
+      {
+        "timeframe": "3–6 meses (neoadyuvancia o 1.ª reevaluación en enfermedad avanzada)",
+        "expected_markers": "Respuesta clínica/imagenológica del tumor y ganglios; en neoadyuvancia HER2+/triple negativo, la respuesta patológica completa (pCR) predice excelente pronóstico.",
+        "action_if_no_response": "Escalar terapia adyuvante post-neoadyuvancia (T-DM1 en HER2+ residual; capecitabina/olaparib en triple negativo residual) o rotar línea guiada por biopsia líquida (ESR1/PIK3CA en HR+ avanzado)."
+      },
+      {
+        "timeframe": "1–5+ años (terapia endocrina adyuvante y vigilancia)",
+        "expected_markers": "Adherencia sostenida a Tamoxifeno (5–10 años) o inhibidor de aromatasa, sin recaída locorregional en mamografía anual ni toxicidad endometrial/ósea.",
+        "action_if_no_response": "Investigar inmediatamente sangrado uterino anormal bajo Tamoxifeno (ecografía/biopsia endometrial!) o dolor óseo focal persistente."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "HR positivo / HER2 negativo (Luminal A/B — ~70%; pilar: terapia endocrina ± inhibidor CDK4/6)",
+      "HER2 positivo (~15–20%; pilar: terapia anti-HER2 con trastuzumab/pertuzumab/T-DXd + quimioterapia)",
+      "Triple Negativo (RE-/RP-/HER2- — ~10–15%; pilar: quimioinmunoterapia con pembrolizumab ± olaparib si BRCA+)",
+      "Carcinoma Inflamatorio (T4d) y Cáncer de Mama Masculino (ASCO 2020 — Tamoxifeno + testeo BRCA)"
+    ],
+    "complications": [
+      {
+        "name": "Tromboembolismo venoso y cáncer/hiperplasia endometrial asociados a Tamoxifeno (o fracturas osteoporóticas por inhibidores de aromatasa)",
+        "timing": "chronic",
+        "severity": "severe",
+        "clinical_clue": "Edema unilateral de MMII/disnea súbita o metrorragia posmenopáusica en paciente bajo tamoxifeno -> evaluar de inmediato."
+      },
+      {
+        "name": "Cardiotoxicidad por Trastuzumab/antraciclinas o neutropenia/prolongación QTc por inhibidores CDK4/6",
+        "timing": "subacute",
+        "severity": "severe",
+        "clinical_clue": "Descenso asintomático de FEVI >10 puntos o <50% en ecocardiograma seriado, o neutropenia febril/QTc >480 ms."
+      }
+    ],
+    "prognosis": "Excelente en estadios tempranos (>90% a 5 años) y en continua mejoría en enfermedad metastásica gracias a inhibidores CDK4/6, conjugados anticuerpo-fármaco (T-DXd) e inhibidores PARP.",
+    "escalation_or_hospitalization_criteria": [
+      "Crisis visceral metastásica (falla hepática aguda, linfangitis carcinomatosa hipoxémica, compresión medular o hipercalcemia severa)",
+      "Neutropenia febril post-quimioterapia, tromboembolismo pulmonar agudo o insuficiencia cardíaca por cardiotoxicidad"
+    ],
+    "follow_up_and_monitoring": "Examen clínico cada 3–6 meses y mamografía anual tras cirugía conservadora; bajo Tamoxifeno vigilar síntomas endometriales y evitar inhibidores CYP2D6 (paroxetina); bajo IA realizar densitometría ósea y calcio/vitamina D; bajo anti-HER2 ecocardiograma cada 3 meses."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "bc_endocrine_targeted_and_supportive_protocol",
+      "scenario_label": "Terapia Endocrina (Tamoxifeno / IA + CDK4/6) y Soporte Antiemético en Cáncer de Mama (ABC 2024 / ASCO 2020)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Adultos (mujeres y varones) con cáncer de mama HR+/HER2- o enfermedad que requiere terapia sistémica",
+      "default_horizon_days": 365,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "bc_1L_tamoxifen_endocrine_therapy",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Endocrina (Premenopáusica HR+ y Cáncer de Mama Masculino ASCO 2020): Tamoxifeno Oral 20 mg/día",
+          "selection_criteria": "Terapia endocrina adyuvante estándar por 5–10 años en mujeres premenopáusicas HR+ (± supresión ovárica si alto riesgo) y terapia de elección absoluta en cáncer de mama masculino HR+ (ASCO 2020); verificar ausencia de inhibidores potentes CYP2D6 (paroxetina!).",
+          "non_pharmacological_measures": [
+            "Cirugía oncológica (conservadora + radioterapia o mastectomía ± RT postmastectomía ESTRO ACROP 2019) + biopsia selectiva de ganglio centinela",
+            "Ejercicio físico regular, control del peso corporal y limitación estricta de alcohol (reducen riesgo de recaída)",
+            "Asesoramiento genético BRCA1/2 y preservación de fertilidad en pacientes jóvenes antes de quimioterapia"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ASCO_MALE_BREAST_CANCER_2020",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade A",
+              "section_or_note": "Tamoxifeno 20 mg/día durante 5–10 años es la terapia endocrina adyuvante de elección en varones con cáncer de mama HR+ y en mujeres premenopáusicas; evitar inhibidores fuertes de CYP2D6 (RNPGx 2017)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tamoxifeno oral",
+              "inn_en": "tamoxifen",
+              "drug_class": "Modulador selectivo del receptor de estrógeno (PRODRUG_CYP2D6, ONCOLOGY_ENDOCRINE)",
+              "rxcui": "10324",
+              "atc": [
+                "L02BA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20 mg VO una vez al día durante 5 a 10 años (PROHIBIDO combinar con paroxetina/fluoxetina por bloqueo CYP2D6!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1825,
+                  "max_days": 3650,
+                  "label": "5 a 10 años según riesgo de recaída"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Monitorizar perfil hepático/esteatosis en hepatopatía crónica.",
+                  "elderly_frail": "Vigilar riesgo de TVP/TEP y cataratas; reportar de inmediato cualquier sangrado vaginal.",
+                  "pregnancy_lactation": "CONTRAINDICADO en embarazo (teratógeno; anticoncepción no hormonal obligatoria en premenopáusicas)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Revisión estricta de inhibidores CYP2D6 (paroxetina -> cambiar a venlafaxina!)",
+                  "Vigilancia de sangrado uterino anormal y signos de TVP/TEP",
+                  "Adherencia terapéutica en cada consulta"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "tamoxifen",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "breast_cancer_hr_positive_endocrine",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1 (PRODRUG_CYP2D6, ONCOLOGY_ENDOCRINE): dispara bloqueo crítico con paroxetina (CYP2D6_STRONG_MBI) e inductores CYP3A4."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "bc_2L_letrozole_cdk46_and_ondansetron_support",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "1.ª Línea Posmenopáusica / Avanzada HR+/HER2- (ABC 6&7 2024): Letrozol + Inhibidor CDK4/6 (Palbociclib/Ribociclib) + Soporte Antiemético Ondansetrón en Quimioterapia",
+          "selection_criteria": "Inhibidor de aromatasa (Letrozol) + inhibidor CDK4/6 es el estándar de 1.ª línea en cáncer de mama avanzado HR+/HER2- (ABC 6&7 2024) y en adyuvancia de alto riesgo; añadir ondansetrón en pacientes que reciban quimioterapia adyuvante/neoadyuvante (AC/taxanos).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ABC_6_7_BREAST_CANCER_2024",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade A",
+              "section_or_note": "Terapia endocrina combinada con inhibidor CDK4/6 es el estándar de primera línea en HR+/HER2- avanzado por ganancia probada de supervivencia libre de progresión y global."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Letrozol oral",
+              "inn_en": "letrozole",
+              "drug_class": "Inhibidor no esteroideo de la aromatasa",
+              "rxcui": "72965",
+              "atc": [
+                "L02BG04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "2.5 mg VO una vez al día (SOLO en mujeres posmenopáusicas o junto a supresión ovárica/GnRH!)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 180,
+                  "max_days": 3650,
+                  "label": "5–10 años en adyuvancia o hasta progresión en enfermedad avanzada"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste si TFG >=10 mL/min.",
+                  "hepatic": "Reducir a 2.5 mg en días alternos en cirrosis Child-Pugh C.",
+                  "elderly_frail": "Suplementar calcio + vitamina D y realizar densitometría ósea periódica.",
+                  "pregnancy_lactation": "CONTRAINDICADO en embarazo y mujeres premenopáusicas sin supresión ovárica."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Densitometría ósea basal y cada 1–2 años",
+                  "Perfil lipídico y artralgias"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "bc_postmenopausal_aromatase_inhibitor",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.01
+                }
+              }
+            },
+            {
+              "drug_name_es": "Palbociclib oral (inhibidor CDK4/6)",
+              "inn_en": "palbociclib",
+              "drug_class": "Inhibidor selectivo de quinasas dependientes de ciclina 4/6 (Tier-2 ATC L01)",
+              "rxcui": "1601380",
+              "atc": [
+                "L01EF01"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "125 mg VO una vez al día días 1–21 de ciclos de 28 días (alternativas: Ribociclib vigilando QTc o Abemaciclib vigilando diarrea)",
+                "route": "oral",
+                "frequency_label": "Diario 21 días ON / 7 días OFF",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 84,
+                  "max_days": 730,
+                  "label": "Continuo en ciclos de 28 días hasta progresión o toxicidad"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste en ERC leve-moderada.",
+                  "hepatic": "Reducir a 75 mg/día en insuficiencia hepática grave (Child-Pugh C).",
+                  "elderly_frail": "Monitorizar hemograma (neutropenia frecuente, raramente febril).",
+                  "pregnancy_lactation": "Contraindicado en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemograma días 1 y 15 en primeros 2 ciclos, luego pre-ciclo",
+                  "Evitar inhibidores/inductores potentes CYP3A4"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "bc_hr_pos_advanced_cdk46_inhibitor",
+                  "indication_criticality": 95,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (L01 -> MYELOSUPPRESSIVE, TERATOGEN_HIGH_RISK): sustrato CYP3A4."
+              }
+            },
+            {
+              "drug_name_es": "Ondansetrón oral (soporte antiemético en regímenes de quimioterapia mamaria)",
+              "inn_en": "ondansetron",
+              "drug_class": "Antiemético antagonista 5-HT3 (QT_KNOWN)",
+              "rxcui": "26225",
+              "atc": [
+                "A04AA01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "4–8 mg VO cada 8–12 horas durante los días de quimioterapia neoadyuvante/adyuvante (máximo 12–16 mg/día; vigilar QTc si ribociclib!)",
+                "route": "oral",
+                "frequency_label": "Cada 8–12 horas PRN",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Días de quimioterapia emetógena"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Máximo 8 mg/día en Child-Pugh C.",
+                  "elderly_frail": "Vigilar QTc.",
+                  "pregnancy_lactation": "Evaluar balance riesgo-beneficio."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG QTc si coadministración de ribociclib u otros fármacos QT_KNOWN"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "ondansetron",
+                "medication_order_template": {
+                  "daily_dose_mg": 12.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "bc_chemotherapy_antiemetic",
+                  "indication_criticality": 55,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1 (QT_KNOWN)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BC_PAROXETINE_TAMOXIFEN_CYP2D6",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "paroxetine"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB05"
+      ],
+      "trigger_rx_tags": [
+        "CYP2D6_STRONG_MBI"
+      ],
+      "message": "Paroxetina (inhibidor irreversible potente de CYP2D6) bloquea la bioactivación de tamoxifeno a endoxifeno, reduciendo su eficacia antitumoral y aumentando el riesgo de recaída y mortalidad en cáncer de mama: CONTRAINDICADA. Reemplazar por venlafaxina (que además alivia sofocos).",
+      "guideline_ref": "RNPGx_ONCO_2017",
+      "requires_proposed_drug_ids": [
+        "tamoxifen"
+      ]
+    },
+    {
+      "id": "DXGR_BC_ESTROGEN_HORMONE_REPLACEMENT_CONTRA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "G03AA",
+        "G03C"
+      ],
+      "trigger_rx_tags": [
+        "ESTROGEN_PROTHROMBOTIC"
+      ],
+      "message": "Estrógenos sistémicos y anticonceptivos hormonales combinados están contraindicados en cáncer de mama (especialmente receptores hormonales positivos) por estímulo proliferativo tumoral y riesgo aditivo de tromboembolismo venoso con tamoxifeno.",
+      "guideline_ref": "ABC_6_7_BREAST_CANCER_2024"
+    },
+    {
+      "id": "DXGR_BC_STRONG_CYP3A4_IND_ENDOCRINE_CDK46",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "rifampin",
+        "phenytoin"
+      ],
+      "trigger_atc_prefixes": [
+        "J04AB02",
+        "N03AB02"
+      ],
+      "trigger_rx_tags": [
+        "CYP3A4_STRONG_IND"
+      ],
+      "message": "Inductores potentes CYP3A4 (rifampicina, fenitoína) reducen marcadamente las concentraciones de tamoxifeno/endoxifeno, inhibidores de aromatasa e inhibidores CDK4/6 (palbociclib/ribociclib/abemaciclib), comprometiendo el control tumoral.",
+      "guideline_ref": "ABC_6_7_BREAST_CANCER_2024"
+    },
+    {
+      "id": "DXGR_BC_QT_STACK_RIBOCICLIB_ONDANSETRON",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "clarithromycin",
+        "levofloxacin"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD01",
+        "J01FA",
+        "J01MA"
+      ],
+      "trigger_rx_tags": [
+        "QT_KNOWN"
+      ],
+      "message": "Evitar acumulación de fármacos QT_KNOWN (amiodarona, claritromicina, levofloxacino) en pacientes que reciben ribociclib, tamoxifeno u ondansetrón; realizar ECG con QTc basal y seriado.",
+      "guideline_ref": "ABC_6_7_BREAST_CANCER_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ABC_6_7_BREAST_CANCER_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ASCO_MALE_BREAST_CANCER_2020"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "RNPGx_ONCO_2017"
+    },
+    {
+      "type": "PMID",
+      "id": "38896983",
+      "note": "Cardoso F et al., Breast 2024 (ABC 6 and 7 International Consensus Guidelines)"
+    },
+    {
+      "type": "PMID",
+      "id": "35243878",
+      "note": "Katsura C et al., Br J Hosp Med 2022 (Breast cancer: presentation, investigation and management)"
+    },
+    {
+      "type": "PMID",
+      "id": "32058842",
+      "note": "Hassett MJ et al., J Clin Oncol 2020 (ASCO Guideline: Management of Male Breast Cancer)"
+    },
+    {
+      "type": "ICD11",
+      "id": "2C61"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-16",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_hemato_oncology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ],
+    "clinical_payload_sha256": "ef54bc54bc537bc5"
+  }
+}

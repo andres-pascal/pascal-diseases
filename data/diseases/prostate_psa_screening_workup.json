@@ -1,0 +1,933 @@
+{
+  "id": "prostate_psa_screening_workup",
+  "name_es": "Elevación de PSA y Evaluación Prostática",
+  "name_en": "Elevated PSA and Prostate Diagnostic Workup",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "eligibility": {
+    "age_days_min": 14610,
+    "age_days_max": null,
+    "sex": "male",
+    "pregnancy": "excluded"
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "MA18.Y",
+      "title_es": "Otros hallazgos anormales especificados en el examen de la sangre (Antígeno prostático específico [PSA] elevado)",
+      "title_en": "Other specified abnormal findings on examination of blood (Elevated prostate-specific antigen [PSA])",
+      "chapter_code": "21",
+      "chapter_name_es": "Síntomas, signos o hallazgos clínicos, no clasificados en otra parte",
+      "foundation_uri": "http://id.who.int/icd/entity/1191902619"
+    },
+    "cross_maps": {
+      "icd10": [
+        "R97.20",
+        "R97.21"
+      ],
+      "snomed_ct": [
+        "396152005"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D017430"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "PSA elevado",
+      "Hiper-PSA confirmado",
+      "Evaluación de antígeno prostático específico",
+      "Sospecha clínica de neoplasia prostática"
+    ],
+    "synonyms_en": [
+      "Elevated PSA",
+      "Prostate-specific antigen elevation workup",
+      "Prostate cancer risk stratification"
+    ],
+    "specialties": [
+      "Urología",
+      "Medicina Familiar",
+      "Medicina Interna",
+      "Oncología"
+    ],
+    "organ_systems": [
+      "Genitourinario"
+    ],
+    "etiology_category": "diagnostic_workup_neoplastic_benign",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Abordaje clínico estructurado del varón adulto con elevación del antígeno prostático específico (PSA >=4.0 ng/mL o por encima del corte ajustado por edad) y/o tacto rectal sospechoso (Litwin JAMA 2017; AUA BPH Amendment 2023). Dado que el PSA es órgano-específico pero NO cáncer-específico, la evaluación exige un proceso probabilístico escalonado: (1) **descartar confusores benignos** (prostatitis aguda, ITU, retención urinaria/sondaje reciente, eyaculación <48 h, ciclismo vigoroso) y **confirmar siempre con un segundo PSA a las 4–6 semanas** (esperar >=6 semanas tras curar prostatitis), (2) ajustar la interpretación si el paciente recibe **inhibidores de la 5-alfa-reductasa (finasterida/dutasterida reducen el PSA ~50%)**, (3) emplear **resonancia magnética multiparamétrica prostática (RMmp, escala PI-RADS v2.1)** y biomarcadores secundarios (densidad de PSA >=0.15 ng/mL/cc, % PSA libre) antes de indicar biopsia, reduciendo biopsias innecesarias ~25–30% y maximizando la detección de cáncer clínicamente significativo (ISUP >=2).",
+    "fisiopatologia_esencial": "El PSA es una serina proteasa (calicreína-3) secretada por el epitelio ductal prostático hacia el líquido seminal; la alteración de la membrana basal y la arquitectura glandular por adenocarcinoma prostático, inflamación (prostatitis), hipertrofia benigna masiva o trauma/isquemia permite su paso masivo hacia la circulación sistémica.",
+    "epidemiologia_clave": "Alrededor del 70–75% de los varones con PSA entre 4.0 y 10.0 ng/mL no tienen cáncer de próstata clínicamente significativo en la biopsia; la estratificación previa con RM multiparamétrica evita sobrediagnóstico de tumores indolentes (ISUP 1) y complicaciones infecciosas post-biopsia.",
+    "factores_de_riesgo": [
+      "Edad >50 años (iniciar decisión compartida desde los 40–45 años en varones afrodescendientes o con antecedente familiar de 1.er grado / BRCA2)",
+      "Nódulo indurado, pétreo o asimetría prostática en el tacto rectal (indica evaluación urológica independientemente del nivel de PSA)",
+      "Densidad de PSA >=0.15 ng/mL/cm³ o fracción de PSA libre <10–15%",
+      "Uso de finasterida/dutasterida (enmascara elevación de PSA si no se multiplica el valor x2)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "NUNCA INDICAR BIOPSIA CON UN SOLO PSA ELEVADO SIN CONFIRMACIÓN: Repetir PSA en el mismo laboratorio a las 4–6 semanas en condiciones estandarizadas (sin ITU, sin retención urinaria, 48 h sin eyaculación ni manipulación uretral); hasta 25–40% se normalizan espontáneamente.",
+      "NO PRESCRIBIR ANTIBIÓTICOS EMPÍRICOS PARA 'BAJAR EL PSA' EN PACIENTES ASINTOMÁTICOS SIN ITU/PROSTATITIS: Práctica desaconsejada que promueve resistencia bacteriana sin descartar cáncer.",
+      "RM MULTIPARAMÉTRICA (PI-RADS) ANTES DE BIOPSIA: Permite evitar biopsias invasivas en lesiones PI-RADS 1–2 de baja densidad de PSA y dirigir biopsias por fusión hacia lesiones PI-RADS 4–5.",
+      "SEGURIDAD PERIPROCEDIMIENTO DE BIOPSIA PROSTÁTICA: Gestionar obligatoriamente la suspensión temporal de anticoagulantes (apixabán, warfarina) y antiagregantes P2Y12, y preferir abordaje transperineal o profilaxis antibiótica dirigida para prevenir urosepsis por E. coli FQ-resistente."
+    ],
+    "trampas_diagnosticas": [
+      "Solicitar PSA durante un episodio de prostatitis aguda, retención aguda de orina o inmediatamente después de sondaje vesical: elevaciones falsas masivas (>20–50 ng/mL) que generan angustia y biopsias innecesarias.",
+      "Tranquilizar a un varón que toma finasterida desde hace 1 año porque su PSA es 2.8 ng/mL: su PSA real ajustado equivale a ~5.6 ng/mL y requiere estudio.",
+      "Realizar biopsia prostática transrectal sin suspender apixabán/clopidogrel o con profilaxis empírica ciega de ciprofloxacino en un paciente que recibió fluoroquinolonas en los últimos 6 meses -> sangrado masivo o sepsis por E. coli resistente."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "benign_prostatic_hyperplasia",
+        "icd11_code": "GA90",
+        "name_es": "Hiperplasia Prostática Benigna (causa más común de PSA 4–10 ng/mL)",
+        "distinguishing_clue": "Próstata voluminosa lisa con densidad de PSA <0.15 ng/mL/cc y RMmp PI-RADS 1–2."
+      },
+      {
+        "disease_id": "acute_bacterial_prostatitis",
+        "icd11_code": "GA91.Y",
+        "name_es": "Prostatitis Bacteriana Aguda (eleva drásticamente el PSA de forma transitoria)",
+        "distinguishing_clue": "Fiebre, disuria, dolor perineal y piuria; diferir medición de PSA >=6 semanas tras curación microbiológica."
+      },
+      {
+        "disease_id": "acute_urinary_retention",
+        "icd11_code": "MF50.3",
+        "name_es": "Retención Aguda de Orina / Instrumentación Uretral Reciente",
+        "distinguishing_clue": "Episodio reciente de globo vesical o cateterismo que eleva transitoriamente el PSA durante 2–4 semanas."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "psa_persistent_confirmed_elevation_no_confounder",
+      "name": "Elevación confirmada de PSA en >=2 determinaciones separadas (4–6 semanas) tras descartar ITU/prostatitis, retención o manipulación",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0031164",
+      "snomed_ct": "396152005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "psa_biochemical",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Litwin_JAMA_ProstateCancer_2017",
+      "clinical_pearl": "Confirmar siempre la persistencia de la elevación antes de escalar a biopsia prostática."
+    },
+    {
+      "id": "psa_suspicious_hard_nodule_asymmetric_dre",
+      "name": "Nódulo prostático pétreo, induración focal o asimetría fija en el tacto rectal",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "established",
+      "is_red_flag": true,
+      "hpo_id": "HP:0000024",
+      "snomed_ct": "271813007",
+      "lr_pos": {
+        "low": 4.0,
+        "high": 10.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "psa_dre_exam",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Litwin_JAMA_ProstateCancer_2017",
+      "clinical_pearl": "Un tacto rectal francamente sospechoso justifica RMmp y derivación urológica incluso si el PSA es <4.0 ng/mL."
+    },
+    {
+      "id": "psa_high_risk_family_genetics_or_5ari_rise",
+      "name": "Factor de alto riesgo: familiar de 1.er grado con cáncer prostático/BRCA2, ascendencia africana O ascenso de PSA bajo finasterida/dutasterida",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012125",
+      "snomed_ct": "396152005",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "psa_genetic_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Litwin_JAMA_ProstateCancer_2017",
+      "clinical_pearl": "Todo incremento confirmado >=0.3 ng/mL sobre el nadir bajo 5-ARI obliga a descartar neoplasia de alto grado."
+    },
+    {
+      "id": "psa_luts_obstructive_or_hematospermia",
+      "name": "Síntomas urinarios bajos progresivos (chorro débil, nocturia) o hemospermia persistente en varón >50 años",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000019",
+      "snomed_ct": "266569009",
+      "lr_pos": {
+        "low": 1.3,
+        "high": 2.2
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "psa_luts",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Barkin_CJU_BPH_PrimaryCare_2008",
+      "clinical_pearl": "El cáncer prostático localizado suele ser asintomático; los STUI obedecen con mayor frecuencia a HPB coexistente."
+    },
+    {
+      "id": "psa_red_flag_bone_pain_cord_compression_or_postbiopsy_sepsis",
+      "name": "Bandera roja: dolor óseo axial nocturno/pérdida de peso/síntomas de compresión medular O fiebre/sepsis tras biopsia prostática",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_fever",
+        "concept_lymphadenopathy_weight_loss"
+      ],
+      "hpo_id": "HP:0002653",
+      "snomed_ct": "12584003",
+      "lr_pos": {
+        "low": 2.5,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.8,
+        "high": 0.96
+      },
+      "independence_group": "psa_systemic_alarm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Litwin_JAMA_ProstateCancer_2017",
+      "clinical_pearl": "Fiebre post-biopsia prostática = emergencia infecciosa con alta tasa de E. coli FQ-resistente/BLEE (iniciar ceftriaxona/meropenem IV); déficit motor + lumbalgia = RM urgente de columna."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "Estudio escalonado electivo basado en repetición confirmatoria de PSA, exclusión de infección/HPB y estratificación por RM multiparamétrica (PI-RADS) antes de decidir biopsia guiada."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 44.0,
+      "ward": 48.0
+    },
+    "fn_catastrophic_k": 52.0,
+    "fp_catastrophic_k": 28.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.001,
+      "ward": 0.005
+    },
+    "acute_instability_delay_rate_per_hour": 0.25,
+    "acute_instability_red_flag_ids": [
+      "psa_red_flag_bone_pain_cord_compression_or_postbiopsy_sepsis"
+    ],
+    "l_anchor_full_clu": 12.0,
+    "l_anchor_emp_clu": 3.5,
+    "default_tx_harm_full_clu": 4.5,
+    "default_tx_harm_emp_clu": 1.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "psa_stat_postbiopsy_sepsis_or_cord_compression",
+      "name": "Ante fiebre post-biopsia: hemocultivos + urocultivo + ceftriaxona/meropenem IV urgente; ante dolor lumbar con déficit motor: RM de columna urgente",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "psa_red_flag_bone_pain_cord_compression_or_postbiopsy_sepsis"
+      ],
+      "reason_es": "La urosepsis post-biopsia prostática presenta altísima resistencia a fluoroquinolonas y la compresión medular metastásica requiere descompresión/corticoides inmediatos.",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "crp_mg_l",
+        "platelets_k"
+      ]
+    },
+    {
+      "id": "psa_stat_prebiopsy_coagulation_and_antithrombotic_hold",
+      "name": "Auditoría de anticoagulantes/antiagregantes (apixabán, warfarina, clopidogrel) + hemograma/plaquetas y urianálisis antes de biopsia prostática",
+      "category": "rx_safety_baseline",
+      "trigger_min_posterior": 0.4,
+      "reason_es": "Evita hemorragia rectal/hematuria masiva y bacteriemia peri-biopsia prostática.",
+      "turnaround_hours": 2.0,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "psa_confirmed_repeat_and_free_psa_density",
+      "name": "PSA total repetido confirmatorio (ng/mL) + fracción de PSA libre y densidad de PSA (ng/mL/cm³)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Confirmar elevación sostenida libre de confusores benignos y refinar riesgo pre-RM mediante corte de PSA total, % libre (<15%) y densidad (>=0.15).",
+      "expected_findings": "<4.0 ng/mL (ajustado si 5-ARI) reduce probabilidad; 4.0–9.9 ng/mL zona gris que requiere RMmp; >=10.0 ng/mL alto riesgo de cáncer significativo.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.18
+      },
+      "result_mode": "continuous_cutoffs",
+      "default_positive_stratum": "psa_ge_10_high_risk",
+      "default_negative_stratum": "psa_lt_4_normal",
+      "strata": [
+        {
+          "stratum_id": "psa_lt_4_normal",
+          "label": "PSA confirmado <4.0 ng/mL (normalizado en repetición sin 5-ARI ni nódulo sospechoso)",
+          "numeric_min": 0.0,
+          "numeric_max": 3.99,
+          "sslr": {
+            "low": 0.05,
+            "high": 0.18
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.8
+        },
+        {
+          "stratum_id": "psa_4_to_9_9_gray_zone",
+          "label": "Zona gris confirmada (PSA 4.0–9.9 ng/mL — requiere RMmp y densidad/PSA libre)",
+          "numeric_min": 4.0,
+          "numeric_max": 9.99,
+          "sslr": {
+            "low": 1.8,
+            "high": 4.2
+          },
+          "p_given_disease": 0.44,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "psa_ge_10_high_risk",
+          "label": "PSA elevado de alto riesgo (>=10.0 ng/mL o densidad >=0.15 y % libre <10%)",
+          "numeric_min": 10.0,
+          "numeric_max": null,
+          "sslr": {
+            "low": 8.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.48,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "2857-1",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "Litwin_JAMA_ProstateCancer_2017",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "psa_lab_confirmed",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATE_CANCER_REVIEW_2017",
+        "AUA_BPH_AMENDMENT_2023"
+      ]
+    },
+    {
+      "id": "psa_multiparametric_mri_pirads",
+      "name": "Resonancia Magnética Multiparamétrica de Próstata (RMmp — clasificación PI-RADS v2.1 pre-biopsia)",
+      "category": "imaging",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Triaje de lesiones sospechosas de cáncer prostático clínicamente significativo (ISUP >=2), cálculo exacto de volumen/densidad de PSA y guía de biopsia por fusión.",
+      "expected_findings": "PI-RADS 1–2 tiene altísimo valor predictivo negativo (>90% para ISUP >=2); PI-RADS 4–5 indica biopsia dirigida + sistemática.",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.2
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "pirads_4_5_high_suspicion_cs_pca",
+      "default_negative_stratum": "pirads_1_2_low_suspicion",
+      "is_gold_standard": true,
+      "strata": [
+        {
+          "stratum_id": "pirads_1_2_low_suspicion",
+          "label": "PI-RADS 1–2 (muy baja sospecha de cáncer significativo; vigilancia si densidad de PSA <0.15)",
+          "sslr": {
+            "low": 0.05,
+            "high": 0.2
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "pirads_3_equivocal",
+          "label": "PI-RADS 3 (indeterminado — decidir biopsia según densidad de PSA >=0.15 y factores de riesgo)",
+          "sslr": {
+            "low": 0.8,
+            "high": 2.0
+          },
+          "p_given_disease": 0.2,
+          "p_given_no_disease": 0.16
+        },
+        {
+          "stratum_id": "pirads_4_5_high_suspicion_cs_pca",
+          "label": "PI-RADS 4–5 (alta/muy alta probabilidad de cáncer prostático clínicamente significativo -> biopsia dirigida)",
+          "sslr": {
+            "low": 8.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.72,
+          "p_given_no_disease": 0.06
+        }
+      ],
+      "loinc_code": "72253-8",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JAMA_PROSTATE_CANCER_REVIEW_2017",
+      "turnaround_hours": 48.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "psa_mri_pirads",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATE_CANCER_REVIEW_2017"
+      ]
+    },
+    {
+      "id": "psa_urinalysis_and_culture_confounder_ruleout",
+      "name": "Urianálisis y urocultivo (descarte obligatorio de ITU o prostatitis como causa falsa de PSA elevado)",
+      "category": "microbiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Evitar falsos positivos de PSA secundarios a infección urinaria/prostática y prevenir sepsis durante una eventual biopsia.",
+      "expected_findings": "Urianálisis/urocultivo negativos descartan confusor infeccioso agudo.",
+      "lr_pos": {
+        "low": 1.2,
+        "high": 1.8
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "loinc_code": "24356-8",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JAMA_PROSTATITIS_2025",
+      "turnaround_hours": 1.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "psa_infection_ruleout",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATITIS_2025",
+        "AUA_BPH_AMENDMENT_2023"
+      ]
+    },
+    {
+      "id": "psa_baseline_renal_coag_cbc_prebiopsy",
+      "name": "Creatinina/TFGe, hemograma (plaquetas) y coagulograma basal (previo a RM con gadolinio o biopsia prostática)",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Asegurar hemostasia segura y función renal adecuada antes de procedimientos diagnósticos invasivos y profilaxis.",
+      "expected_findings": "Plaquetas >=50–75k/µL, INR controlado y TFGe adecuada para gadolinio macrocíclico/antibiótico.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "loinc_code": "2160-0",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "JAMA_PROSTATE_CANCER_REVIEW_2017",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "independence_group": "psa_preproc_labs",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "JAMA_PROSTATE_CANCER_REVIEW_2017"
+      ],
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "jama_psa_risk_stratified_workup_criteria",
+      "name": "Criterios de Indicación de RM Multiparamétrica y Biopsia Prostática Guiada (JAMA 2017)",
+      "source_guideline_ref": "JAMA_PROSTATE_CANCER_REVIEW_2017",
+      "criteria_type": "categorical_rules",
+      "summary": "PSA persistentemente elevado confirmado (o tacto rectal sospechoso) tras excluir ITU/prostatitis/retención, con lesión sospechosa en RMmp (PI-RADS 4–5 o PI-RADS 3 con densidad >=0.15).",
+      "items": [
+        {
+          "id": "psa_crit_confirmed_elevation_or_dre",
+          "label": "PSA confirmado elevado en repetición sin confusores benignos O tacto rectal con nódulo sospechoso",
+          "group": "psa_entry",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "test_state",
+                  "id": "psa_confirmed_repeat_and_free_psa_density",
+                  "values": [
+                    "psa_4_to_9_9_gray_zone",
+                    "psa_ge_10_high_risk"
+                  ]
+                },
+                {
+                  "op": "finding",
+                  "id": "psa_suspicious_hard_nodule_asymmetric_dre",
+                  "state": "present"
+                }
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "psa_confirmed_repeat_and_free_psa_density",
+              "values": [
+                "psa_lt_4_normal"
+              ]
+            }
+          }
+        },
+        {
+          "id": "psa_crit_mri_pirads_positive",
+          "label": "RM multiparamétrica prostática con lesión PI-RADS 4–5 (o PI-RADS 3 de alta densidad de PSA)",
+          "group": "psa_imaging",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "test_state",
+              "id": "psa_multiparametric_mri_pirads",
+              "values": [
+                "pirads_4_5_high_suspicion_cs_pca"
+              ]
+            },
+            "false_when": {
+              "op": "test_state",
+              "id": "psa_multiparametric_mri_pirads",
+              "values": [
+                "pirads_1_2_low_suspicion"
+              ]
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "PSA_BIOPSY_INDICATED_HIGH_SUSPICION",
+          "label": "Indicación Formal de Biopsia Prostática Guiada por Fusión RM/Eco",
+          "required_item_ids": [
+            "psa_crit_confirmed_elevation_or_dre",
+            "psa_crit_mri_pirads_positive"
+          ],
+          "clinical_action": "Derivar a Urología para biopsia prostática (preferentemente transperineal) tras suspender anticoagulantes/P2Y12 según protocolo y aplicar profilaxis antimicrobiana dirigida."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Los carcinomas prostáticos de grado intermedio-alto (ISUP >=2) no diagnosticados progresan localmente (obstrucción ureteral/vesical) y metastatizan a ganglios pélvicos y hueso (dolor óseo, fracturas patológicas, compresión medular); en contraste, la mayoría de los tumores ISUP 1 son indolentes y aptos para vigilancia activa.",
+    "expected_course_treated": "El estudio estratificado con repetición de PSA y RMmp evita biopsias innecesarias en un tercio de los pacientes, identifica con precisión neoplasias clínicamente significativas en estadio curable y permite diferenciar HPB o vigilancia activa con mínima morbilidad.",
+    "response_milestones": [
+      {
+        "timeframe": "4–6 semanas (Confirmación de PSA y RMmp)",
+        "expected_markers": "Confirmación del PSA basal libre de confusores, cálculo de densidad de PSA y reporte estructurado PI-RADS v2.1.",
+        "action_if_no_response": "Si PSA persiste en ascenso pese a PI-RADS 1–2 (densidad >=0.15 o antecedente BRCA2/familiar fuerte), valorar biopsia sistemática dirigida por Urología."
+      },
+      {
+        "timeframe": "2–4 semanas post-biopsia (Anatomía patológica y seguridad)",
+        "expected_markers": "Ausencia de fiebre/urosepsis o retención post-biopsia y clasificación histológica ISUP / Gleason para definir vigilancia activa vs terapia curativa.",
+        "action_if_no_response": "Ante fiebre >=38 °C o escalofríos en los primeros 7 días post-biopsia, acudir inmediatamente a Urgencias para hemocultivos y antibiótico IV de amplio espectro (ceftriaxona/meropenem)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Elevación transitoria/benigna de PSA (prostatitis, RAO, HPB con densidad <0.15 y PI-RADS 1–2)",
+      "Sospecha indeterminada (PSA 4–10 ng/mL, PI-RADS 3 -> seguimiento estrecho o biopsia según densidad)",
+      "Alta sospecha de neoplasia clínicamente significativa (PI-RADS 4–5, PSA >=10 ng/mL o tacto rectal pétreo -> biopsia guiada)"
+    ],
+    "complications": [
+      {
+        "name": "Urosepsis post-biopsia prostática transrectal por E. coli resistente a fluoroquinolonas / BLEE",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Fiebre alta, escalofríos e hipotensión dentro de las 24–72 horas posteriores a la biopsia."
+      },
+      {
+        "name": "Hemorragia rectal, hematuria con coágulos o retención aguda de orina post-biopsia",
+        "timing": "acute",
+        "severity": "moderate",
+        "clinical_clue": "Sangrado persistente especialmente si no se gestionó correctamente la pausa de anticoagulantes/antiagregantes."
+      }
+    ],
+    "prognosis": "Excelente (>95% sobrevida cáncer-específica a 10 años en enfermedad localizada); la estratificación con RMmp optimiza el balance entre detección precoz y sobrediagnóstico.",
+    "escalation_or_hospitalization_criteria": [
+      "Fiebre, escalofríos o hipotensión tras biopsia prostática -> hospitalización inmediata con ceftriaxona/meropenem IV",
+      "Lesión PI-RADS 4–5, PSA >=10 ng/mL, tacto rectal nodular o dolor óseo sospechoso -> derivación prioritaria a Urología / Oncología"
+    ],
+    "follow_up_and_monitoring": "Si la evaluación descarta cáncer (PI-RADS 1–2 y densidad <0.15), repetir PSA cada 1–2 años en decisión compartida; si existe biopsia negativa con PSA en ascenso sostenido, repetir RMmp en 12 meses."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "psa_biopsy_pathway_and_benign_management_2017",
+      "scenario_label": "Ruta Diagnóstica Segura de Biopsia Prostática Guiada y Manejo de Confusores Benignos (JAMA 2017 & AUA 2023)",
+      "care_settings": [
+        "outpatient",
+        "ward"
+      ],
+      "patient_population": "Varones adultos con PSA elevado confirmado en evaluación para biopsia prostática guiada o manejo de HPB benigna",
+      "default_horizon_days": 30,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "psa_1L_prebiopsy_prophylaxis_and_safe_analgesia",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Ruta Biopsia Guiada (PI-RADS 4–5): Profilaxis Dirigida Pre-Biopsia (Ceftriaxona 1 g IM/IV dosis única; preferir vía transperineal) + Paracetamol Analgésico",
+          "selection_criteria": "Pacientes con indicación formal de biopsia prostática guiada por RMmp tras suspender anticoagulantes/P2Y12 y confirmar urocultivo negativo; ceftriaxona monodosis o vía transperineal minimiza sepsis por E. coli FQ-resistente.",
+          "non_pharmacological_measures": [
+            "Preferir biopsia prostática transperineal guiada por fusión RM/Eco (tasa de sepsis <0.5% vs 1–3% en vía transrectal)",
+            "Suspender anticoagulantes (apixabán 48 h antes si TFG >=50) y antiagregantes P2Y12 según guía perioperatoria antes del procedimiento",
+            "Entregar pautas escritas de alarma post-biopsia: acudir a Urgencias inmediatamente ante fiebre >=38 °C, escalofríos, incapacidad para orinar o sangrado rectal abundante"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "JAMA_PROSTATE_CANCER_REVIEW_2017",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade B",
+              "section_or_note": "Integrar RM multiparamétrica previa a biopsia guiada con profilaxis antimicrobiana dirigida y gestión hemostática segura."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona (profilaxis pre-biopsia prostática monodosis)",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina de 3.ª generación (profilaxis urológica frente a FQ-resistencia)",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "1 g IM o IV 30–60 minutos antes de la biopsia prostática",
+                "maintenance_dose": "Dosis única profiláctica (NO prolongar antibióticos sin infección documentada)",
+                "route": "im",
+                "frequency_label": "Dosis única pre-procedimiento",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 1,
+                  "label": "Dosis única profiláctica"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Preferida frente a fluoroquinolonas por menor resistencia local de E. coli y sin riesgo tendinoso/QT.",
+                  "pregnancy_lactation": "No aplica (varones)."
+                },
+                "tdm_target": "Prevención de bacteriemia/urosepsis post-biopsia",
+                "monitoring_parameters": [
+                  "Vigilancia térmica y síntomas urinarios durante 7 días post-biopsia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1000.0,
+                  "route": "im",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": true,
+                  "indication": "prostate_biopsy_targeted_prophylaxis",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Protegida por Matriz Tier-2 ATC (J01DD -> CEPHALOSPORIN_3G, BETA_LACTAM_HYDROPHILIC)."
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol (analgesia periprocedimiento sin efecto antiplaquetario)",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500–1000 mg VO cada 8 horas PRN tras biopsia prostática (evitar AINEs por riesgo hemorrágico)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "1–3 días post-procedimiento"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste habitual.",
+                  "hepatic": "Máximo 2 g/día en hepatopatía.",
+                  "elderly_frail": "Opción analgésica de elección.",
+                  "pregnancy_lactation": "No aplica (varones)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Ausencia de hematuria macroscópica intensa o rectorragia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "post_prostate_biopsy_analgesia",
+                  "indication_criticality": 40,
+                  "relapse_daily_hazard": 0.002
+                }
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "psa_2L_benign_bph_surveillance_tamsulosin",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "Ruta Bajo Riesgo (PI-RADS 1–2 / Densidad <0.15 + STUI por HPB): Vigilancia de PSA + Tamsulosina 0.4 mg/d (sin antibióticos empíricos)",
+          "selection_criteria": "Varones en quienes la RMmp descarta lesiones sospechosas (PI-RADS 1–2) y la elevación leve del PSA responde a volumen prostático benigno con STUI sintomáticos.",
+          "non_pharmacological_measures": [
+            "Seguimiento programado de PSA cada 12–24 meses en toma de decisiones compartida",
+            "Evitar prescripción empírica de antibióticos para intentar reducir PSA en pacientes asintomáticos sin ITU"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "AUA_BPH_AMENDMENT_2023",
+              "recommendation_class": "Strong",
+              "evidence_level": "Grade A",
+              "section_or_note": "Tamsulosina alivia STUI por HPB sin alterar los valores séricos de PSA (a diferencia de finasterida/dutasterida)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Tamsulosina",
+              "inn_en": "tamsulosin",
+              "drug_class": "Bloqueador alfa-1A uroselectivo (no modifica el PSA)",
+              "rxcui": "77492",
+              "atc": [
+                "G04CA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.4 mg VO cada 24 horas tras la cena",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 365,
+                  "label": "Crónico si STUI por HPB confirmada"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en hepatopatía grave.",
+                  "elderly_frail": "Vigilar hipotensión ortostática y advertir IFIS previo a cirugía de cataratas.",
+                  "pregnancy_lactation": "No aplica (varones)."
+                },
+                "tdm_target": "Alivio de STUI sin enmascarar cinética del PSA",
+                "monitoring_parameters": [
+                  "IPSS",
+                  "PA ortostática",
+                  "Control periódico de PSA"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.4,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "benign_psa_elevation_bph_luts",
+                  "indication_criticality": 60,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Protegida por Matriz Tier-2 ATC (G04CA -> ALPHA1_BLOCKER_ORTHOSTASIS)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_PSA_ANTICOAGULANT_BIOPSY_BLEED",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AA",
+        "B01AF",
+        "B01AE07",
+        "B01AC04"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "ANTICOAGULANT",
+        "VKA_WARFARIN",
+        "P2Y12_INHIBITOR"
+      ],
+      "message": "Riesgo hemorrágico mayor en biopsia prostática: suspender apixabán (>=48 h previas si TFG >=50), warfarina (INR <1.5) o inhibidores P2Y12 (5–7 días) según estratificación trombótica antes de la biopsia prostática.",
+      "guideline_ref": "JAMA_PROSTATE_CANCER_REVIEW_2017"
+    },
+    {
+      "id": "DXGR_PSA_NSAID_PREBIOPSY_BLEED",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "BLEED_GI"
+      ],
+      "message": "Evitar AINEs en los días previos y posteriores inmediatos a una biopsia prostática por inhibición plaquetaria y riesgo de hematuria macroscópica o rectorragia; preferir paracetamol.",
+      "guideline_ref": "JAMA_PROSTATE_CANCER_REVIEW_2017"
+    },
+    {
+      "id": "DXGR_PSA_5ARI_MASKING_INTERPRETATION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "G04CB"
+      ],
+      "trigger_rx_tags": [],
+      "message": "Enmascaramiento diagnóstico por 5-ARI (finasterida/dutasterida): reducen el PSA ~50% a partir de los 6 meses; multiplicar el valor medido x2 y estudiar cualquier ascenso confirmado desde el nadir.",
+      "guideline_ref": "AUA_BPH_AMENDMENT_2023"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "JAMA_PROSTATE_CANCER_REVIEW_2017"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "AUA_BPH_AMENDMENT_2023"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "JAMA_PROSTATITIS_2025"
+    },
+    {
+      "type": "PMID",
+      "id": "28655021",
+      "note": "Litwin & Tan JAMA 2017 (Diagnosis and Treatment of Prostate Cancer)"
+    },
+    {
+      "type": "PMID",
+      "id": "37706750",
+      "note": "Sandhu et al. J Urol 2024 (AUA BPH Guideline Amendment 2023)"
+    },
+    {
+      "type": "PMID",
+      "id": "18700062",
+      "note": "Barkin Can J Urol 2008 (Primary care prostate evaluation)"
+    },
+    {
+      "type": "ICD11",
+      "id": "MA18.Y"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "d9f23207110f7597",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_nephrology_urology",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

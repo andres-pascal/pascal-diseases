@@ -1,0 +1,929 @@
+{
+  "id": "seasonal_influenza_severe",
+  "name_es": "Influenza Estacional y Neumonía Grave por Influenza",
+  "name_en": "Seasonal Influenza and Severe Influenza Pneumonia",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "1E30",
+      "title_es": "Gripe debida a un virus de la gripe estacional identificado",
+      "title_en": "Influenza due to identified seasonal influenza virus",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1445175482"
+    },
+    "cross_maps": {
+      "icd10": [
+        "J10.00",
+        "J10.1",
+        "J11.00"
+      ],
+      "snomed_ct": [
+        "6142004",
+        "442696006"
+      ],
+      "mondo": [
+        "MONDO:0005812"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D007251"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Gripe estacional",
+      "Influenza A/B grave",
+      "Neumonía viral por influenza",
+      "Neumonía grave posinfluenza"
+    ],
+    "synonyms_en": [
+      "Seasonal influenza",
+      "Severe influenza pneumonia",
+      "Influenza A/B infection"
+    ],
+    "specialties": [
+      "Infectología",
+      "Neumonología",
+      "Medicina Interna",
+      "Emergentología",
+      "Terapia Intensiva"
+    ],
+    "organ_systems": [
+      "Respiratorio",
+      "Inmunitario / Sistémico"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Infección respiratoria viral aguda causada por virus Influenza A (H1N1pdm09, H3N2) o Influenza B, caracterizada por inicio brusco de fiebre elevada, mialgias intensas, cefalea y tos seca en época epidémica. Aunque suele autolimitarse en adultos sanos, en mayores de 65 años, embarazadas, inmunocomprometidos, cardiópatas, nefrópatas o pacientes con EPOC/obesidad mórbida puede evolucionar a neumonía viral primaria fulminante con SDRA o sobreinfección bacteriana grave (Streptococcus pneumoniae, Staphylococcus aureus SARM/SASM). El inicio empírico precoz de oseltamivir sin esperar confirmación molecular reduce la mortalidad en hospitalizados y grupos de riesgo.",
+    "fisiopatologia_esencial": "La replicación epitelial bronquial y alveolar destruye el epitelio ciliado, desencadena tormenta inflamatoria pulmonar con daño alveolar difuso (neumonía viral primaria hipoxémica) y expone receptores de adhesión bacteriana que predisponen a sobreinfección neumocócica o estafilocócica necrotizante y a aspergilosis pulmonar asociada a influenza (IAPA) en pacientes críticos.",
+    "epidemiologia_clave": "Causa epidemias anuales con fuerte estacionalidad invernal en climas templados y circulación continua/bimodal en trópicos, provocando 3–5 millones de casos graves y 290.000–650.000 muertes respiratorias anuales a nivel mundial (Ryu 2021; Moriyama 2020; ACIP/CDC 2024).",
+    "factores_de_riesgo": [
+      "Edad >=65 años o lactantes/menores de 2 años y residencia en centros de larga estadía",
+      "Embarazo y puerperio inmediato (hasta 2 semanas posparto)",
+      "Enfermedad pulmonar crónica (EPOC, asma), cardiopatía, ERC, diabetes mellitus u obesidad grado III (IMC >=40)",
+      "Inmunosupresión, neoplasias activas y ausencia de vacunación antigripal anual"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "En todo paciente hospitalizado por infección respiratoria aguda durante circulación de influenza o con enfermedad grave/progresiva, iniciar oseltamivir empírico INMEDIATAMENTE sin aguardar RT-PCR, incluso pasadas 48 horas del inicio sintomático.",
+      "Un test rápido antigénico (RIDT) negativo tiene sensibilidad subóptima (50–70%) y JAMÁS descarta influenza en pacientes graves u hospitalizados: confirmar con RT-PCR/NAAT de hisopado nasofaríngeo o aspirado endotraqueal.",
+      "El deterioro clínico bifásico a los 4–7 días con retorno febril, esputo purulento y consolidación lobar o cavitada sugiere fuertemente sobreinfección por S. aureus (incluyendo SARM productor de toxina PVL) o S. pneumoniae."
+    ],
+    "trampas_diagnosticas": [
+      "Administrar corticoides sistémicos de rutina en neumonía por influenza (a diferencia de COVID-19): aumentan mortalidad, replicación viral prolongada y riesgo de aspergilosis pulmonar asociada a influenza (IAPA).",
+      "Prescribir ácido acetilsalicílico (aspirina) como antipirético en niños o adolescentes con cuadro gripal por riesgo de síndrome de Reye.",
+      "No ajustar la dosis de oseltamivir en lesión renal aguda o ERC (CrCl <60 mL/min), lo que precipita toxicidad gastrointestinal y neuropsiquiátrica."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "community_acquired_pneumonia",
+        "icd11_code": "CA40",
+        "name_es": "Neumonía Adquirida en la Comunidad (NAC bacteriana primaria)",
+        "distinguishing_clue": "Suele coexistir como sobreinfección posinfluenza; consolidación lobar focal, procalcitonina elevada y respuesta a betalactámicos."
+      },
+      {
+        "disease_id": "covid19_severe_pneumonia",
+        "icd11_code": "RA01.0",
+        "name_es": "COVID-19 Grave (SARS-CoV-2)",
+        "distinguishing_clue": "Clínicamente indistinguible en urgencias; diferenciar mediante panel RT-PCR multiplex respiratorio (dexametasona indicada en COVID-19 hipoxémico pero perjudicial en influenza)."
+      },
+      {
+        "disease_id": "invasive_pulmonary_aspergillosis",
+        "icd11_code": "1F20.0",
+        "name_es": "Aspergilosis Pulmonar Asociada a Influenza (IAPA) en UCI",
+        "distinguishing_clue": "Sospechar en influenza en UCI con empeoramiento respiratorio refractario, placas traqueobronquiales y galactomanano en LBA >=1.0."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "flu_abrupt_fever_myalgia_prostration",
+      "name": "Fiebre súbita (>=38.0 °C) con escalofríos, mialgias intensas, cefalea frontal y postración marcada",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.48
+      },
+      "independence_group": "flu_systemic_prodrome",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "coarse_parent_ids": [
+        "concept_fever",
+        "concept_headache_general"
+      ],
+      "clinical_pearl": "La combinación fiebre de inicio abrupto + tos dentro de las primeras 48 horas durante pico epidémico posee alto valor predictivo clínico."
+    },
+    {
+      "id": "flu_acute_cough_respiratory_catarrh",
+      "name": "Tos seca aguda irritativa con odinofagia y rinorrea en contexto de circulación epidémica",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0012735",
+      "snomed_ct": "49727002",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.22,
+        "high": 0.45
+      },
+      "independence_group": "flu_respiratory_catarrh",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "coarse_parent_ids": [
+        "concept_cough_unspecified"
+      ],
+      "clinical_pearl": "La ausencia total de tos reduce de forma apreciable la probabilidad de influenza aguda."
+    },
+    {
+      "id": "flu_hypoxemia_desaturation",
+      "name": "Hipoxemia aguda (SpO2 <92% aire ambiente o requerimiento creciente de O2) y disnea progresiva",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0012418",
+      "snomed_ct": "389087006",
+      "loinc_code": "59408-5",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.0
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "flu_respiratory_failure",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "coarse_parent_ids": [
+        "concept_hypoxemia",
+        "concept_acute_worsening_dyspnea"
+      ],
+      "clinical_pearl": "Define neumonía grave por influenza: obliga a internación, oxigenoterapia y oseltamivir empírico inmediato."
+    },
+    {
+      "id": "flu_tachypnea_respiratory_distress",
+      "name": "Taquipnea severa (FR >=30 rpm), tiraje o estertores crepitantes bilaterales difusos",
+      "kind": "vital_sign",
+      "frequency": "common",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002789",
+      "snomed_ct": "271823003",
+      "loinc_code": "9279-1",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.82
+      },
+      "independence_group": "flu_respiratory_failure",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "coarse_parent_ids": [
+        "concept_tachypnea",
+        "concept_pulmonary_crackles"
+      ],
+      "clinical_pearl": "Marcador de progresión rápida a insuficiencia respiratoria aguda y SDRA."
+    },
+    {
+      "id": "flu_biphasic_worsening_superinfection",
+      "name": "Deterioro clínico bifásico a los 4–7 días con fiebre recurrente, esputo purulento o hemoptoico",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031245",
+      "snomed_ct": "28743005",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.72,
+        "high": 0.92
+      },
+      "independence_group": "flu_bacterial_superinfection",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "coarse_parent_ids": [
+        "concept_productive_cough",
+        "concept_hemoptysis"
+      ],
+      "clinical_pearl": "Patrón clásico de sobreinfección bacteriana posinfluenza (S. aureus SARM/SASM o S. pneumoniae); agregar cobertura antibacteriana empírica."
+    },
+    {
+      "id": "flu_altered_sensorium_sepsis",
+      "name": "Confusión aguda (GCS <15) o hipotensión arterial (PAS <90 mmHg) por sepsis viral/bacteriana",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001289",
+      "snomed_ct": "40917007",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.4
+      },
+      "lr_neg": {
+        "low": 0.78,
+        "high": 0.94
+      },
+      "independence_group": "flu_sepsis_organ_dysfunction",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "coarse_parent_ids": [
+        "concept_acute_confusion",
+        "concept_hypotension"
+      ],
+      "clinical_pearl": "Criterio de ingreso a UCI, lactato sérico y hemocultivos antes de antibióticos de amplio espectro."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.03,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": true,
+    "rationale": "En pacientes hospitalizados, hipoxémicos o de alto riesgo, iniciar oseltamivir empírico sin demorar por confirmación RT-PCR; en ambulatorios de bajo riesgo, manejo sintomático o prueba dirigida."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.05,
+      "high": 0.18
+    },
+    "emergency": {
+      "low": 0.06,
+      "high": 0.16
+    },
+    "ward": {
+      "low": 0.05,
+      "high": 0.14
+    },
+    "icu": {
+      "low": 0.06,
+      "high": 0.18
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 22.0,
+      "emergency": 52.0,
+      "ward": 56.0,
+      "icu": 68.0
+    },
+    "fn_catastrophic_k": 62.0,
+    "fp_catastrophic_k": 18.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.015,
+      "emergency": 0.18,
+      "ward": 0.12,
+      "icu": 0.3
+    },
+    "acute_instability_delay_rate_per_hour": 0.45,
+    "acute_instability_red_flag_ids": [
+      "flu_hypoxemia_desaturation",
+      "flu_tachypnea_respiratory_distress",
+      "flu_altered_sensorium_sepsis"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 2.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.18
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "flu_stat_o2_antiviral_isolation",
+      "name": "Oximetría/soporte de O2 + aislamiento por gotas + oseltamivir empírico STAT en hospitalizados o alto riesgo",
+      "category": "life_saving_stat",
+      "trigger_red_flag_ids": [
+        "flu_hypoxemia_desaturation",
+        "flu_tachypnea_respiratory_distress",
+        "flu_altered_sensorium_sepsis",
+        "flu_biphasic_worsening_superinfection"
+      ],
+      "reason_es": "El inicio temprano de inhibidores de neuraminidasa en influenza grave/hospitalizada reduce mortalidad y ventilación mecánica sin esperar RT-PCR (ACIP/CDC 2024; ATS/IDSA 2019).",
+      "turnaround_hours": 0.5,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "influenza_rt_pcr_naat_nasopharyngeal",
+      "name": "RT-PCR / NAAT molecular para Influenza A/B (hisopado nasofaríngeo o aspirado traqueal)",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Confirmar etiología por Influenza A/B con sensibilidad >90% y especificidad >98%, diferenciando de SARS-CoV-2 y VSR.",
+      "expected_findings": "ARN viral Influenza A o B detectable; en neumonía grave intubada con hisopado superior negativo, repetir en aspirado endotraqueal/LBA.",
+      "lr_pos": {
+        "low": 25.0,
+        "high": 65.0
+      },
+      "lr_neg": {
+        "low": 0.04,
+        "high": 0.12
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "canonical_concept_id": null,
+      "superior_modality_supersedes": [
+        "influenza_rapid_antigen_ridt"
+      ],
+      "loinc_code": "85477-8",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACIP_CDC_INFLUENZA_2024",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.03,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "flu_virologic_detection",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACIP_CDC_INFLUENZA_2024",
+        "ATS_IDSA_CAP_2019"
+      ]
+    },
+    {
+      "id": "influenza_rapid_antigen_ridt",
+      "name": "Test rápido antigénico de Influenza (RIDT inmunocromatográfico)",
+      "category": "microbiology",
+      "role": "screening_rule_out",
+      "hypothesis_purpose": "Detección rápida ambulatoria en <15 min; alta especificidad pero sensibilidad limitada (50–70%).",
+      "expected_findings": "Positivo confirma con alta probabilidad en temporada; negativo NO descarta influenza en hospitalizados ni alto riesgo.",
+      "lr_pos": {
+        "low": 12.0,
+        "high": 30.0
+      },
+      "lr_neg": {
+        "low": 0.32,
+        "high": 0.55
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "loinc_code": "80382-5",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.25,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "flu_virologic_detection",
+      "axis_correlation_tier": "same_analyte_or_target",
+      "limitations_and_pitfalls": "Superado por RT-PCR/NAAT; un RIDT negativo nunca debe impedir ni suspender oseltamivir en pacientes hospitalizados.",
+      "guideline_refs": [
+        "ACIP_CDC_INFLUENZA_2024"
+      ]
+    },
+    {
+      "id": "flu_chest_imaging_infiltrates",
+      "name": "Radiografía / TC de tórax (patrón viral bilateral vs sobreinfección bacteriana)",
+      "category": "imaging",
+      "role": "severity_stratification",
+      "hypothesis_purpose": "Detectar neumonía viral primaria (vidrio esmerilado/intersticial bilateral) o consolidación/cavitación por sobreinfección bacteriana.",
+      "expected_findings": "Infiltrado intersticial/alveolar bilateral difuso en neumonía viral primaria; consolidación lobar o cavitación en sobreinfección por S. aureus/neumococo.",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "bilateral_viral_interstitial",
+      "default_negative_stratum": "normal_no_infiltrate",
+      "canonical_concept_id": null,
+      "strata": [
+        {
+          "stratum_id": "normal_no_infiltrate",
+          "label": "Sin infiltrados pulmonares (influenza no complicada o fase muy precoz)",
+          "sslr": {
+            "low": 0.45,
+            "high": 0.72
+          },
+          "p_given_disease": 0.42,
+          "p_given_no_disease": 0.72
+        },
+        {
+          "stratum_id": "focal_lobar_superinfection",
+          "label": "Consolidación lobar focal o cavitada (sospecha sobreinfección bacteriana SARM/neumococo)",
+          "sslr": {
+            "low": 1.1,
+            "high": 2.2
+          },
+          "p_given_disease": 0.24,
+          "p_given_no_disease": 0.18
+        },
+        {
+          "stratum_id": "bilateral_viral_interstitial",
+          "label": "Infiltrados intersticiales / vidrio esmerilado bilaterales difusos (neumonía viral grave)",
+          "sslr": {
+            "low": 2.4,
+            "high": 5.0
+          },
+          "p_given_disease": 0.34,
+          "p_given_no_disease": 0.1
+        }
+      ],
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 0.5,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "flu_pulmonary_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ATS_IDSA_CAP_2019"
+      ]
+    },
+    {
+      "id": "flu_baseline_renal_electrolytes_cbc",
+      "name": "Creatinina/TFG, ionograma, hemograma y lactato/gasometría basal",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Ajustar posología renal de oseltamivir (CrCl <60 mL/min), evaluar linfopenia/plaquetopenia y cuantificar severidad respiratoria.",
+      "expected_findings": "TFG basal para ajuste de oseltamivir; leucopenia/linfopenia frecuente en influenza pura; leucocitosis marcada sugiere sobreinfección bacteriana.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "canonical_concept_id": null,
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ATS_IDSA_CAP_2019",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "flu_baseline_rx_safety",
+      "axis_correlation_tier": "independent",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "platelets_k"
+      ],
+      "guideline_refs": [
+        "ATS_IDSA_CAP_2019"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "En adultos sanos la fiebre remite en 3–5 días con astenia residual de 1–2 semanas; en pacientes de alto riesgo o neumonía viral primaria sin antiviral puede progresar en 24–72 h a hipoxemia refractaria, SDRA, miocarditis, encefalopatía o sepsis letal por sobreinfección estafilocócica.",
+    "expected_course_treated": "El inicio precoz de oseltamivir (<48 h en ambulatorios de riesgo o en cualquier momento en hospitalizados) acorta la duración febril y reduce hospitalización, ingreso a UCI y mortalidad intrahospitalaria.",
+    "response_milestones": [
+      {
+        "timeframe": "48–72 horas",
+        "expected_markers": "Descenso térmico sostenido, estabilización de SpO2 >=94% con FiO2 decreciente y mejoría de mialgias/taquipnea.",
+        "action_if_no_response": "Reevaluar sobreinfección bacteriana (hemocultivos, cultivo esputo/aspirado, cobertura anti-SARM) y, en UCI, solicitar galactomanano en LBA para descartar IAPA."
+      },
+      {
+        "timeframe": "Día 5 (fin de curso antiviral estándar)",
+        "expected_markers": "Resolución clínica y destete de oxígeno; considerar extender oseltamivir hasta 10 días en inmunocomprometidos graves o UCI con replicación persistente.",
+        "action_if_no_response": "Evaluar resistencia viral a oseltamivir (mutación H275Y en H1N1) y complicaciones tromboembólicas o cardíacas."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Influenza estacional no complicada en adulto de riesgo",
+      "Neumonía viral primaria grave por influenza con hipoxemia/SDRA",
+      "Neumonía bacteriana secundaria posinfluenza (S. pneumoniae / S. aureus SARM)",
+      "Aspergilosis pulmonar asociada a influenza (IAPA) en paciente crítico"
+    ],
+    "complications": [
+      {
+        "name": "Síndrome de distrés respiratorio agudo (SDRA) e insuficiencia respiratoria hipoxémica",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Hipoxemia refractaria PaO2/FiO2 <200 con infiltrados bilaterales difusos dentro de 48–96 h."
+      },
+      {
+        "name": "Neumonía bacteriana necrotizante secundaria (S. aureus SARM / S. pneumoniae)",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "Empeoramiento bifásico a los 4–7 días, hemoptisis, leucocitosis o leucopenia severa y cavitación pulmonar."
+      },
+      {
+        "name": "Miocarditis aguda, exacerbación de insuficiencia cardíaca / IAM y rabdomiólisis",
+        "timing": "acute",
+        "severity": "major",
+        "clinical_clue": "Elevación de troponina/CK, arritmias o deterioro hemodinámico desproporcionado a la hipoxemia."
+      }
+    ],
+    "prognosis": "Excelente en casos ambulatorios no complicados; mortalidad hospitalaria 4–8% y hasta 20–30% en pacientes con SDRA en UCI o sobreinfección por SARM.",
+    "escalation_or_hospitalization_criteria": [
+      "SpO2 <92%, FR >=24–30 rpm, taquicardia sostenida, hipotensión, confusión o infiltrados bilaterales -> internación inmediata",
+      "PaO2/FiO2 <200, requerimiento de CNAF/VMI o choque séptico -> UCI y búsqueda activa de sobreinfección bacteriana/IAPA"
+    ],
+    "follow_up_and_monitoring": "Control de oximetría, curva térmica y función renal diaria en internados; indicar vacunación antigripal anual tras recuperación y a convivientes."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "flu_severe_hospitalized_adult",
+      "scenario_label": "Influenza Grave / Hospitalizada y Manejo de Sobreinfección Bacteriana (ACIP/CDC 2024; ATS/IDSA 2019)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "patient_population": "Adultos con influenza hospitalizada, neumonía viral o alto riesgo de complicaciones",
+      "default_horizon_days": 5,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "flu_1L_oseltamivir_acetaminophen",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Antiviral + Soporte: Oseltamivir VO + Paracetamol (evitando aspirina y corticoides rutinarios)",
+          "selection_criteria": "Indicación universal en todo paciente hospitalizado, con enfermedad grave/progresiva o de alto riesgo (embarazo, >=65 años, inmunocompromiso, comorbilidades), independientemente del tiempo de evolución.",
+          "non_pharmacological_measures": [
+            "Oxigenoterapia titulada (meta SpO2 92–96%) y soporte ventilatorio protector si SDRA",
+            "Aislamiento respiratorio por gotas durante al menos 7 días desde el inicio o 24 h afebril sin antipiréticos",
+            "Hidratación cuidadosa evitando sobrecarga pulmonar en SDRA"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACIP_CDC_INFLUENZA_2024",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "Oseltamivir 75 mg VO c/12 h por 5 días como antiviral de elección en hospitalizados, embarazadas y grupos de alto riesgo; ajustar dosis si CrCl <60 mL/min."
+            },
+            {
+              "guideline_id": "ATS_IDSA_CAP_2019",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "En NAC hospitalizada con influenza positiva, administrar terapia anti-influenza (oseltamivir) junto a evaluación de coinfección bacteriana."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Oseltamivir",
+              "inn_en": "oseltamivir",
+              "drug_class": "Inhibidor de la neuraminidasa viral (J05AH02)",
+              "rxcui": "261315",
+              "atc": [
+                "J05AH02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "75 mg VO cada 12 horas (administrar con alimentos para reducir náuseas)",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "5 días estándar (extender a 10 días en UCI o inmunocompromiso grave)"
+                },
+                "adjustments": {
+                  "renal": "CrCl 30–60 mL/min: 30 mg c/12 h; CrCl 10–30 mL/min: 30 mg c/24 h; hemodiálisis: 30 mg post-sesión.",
+                  "hepatic": "Sin ajuste en insuficiencia hepática leve-moderada.",
+                  "elderly_frail": "Ajustar estrictamente según TFG estimada.",
+                  "pregnancy_lactation": "Fármaco de elección en embarazo y lactancia (beneficio materno-fetal contundente)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Creatinina/TFG basal",
+                  "Curva térmica y SpO2",
+                  "Tolerancia digestiva"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 150.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 5,
+                  "loading_dose_given": false,
+                  "indication": "seasonal_influenza_antiviral",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J05A -> SYSTEMIC_ANTIVIRAL); ajustar por TFG y evitar vacuna viva atenuada intranasal 48 h antes a 14 d después."
+              }
+            },
+            {
+              "drug_name_es": "Paracetamol (Acetaminofén)",
+              "inn_en": "acetaminophen",
+              "drug_class": "Analgésico y antipirético no AINE",
+              "rxcui": "161",
+              "atc": [
+                "N02BE01"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "500–1000 mg VO cada 6–8 horas PRN fiebre/mialgias (máx 3000 mg/día; <=2000 mg/día en hepatopatía o ancianos)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas PRN",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 3,
+                  "max_days": 5,
+                  "label": "Durante fase febril aguda"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste salvo intervalo cada 8 h si CrCl <10 mL/min.",
+                  "hepatic": "Limitar a <=2000 mg/día; evitar en hepatitis aguda severa.",
+                  "elderly_frail": "Máximo 2000–3000 mg/día.",
+                  "pregnancy_lactation": "Antipirético de elección en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Curva térmica",
+                  "Transaminasas si hepatopatía previa"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "acetaminophen",
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 5,
+                  "loading_dose_given": false,
+                  "indication": "influenza_antipyretic_analgesic",
+                  "indication_criticality": 45,
+                  "relapse_daily_hazard": 0.005
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: antipirético seguro evitando riesgo de síndrome de Reye por salicilatos y AKI por AINEs."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "flu_2L_bacterial_superinfection_ceftriaxone_linezolid",
+          "line_kind": "adjunctive",
+          "line_rank": 2,
+          "line_label": "Cobertura Empírica de Sobreinfección Bacteriana Posinfluenza (Neumonía Grave / Sospecha SARM): Ceftriaxona IV + Linezolid IV",
+          "selection_criteria": "Agregar a oseltamivir en neumonía grave por influenza con consolidación lobar/cavitada, deterioro bifásico, esputo purulento, shock séptico o ingreso a UCI (cobertura anti-neumococo + anti-SARM inhibidor de toxina PVL).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ATS_IDSA_CAP_2019",
+              "recommendation_class": "Strong Recommendation",
+              "evidence_level": "Grade B",
+              "section_or_note": "En NAC grave asociada a influenza iniciar cobertura antibacteriana empírica (incluyendo anti-SARM si neumonía necrotizante o shock) y desescalar a las 48–72 h si cultivos negativos."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ceftriaxona",
+              "inn_en": "ceftriaxone",
+              "drug_class": "Cefalosporina de 3.ª generación",
+              "rxcui": "2193",
+              "atc": [
+                "J01DD04"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "2 g IV cada 24 horas",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 7,
+                  "label": "5–7 días (suspender a las 48–72 h si cultivos respiratorios/hemocultivos negativos y evolución viral pura)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución solo si disfunción hepática y renal grave combinadas.",
+                  "elderly_frail": "Sin ajuste.",
+                  "pregnancy_lactation": "Segura en embarazo."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hemocultivos y cultivo respiratorio",
+                  "PCR/procalcitonina"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 5,
+                  "loading_dose_given": false,
+                  "indication": "post_influenza_bacterial_pneumonia",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.06
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J01DD -> CEPHALOSPORIN_3G, BETA_LACTAM_HYDROPHILIC)."
+              }
+            },
+            {
+              "drug_name_es": "Linezolid",
+              "inn_en": "linezolid",
+              "drug_class": "Oxazolidinona anti-SARM (inhibidor de síntesis de toxina PVL y MAO reversible)",
+              "rxcui": "190376",
+              "atc": [
+                "J01XX08"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600 mg IV cada 12 horas",
+                "route": "iv",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 5,
+                  "max_days": 10,
+                  "label": "Desescalar en 48 h si PCR nasal/cultivo respiratorio negativo para SARM"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal (ventaja sobre vancomicina en AKI).",
+                  "hepatic": "Sin ajuste en insuficiencia hepática leve-moderada.",
+                  "elderly_frail": "Vigilar recuento plaquetario y síndrome serotoninérgico.",
+                  "pregnancy_lactation": "Usar solo si beneficio supera riesgo fetal (preferir vancomicina si disponible)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Plaquetas/hemograma basal y semanal",
+                  "Cruce serotonérgico obligatorio en PASCAL-Rx"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "linezolid",
+                "medication_order_template": {
+                  "daily_dose_mg": 1200.0,
+                  "route": "iv",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 5,
+                  "loading_dose_given": false,
+                  "indication": "post_influenza_mrsa_necrotizing_pneumonia",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.07
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: inhibe toxina PVL de SARM posinfluenza; verificar estrictamente ausencia de ISRS/IRSN (síndrome serotoninérgico)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_FLU_ASPIRIN_REYE_SYNDROME",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "B01AC06",
+        "N02BA01"
+      ],
+      "trigger_rx_tags": [
+        "ANTIPLATELET_ASPIRIN"
+      ],
+      "message": "Evitar ácido acetilsalicílico (aspirina) como antipirético/analgésico durante influenza aguda (especialmente en niños y adolescentes) por riesgo de síndrome de Reye fulminante; usar paracetamol.",
+      "guideline_ref": "ACIP_CDC_INFLUENZA_2024"
+    },
+    {
+      "id": "DXGR_FLU_SYSTEMIC_STEROID_MORTALITY",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "H02AB"
+      ],
+      "trigger_rx_tags": [
+        "SYSTEMIC_CORTICOSTEROID"
+      ],
+      "message": "Los corticoides sistémicos de rutina en neumonía por influenza se asocian con mayor mortalidad, depuración viral prolongada y aspergilosis pulmonar asociada a influenza (IAPA); evitar salvo shock séptico refractario o broncoespasmo por EPOC/asma.",
+      "guideline_ref": "ATS_IDSA_CAP_2019"
+    },
+    {
+      "id": "DXGR_FLU_LINEZOLID_SEROTONERGIC",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "paroxetine",
+        "venlafaxine"
+      ],
+      "trigger_atc_prefixes": [
+        "N06AB",
+        "N06AX16"
+      ],
+      "requires_proposed_drug_ids": [
+        "linezolid"
+      ],
+      "trigger_rx_tags": [
+        "SEROTONERGIC",
+        "SSRI_OR_SNRI"
+      ],
+      "message": "Linezolid (IMAO reversible) + ISRS/IRSN (paroxetina, venlafaxina): alto riesgo de síndrome serotoninérgico grave (hipertermia, clonus, agitación). Reemplazar linezolid por vancomicina IV si el antidepresivo no puede lavarse.",
+      "guideline_ref": "ATS_IDSA_CAP_2019"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACIP_CDC_INFLUENZA_2024"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ATS_IDSA_CAP_2019"
+    },
+    {
+      "type": "PMID",
+      "id": "39197095",
+      "note": "Grohskopf et al. MMWR Recomm Rep 2024 (ACIP/CDC Influenza 2024-25)"
+    },
+    {
+      "type": "PMID",
+      "id": "32988982",
+      "note": "Ryu & Cowling Cold Spring Harb Perspect Med 2021 (Human Influenza Epidemiology)"
+    },
+    {
+      "type": "PMID",
+      "id": "22078723",
+      "note": "Nair et al. Lancet 2011 (Global burden of seasonal influenza respiratory infections)"
+    },
+    {
+      "type": "ICD11",
+      "id": "1E30"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "4e9e0d291cf0bff0",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_infectious_diseases",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}

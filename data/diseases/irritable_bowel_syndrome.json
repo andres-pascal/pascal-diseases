@@ -1,0 +1,789 @@
+{
+  "id": "irritable_bowel_syndrome",
+  "name_es": "Síndrome de Intestino Irritable (SII)",
+  "name_en": "Irritable Bowel Syndrome (IBS)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-17",
+  "taxonomy": {
+    "icd11": {
+      "code": "DD91.0",
+      "title_es": "Síndrome del intestino irritable",
+      "title_en": "Irritable bowel syndrome",
+      "chapter_code": "13",
+      "chapter_name_es": "Enfermedades del sistema digestivo",
+      "foundation_uri": "http://id.who.int/icd/entity/1444572498"
+    },
+    "cross_maps": {
+      "icd10": [
+        "K58.9",
+        "K58.0",
+        "K58.1",
+        "K58.2"
+      ],
+      "snomed_ct": [
+        "10743008"
+      ],
+      "mondo": [
+        "MONDO:0005052"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D043183"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "SII",
+      "Colon irritable",
+      "Trastorno de la interacción intestino-cerebro",
+      "SII-D / SII-E / SII-M"
+    ],
+    "synonyms_en": [
+      "IBS",
+      "Irritable bowel syndrome",
+      "Disorder of gut-brain interaction"
+    ],
+    "specialties": [
+      "Gastroenterología y Hepatología",
+      "Medicina Familiar / APS",
+      "Medicina Interna"
+    ],
+    "organ_systems": [
+      "Digestivo / Gastrointestinal"
+    ],
+    "etiology_category": "multifactorial_idiopathic",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Trastorno crónico de la interacción intestino-cerebro definido por los Criterios de Roma IV (dolor abdominal recurrente >=1 día/semana en los últimos 3 meses, con inicio >=6 meses, asociado a la defecación y a cambios en la frecuencia o consistencia de las heces). La Guía ACG 2021 recomienda una estrategia diagnóstica POSITIVA (no de exclusión exhaustiva): en menores de 45 años sin signos de alarma NO se indica colonoscopía de rutina; en SII con diarrea (SII-D) o mixto (SII-M) se solicita serología celíaca (tTG-IgA + IgA total) y calprotectina fecal/PCR para descartar enfermedad celíaca y EII.",
+    "fisiopatologia_esencial": "Interacción multifactorial entre hipersensibilidad visceral aferente, motilidad colónica alterada, modulación central del dolor en el eje intestino-cerebro, cambios en la microbiota/permeabilidad mucosa y secuela inflamatoria de bajo grado tras gastroenteritis infecciosa (SII postinfeccioso ~10%).",
+    "epidemiologia_clave": "Prevalencia global ~4–10% según criterios Roma IV (predominio femenino ~1.5–2:1 y adultos jóvenes/mediana edad); representa hasta 25–40% de las consultas ambulatorias de gastroenterología sin incremento de mortalidad ni riesgo de cáncer colorrectal.",
+    "factores_de_riesgo": [
+      "Antecedente de gastroenteritis bacteriana, viral o parasitaria previa (SII postinfeccioso)",
+      "Estrés psicosocial crónico, trastornos de ansiedad/depresión y traumatismos tempranos",
+      "Exposición repetida a antibióticos sistémicos con alteración de la microbiota",
+      "Intolerancia fermentativa a carbohidratos FODMAP"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency"
+    ],
+    "perlas_clinicas": [
+      "Estrategia POSITIVA (ACG 2021): comunicar explícitamente el diagnóstico de SII desde la primera consulta reduce ansiedad, estudios redundantes y costos sin omitir patología orgánica cuando no hay signos de alarma.",
+      "En SII-D y SII-M, solicitar SIEMPRE tTG-IgA (+ IgA total) y calprotectina fecal (o PCR): son las dos pruebas costo-efectivas de mayor rendimiento para descartar enfermedad celíaca y EII.",
+      "La fibra SOLUBLE (psyllium/ispaghula) mejora síntomas globales en SII, mientras que la fibra insoluble (salvado de trigo) suele empeorar el dolor y la distensión (ACG 2021).",
+      "La dieta baja en FODMAP debe aplicarse en 3 fases supervisadas por nutricionista (restricción breve 2–6 semanas -> reintroducción -> personalización), nunca como restricción permanente rígida (Black Gut 2022)."
+    ],
+    "trampas_diagnosticas": [
+      "Etiquetar como SII un inicio de novo en mayores de 45–50 años o con rectorragia, anemia ferropénica, pérdida ponderal o diarrea nocturna sin realizar colonoscopía.",
+      "Prescribir opioides para el dolor abdominal crónico del SII: están absolutamente contraindicados por riesgo de síndrome de intestino narcótico y dependencia.",
+      "Indicar paneles comerciales de IgG frente a alimentos (carecen de validez científica y promueven dietas restrictivas innecesarias — ACG 2021)."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "celiac_disease",
+        "icd11_code": "DA95",
+        "name_es": "Enfermedad Celíaca",
+        "distinguishing_clue": "Descartar con tTG-IgA + IgA total en todo paciente con SII-D o SII-M."
+      },
+      {
+        "disease_id": "crohn_disease",
+        "icd11_code": "DD70",
+        "name_es": "Enfermedad Inflamatoria Intestinal (Crohn / Colitis Ulcerosa)",
+        "distinguishing_clue": "Calprotectina fecal elevada (>50–250 µg/g), PCR elevada, anemia, pérdida de peso o diarrea nocturna."
+      },
+      {
+        "disease_id": "chronic_constipation_fecal_impaction",
+        "icd11_code": "DD91.1",
+        "name_es": "Estreñimiento funcional crónico / Colitis microscópica",
+        "distinguishing_clue": "En estreñimiento funcional el dolor abdominal no es el síntoma predominante; en mujeres >50 años con diarrea acuosa crónica considerar colitis microscópica (biopsias colónicas aleatorias)."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "ibs_recurrent_abdominal_pain_ge1d_wk",
+      "name": "Dolor abdominal recurrente >=1 día/semana en los últimos 3 meses (inicio >=6 meses) relacionado con la defecación (Roma IV)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_abdominal_pain_acute"
+      ],
+      "hpo_id": "HP:0002574",
+      "snomed_ct": "43364001",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.28
+      },
+      "independence_group": "ibs_rome_pain",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_IBS_2021",
+      "clinical_pearl": "Síntoma obligatorio de Roma IV; suele aliviarse o modificarse tras la evacuación y respeta el sueño nocturno."
+    },
+    {
+      "id": "ibs_altered_stool_frequency_or_form",
+      "name": "Cambio asociado en la frecuencia o forma de las heces (Bristol 1–2 en SII-E, Bristol 6–7 en SII-D, o patrón alternante SII-M) y distensión abdominal diurna",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0003270",
+      "snomed_ct": "88111009",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 3.8
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.38
+      },
+      "independence_group": "ibs_stool_habit",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_IBS_2021",
+      "clinical_pearl": "Clasificar el subtipo predominante según días con heces anormales (escala de Bristol) guía directamente la farmacoterapia."
+    },
+    {
+      "id": "ibs_symptom_trigger_stress_fodmap_postinf",
+      "name": "Desencadenamiento posprandial (FODMAPs), modulación por estrés psicosocial o inicio tras gastroenteritis infecciosa",
+      "kind": "symptom",
+      "frequency": "common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002027",
+      "snomed_ct": "10743008",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.78
+      },
+      "independence_group": "ibs_gut_brain_triggers",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Orienta hacia terapias conductuales intestino-cerebro y dieta baja en FODMAP guiada."
+    },
+    {
+      "id": "ibs_no_nocturnal_symptoms_stable_chronic",
+      "name": "Ausencia de síntomas nocturnos que despierten al paciente y curso crónico estable en <45 años",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "chronic",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002014",
+      "snomed_ct": "10743008",
+      "lr_pos": {
+        "low": 1.5,
+        "high": 2.4
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.7
+      },
+      "independence_group": "ibs_benign_stability",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Los síntomas funcionales respetan el descanso nocturno; la diarrea nocturna orienta a organicidad."
+    },
+    {
+      "id": "ibs_alarm_rectal_bleeding_or_weight_loss",
+      "name": "Signos de alarma orgánico (rectorragia, pérdida ponderal involuntaria >5%, anemia ferropénica, diarrea nocturna o inicio >45–50 años)",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "coarse_parent_ids": [
+        "concept_gi_bleeding_hematemesis_melena",
+        "concept_lymphadenopathy_weight_loss"
+      ],
+      "hpo_id": "HP:0002573",
+      "snomed_ct": "405729008",
+      "lr_pos": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "lr_neg": {
+        "low": 1.2,
+        "high": 1.65
+      },
+      "independence_group": "ibs_organic_alarm",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_IBS_2021",
+      "clinical_pearl": "LR inverso: la presencia de signos de alarma reduce drásticamente la probabilidad de SII benigno aislado y obliga a colonoscopía e investigación orgánica."
+    },
+    {
+      "id": "ibs_family_history_crc_ibd_celiac",
+      "name": "Historia familiar de primer grado de cáncer colorrectal, EII o enfermedad celíaca",
+      "kind": "symptom",
+      "frequency": "occasional",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0003003",
+      "snomed_ct": "429740004",
+      "lr_pos": {
+        "low": 0.45,
+        "high": 0.75
+      },
+      "lr_neg": {
+        "low": 1.05,
+        "high": 1.25
+      },
+      "independence_group": "ibs_family_risk",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Modifica el umbral para indicar colonoscopía de tamizaje y pruebas serológicas."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.05,
+    "treat_threshold": 0.68,
+    "is_time_critical_empiric": false,
+    "rationale": "Diagnóstico clínico positivo por criterios de Roma IV apoyado en exclusión no invasiva de celiaquía e inflamación en SII-D/M (ACG 2021)."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.12,
+      "high": 0.24
+    },
+    "emergency": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 26.0,
+      "emergency": 24.0
+    },
+    "fn_catastrophic_k": 45.0,
+    "fp_catastrophic_k": 28.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.0,
+      "emergency": 0.0
+    },
+    "acute_instability_delay_rate_per_hour": 0.0,
+    "acute_instability_red_flag_ids": [],
+    "l_anchor_full_clu": 7.0,
+    "l_anchor_emp_clu": 1.0,
+    "default_tx_harm_full_clu": 2.8,
+    "default_tx_harm_emp_clu": 0.5,
+    "gamma_stop": 0.15
+  },
+  "mandatory_stat_actions": [],
+  "hypothesis_validation_tests": [
+    {
+      "id": "ibs_normal_calprotectin_crp_no_inflammation",
+      "name": "Calprotectina fecal normal (<50 µg/g) + PCR normal (descarta EII en SII-D/M)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Excluir enfermedad inflamatoria intestinal en pacientes con síntomas de SII con diarrea sin requerir colonoscopía (ACG 2021).",
+      "expected_findings": "Positivo (resultado normal <50 µg/g y PCR normal): apoya diagnóstico funcional de SII; Negativo (elevada): obliga a estudiar EII/colitis.",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.2
+      },
+      "lr_neg": {
+        "low": 0.08,
+        "high": 0.22
+      },
+      "result_mode": "binary",
+      "loinc_code": "38445-3",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_IBS_2021",
+      "turnaround_hours": 24.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient"
+      ],
+      "independence_group": "ibs_inflammatory_ruleout",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_IBS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "crp_mg_l"
+      ]
+    },
+    {
+      "id": "ibs_negative_celiac_serology_ttg_iga",
+      "name": "Serología celíaca negativa (tTG-IgA + IgA total normales bajo dieta con gluten)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Recomendada por ACG 2021 en todo SII-D o SII-M para descartar enfermedad celíaca imitadora.",
+      "expected_findings": "Positivo (serología negativa): apoya SII; Negativo (serología positiva): redirigir a protocolo confirmatorio de enfermedad celíaca.",
+      "lr_pos": {
+        "low": 1.6,
+        "high": 2.8
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.15
+      },
+      "result_mode": "binary",
+      "loinc_code": "31017-7",
+      "evidence_grade": "A",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_IBS_2021",
+      "turnaround_hours": 48.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient"
+      ],
+      "independence_group": "ibs_celiac_ruleout",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_IBS_2021"
+      ]
+    },
+    {
+      "id": "ibs_cbc_baseline_no_anemia",
+      "name": "Hemograma completo sin anemia ni leucocitosis (tamizaje basal de alarma)",
+      "category": "laboratory",
+      "role": "rule_in_rule_out",
+      "hypothesis_purpose": "Descartar anemia ferropénica oculta que obligaría a estudio endoscópico en lugar de diagnóstico funcional directo.",
+      "expected_findings": "Positivo (Hb/VCM/leucocitos normales): respalda SII; Negativo (anemia ferropénica): iniciar protocolo de estudio orgánico.",
+      "lr_pos": {
+        "low": 1.4,
+        "high": 2.2
+      },
+      "lr_neg": {
+        "low": 0.18,
+        "high": 0.4
+      },
+      "result_mode": "binary",
+      "loinc_code": "58410-2",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_IBS_2021",
+      "turnaround_hours": 4.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.01,
+      "care_settings": [
+        "outpatient",
+        "emergency"
+      ],
+      "independence_group": "ibs_cbc_ruleout",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "ACG_IBS_2021"
+      ],
+      "feeds_pascal_rx_labs": [
+        "platelets_k"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "rome_iv_acg_2021_ibs_criteria",
+      "name": "Criterios de Roma IV y Estrategia Positiva ACG 2021 para SII",
+      "source_guideline_ref": "ACG_IBS_2021",
+      "criteria_type": "categorical_rules",
+      "summary": "Dolor abdominal recurrente >=1 día/semana en los últimos 3 meses (inicio >=6 meses) asociado a >=2 criterios defecatorios, sin signos de alarma orgánicos.",
+      "items": [
+        {
+          "id": "ibs_crit_rome_pain",
+          "label": "Dolor abdominal recurrente >=1 día/sem durante >=3 meses (inicio >=6 meses) relacionado con la defecación",
+          "group": "major",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "ibs_recurrent_abdominal_pain_ge1d_wk",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "ibs_crit_stool_change",
+          "label": "Asociado a cambio en frecuencia y/o consistencia de las heces (Bristol)",
+          "group": "major",
+          "required": true,
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "ibs_altered_stool_frequency_or_form",
+              "state": "present"
+            }
+          }
+        },
+        {
+          "id": "ibs_crit_no_alarms",
+          "label": "Ausencia de signos de alarma (sangrado, pérdida de peso, anemia) y exclusión de celiaquía/EII en SII-D",
+          "group": "major",
+          "required": true,
+          "prefill_rule": {
+            "false_when": {
+              "op": "finding",
+              "id": "ibs_alarm_rectal_bleeding_or_weight_loss",
+              "state": "present"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "IBS_ROME_IV_CONFIRMED",
+          "label": "Síndrome de Intestino Irritable (Roma IV) Confirmado",
+          "required_item_ids": [
+            "ibs_crit_rome_pain",
+            "ibs_crit_stool_change",
+            "ibs_crit_no_alarms"
+          ],
+          "clinical_action": "Comunicar diagnóstico positivo, definir subtipo (SII-D/E/M) e iniciar intervención dietética y farmacoterapia dirigida."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Curso crónico fluctuante con exacerbaciones ligadas a dieta y estrés que deterioran significativamente la calidad de vida, pero SIN progresión a EII ni incremento de mortalidad.",
+    "expected_course_treated": "Con educación positiva, fibra soluble / dieta baja en FODMAP guiada, fármacos dirigidos por subtipo y neuromoduladores en dolor persistente, >65–75% logran control sintomático clínicamente significativo.",
+    "response_milestones": [
+      {
+        "timeframe": "4–6 semanas",
+        "expected_markers": "Reducción >=30% del dolor abdominal y normalización de la consistencia fecal según subtipo.",
+        "action_if_no_response": "Reevaluar subtipo predominante, fase de reintroducción FODMAP y escalar a neuromodulador central (tricíclico en SII-D o ISRS en SII-E) o rifaximina/secretagogo."
+      },
+      {
+        "timeframe": "3–6 meses",
+        "expected_markers": "Mantenimiento estable con dieta personalizada liberalizada y menor uso de recursos de urgencias.",
+        "action_if_no_response": "Considerar terapia psicológica dirigida al intestino (TCC o hipnoterapia) y descartar malabsorción de ácidos biliares o disinergia pélvica."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "SII con predominio de diarrea (SII-D)",
+      "SII con predominio de estreñimiento (SII-E)",
+      "SII mixto (SII-M)",
+      "SII no clasificado (SII-U)"
+    ],
+    "complications": [
+      {
+        "name": "Deterioro grave de calidad de vida, ansiedad/depresión comórbida y ausentismo laboral",
+        "timing": "chronic",
+        "severity": "moderate",
+        "clinical_clue": "Consultas reiteradas por dolor y restricción social por urgencia defecatoria."
+      },
+      {
+        "name": "Desnutrición o trastornos de conducta alimentaria por dietas restrictivas no supervisadas y yatrogenia por opioides",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Eliminación prolongada de múltiples grupos alimentarios o síndrome de intestino narcótico."
+      }
+    ],
+    "prognosis": "Excelente pronóstico vital; la alianza terapéutica médico-paciente y evitar estudios invasivos repetitivos mejoran sustancialmente el pronóstico funcional.",
+    "escalation_or_hospitalization_criteria": [
+      "Aparición de signos de alarma de novo (rectorragia, pérdida ponderal, fiebre o anemia ferropénica)",
+      "Dolor abdominal agudo atípico que sugiera patología quirúrgica intercurrente"
+    ],
+    "follow_up_and_monitoring": "Seguimiento ambulatorio cada 6–12 semanas hasta estabilizar síntomas; reevaluar solo si cambian las características clínicas o aparecen signos de alarma."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "ibs_subtype_directed_therapy_acg2021",
+      "scenario_label": "Terapia Dirigida por Subtipo y Neuromodulación en SII (ACG 2021)",
+      "care_settings": [
+        "outpatient"
+      ],
+      "patient_population": "Adultos con SII confirmado por Roma IV",
+      "default_horizon_days": 42,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "ibs_1L_diet_rifaximin_or_peg",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea Dirigida por Subtipo: Fibra Soluble / Dieta Baja en FODMAP + Rifaximina (SII-D) o PEG 3350 (SII-E)",
+          "selection_criteria": "Rifaximina cuenta con recomendación fuerte ACG 2021 para síntomas globales y distensión en SII-D; fibra soluble (psyllium) en todos los subtipos; PEG 3350 para frecuencia evacuatoria en SII-E.",
+          "non_pharmacological_measures": [
+            "Psyllium (fibra soluble) 10–20 g/día con hidratación adecuada (evitar salvado de trigo insoluble)",
+            "Dieta baja en FODMAP estructurada en 3 fases guiada por nutricionista (2–6 semanas de restricción + reintroducción)",
+            "Ejercicio físico regular, higiene del sueño y terapias psicológicas dirigidas al eje intestino-cerebro"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_IBS_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Rifaximina 550 mg VO c/8 h × 14 días recomendada para síntomas globales de SII-D (repetible hasta 2 veces ante recaída)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Rifaximina VO (en SII-D)",
+              "inn_en": "rifaximin",
+              "drug_class": "Antibiótico gastrointestinal no absorbible",
+              "rxcui": "35619",
+              "atc": [
+                "A07AA11"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "550 mg VO cada 8 horas por 14 días (en SII-D)",
+                "route": "oral",
+                "frequency_label": "Cada 8 horas",
+                "dosing_interval_days": 0.333,
+                "duration": {
+                  "min_days": 14,
+                  "max_days": 14,
+                  "label": "Ciclo de 14 días (repetible ante recurrencia)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste (absorción sistémica <0.4%).",
+                  "hepatic": "Segura incluso en hepatopatía crónica.",
+                  "elderly_frail": "Excelente tolerabilidad y mínimo perfil de interacciones.",
+                  "pregnancy_lactation": "Evitar en embarazo por falta de datos controlados."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Respuesta sintomática global y distensión a las 4 semanas"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 1650.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ibs_diarrhea_predominant_global_symptoms",
+                  "indication_criticality": 55,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Protegido por Matriz Tier-2 ATC (A07AA -> NONABSORBABLE_GI_ANTIBIOTIC)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "ibs_2L_gut_brain_neuromodulator",
+          "line_kind": "2L_second_line",
+          "line_rank": 2,
+          "line_label": "2.ª Línea Dolor Abdominal Persistente (ACG 2021): Neuromodulación Intestino-Cerebro (Amitriptilina dosis bajas en SII-D o Paroxetina en SII-E)",
+          "selection_criteria": "Amitriptilina 10–30 mg nocturnos es 1.ª elección neuromoduladora para dolor y diarrea en SII-D (recomendación fuerte ACG 2021); preferir ISRS (paroxetina) en SII-E con ansiedad/dolor comórbido para no agravar el estreñimiento.",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_IBS_2021",
+              "recommendation_class": "Strong",
+              "evidence_level": "Moderate",
+              "section_or_note": "Antidepresivos tricíclicos a dosis bajas recomendados fuertemente para síntomas globales y dolor visceral en SII."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Amitriptilina VO (dosis bajas neuromoduladoras — SII-D)",
+              "inn_en": "amitriptyline",
+              "drug_class": "Antidepresivo tricíclico (neuromodulador visceral)",
+              "rxcui": "704",
+              "atc": [
+                "N06AA09"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "10 mg VO al acostarse por 2 semanas",
+                "maintenance_dose": "10–30 mg VO al acostarse (titular lentamente según dolor y tolerancia)",
+                "route": "oral",
+                "frequency_label": "Cada 24 h nocturno",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 60,
+                  "max_days": 180,
+                  "label": "Evaluar eficacia a las 6–8 semanas; mantener 6–12 meses si responde"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste habitual.",
+                  "hepatic": "Iniciar a dosis mínima 10 mg.",
+                  "elderly_frail": "Evitar o extremar cautela en >65 años por carga anticolinérgica, caídas y QTc.",
+                  "pregnancy_lactation": "Evaluar riesgo-beneficio especializado."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "ECG/QTc basal en >50 años o cardiopatía",
+                  "Sequedad bucal, sedación y estreñimiento"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 25.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ibs_visceral_pain_neuromodulation_tca",
+                  "indication_criticality": 50,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Protegido por Matriz Tier-2 ATC (N06AA -> TCA, ANTICHOLINERGIC, QT_PROLONGING)."
+              }
+            },
+            {
+              "drug_name_es": "Paroxetina VO (opción ISRS en SII-E / comorbilidad ansiosa)",
+              "inn_en": "paroxetine",
+              "drug_class": "Inhibidor selectivo de la recaptación de serotonina (ISRS)",
+              "rxcui": "32937",
+              "atc": [
+                "N06AB05"
+              ],
+              "role_in_regimen": "alternative",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20 mg VO cada 24 horas por la mañana",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 60,
+                  "max_days": 180,
+                  "label": "Curso terapéutico de 6–12 meses si beneficio sostenido"
+                },
+                "adjustments": {
+                  "renal": "En ERC grave (TFG <30) iniciar 10 mg/día.",
+                  "hepatic": "Iniciar 10 mg/día en cirrosis.",
+                  "elderly_frail": "Vigilar hiponatremia (SIADH) e interacciones CYP2D6.",
+                  "pregnancy_lactation": "Evitar en primer trimestre si existen alternativas más seguras."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Sodio sérico en ancianos",
+                  "Cruces serotoninérgicos y CYP2D6 (tamoxifeno)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "paroxetine",
+                "medication_order_template": {
+                  "daily_dose_mg": 20.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "ibs_constipation_pain_ssri_neuromodulation",
+                  "indication_criticality": 48,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1 (CYP2D6_STRONG_MBI, SEROTONERGIC): vigilar tamoxifeno y linezolid."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_IBS_OPIOIDS_NARCOTIC_BOWEL_CONTRAINDICATED",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "fentanyl"
+      ],
+      "trigger_atc_prefixes": [
+        "N02A"
+      ],
+      "trigger_rx_tags": [
+        "OPIOID"
+      ],
+      "message": "SII (ACG 2021): los opioides están CONTRAINDICADOS para el dolor abdominal crónico funcional porque inducen síndrome de intestino narcótico (hiperalgesia paradójica), estreñimiento grave y dependencia.",
+      "guideline_ref": "ACG_IBS_2021"
+    },
+    {
+      "id": "DXGR_IBS_TCA_QT_ANTICHOLINERGIC_BURDEN",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "amiodarone",
+        "quetiapine",
+        "ondansetron"
+      ],
+      "trigger_atc_prefixes": [
+        "C01BD",
+        "N06AA"
+      ],
+      "trigger_rx_tags": [
+        "QT_PROLONGING",
+        "ANTICHOLINERGIC"
+      ],
+      "message": "Al indicar neuromoduladores tricíclicos (amitriptilina) en SII junto a fármacos prolongadores del QT o anticolinérgicos (amiodarona, quetiapina, ondansetrón), controlar QTc basal y evitar en >65 años frágiles.",
+      "guideline_ref": "ACG_IBS_2021"
+    },
+    {
+      "id": "DXGR_IBS_NSAIDS_MUCOSAL_INJURY",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "Evitar AINEs (ibuprofeno) como analgésico crónico del SII: ineficaces sobre la hipersensibilidad visceral y aumentan riesgo de enteropatía y hemorragia digestiva.",
+      "guideline_ref": "ACG_IBS_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACG_IBS_2021"
+    },
+    {
+      "type": "PMID",
+      "id": "33315591",
+      "note": "Lacy BE et al. AJG 2021 (ACG IBS Guideline)"
+    },
+    {
+      "type": "PMID",
+      "id": "33651094",
+      "note": "Camilleri M. JAMA 2021 (IBS Review)"
+    },
+    {
+      "type": "PMID",
+      "id": "34376515",
+      "note": "Black CJ et al. Gut 2022 (Low-FODMAP NMA)"
+    },
+    {
+      "type": "ICD11",
+      "id": "DD91.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "a4a8f1d3c7005dc4",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-17",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_gastro_cirugia",
+        "status": "verified",
+        "date": "2026-12-17"
+      }
+    ]
+  }
+}
