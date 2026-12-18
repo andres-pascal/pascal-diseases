@@ -1,6 +1,8 @@
 import { PASCAL_RX_DRUG_CATALOG } from "./constants.js";
 import { getOrCompileCubeIndex } from "./explorer.js";
+import { EXTERNAL_RX_LEXICON_V1, getExternalRxById, toExternalBaselineDrugSpec } from "./external_rx_lexicon.js";
 import { SEMIOLOGY_DICTIONARY_V1 } from "./semiology_dictionary.js";
+import { SEMIOLOGY_PULL_CLUSTERS_V1, getSemiologyPullClusterById, listAllPullClusterSummaries, matchPullClustersByDomain, summarizePullCluster } from "./semiology_pulls.js";
 const LATIN1_FOLD = new Uint8Array(256);
 for(let i = 0; i < 256; i++){
     LATIN1_FOLD[i] = i;
@@ -523,7 +525,7 @@ const TEMPO_PATTERNS = [
     {
         tempoId: "acute_hours_days",
         labelEs: "Agudo (horas a <7 días)",
-        re: /\b(?:hace\s+[1-6]\s*dias?|desde\s+ayer|48\s*horas?|72\s*horas?|cuadro\s+agudo|evolucion\s+aguda)\b/i
+        re: /\b(?:hace\s+[1-6]\s*dias?|de\s+[1-6]\s*dias?|desde\s+ayer|(?:de\s+)?(?:24|36|48|72)\s*horas?|cuadro\s+agudo|evolucion\s+aguda|diarrea\s+aguda)\b/i
     },
     {
         tempoId: "subacute_weeks",
@@ -1415,11 +1417,7 @@ const NARRATIVE_FINDING_RULES = [
             "poliuria y polidipsia",
             "poliuria",
             "polidipsia",
-            "mucha sed",
-            "orina mucho",
-            "deshidratacion severa",
-            "mucosas secas",
-            "deshidratacion"
+            "orina mucho"
         ]
     },
     {
@@ -1487,11 +1485,6 @@ const NARRATIVE_FINDING_RULES = [
         phrases: [
             "ventana trombolitica",
             "hace menos de 4 horas",
-            "hace 1 hora",
-            "hace 2 horas",
-            "hace 3 horas",
-            "hace 30 minutos",
-            "hace 45 minutos",
             "ultima vez visto normal hace"
         ]
     },
@@ -1502,7 +1495,6 @@ const NARRATIVE_FINDING_RULES = [
             "cefalea explosiva",
             "peor dolor de cabeza de su vida",
             "cefalea subita con vomitos",
-            "vomitos en proyectil",
             "cefalea subita intensa"
         ]
     },
@@ -2413,6 +2405,31 @@ export function compileNarrativeIndex(cube, opts) {
             pushTrie(term, payload);
         }
     }
+    for (const ext of EXTERNAL_RX_LEXICON_V1){
+        if (ext.drug_id in PASCAL_RX_DRUG_CATALOG) continue;
+        const payload = {
+            kind: "external_drug",
+            id: ext.drug_id,
+            labelEs: `Rx basal (ATC ${ext.atc[0]}): ${ext.name_es}`,
+            value: ext.drug_id,
+            intrinsicPolarity: "present",
+            allowNegation: true,
+            matchTier: 2,
+            ruleOrder: ruleOrderSeq++
+        };
+        const extTerms = new Set([
+            ext.drug_id,
+            ext.name_es,
+            ext.inn_en,
+            ...ext.aliases_es
+        ]);
+        for (const term of extTerms){
+            const nt = normalizeNarrativeEs(term).trim();
+            if (nt.length < 3 || drugTermSet.has(nt)) continue;
+            drugTermSet.add(nt);
+            pushTrie(term, payload);
+        }
+    }
     for (const de of SEMIOLOGY_DICTIONARY_V1.entries){
         const normIns = normalizeNarrativeEs(de.insert_text_es).trim();
         if (normIns.length < 3 || BARE_DISEASE_NAME_AUTO_BLOCKLIST.has(normIns)) continue;
@@ -2605,6 +2622,50 @@ export function compileNarrativeIndex(cube, opts) {
             source_tier: "semiology_dict"
         });
     }
+    const seenTier1Drugs = new Set(dictEntries.filter((e)=>e.kind === "drug").map((e)=>e.id));
+    for (const ext of EXTERNAL_RX_LEXICON_V1){
+        if (seenTier1Drugs.has(ext.drug_id) || ext.drug_id in PASCAL_RX_DRUG_CATALOG) continue;
+        seenTier1Drugs.add(ext.drug_id);
+        const aliasesRaw = Array.from(new Set([
+            ext.name_es,
+            ext.inn_en,
+            ...ext.aliases_es
+        ]));
+        const aliasesNorm = aliasesRaw.map((a)=>normalizeNarrativeEs(a).trim()).filter((a)=>a.length >= 2);
+        const normPrimary = aliasesNorm[0] ?? normalizeNarrativeEs(ext.drug_id);
+        dictEntries.push({
+            entryId: dictEntries.length,
+            kind: "drug",
+            id: ext.drug_id,
+            label_es: `${ext.name_es} (${ext.atc[0]})`,
+            insert_text_es: ext.name_es.toLowerCase(),
+            semiology_layer: "subjective_anamnesis",
+            domain: "farmacologia",
+            granularity: "atomic",
+            is_red_flag: false,
+            care_settings_mask: 15,
+            targetDiseaseIndices: new Uint16Array(0),
+            normPrimary,
+            primaryTokens: tokenizePhraseStrings(normPrimary),
+            aliasesNorm,
+            aliasesRaw,
+            category: "drug",
+            specialty: ext.implied_antineoplastic_therapy ? "oncologia" : "farmacologia",
+            brief_def_es: ext.drug_class_es,
+            exam_cue_es: ext.clinical_watch_es,
+            red_flag_note_es: null,
+            insert_negated_es: ext.name_es.toLowerCase(),
+            insert_template_es: null,
+            cursor_offset: null,
+            negatable: false,
+            engine_linked: true,
+            source_tier: "semiology_dict"
+        });
+    }
+    const dictEntryByDictId = new Map();
+    for (const de of dictEntries){
+        if (de.dictionary_id) dictEntryByDictId.set(de.dictionary_id, de);
+    }
     const dictIndex = buildSubIndex(dictEntries);
     const buildCatalogIndex = ()=>{
         const entries = [];
@@ -2758,8 +2819,10 @@ export function compileNarrativeIndex(cube, opts) {
         _numTestCount: numTestUid,
         _coarseConceptIds: coarseConceptIds,
         _dictIndex: dictIndex,
+        _dictEntryByDictId: dictEntryByDictId,
         _catalogIndex: null,
         _buildCatalogIndex: buildCatalogIndex,
+        _secondLookIndex: null,
         _rawPhrasesByCid: rawPhrasesByCid,
         _testNumLabelHintByCid: testNumLabelHintByCid,
         _entries: dictIndex.entries,
@@ -2914,9 +2977,12 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
             demographics: {},
             patient_modifiers: {},
             baseline_drug_ids: [],
+            baseline_external_drugs: [],
             onset_tempo: null,
             suggested_chief_complaint_ids: [],
-            matches: []
+            matches: [],
+            highlight_spans: [],
+            recorded_glossary_terms: []
         };
     }
     let providedCubeIdx = null;
@@ -2979,6 +3045,7 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
     const demographics = {};
     const patientModifiers = {};
     const baselineDrugIds = [];
+    const baselineExternalDrugs = [];
     let onsetTempo = null;
     const matches = [];
     const occupiedMask = new Uint8Array(norm.length);
@@ -3013,13 +3080,21 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
     let m;
     if (hasDigits) {
         AGE_RE.lastIndex = 0;
-        if ((m = AGE_RE.exec(norm)) !== null) {
+        let ageFound = false;
+        while((m = AGE_RE.exec(norm)) !== null){
+            const beforeAge = norm.slice(Math.max(0, m.index - 22), m.index);
+            if (/(?:^|[\s,;:])(?:hace(?:\s+unos?|\s+mas\s+de|\s+aprox(?:imadamente)?)?|desde\s+hace|durante|por|tras|lleva)\s*$/.test(beforeAge)) {
+                continue;
+            }
             const age = Number(m[1]);
             if (age >= 1 && age <= 120) {
                 demographics.age_years = age;
                 pushMatch("demographic", "age_years", `Edad: ${age} años`, age, m.index, m.index + m[0].length);
+                ageFound = true;
+                break;
             }
-        } else {
+        }
+        if (!ageFound) {
             AGE_DAYS_RE.lastIndex = 0;
             AGE_WEEKS_RE.lastIndex = 0;
             AGE_MONTHS_RE.lastIndex = 0;
@@ -3197,6 +3272,98 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
             }
         }
     }
+    const ONCO_REMISSION_SHIELD_RE = /\b(?:en\s+remision(?:\s+completa)?|curad[oa]\s+hace|libre\s+de\s+enfermedad|antecedente\s+remoto\s+de\s+(?:cancer|ca|neoplasia|tumor))\b/;
+    const ONCO_ACTIVE_CANCER_RE = /\b(?:cancer\s+de\s+(?:mama|seno|ceno|pulmon|colon|recto|prostata|pancreas|rinon|ovario|estomago|gastrico|higado|vejiga|cuello\s+uterino|endometrio|tiroides|esofago|piel)|cancer\s+(?:mamario|pulmonar|colorrectal|gastrico|prostatico|pancreatico|renal|ovarico|hepatico|metastasico|avanzado|activo)|ca\s+de\s+(?:mama|seno|ceno|pulmon|colon|prostata)|carcinoma(?:\s+de\s+(?:mama|seno|ceno|pulmon|colon|prostata))?|adenocarcinoma|leucemia|linfoma|mieloma\s+multiple|melanoma|sarcoma|neoplasia\s+maligna|tumor\s+maligno|paciente\s+oncologic[oa]|enfermedad\s+oncologica\s+activa)\b/g;
+    const ONCO_METASTATIC_RE = /\b(?:metastasic[oa]s?|metastasis(?:\s+(?:oseas?|hepaticas?|pulmonares?|cerebrales?|viscerales?|a\s+distancia))?|estadio\s+(?:iv|4)\b|enfermedad\s+diseminada|secundarismo)\b/g;
+    const ONCO_THERAPY_PATTERNS = [
+        {
+            cls: "cytotoxic_chemo",
+            label: "Terapia antineoplásica: Quimioterapia citotóxica",
+            re: /\b(?:quimioterapia(?:\s+citotoxica)?|quimio(?:terapia)?\s+reciente|en\s+quimioterapia)\b/g,
+            rank: 60
+        },
+        {
+            cls: "checkpoint_inhibitor",
+            label: "Terapia antineoplásica: Inmunoterapia (ICI)",
+            re: /\b(?:inmunoterapia|inhibidor(?:es)?\s+de\s+checkpoint|anti\s*pd\s*1|anti\s*pdl\s*1|anti\s*ctla\s*4)\b/g,
+            rank: 55
+        },
+        {
+            cls: "cdk4_6_inhibitor",
+            label: "Terapia antineoplásica: Inhibidor CDK4/6",
+            re: /\b(?:inhibidor(?:es)?\s+(?:de\s+)?cdk\s*4\s*\/?\s*6|cdk\s*4\s*\/?\s*6)\b/g,
+            rank: 50
+        },
+        {
+            cls: "targeted_tki_her2_vegf",
+            label: "Terapia antineoplásica: Terapia dirigida (TKI/anti-HER2)",
+            re: /\b(?:terapia\s+dirigida|anti\s*her2|inhibidor\s+de\s+tirosina\s+quinasa)\b/g,
+            rank: 45
+        },
+        {
+            cls: "endocrine_only",
+            label: "Terapia antineoplásica: Hormonoterapia / endocrina",
+            re: /\b(?:hormonoterapia|terapia\s+endocrina|bloqueo\s+hormonal)\b/g,
+            rank: 30
+        }
+    ];
+    const THERAPY_RANK = {
+        cytotoxic_chemo: 60,
+        checkpoint_inhibitor: 55,
+        cdk4_6_inhibitor: 50,
+        targeted_tki_her2_vegf: 45,
+        other_antineoplastic: 40,
+        endocrine_only: 30
+    };
+    const setAntineoplasticClass = (cls, label, s, e)=>{
+        const cur = String(patientModifiers.antineoplastic_therapy ?? "");
+        if ((THERAPY_RANK[cls] ?? 0) > (THERAPY_RANK[cur] ?? 0)) {
+            patientModifiers.antineoplastic_therapy = cls;
+            pushMatch("modifier", `antineoplastic_therapy:${cls}`, label, cls, s, e);
+        }
+    };
+    ONCO_ACTIVE_CANCER_RE.lastIndex = 0;
+    let om;
+    while((om = ONCO_ACTIVE_CANCER_RE.exec(norm)) !== null){
+        const clCtx = getClauseCtxForPos(om.index);
+        const verdict = evaluateSpanContext(clCtx, om.index, om.index + om[0].length);
+        if (verdict === "asserted" && !ONCO_REMISSION_SHIELD_RE.test(clCtx.text)) {
+            if (!("active_cancer" in patientModifiers)) {
+                patientModifiers.active_cancer = true;
+                pushMatch("modifier", "active_cancer", "Antecedente: Cáncer activo", true, om.index, om.index + om[0].length);
+            }
+            break;
+        }
+    }
+    ONCO_METASTATIC_RE.lastIndex = 0;
+    while((om = ONCO_METASTATIC_RE.exec(norm)) !== null){
+        const clCtx = getClauseCtxForPos(om.index);
+        const verdict = evaluateSpanContext(clCtx, om.index, om.index + om[0].length);
+        if (verdict === "asserted" && !ONCO_REMISSION_SHIELD_RE.test(clCtx.text)) {
+            if (!("metastatic_cancer" in patientModifiers)) {
+                patientModifiers.metastatic_cancer = true;
+                pushMatch("modifier", "metastatic_cancer", "Antecedente: Enfermedad metastásica", true, om.index, om.index + om[0].length);
+            }
+            if (!("active_cancer" in patientModifiers)) {
+                patientModifiers.active_cancer = true;
+            }
+            break;
+        }
+    }
+    for (const tp of ONCO_THERAPY_PATTERNS){
+        tp.re.lastIndex = 0;
+        while((om = tp.re.exec(norm)) !== null){
+            const clCtx = getClauseCtxForPos(om.index);
+            const verdict = evaluateSpanContext(clCtx, om.index, om.index + om[0].length);
+            if (verdict === "asserted" && !ONCO_REMISSION_SHIELD_RE.test(clCtx.text)) {
+                setAntineoplasticClass(tp.cls, tp.label, om.index, om.index + om[0].length);
+                if (!("active_cancer" in patientModifiers)) {
+                    patientModifiers.active_cancer = true;
+                }
+                break;
+            }
+        }
+    }
     if (hasDigits) {
         const testedUids = new Set();
         const candidateNumTests = [];
@@ -3337,13 +3504,14 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
                                 length: e - s,
                                 matchTier: pl.matchTier
                             });
-                        } else if (pl.kind === "drug") {
+                        } else if (pl.kind === "drug" || pl.kind === "external_drug") {
                             drugCandidates.push({
                                 drugId: pl.id,
                                 labelEs: pl.labelEs,
                                 start: s,
                                 end: e,
-                                length: e - s
+                                length: e - s,
+                                isExternal: pl.kind === "external_drug"
                             });
                         } else if (pl.kind === "noop_shield") {
                             findingCandidates.push({
@@ -3550,6 +3718,32 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
                 }
             }
         }
+        if (hasDigits && catById.has("known_onset_or_last_known_well_lt_4_5h")) {
+            const STROKE_NEURO_CIDS = new Set([
+                "concept_focal_neuro_weakness",
+                "concept_facial_droop",
+                "concept_speech_deficit",
+                "sudden_visual_field_cut_or_ataxia",
+                "concept_thunderclap_headache"
+            ]);
+            const hasStrokeNeuro = findingCandidates.some((fc)=>!fc.isNoopShield && STROKE_NEURO_CIDS.has(fc.conceptId));
+            if (hasStrokeNeuro) {
+                const strokeWinRe = /\bhace\s+(?:[123]\s*horas?|(?:15|20|30|40|45|50|60|90)\s*minutos?)\b/g;
+                let swm;
+                while((swm = strokeWinRe.exec(norm)) !== null){
+                    findingCandidates.push({
+                        conceptId: "known_onset_or_last_known_well_lt_4_5h",
+                        start: swm.index,
+                        end: swm.index + swm[0].length,
+                        length: swm[0].length,
+                        matchTier: 1,
+                        ruleOrder: 900006,
+                        intrinsicPolarity: "present",
+                        allowNegation: false
+                    });
+                }
+            }
+        }
     }
     findingCandidates.sort((a, b)=>b.length - a.length || b.matchTier - a.matchTier || a.start - b.start || a.ruleOrder - b.ruleOrder || cmpStr(a.conceptId, b.conceptId));
     const vitalLockedConcept = new Set();
@@ -3692,18 +3886,40 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
         });
     }
     const seenDrugs = new Set();
+    const seenExtDrugs = new Set();
     drugCandidates.sort((a, b)=>b.length - a.length || a.start - b.start || cmpStr(a.drugId, b.drugId));
     for(let i = 0; i < drugCandidates.length; i++){
         const dc = drugCandidates[i];
-        if (seenDrugs.has(dc.drugId)) continue;
+        if (dc.isExternal ? seenExtDrugs.has(dc.drugId) : seenDrugs.has(dc.drugId)) continue;
         if (overlaps(dc.start, dc.end)) continue;
         const verdict = evaluateSpanContext(getClauseCtxForPos(dc.start), dc.start, dc.end);
         if (verdict !== "asserted") continue;
-        seenDrugs.add(dc.drugId);
-        baselineDrugIds.push(dc.drugId);
-        pushMatch("drug", dc.drugId, dc.labelEs, dc.drugId, dc.start, dc.end);
+        if (dc.isExternal) {
+            const extEntry = getExternalRxById(dc.drugId);
+            if (!extEntry) continue;
+            seenExtDrugs.add(dc.drugId);
+            baselineExternalDrugs.push(toExternalBaselineDrugSpec(extEntry));
+            markSpan(dc.start, dc.end);
+            pushMatch("external_drug", dc.drugId, dc.labelEs, extEntry.atc[0] ?? dc.drugId, dc.start, dc.end);
+            if (extEntry.implied_antineoplastic_therapy) {
+                const cls = extEntry.implied_antineoplastic_therapy;
+                const cur = String(patientModifiers.antineoplastic_therapy ?? "");
+                if ((THERAPY_RANK[cls] ?? 0) > (THERAPY_RANK[cur] ?? 0)) {
+                    patientModifiers.antineoplastic_therapy = cls;
+                }
+            }
+            if (extEntry.implies_active_cancer && !("active_cancer" in patientModifiers)) {
+                patientModifiers.active_cancer = true;
+            }
+        } else {
+            seenDrugs.add(dc.drugId);
+            baselineDrugIds.push(dc.drugId);
+            markSpan(dc.start, dc.end);
+            pushMatch("drug", dc.drugId, dc.labelEs, dc.drugId, dc.start, dc.end);
+        }
     }
     baselineDrugIds.sort();
+    baselineExternalDrugs.sort((a, b)=>cmpStr(a.drug_id, b.drug_id));
     const validCcIds = new Set((cube.explorer_concepts?.chief_complaints ?? []).map((cc)=>cc.complaint_id));
     const ccSet = new Set();
     for (const [cid, state] of Object.entries(conceptFindings)){
@@ -3763,6 +3979,7 @@ export function parseClinicalNarrative(rawText, cube, optsOrCompiledIndex) {
         demographics: demographics,
         patient_modifiers: patientModifiers,
         baseline_drug_ids: baselineDrugIds,
+        baseline_external_drugs: baselineExternalDrugs,
         onset_tempo: onsetTempo,
         suggested_chief_complaint_ids: suggestedChiefComplaintIds,
         matches,
@@ -3774,9 +3991,147 @@ const DL_MAX_LEN = 48;
 const DL_PREV2 = new Int32Array(DL_MAX_LEN + 1);
 const DL_PREV1 = new Int32Array(DL_MAX_LEN + 1);
 const DL_CURR = new Int32Array(DL_MAX_LEN + 1);
+const POLARITY_OPPOSITE_PAIRS = [
+    [
+        [
+            "hipo",
+            "ipo"
+        ],
+        [
+            "hiper",
+            "iper"
+        ]
+    ],
+    [
+        [
+            "bradi",
+            "brad"
+        ],
+        [
+            "taqui",
+            "taki",
+            "taq"
+        ]
+    ],
+    [
+        [
+            "olig",
+            "olik"
+        ],
+        [
+            "poli"
+        ]
+    ],
+    [
+        [
+            "anur"
+        ],
+        [
+            "poliur",
+            "disur",
+            "hematur"
+        ]
+    ],
+    [
+        [
+            "disur"
+        ],
+        [
+            "diures",
+            "hematur",
+            "poliur"
+        ]
+    ],
+    [
+        [
+            "hematur",
+            "ematur"
+        ],
+        [
+            "hematem",
+            "ematem",
+            "hematoq",
+            "emato"
+        ]
+    ],
+    [
+        [
+            "disfag",
+            "disfaj"
+        ],
+        [
+            "disfas",
+            "afas"
+        ]
+    ],
+    [
+        [
+            "midri"
+        ],
+        [
+            "mios"
+        ]
+    ],
+    [
+        [
+            "unilat"
+        ],
+        [
+            "bilat"
+        ]
+    ],
+    [
+        [
+            "normo",
+            "eupne",
+            "afebr"
+        ],
+        [
+            "hiper",
+            "hipo",
+            "taqui",
+            "bradi",
+            "febr",
+            "disne"
+        ]
+    ],
+    [
+        [
+            "izquierd",
+            "iskierd"
+        ],
+        [
+            "derech",
+            "dereX"
+        ]
+    ],
+    [
+        [
+            "agud",
+            "akud"
+        ],
+        [
+            "cronic",
+            "kronik"
+        ]
+    ]
+];
 function hasDangerousPolarityFlip(a, b) {
-    if (a.startsWith("hipo") && b.startsWith("hiper") || a.startsWith("hiper") && b.startsWith("hipo") || a.startsWith("bradi") && b.startsWith("taqui") || a.startsWith("taqui") && b.startsWith("bradi")) {
-        return true;
+    for(let i = 0; i < POLARITY_OPPOSITE_PAIRS.length; i++){
+        const [left, right] = POLARITY_OPPOSITE_PAIRS[i];
+        let aL = false;
+        let aR = false;
+        let bL = false;
+        let bR = false;
+        for(let k = 0; k < left.length; k++){
+            if (a.startsWith(left[k])) aL = true;
+            if (b.startsWith(left[k])) bL = true;
+        }
+        for(let k = 0; k < right.length; k++){
+            if (a.startsWith(right[k])) aR = true;
+            if (b.startsWith(right[k])) bR = true;
+        }
+        if (aL && bR || aR && bL) return true;
     }
     return false;
 }
@@ -4129,6 +4484,41 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
     const enteredSet = context?.alreadyEnteredIds instanceof Set ? context.alreadyEnteredIds : new Set(context?.alreadyEnteredIds ?? []);
     const allowedCatSet = context?.allowedCategories && context.allowedCategories.length > 0 ? new Set(context.allowedCategories) : null;
     const isCategoryAllowed = (cat)=>!allowedCatSet || cat !== undefined && allowedCatSet.has(cat);
+    const pullTrigger = detectSemiologyPullTrigger(segRaw, segStart);
+    if (pullTrigger) {
+        const matchedClusters = matchPullClustersByDomain(pullTrigger.domainQuery);
+        const clusterSummaries = matchedClusters.map(summarizePullCluster);
+        if (pullTrigger.domainQuery.length === 0) {
+            return {
+                query: pullTrigger.matchedRaw,
+                replace_start: pullTrigger.replaceStart,
+                replace_end: safeCursor,
+                in_negation_scope: inNegationScope,
+                scope_used: "semiology_dict",
+                pull_mode: "cluster_picker",
+                active_pull_cluster: null,
+                pull_clusters: listAllPullClusterSummaries(),
+                pull_red_flags_only: false,
+                suggestions: []
+            };
+        }
+        if (matchedClusters.length > 0) {
+            const topCluster = matchedClusters[0];
+            const pullItems = buildPullSuggestionsForClusterInternal(topCluster, idx, enbsMap, enteredSet, allowedCatSet, maxResults);
+            return {
+                query: pullTrigger.matchedRaw,
+                replace_start: pullTrigger.replaceStart,
+                replace_end: safeCursor,
+                in_negation_scope: inNegationScope,
+                scope_used: "semiology_dict",
+                pull_mode: "domain_pull",
+                active_pull_cluster: summarizePullCluster(topCluster),
+                pull_clusters: clusterSummaries,
+                pull_red_flags_only: topCluster.cluster_id === "pull_alarma_general",
+                suggestions: pullItems
+            };
+        }
+    }
     const isNegationCueOnly = wordSpans.length > 0 && trailingWhitespace && ACTIVE_NEG_TAIL_RE.test(segNorm) && inNegationScope;
     if (wordSpans.length === 0 || trailingWhitespace && (isNegationCueOnly || segRaw.trim().length === 0)) {
         if (!includeProactive || enbsMap.size === 0) {
@@ -4572,6 +4962,1101 @@ export function suggestClinicalTerms(rawText, cursorPos, cube, context) {
         scope_used: needTier2 ? "hybrid_catalog" : "semiology_dict",
         suggestions: finalScored.slice(0, maxResults)
     };
+}
+const PULL_TRIGGER_PLURAL_RE = /(?:^|[\s,;:(])(signos)(?:\s*\+\s*|\s+de\s+|\s+en\s+|\s+del\s+|\s+)([a-záéíóúüñ0-9\s]*)$/i;
+const PULL_TRIGGER_PLUS_SINGULAR_RE = /(?:^|[\s,;:(])(signo)\s*\+\s*([a-záéíóúüñ0-9\s]*)$/i;
+function detectSemiologyPullTrigger(segRaw, segStart) {
+    if (!segRaw || segRaw.length < 6) return null;
+    const low = segRaw.toLowerCase();
+    if (!low.includes("signo")) return null;
+    const mPlus = PULL_TRIGGER_PLUS_SINGULAR_RE.exec(segRaw);
+    if (mPlus) {
+        const kwOffset = mPlus[0].toLowerCase().indexOf(mPlus[1].toLowerCase());
+        const relStart = mPlus.index + Math.max(0, kwOffset);
+        const domain = mPlus[2].trim();
+        return {
+            replaceStart: segStart + relStart,
+            matchedRaw: segRaw.slice(relStart),
+            domainQuery: domain
+        };
+    }
+    const mPl = PULL_TRIGGER_PLURAL_RE.exec(segRaw);
+    if (mPl) {
+        const kwOffset = mPl[0].toLowerCase().indexOf(mPl[1].toLowerCase());
+        const relStart = mPl.index + Math.max(0, kwOffset);
+        const domain = mPl[2].trim();
+        if (domain.length > 32) return null;
+        const words = domain ? domain.split(/\s+/) : [];
+        if (words.length > 4) return null;
+        if (normalizeNarrativeEs(domain).startsWith("vital")) return null;
+        return {
+            replaceStart: segStart + relStart,
+            matchedRaw: segRaw.slice(relStart),
+            domainQuery: domain
+        };
+    }
+    return null;
+}
+function buildPullSuggestionsForClusterInternal(cluster, idx, enbsMap, enteredSet, allowedCatSet, maxResults) {
+    const out = [];
+    for(let i = 0; i < cluster.items.length; i++){
+        const item = cluster.items[i];
+        const de = idx._dictEntryByDictId.get(item.dictionary_id);
+        if (!de) continue;
+        if (allowedCatSet && (!de.category || !allowedCatSet.has(de.category))) continue;
+        const enbsVal = enbsMap.get(de.id);
+        const alreadyEntered = enteredSet.has(de.id) || (de.dictionary_id ? enteredSet.has(de.dictionary_id) : false);
+        const roleBoost = item.role === "core" ? 12 : item.role === "red_flag" ? 8 : 5;
+        const score = item.priority + roleBoost + (enbsVal !== undefined ? Math.min(25, 10 * Math.log1p(Math.max(0, enbsVal))) : 0) - (alreadyEntered ? 45 : 0);
+        out.push(entryToSuggestion(de, cluster.short_label_es, "exact", score, enbsVal, enbsVal !== undefined && enbsVal > 0, alreadyEntered));
+    }
+    out.sort((a, b)=>b.score - a.score || cmpStr(a.dictionary_id ?? a.id, b.dictionary_id ?? b.id));
+    return out.slice(0, Math.max(1, Math.min(20, maxResults)));
+}
+export function getPullSuggestionsForCluster(clusterId, cube, context) {
+    const idx = context?.narrativeIndex ?? compileNarrativeIndex(cube, {
+        compiledCubeIndex: context?.compiledIndex ?? null
+    });
+    const cluster = getSemiologyPullClusterById(clusterId);
+    if (!cluster) {
+        return {
+            query: "",
+            replace_start: 0,
+            replace_end: 0,
+            in_negation_scope: false,
+            scope_used: "semiology_dict",
+            pull_mode: "cluster_picker",
+            active_pull_cluster: null,
+            pull_clusters: listAllPullClusterSummaries(),
+            suggestions: []
+        };
+    }
+    const enbsMap = new Map();
+    for (const r of context?.recommendedFindings ?? []){
+        enbsMap.set(r.concept_id, Math.max(enbsMap.get(r.concept_id) ?? 0, r.joint_enbs_clu));
+    }
+    for (const r of context?.recommendedTests ?? []){
+        enbsMap.set(r.concept_id, Math.max(enbsMap.get(r.concept_id) ?? 0, r.joint_enbs_clu));
+    }
+    const enteredSet = context?.alreadyEnteredIds instanceof Set ? context.alreadyEnteredIds : new Set(context?.alreadyEnteredIds ?? []);
+    const allowedCatSet = context?.allowedCategories && context.allowedCategories.length > 0 ? new Set(context.allowedCategories) : null;
+    const maxResults = Math.max(1, Math.min(20, context?.maxResults ?? 12));
+    return {
+        query: cluster.short_label_es,
+        replace_start: 0,
+        replace_end: 0,
+        in_negation_scope: false,
+        scope_used: "semiology_dict",
+        pull_mode: "domain_pull",
+        active_pull_cluster: summarizePullCluster(cluster),
+        pull_clusters: listAllPullClusterSummaries(),
+        pull_red_flags_only: cluster.cluster_id === "pull_alarma_general",
+        suggestions: buildPullSuggestionsForClusterInternal(cluster, idx, enbsMap, enteredSet, allowedCatSet, maxResults)
+    };
+}
+export function spanishClinicalMetaphone(raw) {
+    const s = normalizeNarrativeEs(raw).replace(/[^a-z]/g, "");
+    if (!s) return "";
+    let out = "";
+    const n = s.length;
+    for(let i = 0; i < n; i++){
+        const ch = s[i];
+        const next = i + 1 < n ? s[i + 1] : "";
+        if (ch === "h") {
+            continue;
+        }
+        if (ch === "c") {
+            if (next === "h") {
+                out += "X";
+                i++;
+            } else if (next === "e" || next === "i") {
+                out += "s";
+            } else {
+                out += "k";
+            }
+            continue;
+        }
+        if (ch === "z") {
+            out += "s";
+            continue;
+        }
+        if (ch === "v") {
+            out += "b";
+            continue;
+        }
+        if (ch === "q") {
+            out += "k";
+            if (next === "u") i++;
+            continue;
+        }
+        if (ch === "g") {
+            if (next === "e" || next === "i") {
+                out += "j";
+            } else if (next === "u" && i + 2 < n && (s[i + 2] === "e" || s[i + 2] === "i")) {
+                out += "g";
+                i++;
+            } else if (next === "n" && i === 0) {
+                out += "n";
+                i++;
+            } else {
+                out += "g";
+            }
+            continue;
+        }
+        if (ch === "l" && next === "l") {
+            out += "y";
+            i++;
+            continue;
+        }
+        if (ch === "p") {
+            if (next === "h") {
+                out += "f";
+                i++;
+            } else if (i === 0 && (next === "s" || next === "t")) {
+                out += next;
+                i++;
+            } else {
+                out += "p";
+            }
+            continue;
+        }
+        if (ch === "x") {
+            out += "s";
+            continue;
+        }
+        out += ch;
+    }
+    let collapsed = "";
+    for(let i = 0; i < out.length; i++){
+        if (i === 0 || out[i] !== out[i - 1]) collapsed += out[i];
+    }
+    return collapsed;
+}
+const SECOND_LOOK_PROSE_BLOCKLIST = new Set([
+    "paciente",
+    "pacientes",
+    "consulta",
+    "consulto",
+    "acude",
+    "ingresa",
+    "refiere",
+    "presenta",
+    "evidencia",
+    "evidencio",
+    "observa",
+    "muestra",
+    "relata",
+    "comenta",
+    "menciona",
+    "indica",
+    "cuadro",
+    "clinico",
+    "clinica",
+    "historia",
+    "motivo",
+    "actual",
+    "actualmente",
+    "momento",
+    "tratamiento",
+    "terapia",
+    "esquema",
+    "ciclo",
+    "dosis",
+    "toma",
+    "recibe",
+    "recibio",
+    "indico",
+    "semana",
+    "semanas",
+    "meses",
+    "horas",
+    "minutos",
+    "tarde",
+    "noche",
+    "anoche",
+    "manana",
+    "ayer",
+    "despues",
+    "antes",
+    "durante",
+    "tiempo",
+    "evolucion",
+    "inicio",
+    "comienzo",
+    "normal",
+    "normales",
+    "estable",
+    "mejor",
+    "mejora",
+    "peor",
+    "bueno",
+    "buena",
+    "malo",
+    "mala",
+    "general",
+    "estado",
+    "control",
+    "examen",
+    "fisico",
+    "estudio",
+    "estudios",
+    "analisis",
+    "medico",
+    "medica",
+    "doctor",
+    "doctora",
+    "hospital",
+    "guardia",
+    "clinica",
+    "servicio",
+    "familia",
+    "familiar",
+    "madre",
+    "padre",
+    "hermano",
+    "hermana",
+    "esposo",
+    "esposa",
+    "hijos",
+    "trabajo",
+    "casa",
+    "cama",
+    "silla",
+    "comida",
+    "comer",
+    "comio",
+    "cenar",
+    "ceno",
+    "cenaba",
+    "cena",
+    "almuerzo",
+    "desayuno",
+    "beber",
+    "tomar",
+    "caminar",
+    "camina",
+    "dormir",
+    "duerme",
+    "cuerpo",
+    "parte",
+    "partes",
+    "zona",
+    "area",
+    "lado",
+    "lados",
+    "ambos",
+    "ambas",
+    "derecho",
+    "derecha",
+    "izquierdo",
+    "izquierda",
+    "superior",
+    "inferior",
+    "anterior",
+    "posterior",
+    "brazo",
+    "brazos",
+    "mano",
+    "manos",
+    "pierna",
+    "piernas",
+    "pie",
+    "pies",
+    "dedo",
+    "dedos",
+    "cabeza",
+    "cuello",
+    "pecho",
+    "espalda",
+    "abdomen",
+    "panza",
+    "barriga",
+    "ojos",
+    "boca",
+    "piel",
+    "sangre",
+    "orina",
+    "heces",
+    "materia",
+    "agua",
+    "liquido",
+    "liquidos",
+    "peso",
+    "altura",
+    "talla",
+    "edad",
+    "anos",
+    "seno",
+    "mama",
+    "mamas",
+    "sintoma",
+    "sintomas",
+    "signo",
+    "signos",
+    "antecedente",
+    "antecedentes",
+    "enfermedad",
+    "patologia",
+    "diagnostico",
+    "sospecha",
+    "posible",
+    "probable",
+    "descartar",
+    "evaluar",
+    "valorar",
+    "seguimiento",
+    "medicamento",
+    "medicamentos",
+    "medicacion",
+    "farmaco",
+    "farmacos",
+    "pastilla",
+    "pastillas",
+    "comprimido",
+    "jarabe",
+    "gotas",
+    "ampolla",
+    "suero",
+    "inyeccion",
+    "vacuna",
+    "alergia",
+    "alergias",
+    "cirugia",
+    "operacion",
+    "internacion",
+    "egreso",
+    "alta",
+    "ingreso",
+    "traslado",
+    "previo",
+    "previa",
+    "previos",
+    "previas",
+    "reciente",
+    "recientes",
+    "ultimo",
+    "ultima",
+    "ultimos",
+    "ultimas",
+    "pasado",
+    "pasada",
+    "proximo",
+    "proxima",
+    "frecuente",
+    "ocasional",
+    "constante",
+    "intermitente",
+    "persistente",
+    "progresivo",
+    "progresiva",
+    "repentino",
+    "subito",
+    "subita",
+    "brusco",
+    "brusca",
+    "agudo",
+    "aguda",
+    "cronico",
+    "cronica",
+    "leve",
+    "leves",
+    "moderado",
+    "moderada",
+    "severo",
+    "severa",
+    "grave",
+    "graves",
+    "intenso",
+    "intensa",
+    "fuerte",
+    "debil",
+    "lento",
+    "lenta",
+    "rapido",
+    "rapida",
+    "alto",
+    "alta",
+    "bajo",
+    "baja",
+    "mucho",
+    "mucha",
+    "muchos",
+    "muchas",
+    "poco",
+    "poca",
+    "pocos",
+    "pocas",
+    "varios",
+    "varias",
+    "todo",
+    "toda",
+    "todos",
+    "todas",
+    "nada",
+    "algo",
+    "algun",
+    "alguna",
+    "ningun",
+    "ninguna",
+    "mismo",
+    "misma",
+    "otro",
+    "otra",
+    "otros",
+    "otras",
+    "cual",
+    "como",
+    "cuando",
+    "donde",
+    "porque",
+    "aunque",
+    "pero",
+    "sino",
+    "ademas",
+    "tambien",
+    "luego",
+    "entonces",
+    "siempre",
+    "nunca",
+    "todavia",
+    "aun",
+    "aproximadamente",
+    "alrededor",
+    "cerca",
+    "lejos",
+    "sobre",
+    "bajo",
+    "entre",
+    "hacia",
+    "hasta",
+    "desde",
+    "segun",
+    "contra",
+    "mediante",
+    "quien",
+    "presentando",
+    "refiriendo",
+    "cursando",
+    "tratando",
+    "tomando",
+    "recibiendo",
+    "usando",
+    "haciendo",
+    "teniendo",
+    "estando",
+    "siendo",
+    "yendo",
+    "viniendo",
+    "pasando",
+    "sintiendo",
+    "dolores",
+    "molestia",
+    "molestias",
+    "malestar",
+    "sensacion",
+    "sensaciones",
+    "episodio",
+    "episodios",
+    "evento",
+    "eventos",
+    "crisis",
+    "ataque",
+    "ataques",
+    "cuadros",
+    "casos",
+    "diario",
+    "diaria",
+    "semanal",
+    "mensual",
+    "anual",
+    "habitual",
+    "basal",
+    "esperado"
+]);
+const SECOND_LOOK_COLLOQUIAL_AND_FRAME_RULES = [
+    {
+        id: "sl_col_falta_aire",
+        re: /\b(?:le\s+falta\s+el\s+aire|falta\s+de\s+aire|se\s+queda\s+sin\s+aire|cuesta\s+respirar|dificultad\s+para\s+respirar)\b/g,
+        targetKind: "finding",
+        targetId: "concept_dyspnea_progressive",
+        labelEs: "Disnea",
+        insertTextEs: "disnea",
+        dictionaryId: "sem_resp_dyspnea_progressive",
+        explanationEs: "Expresión coloquial compatible con disnea.",
+        confidence: 0.92,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_ahoga_acostarse",
+        re: /\b(?:se\s+ahoga\s+al\s+acostarse|no\s+puede\s+dormir\s+acostad[oa]|duerme\s+sentad[oa]|necesita\s+\d+\s+almohadas)\b/g,
+        targetKind: "finding",
+        targetId: "concept_orthopnea",
+        labelEs: "Ortopnea",
+        insertTextEs: "ortopnea",
+        dictionaryId: "sem_card_orthopnea",
+        explanationEs: "Patrón coloquial clásico de ortopnea.",
+        confidence: 0.93,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_dolor_pecho",
+        re: /\b(?:dolor\s+en\s+el\s+pecho|le\s+duele\s+el\s+pecho|punzada\s+en\s+el\s+pecho|presion\s+en\s+el\s+pecho)\b/g,
+        targetKind: "finding",
+        targetId: "concept_chest_pain_unspecified",
+        labelEs: "Dolor torácico",
+        insertTextEs: "dolor torácico",
+        explanationEs: "Expresión coloquial compatible con dolor torácico.",
+        confidence: 0.9,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_dolor_panza",
+        re: /\b(?:dolor\s+de\s+(?:panza|barriga|guata|estomago)|retortijones|colicos\s+abdominales|le\s+duele\s+la\s+(?:panza|barriga))\b/g,
+        targetKind: "finding",
+        targetId: "concept_abdominal_pain_acute",
+        labelEs: "Dolor abdominal agudo",
+        insertTextEs: "dolor abdominal agudo",
+        dictionaryId: "sem_dolor_abdominal_agudo",
+        explanationEs: "Expresión coloquial compatible con dolor abdominal agudo.",
+        confidence: 0.9,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_dolor_cabeza",
+        re: /\b(?:dolor\s+de\s+cabeza|le\s+duele\s+la\s+cabeza|jaqueca\s+intensa)\b/g,
+        targetKind: "finding",
+        targetId: "concept_headache_acute",
+        labelEs: "Cefalea aguda",
+        insertTextEs: "cefalea",
+        explanationEs: "Expresión coloquial compatible con cefalea.",
+        confidence: 0.9,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_ardor_orinar",
+        re: /\b(?:ardor\s+al\s+orinar|le\s+arde\s+(?:al|para)\s+orinar|dolor\s+al\s+orinar|molestia\s+al\s+orinar|mal\s+de\s+orina)\b/g,
+        targetKind: "finding",
+        targetId: "concept_dysuria_luts",
+        labelEs: "Disuria",
+        insertTextEs: "disuria",
+        dictionaryId: "sem_disuria",
+        explanationEs: "Expresión coloquial compatible con disuria.",
+        confidence: 0.93,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_orina_sangre",
+        re: /\b(?:orina\s+con\s+sangre|sangre\s+en\s+la\s+orina|orina\s+rojiza|pis\s+con\s+sangre)\b/g,
+        targetKind: "finding",
+        targetId: "concept_hematuria",
+        labelEs: "Hematuria",
+        insertTextEs: "hematuria",
+        dictionaryId: "sem_hematuria",
+        explanationEs: "Patrón compatible con hematuria.",
+        confidence: 0.92,
+        channel: "compositional_frame"
+    },
+    {
+        id: "sl_col_diarrea_sangre",
+        re: /\b(?:diarrea\s+con\s+sangre|heces\s+con\s+sangre|deposiciones\s+con\s+sangre|sangre\s+en\s+(?:las\s+)?heces|caca\s+con\s+sangre)\b/g,
+        targetKind: "finding",
+        targetId: "lgib_bright_red_hematochezia_clots",
+        labelEs: "Hematoquecia / diarrea con sangre",
+        insertTextEs: "hematoquecia",
+        dictionaryId: "sem_hematoquecia",
+        explanationEs: "Patrón composicional compatible con hematoquecia / disentería.",
+        confidence: 0.93,
+        channel: "compositional_frame"
+    },
+    {
+        id: "sl_col_ojos_amarillos",
+        re: /\b(?:ojos\s+amarillos|piel\s+amarilla|tinte\s+amarillento|escleras\s+amarillas|se\s+puso\s+amarill[oa])\b/g,
+        targetKind: "finding",
+        targetId: "concept_jaundice_icterus",
+        labelEs: "Ictericia",
+        insertTextEs: "ictericia",
+        dictionaryId: "sem_ictericia",
+        explanationEs: "Patrón composicional compatible con ictericia.",
+        confidence: 0.93,
+        channel: "compositional_frame"
+    },
+    {
+        id: "sl_col_tos_sangre",
+        re: /\b(?:tos\s+con\s+sangre|tose\s+sangre|esputo\s+con\s+sangre|expectoracion\s+con\s+sangre|escupio\s+sangre)\b/g,
+        targetKind: "finding",
+        targetId: "concept_hemoptysis",
+        labelEs: "Hemoptisis",
+        insertTextEs: "hemoptisis",
+        dictionaryId: "sem_resp_hemoptysis",
+        explanationEs: "Patrón composicional compatible con hemoptisis.",
+        confidence: 0.94,
+        channel: "compositional_frame"
+    },
+    {
+        id: "sl_col_mareo_pararse",
+        re: /\b(?:mareo\s+al\s+(?:pararse|levantarse|incorporarse)|se\s+marea\s+al\s+(?:pararse|levantarse)|presion\s+baja\s+al\s+pararse)\b/g,
+        targetKind: "finding",
+        targetId: "concept_orthostatic_hypotension",
+        labelEs: "Hipotensión ortostática",
+        insertTextEs: "hipotensión ortostática",
+        dictionaryId: "sem_hipotension_ortostatica",
+        explanationEs: "Patrón postural compatible con ortostatismo / hipotensión ortostática.",
+        confidence: 0.91,
+        channel: "compositional_frame"
+    },
+    {
+        id: "sl_col_casi_no_orina",
+        re: /\b(?:casi\s+no\s+orina|hace\s+poco\s+pis|disminuyo\s+la\s+orina|no\s+esta\s+orinando|orina\s+muy\s+poco)\b/g,
+        targetKind: "finding",
+        targetId: "concept_oliguria_anuria",
+        labelEs: "Oliguria",
+        insertTextEs: "oliguria",
+        dictionaryId: "sem_oliguria",
+        explanationEs: "Expresión coloquial compatible con oliguria.",
+        confidence: 0.92,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_calentura",
+        re: /\b(?:calentura|temperatura\s+alta|fiebre\s+alta|chuchos\s+de\s+frio)\b/g,
+        targetKind: "finding",
+        targetId: "concept_fever",
+        labelEs: "Fiebre (>=38.0 °C)",
+        insertTextEs: "fiebre",
+        dictionaryId: "sem_vital_fever",
+        explanationEs: "Expresión regional LATAM/ES compatible con fiebre.",
+        confidence: 0.91,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_corazon_acelerado",
+        re: /\b(?:corazon\s+acelerado|latidos\s+rapidos|corazon\s+a\s+mil|siente\s+el\s+corazon\s+rapido)\b/g,
+        targetKind: "finding",
+        targetId: "concept_tachycardia",
+        labelEs: "Taquicardia / palpitaciones",
+        insertTextEs: "taquicardia",
+        dictionaryId: "sem_vital_tachycardia",
+        explanationEs: "Expresión coloquial compatible con taquicardia.",
+        confidence: 0.89,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_desmayo",
+        re: /\b(?:se\s+desmayo|tuvo\s+un\s+desmayo|perdida\s+de\s+conocimiento|se\s+desvanecio)\b/g,
+        targetKind: "finding",
+        targetId: "syncope_or_rv_shock",
+        labelEs: "Síncope",
+        insertTextEs: "síncope",
+        explanationEs: "Expresión coloquial compatible con síncope.",
+        confidence: 0.91,
+        channel: "colloquial_es"
+    },
+    {
+        id: "sl_col_ganglios_hinchados",
+        re: /\b(?:ganglios\s+(?:inflamados|hinchados|palpables|aumentados)|bultos\s+en\s+el\s+cuello)\b/g,
+        targetKind: "finding",
+        targetId: "concept_lymphadenopathy_weight_loss",
+        labelEs: "Adenopatías periféricas",
+        insertTextEs: "adenopatías periféricas",
+        dictionaryId: "sem_adenopatias_perifericas",
+        explanationEs: "Patrón composicional compatible con adenopatías.",
+        confidence: 0.9,
+        channel: "compositional_frame"
+    },
+    {
+        id: "sl_col_canser_mama",
+        re: /\b(?:canser\s+de\s+(?:mama|seno|ceno|pulmon|colon|prostata)|tumor\s+en\s+(?:la\s+mama|el\s+seno|el\s+ceno))\b/g,
+        targetKind: "modifier",
+        targetId: "active_cancer",
+        labelEs: "Antecedente: Cáncer activo",
+        insertTextEs: "cáncer de mama",
+        explanationEs: "Coincidencia fonética/coloquial de neoplasia activa (terreno oncológico).",
+        confidence: 0.94,
+        channel: "phonetic_es",
+        modifierPatch: {
+            active_cancer: true
+        }
+    }
+];
+function getOrBuildSecondLookIndex(idx) {
+    if (idx._secondLookIndex) return idx._secondLookIndex;
+    const byMetaphone = new Map();
+    const symSpellDel1 = new Map();
+    const rxLongItems = [];
+    const seenKey = new Set();
+    const registerWord = (item)=>{
+        const w = item.word;
+        if (w.length < 5 || SECOND_LOOK_PROSE_BLOCKLIST.has(w) || SPANISH_STOPWORDS.has(w)) return;
+        const dedup = `${w}|${item.targetKind}|${item.targetId}`;
+        if (seenKey.has(dedup)) return;
+        seenKey.add(dedup);
+        const mp = item.metaphone;
+        if (mp.length >= 4) {
+            let arr = byMetaphone.get(mp);
+            if (!arr) {
+                arr = [];
+                byMetaphone.set(mp, arr);
+            }
+            arr.push(item);
+        }
+        for(let i = 0; i < w.length; i++){
+            const del = w.slice(0, i) + w.slice(i + 1);
+            let dArr = symSpellDel1.get(del);
+            if (!dArr) {
+                dArr = [];
+                symSpellDel1.set(del, dArr);
+            }
+            dArr.push(item);
+        }
+        if ((item.targetKind === "drug" || item.targetKind === "external_drug") && w.length >= 7) {
+            rxLongItems.push(item);
+        }
+    };
+    for (const de of SEMIOLOGY_DICTIONARY_V1.entries){
+        if (!de.engine_linked || !de.maps_to_concept_id) continue;
+        if (de.maps_to_kind !== "finding" && de.maps_to_kind !== "test" && de.maps_to_kind !== "drug" && de.maps_to_kind !== "modifier") {
+            continue;
+        }
+        const cands = [
+            de.term_es,
+            de.insert_text_es,
+            ...de.aliases_es ?? []
+        ];
+        for (const raw of cands){
+            const nw = normalizeNarrativeEs(raw).trim();
+            if (!nw || nw.includes(" ") || nw.length < 5) continue;
+            if (BARE_DISEASE_NAME_AUTO_BLOCKLIST.has(nw)) continue;
+            registerWord({
+                word: nw,
+                metaphone: spanishClinicalMetaphone(nw),
+                targetKind: de.maps_to_kind,
+                targetId: de.maps_to_concept_id,
+                labelEs: de.term_es,
+                insertTextEs: de.insert_text_es,
+                dictionaryId: de.id,
+                priority: de.maps_to_kind === "drug" ? 92 : de.is_red_flag ? 86 : 80
+            });
+        }
+    }
+    for (const drug of DRUG_LEXICON){
+        for (const t of drug.terms){
+            const nw = normalizeNarrativeEs(t).trim();
+            if (!nw || nw.includes(" ") || nw.length < 5) continue;
+            registerWord({
+                word: nw,
+                metaphone: spanishClinicalMetaphone(nw),
+                targetKind: "drug",
+                targetId: drug.drugId,
+                labelEs: `Rx basal: ${drug.nameEs}`,
+                insertTextEs: drug.nameEs.toLowerCase(),
+                priority: 95
+            });
+        }
+    }
+    for (const ext of EXTERNAL_RX_LEXICON_V1){
+        if (ext.drug_id in PASCAL_RX_DRUG_CATALOG) continue;
+        const spec = toExternalBaselineDrugSpec(ext);
+        const terms = new Set([
+            ext.drug_id,
+            ext.name_es,
+            ext.inn_en,
+            ...ext.aliases_es
+        ]);
+        for (const t of terms){
+            const nw = normalizeNarrativeEs(t).trim();
+            if (!nw || nw.includes(" ") || nw.length < 5) continue;
+            registerWord({
+                word: nw,
+                metaphone: spanishClinicalMetaphone(nw),
+                targetKind: "external_drug",
+                targetId: ext.drug_id,
+                labelEs: `${ext.name_es} (${ext.atc[0]})`,
+                insertTextEs: ext.name_es.toLowerCase(),
+                externalDrug: spec,
+                modifierPatch: ext.implied_antineoplastic_therapy ? {
+                    antineoplastic_therapy: ext.implied_antineoplastic_therapy,
+                    ...ext.implies_active_cancer ? {
+                        active_cancer: true
+                    } : {}
+                } : null,
+                priority: 96
+            });
+        }
+    }
+    for (const oncoWord of [
+        {
+            w: "metastasico",
+            label: "Enfermedad metastásica",
+            ins: "metastásico",
+            tid: "metastatic_cancer",
+            patch: {
+                metastatic_cancer: true,
+                active_cancer: true
+            }
+        },
+        {
+            w: "metastasis",
+            label: "Enfermedad metastásica",
+            ins: "metástasis",
+            tid: "metastatic_cancer",
+            patch: {
+                metastatic_cancer: true,
+                active_cancer: true
+            }
+        },
+        {
+            w: "quimioterapia",
+            label: "Terapia antineoplásica: Quimioterapia",
+            ins: "quimioterapia",
+            tid: "antineoplastic_therapy:cytotoxic_chemo",
+            patch: {
+                antineoplastic_therapy: "cytotoxic_chemo",
+                active_cancer: true
+            }
+        },
+        {
+            w: "inmunoterapia",
+            label: "Terapia antineoplásica: Inmunoterapia (ICI)",
+            ins: "inmunoterapia",
+            tid: "antineoplastic_therapy:checkpoint_inhibitor",
+            patch: {
+                antineoplastic_therapy: "checkpoint_inhibitor",
+                active_cancer: true
+            }
+        }
+    ]){
+        registerWord({
+            word: oncoWord.w,
+            metaphone: spanishClinicalMetaphone(oncoWord.w),
+            targetKind: "modifier",
+            targetId: oncoWord.tid,
+            labelEs: oncoWord.label,
+            insertTextEs: oncoWord.ins,
+            modifierPatch: oncoWord.patch,
+            priority: 93
+        });
+    }
+    idx._secondLookIndex = {
+        byMetaphone,
+        symSpellDel1,
+        rxLongItems
+    };
+    return idx._secondLookIndex;
+}
+export function scanNarrativeSecondLook(rawText, parseResult, cube, options) {
+    const text = String(rawText ?? "");
+    if (text.trim().length < 4) return [];
+    const maxSuggestions = Math.max(1, Math.min(10, options?.maxSuggestions ?? 5));
+    const idx = options?.narrativeIndex ?? compileNarrativeIndex(cube, {
+        compiledCubeIndex: options?.compiledIndex ?? null
+    });
+    const slIdx = getOrBuildSecondLookIndex(idx);
+    const dismissedSet = options?.dismissedIds instanceof Set ? options.dismissedIds : new Set(options?.dismissedIds ?? []);
+    const alreadyFindings = new Set(Object.keys(parseResult.concept_findings ?? {}));
+    const alreadyTests = new Set(Object.keys(parseResult.concept_tests ?? {}));
+    const alreadyDrugs = new Set(parseResult.baseline_drug_ids ?? []);
+    const alreadyExtDrugs = new Set((parseResult.baseline_external_drugs ?? []).map((x)=>x.drug_id));
+    const alreadyMods = new Set(Object.keys(parseResult.patient_modifiers ?? {}));
+    const isAlreadyCaptured = (kind, tid)=>{
+        if (kind === "finding") return alreadyFindings.has(tid);
+        if (kind === "test") return alreadyTests.has(tid);
+        if (kind === "drug") return alreadyDrugs.has(tid);
+        if (kind === "external_drug") return alreadyExtDrugs.has(tid);
+        if (kind === "modifier") {
+            const baseKey = tid.includes(":") ? tid.split(":")[0] : tid;
+            return alreadyMods.has(baseKey);
+        }
+        return false;
+    };
+    const rawOccupied = new Uint8Array(text.length);
+    for (const sp of parseResult.highlight_spans ?? []){
+        const s = Math.max(0, Math.min(text.length, sp.start));
+        const e = Math.max(s, Math.min(text.length, sp.end));
+        for(let i = s; i < e; i++)rawOccupied[i] = 1;
+    }
+    const overlapsRaw = (rs, re)=>{
+        for(let i = Math.max(0, rs); i < Math.min(text.length, re); i++){
+            if (rawOccupied[i]) return true;
+        }
+        return false;
+    };
+    const markRaw = (rs, re)=>{
+        for(let i = Math.max(0, rs); i < Math.min(text.length, re); i++)rawOccupied[i] = 1;
+    };
+    const { norm, normToRawStart, normToRawEnd } = normalizeWithSpanMap(text);
+    const { tokens, clauses } = tokenizeClinicalEs(norm);
+    const toRawSpan = (s, e)=>{
+        if (!normToRawStart || !normToRawEnd) return [
+            s,
+            e
+        ];
+        const rs = s < normToRawStart.length ? normToRawStart[s] : text.length;
+        const re = e > 0 && e - 1 < normToRawEnd.length ? normToRawEnd[e - 1] : rs;
+        return [
+            rs,
+            re
+        ];
+    };
+    const clauseCtxCache = new Map();
+    const getClauseCtxForPos = (pos)=>{
+        for(let ci = 0; ci < clauses.length; ci++){
+            const c = clauses[ci];
+            if (pos >= c.start && pos <= c.end) {
+                let cached = clauseCtxCache.get(ci);
+                if (!cached) {
+                    cached = buildClauseContext(norm, c);
+                    clauseCtxCache.set(ci, cached);
+                }
+                return cached;
+            }
+        }
+        const lastIdx = Math.max(0, clauses.length - 1);
+        let cached = clauseCtxCache.get(lastIdx);
+        if (!cached) {
+            cached = buildClauseContext(norm, clauses[lastIdx]);
+            clauseCtxCache.set(lastIdx, cached);
+        }
+        return cached;
+    };
+    const candidates = [];
+    const seenTargets = new Set();
+    const tryPush = (sug, rankScore, normStart, normEnd)=>{
+        const tKey = `${sug.target_kind}:${sug.target_id}`;
+        if (seenTargets.has(tKey)) return;
+        if (dismissedSet.has(sug.id) || dismissedSet.has(tKey)) return;
+        if (isAlreadyCaptured(sug.target_kind, sug.target_id)) return;
+        if (overlapsRaw(sug.span_start, sug.span_end)) return;
+        const verdict = evaluateSpanContext(getClauseCtxForPos(normStart), normStart, normEnd);
+        if (verdict === "hypothetical" || verdict === "family" || verdict === "remote_past") return;
+        if (verdict === "negated" && (sug.target_kind === "drug" || sug.target_kind === "external_drug" || sug.target_kind === "modifier")) {
+            return;
+        }
+        const polarity = verdict === "negated" ? "absent" : "present";
+        seenTargets.add(tKey);
+        markRaw(sug.span_start, sug.span_end);
+        candidates.push({
+            sug: {
+                ...sug,
+                polarity
+            },
+            rankScore
+        });
+    };
+    for(let i = 0; i < SECOND_LOOK_COLLOQUIAL_AND_FRAME_RULES.length; i++){
+        const rule = SECOND_LOOK_COLLOQUIAL_AND_FRAME_RULES[i];
+        rule.re.lastIndex = 0;
+        let rm;
+        while((rm = rule.re.exec(norm)) !== null){
+            const [rs, re] = toRawSpan(rm.index, rm.index + rm[0].length);
+            if (overlapsRaw(rs, re)) continue;
+            const rawSpan = text.slice(rs, re);
+            tryPush({
+                id: `${rule.id}:${rs}`,
+                raw_span: rawSpan,
+                span_start: rs,
+                span_end: re,
+                suggested_label_es: rule.labelEs,
+                insert_text_es: rule.insertTextEs,
+                target_kind: rule.targetKind,
+                target_id: rule.targetId,
+                dictionary_id: rule.dictionaryId ?? null,
+                polarity: "present",
+                confidence: rule.confidence,
+                match_channel: rule.channel,
+                explanation_es: rule.explanationEs,
+                modifier_patch: rule.modifierPatch ?? null
+            }, rule.confidence * 100 + (rule.targetKind === "modifier" ? 10 : 0), rm.index, rm.index + rm[0].length);
+            break;
+        }
+    }
+    for(let ti = 0; ti < tokens.length; ti++){
+        const tok = tokens[ti];
+        const w = tok.text;
+        if (w.length < 5 || /\d/.test(w)) continue;
+        if (SECOND_LOOK_PROSE_BLOCKLIST.has(w) || SPANISH_STOPWORDS.has(w)) continue;
+        const [rs, re] = toRawSpan(tok.start, tok.end);
+        if (overlapsRaw(rs, re)) continue;
+        const wMp = spanishClinicalMetaphone(w);
+        if (wMp.length < 4) continue;
+        let bestItem = null;
+        let bestChannel = "phonetic_es";
+        let bestConf = 0;
+        let bestDist = 99;
+        const evalCandidate = (cand, channel, maxDl)=>{
+            if (cand.word === w) return;
+            if (hasDangerousPolarityFlip(w, cand.word) || hasDangerousPolarityFlip(wMp, cand.metaphone)) {
+                return;
+            }
+            if (w.length <= 6 && wMp[0] !== cand.metaphone[0]) {
+                return;
+            }
+            const d = boundedDamerauLevenshtein(w, cand.word, maxDl);
+            if (d > maxDl) return;
+            if (Math.abs(w.length - cand.word.length) > maxDl) return;
+            const conf = channel === "phonetic_es" ? Math.max(0.86, 0.96 - d * 0.04) : channel === "rx_external_typo" ? Math.max(0.84, 0.95 - d * 0.05) : 0.9 - d * 0.04;
+            const scoreAdj = conf + cand.priority * 0.0005;
+            const curAdj = bestConf + (bestItem ? bestItem.priority * 0.0005 : 0);
+            if (d < bestDist || d === bestDist && scoreAdj > curAdj) {
+                bestDist = d;
+                bestItem = cand;
+                bestChannel = channel;
+                bestConf = conf;
+            }
+        };
+        const mpHits = slIdx.byMetaphone.get(wMp);
+        if (mpHits) {
+            for(let k = 0; k < mpHits.length; k++){
+                evalCandidate(mpHits[k], "phonetic_es", w.length >= 8 ? 2 : 1);
+            }
+        }
+        const directDelHits = slIdx.symSpellDel1.get(w);
+        if (directDelHits) {
+            for(let k = 0; k < directDelHits.length; k++){
+                evalCandidate(directDelHits[k], "symspell_dl1", 1);
+            }
+        }
+        for(let i = 0; i < w.length; i++){
+            const qDel = w.slice(0, i) + w.slice(i + 1);
+            const qHits = slIdx.symSpellDel1.get(qDel);
+            if (qHits) {
+                for(let k = 0; k < qHits.length; k++){
+                    evalCandidate(qHits[k], "symspell_dl1", 1);
+                }
+            }
+        }
+        if (!bestItem && w.length >= 7) {
+            for(let k = 0; k < slIdx.rxLongItems.length; k++){
+                const rxCand = slIdx.rxLongItems[k];
+                if (Math.abs(rxCand.word.length - w.length) > 2) continue;
+                if (rxCand.metaphone[0] !== wMp[0]) continue;
+                evalCandidate(rxCand, "rx_external_typo", w.length >= 9 ? 2 : 1);
+            }
+        }
+        if (bestItem) {
+            const item = bestItem;
+            const rawSpan = text.slice(rs, re);
+            const chanLabel = bestChannel === "phonetic_es" ? "Coincidencia fonética en español" : bestChannel === "rx_external_typo" ? "Posible fármaco basal (error tipográfico)" : "Posible error tipográfico (DL=1)";
+            tryPush({
+                id: `sl_${item.targetKind}_${item.targetId}:${rs}`,
+                raw_span: rawSpan,
+                span_start: rs,
+                span_end: re,
+                suggested_label_es: item.labelEs,
+                insert_text_es: item.insertTextEs,
+                target_kind: item.targetKind,
+                target_id: item.targetId,
+                dictionary_id: item.dictionaryId ?? null,
+                polarity: "present",
+                confidence: Math.round(bestConf * 100) / 100,
+                match_channel: bestChannel,
+                explanation_es: `${chanLabel}: "${rawSpan}" → ${item.labelEs}.`,
+                external_drug: item.externalDrug ?? null,
+                modifier_patch: item.modifierPatch ?? null
+            }, bestConf * 100 + item.priority * 0.25, tok.start, tok.end);
+        }
+    }
+    candidates.sort((a, b)=>b.rankScore - a.rankScore || a.sug.span_start - b.sug.span_start);
+    return candidates.slice(0, maxSuggestions).map((x)=>x.sug);
 }
 
 

@@ -969,7 +969,7 @@
   "editorial_governance": {
     "status": "verified_l4",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "2aca870bb546c690",
+    "clinical_payload_sha256": "73fd011bd3421f3b",
     "last_verified_at": "2026-12-17",
     "next_review_due": "2028-12-17",
     "reviewers": [
@@ -979,5 +979,34 @@
         "date": "2026-12-17"
       }
     ]
-  }
+  },
+  "prior_spectrum_overrides": [
+    {
+      "modifier_key": "antineoplastic_therapy",
+      "modifier_value": "cytotoxic_chemo",
+      "override_prior": {
+        "low": 0.08,
+        "high": 0.18
+      },
+      "rationale": "En pacientes con quimioterapia citotóxica reciente y diarrea/dolor abdominal, la enterocolitis neutropénica (tiflitis) eleva su riesgo pre-test al 8–18% y exige descartar neutropenia."
+    },
+    {
+      "modifier_key": "antineoplastic_therapy",
+      "modifier_value": "cdk4_6_inhibitor",
+      "override_prior": {
+        "low": 0.04,
+        "high": 0.11
+      },
+      "rationale": "Los inhibidores CDK4/6 (palbociclib/ribociclib/abemaciclib) conllevan neutropenia frecuente; ante diarrea aguda y terreno oncológico exige descartar colitis/tiflitis neutropénica con hemograma."
+    },
+    {
+      "modifier_key": "active_cancer",
+      "modifier_value": true,
+      "override_prior": {
+        "low": 0.03,
+        "high": 0.09
+      },
+      "rationale": "El cáncer activo eleva la probabilidad pre-test de enterocolitis neutropénica frente a población general."
+    }
+  ]
 }

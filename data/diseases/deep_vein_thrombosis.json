@@ -515,9 +515,19 @@
           "points": 1,
           "prefill_rule": {
             "true_when": {
-              "op": "finding",
-              "id": "active_cancer_immobilization_or_prior_vte",
-              "state": "present"
+              "op": "any_of",
+              "rules": [
+                {
+                  "op": "finding",
+                  "id": "active_cancer_immobilization_or_prior_vte",
+                  "state": "present"
+                },
+                {
+                  "op": "modifier_bool",
+                  "key": "active_cancer",
+                  "value": true
+                }
+              ]
             },
             "false_when": {
               "op": "finding",
@@ -809,7 +819,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "7b8b6576919ea149",
+    "clinical_payload_sha256": "6be2812ffae5408c",
     "last_verified_at": "2026-12-15",
     "next_review_due": "2027-12-15",
     "reviewers": [
@@ -819,5 +829,25 @@
         "date": "2026-12-15"
       }
     ]
-  }
+  },
+  "prior_spectrum_overrides": [
+    {
+      "modifier_key": "metastatic_cancer",
+      "modifier_value": true,
+      "override_prior": {
+        "low": 0.1,
+        "high": 0.22
+      },
+      "rationale": "La neoplasia metastásica activa eleva la probabilidad pre-test de TVP (Wells TVP +1)."
+    },
+    {
+      "modifier_key": "active_cancer",
+      "modifier_value": true,
+      "override_prior": {
+        "low": 0.08,
+        "high": 0.18
+      },
+      "rationale": "El cáncer activo eleva la probabilidad pre-test de trombosis venosa profunda (ASH 2020)."
+    }
+  ]
 }

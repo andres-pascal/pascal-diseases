@@ -2288,10 +2288,10 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         if (b.joint_enbs_clu !== a.joint_enbs_clu) return b.joint_enbs_clu - a.joint_enbs_clu;
         return cmpAscii(a.concept_id, b.concept_id);
     });
-    const { rxCatalog } = resolveRxContract(cube);
+    const { rxCatalog, atcMatrix } = resolveRxContract(cube);
     let activeAntecedents = 0;
     for (const val of Object.values(effModifiers)){
-        if (typeof val === "boolean" && val || typeof val === "string" && val !== "" && val !== "unknown" && val !== "immunocompetent") {
+        if (typeof val === "boolean" && val || typeof val === "string" && val !== "" && val !== "none" && val !== "unknown" && val !== "immunocompetent") {
             activeAntecedents += 1;
         }
     }
@@ -2314,6 +2314,35 @@ export function evaluateExplorerPool(cube, setting, options = {}) {
         if (!seenStat.has(va.id)) {
             seenStat.add(va.id);
             statActions.push(va);
+        }
+    }
+    const hasMyeloTherapyMod = effModifiers.antineoplastic_therapy === "cdk4_6_inhibitor" || effModifiers.antineoplastic_therapy === "cytotoxic_chemo" || effModifiers.antineoplastic_therapy === "targeted_tki_her2_vegf" || effModifiers.antineoplastic_therapy === "other_antineoplastic";
+    let hasMyeloExternalRx = false;
+    for (const ext of options.baselineExternalDrugs ?? []){
+        const inferred = inferTagsFromAtc(ext.atc, atcMatrix);
+        if (inferred.has("MYELOSUPPRESSIVE") || inferred.has("CDK4_6_INHIBITOR") || (ext.tags ?? []).some((t)=>t === "MYELOSUPPRESSIVE" || t === "CDK4_6_INHIBITOR")) {
+            hasMyeloExternalRx = true;
+            break;
+        }
+    }
+    const hasAcuteGiOrFeverTrigger = cFindings["concept_diarrhea_acute"] === "present" || cFindings["concept_dehydration_signs"] === "present" || cFindings["concept_fever"] === "present" || cFindings["concept_fever_refractory"] === "present";
+    if ((hasMyeloTherapyMod || hasMyeloExternalRx) && hasAcuteGiOrFeverTrigger) {
+        const oncoStatId = "stat_oncology_myelosuppressive_workup";
+        if (!seenStat.has(oncoStatId)) {
+            seenStat.add(oncoStatId);
+            statActions.push({
+                id: oncoStatId,
+                name: "Terapia antineoplásica mielosupresora: solicitar hemograma con RAN + creatinina/ionograma (K+/Mg2+)",
+                category: "rx_safety_baseline",
+                reason_es: "Paciente bajo tratamiento antineoplásico mielosupresor (ej. inhibidor CDK4/6 o citotóxico) con diarrea/deshidratación o fiebre: verificar recuento absoluto de neutrófilos (RAN) para descartar neutropenia, evaluar función renal/electrolitos y evitar inhibidores/inductores potentes de CYP3A4.",
+                turnaround_hours: 0.5,
+                feeds_pascal_rx_labs: [
+                    "gfr_ml_min",
+                    "potassium_meq_l",
+                    "magnesium_mg_dl",
+                    "platelets_k"
+                ]
+            });
         }
     }
     for (const h of activeHypotheses){

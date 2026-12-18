@@ -782,7 +782,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "58706b55b7b82a62",
+    "clinical_payload_sha256": "e067417610ea34ec",
     "last_verified_at": "2026-12-15",
     "next_review_due": "2027-12-15",
     "reviewers": [
@@ -792,5 +792,34 @@
         "date": "2026-12-15"
       }
     ]
-  }
+  },
+  "prior_spectrum_overrides": [
+    {
+      "modifier_key": "antineoplastic_therapy",
+      "modifier_value": "cytotoxic_chemo",
+      "override_prior": {
+        "low": 0.12,
+        "high": 0.26
+      },
+      "rationale": "En pacientes bajo quimioterapia citotóxica activa, la probabilidad pre-test de neutropenia febril se eleva al 12–26% (IDSA)."
+    },
+    {
+      "modifier_key": "antineoplastic_therapy",
+      "modifier_value": "cdk4_6_inhibitor",
+      "override_prior": {
+        "low": 0.05,
+        "high": 0.13
+      },
+      "rationale": "Los inhibidores CDK4/6 inducen neutropenia grado 3–4 frecuente (aunque con menor tasa de neutropenia febril que quimioterapia citotóxica); obliga a verificar RAN."
+    },
+    {
+      "modifier_key": "active_cancer",
+      "modifier_value": true,
+      "override_prior": {
+        "low": 0.04,
+        "high": 0.1
+      },
+      "rationale": "Neoplasia activa incrementa el espectro pre-test de neutropenia febril frente a urgencias generales."
+    }
+  ]
 }

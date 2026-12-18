@@ -1,0 +1,816 @@
+{
+  "id": "adult_dehydration_volume_depletion",
+  "name_es": "Deshidratación y Depleción de Volumen en el Adulto",
+  "name_en": "Adult Dehydration and Extracellular Volume Depletion",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-18",
+  "eligibility": {
+    "age_days_min": 6576
+  },
+  "taxonomy": {
+    "icd11": {
+      "code": "5C70.0",
+      "title_es": "Depleción de volumen o deshidratación",
+      "title_en": "Volume depletion or dehydration",
+      "chapter_code": "05",
+      "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+      "foundation_uri": "http://id.who.int/icd/entity/1509193448"
+    },
+    "cross_maps": {
+      "icd10": [
+        "E86.0",
+        "E86.1"
+      ],
+      "snomed_ct": [
+        "34095006",
+        "237840007"
+      ],
+      "mondo": [],
+      "orpha": [],
+      "mesh": [
+        "D003681",
+        "D007022"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Deshidratación del adulto",
+      "Depleción de volumen extracelular",
+      "Hipovolemia clínica por pérdidas digestivas o renales",
+      "Déficit hidroelectrolítico agudo"
+    ],
+    "synonyms_en": [
+      "Adult dehydration",
+      "Volume depletion",
+      "Hypovolemia",
+      "Extracellular fluid volume deficit"
+    ],
+    "specialties": [
+      "Medicina Interna",
+      "Emergentología",
+      "Nefrología",
+      "Geriatría"
+    ],
+    "organ_systems": [
+      "Metabólico",
+      "Renal",
+      "Cardiovascular"
+    ],
+    "etiology_category": "metabolic_fluid_electrolyte",
+    "temporal_pattern": "acute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Déficit agudo de agua corporal total y/o sodio extracelular secundario a pérdidas gastrointestinales (diarrea, vómitos), renales (diuréticos, diuresis osmótica), cutáneas o baja ingesta. En el adulto y paciente oncológico/geriátrico la exploración clínica aislada puede subestimar la hipoperfusión; exige búsqueda dirigida de ortostatismo, oliguria, azoemia prerrenal y trastornos de K+/Na+ mientras se trata la causa subyacente.",
+    "fisiopatologia_esencial": "La contracción del volumen circulante efectivo activa el eje renina-angiotensina-aldosterona y la ADH, reduciendo la perfusión glomerular (IRA prerrenal), el gasto cardíaco ortostático y favoreciendo hipernatremia o hipopotasemia según el tipo de líquido perdido.",
+    "epidemiologia_clave": "Motivo sumamente frecuente de consulta en urgencias y hospitalización (especialmente en adultos mayores, pacientes oncológicos y gastroenteritis aguda); principal desencadenante prevenible de lesión renal aguda prerrenal.",
+    "factores_de_riesgo": [
+      "Diarrea aguda, vómitos persistentes o baja ingesta oral (pacientes oncológicos o adultos mayores)",
+      "Uso concomitante de diuréticos de asa/tiazidas, iSGLT2, IECA/ARA-II o AINEs",
+      "Fiebre elevada, calor extremo o poliuria osmótica (hiperglucemia / hipercalcemia)"
+    ],
+    "contextos_atencion": [
+      "Emergencias",
+      "Hospitalización General",
+      "Atención Primaria / Consultorio"
+    ],
+    "perlas_clinicas": [
+      "En adultos mayores la combinación de mucosas/axilas secas, ortostatismo y creatinina supera ampliamente al signo del pliegue aislado.",
+      "Aplicar siempre la regla de sick-day hold (suspensión transitoria de AINEs, IECA/ARA-II, diuréticos e iSGLT2)."
+    ],
+    "trampas_diagnosticas": [
+      "Confiar exclusivamente en el signo del pliegue en adultos mayores (baja especificidad por elastosis senil) sin evaluar ortostatismo, mucosas, diuresis y creatinina.",
+      "Mantener AINEs, diuréticos, IECA/ARA-II o iSGLT2 durante episodios agudos de diarrea/vómitos (regla de 'sick-day hold').",
+      "Tratar únicamente la deshidratación sin identificar su causa primaria (gastroenteritis, toxicidad antineoplásica, CAD, hipercalcemia o sepsis)."
+    ],
+    "diagnosticos_diferenciales": [
+      "Lesión renal aguda prerrenal / intrínseca",
+      "Gastroenteritis infecciosa aguda",
+      "Diarrea inducida por terapia antineoplásica",
+      "Cetoacidosis diabética / Estado hiperosmolar",
+      "Hipercalcemia de malignidad / Crisis suprarrenal"
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake",
+      "name": "Pérdidas agudas de fluidos (diarrea, vómitos, fiebre/diaforesis o intolerancia oral)",
+      "kind": "history",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_diarrhea_acute",
+        "concept_nausea_vomiting"
+      ],
+      "hpo_id": "HP:0001944",
+      "snomed_ct": "34095006",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 3.6
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.42
+      },
+      "independence_group": "advd_fluid_loss",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_ACUTE_DIARRHEA_2016",
+      "clinical_pearl": "Estimar volumen y duración de las pérdidas digestivas y capacidad de tolerancia oral."
+    },
+    {
+      "id": "advd_dry_mucosa_skin_turgor_sunken_eyes",
+      "name": "Mucosas orales secas, lengua seca, axilas secas o signo del pliegue positivo",
+      "kind": "sign",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_dehydration_signs"
+      ],
+      "hpo_id": "HP:0000217",
+      "snomed_ct": "87715008",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.6
+      },
+      "independence_group": "advd_mucocutaneous",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "ACG_ACUTE_DIARRHEA_2016",
+      "clinical_pearl": "La combinación de mucosas/axilas secas, surcos linguales longitudinales y baja ingesta tiene mayor rendimiento que el pliegue cutáneo aislado en adultos."
+    },
+    {
+      "id": "advd_orthostatic_hypotension_tachycardia",
+      "name": "Hipotensión ortostática (caída PAS >=20 mmHg o incremento FC >=30 lpm) o taquicardia compensatoria",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "early",
+      "is_red_flag": false,
+      "coarse_parent_ids": [
+        "concept_dehydration_signs"
+      ],
+      "hpo_id": "HP:0001278",
+      "snomed_ct": "28651003",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.45,
+        "high": 0.72
+      },
+      "independence_group": "advd_orthostasis",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "KDIGO_AKI_2012",
+      "clinical_pearl": "El incremento postural de frecuencia cardíaca >=30 lpm o presíncope al incorporarse indica pérdida significativa de volumen intravascular."
+    },
+    {
+      "id": "advd_oliguria_concentrated_urine",
+      "name": "Oliguria (<0.5 mL/kg/h) u orina escasa y muy concentrada",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "intermediate",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000109",
+      "snomed_ct": "83128009",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.5,
+        "high": 0.78
+      },
+      "independence_group": "advd_renal_output",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "KDIGO_AKI_2012",
+      "clinical_pearl": "La oliguria obliga a cuantificar diuresis horaria y solicitar creatinina sérica para estadificar IRA prerrenal KDIGO."
+    },
+    {
+      "id": "advd_hypovolemic_shock_altered_mental_lactate_rf",
+      "name": "Signos de choque hipovolémico: hipotensión sostenida (PAS <90 mmHg), relleno capilar >3 s, extremidades frías o confusión/letargo",
+      "kind": "sign",
+      "frequency": "uncommon",
+      "phase": "late",
+      "is_red_flag": true,
+      "hpo_id": "HP:0002615",
+      "snomed_ct": "39170005",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 7.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.9
+      },
+      "independence_group": "advd_shock_rf",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "KDIGO_AKI_2012",
+      "clinical_pearl": "Cualquier signo de hipoperfusión tisular exige acceso venoso inmediato y reanimación con cristaloides IV balanceados."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.04,
+    "treat_threshold": 0.65,
+    "is_time_critical_empiric": false,
+    "rationale": "La rehidratación oral o IV se inicia en paralelo a la cuantificación de electrolitos, creatinina y estudio de la etiología desencadenante."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.03,
+      "high": 0.08
+    },
+    "emergency": {
+      "low": 0.05,
+      "high": 0.12
+    },
+    "ward": {
+      "low": 0.04,
+      "high": 0.1
+    },
+    "icu": {
+      "low": 0.04,
+      "high": 0.1
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 14.0,
+      "emergency": 20.0,
+      "ward": 18.0,
+      "icu": 28.0
+    },
+    "fn_catastrophic_k": 22.0,
+    "fp_catastrophic_k": 14.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.005,
+      "emergency": 0.02,
+      "ward": 0.015,
+      "icu": 0.04
+    },
+    "acute_instability_delay_rate_per_hour": 0.38,
+    "acute_instability_red_flag_ids": [
+      "advd_hypovolemic_shock_altered_mental_lactate_rf"
+    ],
+    "l_anchor_full_clu": 8.0,
+    "l_anchor_emp_clu": 4.2,
+    "default_tx_harm_full_clu": 1.6,
+    "default_tx_harm_emp_clu": 2.2,
+    "gamma_stop": 0.15
+  },
+  "definitional_gate": null,
+  "mandatory_stat_actions": [
+    {
+      "id": "advd_stat_bmp_creatinine",
+      "name": "Panel metabólico básico (creatinina, BUN, Na+, K+, Cl-, bicarbonato) STAT",
+      "category": "laboratory",
+      "turnaround_hours": 0.5,
+      "reason_es": "Cuantifica severidad de hemoconcentración/azoemia prerrenal (BUN/Cr >20:1) y trastornos de Na+/K+ antes de definir composición del fluido.",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ]
+    },
+    {
+      "id": "advd_stat_orthostatic_vitals",
+      "name": "Signos vitales con ortostatismo, relleno capilar y balance de diuresis",
+      "category": "clinical_exam",
+      "turnaround_hours": 0.15,
+      "reason_es": "Estratifica severidad hemodinámica (reposición oral vs IV inmediata).",
+      "feeds_pascal_rx_labs": [
+        "heart_rate_bpm"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "advd_bmp_bun_creatinine_electrolytes",
+      "name": "Panel metabólico (BUN/Creatinina >20:1, hiperosmolaridad o disnatremia/hipopotasemia)",
+      "modality": "laboratory",
+      "role": "confirmatory",
+      "is_gold_standard": true,
+      "invasiveness": "minimally_invasive",
+      "turnaround_hours": 0.5,
+      "sensitivity": {
+        "low": 0.78,
+        "high": 0.88
+      },
+      "specificity": {
+        "low": 0.8,
+        "high": 0.9
+      },
+      "lr_pos": {
+        "low": 3.9,
+        "high": 8.8
+      },
+      "lr_neg": {
+        "low": 0.13,
+        "high": 0.28
+      },
+      "independence_group": "advd_serum_chem",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "KDIGO_AKI_2012",
+      "guideline_refs": [
+        "KDIGO_AKI_2012",
+        "KDIGO_DYSKALEMIA_2020"
+      ],
+      "result_mode": "binary",
+      "positive_definition": "Relación BUN/Cr >20:1, elevación aguda de creatinina, hiperosmolaridad sérica o hipopotasemia por pérdidas.",
+      "negative_definition": "Química sérica y osmolaridad totalmente normales sin signos de hemoconcentración.",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "potassium_meq_l",
+        "sodium_meq_l"
+      ],
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "category": "laboratory",
+      "hypothesis_purpose": "Relación BUN/Cr >20:1, elevación aguda de creatinina, hiperosmolaridad sérica o hipopotasemia por pérdidas.",
+      "expected_findings": "Relación BUN/Cr >20:1, elevación aguda de creatinina, hiperosmolaridad sérica o hipopotasemia por pérdidas.",
+      "procedural_harm_clu": 0.1
+    },
+    {
+      "id": "advd_urine_osmolarity_fena_specific_gravity",
+      "name": "Índices urinarios de concentración (densidad urinaria >1.020, osmolaridad >450 mOsm/kg o FENa <1%)",
+      "modality": "laboratory",
+      "role": "confirmatory",
+      "is_gold_standard": false,
+      "invasiveness": "non_invasive",
+      "turnaround_hours": 1.0,
+      "sensitivity": {
+        "low": 0.72,
+        "high": 0.85
+      },
+      "specificity": {
+        "low": 0.75,
+        "high": 0.88
+      },
+      "lr_pos": {
+        "low": 2.88,
+        "high": 7.08
+      },
+      "lr_neg": {
+        "low": 0.17,
+        "high": 0.37
+      },
+      "independence_group": "advd_urine_conc",
+      "axis_correlation_tier": "same_organ_system",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "KDIGO_AKI_2012",
+      "guideline_refs": [
+        "KDIGO_AKI_2012"
+      ],
+      "result_mode": "binary",
+      "positive_definition": "Orina altamente concentrada (densidad >1.020, Na urinario <20 mEq/L o FENa <1%).",
+      "negative_definition": "Orina diluida o isotónica sin respuesta renal de conservación de agua/sodio.",
+      "feeds_pascal_rx_labs": [],
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "category": "laboratory",
+      "hypothesis_purpose": "Orina altamente concentrada (densidad >1.020, Na urinario <20 mEq/L o FENa <1%).",
+      "expected_findings": "Orina altamente concentrada (densidad >1.020, Na urinario <20 mEq/L o FENa <1%).",
+      "procedural_harm_clu": 0.05
+    },
+    {
+      "id": "advd_venous_blood_gas_lactate",
+      "name": "Gasometría venosa y lactato sérico (valoración de acidosis metabólica e hipoperfusión)",
+      "modality": "laboratory",
+      "role": "severity_assessment",
+      "is_gold_standard": false,
+      "invasiveness": "minimally_invasive",
+      "turnaround_hours": 0.25,
+      "sensitivity": {
+        "low": 0.58,
+        "high": 0.75
+      },
+      "specificity": {
+        "low": 0.7,
+        "high": 0.84
+      },
+      "lr_pos": {
+        "low": 1.93,
+        "high": 4.69
+      },
+      "lr_neg": {
+        "low": 0.3,
+        "high": 0.6
+      },
+      "independence_group": "advd_perfusion_acidbase",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "KDIGO_AKI_2012",
+      "guideline_refs": [
+        "KDIGO_AKI_2012"
+      ],
+      "result_mode": "binary",
+      "positive_definition": "Lactato >2.0 mmol/L o acidosis metabólica hiperclorémica (bicarbonato <20 mEq/L).",
+      "negative_definition": "Equilibrio ácido-base y lactato normales.",
+      "feeds_pascal_rx_labs": [],
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "category": "laboratory",
+      "hypothesis_purpose": "Lactato >2.0 mmol/L o acidosis metabólica hiperclorémica (bicarbonato <20 mEq/L).",
+      "expected_findings": "Lactato >2.0 mmol/L o acidosis metabólica hiperclorémica (bicarbonato <20 mEq/L).",
+      "procedural_harm_clu": 0.1
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "advd_severity_scale",
+      "name": "Estratificación Clínica de Depleción de Volumen en el Adulto",
+      "source_guideline_ref": "ACG_ACUTE_DIARRHEA_2016",
+      "criteria_type": "categorical_rules",
+      "summary": "Clasifica la deshidratación en leve-moderada (candidata a SRO si tolera vía oral) vs grave/hipoperfusión (requiere cristaloides IV inmediatos).",
+      "items": [
+        {
+          "id": "advd_crit_losses_mucosa",
+          "label": "Pérdidas agudas documentadas + mucosas secas / sed intensa / pliegue positivo",
+          "group": "volume_deficit",
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "advd_dry_mucosa_skin_turgor_sunken_eyes",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "advd_dry_mucosa_skin_turgor_sunken_eyes",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "advd_crit_hemodynamic_or_oliguria",
+          "label": "Ortostatismo positivo, taquicardia, oliguria o azoemia prerrenal",
+          "group": "hemodynamic",
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "advd_orthostatic_hypotension_tachycardia",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "advd_orthostatic_hypotension_tachycardia",
+              "state": "absent"
+            }
+          }
+        },
+        {
+          "id": "advd_crit_shock_rf",
+          "label": "Choque hipovolémico (PAS <90 mmHg, relleno capilar >3 s, letargo/confusión o intolerancia oral)",
+          "group": "shock",
+          "prefill_rule": {
+            "true_when": {
+              "op": "finding",
+              "id": "advd_hypovolemic_shock_altered_mental_lactate_rf",
+              "state": "present"
+            },
+            "false_when": {
+              "op": "finding",
+              "id": "advd_hypovolemic_shock_altered_mental_lactate_rf",
+              "state": "absent"
+            }
+          }
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "Deshidratación Grave / Hipoperfusión (Cristaloides IV inmediatos)",
+          "required_item_ids": [
+            "advd_crit_shock_rf"
+          ],
+          "excluded_item_ids": [],
+          "label": "Deshidratación Grave / Hipoperfusión (Cristaloides IV inmediatos)",
+          "clinical_action": "Iniciar bolos de cristaloides balanceados IV (500–1,000 mL), monitorizar diuresis/electrolitos y tratar causa primaria."
+        },
+        {
+          "classification": "Depleción de Volumen Moderada (SRO supervisada o hidratación IV corta)",
+          "required_item_ids": [
+            "advd_crit_losses_mucosa",
+            "advd_crit_hemodynamic_or_oliguria"
+          ],
+          "excluded_item_ids": [
+            "advd_crit_shock_rf"
+          ],
+          "label": "Depleción de Volumen Moderada (SRO supervisada o hidratación IV corta)",
+          "clinical_action": "Solicitar creatinina e ionograma, reponer volumen con SRO o cristaloide IV si intolerancia oral y suspender nefrotóxicos."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Progresa desde hipovolemia leve a IRA prerrenal, necrosis tubular aguda, trastornos electrolíticos graves y choque hipovolémico.",
+    "expected_course_treated": "La reposición hidroelectrolítica dirigida revierte el ortostatismo, la oliguria y la azoemia prerrenal habitualmente en 12–48 horas.",
+    "response_milestones": [
+      {
+        "timeframe": "4–6 horas (estabilización hemodinámica y diuresis)",
+        "expected_markers": "Resolución de taquicardia/ortostatismo, relleno capilar <2 s y diuresis >=0.5 mL/kg/h.",
+        "action_if_no_response": "Reevaluar pérdidas ocultas, sepsis o insuficiencia suprarrenal; medir lactato y creatinina seriada."
+      },
+      {
+        "timeframe": "24–48 horas (recuperación renal y electrolítica)",
+        "expected_markers": "Descenso de creatinina hacia basal, normalización de K+/Na+ y tolerancia oral completa.",
+        "action_if_no_response": "Investigar necrosis tubular aguda intrínseca o persistencia de la causa primaria (infecciosa, oncológica o endocrina)."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Depleción de volumen leve (<5% peso): sed, mucosas secas, signos vitales conservados",
+      "Depleción moderada (5–10%): ortostatismo, taquicardia, oliguria y elevación BUN/Cr",
+      "Depleción grave (>10% / choque hipovolémico): PAS <90 mmHg, relleno capilar >3 s, letargo o lactato elevado"
+    ],
+    "complications": [
+      "Lesión renal aguda prerrenal / necrosis tubular aguda",
+      "Hipopotasemia o hipernatremia",
+      "Síncope, caídas y trombosis venosa por hemoconcentración"
+    ],
+    "prognosis": "Excelente cuando se repone volumen y electrolitos precozmente y se corrige la etiología desencadenante.",
+    "escalation_or_hospitalization_criteria": [
+      "Hipotensión (PAS <90 mmHg), ortostatismo severo o relleno capilar >3 s",
+      "Intolerancia oral por vómitos o alteración del sensorio",
+      "IRA KDIGO >=Estadio 2, hipopotasemia <3.0 mEq/L o disnatremia sintomática"
+    ],
+    "follow_up_and_monitoring": "Reevaluar signos vitales ortostáticos, diuresis (>=0.5 mL/kg/h), creatinina y K+/Na+ a las 6–24 horas según severidad."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "advd_oral_or_iv_rehydration",
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "advd_1L_ors_mild_mod",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "ACG_ACUTE_DIARRHEA_2016",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level A",
+              "section_or_note": "Las SRO de baja osmolaridad son de elección en deshidratación leve a moderada en adultos con tolerancia oral."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Sales de Rehidratación Oral (SRO hipoosmolar OMS 245 mOsm/L)",
+              "inn_en": "oral_rehydration_salts",
+              "drug_class": "Solución hidroelectrolítica de rehidratación oral",
+              "rxcui": "218895",
+              "atc": [
+                "A07CA"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1,000 mL VO fraccionados en las primeras 2–4 horas",
+                "maintenance_dose": "200–250 mL VO tras cada deposición líquida o vómito (2–3 L/día)",
+                "route": "oral",
+                "frequency_label": "Tomas frecuentes fraccionadas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 3,
+                  "label": "Hasta resolución de pérdidas y normalización de diuresis"
+                },
+                "adjustments": {
+                  "renal": "Monitorizar K+ si ERC estadio 4–5.",
+                  "hepatic": "Seguro; vigilar sobrecarga si ascitis descompensada.",
+                  "elderly_frail": "Ofrecer sorbos frecuentes supervisados; escalar a vía IV si intolerancia.",
+                  "pregnancy_lactation": "Totalmente seguro."
+                },
+                "tdm_target": "Diuresis clara abundante y ausencia de sed/ortostatismo",
+                "monitoring_parameters": [
+                  "Tolerancia oral",
+                  "Frecuencia de micción",
+                  "Ortostatismo"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 2,
+                  "loading_dose_given": true,
+                  "indication": "adult_oral_rehydration",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.04
+                },
+                "interaction_watch_notes": "Sin interacciones medicamentosas directas; revisar suspensión temporal de AINEs/diuréticos/IECA/iSGLT2."
+              }
+            }
+          ],
+          "line_rank": 1,
+          "line_kind": "1L_preferred",
+          "line_label": "1.ª Línea (Leve-Moderada con tolerancia oral): Sales de Rehidratación Oral (SRO hipoosmolar OMS)",
+          "selection_criteria": "1.ª Línea (Leve-Moderada con tolerancia oral): Sales de Rehidratación Oral (SRO hipoosmolar OMS)",
+          "non_pharmacological_measures": [
+            "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+            "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+          ]
+        },
+        {
+          "line_id": "advd_2L_iv_balanced_crystalloids",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "KDIGO_AKI_2012",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level B",
+              "section_or_note": "Preferir cristaloides isotónicos balanceados frente a coloides para expansión de volumen intravascular."
+            },
+            {
+              "guideline_id": "KDIGO_DYSKALEMIA_2020",
+              "recommendation_class": "Class I",
+              "evidence_level": "Level B",
+              "section_or_note": "Reponer potasio según nivel sérico y diuresis conservada para prevenir arritmias."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Ringer Lactato / Cristaloide Balanceado IV",
+              "inn_en": "lactated_ringers",
+              "drug_class": "Cristaloide isotónico balanceado",
+              "rxcui": "313002",
+              "atc": [
+                "B05BB01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "500–1,000 mL IV en 30–60 min (repetir si hipoperfusión persistente)",
+                "maintenance_dose": "100–150 mL/h ajustado a respuesta clínica, diuresis y Na+/K+",
+                "route": "iv",
+                "frequency_label": "Bolos + infusión continua ajustada",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 1,
+                  "max_days": 2,
+                  "label": "12–48 h hasta euvolemia y tolerancia oral"
+                },
+                "adjustments": {
+                  "renal": "Reevaluar congestión en ERC o insuficiencia cardíaca tras cada bolo de 250–500 mL.",
+                  "hepatic": "Preferible a grandes volúmenes de SF 0.9% para evitar acidosis hiperclorémica.",
+                  "elderly_frail": "Bolos cautelosos de 250–500 mL con control pulmonar.",
+                  "pregnancy_lactation": "Seguro."
+                },
+                "tdm_target": "PAM >=65 mmHg, diuresis >=0.5 mL/kg/h y descenso de creatinina",
+                "monitoring_parameters": [
+                  "Presión arterial y FC",
+                  "Diuresis horaria",
+                  "Ionograma y creatinina",
+                  "Auscultación pulmonar"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 2000.0,
+                  "route": "iv",
+                  "infusion_mode": "continuous",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 2,
+                  "loading_dose_given": true,
+                  "indication": "adult_iv_volume_resuscitation",
+                  "indication_criticality": 92,
+                  "relapse_daily_hazard": 0.05
+                },
+                "interaction_watch_notes": "Evitar nefrotóxicos concomitantes durante la fase de hipovolemia."
+              }
+            }
+          ],
+          "line_rank": 2,
+          "line_kind": "2L_alternative",
+          "line_label": "2.ª Línea (Moderada sin tolerancia oral o Grave/Choque): Cristaloides Balanceados IV + Reposición de K+",
+          "selection_criteria": "2.ª Línea (Moderada sin tolerancia oral o Grave/Choque): Cristaloides Balanceados IV + Reposición de K+",
+          "non_pharmacological_measures": [
+            "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+            "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+          ]
+        }
+      ],
+      "scenario_label": "Reposición hidroelectrolítica según severidad y tolerancia oral",
+      "care_settings": [
+        "emergency",
+        "ward",
+        "outpatient"
+      ],
+      "patient_population": "Adultos (>=18 años)",
+      "default_horizon_days": 5
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_ADVD_NSAID_PRERENAL_AKI",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID"
+      ],
+      "message": "AINEs en deshidratación/depleción de volumen: EVITAR por inhibición de prostaglandinas vasodilatadoras renales y alto riesgo de lesión renal aguda prerrenal.",
+      "guideline_ref": "KDIGO_AKI_2012"
+    },
+    {
+      "id": "DXGR_ADVD_LOOP_DIURETIC_WORSEN_HYPOVOLEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC"
+      ],
+      "message": "Diuréticos de asa (furosemida) en depleción de volumen activa: suspender transitoriamente hasta restaurar euvolemia y función renal.",
+      "guideline_ref": "KDIGO_AKI_2012"
+    },
+    {
+      "id": "DXGR_ADVD_RAAS_SGLT2_SICK_DAY_HOLD",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "C09AA",
+        "C09CA",
+        "A10BK"
+      ],
+      "trigger_rx_tags": [
+        "ACE_INHIBITOR"
+      ],
+      "message": "Regla de días de enfermedad ('sick-day rule'): considerar pausa transitoria de IECA/ARA-II/iSGLT2 durante deshidratación aguda o diarrea persistente hasta recuperar ingesta oral y función renal (prevención de IRA y cetoacidosis euglucémica).",
+      "guideline_ref": "KDIGO_AKI_2012"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "ACG_ACUTE_DIARRHEA_2016"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "KDIGO_AKI_2012"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "KDIGO_DYSKALEMIA_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "27068718",
+      "note": "Riddle et al. Am J Gastroenterol 2016: ACG Clinical Guideline on Acute Diarrheal Infections in Adults"
+    },
+    {
+      "type": "ICD11",
+      "id": "5C70.0"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "400524f81eca672a",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-18",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_internal_medicine",
+        "status": "verified",
+        "date": "2026-12-18"
+      }
+    ]
+  }
+}

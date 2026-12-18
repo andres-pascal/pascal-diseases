@@ -15,4 +15,6 @@ export * from "./concomitant_bridge.ts";
 export * from "./cube.ts";
 export * from "./narrative.ts";
 export * from "./semiology_dictionary.ts";
+export * from "./semiology_pulls.ts";
+export * from "./external_rx_lexicon.ts";
 export * from "./shards.ts";

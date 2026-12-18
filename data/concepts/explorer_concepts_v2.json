@@ -1,6 +1,6 @@
 {
-  "concepts_version": "2.5.0-intellisense-coarse-v3",
-  "last_updated": "2026-12-16",
+  "concepts_version": "3.5.0-v10.3-dehydration-oncology-hygiene",
+  "last_updated": "2026-12-18",
   "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
   "chief_complaints": [
     {
@@ -760,7 +760,13 @@
       "disease_targets": {
         "community_acquired_pneumonia": "acute_confusion"
       },
-      "target_propagation": {}
+      "target_propagation": {},
+      "narrative_phrases_es": [
+        "somnolencia",
+        "letargo",
+        "somnolencia o letargo",
+        "alteracion del estado mental"
+      ]
     },
     {
       "concept_id": "concept_fever_refractory",
@@ -1720,7 +1726,9 @@
         "signo de blumberg",
         "blumberg positivo",
         "irritacion peritoneal",
-        "dolor a la descompresion"
+        "dolor a la descompresion",
+        "defensa peritoneal",
+        "rebote peritoneal"
       ]
     },
     {
@@ -1794,8 +1802,166 @@
         "diarrea aguda",
         "diarrea",
         "deposiciones liquidas",
-        "diarrea acuosa"
-      ]
+        "diarrea acuosa",
+        "cuadro diarreico",
+        "cuadro diarreico agudo",
+        "evacuaciones liquidas"
+      ],
+      "is_red_flag": false,
+      "coarse_evidence_targets": {
+        "clostridioides_difficile_infection": {
+          "lr_pos": {
+            "low": 1.35,
+            "high": 1.9
+          },
+          "lr_neg": {
+            "low": 0.25,
+            "high": 0.5
+          },
+          "axis": "cdi_diarr",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "cdi_watery_diarrhea_ge_3_day_post_antibiotics"
+          ]
+        },
+        "cholera_severe_dehydration": {
+          "lr_pos": {
+            "low": 1.3,
+            "high": 1.85
+          },
+          "axis": "cholera_secretory_purge",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "cholera_profuse_rice_water_diarrhea"
+          ]
+        },
+        "fluoropyrimidine_dpd_toxicity": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "fp_gi_mucositis",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "fp_severe_diarrhea_mucositis_grade3_4"
+          ]
+        },
+        "immune_checkpoint_inhibitor_toxicity": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "irae_gi_colitis",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "irae_severe_colitis_diarrhea_ge_7_or_blood"
+          ]
+        },
+        "cmv_retinitis_colitis": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "cmv_gi_colitis",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "cmv_bloody_diarrhea_abdominal_pain_colitis"
+          ]
+        },
+        "severe_hypokalemia": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.6
+          },
+          "axis": "hk_trig",
+          "r_g": 0.5,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "hypok_diuretic_loop_thiazide_vomiting_diarrhea_or_insulin_trigger"
+          ]
+        },
+        "ischemic_colitis": {
+          "lr_pos": {
+            "low": 1.15,
+            "high": 1.55
+          },
+          "axis": "ic_classic_bleed_pain",
+          "r_g": 0.5,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "ic_sudden_left_cramping_pain_followed_by_hematochezia"
+          ]
+        },
+        "ulcerative_colitis": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "uc_diar",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "uc_chronic_bloody_diarrhea_urgency_and_tenesmus"
+          ]
+        },
+        "toxic_megacolon": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "tm_col",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "tmeg_bloody_diarrhea_ibd_or_cdiff_with_abdominal_distension"
+          ]
+        },
+        "necrotizing_enterocolitis_adult_neutropenic": {
+          "lr_pos": {
+            "low": 1.3,
+            "high": 1.85
+          },
+          "axis": "typh_gi_mucosa",
+          "r_g": 0.6,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "typhlitis_watery_or_bloody_diarrhea_vomiting"
+          ]
+        },
+        "antineoplastic_induced_diarrhea": {
+          "lr_pos": {
+            "low": 1.35,
+            "high": 1.95
+          },
+          "lr_neg": {
+            "low": 0.25,
+            "high": 0.5
+          },
+          "axis": "aid_stool_burden",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "aid_acute_nonbloody_watery_diarrhea_ctcae"
+          ]
+        },
+        "adult_dehydration_volume_depletion": {
+          "lr_pos": {
+            "low": 1.3,
+            "high": 1.8
+          },
+          "axis": "advd_fluid_loss",
+          "r_g": 0.55,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake"
+          ]
+        }
+      }
     },
     {
       "concept_id": "concept_syncope_presyncope",
@@ -1980,10 +2146,25 @@
       "is_red_flag": true,
       "hpo_id": "HP:0000109",
       "snomed_ct": "83128009",
-      "disease_targets": {},
+      "disease_targets": {
+        "acute_kidney_injury": "oliguria_or_anuria_lt_0_5_ml_kg_h",
+        "pediatric_dehydration_ors": "dehyd_oliguria_dry_diapers",
+        "adult_dehydration_volume_depletion": "advd_oliguria_concentrated_urine"
+      },
       "narrative_phrases_es": [
+        "oliguria",
+        "anuria",
         "oligoanuria",
-        "disminucion de la diuresis"
+        "disminucion de la diuresis",
+        "diuresis disminuida",
+        "orina poco",
+        "poca orina"
+      ],
+      "matches_native_finding_ids": [
+        "oliguria_or_anuria_lt_0_5_ml_kg_h"
+      ],
+      "replaces_native_keys": [
+        "acute_kidney_injury:oliguria_or_anuria_lt_0_5_ml_kg_h"
       ]
     },
     {
@@ -2217,6 +2398,448 @@
       "domain": "critico_metabolico",
       "loinc_code": "24326-1",
       "disease_targets": {}
+    },
+    {
+      "concept_id": "concept_diarrhea_chronic",
+      "label_es": "Diarrea crónica (>4 semanas) o persistente",
+      "kind": "finding",
+      "granularity": "coarse_symptom",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "interview",
+      "domain": "gastrointestinal",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002028",
+      "snomed_ct": "236071009",
+      "disease_targets": {},
+      "narrative_phrases_es": [
+        "diarrea cronica",
+        "diarrea persistente",
+        "esteatorrea",
+        "diarrea de varias semanas",
+        "diarrea de meses"
+      ]
+    },
+    {
+      "concept_id": "concept_dehydration_signs",
+      "label_es": "Signos clínicos de deshidratación / depleción de volumen",
+      "kind": "finding",
+      "granularity": "coarse_symptom",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "inspection",
+      "domain": "constitucional",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001944",
+      "snomed_ct": "34095006",
+      "disease_targets": {},
+      "coarse_evidence_targets": {
+        "acute_kidney_injury": {
+          "lr_pos": {
+            "low": 1.35,
+            "high": 1.95
+          },
+          "lr_neg": {
+            "low": 0.6,
+            "high": 0.85
+          },
+          "axis": "aki_trigger_exposure",
+          "r_g": 0.55,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "nephrotoxin_dehydration_or_obstruction_exposure"
+          ]
+        },
+        "acute_infectious_gastroenteritis": {
+          "lr_pos": {
+            "low": 1.35,
+            "high": 1.9
+          },
+          "axis": "age_volume_depletion",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "age_severe_dehydration_hypotension"
+          ]
+        },
+        "acute_diarrhea_travelers": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "volume_depletion",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "td_severe_dehydration_orthostasis_oliguria"
+          ]
+        },
+        "cholera_severe_dehydration": {
+          "lr_pos": {
+            "low": 1.35,
+            "high": 1.95
+          },
+          "axis": "cholera_volume_depletion",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "cholera_severe_dehydration_lethargy"
+          ]
+        },
+        "pediatric_dehydration_ors": {
+          "lr_pos": {
+            "low": 1.45,
+            "high": 2.1
+          },
+          "axis": "dehyd_mucosa",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "dehyd_sunken_eyes_dry_mucosa_no_tears",
+            "dehyd_prolonged_capillary_refill_skin_turgor"
+          ]
+        },
+        "pediatric_acute_gastroenteritis_rotavirus": {
+          "lr_pos": {
+            "low": 1.3,
+            "high": 1.85
+          },
+          "axis": "ped_age_hydration",
+          "r_g": 0.55,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "ped_age_mild_moderate_dehydration_signs"
+          ]
+        },
+        "diabetic_ketoacidosis": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "osmotic_diuresis",
+          "r_g": 0.55,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "polyuria_polydipsia_dehydration"
+          ]
+        },
+        "diabetic_gastroparesis_keto_euglycemic": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "edka_hemodynamics",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "edka_tachycardia_dehydration",
+            "edka_hypotension_hypovolemia"
+          ]
+        },
+        "hyperosmolar_hyperglycemic_state": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "hhs_volume_deficit",
+          "r_g": 0.55,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "hhs_profound_dehydration_polyuria_polydipsia"
+          ]
+        },
+        "hypercalcemia_of_malignancy": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "hcm_renal_volume",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "hcm_polyuria_polydipsia_severe_dehydration"
+          ]
+        },
+        "hypercalcemic_crisis": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "hca_ren",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "hca_severe_polyuria_polydipsia_dehydration_and_aki"
+          ]
+        },
+        "hypernatremia_diabetes_insipidus": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "hn_vol",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "hnat_dry_mucous_membranes_lithium_or_hypercalcemia_n_di"
+          ]
+        },
+        "alcohol_ketoacidosis": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.6
+          },
+          "axis": "aka_hemodynamics",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "aka_tachycardia_volume_depletion",
+            "aka_hypotension_severe_dehydration"
+          ]
+        },
+        "adrenal_crisis": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "adrenal_hemodynamic",
+          "r_g": 0.5,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "adrenal_crisis_refractory_shock_vasopressors"
+          ]
+        },
+        "checkpoint_colitis": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "diarrhea_burden",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "icicol_grade3_4_severe_dehydration_hematochezia"
+          ]
+        },
+        "chemotherapy_induced_nausea_vomiting": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "volume_electrolyte_depletion",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "cinv_intractable_vomiting_dehydration_aki_hypokalemia"
+          ]
+        },
+        "shigellosis_bacillary_dysentery": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "volume_sepsis_instability",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "shig_dehydration_oliguria_or_hypotension_red_flag"
+          ]
+        },
+        "severe_hypokalemia": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "hk_trig",
+          "r_g": 0.5,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "hypok_diuretic_loop_thiazide_vomiting_diarrhea_or_insulin_trigger"
+          ]
+        },
+        "necrotizing_enterocolitis_adult_neutropenic": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "typh_perforation_shock",
+          "r_g": 0.5,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "typhlitis_peritonism_or_septic_hypotension"
+          ]
+        },
+        "severe_metabolic_alkalosis": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "malk_volume_status",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "malk_volume_depletion_orthostasis_contraction"
+          ]
+        },
+        "hypochloremic_metabolic_alkalosis_vomiting": {
+          "lr_pos": {
+            "low": 1.25,
+            "high": 1.75
+          },
+          "axis": "hma_ecf_contraction",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "hma_volume_depletion_orthostasis_dry_mucosa"
+          ]
+        },
+        "cerebral_salt_wasting": {
+          "lr_pos": {
+            "low": 1.2,
+            "high": 1.65
+          },
+          "axis": "csw_volume_depletion",
+          "r_g": 0.55,
+          "evidence_grade": "C",
+          "subsumed_by_native_findings": [
+            "csw_extracellular_hypovolemia_orthostasis_tachycardia"
+          ]
+        },
+        "antineoplastic_induced_diarrhea": {
+          "lr_pos": {
+            "low": 1.3,
+            "high": 1.85
+          },
+          "axis": "aid_volume_status",
+          "r_g": 0.55,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "aid_dehydration_orthostasis_volume_depletion"
+          ]
+        },
+        "adult_dehydration_volume_depletion": {
+          "lr_pos": {
+            "low": 1.45,
+            "high": 2.15
+          },
+          "lr_neg": {
+            "low": 0.45,
+            "high": 0.72
+          },
+          "axis": "advd_mucocutaneous",
+          "r_g": 0.6,
+          "evidence_grade": "B",
+          "subsumed_by_native_findings": [
+            "advd_dry_mucosa_skin_turgor_sunken_eyes",
+            "advd_orthostatic_hypotension_tachycardia"
+          ]
+        }
+      },
+      "narrative_phrases_es": [
+        "signos de deshidratacion",
+        "deshidratacion",
+        "deshidratacion leve",
+        "deshidratacion moderada",
+        "deshidratacion severa",
+        "deshidratacion grave",
+        "deplecion de volumen",
+        "hipovolemia clinica"
+      ]
+    },
+    {
+      "concept_id": "concept_dry_mucous_membranes",
+      "label_es": "Mucosas orales secas / lengua seca",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "inspection",
+      "domain": "constitucional",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000217",
+      "snomed_ct": "87715008",
+      "disease_targets": {
+        "hypernatremia_diabetes_insipidus": "hnat_dry_mucous_membranes_lithium_or_hypercalcemia_n_di",
+        "hypochloremic_metabolic_alkalosis_vomiting": "hma_volume_depletion_orthostasis_dry_mucosa",
+        "pediatric_dehydration_ors": "dehyd_sunken_eyes_dry_mucosa_no_tears",
+        "adult_dehydration_volume_depletion": "advd_dry_mucosa_skin_turgor_sunken_eyes"
+      },
+      "narrative_phrases_es": [
+        "mucosas secas",
+        "mucosa oral seca",
+        "mucosas orales secas",
+        "lengua seca",
+        "boca seca",
+        "xerostomia"
+      ]
+    },
+    {
+      "concept_id": "concept_decreased_skin_turgor",
+      "label_es": "Signo del pliegue cutáneo positivo / turgencia disminuida",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "palpation",
+      "domain": "constitucional",
+      "is_red_flag": false,
+      "hpo_id": "HP:0000973",
+      "snomed_ct": "425244000",
+      "disease_targets": {
+        "pediatric_dehydration_ors": "dehyd_prolonged_capillary_refill_skin_turgor"
+      },
+      "narrative_phrases_es": [
+        "signo del pliegue",
+        "pliegue cutaneo positivo",
+        "pliegue cutaneo lento",
+        "turgencia cutanea disminuida",
+        "ojos hundidos",
+        "enoftalmos por deshidratacion"
+      ]
+    },
+    {
+      "concept_id": "concept_orthostatic_hypotension",
+      "label_es": "Hipotensión ortostática / ortostatismo positivo",
+      "kind": "finding",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "cardiovascular",
+      "exam_technique": "vital_measurement",
+      "domain": "cardiovascular",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001278",
+      "snomed_ct": "28651003",
+      "disease_targets": {
+        "vasovagal_and_orthostatic_syncope": "sync_orthostatic_bp_drop_ge_20_systolic_standing_3min",
+        "geriatric_falls_frailty": "falls_orthostatic_hypotension_drop_sbp_20_or_dbp_10",
+        "acute_diarrhea_travelers": "td_severe_dehydration_orthostasis_oliguria",
+        "cerebral_salt_wasting": "csw_extracellular_hypovolemia_orthostasis_tachycardia",
+        "severe_metabolic_alkalosis": "malk_volume_depletion_orthostasis_contraction",
+        "adult_dehydration_volume_depletion": "advd_orthostatic_hypotension_tachycardia"
+      },
+      "narrative_phrases_es": [
+        "hipotension ortostatica",
+        "ortostatismo",
+        "ortostatismo positivo",
+        "caida postural de presion",
+        "mareo al ponerse de pie"
+      ]
+    },
+    {
+      "concept_id": "concept_intense_thirst",
+      "label_es": "Sed intensa / sed insaciable",
+      "kind": "finding",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "abcde_general",
+      "exam_technique": "interview",
+      "domain": "constitucional",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001959",
+      "snomed_ct": "25064002",
+      "disease_targets": {},
+      "narrative_phrases_es": [
+        "sed intensa",
+        "mucha sed",
+        "sed excesiva",
+        "sed insaciable"
+      ]
     }
   ],
   "concept_aliases": {
@@ -2244,7 +2867,8 @@
     "unilateral_leg_swelling_dvt_signs": "concept_unilateral_leg_swelling",
     "dysuria_frequency_urgency": "concept_dysuria_luts",
     "cys_acute_dysuria_frequency_urgency_suprapubic": "concept_dysuria_luts",
-    "flank_pain_or_cva_tenderness": "concept_dysuria_flank_pain"
+    "flank_pain_or_cva_tenderness": "concept_dysuria_flank_pain",
+    "oliguria_or_anuria_lt_0_5_ml_kg_h": "concept_oliguria_anuria"
   },
   "concept_relations": {
     "implies": [
@@ -2270,6 +2894,30 @@
         "to": "concept_bilateral_peripheral_edema",
         "propagation": "modus_ponens_only",
         "rationale": "Edema con fóvea + aumento de peso implica edema bilateral periférico (subsumido sin doble conteo)."
+      },
+      {
+        "from": "concept_dry_mucous_membranes",
+        "to": "concept_dehydration_signs",
+        "propagation": "modus_ponens_only",
+        "rationale": "Mucosas orales secas aportan evidencia positiva de deshidratación/depleción de volumen sin multiplicar negativos."
+      },
+      {
+        "from": "concept_decreased_skin_turgor",
+        "to": "concept_dehydration_signs",
+        "propagation": "modus_ponens_only",
+        "rationale": "Signo del pliegue positivo / turgencia disminuida implica depleción de volumen (Modus Ponens solamente)."
+      },
+      {
+        "from": "concept_orthostatic_hypotension",
+        "to": "concept_dehydration_signs",
+        "propagation": "modus_ponens_only",
+        "rationale": "Ortostatismo positivo apoya depleción de volumen intravascular sin activar shock hipovolémico global (concept_hypotension)."
+      },
+      {
+        "from": "concept_intense_thirst",
+        "to": "concept_dehydration_signs",
+        "propagation": "modus_ponens_only",
+        "rationale": "Sed intensa subjetiva apoya deshidratación clínica sin activar automáticamente poliuria/CAD."
       }
     ],
     "mutually_exclusive": [
@@ -2587,11 +3235,9 @@
       "meningococo"
     ],
     "polyuria_polydipsia_dehydration": [
-      "mucha sed",
       "orina mucho",
       "poliuria",
-      "polidipsia",
-      "deshidratacion"
+      "polidipsia"
     ],
     "ddimer_age_adjusted": [
       "dimero d",

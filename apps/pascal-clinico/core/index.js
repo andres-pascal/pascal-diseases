@@ -10,6 +10,8 @@ export * from "./concomitant_bridge.js";
 export * from "./cube.js";
 export * from "./narrative.js";
 export * from "./semiology_dictionary.js";
+export * from "./semiology_pulls.js";
+export * from "./external_rx_lexicon.js";
 export * from "./shards.js";
 
 

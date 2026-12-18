@@ -1,6 +1,6 @@
 {
   "vignettes_version": "5.0.0-ola4-complete",
-  "last_updated": "2026-12-15",
+  "last_updated": "2026-12-18",
   "description_es": "Viñetas clínicas canónicas declarativas por enfermedad (30 viñetas — 3 por ficha L4: confirmación típica, trampa/override y puente Concomitant Pascal). Auto-ejecutadas en Python y TypeScript para paridad <1e-9 y SHA-256.",
   "vignettes": [
     {
@@ -61993,6 +61993,100 @@
         "DXGR_ARS_ANTICOAGULANT_SEVERE_THROMBOCYTOPENIA",
         "DXGR_ARS_QT_STACK_ONDANSETRON_GI_LOSS"
       ]
+    },
+    {
+      "vignette_id": "aid_v1_cdk46_confirmed_noninfectious",
+      "disease_id": "antineoplastic_induced_diarrhea",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aid_active_antineoplastic_exposure_cdk46_chemo_tki": "present",
+        "aid_acute_nonbloody_watery_diarrhea_ctcae": "present",
+        "aid_dehydration_orthostasis_volume_depletion": "present"
+      },
+      "test_results": {
+        "aid_cdiff_infectious_exclusion_panel": "positive",
+        "aid_bmp_creatinine_electrolytes_aki": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT",
+      "patient_modifiers": {
+        "active_cancer": true,
+        "metastatic_cancer": true,
+        "antineoplastic_therapy": "cdk4_6_inhibitor"
+      }
+    },
+    {
+      "vignette_id": "aid_v2_cdk46_initial_workup",
+      "disease_id": "antineoplastic_induced_diarrhea",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "aid_acute_nonbloody_watery_diarrhea_ctcae": "present",
+        "aid_dehydration_orthostasis_volume_depletion": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE",
+      "patient_modifiers": {
+        "active_cancer": true,
+        "antineoplastic_therapy": "cdk4_6_inhibitor"
+      }
+    },
+    {
+      "vignette_id": "aid_v3_no_exposure_infectious_excluded",
+      "disease_id": "antineoplastic_induced_diarrhea",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "aid_active_antineoplastic_exposure_cdk46_chemo_tki": "absent",
+        "aid_acute_nonbloody_watery_diarrhea_ctcae": "absent"
+      },
+      "test_results": {
+        "aid_cdiff_infectious_exclusion_panel": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
+    },
+    {
+      "vignette_id": "advd_v1_confirmed_prerenal_orthostatic",
+      "disease_id": "adult_dehydration_volume_depletion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake": "present",
+        "advd_dry_mucosa_skin_turgor_sunken_eyes": "present",
+        "advd_orthostatic_hypotension_tachycardia": "present"
+      },
+      "test_results": {
+        "advd_bmp_bun_creatinine_electrolytes": "positive",
+        "advd_urine_osmolarity_fena_specific_gravity": "positive"
+      },
+      "expected_decision": "RULED_IN_TREAT"
+    },
+    {
+      "vignette_id": "advd_v2_initial_bedside_suspected",
+      "disease_id": "adult_dehydration_volume_depletion",
+      "kind": "hypothesis",
+      "setting": "emergency",
+      "finding_results": {
+        "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake": "present",
+        "advd_dry_mucosa_skin_turgor_sunken_eyes": "present"
+      },
+      "test_results": {},
+      "expected_decision": "TEST_TO_VALIDATE"
+    },
+    {
+      "vignette_id": "advd_v3_euvolemic_ruled_out",
+      "disease_id": "adult_dehydration_volume_depletion",
+      "kind": "hypothesis",
+      "setting": "outpatient",
+      "finding_results": {
+        "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake": "absent",
+        "advd_dry_mucosa_skin_turgor_sunken_eyes": "absent",
+        "advd_orthostatic_hypotension_tachycardia": "absent"
+      },
+      "test_results": {
+        "advd_bmp_bun_creatinine_electrolytes": "negative"
+      },
+      "expected_decision": "RULED_OUT_EXCLUDE"
     }
   ]
 }

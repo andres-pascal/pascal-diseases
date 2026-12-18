@@ -1,5 +1,5 @@
 {
-  "cube_version": "10.2.0-semiology-cloud-precision",
+  "cube_version": "10.3.0-copilot-3layer-oncology-pulls",
   "schema_version": "2.0.0",
   "pascal_rx_contract_version": "2.1.0",
   "last_reviewed_at": "2026-12-15",
@@ -73422,7 +73422,7 @@
     },
     "atc_class_matrix": {
       "matrix_version": "2.4.0-prescale-v62",
-      "last_updated": "2026-12-16",
+      "last_updated": "2026-12-18",
       "description_es": "Matriz Tier-2 v1.2 de seguridad farmacológica por clase ATC-7/RxClass para medicamentos esenciales OMS con monografía PK pendiente o medicación basal fuera del catálogo PASCAL-Rx v2.1. Jamás fabrica parámetros PK cuantitativos (AUCR/fm_h).",
       "atc_tag_rules": [
         {
@@ -75453,6 +75453,105 @@
           ],
           "safety_scope": "pd_class_verified",
           "provenance_ref": "WHO_EML_2023"
+        },
+        {
+          "rule_id": "ATC_CDK46_INHIBITORS_PALBO_ABEMA",
+          "atc_prefix": "L01EF",
+          "exclude_atc_codes": [
+            "L01EF02"
+          ],
+          "inferred_tags": [
+            "CDK4_6_INHIBITOR",
+            "CYP3A4_SENSITIVE_CDK46",
+            "MYELOSUPPRESSIVE",
+            "ONCOLOGY_GI_DIARRHEA_RISK"
+          ],
+          "safety_scope": "pk_class_sentinel",
+          "provenance_ref": "ABC_6_7_BREAST_CANCER_2024"
+        },
+        {
+          "rule_id": "ATC_CDK46_RIBOCICLIB_QT",
+          "atc_prefix": "L01EF02",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "CDK4_6_INHIBITOR",
+            "CYP3A4_SENSITIVE_CDK46",
+            "MYELOSUPPRESSIVE",
+            "ONCOLOGY_GI_DIARRHEA_RISK",
+            "QT_KNOWN"
+          ],
+          "safety_scope": "pk_class_sentinel",
+          "provenance_ref": "ABC_6_7_BREAST_CANCER_2024"
+        },
+        {
+          "rule_id": "ATC_CHECKPOINT_INHIBITORS_PD1_PDL1",
+          "atc_prefix": "L01FF",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "CHECKPOINT_INHIBITOR_ICI",
+            "IRAE_IMMUNE_TOXICITY_RISK",
+            "ONCOLOGY_GI_DIARRHEA_RISK"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "NCCN_IRAE_2024"
+        },
+        {
+          "rule_id": "ATC_CHECKPOINT_INHIBITOR_IPILIMUMAB",
+          "atc_prefix": "L01FX04",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "CHECKPOINT_INHIBITOR_ICI",
+            "IRAE_IMMUNE_TOXICITY_RISK",
+            "ONCOLOGY_GI_DIARRHEA_RISK"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "NCCN_IRAE_2024"
+        },
+        {
+          "rule_id": "ATC_FLUOROPYRIMIDINES_5FU",
+          "atc_prefix": "L01BC02",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "FLUOROPYRIMIDINE_DPD",
+            "MYELOSUPPRESSIVE",
+            "ONCOLOGY_GI_DIARRHEA_RISK"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "WHO_EML_ATC_2023"
+        },
+        {
+          "rule_id": "ATC_FLUOROPYRIMIDINES_CAPECITABINE",
+          "atc_prefix": "L01BC06",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "FLUOROPYRIMIDINE_DPD",
+            "MYELOSUPPRESSIVE",
+            "ONCOLOGY_GI_DIARRHEA_RISK"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "WHO_EML_ATC_2023"
+        },
+        {
+          "rule_id": "ATC_IRINOTECAN_TOPO1",
+          "atc_prefix": "L01CE02",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "IRINOTECAN_UGT1A1",
+            "MYELOSUPPRESSIVE",
+            "ONCOLOGY_GI_DIARRHEA_RISK"
+          ],
+          "safety_scope": "pk_class_sentinel",
+          "provenance_ref": "WHO_EML_ATC_2023"
+        },
+        {
+          "rule_id": "ATC_ANTIMOTILITY_LOPERAMIDE",
+          "atc_prefix": "A07DA",
+          "exclude_atc_codes": [],
+          "inferred_tags": [
+            "ANTIMOTILITY_GI"
+          ],
+          "safety_scope": "pd_class_verified",
+          "provenance_ref": "ACG_ACUTE_DIARRHEA_2016"
         }
       ],
       "class_guardrails": [
@@ -75676,6 +75775,36 @@
           ],
           "message": "Levotiroxina + catión polivalente (calcio/hierro — Tier-2 clase ATC): malabsorción marcada; separar al menos 4 horas.",
           "guideline_ref": "WHO_EML_ATC_2023"
+        },
+        {
+          "id": "GR_CLASS_CDK46_STRONG_3A4_INH",
+          "severity": "CONTRAINDICATED",
+          "required_tags": [
+            "CYP3A4_SENSITIVE_CDK46",
+            "CYP3A4_STRONG_INH"
+          ],
+          "message": "Inhibidor CDK4/6 (palbociclib/ribociclib/abemaciclib) + inhibidor potente CYP3A4 (claritromicina, voriconazol, posaconazol, ketoconazol): CONTRAINDICADO por elevación marcada de exposición AUC del CDK4/6i con riesgo de mielosupresión grado 3–4 y toxicidad GI.",
+          "guideline_ref": "ABC_6_7_BREAST_CANCER_2024"
+        },
+        {
+          "id": "GR_CLASS_CDK46_STRONG_3A4_IND",
+          "severity": "AVOID",
+          "required_tags": [
+            "CYP3A4_SENSITIVE_CDK46",
+            "CYP3A4_STRONG_IND"
+          ],
+          "message": "Inhibidor CDK4/6 + inductor potente CYP3A4 (rifampicina, fenitoína, carbamazepina): EVITAR por caída crítica (>80%) de exposición antineoplásica y pérdida de eficacia oncológica.",
+          "guideline_ref": "ABC_6_7_BREAST_CANCER_2024"
+        },
+        {
+          "id": "GR_CLASS_MYELO_LINEZOLID_STACK",
+          "severity": "CAUTION_MONITOR",
+          "required_tags": [
+            "MYELOSUPPRESSIVE",
+            "OXAZOLIDINONE"
+          ],
+          "message": "Terapia mielosupresora (antineoplásico/CDK4-6i) + linezolid: riesgo aditivo de neutropenia y trombocitopenia severa; monitorizar hemograma semanalmente o preferir alternativa no mielosupresora.",
+          "guideline_ref": "IDSA_FEBRILE_NEUTROPENIA_2011"
         }
       ]
     }
@@ -157251,6 +157380,822 @@
         ]
       }
     },
+    "adult_dehydration_volume_depletion": {
+      "id": "adult_dehydration_volume_depletion",
+      "name_es": "Deshidratación y Depleción de Volumen en el Adulto",
+      "name_en": "Adult Dehydration and Extracellular Volume Depletion",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "bayesian_probabilistic",
+      "last_reviewed_at": "2026-12-18",
+      "eligibility": {
+        "age_days_min": 6576
+      },
+      "taxonomy": {
+        "icd11": {
+          "code": "5C70.0",
+          "title_es": "Depleción de volumen o deshidratación",
+          "title_en": "Volume depletion or dehydration",
+          "chapter_code": "05",
+          "chapter_name_es": "Enfermedades endocrinas, nutricionales o metabólicas",
+          "foundation_uri": "http://id.who.int/icd/entity/1509193448"
+        },
+        "cross_maps": {
+          "icd10": [
+            "E86.0",
+            "E86.1"
+          ],
+          "snomed_ct": [
+            "34095006",
+            "237840007"
+          ],
+          "mondo": [],
+          "orpha": [],
+          "mesh": [
+            "D003681",
+            "D007022"
+          ],
+          "dsm5_tr": []
+        },
+        "synonyms_es": [
+          "Deshidratación del adulto",
+          "Depleción de volumen extracelular",
+          "Hipovolemia clínica por pérdidas digestivas o renales",
+          "Déficit hidroelectrolítico agudo"
+        ],
+        "synonyms_en": [
+          "Adult dehydration",
+          "Volume depletion",
+          "Hypovolemia",
+          "Extracellular fluid volume deficit"
+        ],
+        "specialties": [
+          "Medicina Interna",
+          "Emergentología",
+          "Nefrología",
+          "Geriatría"
+        ],
+        "organ_systems": [
+          "Metabólico",
+          "Renal",
+          "Cardiovascular"
+        ],
+        "etiology_category": "metabolic_fluid_electrolyte",
+        "temporal_pattern": "acute",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Déficit agudo de agua corporal total y/o sodio extracelular secundario a pérdidas gastrointestinales (diarrea, vómitos), renales (diuréticos, diuresis osmótica), cutáneas o baja ingesta. En el adulto y paciente oncológico/geriátrico la exploración clínica aislada puede subestimar la hipoperfusión; exige búsqueda dirigida de ortostatismo, oliguria, azoemia prerrenal y trastornos de K+/Na+ mientras se trata la causa subyacente.",
+        "fisiopatologia_esencial": "La contracción del volumen circulante efectivo activa el eje renina-angiotensina-aldosterona y la ADH, reduciendo la perfusión glomerular (IRA prerrenal), el gasto cardíaco ortostático y favoreciendo hipernatremia o hipopotasemia según el tipo de líquido perdido.",
+        "epidemiologia_clave": "Motivo sumamente frecuente de consulta en urgencias y hospitalización (especialmente en adultos mayores, pacientes oncológicos y gastroenteritis aguda); principal desencadenante prevenible de lesión renal aguda prerrenal.",
+        "factores_de_riesgo": [
+          "Diarrea aguda, vómitos persistentes o baja ingesta oral (pacientes oncológicos o adultos mayores)",
+          "Uso concomitante de diuréticos de asa/tiazidas, iSGLT2, IECA/ARA-II o AINEs",
+          "Fiebre elevada, calor extremo o poliuria osmótica (hiperglucemia / hipercalcemia)"
+        ],
+        "contextos_atencion": [
+          "Emergencias",
+          "Hospitalización General",
+          "Atención Primaria / Consultorio"
+        ],
+        "perlas_clinicas": [
+          "En adultos mayores la combinación de mucosas/axilas secas, ortostatismo y creatinina supera ampliamente al signo del pliegue aislado.",
+          "Aplicar siempre la regla de sick-day hold (suspensión transitoria de AINEs, IECA/ARA-II, diuréticos e iSGLT2)."
+        ],
+        "trampas_diagnosticas": [
+          "Confiar exclusivamente en el signo del pliegue en adultos mayores (baja especificidad por elastosis senil) sin evaluar ortostatismo, mucosas, diuresis y creatinina.",
+          "Mantener AINEs, diuréticos, IECA/ARA-II o iSGLT2 durante episodios agudos de diarrea/vómitos (regla de 'sick-day hold').",
+          "Tratar únicamente la deshidratación sin identificar su causa primaria (gastroenteritis, toxicidad antineoplásica, CAD, hipercalcemia o sepsis)."
+        ],
+        "diagnosticos_diferenciales": [
+          "Lesión renal aguda prerrenal / intrínseca",
+          "Gastroenteritis infecciosa aguda",
+          "Diarrea inducida por terapia antineoplásica",
+          "Cetoacidosis diabética / Estado hiperosmolar",
+          "Hipercalcemia de malignidad / Crisis suprarrenal"
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake",
+          "name": "Pérdidas agudas de fluidos (diarrea, vómitos, fiebre/diaforesis o intolerancia oral)",
+          "kind": "history",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "coarse_parent_ids": [
+            "concept_diarrhea_acute",
+            "concept_nausea_vomiting"
+          ],
+          "hpo_id": "HP:0001944",
+          "snomed_ct": "34095006",
+          "lr_pos": {
+            "low": 2.0,
+            "high": 3.6
+          },
+          "lr_neg": {
+            "low": 0.2,
+            "high": 0.42
+          },
+          "independence_group": "advd_fluid_loss",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ACG_ACUTE_DIARRHEA_2016",
+          "clinical_pearl": "Estimar volumen y duración de las pérdidas digestivas y capacidad de tolerancia oral."
+        },
+        {
+          "id": "advd_dry_mucosa_skin_turgor_sunken_eyes",
+          "name": "Mucosas orales secas, lengua seca, axilas secas o signo del pliegue positivo",
+          "kind": "sign",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "coarse_parent_ids": [
+            "concept_dehydration_signs"
+          ],
+          "hpo_id": "HP:0000217",
+          "snomed_ct": "87715008",
+          "lr_pos": {
+            "low": 2.4,
+            "high": 4.5
+          },
+          "lr_neg": {
+            "low": 0.35,
+            "high": 0.6
+          },
+          "independence_group": "advd_mucocutaneous",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ACG_ACUTE_DIARRHEA_2016",
+          "clinical_pearl": "La combinación de mucosas/axilas secas, surcos linguales longitudinales y baja ingesta tiene mayor rendimiento que el pliegue cutáneo aislado en adultos."
+        },
+        {
+          "id": "advd_orthostatic_hypotension_tachycardia",
+          "name": "Hipotensión ortostática (caída PAS >=20 mmHg o incremento FC >=30 lpm) o taquicardia compensatoria",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": false,
+          "coarse_parent_ids": [
+            "concept_dehydration_signs"
+          ],
+          "hpo_id": "HP:0001278",
+          "snomed_ct": "28651003",
+          "lr_pos": {
+            "low": 3.2,
+            "high": 6.5
+          },
+          "lr_neg": {
+            "low": 0.45,
+            "high": 0.72
+          },
+          "independence_group": "advd_orthostasis",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "clinical_pearl": "El incremento postural de frecuencia cardíaca >=30 lpm o presíncope al incorporarse indica pérdida significativa de volumen intravascular."
+        },
+        {
+          "id": "advd_oliguria_concentrated_urine",
+          "name": "Oliguria (<0.5 mL/kg/h) u orina escasa y muy concentrada",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "intermediate",
+          "is_red_flag": false,
+          "hpo_id": "HP:0000109",
+          "snomed_ct": "83128009",
+          "lr_pos": {
+            "low": 2.6,
+            "high": 5.2
+          },
+          "lr_neg": {
+            "low": 0.5,
+            "high": 0.78
+          },
+          "independence_group": "advd_renal_output",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "clinical_pearl": "La oliguria obliga a cuantificar diuresis horaria y solicitar creatinina sérica para estadificar IRA prerrenal KDIGO."
+        },
+        {
+          "id": "advd_hypovolemic_shock_altered_mental_lactate_rf",
+          "name": "Signos de choque hipovolémico: hipotensión sostenida (PAS <90 mmHg), relleno capilar >3 s, extremidades frías o confusión/letargo",
+          "kind": "sign",
+          "frequency": "uncommon",
+          "phase": "late",
+          "is_red_flag": true,
+          "hpo_id": "HP:0002615",
+          "snomed_ct": "39170005",
+          "lr_pos": {
+            "low": 3.5,
+            "high": 7.5
+          },
+          "lr_neg": {
+            "low": 0.65,
+            "high": 0.9
+          },
+          "independence_group": "advd_shock_rf",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "clinical_pearl": "Cualquier signo de hipoperfusión tisular exige acceso venoso inmediato y reanimación con cristaloides IV balanceados."
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.04,
+        "treat_threshold": 0.65,
+        "is_time_critical_empiric": false,
+        "rationale": "La rehidratación oral o IV se inicia en paralelo a la cuantificación de electrolitos, creatinina y estudio de la etiología desencadenante."
+      },
+      "pretest_priors_by_setting": {
+        "outpatient": {
+          "low": 0.03,
+          "high": 0.08
+        },
+        "emergency": {
+          "low": 0.05,
+          "high": 0.12
+        },
+        "ward": {
+          "low": 0.04,
+          "high": 0.1
+        },
+        "icu": {
+          "low": 0.04,
+          "high": 0.1
+        }
+      },
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "outpatient": 14.0,
+          "emergency": 20.0,
+          "ward": 18.0,
+          "icu": 28.0
+        },
+        "fn_catastrophic_k": 22.0,
+        "fp_catastrophic_k": 14.0,
+        "delay_rate_per_hour_by_setting": {
+          "outpatient": 0.005,
+          "emergency": 0.02,
+          "ward": 0.015,
+          "icu": 0.04
+        },
+        "acute_instability_delay_rate_per_hour": 0.38,
+        "acute_instability_red_flag_ids": [
+          "advd_hypovolemic_shock_altered_mental_lactate_rf"
+        ],
+        "l_anchor_full_clu": 8.0,
+        "l_anchor_emp_clu": 4.2,
+        "default_tx_harm_full_clu": 1.6,
+        "default_tx_harm_emp_clu": 2.2,
+        "gamma_stop": 0.15
+      },
+      "definitional_gate": null,
+      "mandatory_stat_actions": [
+        {
+          "id": "advd_stat_bmp_creatinine",
+          "name": "Panel metabólico básico (creatinina, BUN, Na+, K+, Cl-, bicarbonato) STAT",
+          "category": "laboratory",
+          "turnaround_hours": 0.5,
+          "reason_es": "Cuantifica severidad de hemoconcentración/azoemia prerrenal (BUN/Cr >20:1) y trastornos de Na+/K+ antes de definir composición del fluido.",
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "potassium_meq_l",
+            "sodium_meq_l"
+          ]
+        },
+        {
+          "id": "advd_stat_orthostatic_vitals",
+          "name": "Signos vitales con ortostatismo, relleno capilar y balance de diuresis",
+          "category": "clinical_exam",
+          "turnaround_hours": 0.15,
+          "reason_es": "Estratifica severidad hemodinámica (reposición oral vs IV inmediata).",
+          "feeds_pascal_rx_labs": [
+            "heart_rate_bpm"
+          ]
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "advd_bmp_bun_creatinine_electrolytes",
+          "name": "Panel metabólico (BUN/Creatinina >20:1, hiperosmolaridad o disnatremia/hipopotasemia)",
+          "modality": "laboratory",
+          "role": "confirmatory",
+          "is_gold_standard": true,
+          "invasiveness": "minimally_invasive",
+          "turnaround_hours": 0.5,
+          "sensitivity": {
+            "low": 0.78,
+            "high": 0.88
+          },
+          "specificity": {
+            "low": 0.8,
+            "high": 0.9
+          },
+          "lr_pos": {
+            "low": 3.9,
+            "high": 8.8
+          },
+          "lr_neg": {
+            "low": 0.13,
+            "high": 0.28
+          },
+          "independence_group": "advd_serum_chem",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "guideline_refs": [
+            "KDIGO_AKI_2012",
+            "KDIGO_DYSKALEMIA_2020"
+          ],
+          "result_mode": "binary",
+          "positive_definition": "Relación BUN/Cr >20:1, elevación aguda de creatinina, hiperosmolaridad sérica o hipopotasemia por pérdidas.",
+          "negative_definition": "Química sérica y osmolaridad totalmente normales sin signos de hemoconcentración.",
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "potassium_meq_l",
+            "sodium_meq_l"
+          ],
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "category": "laboratory",
+          "hypothesis_purpose": "Relación BUN/Cr >20:1, elevación aguda de creatinina, hiperosmolaridad sérica o hipopotasemia por pérdidas.",
+          "expected_findings": "Relación BUN/Cr >20:1, elevación aguda de creatinina, hiperosmolaridad sérica o hipopotasemia por pérdidas.",
+          "procedural_harm_clu": 0.1
+        },
+        {
+          "id": "advd_urine_osmolarity_fena_specific_gravity",
+          "name": "Índices urinarios de concentración (densidad urinaria >1.020, osmolaridad >450 mOsm/kg o FENa <1%)",
+          "modality": "laboratory",
+          "role": "confirmatory",
+          "is_gold_standard": false,
+          "invasiveness": "non_invasive",
+          "turnaround_hours": 1.0,
+          "sensitivity": {
+            "low": 0.72,
+            "high": 0.85
+          },
+          "specificity": {
+            "low": 0.75,
+            "high": 0.88
+          },
+          "lr_pos": {
+            "low": 2.88,
+            "high": 7.08
+          },
+          "lr_neg": {
+            "low": 0.17,
+            "high": 0.37
+          },
+          "independence_group": "advd_urine_conc",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "guideline_refs": [
+            "KDIGO_AKI_2012"
+          ],
+          "result_mode": "binary",
+          "positive_definition": "Orina altamente concentrada (densidad >1.020, Na urinario <20 mEq/L o FENa <1%).",
+          "negative_definition": "Orina diluida o isotónica sin respuesta renal de conservación de agua/sodio.",
+          "feeds_pascal_rx_labs": [],
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "category": "laboratory",
+          "hypothesis_purpose": "Orina altamente concentrada (densidad >1.020, Na urinario <20 mEq/L o FENa <1%).",
+          "expected_findings": "Orina altamente concentrada (densidad >1.020, Na urinario <20 mEq/L o FENa <1%).",
+          "procedural_harm_clu": 0.05
+        },
+        {
+          "id": "advd_venous_blood_gas_lactate",
+          "name": "Gasometría venosa y lactato sérico (valoración de acidosis metabólica e hipoperfusión)",
+          "modality": "laboratory",
+          "role": "severity_assessment",
+          "is_gold_standard": false,
+          "invasiveness": "minimally_invasive",
+          "turnaround_hours": 0.25,
+          "sensitivity": {
+            "low": 0.58,
+            "high": 0.75
+          },
+          "specificity": {
+            "low": 0.7,
+            "high": 0.84
+          },
+          "lr_pos": {
+            "low": 1.93,
+            "high": 4.69
+          },
+          "lr_neg": {
+            "low": 0.3,
+            "high": 0.6
+          },
+          "independence_group": "advd_perfusion_acidbase",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "guideline_refs": [
+            "KDIGO_AKI_2012"
+          ],
+          "result_mode": "binary",
+          "positive_definition": "Lactato >2.0 mmol/L o acidosis metabólica hiperclorémica (bicarbonato <20 mEq/L).",
+          "negative_definition": "Equilibrio ácido-base y lactato normales.",
+          "feeds_pascal_rx_labs": [],
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "category": "laboratory",
+          "hypothesis_purpose": "Lactato >2.0 mmol/L o acidosis metabólica hiperclorémica (bicarbonato <20 mEq/L).",
+          "expected_findings": "Lactato >2.0 mmol/L o acidosis metabólica hiperclorémica (bicarbonato <20 mEq/L).",
+          "procedural_harm_clu": 0.1
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "advd_severity_scale",
+          "name": "Estratificación Clínica de Depleción de Volumen en el Adulto",
+          "source_guideline_ref": "ACG_ACUTE_DIARRHEA_2016",
+          "criteria_type": "categorical_rules",
+          "summary": "Clasifica la deshidratación en leve-moderada (candidata a SRO si tolera vía oral) vs grave/hipoperfusión (requiere cristaloides IV inmediatos).",
+          "items": [
+            {
+              "id": "advd_crit_losses_mucosa",
+              "label": "Pérdidas agudas documentadas + mucosas secas / sed intensa / pliegue positivo",
+              "group": "volume_deficit",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "advd_dry_mucosa_skin_turgor_sunken_eyes",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "advd_dry_mucosa_skin_turgor_sunken_eyes",
+                  "state": "absent"
+                }
+              }
+            },
+            {
+              "id": "advd_crit_hemodynamic_or_oliguria",
+              "label": "Ortostatismo positivo, taquicardia, oliguria o azoemia prerrenal",
+              "group": "hemodynamic",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "advd_orthostatic_hypotension_tachycardia",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "advd_orthostatic_hypotension_tachycardia",
+                  "state": "absent"
+                }
+              }
+            },
+            {
+              "id": "advd_crit_shock_rf",
+              "label": "Choque hipovolémico (PAS <90 mmHg, relleno capilar >3 s, letargo/confusión o intolerancia oral)",
+              "group": "shock",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "advd_hypovolemic_shock_altered_mental_lactate_rf",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "advd_hypovolemic_shock_altered_mental_lactate_rf",
+                  "state": "absent"
+                }
+              }
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "Deshidratación Grave / Hipoperfusión (Cristaloides IV inmediatos)",
+              "required_item_ids": [
+                "advd_crit_shock_rf"
+              ],
+              "excluded_item_ids": [],
+              "label": "Deshidratación Grave / Hipoperfusión (Cristaloides IV inmediatos)",
+              "clinical_action": "Iniciar bolos de cristaloides balanceados IV (500–1,000 mL), monitorizar diuresis/electrolitos y tratar causa primaria."
+            },
+            {
+              "classification": "Depleción de Volumen Moderada (SRO supervisada o hidratación IV corta)",
+              "required_item_ids": [
+                "advd_crit_losses_mucosa",
+                "advd_crit_hemodynamic_or_oliguria"
+              ],
+              "excluded_item_ids": [
+                "advd_crit_shock_rf"
+              ],
+              "label": "Depleción de Volumen Moderada (SRO supervisada o hidratación IV corta)",
+              "clinical_action": "Solicitar creatinina e ionograma, reponer volumen con SRO o cristaloide IV si intolerancia oral y suspender nefrotóxicos."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Progresa desde hipovolemia leve a IRA prerrenal, necrosis tubular aguda, trastornos electrolíticos graves y choque hipovolémico.",
+        "expected_course_treated": "La reposición hidroelectrolítica dirigida revierte el ortostatismo, la oliguria y la azoemia prerrenal habitualmente en 12–48 horas.",
+        "response_milestones": [
+          {
+            "timeframe": "4–6 horas (estabilización hemodinámica y diuresis)",
+            "expected_markers": "Resolución de taquicardia/ortostatismo, relleno capilar <2 s y diuresis >=0.5 mL/kg/h.",
+            "action_if_no_response": "Reevaluar pérdidas ocultas, sepsis o insuficiencia suprarrenal; medir lactato y creatinina seriada."
+          },
+          {
+            "timeframe": "24–48 horas (recuperación renal y electrolítica)",
+            "expected_markers": "Descenso de creatinina hacia basal, normalización de K+/Na+ y tolerancia oral completa.",
+            "action_if_no_response": "Investigar necrosis tubular aguda intrínseca o persistencia de la causa primaria (infecciosa, oncológica o endocrina)."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "Depleción de volumen leve (<5% peso): sed, mucosas secas, signos vitales conservados",
+          "Depleción moderada (5–10%): ortostatismo, taquicardia, oliguria y elevación BUN/Cr",
+          "Depleción grave (>10% / choque hipovolémico): PAS <90 mmHg, relleno capilar >3 s, letargo o lactato elevado"
+        ],
+        "complications": [
+          "Lesión renal aguda prerrenal / necrosis tubular aguda",
+          "Hipopotasemia o hipernatremia",
+          "Síncope, caídas y trombosis venosa por hemoconcentración"
+        ],
+        "prognosis": "Excelente cuando se repone volumen y electrolitos precozmente y se corrige la etiología desencadenante.",
+        "escalation_or_hospitalization_criteria": [
+          "Hipotensión (PAS <90 mmHg), ortostatismo severo o relleno capilar >3 s",
+          "Intolerancia oral por vómitos o alteración del sensorio",
+          "IRA KDIGO >=Estadio 2, hipopotasemia <3.0 mEq/L o disnatremia sintomática"
+        ],
+        "follow_up_and_monitoring": "Reevaluar signos vitales ortostáticos, diuresis (>=0.5 mL/kg/h), creatinina y K+/Na+ a las 6–24 horas según severidad."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "advd_oral_or_iv_rehydration",
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "advd_1L_ors_mild_mod",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "ACG_ACUTE_DIARRHEA_2016",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level A",
+                  "section_or_note": "Las SRO de baja osmolaridad son de elección en deshidratación leve a moderada en adultos con tolerancia oral."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Sales de Rehidratación Oral (SRO hipoosmolar OMS 245 mOsm/L)",
+                  "inn_en": "oral_rehydration_salts",
+                  "drug_class": "Solución hidroelectrolítica de rehidratación oral",
+                  "rxcui": "218895",
+                  "atc": [
+                    "A07CA"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "500–1,000 mL VO fraccionados en las primeras 2–4 horas",
+                    "maintenance_dose": "200–250 mL VO tras cada deposición líquida o vómito (2–3 L/día)",
+                    "route": "oral",
+                    "frequency_label": "Tomas frecuentes fraccionadas",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 3,
+                      "label": "Hasta resolución de pérdidas y normalización de diuresis"
+                    },
+                    "adjustments": {
+                      "renal": "Monitorizar K+ si ERC estadio 4–5.",
+                      "hepatic": "Seguro; vigilar sobrecarga si ascitis descompensada.",
+                      "elderly_frail": "Ofrecer sorbos frecuentes supervisados; escalar a vía IV si intolerancia.",
+                      "pregnancy_lactation": "Totalmente seguro."
+                    },
+                    "tdm_target": "Diuresis clara abundante y ausencia de sed/ortostatismo",
+                    "monitoring_parameters": [
+                      "Tolerancia oral",
+                      "Frecuencia de micción",
+                      "Ortostatismo"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 2000.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 2,
+                      "loading_dose_given": true,
+                      "indication": "adult_oral_rehydration",
+                      "indication_criticality": 85,
+                      "relapse_daily_hazard": 0.04
+                    },
+                    "interaction_watch_notes": "Sin interacciones medicamentosas directas; revisar suspensión temporal de AINEs/diuréticos/IECA/iSGLT2."
+                  }
+                }
+              ],
+              "line_rank": 1,
+              "line_kind": "1L_preferred",
+              "line_label": "1.ª Línea (Leve-Moderada con tolerancia oral): Sales de Rehidratación Oral (SRO hipoosmolar OMS)",
+              "selection_criteria": "1.ª Línea (Leve-Moderada con tolerancia oral): Sales de Rehidratación Oral (SRO hipoosmolar OMS)",
+              "non_pharmacological_measures": [
+                "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+                "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+              ]
+            },
+            {
+              "line_id": "advd_2L_iv_balanced_crystalloids",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "KDIGO_AKI_2012",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Preferir cristaloides isotónicos balanceados frente a coloides para expansión de volumen intravascular."
+                },
+                {
+                  "guideline_id": "KDIGO_DYSKALEMIA_2020",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Reponer potasio según nivel sérico y diuresis conservada para prevenir arritmias."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Ringer Lactato / Cristaloide Balanceado IV",
+                  "inn_en": "lactated_ringers",
+                  "drug_class": "Cristaloide isotónico balanceado",
+                  "rxcui": "313002",
+                  "atc": [
+                    "B05BB01"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "500–1,000 mL IV en 30–60 min (repetir si hipoperfusión persistente)",
+                    "maintenance_dose": "100–150 mL/h ajustado a respuesta clínica, diuresis y Na+/K+",
+                    "route": "iv",
+                    "frequency_label": "Bolos + infusión continua ajustada",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 2,
+                      "label": "12–48 h hasta euvolemia y tolerancia oral"
+                    },
+                    "adjustments": {
+                      "renal": "Reevaluar congestión en ERC o insuficiencia cardíaca tras cada bolo de 250–500 mL.",
+                      "hepatic": "Preferible a grandes volúmenes de SF 0.9% para evitar acidosis hiperclorémica.",
+                      "elderly_frail": "Bolos cautelosos de 250–500 mL con control pulmonar.",
+                      "pregnancy_lactation": "Seguro."
+                    },
+                    "tdm_target": "PAM >=65 mmHg, diuresis >=0.5 mL/kg/h y descenso de creatinina",
+                    "monitoring_parameters": [
+                      "Presión arterial y FC",
+                      "Diuresis horaria",
+                      "Ionograma y creatinina",
+                      "Auscultación pulmonar"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 2000.0,
+                      "route": "iv",
+                      "infusion_mode": "continuous",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 2,
+                      "loading_dose_given": true,
+                      "indication": "adult_iv_volume_resuscitation",
+                      "indication_criticality": 92,
+                      "relapse_daily_hazard": 0.05
+                    },
+                    "interaction_watch_notes": "Evitar nefrotóxicos concomitantes durante la fase de hipovolemia."
+                  }
+                }
+              ],
+              "line_rank": 2,
+              "line_kind": "2L_alternative",
+              "line_label": "2.ª Línea (Moderada sin tolerancia oral o Grave/Choque): Cristaloides Balanceados IV + Reposición de K+",
+              "selection_criteria": "2.ª Línea (Moderada sin tolerancia oral o Grave/Choque): Cristaloides Balanceados IV + Reposición de K+",
+              "non_pharmacological_measures": [
+                "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+                "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+              ]
+            }
+          ],
+          "scenario_label": "Reposición hidroelectrolítica según severidad y tolerancia oral",
+          "care_settings": [
+            "emergency",
+            "ward",
+            "outpatient"
+          ],
+          "patient_population": "Adultos (>=18 años)",
+          "default_horizon_days": 5
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_ADVD_NSAID_PRERENAL_AKI",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "ibuprofen"
+          ],
+          "trigger_atc_prefixes": [
+            "M01A"
+          ],
+          "trigger_rx_tags": [
+            "NSAID"
+          ],
+          "message": "AINEs en deshidratación/depleción de volumen: EVITAR por inhibición de prostaglandinas vasodilatadoras renales y alto riesgo de lesión renal aguda prerrenal.",
+          "guideline_ref": "KDIGO_AKI_2012"
+        },
+        {
+          "id": "DXGR_ADVD_LOOP_DIURETIC_WORSEN_HYPOVOLEMIA",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "furosemide"
+          ],
+          "trigger_atc_prefixes": [
+            "C03CA"
+          ],
+          "trigger_rx_tags": [
+            "LOOP_DIURETIC"
+          ],
+          "message": "Diuréticos de asa (furosemida) en depleción de volumen activa: suspender transitoriamente hasta restaurar euvolemia y función renal.",
+          "guideline_ref": "KDIGO_AKI_2012"
+        },
+        {
+          "id": "DXGR_ADVD_RAAS_SGLT2_SICK_DAY_HOLD",
+          "severity": "CAUTION_MONITOR",
+          "trigger_drug_ids": [],
+          "trigger_atc_prefixes": [
+            "C09AA",
+            "C09CA",
+            "A10BK"
+          ],
+          "trigger_rx_tags": [
+            "ACE_INHIBITOR"
+          ],
+          "message": "Regla de días de enfermedad ('sick-day rule'): considerar pausa transitoria de IECA/ARA-II/iSGLT2 durante deshidratación aguda o diarrea persistente hasta recuperar ingesta oral y función renal (prevención de IRA y cetoacidosis euglucémica).",
+          "guideline_ref": "KDIGO_AKI_2012"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "ACG_ACUTE_DIARRHEA_2016"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "KDIGO_AKI_2012"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "KDIGO_DYSKALEMIA_2020"
+        },
+        {
+          "type": "PMID",
+          "id": "27068718",
+          "note": "Riddle et al. Am J Gastroenterol 2016: ACG Clinical Guideline on Acute Diarrheal Infections in Adults"
+        },
+        {
+          "type": "ICD11",
+          "id": "5C70.0"
+        }
+      ],
+      "editorial_governance": {
+        "status": "verified_l4",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "400524f81eca672a",
+        "last_verified_at": "2026-12-18",
+        "next_review_due": "2028-12-18",
+        "reviewers": [
+          {
+            "role": "specialist_medical_author_internal_medicine",
+            "status": "verified",
+            "date": "2026-12-18"
+          }
+        ]
+      }
+    },
     "adult_immunization_prophylaxis": {
       "id": "adult_immunization_prophylaxis",
       "name_es": "Profilaxis Inmunitaria y Medicina del Viajero",
@@ -193545,6 +194490,1044 @@
         "clinical_payload_sha256": "e1de2bf0c4824941"
       }
     },
+    "antineoplastic_induced_diarrhea": {
+      "id": "antineoplastic_induced_diarrhea",
+      "name_es": "Diarrea Inducida por Terapia Antineoplásica (CDK4/6i, Quimioterapia y Terapia Dirigida)",
+      "name_en": "Antineoplastic Therapy-Induced Diarrhea (CDK4/6 Inhibitors, Chemotherapy & Targeted Therapy)",
+      "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+      "diagnostic_paradigm": "bayesian_probabilistic",
+      "last_reviewed_at": "2026-12-18",
+      "eligibility": {
+        "age_days_min": 6576
+      },
+      "taxonomy": {
+        "icd11": {
+          "code": "DB33.Y",
+          "title_es": "Otras colitis o enterocolitis no infecciosas especificadas inducidas por fármacos antineoplásicos",
+          "title_en": "Other specified noninfective colitis or enterocolitis induced by antineoplastic drugs",
+          "chapter_code": "13",
+          "chapter_name_es": "Enfermedades del sistema digestivo",
+          "foundation_uri": "http://id.who.int/icd/entity/1836776140"
+        },
+        "cross_maps": {
+          "icd10": [
+            "K52.1",
+            "T45.1X5A"
+          ],
+          "snomed_ct": [
+            "235726002",
+            "62315008"
+          ],
+          "mondo": [],
+          "orpha": [],
+          "mesh": [
+            "D003967",
+            "D000970"
+          ],
+          "dsm5_tr": []
+        },
+        "synonyms_es": [
+          "Diarrea por inhibidores CDK4/6 (palbociclib, abemaciclib, ribociclib)",
+          "Diarrea inducida por quimioterapia (CID)",
+          "Diarrea por terapia dirigida oncológica (anti-HER2, TKI)",
+          "Toxicidad gastrointestinal por antineoplásicos"
+        ],
+        "synonyms_en": [
+          "Cancer therapy-induced diarrhea",
+          "Chemotherapy-induced diarrhea",
+          "CDK4/6 inhibitor-induced diarrhea",
+          "Targeted therapy-associated diarrhea"
+        ],
+        "specialties": [
+          "Oncología Médica",
+          "Gastroenterología",
+          "Medicina Interna",
+          "Emergentología"
+        ],
+        "organ_systems": [
+          "Gastrointestinal",
+          "Hematológico"
+        ],
+        "etiology_category": "iatrogenic_toxic_gi",
+        "temporal_pattern": "acute",
+        "is_rare_disease": false
+      },
+      "clinical_overview": {
+        "resumen_clinico": "Toxicidad gastrointestinal aguda causada por daño mucoso secretor/osmótico secundario a inhibidores CDK4/6 (palbociclib, abemaciclib, ribociclib), citotóxicos (irinotecán, 5-FU, capecitabina, taxanos) o inhibidores de tirosina quinasa (anti-HER2/VEGF). Exige estratificación inmediata según CTCAE (complicada vs no complicada), valoración de depleción de volumen e IRA prerrenal y descarte prioritario de neutropenia febril, tiflitis e infección por Clostridioides difficile.",
+        "fisiopatologia_esencial": "Lesión directa de criptas enterocitarias, apoptosis epitelial, sobresecreción de cloruro y malabsorción osmótica que puede precipitar hipovolemia, hipopotasemia, lesión renal aguda prerrenal y translocación bacteriana si coexiste neutropenia grado 3–4 inducida por el mismo agente antineoplásico.",
+        "epidemiologia_clave": "Ocurre en el 20–50% de pacientes tratados con quimioterapia o terapias dirigidas y en hasta el 25–80% según el inhibidor CDK4/6 (palbociclib ~25%, abemaciclib ~80%). La mortalidad deriva de deshidratación severa, desequilibrio electrolítico y sepsis neutropénica no reconocida.",
+        "factores_de_riesgo": [
+          "Tratamiento activo con inhibidores CDK4/6 (palbociclib, abemaciclib, ribociclib)",
+          "Quimioterapia citotóxica (irinotecán, 5-FU, capecitabina, docetaxel) o anti-HER2/TKI",
+          "Edad avanzada, fragilidad o enfermedad renal crónica basal",
+          "Coadministración de inhibidores potentes de CYP3A4 (claritromicina, azoles) con CDK4/6i"
+        ],
+        "contextos_atencion": [
+          "Emergencias",
+          "Hospitalización Oncológica",
+          "Hospital de Día / Ambulatorio"
+        ],
+        "perlas_clinicas": [
+          "Palbociclib suele inducir nadir neutropénico hacia el día 15 del ciclo: solicitar siempre hemograma con RAN.",
+          "La deshidratación clínica reclasifica automáticamente la diarrea oncológica como COMPLICADA (requiere vía IV)."
+        ],
+        "trampas_diagnosticas": [
+          "Administrar loperamida a ciegas sin descartar fiebre, neutropenia (RAN <1,000/mm³), hematoquecia o C. difficile.",
+          "Omitir el hemograma con RAN en pacientes bajo CDK4/6i o citotóxicos: la neutropenia puede ser asintomática o debutar junto a diarrea antes de la fiebre.",
+          "Coadministrar inhibidores potentes de CYP3A4 (claritromicina, azoles) en pacientes con palbociclib/ribociclib/abemaciclib, multiplicando la mielotoxicidad."
+        ],
+        "diagnosticos_diferenciales": [
+          "Gastroenteritis infecciosa aguda",
+          "Infección por Clostridioides difficile",
+          "Enterocolitis neutropénica (tiflitis)",
+          "Colitis inducida por inhibidores de checkpoint (ICI)",
+          "Toxicidad por fluoropirimidinas / déficit DPD"
+        ]
+      },
+      "signs_and_symptoms": [
+        {
+          "id": "aid_active_antineoplastic_exposure_cdk46_chemo_tki",
+          "name": "Exposición activa o reciente (<=14–28 días) a inhibidor CDK4/6 (palbociclib/abemaciclib/ribociclib), quimioterapia o terapia dirigida",
+          "kind": "history",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "hpo_id": "HP:0002014",
+          "snomed_ct": "416608005",
+          "lr_pos": {
+            "low": 5.5,
+            "high": 11.0
+          },
+          "lr_neg": {
+            "low": 0.08,
+            "high": 0.2
+          },
+          "independence_group": "aid_exposure",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ABC_6_7_BREAST_CANCER_2024",
+          "clinical_pearl": "Precisar esquema exacto, día del ciclo y fecha de última dosis; palbociclib suele inducir nadir neutropénico hacia el día 15 del ciclo de 28 días."
+        },
+        {
+          "id": "aid_acute_nonbloody_watery_diarrhea_ctcae",
+          "name": "Diarrea acuosa aguda no sanguinolenta con incremento >=1–6 deposiciones/día sobre el basal (CTCAE Grado 1–3)",
+          "kind": "symptom",
+          "frequency": "very_common",
+          "phase": "early",
+          "is_red_flag": false,
+          "coarse_parent_ids": [
+            "concept_diarrhea_acute"
+          ],
+          "hpo_id": "HP:0002014",
+          "snomed_ct": "409966000",
+          "lr_pos": {
+            "low": 2.4,
+            "high": 4.2
+          },
+          "lr_neg": {
+            "low": 0.15,
+            "high": 0.35
+          },
+          "independence_group": "aid_stool_burden",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "NCCN_BREAST_CANCER_2026",
+          "clinical_pearl": "Cuantificar siempre número de deposiciones sobre la línea basal del paciente para graduar CTCAE y decidir pausa del fármaco."
+        },
+        {
+          "id": "aid_dehydration_orthostasis_volume_depletion",
+          "name": "Signos de deshidratación, ortostatismo, mucosas secas u oliguria secundaria a pérdidas digestivas",
+          "kind": "sign",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": false,
+          "coarse_parent_ids": [
+            "concept_dehydration_signs"
+          ],
+          "hpo_id": "HP:0001944",
+          "snomed_ct": "34095006",
+          "lr_pos": {
+            "low": 1.8,
+            "high": 3.4
+          },
+          "lr_neg": {
+            "low": 0.55,
+            "high": 0.8
+          },
+          "independence_group": "aid_volume_status",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ACG_ACUTE_DIARRHEA_2016",
+          "clinical_pearl": "La presencia de deshidratación clínica reclasifica inmediatamente la diarrea oncológica como COMPLICADA y exige fluidoterapia IV + laboratorio."
+        },
+        {
+          "id": "aid_ctcae_grade3_4_fever_neutropenia_bloody_red_flag",
+          "name": "Signos de alarma de diarrea complicada: fiebre >=38.0 °C, sospecha de neutropenia, dolor abdominal severo, hematoquecia o >=7 deposiciones/día",
+          "kind": "sign",
+          "frequency": "uncommon",
+          "phase": "late",
+          "is_red_flag": true,
+          "hpo_id": "HP:0001875",
+          "snomed_ct": "165517008",
+          "lr_pos": {
+            "low": 2.2,
+            "high": 4.5
+          },
+          "lr_neg": {
+            "low": 0.65,
+            "high": 0.9
+          },
+          "independence_group": "aid_complicated_rf",
+          "axis_correlation_tier": "same_pathophysiology",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "IDSA_FEBRILE_NEUTROPENIA_2011",
+          "clinical_pearl": "Fiebre o dolor en fosa ilíaca derecha en paciente con CDK4/6i o citotóxicos obliga a descartar neutropenia febril y enterocolitis neutropénica (tiflitis)."
+        },
+        {
+          "id": "aid_no_recent_antibiotic_or_outbreak_mimic",
+          "name": "Ausencia de brote epidémico o exposición antibiótica de alto riesgo reciente que explique mejor el cuadro",
+          "kind": "history",
+          "frequency": "common",
+          "phase": "early",
+          "is_red_flag": false,
+          "hpo_id": "HP:0002014",
+          "snomed_ct": "409966000",
+          "lr_pos": {
+            "low": 1.35,
+            "high": 2.1
+          },
+          "lr_neg": {
+            "low": 0.5,
+            "high": 0.78
+          },
+          "independence_group": "aid_exclusion_ctx",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "C",
+          "evidence_origin": "expert_calibrated",
+          "source_ref": "ACG_ACUTE_DIARRHEA_2016",
+          "clinical_pearl": "Incluso sin antibióticos previos, los pacientes oncológicos tienen mayor riesgo basal de C. difficile hospitalario; mantener umbral bajo de testeo."
+        }
+      ],
+      "diagnostic_thresholds": {
+        "test_threshold": 0.04,
+        "treat_threshold": 0.68,
+        "is_time_critical_empiric": false,
+        "rationale": "Antes de confirmar etiología puramente farmacológica o indicar antidiarreicos, solicitar hemograma con RAN, creatinina/ionograma y descartar C. difficile en cuadros moderados o con deshidratación."
+      },
+      "pretest_priors_by_setting": {
+        "outpatient": {
+          "low": 0.015,
+          "high": 0.04
+        },
+        "emergency": {
+          "low": 0.01,
+          "high": 0.03
+        },
+        "ward": {
+          "low": 0.02,
+          "high": 0.05
+        },
+        "icu": {
+          "low": 0.015,
+          "high": 0.04
+        }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cdk4_6_inhibitor",
+          "override_prior": {
+            "low": 0.14,
+            "high": 0.28
+          },
+          "rationale": "En pacientes tratados con inhibidores CDK4/6 (palbociclib/abemaciclib/ribociclib) que consultan por diarrea aguda, la toxicidad GI inducida por antineoplásico es una de las primeras hipótesis (24–44% pre-test)."
+        },
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "targeted_tki_her2_vegf",
+          "override_prior": {
+            "low": 0.14,
+            "high": 0.28
+          },
+          "rationale": "Los inhibidores de tirosina quinasa y anti-HER2 (lapatinib, neratinib, tucatinib) presentan alta incidencia de diarrea secretora/osmótica."
+        },
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cytotoxic_chemo",
+          "override_prior": {
+            "low": 0.12,
+            "high": 0.26
+          },
+          "rationale": "La quimioterapia citotóxica activa eleva sustancialmente la probabilidad pre-test de diarrea tóxica mucosa."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "rationale": "En pacientes con neoplasia activa, los eventos adversos gastrointestinales del tratamiento oncológico constituyen una causa frecuente de diarrea aguda."
+        }
+      ],
+      "clinical_loss_profile": {
+        "l_fn_clu_by_setting": {
+          "outpatient": 18.0,
+          "emergency": 26.0,
+          "ward": 24.0,
+          "icu": 34.0
+        },
+        "fn_catastrophic_k": 28.0,
+        "fp_catastrophic_k": 18.0,
+        "delay_rate_per_hour_by_setting": {
+          "outpatient": 0.005,
+          "emergency": 0.025,
+          "ward": 0.02,
+          "icu": 0.04
+        },
+        "acute_instability_delay_rate_per_hour": 0.42,
+        "acute_instability_red_flag_ids": [
+          "aid_ctcae_grade3_4_fever_neutropenia_bloody_red_flag"
+        ],
+        "l_anchor_full_clu": 9.0,
+        "l_anchor_emp_clu": 6.2,
+        "default_tx_harm_full_clu": 2.2,
+        "default_tx_harm_emp_clu": 3.4,
+        "gamma_stop": 0.15
+      },
+      "definitional_gate": null,
+      "mandatory_stat_actions": [
+        {
+          "id": "aid_stat_cbc_anc",
+          "name": "Hemograma completo con Recuento Absoluto de Neutrófilos (RAN) STAT",
+          "category": "laboratory",
+          "turnaround_hours": 0.5,
+          "reason_es": "Indispensable en todo paciente bajo inhibidores CDK4/6 o quimioterapia con diarrea aguda para descartar neutropenia grado 3–4 (RAN <1,000/mm³) antes de definir manejo ambulatorio o loperamida.",
+          "feeds_pascal_rx_labs": [
+            "platelets_k"
+          ]
+        },
+        {
+          "id": "aid_stat_bmp_electrolytes",
+          "name": "Creatinina, urea, ionograma (Na+, K+, Mg2+) y bicarbonato STAT",
+          "category": "laboratory",
+          "turnaround_hours": 0.5,
+          "reason_es": "Detecta lesión renal aguda prerrenal por deshidratación e hipopotasemia/hipomagnesemia que predisponen a arritmias y obligan a ajustar terapia concomitante.",
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "potassium_meq_l",
+            "magnesium_mg_dl",
+            "sodium_meq_l"
+          ]
+        },
+        {
+          "id": "aid_stat_cdiff_stool_workup",
+          "name": "Toxinas/GDH o PCR de Clostridioides difficile + estudio coproparasitológico",
+          "category": "microbiology",
+          "turnaround_hours": 1.5,
+          "reason_es": "Los pacientes oncológicos tienen riesgo aumentado de colitis por C. difficile; descartar causa infecciosa antes de atribuir todo el cuadro al antineoplásico.",
+          "feeds_pascal_rx_labs": []
+        }
+      ],
+      "hypothesis_validation_tests": [
+        {
+          "id": "aid_cdiff_infectious_exclusion_panel",
+          "name": "Panel de exclusión infecciosa fecal (toxinas/PCR C. difficile + coprocultivo negativos) con relación temporal al ciclo antineoplásico",
+          "modality": "microbiology",
+          "role": "confirmatory",
+          "is_gold_standard": true,
+          "invasiveness": "non_invasive",
+          "turnaround_hours": 2.0,
+          "sensitivity": {
+            "low": 0.8,
+            "high": 0.9
+          },
+          "specificity": {
+            "low": 0.84,
+            "high": 0.92
+          },
+          "lr_pos": {
+            "low": 5.0,
+            "high": 11.25
+          },
+          "lr_neg": {
+            "low": 0.11,
+            "high": 0.24
+          },
+          "independence_group": "aid_micro_exclusion",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "IDSA_SHEA_CDI_2021",
+          "guideline_refs": [
+            "IDSA_SHEA_CDI_2021",
+            "ACG_CDI_2026",
+            "ACG_ACUTE_DIARRHEA_2016"
+          ],
+          "result_mode": "binary",
+          "positive_definition": "Toxina/PCR de C. difficile y coprocultivo negativos en paciente con exposición activa a antineoplásico.",
+          "negative_definition": "Detección de C. difficile o enteropatógeno invasivo que explica el cuadro.",
+          "feeds_pascal_rx_labs": [],
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "category": "microbiology",
+          "hypothesis_purpose": "Toxina/PCR de C. difficile y coprocultivo negativos en paciente con exposición activa a antineoplásico.",
+          "expected_findings": "Toxina/PCR de C. difficile y coprocultivo negativos en paciente con exposición activa a antineoplásico.",
+          "procedural_harm_clu": 0.05
+        },
+        {
+          "id": "aid_cbc_anc_neutropenia_screen",
+          "name": "Hemograma con RAN (recuento absoluto de neutrófilos) para estratificación de seguridad mielosupresora",
+          "modality": "laboratory",
+          "role": "risk_stratification",
+          "is_gold_standard": false,
+          "invasiveness": "minimally_invasive",
+          "turnaround_hours": 0.5,
+          "sensitivity": {
+            "low": 0.55,
+            "high": 0.72
+          },
+          "specificity": {
+            "low": 0.65,
+            "high": 0.8
+          },
+          "lr_pos": {
+            "low": 1.57,
+            "high": 3.6
+          },
+          "lr_neg": {
+            "low": 0.35,
+            "high": 0.69
+          },
+          "independence_group": "aid_hemato_safety",
+          "axis_correlation_tier": "independent",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "ABC_6_7_BREAST_CANCER_2024",
+          "guideline_refs": [
+            "ABC_6_7_BREAST_CANCER_2024",
+            "IDSA_FEBRILE_NEUTROPENIA_2011"
+          ],
+          "result_mode": "binary",
+          "positive_definition": "Neutropenia o citopenia concordante con efecto farmacológico CDK4/6i/citotóxico (define necesidad de pausa y vigilancia infecciosa).",
+          "negative_definition": "Hemograma normal sin mielosupresión (no descarta diarrea tóxica, pero reduce riesgo de tiflitis neutropénica).",
+          "feeds_pascal_rx_labs": [
+            "platelets_k"
+          ],
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "category": "laboratory",
+          "hypothesis_purpose": "Neutropenia o citopenia concordante con efecto farmacológico CDK4/6i/citotóxico (define necesidad de pausa y vigilancia infecciosa).",
+          "expected_findings": "Neutropenia o citopenia concordante con efecto farmacológico CDK4/6i/citotóxico (define necesidad de pausa y vigilancia infecciosa).",
+          "procedural_harm_clu": 0.1
+        },
+        {
+          "id": "aid_bmp_creatinine_electrolytes_aki",
+          "name": "Panel metabólico básico (creatinina, BUN, Na+, K+, Mg2+, bicarbonato)",
+          "modality": "laboratory",
+          "role": "severity_assessment",
+          "is_gold_standard": false,
+          "invasiveness": "minimally_invasive",
+          "turnaround_hours": 0.5,
+          "sensitivity": {
+            "low": 0.6,
+            "high": 0.78
+          },
+          "specificity": {
+            "low": 0.55,
+            "high": 0.72
+          },
+          "lr_pos": {
+            "low": 1.33,
+            "high": 2.79
+          },
+          "lr_neg": {
+            "low": 0.31,
+            "high": 0.73
+          },
+          "independence_group": "aid_metabolic_impact",
+          "axis_correlation_tier": "same_organ_system",
+          "evidence_grade": "B",
+          "evidence_origin": "guideline_derived",
+          "source_ref": "KDIGO_AKI_2012",
+          "guideline_refs": [
+            "KDIGO_AKI_2012",
+            "KDIGO_DYSKALEMIA_2020"
+          ],
+          "result_mode": "binary",
+          "positive_definition": "Elevación de creatinina/urea, hipopotasemia o acidosis metabólica hiperclorémica por pérdidas digestivas.",
+          "negative_definition": "Función renal y electrolitos conservados (favorece manejo ambulatorio si CTCAE Grado 1–2).",
+          "feeds_pascal_rx_labs": [
+            "gfr_ml_min",
+            "potassium_meq_l",
+            "magnesium_mg_dl",
+            "sodium_meq_l"
+          ],
+          "care_settings": [
+            "outpatient",
+            "emergency",
+            "ward",
+            "icu"
+          ],
+          "category": "laboratory",
+          "hypothesis_purpose": "Elevación de creatinina/urea, hipopotasemia o acidosis metabólica hiperclorémica por pérdidas digestivas.",
+          "expected_findings": "Elevación de creatinina/urea, hipopotasemia o acidosis metabólica hiperclorémica por pérdidas digestivas.",
+          "procedural_harm_clu": 0.1
+        }
+      ],
+      "diagnostic_criteria": [
+        {
+          "id": "aid_ctcae_stratification",
+          "name": "Estratificación CTCAE v5.0 de Diarrea Inducida por Antineoplásicos (Complicada vs No Complicada)",
+          "source_guideline_ref": "ABC_6_7_BREAST_CANCER_2024",
+          "criteria_type": "categorical_rules",
+          "summary": "Diferencia diarrea no complicada (CTCAE Grado 1–2 sin signos de alarma, manejable ambulatoriamente con SRO + loperamida) de diarrea complicada (Grado >=3 o cualquier grado con deshidratación, fiebre, neutropenia, dolor abdominal severo o hematoquecia, que exige ingreso/hidratación IV).",
+          "items": [
+            {
+              "id": "aid_crit_active_drug",
+              "label": "Tratamiento activo o reciente con inhibidor CDK4/6, quimioterapia o terapia dirigida",
+              "group": "exposure",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "modifier_in",
+                  "key": "antineoplastic_therapy",
+                  "values": [
+                    "cdk4_6_inhibitor",
+                    "cytotoxic_chemo",
+                    "targeted_tki_her2_vegf",
+                    "other_antineoplastic"
+                  ]
+                },
+                "false_when": {
+                  "op": "modifier_in",
+                  "key": "antineoplastic_therapy",
+                  "values": [
+                    "none"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "aid_crit_dehydration_or_red_flag",
+              "label": "Criterio de complicación: deshidratación clínica, fiebre >=38 °C, neutropenia, dolor abdominal severo, hematoquecia o >=7 deposiciones/día",
+              "group": "severity",
+              "prefill_rule": {
+                "true_when": {
+                  "op": "finding",
+                  "id": "aid_dehydration_orthostasis_volume_depletion",
+                  "state": "present"
+                },
+                "false_when": {
+                  "op": "finding",
+                  "id": "aid_dehydration_orthostasis_volume_depletion",
+                  "state": "absent"
+                }
+              }
+            },
+            {
+              "id": "aid_crit_infectious_excluded",
+              "label": "Descarte de colitis infecciosa / Clostridioides difficile en curso o negativo",
+              "group": "exclusion"
+            }
+          ],
+          "evaluation_rules": [
+            {
+              "classification": "Diarrea Antineoplásica COMPLICADA (hospitalización / hidratación IV + RAN + C. difficile)",
+              "required_item_ids": [
+                "aid_crit_active_drug",
+                "aid_crit_dehydration_or_red_flag"
+              ],
+              "excluded_item_ids": [],
+              "label": "Diarrea Antineoplásica COMPLICADA (hospitalización / hidratación IV + RAN + C. difficile)",
+              "clinical_action": "Suspender temporalmente el antineoplásico, iniciar cristaloides IV + reposición de K+/Mg2+, solicitar hemograma con RAN y descartar C. difficile/tiflitis antes de loperamida."
+            },
+            {
+              "classification": "Diarrea Antineoplásica NO COMPLICADA (CTCAE Grado 1–2 ambulatoria)",
+              "required_item_ids": [
+                "aid_crit_active_drug",
+                "aid_crit_infectious_excluded"
+              ],
+              "excluded_item_ids": [
+                "aid_crit_dehydration_or_red_flag"
+              ],
+              "label": "Diarrea Antineoplásica NO COMPLICADA (CTCAE Grado 1–2 ambulatoria)",
+              "clinical_action": "Rehidratación oral (SRO), loperamida pauta estándar y vigilancia a las 24–48 h; coordinar ajuste de dosis con Oncología."
+            }
+          ]
+        }
+      ],
+      "evolution": {
+        "natural_history_untreated": "Sin reposición hidroelectrolítica ni ajuste del esquema oncológico, progresa rápidamente a deshidratación grave, lesión renal aguda prerrenal, hipopotasemia arritmogénica y choque hipovolémico o séptico si coexiste neutropenia.",
+        "expected_course_treated": "Con reposición hidroelectrolítica precoz, pausa transitoria del agente causal (según grado CTCAE) y exclusión de infección, la mayoría resuelve en 48–96 horas permitiendo reintroducción ajustada por Oncología.",
+        "response_milestones": [
+          {
+            "timeframe": "24–48 horas (reevaluación clínica y de seguridad)",
+            "expected_markers": "Descenso de frecuencia evacuatoria a <=Grado 1, corrección de ortostatismo, diuresis >=0.5 mL/kg/h y RAN >=1,000/mm³.",
+            "action_if_no_response": "Escalar a internación con hidratación IV continua, suspender loperamida si fiebre/sangre/neutropenia y considerar octreótide SC + TC abdomen."
+          },
+          {
+            "timeframe": "3–7 días (recuperación mucosa y decisión oncológica)",
+            "expected_markers": "Resolución completa de diarrea, normalización de creatinina/K+/Mg2+ y descarte microbiológico negativo.",
+            "action_if_no_response": "Reevaluación conjunta con Oncología Médica para reducción de dosis del CDK4/6i o cambio de esquema."
+          }
+        ],
+        "stages_or_phenotypes": [
+          "Diarrea no complicada (CTCAE Grado 1–2 sin signos de alarma ni neutropenia)",
+          "Diarrea complicada (CTCAE Grado 3–4 o cualquier grado con deshidratación, fiebre, neutropenia, dolor severo o sangre)"
+        ],
+        "complications": [
+          "Lesión renal aguda prerrenal y necrosis tubular aguda",
+          "Hipopotasemia e hipomagnesemia sintomáticas (prolongación QTc)",
+          "Enterocolitis neutropénica (tiflitis) o sepsis en pacientes con RAN <500/mm³",
+          "Colitis concomitante por Clostridioides difficile"
+        ],
+        "prognosis": "Favorable con hidratación precoz y pausa oportuna del agente causal; mortalidad concentrada en casos con sepsis neutropénica o IRA no tratada.",
+        "escalation_or_hospitalization_criteria": [
+          "Signos de deshidratación, ortostatismo o intolerancia oral",
+          "Fiebre >=38.0 °C o RAN <1,000/mm³",
+          "CTCAE Grado 3–4 (>=7 deposiciones/día sobre basal) o hematoquecia/dolor peritoneal"
+        ],
+        "follow_up_and_monitoring": "Control estricto de diuresis, presión arterial ortostática, balance hídrico, creatinina/K+/Mg2+ y RAN diario hasta resolución a <=Grado 1; revalorar en urgencias si fiebre o >24–48 h sin respuesta."
+      },
+      "treatment_schemes": [
+        {
+          "scenario_id": "aid_complicated_dehydration_iv",
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "aid_1L_iv_rehydration_hold",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "ABC_6_7_BREAST_CANCER_2024",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Pausar inhibidor CDK4/6 ante toxicidad GI >=Grado 2 persistente o Grado 3–4 y reevaluar con Oncología."
+                },
+                {
+                  "guideline_id": "KDIGO_AKI_2012",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Reposición con cristaloides isotónicos balanceados para restaurar perfusión renal y prevenir IRA prerrenal."
+                },
+                {
+                  "guideline_id": "MASCC_ESMO_CINV_2023",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level A",
+                  "section_or_note": "Soporte antiemético seguro si coexisten náuseas o intolerancia oral (monitorizar QTc si coexiste ribociclib o hipopotasemia)."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Cristaloide balanceado isotónico (Ringer Lactato o Solución Salina 0.9% IV)",
+                  "inn_en": "balanced_crystalloid_iv",
+                  "drug_class": "Solución cristaloide isotónica de reanimación y reposición de volumen",
+                  "rxcui": "313002",
+                  "atc": [
+                    "B05BB01"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "Bolo inicial 500–1,000 mL IV en 30–60 min según estado hemodinámico",
+                    "maintenance_dose": "Continuar 100–150 mL/h ajustado a diuresis >=0.5 mL/kg/h, pérdidas fecales y Na+/K+",
+                    "route": "iv",
+                    "frequency_label": "Infusión IV continua / bolos reevaluados",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 3,
+                      "label": "24–72 h hasta tolerancia oral y euvolemia"
+                    },
+                    "adjustments": {
+                      "renal": "Vigilar congestión si ERC avanzada; monitorizar creatinina y diuresis horaria.",
+                      "hepatic": "Sin ajuste específico; evaluar ascitis/hipoalbuminemia.",
+                      "elderly_frail": "Bolos más pequeños (250–500 mL) con auscultación pulmonar tras cada bolo.",
+                      "pregnancy_lactation": "Seguro en embarazo."
+                    },
+                    "tdm_target": "Diuresis >=0.5 mL/kg/h, desaparición de ortostatismo y normalización de creatinina",
+                    "monitoring_parameters": [
+                      "Presión arterial y FC ortostática",
+                      "Diuresis horaria",
+                      "Ionograma (Na+, K+, Mg2+)",
+                      "Creatinina sérica"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 2000.0,
+                      "route": "iv",
+                      "infusion_mode": "continuous",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 2,
+                      "loading_dose_given": true,
+                      "indication": "aid_iv_rehydration",
+                      "indication_criticality": 92,
+                      "relapse_daily_hazard": 0.05
+                    },
+                    "interaction_watch_notes": "Evitar AINEs y evaluar suspensión transitoria de IECA/ARA-II/diuréticos/iSGLT2 durante la depleción de volumen."
+                  }
+                },
+                {
+                  "drug_name_es": "Ondansetrón IV/VO (solo si náuseas/vómitos que impiden hidratación oral; vigilar QTc y K+)",
+                  "inn_en": "ondansetron",
+                  "drug_class": "Antagonista selectivo 5-HT3 antiemético",
+                  "rxcui": "26225",
+                  "atc": [
+                    "A04AA01"
+                  ],
+                  "role_in_regimen": "adjunct",
+                  "posology": {
+                    "loading_dose": "4–8 mg IV lento en 5–15 min",
+                    "maintenance_dose": "4–8 mg IV/VO cada 8 horas PRN (máx 16 mg/dosis IV)",
+                    "route": "iv",
+                    "frequency_label": "Cada 8 horas según necesidad",
+                    "dosing_interval_days": 0.33,
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 3,
+                      "label": "1–3 días hasta control emético"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Máximo 8 mg/día en insuficiencia hepática grave (Child-Pugh C).",
+                      "elderly_frail": "Corregir K+ y Mg2+ y vigilar QTc si usa ribociclib u otros fármacos QT_KNOWN.",
+                      "pregnancy_lactation": "Evaluación riesgo-beneficio."
+                    },
+                    "tdm_target": "Control de náuseas y tolerancia a hidratación oral",
+                    "monitoring_parameters": [
+                      "ECG / QTc si hipopotasemia o ribociclib",
+                      "K+ y Mg2+ séricos"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "ondansetron",
+                    "medication_order_template": {
+                      "daily_dose_mg": 16.0,
+                      "route": "iv",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 2,
+                      "loading_dose_given": true,
+                      "indication": "aid_antiemetic_support",
+                      "indication_criticality": 65,
+                      "relapse_daily_hazard": 0.02
+                    },
+                    "interaction_watch_notes": "Verificado en PASCAL-Rx v2.1 (QT_CONDITIONAL): corregir K+/Mg2+ antes de administrar; precaución extra con ribociclib (L01EF02)."
+                  }
+                }
+              ],
+              "line_rank": 1,
+              "line_kind": "1L_preferred",
+              "line_label": "1.ª Línea: Pausa temporal del antineoplásico + Hidratación IV isotónica + Reposición de K+/Mg2+ + Antiemético si náuseas",
+              "selection_criteria": "1.ª Línea: Pausa temporal del antineoplásico + Hidratación IV isotónica + Reposición de K+/Mg2+ + Antiemético si náuseas",
+              "non_pharmacological_measures": [
+                "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+                "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+              ]
+            },
+            {
+              "line_id": "aid_2L_febrile_neutropenia_rescue",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "IDSA_FEBRILE_NEUTROPENIA_2011",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level A",
+                  "section_or_note": "En neutropenia febril con foco abdominal/diarrea complicada iniciar carbapenémico antipseudomónico (meropenem) dentro de la primera hora tras hemocultivos."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Meropenem IV (exclusivamente si se confirma neutropenia febril o sepsis abdominal)",
+                  "inn_en": "meropenem",
+                  "drug_class": "Carbapenémico antipseudomónico y antianaerobio",
+                  "rxcui": "29561",
+                  "atc": [
+                    "J01DH02"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "1 g IV en 30 min STAT tras hemocultivos",
+                    "maintenance_dose": "1 g IV cada 8 horas",
+                    "route": "iv",
+                    "frequency_label": "Cada 8 horas IV",
+                    "dosing_interval_days": 0.33,
+                    "duration": {
+                      "min_days": 5,
+                      "max_days": 10,
+                      "label": "5–10 días hasta recuperación de RAN y control clínico"
+                    },
+                    "adjustments": {
+                      "renal": "CrCl 26–50 mL/min: 1 g c/12 h; CrCl 10–25: 500 mg c/12 h; <10: 500 mg c/24 h.",
+                      "hepatic": "Sin ajuste hepático.",
+                      "elderly_frail": "Ajustar estrictamente a TFG estimada (riesgo de neurotoxicidad).",
+                      "pregnancy_lactation": "Compatible cuando está indicado."
+                    },
+                    "tdm_target": "Defervescencia en 48–72 h y estabilidad hemodinámica",
+                    "monitoring_parameters": [
+                      "RAN diario",
+                      "Hemocultivos",
+                      "Creatinina sérica",
+                      "Signos peritoneales"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "linked_verified",
+                    "pascal_rx_drug_id": "meropenem",
+                    "medication_order_template": {
+                      "daily_dose_mg": 3000.0,
+                      "route": "iv",
+                      "infusion_mode": "extended",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 7,
+                      "loading_dose_given": true,
+                      "indication": "aid_neutropenic_enterocolitis_sepsis",
+                      "indication_criticality": 98,
+                      "relapse_daily_hazard": 0.12
+                    },
+                    "interaction_watch_notes": "Verificado en PASCAL-Rx v2.1: CONTRAINDICADO con ácido valproico (descenso drástico de niveles de valproato)."
+                  }
+                }
+              ],
+              "line_rank": 2,
+              "line_kind": "2L_alternative",
+              "line_label": "2.ª Línea (SOLO si fiebre >=38 °C + RAN <500/mm³ o sepsis/tiflitis): Cobertura antipseudomónica/anaerobia empírica",
+              "selection_criteria": "2.ª Línea (SOLO si fiebre >=38 °C + RAN <500/mm³ o sepsis/tiflitis): Cobertura antipseudomónica/anaerobia empírica",
+              "non_pharmacological_measures": [
+                "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+                "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+              ]
+            }
+          ],
+          "scenario_label": "Diarrea antineoplásica complicada (CTCAE Grado >=3 o con signos de deshidratación / alerta)",
+          "care_settings": [
+            "emergency",
+            "ward",
+            "outpatient"
+          ],
+          "patient_population": "Adultos (>=18 años)",
+          "default_horizon_days": 5
+        },
+        {
+          "scenario_id": "aid_uncomplicated_grade1_2",
+          "has_applicable_guidelines": true,
+          "lines": [
+            {
+              "line_id": "aid_uncomp_1L_loperamide_ors",
+              "guideline_recommendations": [
+                {
+                  "guideline_id": "ABC_6_7_BREAST_CANCER_2024",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "En diarrea no complicada por inhibidores CDK4/6 iniciar loperamida precoz + hidratación oral y contactar equipo de Oncología si persiste >24–48 h."
+                },
+                {
+                  "guideline_id": "ACG_ACUTE_DIARRHEA_2016",
+                  "recommendation_class": "Class I",
+                  "evidence_level": "Level B",
+                  "section_or_note": "Loperamida es segura en diarrea acuosa afebril no disentérica; evitarla si fiebre alta o hematoquecia."
+                }
+              ],
+              "regimen_drugs": [
+                {
+                  "drug_name_es": "Loperamida VO (pauta estándar en diarrea oncológica no complicada)",
+                  "inn_en": "loperamide",
+                  "drug_class": "Antidiarreico opioide periférico (inhibidor de motilidad)",
+                  "rxcui": "6468",
+                  "atc": [
+                    "A07DA03"
+                  ],
+                  "role_in_regimen": "primary",
+                  "posology": {
+                    "loading_dose": "4 mg VO tras la primera deposición líquida no complicada",
+                    "maintenance_dose": "2 mg VO tras cada deposición líquida (máximo 16 mg/día; suspender si 12 h sin diarrea)",
+                    "route": "oral",
+                    "frequency_label": "Tras cada deposición líquida (máx 16 mg/día)",
+                    "dosing_interval_days": 1.0,
+                    "duration": {
+                      "min_days": 1,
+                      "max_days": 2,
+                      "label": "Reevaluación obligatoria a las 24–48 h"
+                    },
+                    "adjustments": {
+                      "renal": "Sin ajuste renal.",
+                      "hepatic": "Precaución en hepatopatía severa por metabolismo de primer paso.",
+                      "elderly_frail": "Vigilar íleo y constipación de rebote.",
+                      "pregnancy_lactation": "Usar solo si beneficio supera riesgo."
+                    },
+                    "tdm_target": "Resolución a <=Grado 1 en 24–48 horas",
+                    "monitoring_parameters": [
+                      "Frecuencia de deposiciones",
+                      "Aparición de fiebre o sangre en heces",
+                      "Distensión abdominal"
+                    ]
+                  },
+                  "pascal_concomitant_link": {
+                    "link_status": "pending_rx_monograph",
+                    "pascal_rx_drug_id": null,
+                    "medication_order_template": {
+                      "daily_dose_mg": 8.0,
+                      "route": "oral",
+                      "infusion_mode": "bolus",
+                      "therapy_status": "new_start",
+                      "days_on_therapy": 2,
+                      "loading_dose_given": true,
+                      "indication": "aid_uncomplicated_antimotility",
+                      "indication_criticality": 72,
+                      "relapse_daily_hazard": 0.03
+                    },
+                    "interaction_watch_notes": "Protegida por Matriz Tier-2 ATC (A07DA -> ANTIMOTILITY_GI): suspender de inmediato si fiebre, neutropenia, C. difficile positivo o megacolon."
+                  }
+                }
+              ],
+              "line_rank": 1,
+              "line_kind": "1L_preferred",
+              "line_label": "1.ª Línea Ambulatoria: Sales de Rehidratación Oral (SRO) + Loperamida (una vez descartada fiebre/sangre/neutropenia)",
+              "selection_criteria": "1.ª Línea Ambulatoria: Sales de Rehidratación Oral (SRO) + Loperamida (una vez descartada fiebre/sangre/neutropenia)",
+              "non_pharmacological_measures": [
+                "Monitorizar balance hidroelectrolítico, diuresis horaria y signos de ortostatismo.",
+                "Dieta blanda astringente y evitar lácteos/cafeína hasta resolución de la diarrea."
+              ]
+            }
+          ],
+          "scenario_label": "Diarrea antineoplásica NO complicada (CTCAE Grado 1–2, afebril, RAN normal, sin sangre ni deshidratación)",
+          "care_settings": [
+            "emergency",
+            "ward",
+            "outpatient"
+          ],
+          "patient_population": "Adultos (>=18 años)",
+          "default_horizon_days": 5
+        }
+      ],
+      "drug_disease_guardrails": [
+        {
+          "id": "DXGR_AID_LOPERAMIDE_FEVER_DYSENTERY_NEUTROPENIA",
+          "severity": "AVOID",
+          "trigger_drug_ids": [],
+          "trigger_atc_prefixes": [
+            "A07DA"
+          ],
+          "trigger_rx_tags": [
+            "ANTIMOTILITY_GI"
+          ],
+          "message": "Loperamida (A07DA) en diarrea oncológica con sospecha de complicación: EVITAR su uso hasta descartar fiebre >=38 °C, hematoquecia, neutropenia (RAN <1,000/mm³) o Clostridioides difficile por riesgo de megacolon tóxico y translocación bacteriana.",
+          "guideline_ref": "ACG_ACUTE_DIARRHEA_2016"
+        },
+        {
+          "id": "DXGR_AID_CDK46_STRONG_CYP3A4_INH",
+          "severity": "CONTRAINDICATED",
+          "trigger_drug_ids": [
+            "clarithromycin",
+            "voriconazole",
+            "posaconazole_susp"
+          ],
+          "trigger_atc_prefixes": [
+            "J01FA09",
+            "J02AC"
+          ],
+          "trigger_rx_tags": [
+            "CYP3A4_STRONG_INH"
+          ],
+          "message": "Inhibidor potente de CYP3A4 (claritromicina, voriconazol, posaconazol) en paciente bajo inhibidor CDK4/6 (palbociclib/ribociclib/abemaciclib): CONTRAINDICADO por aumento marcado de exposición plasmática del CDK4/6i con riesgo de neutropenia severa y toxicidad GI.",
+          "guideline_ref": "ABC_6_7_BREAST_CANCER_2024"
+        },
+        {
+          "id": "DXGR_AID_NSAID_NEPHROTOX_VOLUME_DEPLETION",
+          "severity": "AVOID",
+          "trigger_drug_ids": [
+            "ibuprofen"
+          ],
+          "trigger_atc_prefixes": [
+            "M01A"
+          ],
+          "trigger_rx_tags": [
+            "NSAID"
+          ],
+          "message": "AINEs en diarrea aguda con depleción de volumen: EVITAR por vasoconstricción aferente renal (riesgo elevado de IRA prerrenal aguda) y lesión mucosa gastrointestinal.",
+          "guideline_ref": "KDIGO_AKI_2012"
+        }
+      ],
+      "provenance": [
+        {
+          "type": "GUIDELINE",
+          "id": "ABC_6_7_BREAST_CANCER_2024"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "NCCN_BREAST_CANCER_2026"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "ACG_ACUTE_DIARRHEA_2016"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "IDSA_FEBRILE_NEUTROPENIA_2011"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "IDSA_SHEA_CDI_2021"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "ACG_CDI_2026"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "MASCC_ESMO_CINV_2023"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "KDIGO_AKI_2012"
+        },
+        {
+          "type": "GUIDELINE",
+          "id": "KDIGO_DYSKALEMIA_2020"
+        },
+        {
+          "type": "PMID",
+          "id": "38896983",
+          "note": "Cardoso et al. Breast 2024: ABC 6 & 7 International Consensus Guidelines for Advanced Breast Cancer"
+        },
+        {
+          "type": "PMID",
+          "id": "27068718",
+          "note": "Riddle et al. Am J Gastroenterol 2016: ACG Clinical Guideline on Acute Diarrheal Infections in Adults"
+        },
+        {
+          "type": "ICD11",
+          "id": "DB33.Y"
+        }
+      ],
+      "editorial_governance": {
+        "status": "verified_l4",
+        "ai_assisted_draft": true,
+        "clinical_payload_sha256": "9ccfde3932fc4269",
+        "last_verified_at": "2026-12-18",
+        "next_review_due": "2028-12-18",
+        "reviewers": [
+          {
+            "role": "specialist_medical_author_hemato_oncology",
+            "status": "verified",
+            "date": "2026-12-18"
+          }
+        ]
+      }
+    },
     "antiphospholipid_syndrome": {
       "id": "antiphospholipid_syndrome",
       "name_es": "Síndrome Antifosfolípido (SAF y SAF Catastrófico)",
@@ -202928,7 +204911,7 @@
           "evidence_grade": "C",
           "evidence_origin": "expert_calibrated",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "clinical_pearl": "Tras descartar causa orgánica/infecciosa, responde habitualmente a secuestradores de ácidos biliares (colestiramina)."
         }
@@ -202945,8 +204928,8 @@
           "high": 0.1
         },
         "emergency": {
-          "low": 0.05,
-          "high": 0.12
+          "low": 0.008,
+          "high": 0.025
         },
         "ward": {
           "low": 0.08,
@@ -203817,7 +205800,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "46ea0b8cc5398876",
+        "clinical_payload_sha256": "f4a2468138e5c16a",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -224556,7 +226539,7 @@
           "is_red_flag": false,
           "coarse_parent_ids": [
             "concept_visual_loss_red_eye",
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0012122",
           "snomed_ct": "410692006",
@@ -225315,7 +227298,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "59a1ea632707e6a0",
+        "clinical_payload_sha256": "30c86340e206cbe1",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -248820,7 +250803,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "9407c6e50d68285b",
+        "clinical_payload_sha256": "b45e8ca99d820eec",
         "last_verified_at": "2026-12-17",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -248830,7 +250813,27 @@
             "date": "2026-12-17"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "metastatic_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "rationale": "En enfermedad neoplásica metastásica activa, la probabilidad pre-test de metástasis cerebrales con edema vasogénico alcanza el 8–18%."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.05,
+            "high": 0.12
+          },
+          "rationale": "Cáncer activo eleva la probabilidad pre-test de metástasis cerebrales."
+        }
+      ]
     },
     "breast_cancer": {
       "id": "breast_cancer",
@@ -264487,8 +266490,8 @@
           "high": 0.2
         },
         "emergency": {
-          "low": 0.05,
-          "high": 0.14
+          "low": 0.015,
+          "high": 0.045
         }
       },
       "clinical_loss_profile": {
@@ -265048,7 +267051,7 @@
             "date": "2026-12-17"
           }
         ],
-        "clinical_payload_sha256": "de6d752a7d4c32ba"
+        "clinical_payload_sha256": "ade75843b7deefb6"
       }
     },
     "cadasil_small_vessel": {
@@ -291217,7 +293220,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -292062,7 +294065,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "9e3628e1c222917d",
+        "clinical_payload_sha256": "215d7dc270193714",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -293089,7 +295092,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -293820,7 +295823,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "9a9aa808b14768e8",
+        "clinical_payload_sha256": "9a63647f06a5e2be",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -293978,7 +295981,7 @@
           "evidence_grade": "C",
           "evidence_origin": "expert_calibrated",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_gi_bleeding_hematemesis_melena"
           ],
           "clinical_pearl": "La presencia de proctitis rectal activa define fístula compleja y condiciona la respuesta a biológicos y la contraindicación de cirugía reparadora directa."
@@ -294911,7 +296914,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "6ec6005ee464f7da",
+        "clinical_payload_sha256": "4f60f9005fa0917c",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -315934,7 +317937,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "6bf758f326a5aaa3",
+        "clinical_payload_sha256": "c5911eee22e77cfd",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -315944,7 +317947,18 @@
             "date": "2026-12-17"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "checkpoint_inhibitor",
+          "override_prior": {
+            "low": 0.18,
+            "high": 0.36
+          },
+          "rationale": "En pacientes bajo inhibidores de punto de control inmunitario (anti-PD-1/PD-L1/CTLA-4) con diarrea, la colitis inmunomediada alcanza 18–36% pre-test."
+        }
+      ]
     },
     "chemical_asphyxiant_h2s": {
       "id": "chemical_asphyxiant_h2s",
@@ -335787,7 +337801,7 @@
           "hpo_id": "HP:0002583",
           "snomed_ct": "64226004",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_abdominal_pain_acute"
           ]
         },
@@ -336604,7 +338618,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "05a5335057e828a8",
+        "clinical_payload_sha256": "afdff5d264d1c551",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -343603,7 +345617,7 @@
           "phase": "established",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_lymphadenopathy_weight_loss"
           ],
           "hpo_id": "HP:0004395",
@@ -344519,7 +346533,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "4986a62b868a293f",
+        "clinical_payload_sha256": "3ed7f17188394a29",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -353968,7 +355982,7 @@
           "phase": "established",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002570",
           "snomed_ct": "66187002",
@@ -354771,7 +356785,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "fa4eab1249513e40",
+        "clinical_payload_sha256": "24f1e0761a71c506",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -365332,8 +367346,8 @@
           "high": 0.12
         },
         "emergency": {
-          "low": 0.02,
-          "high": 0.06
+          "low": 0.03,
+          "high": 0.08
         },
         "icu": {
           "low": 0.05,
@@ -365890,7 +367904,7 @@
       "editorial_governance": {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "fac1df132969faf1",
+        "clinical_payload_sha256": "d3ec602369a16603",
         "last_verified_at": "2026-12-15",
         "next_review_due": "2027-12-15",
         "reviewers": [
@@ -375842,7 +377856,7 @@
           "phase": "established",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -376650,7 +378664,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "d46374397f80dbb3",
+        "clinical_payload_sha256": "ce6341b309fcd476",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -396927,7 +398941,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_abdominal_pain_acute"
           ],
           "hpo_id": "HP:0002028",
@@ -397719,7 +399733,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "1574fdb559bb1d5e",
+        "clinical_payload_sha256": "3237e3d0c135c455",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -400707,7 +402721,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -401592,7 +403606,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "baabe2aa6b07d5a1",
+        "clinical_payload_sha256": "8a79124a27ae91e9",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -405391,7 +407405,7 @@
           "hpo_id": "HP:0002570",
           "snomed_ct": "66187002",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ]
         },
         {
@@ -406220,7 +408234,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "34f805c27d685a4b",
+        "clinical_payload_sha256": "a062949f57359b33",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -411428,9 +413442,19 @@
               "points": 1,
               "prefill_rule": {
                 "true_when": {
-                  "op": "finding",
-                  "id": "active_cancer_immobilization_or_prior_vte",
-                  "state": "present"
+                  "op": "any_of",
+                  "rules": [
+                    {
+                      "op": "finding",
+                      "id": "active_cancer_immobilization_or_prior_vte",
+                      "state": "present"
+                    },
+                    {
+                      "op": "modifier_bool",
+                      "key": "active_cancer",
+                      "value": true
+                    }
+                  ]
                 },
                 "false_when": {
                   "op": "finding",
@@ -411722,7 +413746,7 @@
       "editorial_governance": {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "7b8b6576919ea149",
+        "clinical_payload_sha256": "6be2812ffae5408c",
         "last_verified_at": "2026-12-15",
         "next_review_due": "2027-12-15",
         "reviewers": [
@@ -411732,7 +413756,27 @@
             "date": "2026-12-15"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "metastatic_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.1,
+            "high": 0.22
+          },
+          "rationale": "La neoplasia metastásica activa eleva la probabilidad pre-test de TVP (Wells TVP +1)."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "rationale": "El cáncer activo eleva la probabilidad pre-test de trombosis venosa profunda (ASH 2020)."
+        }
+      ]
     },
     "delirium_acute_confusional": {
       "id": "delirium_acute_confusional",
@@ -469477,7 +471521,7 @@
           "coarse_parent_ids": [
             "concept_abdominal_pain_acute",
             "concept_nausea_vomiting",
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002027",
           "snomed_ct": "21522001",
@@ -470614,7 +472658,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "a18c1a9b95032bd7",
+        "clinical_payload_sha256": "bf6edd3b3707999a",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -490272,7 +492316,7 @@
           "is_red_flag": false,
           "coarse_parent_ids": [
             "concept_abdominal_pain_acute",
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002027",
           "snomed_ct": "21522001",
@@ -491194,7 +493238,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "cd4a798f89e495fc",
+        "clinical_payload_sha256": "7176787a855bac14",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -495953,7 +497997,7 @@
       "editorial_governance": {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "58706b55b7b82a62",
+        "clinical_payload_sha256": "e067417610ea34ec",
         "last_verified_at": "2026-12-15",
         "next_review_due": "2027-12-15",
         "reviewers": [
@@ -495963,7 +498007,36 @@
             "date": "2026-12-15"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cytotoxic_chemo",
+          "override_prior": {
+            "low": 0.12,
+            "high": 0.26
+          },
+          "rationale": "En pacientes bajo quimioterapia citotóxica activa, la probabilidad pre-test de neutropenia febril se eleva al 12–26% (IDSA)."
+        },
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cdk4_6_inhibitor",
+          "override_prior": {
+            "low": 0.05,
+            "high": 0.13
+          },
+          "rationale": "Los inhibidores CDK4/6 inducen neutropenia grado 3–4 frecuente (aunque con menor tasa de neutropenia febril que quimioterapia citotóxica); obliga a verificar RAN."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.04,
+            "high": 0.1
+          },
+          "rationale": "Neoplasia activa incrementa el espectro pre-test de neutropenia febril frente a urgencias generales."
+        }
+      ]
     },
     "fetal_growth_restriction": {
       "id": "fetal_growth_restriction",
@@ -500756,8 +502829,19 @@
             "date": "2026-12-17"
           }
         ],
-        "clinical_payload_sha256": "0f0da20791f1ed20"
-      }
+        "clinical_payload_sha256": "33e2554136664b4a"
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cytotoxic_chemo",
+          "override_prior": {
+            "low": 0.04,
+            "high": 0.1
+          },
+          "rationale": "La exposición a quimioterapia citotóxica (incluyendo fluoropirimidinas) eleva el riesgo pre-test de toxicidad severa mucosa/hematológica."
+        }
+      ]
     },
     "focal_segmental_glomerulosclerosis": {
       "id": "focal_segmental_glomerulosclerosis",
@@ -528694,11 +530778,10 @@
           "severity": "CONTRAINDICATED",
           "trigger_drug_ids": [],
           "trigger_atc_prefixes": [
-            "L01CE02",
-            "L01"
+            "L01CE02"
           ],
           "trigger_rx_tags": [
-            "MYELOSUPPRESSIVE"
+            "IRINOTECAN_UGT1A1"
           ],
           "message": "Deficiencia UGT1A1 (síndrome de Gilbert UGT1A1*28/*28 o Crigler-Najjar): alto riesgo de toxicidad severa/letal (neutropenia febril y diarrea grave) con irinotecán por acumulación de SN-38; exige reducción obligatoria de dosis inicial o esquema alternativo.",
           "guideline_ref": "INHERITED_HYPERBILI_CONSENSUS_2025"
@@ -528764,7 +530847,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "194f68c55931ab22",
+        "clinical_payload_sha256": "8d4899ec3bec4611",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -534405,8 +536488,7 @@
             "doxycycline"
           ],
           "trigger_rx_tags": [
-            "RETINOID_SYSTEMIC",
-            "TERATOGEN_HIGH_RISK"
+            "RETINOID_SYSTEMIC"
           ],
           "message": "Doxiciclina + isotretinoína/retinoides sistémicos: riesgo grave de hipertensión intracraneal benigna (pseudotumor cerebri) con pérdida visual. Reemplazar doxiciclina por azitromicina 1 g VO dosis única.",
           "guideline_ref": "CDC_STI_PID_2021"
@@ -534468,7 +536550,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "2cfad7c9e80b18ab",
+        "clinical_payload_sha256": "57f9c03073338cf4",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -552256,7 +554338,6 @@
           ],
           "trigger_rx_tags": [
             "SIMVASTATIN_SENSITIVE_3A4",
-            "CYP3A4_SUBSTRATE",
             "QT_KNOWN"
           ],
           "message": "Claritromicina (inhibidor potente CYP3A4/P-gp y QT_KNOWN) + simvastatina/atorvastatina o amiodarona: CONTRAINDICADO con simvastatina por riesgo de rabdomiólisis severa y alto riesgo de Torsades de Pointes con amiodarona. Suspender la estatina durante los 14 días o preferir cuádruple terapia con bismuto (ACG 2024).",
@@ -552339,7 +554420,7 @@
       "editorial_governance": {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "e3867ed57d3149b4",
+        "clinical_payload_sha256": "1e30cc73c5f3ce82",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -590131,7 +592212,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "398065da26a68c72",
+        "clinical_payload_sha256": "49c022a663a4eecd",
         "last_verified_at": "2026-12-17",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -590141,7 +592222,27 @@
             "date": "2026-12-17"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "metastatic_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "rationale": "La enfermedad oncológica metastásica (especialmente mama, pulmón, riñón o mieloma) eleva la probabilidad pre-test de hipercalcemia maligna al 8–18%."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.05,
+            "high": 0.13
+          },
+          "rationale": "El cáncer activo eleva la probabilidad pre-test de hipercalcemia tumoral con deshidratación asociada."
+        }
+      ]
     },
     "hypercalcemic_crisis": {
       "id": "hypercalcemic_crisis",
@@ -608788,7 +610889,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -609512,7 +611613,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "e966ec413908f0cb",
+        "clinical_payload_sha256": "bb7f1728f32e39c9",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -656174,7 +658275,7 @@
           "hpo_id": "HP:0002014",
           "snomed_ct": "267425008",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "lr_pos": {
             "low": 2.4,
@@ -656205,7 +658306,7 @@
           "hpo_id": "HP:0002028",
           "snomed_ct": "235742009",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "lr_pos": {
             "low": 3.0,
@@ -656874,7 +658975,7 @@
             "date": "2026-12-17"
           }
         ],
-        "clinical_payload_sha256": "e393b6d0e3e850df"
+        "clinical_payload_sha256": "4896f6db8905b31b"
       }
     },
     "lambert_eaton_myasthenic": {
@@ -699542,7 +701643,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_abdominal_pain_acute"
           ],
           "hpo_id": "HP:0031284",
@@ -700339,7 +702440,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "5748e9cf9436276d",
+        "clinical_payload_sha256": "844882520e0d62a4",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -716994,7 +719095,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "809de49a2d4fd5dd",
+        "clinical_payload_sha256": "e7cc236681cead4b",
         "last_verified_at": "2026-12-17",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -717004,7 +719105,27 @@
             "date": "2026-12-17"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "metastatic_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "rationale": "En pacientes con cáncer metastásico (especialmente mama, próstata, pulmón), la compresión medular metastásica eleva su espectro pre-test al 8–18%."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.05,
+            "high": 0.12
+          },
+          "rationale": "Cáncer activo eleva la sospecha pre-test de compresión medular neoplásica."
+        }
+      ]
     },
     "metformin_sulfonylurea_overdose": {
       "id": "metformin_sulfonylurea_overdose",
@@ -721076,7 +723197,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -721832,7 +723953,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "82412760f00ff32f",
+        "clinical_payload_sha256": "8f4a9d34ee20032e",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -751467,7 +753588,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "2aca870bb546c690",
+        "clinical_payload_sha256": "73fd011bd3421f3b",
         "last_verified_at": "2026-12-17",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -751477,7 +753598,36 @@
             "date": "2026-12-17"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cytotoxic_chemo",
+          "override_prior": {
+            "low": 0.08,
+            "high": 0.18
+          },
+          "rationale": "En pacientes con quimioterapia citotóxica reciente y diarrea/dolor abdominal, la enterocolitis neutropénica (tiflitis) eleva su riesgo pre-test al 8–18% y exige descartar neutropenia."
+        },
+        {
+          "modifier_key": "antineoplastic_therapy",
+          "modifier_value": "cdk4_6_inhibitor",
+          "override_prior": {
+            "low": 0.04,
+            "high": 0.11
+          },
+          "rationale": "Los inhibidores CDK4/6 (palbociclib/ribociclib/abemaciclib) conllevan neutropenia frecuente; ante diarrea aguda y terreno oncológico exige descartar colitis/tiflitis neutropénica con hemograma."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.03,
+            "high": 0.09
+          },
+          "rationale": "El cáncer activo eleva la probabilidad pre-test de enterocolitis neutropénica frente a población general."
+        }
+      ]
     },
     "necrotizing_vasculitis_leukocytoclastic": {
       "id": "necrotizing_vasculitis_leukocytoclastic",
@@ -761194,7 +763344,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -762012,7 +764162,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "41b015f23c2fa7fc",
+        "clinical_payload_sha256": "6f312990d3021e3d",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -785517,8 +787667,7 @@
           "is_red_flag": false,
           "coarse_parent_ids": [
             "concept_tachycardia",
-            "concept_nausea_vomiting",
-            "concept_diarrhea_acute"
+            "concept_nausea_vomiting"
           ],
           "hpo_id": "HP:0011499",
           "snomed_ct": "87132004",
@@ -785598,8 +787747,8 @@
       },
       "pretest_priors_by_setting": {
         "emergency": {
-          "low": 0.08,
-          "high": 0.18
+          "low": 0.008,
+          "high": 0.025
         },
         "ward": {
           "low": 0.06,
@@ -786320,7 +788469,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "98a177ef7b567494",
+        "clinical_payload_sha256": "ddd2b5dd65560864",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -831119,7 +833268,7 @@
           "is_red_flag": false,
           "canonical_concept_id": null,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -831976,7 +834125,7 @@
             "date": "2026-12-17"
           }
         ],
-        "clinical_payload_sha256": "9745f2386ebef1aa"
+        "clinical_payload_sha256": "0f9aa0c3b201eb91"
       }
     },
     "pediatric_celiac_failure_to_thrive": {
@@ -832136,7 +834285,7 @@
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ]
         },
         {
@@ -832855,7 +835004,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "5a44237285124a72",
+        "clinical_payload_sha256": "ef3b3bf21c3aed20",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -887257,7 +889406,7 @@
           "is_red_flag": false,
           "coarse_parent_ids": [
             "concept_abdominal_pain_acute",
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002027",
           "snomed_ct": "21522001",
@@ -888278,7 +890427,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "8191369e9ce198c4",
+        "clinical_payload_sha256": "58733b936f9f90aa",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -899492,8 +901641,7 @@
             "C10AA05"
           ],
           "trigger_rx_tags": [
-            "STATIN_CYP3A4_SENSITIVE",
-            "CYP3A4_SUBSTRATE"
+            "STATIN_CYP3A4_SENSITIVE"
           ],
           "message": "CONTRAINDICADO con itraconazol oral en pitiriasis versicolor: inhibición potente de CYP3A4 multiplica niveles de simvastatina/atorvastatina con alto riesgo de rabdomiólisis. Usar terapia tópica (ketoconazol 2% champú) o suspender temporalmente la estatina.",
           "guideline_ref": "LABEDZ_PITYRIASIS_VERSICOLOR_2023"
@@ -899572,7 +901720,7 @@
             "date": "2026-12-17"
           }
         ],
-        "clinical_payload_sha256": "93a3994ec59c3683"
+        "clinical_payload_sha256": "4bcd524e01efbad2"
       }
     },
     "placenta_accreta_spectrum": {
@@ -944893,8 +947041,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_nausea_vomiting",
-            "concept_diarrhea_acute"
+            "concept_nausea_vomiting"
           ],
           "hpo_id": "HP:0002018",
           "snomed_ct": "422587007",
@@ -944987,8 +947134,8 @@
           "high": 0.35
         },
         "emergency": {
-          "low": 0.05,
-          "high": 0.12
+          "low": 0.008,
+          "high": 0.025
         },
         "ward": {
           "low": 0.02,
@@ -945455,7 +947602,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "0052f53ddfd8ddbf",
+        "clinical_payload_sha256": "25b4e428acb6c21d",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -956934,7 +959081,7 @@
           "evidence_grade": "C",
           "evidence_origin": "expert_calibrated",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_lymphadenopathy_weight_loss"
           ],
           "clinical_pearl": "Frecuente pero no obligatoria (hasta 20–30% presentan anasarca y malabsorción bioquímica con ritmo evacuatorio casi normal)."
@@ -957942,7 +960089,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "a1b8105826383aac",
+        "clinical_payload_sha256": "0eab488450345680",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -963953,7 +966100,19 @@
               "id": "active_malignancy",
               "label": "Cáncer activo (tratamiento en últimos 6 meses o paliativo) [+1]",
               "group": "risk_factors",
-              "points": 1
+              "points": 1,
+              "prefill_rule": {
+                "true_when": {
+                  "op": "modifier_bool",
+                  "key": "active_cancer",
+                  "value": true
+                },
+                "false_when": {
+                  "op": "modifier_bool",
+                  "key": "active_cancer",
+                  "value": false
+                }
+              }
             }
           ],
           "evaluation_rules": [
@@ -964400,7 +966559,7 @@
       "editorial_governance": {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "ea51f305ff6976d4",
+        "clinical_payload_sha256": "2e10b1e366a6fed7",
         "last_verified_at": "2026-12-15",
         "next_review_due": "2027-12-15",
         "reviewers": [
@@ -964410,7 +966569,27 @@
             "date": "2026-12-15"
           }
         ]
-      }
+      },
+      "prior_spectrum_overrides": [
+        {
+          "modifier_key": "metastatic_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.12,
+            "high": 0.24
+          },
+          "rationale": "El cáncer metastásico activo confiere estado protrombótico mayor (Wells +1) con probabilidad pre-test de TEP del 12–24% en urgencias."
+        },
+        {
+          "modifier_key": "active_cancer",
+          "modifier_value": true,
+          "override_prior": {
+            "low": 0.09,
+            "high": 0.19
+          },
+          "rationale": "El cáncer activo eleva el riesgo pre-test de tromboembolismo pulmonar (ESC 2019)."
+        }
+      ]
     },
     "pulmonary_hypertension_pah": {
       "id": "pulmonary_hypertension_pah",
@@ -979740,7 +981919,7 @@
           "phase": "established",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -980479,7 +982658,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "ae63cc057bb41e71",
+        "clinical_payload_sha256": "deb5d083204f5555",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -984638,7 +986817,6 @@
           "is_red_flag": false,
           "canonical_concept_id": null,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
             "concept_dysuria_flank_pain"
           ],
           "hpo_id": "HP:0002014",
@@ -985590,7 +987768,7 @@
       "editorial_governance": {
         "status": "seed_verified_pending_institutional_signoff",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "edc9a568c279ab08",
+        "clinical_payload_sha256": "38363cfc402545cc",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -1031887,7 +1034065,7 @@
           "hpo_id": "HP:0001508",
           "snomed_ct": "432788009",
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ]
         },
         {
@@ -1032755,7 +1034933,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "52abe1f9f301677c",
+        "clinical_payload_sha256": "190021aa9e28250f",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -1042357,7 +1044535,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002014",
           "snomed_ct": "62315008",
@@ -1043217,7 +1045395,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "d903afd5998953e9",
+        "clinical_payload_sha256": "1f76444c90d9b249",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -1046079,7 +1048257,7 @@
           "phase": "established",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -1046710,7 +1048888,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "99115cc2d9a72a9a",
+        "clinical_payload_sha256": "8b5577ed40b33dec",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -1066951,8 +1069129,7 @@
           "is_red_flag": false,
           "canonical_concept_id": "concept_fever",
           "coarse_parent_ids": [
-            "concept_nausea_vomiting",
-            "concept_diarrhea_acute"
+            "concept_nausea_vomiting"
           ],
           "hpo_id": "HP:0001945",
           "snomed_ct": "386661006",
@@ -1067859,7 +1070036,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "d3b6a09c70713147",
+        "clinical_payload_sha256": "0a260a0ce60529ea",
         "last_verified_at": "2026-12-17",
         "next_review_due": "2028-12-17",
         "reviewers": [
@@ -1197847,7 +1200024,7 @@
           "phase": "established",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute",
+            "concept_diarrhea_chronic",
             "concept_lymphadenopathy_weight_loss"
           ],
           "hpo_id": "HP:0002028",
@@ -1198737,7 +1200914,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "f269c4dd8ee7c808",
+        "clinical_payload_sha256": "9bb01ea1670e4c7e",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -1205578,7 +1207755,7 @@
           "phase": "early",
           "is_red_flag": false,
           "coarse_parent_ids": [
-            "concept_diarrhea_acute"
+            "concept_diarrhea_chronic"
           ],
           "hpo_id": "HP:0002028",
           "snomed_ct": "236071009",
@@ -1206384,7 +1208561,7 @@
       "editorial_governance": {
         "status": "verified_l4",
         "ai_assisted_draft": true,
-        "clinical_payload_sha256": "88b7761847c7d694",
+        "clinical_payload_sha256": "0b8077cf3f90ab7d",
         "last_verified_at": "2026-12-18",
         "next_review_due": "2028-12-18",
         "reviewers": [
@@ -1207600,8 +1209777,8 @@
     }
   },
   "explorer_concepts": {
-    "concepts_version": "2.5.0-intellisense-coarse-v3",
-    "last_updated": "2026-12-16",
+    "concepts_version": "3.5.0-v10.3-dehydration-oncology-hygiene",
+    "last_updated": "2026-12-18",
     "description_es": "Vocabulario clínico semiológico canónico v2.2 para PASCAL-Dx: motivos de consulta, curso temporal ALICIA basado en taxonomy.temporal_pattern (escalable a N enfermedades), conceptos vitales canónicos HPO/SNOMED/LOINC con auto-binding anti-colisión, grafo DAG implies/mutually_exclusive, sinónimos coloquiales y paquetes de modalidad.",
     "chief_complaints": [
       {
@@ -1208361,7 +1210538,13 @@
         "disease_targets": {
           "community_acquired_pneumonia": "acute_confusion"
         },
-        "target_propagation": {}
+        "target_propagation": {},
+        "narrative_phrases_es": [
+          "somnolencia",
+          "letargo",
+          "somnolencia o letargo",
+          "alteracion del estado mental"
+        ]
       },
       {
         "concept_id": "concept_fever_refractory",
@@ -1209321,7 +1211504,9 @@
           "signo de blumberg",
           "blumberg positivo",
           "irritacion peritoneal",
-          "dolor a la descompresion"
+          "dolor a la descompresion",
+          "defensa peritoneal",
+          "rebote peritoneal"
         ]
       },
       {
@@ -1209395,8 +1211580,166 @@
           "diarrea aguda",
           "diarrea",
           "deposiciones liquidas",
-          "diarrea acuosa"
-        ]
+          "diarrea acuosa",
+          "cuadro diarreico",
+          "cuadro diarreico agudo",
+          "evacuaciones liquidas"
+        ],
+        "is_red_flag": false,
+        "coarse_evidence_targets": {
+          "clostridioides_difficile_infection": {
+            "lr_pos": {
+              "low": 1.35,
+              "high": 1.9
+            },
+            "lr_neg": {
+              "low": 0.25,
+              "high": 0.5
+            },
+            "axis": "cdi_diarr",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "cdi_watery_diarrhea_ge_3_day_post_antibiotics"
+            ]
+          },
+          "cholera_severe_dehydration": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.85
+            },
+            "axis": "cholera_secretory_purge",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "cholera_profuse_rice_water_diarrhea"
+            ]
+          },
+          "fluoropyrimidine_dpd_toxicity": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "fp_gi_mucositis",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "fp_severe_diarrhea_mucositis_grade3_4"
+            ]
+          },
+          "immune_checkpoint_inhibitor_toxicity": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "irae_gi_colitis",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "irae_severe_colitis_diarrhea_ge_7_or_blood"
+            ]
+          },
+          "cmv_retinitis_colitis": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "cmv_gi_colitis",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "cmv_bloody_diarrhea_abdominal_pain_colitis"
+            ]
+          },
+          "severe_hypokalemia": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.6
+            },
+            "axis": "hk_trig",
+            "r_g": 0.5,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "hypok_diuretic_loop_thiazide_vomiting_diarrhea_or_insulin_trigger"
+            ]
+          },
+          "ischemic_colitis": {
+            "lr_pos": {
+              "low": 1.15,
+              "high": 1.55
+            },
+            "axis": "ic_classic_bleed_pain",
+            "r_g": 0.5,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "ic_sudden_left_cramping_pain_followed_by_hematochezia"
+            ]
+          },
+          "ulcerative_colitis": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "uc_diar",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "uc_chronic_bloody_diarrhea_urgency_and_tenesmus"
+            ]
+          },
+          "toxic_megacolon": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "tm_col",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "tmeg_bloody_diarrhea_ibd_or_cdiff_with_abdominal_distension"
+            ]
+          },
+          "necrotizing_enterocolitis_adult_neutropenic": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.85
+            },
+            "axis": "typh_gi_mucosa",
+            "r_g": 0.6,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "typhlitis_watery_or_bloody_diarrhea_vomiting"
+            ]
+          },
+          "antineoplastic_induced_diarrhea": {
+            "lr_pos": {
+              "low": 1.35,
+              "high": 1.95
+            },
+            "lr_neg": {
+              "low": 0.25,
+              "high": 0.5
+            },
+            "axis": "aid_stool_burden",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "aid_acute_nonbloody_watery_diarrhea_ctcae"
+            ]
+          },
+          "adult_dehydration_volume_depletion": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.8
+            },
+            "axis": "advd_fluid_loss",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "advd_fluid_loss_gi_diarrhea_vomiting_poor_intake"
+            ]
+          }
+        }
       },
       {
         "concept_id": "concept_syncope_presyncope",
@@ -1209581,10 +1211924,25 @@
         "is_red_flag": true,
         "hpo_id": "HP:0000109",
         "snomed_ct": "83128009",
-        "disease_targets": {},
+        "disease_targets": {
+          "acute_kidney_injury": "oliguria_or_anuria_lt_0_5_ml_kg_h",
+          "pediatric_dehydration_ors": "dehyd_oliguria_dry_diapers",
+          "adult_dehydration_volume_depletion": "advd_oliguria_concentrated_urine"
+        },
         "narrative_phrases_es": [
+          "oliguria",
+          "anuria",
           "oligoanuria",
-          "disminucion de la diuresis"
+          "disminucion de la diuresis",
+          "diuresis disminuida",
+          "orina poco",
+          "poca orina"
+        ],
+        "matches_native_finding_ids": [
+          "oliguria_or_anuria_lt_0_5_ml_kg_h"
+        ],
+        "replaces_native_keys": [
+          "acute_kidney_injury:oliguria_or_anuria_lt_0_5_ml_kg_h"
         ]
       },
       {
@@ -1209818,6 +1212176,448 @@
         "domain": "critico_metabolico",
         "loinc_code": "24326-1",
         "disease_targets": {}
+      },
+      {
+        "concept_id": "concept_diarrhea_chronic",
+        "label_es": "Diarrea crónica (>4 semanas) o persistente",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "perfusion_abdomen_skin",
+        "exam_technique": "interview",
+        "domain": "gastrointestinal",
+        "is_red_flag": false,
+        "hpo_id": "HP:0002028",
+        "snomed_ct": "236071009",
+        "disease_targets": {},
+        "narrative_phrases_es": [
+          "diarrea cronica",
+          "diarrea persistente",
+          "esteatorrea",
+          "diarrea de varias semanas",
+          "diarrea de meses"
+        ]
+      },
+      {
+        "concept_id": "concept_dehydration_signs",
+        "label_es": "Signos clínicos de deshidratación / depleción de volumen",
+        "kind": "finding",
+        "granularity": "coarse_symptom",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "perfusion_abdomen_skin",
+        "exam_technique": "inspection",
+        "domain": "constitucional",
+        "is_red_flag": false,
+        "hpo_id": "HP:0001944",
+        "snomed_ct": "34095006",
+        "disease_targets": {},
+        "coarse_evidence_targets": {
+          "acute_kidney_injury": {
+            "lr_pos": {
+              "low": 1.35,
+              "high": 1.95
+            },
+            "lr_neg": {
+              "low": 0.6,
+              "high": 0.85
+            },
+            "axis": "aki_trigger_exposure",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "nephrotoxin_dehydration_or_obstruction_exposure"
+            ]
+          },
+          "acute_infectious_gastroenteritis": {
+            "lr_pos": {
+              "low": 1.35,
+              "high": 1.9
+            },
+            "axis": "age_volume_depletion",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "age_severe_dehydration_hypotension"
+            ]
+          },
+          "acute_diarrhea_travelers": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "volume_depletion",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "td_severe_dehydration_orthostasis_oliguria"
+            ]
+          },
+          "cholera_severe_dehydration": {
+            "lr_pos": {
+              "low": 1.35,
+              "high": 1.95
+            },
+            "axis": "cholera_volume_depletion",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "cholera_severe_dehydration_lethargy"
+            ]
+          },
+          "pediatric_dehydration_ors": {
+            "lr_pos": {
+              "low": 1.45,
+              "high": 2.1
+            },
+            "axis": "dehyd_mucosa",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "dehyd_sunken_eyes_dry_mucosa_no_tears",
+              "dehyd_prolonged_capillary_refill_skin_turgor"
+            ]
+          },
+          "pediatric_acute_gastroenteritis_rotavirus": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.85
+            },
+            "axis": "ped_age_hydration",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "ped_age_mild_moderate_dehydration_signs"
+            ]
+          },
+          "diabetic_ketoacidosis": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "osmotic_diuresis",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "polyuria_polydipsia_dehydration"
+            ]
+          },
+          "diabetic_gastroparesis_keto_euglycemic": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "edka_hemodynamics",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "edka_tachycardia_dehydration",
+              "edka_hypotension_hypovolemia"
+            ]
+          },
+          "hyperosmolar_hyperglycemic_state": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "hhs_volume_deficit",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "hhs_profound_dehydration_polyuria_polydipsia"
+            ]
+          },
+          "hypercalcemia_of_malignancy": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "hcm_renal_volume",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "hcm_polyuria_polydipsia_severe_dehydration"
+            ]
+          },
+          "hypercalcemic_crisis": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "hca_ren",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "hca_severe_polyuria_polydipsia_dehydration_and_aki"
+            ]
+          },
+          "hypernatremia_diabetes_insipidus": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "hn_vol",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "hnat_dry_mucous_membranes_lithium_or_hypercalcemia_n_di"
+            ]
+          },
+          "alcohol_ketoacidosis": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.6
+            },
+            "axis": "aka_hemodynamics",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "aka_tachycardia_volume_depletion",
+              "aka_hypotension_severe_dehydration"
+            ]
+          },
+          "adrenal_crisis": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "adrenal_hemodynamic",
+            "r_g": 0.5,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "adrenal_crisis_refractory_shock_vasopressors"
+            ]
+          },
+          "checkpoint_colitis": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "diarrhea_burden",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "icicol_grade3_4_severe_dehydration_hematochezia"
+            ]
+          },
+          "chemotherapy_induced_nausea_vomiting": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "volume_electrolyte_depletion",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "cinv_intractable_vomiting_dehydration_aki_hypokalemia"
+            ]
+          },
+          "shigellosis_bacillary_dysentery": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "volume_sepsis_instability",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "shig_dehydration_oliguria_or_hypotension_red_flag"
+            ]
+          },
+          "severe_hypokalemia": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "hk_trig",
+            "r_g": 0.5,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "hypok_diuretic_loop_thiazide_vomiting_diarrhea_or_insulin_trigger"
+            ]
+          },
+          "necrotizing_enterocolitis_adult_neutropenic": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "typh_perforation_shock",
+            "r_g": 0.5,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "typhlitis_peritonism_or_septic_hypotension"
+            ]
+          },
+          "severe_metabolic_alkalosis": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "malk_volume_status",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "malk_volume_depletion_orthostasis_contraction"
+            ]
+          },
+          "hypochloremic_metabolic_alkalosis_vomiting": {
+            "lr_pos": {
+              "low": 1.25,
+              "high": 1.75
+            },
+            "axis": "hma_ecf_contraction",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "hma_volume_depletion_orthostasis_dry_mucosa"
+            ]
+          },
+          "cerebral_salt_wasting": {
+            "lr_pos": {
+              "low": 1.2,
+              "high": 1.65
+            },
+            "axis": "csw_volume_depletion",
+            "r_g": 0.55,
+            "evidence_grade": "C",
+            "subsumed_by_native_findings": [
+              "csw_extracellular_hypovolemia_orthostasis_tachycardia"
+            ]
+          },
+          "antineoplastic_induced_diarrhea": {
+            "lr_pos": {
+              "low": 1.3,
+              "high": 1.85
+            },
+            "axis": "aid_volume_status",
+            "r_g": 0.55,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "aid_dehydration_orthostasis_volume_depletion"
+            ]
+          },
+          "adult_dehydration_volume_depletion": {
+            "lr_pos": {
+              "low": 1.45,
+              "high": 2.15
+            },
+            "lr_neg": {
+              "low": 0.45,
+              "high": 0.72
+            },
+            "axis": "advd_mucocutaneous",
+            "r_g": 0.6,
+            "evidence_grade": "B",
+            "subsumed_by_native_findings": [
+              "advd_dry_mucosa_skin_turgor_sunken_eyes",
+              "advd_orthostatic_hypotension_tachycardia"
+            ]
+          }
+        },
+        "narrative_phrases_es": [
+          "signos de deshidratacion",
+          "deshidratacion",
+          "deshidratacion leve",
+          "deshidratacion moderada",
+          "deshidratacion severa",
+          "deshidratacion grave",
+          "deplecion de volumen",
+          "hipovolemia clinica"
+        ]
+      },
+      {
+        "concept_id": "concept_dry_mucous_membranes",
+        "label_es": "Mucosas orales secas / lengua seca",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "perfusion_abdomen_skin",
+        "exam_technique": "inspection",
+        "domain": "constitucional",
+        "is_red_flag": false,
+        "hpo_id": "HP:0000217",
+        "snomed_ct": "87715008",
+        "disease_targets": {
+          "hypernatremia_diabetes_insipidus": "hnat_dry_mucous_membranes_lithium_or_hypercalcemia_n_di",
+          "hypochloremic_metabolic_alkalosis_vomiting": "hma_volume_depletion_orthostasis_dry_mucosa",
+          "pediatric_dehydration_ors": "dehyd_sunken_eyes_dry_mucosa_no_tears",
+          "adult_dehydration_volume_depletion": "advd_dry_mucosa_skin_turgor_sunken_eyes"
+        },
+        "narrative_phrases_es": [
+          "mucosas secas",
+          "mucosa oral seca",
+          "mucosas orales secas",
+          "lengua seca",
+          "boca seca",
+          "xerostomia"
+        ]
+      },
+      {
+        "concept_id": "concept_decreased_skin_turgor",
+        "label_es": "Signo del pliegue cutáneo positivo / turgencia disminuida",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "perfusion_abdomen_skin",
+        "exam_technique": "palpation",
+        "domain": "constitucional",
+        "is_red_flag": false,
+        "hpo_id": "HP:0000973",
+        "snomed_ct": "425244000",
+        "disease_targets": {
+          "pediatric_dehydration_ors": "dehyd_prolonged_capillary_refill_skin_turgor"
+        },
+        "narrative_phrases_es": [
+          "signo del pliegue",
+          "pliegue cutaneo positivo",
+          "pliegue cutaneo lento",
+          "turgencia cutanea disminuida",
+          "ojos hundidos",
+          "enoftalmos por deshidratacion"
+        ]
+      },
+      {
+        "concept_id": "concept_orthostatic_hypotension",
+        "label_es": "Hipotensión ortostática / ortostatismo positivo",
+        "kind": "finding",
+        "semiology_layer": "objective_physical_exam",
+        "exam_system": "cardiovascular",
+        "exam_technique": "vital_measurement",
+        "domain": "cardiovascular",
+        "is_red_flag": false,
+        "hpo_id": "HP:0001278",
+        "snomed_ct": "28651003",
+        "disease_targets": {
+          "vasovagal_and_orthostatic_syncope": "sync_orthostatic_bp_drop_ge_20_systolic_standing_3min",
+          "geriatric_falls_frailty": "falls_orthostatic_hypotension_drop_sbp_20_or_dbp_10",
+          "acute_diarrhea_travelers": "td_severe_dehydration_orthostasis_oliguria",
+          "cerebral_salt_wasting": "csw_extracellular_hypovolemia_orthostasis_tachycardia",
+          "severe_metabolic_alkalosis": "malk_volume_depletion_orthostasis_contraction",
+          "adult_dehydration_volume_depletion": "advd_orthostatic_hypotension_tachycardia"
+        },
+        "narrative_phrases_es": [
+          "hipotension ortostatica",
+          "ortostatismo",
+          "ortostatismo positivo",
+          "caida postural de presion",
+          "mareo al ponerse de pie"
+        ]
+      },
+      {
+        "concept_id": "concept_intense_thirst",
+        "label_es": "Sed intensa / sed insaciable",
+        "kind": "finding",
+        "semiology_layer": "subjective_anamnesis",
+        "exam_system": "abcde_general",
+        "exam_technique": "interview",
+        "domain": "constitucional",
+        "is_red_flag": false,
+        "hpo_id": "HP:0001959",
+        "snomed_ct": "25064002",
+        "disease_targets": {},
+        "narrative_phrases_es": [
+          "sed intensa",
+          "mucha sed",
+          "sed excesiva",
+          "sed insaciable"
+        ]
       }
     ],
     "concept_aliases": {
@@ -1209845,7 +1212645,8 @@
       "unilateral_leg_swelling_dvt_signs": "concept_unilateral_leg_swelling",
       "dysuria_frequency_urgency": "concept_dysuria_luts",
       "cys_acute_dysuria_frequency_urgency_suprapubic": "concept_dysuria_luts",
-      "flank_pain_or_cva_tenderness": "concept_dysuria_flank_pain"
+      "flank_pain_or_cva_tenderness": "concept_dysuria_flank_pain",
+      "oliguria_or_anuria_lt_0_5_ml_kg_h": "concept_oliguria_anuria"
     },
     "concept_relations": {
       "implies": [
@@ -1209871,6 +1212672,30 @@
           "to": "concept_bilateral_peripheral_edema",
           "propagation": "modus_ponens_only",
           "rationale": "Edema con fóvea + aumento de peso implica edema bilateral periférico (subsumido sin doble conteo)."
+        },
+        {
+          "from": "concept_dry_mucous_membranes",
+          "to": "concept_dehydration_signs",
+          "propagation": "modus_ponens_only",
+          "rationale": "Mucosas orales secas aportan evidencia positiva de deshidratación/depleción de volumen sin multiplicar negativos."
+        },
+        {
+          "from": "concept_decreased_skin_turgor",
+          "to": "concept_dehydration_signs",
+          "propagation": "modus_ponens_only",
+          "rationale": "Signo del pliegue positivo / turgencia disminuida implica depleción de volumen (Modus Ponens solamente)."
+        },
+        {
+          "from": "concept_orthostatic_hypotension",
+          "to": "concept_dehydration_signs",
+          "propagation": "modus_ponens_only",
+          "rationale": "Ortostatismo positivo apoya depleción de volumen intravascular sin activar shock hipovolémico global (concept_hypotension)."
+        },
+        {
+          "from": "concept_intense_thirst",
+          "to": "concept_dehydration_signs",
+          "propagation": "modus_ponens_only",
+          "rationale": "Sed intensa subjetiva apoya deshidratación clínica sin activar automáticamente poliuria/CAD."
         }
       ],
       "mutually_exclusive": [
@@ -1210188,11 +1213013,9 @@
         "meningococo"
       ],
       "polyuria_polydipsia_dehydration": [
-        "mucha sed",
         "orina mucho",
         "poliuria",
-        "polidipsia",
-        "deshidratacion"
+        "polidipsia"
       ],
       "ddimer_age_adjusted": [
         "dimero d",

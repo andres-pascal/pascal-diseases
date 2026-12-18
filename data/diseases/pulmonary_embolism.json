@@ -721,7 +721,19 @@
           "id": "active_malignancy",
           "label": "Cáncer activo (tratamiento en últimos 6 meses o paliativo) [+1]",
           "group": "risk_factors",
-          "points": 1
+          "points": 1,
+          "prefill_rule": {
+            "true_when": {
+              "op": "modifier_bool",
+              "key": "active_cancer",
+              "value": true
+            },
+            "false_when": {
+              "op": "modifier_bool",
+              "key": "active_cancer",
+              "value": false
+            }
+          }
         }
       ],
       "evaluation_rules": [
@@ -1168,7 +1180,7 @@
   "editorial_governance": {
     "status": "seed_verified_pending_institutional_signoff",
     "ai_assisted_draft": true,
-    "clinical_payload_sha256": "ea51f305ff6976d4",
+    "clinical_payload_sha256": "2e10b1e366a6fed7",
     "last_verified_at": "2026-12-15",
     "next_review_due": "2027-12-15",
     "reviewers": [
@@ -1178,5 +1190,25 @@
         "date": "2026-12-15"
       }
     ]
-  }
+  },
+  "prior_spectrum_overrides": [
+    {
+      "modifier_key": "metastatic_cancer",
+      "modifier_value": true,
+      "override_prior": {
+        "low": 0.12,
+        "high": 0.24
+      },
+      "rationale": "El cáncer metastásico activo confiere estado protrombótico mayor (Wells +1) con probabilidad pre-test de TEP del 12–24% en urgencias."
+    },
+    {
+      "modifier_key": "active_cancer",
+      "modifier_value": true,
+      "override_prior": {
+        "low": 0.09,
+        "high": 0.19
+      },
+      "rationale": "El cáncer activo eleva el riesgo pre-test de tromboembolismo pulmonar (ESC 2019)."
+    }
+  ]
 }

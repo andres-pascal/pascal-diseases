@@ -31,7 +31,7 @@ from typing import Any
 
 ENGINE_VERSION = "2.2.0"
 SCHEMA_VERSION = "2.0.0"
-CUBE_VERSION = "10.2.0-semiology-cloud-precision"
+CUBE_VERSION = "10.3.0-copilot-3layer-oncology-pulls"
 PASCAL_RX_CONTRACT_VERSION = "2.1.0"
 
 LOG_ODDS_CLAMP = 20.0
@@ -4841,10 +4841,10 @@ def evaluate_explorer_pool(
     recommended_pool_tests.sort(key=lambda x: (-x["joint_enbs_clu"], x["concept_id"]))
 
     # Semiology coverage counters across entered data
-    rx_catalog, _, _ = _resolve_rx_contract(cube)
+    rx_catalog, _, atc_matrix = _resolve_rx_contract(cube)
     active_antecedents = sum(
         1 for k, v in eff_modifiers.items()
-        if (isinstance(v, bool) and v) or (isinstance(v, str) and v not in ("", "unknown", "immunocompetent"))
+        if (isinstance(v, bool) and v) or (isinstance(v, str) and v not in ("", "none", "unknown", "immunocompetent"))
     )
     active_antecedents += len([d for d in (baseline_drug_ids or []) if d in rx_catalog])
     active_antecedents += len(baseline_external_drugs or [])
@@ -4867,13 +4867,42 @@ def evaluate_explorer_pool(
         "tests_count": len(done_test_cids),
     }
 
-    # 7. Unique mandatory STAT actions across active hypotheses + ABCDE / vital sign STAT alerts
+    # 7. Unique mandatory STAT actions across active hypotheses + ABCDE / vital sign STAT alerts + oncology rx_safety_baseline
     seen_stat: set[str] = set()
     stat_actions: list[dict[str, Any]] = []
     for va in vitals_summary["stat_vital_alerts"]:
         if va["id"] not in seen_stat:
             seen_stat.add(va["id"])
             stat_actions.append(va)
+    has_myelo_therapy_mod = eff_modifiers.get("antineoplastic_therapy") in (
+        "cdk4_6_inhibitor", "cytotoxic_chemo", "targeted_tki_her2_vegf", "other_antineoplastic"
+    )
+    has_myelo_external_rx = False
+    for ext in (baseline_external_drugs or []):
+        inferred_ext = infer_tags_from_atc(ext.get("atc"), atc_matrix)
+        ext_tags = set(ext.get("tags") or [])
+        if "MYELOSUPPRESSIVE" in inferred_ext or "CDK4_6_INHIBITOR" in inferred_ext or "MYELOSUPPRESSIVE" in ext_tags or "CDK4_6_INHIBITOR" in ext_tags:
+            has_myelo_external_rx = True
+            break
+    has_acute_gi_or_fever = any(
+        c_findings.get(cid) == "present"
+        for cid in ("concept_diarrhea_acute", "concept_dehydration_signs", "concept_fever", "concept_fever_refractory")
+    )
+    if (has_myelo_therapy_mod or has_myelo_external_rx) and has_acute_gi_or_fever:
+        onco_stat_id = "stat_oncology_myelosuppressive_workup"
+        if onco_stat_id not in seen_stat:
+            seen_stat.add(onco_stat_id)
+            stat_actions.append({
+                "id": onco_stat_id,
+                "name": "Terapia antineoplásica mielosupresora: solicitar hemograma con RAN + creatinina/ionograma (K+/Mg2+)",
+                "category": "rx_safety_baseline",
+                "reason_es": (
+                    "Paciente bajo tratamiento antineoplásico mielosupresor (ej. inhibidor CDK4/6 o citotóxico) con diarrea/deshidratación o fiebre: "
+                    "verificar recuento absoluto de neutrófilos (RAN) para descartar neutropenia, evaluar función renal/electrolitos y evitar inhibidores/inductores potentes de CYP3A4."
+                ),
+                "turnaround_hours": 0.5,
+                "feeds_pascal_rx_labs": ["gfr_ml_min", "potassium_meq_l", "magnesium_mg_dl", "platelets_k"],
+            })
     for h in active_hypotheses:
         for sa in evals[h["disease_id"]]["mandatory_stat_actions"]:
             if sa["id"] not in seen_stat:
@@ -7855,6 +7884,113 @@ def run_30_axioms_v2(cube: dict[str, Any], pascal_rx_kb: dict[str, Any] | None) 
         and fev_ec_v3["audit_envelope"]["output_sha256_prefix"] == bare_fev_er["audit_envelope"]["output_sha256_prefix"],
     )
 
+    # A111: Real Oncology Case #3 (Palbociclib L01EF01 + Metastatic Breast Cancer + Acute Diarrhea + Dehydration) + Engine Core v3 SHA parity
+    palbo_ext = [{"drug_id": "palbociclib", "name_es": "Palbociclib", "atc": ["L01EF01"]}]
+    onco_mods = {"active_cancer": True, "metastatic_cancer": True, "antineoplastic_therapy": "cdk4_6_inhibitor"}
+    onco_case_full = evaluate_explorer_pool(
+        cube,
+        "emergency",
+        concept_findings={"concept_diarrhea_acute": "present", "concept_dehydration_signs": "present"},
+        patient_modifiers=onco_mods,
+        baseline_external_drugs=palbo_ext,
+        onset_tempo="acute_hours_days",
+    )
+    onco_case_core = evaluate_explorer_pool(
+        ec_v3,
+        "emergency",
+        concept_findings={"concept_diarrhea_acute": "present", "concept_dehydration_signs": "present"},
+        patient_modifiers=onco_mods,
+        baseline_external_drugs=palbo_ext,
+        onset_tempo="acute_hours_days",
+    )
+    onco_active_ids = [h["disease_id"] for h in onco_case_full["active_hypotheses"]]
+    onco_reds = [h["disease_id"] for h in onco_case_full["active_hypotheses"] if h["decision"] == "EMPIRIC_TREAT_AND_TEST"]
+    onco_stat_ids = {s["id"] for s in onco_case_full["mandatory_stat_actions"]}
+    check(
+        "A111",
+        f"Oncology Case #3 (Palbociclib+Diarrhea+Dehydration): #1={onco_active_ids[0] if onco_active_ids else 'none'}, 0 Red, 0 Opioid hijack, STAT myelo lane & exact Engine Core v3 SHA parity",
+        len(onco_active_ids) >= 3
+        and onco_active_ids[0] == "antineoplastic_induced_diarrhea"
+        and "adult_dehydration_volume_depletion" in onco_active_ids[:5]
+        and "opioid_overdose_naloxone_buprenorphine" not in onco_active_ids
+        and len(onco_reds) == 0
+        and "stat_oncology_myelosuppressive_workup" in onco_stat_ids
+        and onco_case_full["semiology_coverage"]["active_antecedents_count"] == 4
+        and onco_case_core["audit_envelope"]["output_sha256_prefix"] == onco_case_full["audit_envelope"]["output_sha256_prefix"],
+    )
+
+    # A112: Leaky Guardrail Closure + CDK4/6 Tier-2 ATC Precision (L01EF01 != QT_KNOWN, L01EF02 == QT_KNOWN, CYP3A4 strong inh CONTRAINDICATED)
+    palbo_tags = infer_tags_from_atc(["L01EF01"])
+    ribo_tags = infer_tags_from_atc(["L01EF02"])
+    leaky_dxgr_ids = {
+        "DXGR_STI_DOXYCYCLINE_RETINOID_PSEUDOTUMOR",
+        "DXGR_PV_AZOLE_SIMVASTATIN_RHABDO",
+        "DXGR_MALT_CLARITHRO_SIMVASTATIN_CYP3A4_RHABDO",
+        "DXGR_GILB_IRINOTECAN_UGT1A1_TOX",
+    }
+    leaky_dids = ["gonorrhea_chlamydia_sti", "pityriasis_versicolor", "helicobacter_malt_lymphoma", "gilbert_crigler_najjar"]
+    leaky_alerts = []
+    malt_alerts = []
+    for ldid in leaky_dids:
+        rc = estimate_disease_rx_coupling(cube["diseases"][ldid], "emergency", [], [], baseline_external_drugs=palbo_ext, cube=cube)
+        if ldid == "helicobacter_malt_lymphoma":
+            malt_alerts = rc["alerts"]
+        leaky_alerts.extend([(ldid, a["id"]) for a in rc["alerts"] if a["id"] in leaky_dxgr_ids])
+    aid_clarithro = estimate_disease_rx_coupling(
+        cube["diseases"]["antineoplastic_induced_diarrhea"],
+        "emergency",
+        ["clarithromycin"],
+        [],
+        baseline_external_drugs=palbo_ext,
+        cube=cube,
+    )
+    check(
+        "A112",
+        f"Leaky Guardrail Closure (0/4 leaky DXGR on palbociclib) + TRUE CDK4/6 CYP3A4 CONTRAINDICATED on clarithromycin + L01EF01 no QT vs L01EF02 QT_KNOWN",
+        len(leaky_alerts) == 0
+        and any(a["id"] == "GR_CLASS_CDK46_STRONG_3A4_INH" for a in malt_alerts)
+        and "CDK4_6_INHIBITOR" in palbo_tags
+        and "QT_KNOWN" not in palbo_tags
+        and "QT_KNOWN" in ribo_tags
+        and any(a["severity"] == "CONTRAINDICATED" for a in aid_clarithro["alerts"]),
+    )
+
+    # A113: Acute vs Chronic Diarrhea Separation + Canonical Dehydration Ontology (Modus Ponens & Oliguria binding)
+    acute_d_er = evaluate_explorer_pool(cube, "emergency", concept_findings={"concept_diarrhea_acute": "present"})
+    acute_d_ids = {h["disease_id"] for h in acute_d_er["active_hypotheses"]}
+    chronic_d_op = evaluate_explorer_pool(cube, "outpatient", concept_findings={"concept_diarrhea_chronic": "present"})
+    chronic_d_ids = {h["disease_id"] for h in chronic_d_op["active_hypotheses"]}
+    ortho_er = evaluate_explorer_pool(cube, "emergency", concept_findings={"concept_orthostatic_hypotension": "present"})
+    ortho_ids = {h["disease_id"] for h in ortho_er["active_hypotheses"]}
+    olig_er = evaluate_explorer_pool(cube, "emergency", concept_findings={"concept_oliguria_anuria": "present"})
+    olig_ids = {h["disease_id"] for h in olig_er["active_hypotheses"]}
+    check(
+        "A113",
+        f"Acute vs Chronic Diarrhea Hygiene (0 chronic/opioid/dysmenorrhea bleed) + Dehydration/Orthostasis/Oliguria canonical ontology",
+        "opioid_overdose_naloxone_buprenorphine" not in acute_d_ids
+        and "primary_dysmenorrhea" not in acute_d_ids
+        and "celiac_disease" not in acute_d_ids
+        and "microscopic_colitis" not in acute_d_ids
+        and "celiac_disease" in chronic_d_ids
+        and "microscopic_colitis" in chronic_d_ids
+        and "adult_dehydration_volume_depletion" in ortho_ids
+        and "vasovagal_and_orthostatic_syncope" in ortho_ids
+        and "acute_kidney_injury" in olig_ids
+        and "adult_dehydration_volume_depletion" in olig_ids,
+    )
+
+    # A114: Wells PE & DVT active_cancer declarative prefill + 1,213 L4 / 743-term dictionary closure
+    pe_prefill = derive_criteria_prefill_for_disease(cube["diseases"]["pulmonary_embolism"], "emergency", {}, {}, {"active_cancer": True}, {}, {})
+    dvt_prefill = derive_criteria_prefill_for_disease(cube["diseases"]["deep_vein_thrombosis"], "emergency", {}, {}, {"active_cancer": True}, {}, {})
+    check(
+        "A114",
+        f"v10.3 Closure: Wells PE/DVT active_cancer prefill verified + {len(ds)} L4 D3-E1-Rx2 + {len(sem_dict_data.get('entries', []))} semiology dictionary terms",
+        pe_prefill.get("active_malignancy") == "true"
+        and dvt_prefill.get("wells_dvt_cancer_immob_prior") == "true"
+        and len(ds) >= 1213
+        and len(sem_dict_data.get("entries", [])) >= 743,
+    )
+
     return passed, total
 
 
@@ -7877,7 +8013,11 @@ def validate_semiology_dictionary_v1(dict_data: dict[str, Any], cube: dict[str, 
     valid_vitals = {"spo2_pct", "sbp_mmhg", "temp_c", "rr_bpm", "hr_bpm", "gcs_total", "capillary_glucose_mg_dl"}
     valid_mods = {
         "obesity_bmi_ge_30", "pregnancy", "ckd_gfr_lt_30", "atrial_fibrillation",
-        "prior_antimicrobial_or_antifungal", "host_immune_status:severe_neutropenia_hsct",
+        "prior_antimicrobial_or_antifungal", "active_cancer", "metastatic_cancer",
+        "antineoplastic_therapy:cdk4_6_inhibitor", "antineoplastic_therapy:cytotoxic_chemo",
+        "antineoplastic_therapy:checkpoint_inhibitor", "antineoplastic_therapy:targeted_tki_her2_vegf",
+        "antineoplastic_therapy:endocrine_only", "antineoplastic_therapy:other_antineoplastic",
+        "host_immune_status:severe_neutropenia_hsct",
         "host_immune_status:non_neutropenic_ic", "host_immune_status:immunocompetent",
     }
     bare_block = {

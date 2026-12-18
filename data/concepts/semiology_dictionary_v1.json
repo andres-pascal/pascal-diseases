@@ -4,7 +4,7 @@
   "last_updated": "2026-12-18",
   "language": "es",
   "description_es": "Diccionario curado de semiología clínica en español (síntomas, signos físicos, epónimos, síndromes, signos vitales, exámenes, antecedentes y fármacos) con documentación rápida estilo VS Code para PASCAL Clínico.",
-  "entry_count": 733,
+  "entry_count": 743,
   "entries": [
     {
       "id": "sem_vital_spo2",
@@ -2362,14 +2362,14 @@
       "red_flag_note_es": null,
       "is_red_flag": false,
       "aliases_es": [
-        "mucosas secas",
-        "signo del pliegue",
         "deplecion de volumen",
-        "hipovolemia clinica"
+        "hipovolemia clinica",
+        "deshidratacion moderada",
+        "deshidratacion severa"
       ],
-      "maps_to_kind": "semiology",
-      "maps_to_concept_id": null,
-      "engine_linked": false
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_dehydration_signs",
+      "engine_linked": true
     },
     {
       "id": "sem_const_constitutional_syndrome",
@@ -6081,9 +6081,9 @@
         "diarrea prolongada",
         "diarrea mayor a 4 semanas"
       ],
-      "maps_to_kind": "semiology",
-      "maps_to_concept_id": null,
-      "engine_linked": false
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_diarrhea_chronic",
+      "engine_linked": true
     },
     {
       "id": "sem_diarrea_disenterica",
@@ -6143,9 +6143,9 @@
         "heces flotantes",
         "malabsorcion de grasas"
       ],
-      "maps_to_kind": "semiology",
-      "maps_to_concept_id": null,
-      "engine_linked": false
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_diarrhea_chronic",
+      "engine_linked": true
     },
     {
       "id": "sem_estrenimiento",
@@ -7919,7 +7919,7 @@
         "lesion renal aguda"
       ],
       "maps_to_kind": "finding",
-      "maps_to_concept_id": "oliguria_or_anuria_lt_0_5_ml_kg_h",
+      "maps_to_concept_id": "concept_oliguria_anuria",
       "engine_linked": true
     },
     {
@@ -7950,7 +7950,7 @@
         "anuria obstructiva"
       ],
       "maps_to_kind": "finding",
-      "maps_to_concept_id": "oliguria_or_anuria_lt_0_5_ml_kg_h",
+      "maps_to_concept_id": "concept_oliguria_anuria",
       "engine_linked": true
     },
     {
@@ -17561,9 +17561,9 @@
         "escala de Gorelick",
         "escala OMS deshidratación"
       ],
-      "maps_to_kind": "semiology",
-      "maps_to_concept_id": null,
-      "engine_linked": false
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_decreased_skin_turgor",
+      "engine_linked": true
     },
     {
       "id": "sem_quejido_espiratorio",
@@ -22384,6 +22384,305 @@
       ],
       "maps_to_kind": "test",
       "maps_to_concept_id": "intraocular_pressure_iop_mmhg",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_mucosas_secas",
+      "term_es": "Mucosas orales secas",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "inspection",
+      "specialties": [
+        "clinica_medica",
+        "urgencias",
+        "geriatria"
+      ],
+      "insert_text_es": "mucosas orales secas",
+      "insert_negated_es": "mucosas orales secas",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Sequedad objetiva de mucosa yugal y lengua con surcos longitudinales, signo clásico de déficit de agua libre o volumen extracelular.",
+      "exam_cue_es": "Inspeccionar cara interna de mejillas, surcos linguales y humedad axilar; diferenciar de respiración bucal crónica.",
+      "red_flag_note_es": null,
+      "is_red_flag": false,
+      "aliases_es": [
+        "mucosas secas",
+        "lengua seca",
+        "mucosa oral seca",
+        "boca seca"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_dry_mucous_membranes",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_signo_del_pliegue",
+      "term_es": "Signo del pliegue cutáneo",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "palpation",
+      "specialties": [
+        "clinica_medica",
+        "urgencias",
+        "pediatria"
+      ],
+      "insert_text_es": "signo del pliegue positivo",
+      "insert_negated_es": "signo del pliegue positivo",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Retorno lento (>2 segundos) de un pliegue cutáneo al pellizcar piel abdominal o subclavicular, indicativo de pérdida de turgencia por deshidratación.",
+      "exam_cue_es": "Evaluar en región subclavicular o esternal en adultos (el dorso de la mano da falsos positivos en ancianos por pérdida de elastina).",
+      "red_flag_note_es": null,
+      "is_red_flag": false,
+      "aliases_es": [
+        "pliegue cutaneo",
+        "pliegue cutaneo lento",
+        "turgencia cutanea disminuida"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_decreased_skin_turgor",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_hipotension_ortostatica",
+      "term_es": "Hipotensión ortostática",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "cardiovascular",
+      "exam_technique": "vital_measurement",
+      "specialties": [
+        "clinica_medica",
+        "urgencias",
+        "geriatria",
+        "cardiologia"
+      ],
+      "insert_text_es": "hipotensión ortostática",
+      "insert_negated_es": "hipotensión ortostática",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Caída de PAS >=20 mmHg o PAD >=10 mmHg (o incremento de FC >=30 lpm) dentro de los 3 minutos tras pasar de decúbito a bipedestación.",
+      "exam_cue_es": "Medir PA y FC tras 5 min en decúbito supino y repetir al minuto 1 y 3 de pie; suspender si presíncope.",
+      "red_flag_note_es": "Indica depleción significativa de volumen intravascular, sangrado oculto o disautonomía; riesgo de síncope y caídas.",
+      "is_red_flag": false,
+      "aliases_es": [
+        "ortostatismo",
+        "ortostatismo positivo",
+        "caida postural de presion"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_orthostatic_hypotension",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_extremidades_frias",
+      "term_es": "Extremidades frías / acrocianosis",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "palpation",
+      "specialties": [
+        "urgencias",
+        "terapia_intensiva",
+        "cardiologia"
+      ],
+      "insert_text_es": "extremidades frías",
+      "insert_negated_es": "extremidades frías",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Frialdad distal simétrica de manos y pies con o sin piel moteada (livideces), signo clínico de vasoconstricción periférica por hipoperfusión.",
+      "exam_cue_es": "Palpar dorso de pies, rodillas y manos junto al tiempo de relleno capilar (>3 s) y gradiente térmico distal-proximal.",
+      "red_flag_note_es": "Marcador precoz de hipoperfusión tisular y shock hipovolémico, cardiogénico o séptico; medir lactato.",
+      "is_red_flag": true,
+      "aliases_es": [
+        "frialdad distal",
+        "piel fria y humeda",
+        "hipoperfusion periferica"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "mottled_skin_cap_refill_gt_3s",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_sed_intensa",
+      "term_es": "Sed intensa",
+      "category": "symptom",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "abcde_general",
+      "exam_technique": "anamnesis",
+      "specialties": [
+        "clinica_medica",
+        "urgencias",
+        "endocrinologia"
+      ],
+      "insert_text_es": "sed intensa",
+      "insert_negated_es": "sed intensa",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Deseo apremiante y persistente de ingerir líquidos inducido por hiperosmolaridad plasmática o contracción del volumen intravascular.",
+      "exam_cue_es": "Diferenciar sed por pérdidas agudas/deshidratación de polidipsia acompañada de poliuria en diabetes o hipercalcemia.",
+      "red_flag_note_es": null,
+      "is_red_flag": false,
+      "aliases_es": [
+        "mucha sed",
+        "sed excesiva",
+        "sed insaciable"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_intense_thirst",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_llanto_sin_lagrimas",
+      "term_es": "Llanto sin lágrimas",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "inspection",
+      "specialties": [
+        "pediatria",
+        "urgencias"
+      ],
+      "insert_text_es": "llanto sin lágrimas",
+      "insert_negated_es": "llanto sin lágrimas",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Ausencia de producción lagrimal durante el llanto en lactantes y niños, componente validado de la escala clínica de deshidratación (CDS/Gorelick).",
+      "exam_cue_es": "Valorar en conjunto con mucosas orales, relleno capilar, ojos hundidos y estado general (no es valorable en recién nacidos <1 mes).",
+      "red_flag_note_es": "Junto a letargo o relleno capilar prolongado orienta a deshidratación moderada-grave pediátrica.",
+      "is_red_flag": false,
+      "aliases_es": [
+        "ausencia de lagrimas",
+        "sin lagrimas al llorar"
+      ],
+      "maps_to_kind": "semiology",
+      "maps_to_concept_id": null,
+      "engine_linked": false
+    },
+    {
+      "id": "sem_defensa_peritoneal",
+      "term_es": "Defensa peritoneal / abdomen en tabla",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "perfusion_abdomen_skin",
+      "exam_technique": "palpation",
+      "specialties": [
+        "cirugia",
+        "urgencias",
+        "gastroenterologia"
+      ],
+      "insert_text_es": "defensa peritoneal",
+      "insert_negated_es": "defensa peritoneal",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Contractura muscular involuntaria de la pared abdominal a la palpación suave, signo cardinal de irritación peritoneal (peritonitis, perforación o isquemia).",
+      "exam_cue_es": "Palpar con mano tibia iniciando lejos del dolor; distinguir contractura involuntaria persistente de defensa voluntaria por ansiedad.",
+      "red_flag_note_es": "Emergencia quirúrgica: descartar perforación visceral, apendicitis complicada, tiflitis perforada o isquemia mesentérica.",
+      "is_red_flag": true,
+      "aliases_es": [
+        "abdomen en tabla",
+        "rigidez abdominal involuntaria",
+        "irritacion peritoneal"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_peritoneal_rebound_guarding",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_vomitos_en_proyectil",
+      "term_es": "Vómitos en proyectil",
+      "category": "symptom",
+      "semiology_layer": "subjective_anamnesis",
+      "exam_system": "neurologic",
+      "exam_technique": "anamnesis",
+      "specialties": [
+        "neurologia",
+        "urgencias",
+        "pediatria"
+      ],
+      "insert_text_es": "vómitos en proyectil",
+      "insert_negated_es": "vómitos en proyectil",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Expulsión enérgica y súbita de contenido gástrico frecuentemente sin náuseas previas, sugestiva de hipertensión endocraneana u obstrucción pilórica.",
+      "exam_cue_es": "Indagar cefalea matutina, papiledema, diplopía o rigidez de nuca en adultos; en lactantes descartar estenosis hipertrófica de píloro.",
+      "red_flag_note_es": "Bandera roja de hipertensión intracraneal (masa ocupante, metástasis cerebral, hemorragia o meningitis).",
+      "is_red_flag": true,
+      "aliases_es": [
+        "vomito en escopetazo",
+        "vomitos explosivos"
+      ],
+      "maps_to_kind": "semiology",
+      "maps_to_concept_id": null,
+      "engine_linked": false
+    },
+    {
+      "id": "sem_somnolencia_letargo",
+      "term_es": "Somnolencia / letargo",
+      "category": "physical_sign",
+      "semiology_layer": "objective_physical_exam",
+      "exam_system": "neurologic",
+      "exam_technique": "inspection",
+      "specialties": [
+        "neurologia",
+        "urgencias",
+        "clinica_medica"
+      ],
+      "insert_text_es": "somnolencia o letargo",
+      "insert_negated_es": "somnolencia ni letargo",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Disminución patológica del nivel de vigilia en la que el paciente tiende al sueño y requiere estímulo verbal o táctil repetido para mantenerse despierto.",
+      "exam_cue_es": "Cuantificar inmediatamente con escala de Glasgow (GCS), glucemia capilar, oximetría y descartar hipoperfusión, sepsis o hipercalcemia.",
+      "red_flag_note_es": "Signo de alarma de encefalopatía metabólica, shock descompensado, neuroinfección o lesión ocupante del SNC.",
+      "is_red_flag": true,
+      "aliases_es": [
+        "letargo",
+        "somnolencia patologica",
+        "obnubilacion leve"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "concept_acute_confusion",
+      "engine_linked": true
+    },
+    {
+      "id": "sem_hipertension_severa",
+      "term_es": "Hipertensión arterial severa (>=180/120 mmHg)",
+      "category": "vital_sign",
+      "semiology_layer": "objective_vitals",
+      "exam_system": "cardiovascular",
+      "exam_technique": "vital_measurement",
+      "specialties": [
+        "cardiologia",
+        "urgencias",
+        "clinica_medica"
+      ],
+      "insert_text_es": "hipertensión severa",
+      "insert_negated_es": "hipertensión severa",
+      "insert_template_es": null,
+      "cursor_offset": null,
+      "negatable": true,
+      "brief_def_es": "Elevación aguda de la presión arterial >=180/120 mmHg; exige distinguir urgencia hipertensiva de emergencia hipertensiva con daño agudo de órgano blanco.",
+      "exam_cue_es": "Confirmar en ambos brazos con manguito adecuado y buscar activamente cefalea focal, dolor torácico, disnea, papiledema o oliguria.",
+      "red_flag_note_es": "Si se acompaña de síntomas neurológicos, dolor torácico o edema pulmonar constituye emergencia hipertensiva (manejo IV monitorizado).",
+      "is_red_flag": true,
+      "aliases_es": [
+        "crisis hipertensiva",
+        "emergencia hipertensiva",
+        "pa muy elevada"
+      ],
+      "maps_to_kind": "finding",
+      "maps_to_concept_id": "severe_hypertension_sbp_gt_220",
       "engine_linked": true
     }
   ]

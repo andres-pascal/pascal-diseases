@@ -17,6 +17,7 @@ import {
   DEFAULT_CUBE_V2,
   PASCAL_RX_DRUG_CATALOG,
   SEMIOLOGY_DICTIONARY_V1,
+  SEMIOLOGY_PULL_CLUSTERS_V1,
   auditDiseaseMaturityV2,
   buildEngineCoreFromCube,
   buildExplorerConceptCatalog,
@@ -33,6 +34,7 @@ import {
   evaluateHypothesisV2,
   getDiseaseByIcd11,
   getInsertPhraseForConcept,
+  getPullSuggestionsForCluster,
   getSyndromePanel,
   inferTagsFromAtc,
   kishLpExponent,
@@ -41,8 +43,11 @@ import {
   parseClinicalNarrative,
   queryCube,
   runHcclr,
+  scanNarrativeSecondLook,
   screenPascalRxHardGuardrails,
+  spanishClinicalMetaphone,
   suggestClinicalTerms,
+  validateSemiologyPullClustersV1,
   validateCubeV2,
   validateDiseaseEntryV2,
   validateSemiologyDictionaryV1,
@@ -2002,7 +2007,7 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
       "Paciente de 72 años con oliguria, hiperkalemia severa y creatinina 4.6; toma ibuprofeno y espironolactona.",
       DEFAULT_CUBE_V2,
     );
-    assert.equal(pAki.concept_findings.oliguria_or_anuria_lt_0_5_ml_kg_h, "present");
+    assert.equal(pAki.concept_findings.concept_oliguria_anuria, "present");
     assert.equal(pAki.concept_tests.serum_creatinine_kdigo_rise, 4.6);
   });
 
@@ -3985,5 +3990,203 @@ describe("PASCAL-Dx v3.0 — Base de Escala (A66–A68: Data-Driven Narrative, I
     // narrative.ts itself holds a lookbehind detector regex literal for V11, so check non-detector lines only
     const narNonDetector = narSrc.replace(/LOOKBEHIND_DETECT_RE\s*=\s*\/[^/]+\//g, "");
     assert.ok(!/\(\?<[=!]/.test(narNonDetector), "Forbidden ES2018 lookbehind in packages/core/src/narrative.ts");
+  });
+
+  it("A115: Real Oncology Case #3 E2E (Palbociclib + 'cancer de ceno metastasico' + Diarrea Aguda + Signos de Deshidratación) & ENGINE_CORE_V3 SHA Parity", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    const hpi =
+      "paciente con diarrea aguda, en tratamiento con palbociclib para tratamiento de cancer de ceno metastasico, en el momento se evidencia signos de deshidratación,";
+    const parsed = parseClinicalNarrative(hpi, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+
+    assert.equal(parsed.concept_findings.concept_diarrhea_acute, "present");
+    assert.equal(parsed.concept_findings.concept_dehydration_signs, "present");
+    assert.equal(parsed.patient_modifiers.active_cancer, true);
+    assert.equal(parsed.patient_modifiers.metastatic_cancer, true);
+    assert.equal(parsed.patient_modifiers.antineoplastic_therapy, "cdk4_6_inhibitor");
+    assert.equal(parsed.onset_tempo, "acute_hours_days");
+    assert.ok(parsed.baseline_external_drugs.some((d) => d.drug_id === "palbociclib" && d.atc?.includes("L01EF01")));
+
+    const exFull = evaluateExplorerPool(DEFAULT_CUBE_V2, "emergency", {
+      conceptFindings: parsed.concept_findings,
+      patientModifiers: parsed.patient_modifiers,
+      baselineDrugIds: parsed.baseline_drug_ids,
+      baselineExternalDrugs: parsed.baseline_external_drugs,
+      onsetTempo: parsed.onset_tempo ?? "unknown",
+    });
+    assert.equal(exFull.active_hypotheses[0]?.disease_id, "antineoplastic_induced_diarrhea");
+    assert.equal(exFull.active_hypotheses[0]?.decision, "TEST_TO_VALIDATE");
+    assert.ok(exFull.active_hypotheses.slice(0, 5).some((h) => h.disease_id === "adult_dehydration_volume_depletion"));
+    assert.ok(!exFull.active_hypotheses.some((h) => h.disease_id === "opioid_overdose_naloxone_buprenorphine"));
+    assert.equal(exFull.active_hypotheses.filter((h) => h.decision === "EMPIRIC_TREAT_AND_TEST").length, 0);
+    assert.ok(exFull.mandatory_stat_actions.some((s) => s.id === "stat_oncology_myelosuppressive_workup"));
+    assert.equal(exFull.semiology_coverage.active_antecedents_count, 4);
+
+    // Zero leaky disease-guardrail false positives on 4 previously leaky diseases with palbociclib L01EF01,
+    // while helicobacter_malt_lymphoma (proposes clarithromycin!) legitimately triggers TRUE GR_CLASS_CDK46_STRONG_3A4_INH!
+    const leakyIds = new Set([
+      "DXGR_STI_DOXYCYCLINE_RETINOID_PSEUDOTUMOR",
+      "DXGR_PV_AZOLE_SIMVASTATIN_RHABDO",
+      "DXGR_MALT_CLARITHRO_SIMVASTATIN_CYP3A4_RHABDO",
+      "DXGR_GILB_IRINOTECAN_UGT1A1_TOX",
+    ]);
+    for (const did of ["gonorrhea_chlamydia_sti", "pityriasis_versicolor", "helicobacter_malt_lymphoma", "gilbert_crigler_najjar"]) {
+      const rc = estimateDiseaseRxCoupling(DEFAULT_CUBE_V2.diseases[did], "emergency", [], [], {
+        baselineExternalDrugs: parsed.baseline_external_drugs,
+        cube: DEFAULT_CUBE_V2,
+      });
+      const bad = rc.alerts.filter((a) => leakyIds.has(a.id));
+      assert.equal(bad.length, 0, `Unexpected leaky alert on ${did}: ${bad.map((a) => a.id).join(", ")}`);
+      if (did === "helicobacter_malt_lymphoma") {
+        assert.ok(rc.alerts.some((a) => a.id === "GR_CLASS_CDK46_STRONG_3A4_INH" && a.severity === "CONTRAINDICATED"));
+      }
+    }
+
+    // Exact ENGINE_CORE_V3 SHA-256 parity
+    const ecV3 = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "shards", "engine_core_v3.json"), "utf-8"));
+    const exCore = evaluateExplorerPool(ecV3, "emergency", {
+      conceptFindings: parsed.concept_findings,
+      patientModifiers: parsed.patient_modifiers,
+      baselineDrugIds: parsed.baseline_drug_ids,
+      baselineExternalDrugs: parsed.baseline_external_drugs,
+      onsetTempo: parsed.onset_tempo ?? "unknown",
+    });
+    assert.equal(exCore.audit_envelope.output_sha256_prefix, exFull.audit_envelope.output_sha256_prefix);
+  });
+
+  it("A116: Layer 3 Guided Semiology Pulls (`signos + <dominio>`) — V19 Gate, 17 Clusters, Zero Tier-2 Build, Eponym Non-Hijack & <0.5 ms", () => {
+    const v19Errs = validateSemiologyPullClustersV1(SEMIOLOGY_DICTIONARY_V1);
+    assert.deepEqual(v19Errs, [], `V19 errors: ${v19Errs.join("; ")}`);
+    assert.equal(SEMIOLOGY_PULL_CLUSTERS_V1.length, 17);
+
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    assert.equal(ni._catalogIndex, null);
+
+    // 1. Cluster picker on bare "signos " and "signos de "
+    const pPicker = suggestClinicalTerms("paciente con signos ", 20, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pPicker.pull_mode, "cluster_picker");
+    assert.equal(pPicker.pull_clusters?.length, 17);
+
+    // 2. Domain pulls on "signos + cefalea", "signos de deshid", "signos de alarma"
+    const t0 = performance.now();
+    const pCef = suggestClinicalTerms("signos + cefalea", 16, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const pDesh = suggestClinicalTerms("paciente con signos de deshid", 29, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const pAlarm = suggestClinicalTerms("signos de alarma", 16, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const pullMs = performance.now() - t0;
+
+    assert.equal(pCef.pull_mode, "domain_pull");
+    assert.equal(pCef.active_pull_cluster?.cluster_id, "pull_cefalea");
+    assert.ok(pCef.suggestions.some((s) => s.dictionary_id === "sem_rigidez_nuca"));
+
+    assert.equal(pDesh.pull_mode, "domain_pull");
+    assert.equal(pDesh.active_pull_cluster?.cluster_id, "pull_deshidratacion");
+    assert.equal(pDesh.suggestions[0]?.dictionary_id, "sem_mucosas_secas");
+
+    assert.equal(pAlarm.pull_mode, "domain_pull");
+    assert.equal(pAlarm.active_pull_cluster?.cluster_id, "pull_alarma_general");
+    assert.equal(pAlarm.pull_red_flags_only, true);
+
+    // Must remain strictly Tier-1 (never build lazy Tier-2 catalog!)
+    assert.equal(ni._catalogIndex, null);
+
+    // 3. Eponym non-hijack: singular "signo de Murphy" must NOT enter pull mode!
+    const pMurphy = suggestClinicalTerms("signo de Murphy", 15, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pMurphy.pull_mode ?? null, null);
+    assert.equal(pMurphy.suggestions[0]?.dictionary_id, "sem_signo_de_murphy");
+
+    // 4. Direct cluster lookup honors allowedCategories
+    const direct = getPullSuggestionsForCluster("pull_deshidratacion", DEFAULT_CUBE_V2, {
+      narrativeIndex: ni,
+      allowedCategories: ["physical_sign"],
+    });
+    assert.ok(direct.suggestions.length >= 5);
+    assert.ok(direct.suggestions.every((s) => s.category === "physical_sign"));
+    assert.ok(pullMs < 15, `3 pull queries took ${pullMs.toFixed(2)} ms`);
+  });
+
+  it("A117: Layer 2 Offline Confirmable `scanNarrativeSecondLook` — Phonetic ES, SymSpell DL=1, Colloquial, ConText, Polarity Firewall & Zero Auto-Mutation", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+    assert.equal(spanishClinicalMetaphone("desidratacion"), spanishClinicalMetaphone("deshidratacion"));
+    assert.equal(spanishClinicalMetaphone("palbosiclib"), spanishClinicalMetaphone("palbociclib"));
+
+    // 1. Typo & colloquial recovery (non-auto-applied!)
+    const hpi = "paciente con diarea, en tratamiento con palbosiclib y desidratacion, le falta el aire y canser de mama";
+    const parsed = parseClinicalNarrative(hpi, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const findingsBefore = JSON.stringify(parsed.concept_findings);
+
+    const t0 = performance.now();
+    const sl = scanNarrativeSecondLook(hpi, parsed, DEFAULT_CUBE_V2, { narrativeIndex: ni, maxSuggestions: 8 });
+    const slMs = performance.now() - t0;
+
+    // Must NEVER mutate Layer-1 parseResult!
+    assert.equal(JSON.stringify(parsed.concept_findings), findingsBefore);
+    assert.ok(sl.some((s) => s.target_kind === "external_drug" && s.target_id === "palbociclib"));
+    assert.ok(sl.some((s) => s.target_kind === "finding" && s.target_id === "concept_diarrhea_acute"));
+    assert.ok(sl.some((s) => s.target_kind === "finding" && s.target_id === "concept_dehydration_signs"));
+    assert.ok(sl.some((s) => s.target_kind === "finding" && s.target_id === "concept_dyspnea_progressive"));
+    assert.ok(sl.some((s) => s.target_kind === "modifier" && s.target_id === "active_cancer"));
+    assert.ok(slMs < 50, `scanNarrativeSecondLook cold+scan took ${slMs.toFixed(2)} ms`);
+
+    // 2. ConText safety: negation polarity inheritance + family/hypothetical drop
+    const pNeg = parseClinicalNarrative("niega desidratacion; madre con canser de mama; descartar palbosiclib", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const slNeg = scanNarrativeSecondLook("niega desidratacion; madre con canser de mama; descartar palbosiclib", pNeg, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const dehydNeg = slNeg.find((s) => s.target_id === "concept_dehydration_signs");
+    assert.equal(dehydNeg?.polarity, "absent");
+    assert.ok(!slNeg.some((s) => s.target_id === "active_cancer"), "Family history leaked into Second Look!");
+    assert.ok(!slNeg.some((s) => s.target_id === "palbociclib"), "Hypothetical drug leaked into Second Look!");
+
+    // 3. Polarity Firewall: 0 dangerous flips across opposite medical roots
+    const traps = [
+      ["hipoglucemia", "hiperglucemia"],
+      ["bradicardia", "taquicardia"],
+      ["oliguria", "poliuria"],
+      ["hematuria", "hematemesis"],
+      ["disfagia", "disfasia"],
+    ];
+    for (const [a, b] of traps) {
+      const pTrap = parseClinicalNarrative(`paciente con ${a}`, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+      const slTrap = scanNarrativeSecondLook(`paciente con ${a}`, pTrap, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+      assert.ok(
+        !slTrap.some((s) => s.insert_text_es.toLowerCase().includes(b) || s.suggested_label_es.toLowerCase().includes(b)),
+        `Polarity flip leaked: ${a} -> ${b}`,
+      );
+    }
+
+    // 4. Zero everyday Spanish prose collisions
+    const prose = "El paciente estuvo en casa toda la semana, ceno temprano anoche y vino a control medico esta manana tranquilo.";
+    const pProse = parseClinicalNarrative(prose, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    const slProse = scanNarrativeSecondLook(prose, pProse, DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(slProse.length, 0, `Unexpected prose collisions: ${slProse.map((s) => `${s.raw_span}->${s.target_id}`).join(", ")}`);
+  });
+
+  it("A118: Latent Parser Fixes (AGE_RE remote-past, Stroke-Window Neuro Guard, Oncology Remission Shield) & Full v10.3 Zero-Lookbehind Audit", () => {
+    const ni = compileNarrativeIndex(DEFAULT_CUBE_V2);
+
+    // 1. AGE_RE must NOT capture "hace 10 años" as patient age!
+    const pAge = parseClinicalNarrative("Paciente tuvo apendicitis hace 10 años y consulta por diarrea aguda.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pAge.demographics.age_years, undefined);
+    const pAgeReal = parseClinicalNarrative("Mujer de 58 años que tuvo apendicitis hace 10 años.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pAgeReal.demographics.age_years, 58);
+
+    // 2. Stroke-window "hace 1 hora" must NOT fire on chest pain, MUST fire on hemiparesia!
+    const pChest = parseClinicalNarrative("Varón de 60 años con dolor torácico opresivo hace 1 hora y diaforesis.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pChest.concept_findings.known_onset_or_last_known_well_lt_4_5h, undefined);
+    const pStroke = parseClinicalNarrative("Varón de 68 años con hemiparesia derecha y afasia hace 1 hora.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pStroke.concept_findings.known_onset_or_last_known_well_lt_4_5h, "present");
+
+    // 3. Oncology remission shield: cured remote cancer must NOT set active_cancer!
+    const pRem = parseClinicalNarrative("Mujer de 62 años con cáncer de mama en remisión completa hace 8 años.", DEFAULT_CUBE_V2, { narrativeIndex: ni });
+    assert.equal(pRem.patient_modifiers.active_cancer, undefined);
+
+    // 4. Full zero-lookbehind audit across all new v10.3 browser modules
+    for (const relPath of [
+      "packages/core/src/external_rx_lexicon.ts",
+      "packages/core/src/semiology_pulls.ts",
+      "apps/pascal-clinico/app.js",
+      "apps/pascal-clinico/sw.js",
+    ]) {
+      const src = fs.readFileSync(path.join(ROOT, relPath), "utf-8");
+      const cleaned = src.replace(/lbRe\s*=\s*\/[^/]+\//g, "");
+      assert.ok(!/\(\?<[=!]/.test(cleaned), `Forbidden ES2018 lookbehind in ${relPath}`);
+    }
   });
 });

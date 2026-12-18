@@ -12,6 +12,7 @@
 
 import {
   ALLERGY_ATC_PREFIX_MAP,
+  EXTERNAL_RX_LEXICON_V1,
   PASCAL_RX_DRUG_CATALOG,
   SEMIOLOGY_CATEGORY_LABELS_ES,
   compileCubeIndex,
@@ -20,10 +21,17 @@ import {
   createShardedCubeStore,
   evaluateDiagnosticCriteria,
   evaluateExplorerPool,
+  getExternalRxById,
   getInsertPhraseForConcept,
+  getPullSuggestionsForCluster,
+  getSemiologyPullClusterById,
+  getSemiologyPullClusterForConcept,
+  listAllPullClusterSummaries,
   lookupSemiologyDoc,
   parseClinicalNarrative,
+  scanNarrativeSecondLook,
   suggestClinicalTerms,
+  toExternalBaselineDrugSpec,
 } from "./core/runtime.js";
 import ENGINE_CORE_V3 from "./core/engine_core_v3.js";
 import MANIFEST_V3 from "./core/manifest_v3.js";
@@ -141,7 +149,28 @@ const ANTECEDENT_FLAGS = [
     label: "Embarazo",
     statEffect: "Restringe fármacos teratogénicos y ajusta decisiones diagnósticas.",
   },
+  {
+    key: "active_cancer",
+    label: "Cáncer activo",
+    statEffect: "Eleva pre-test de toxicidad antineoplásica, hipercalcemia, tiflitis y TEP/TVP (Wells +1).",
+  },
+  {
+    key: "metastatic_cancer",
+    label: "Enfermedad metastásica (Estadio IV)",
+    statEffect: "Recalibra espectro pre-test de hipercalcemia maligna, compresión medular, metástasis SNC y TEP.",
+  },
 ];
+
+const ANTINEOPLASTIC_THERAPY_LABELS = {
+  unknown: "No documentado / Desconocido",
+  none: "Sin terapia antineoplásica",
+  cdk4_6_inhibitor: "Inhibidor CDK4/6 (palbociclib / ribociclib / abemaciclib)",
+  cytotoxic_chemo: "Quimioterapia citotóxica (5-FU / capecitabina / taxanos / platinos)",
+  checkpoint_inhibitor: "Inmunoterapia checkpoint (anti-PD-1 / PD-L1 / CTLA-4)",
+  targeted_tki_her2_vegf: "Terapia dirigida (anti-HER2 / TKI / anti-VEGF)",
+  endocrine_only: "Hormonoterapia / terapia endocrina exclusiva",
+  other_antineoplastic: "Otra terapia antineoplásica / hemato-oncológica",
+};
 
 const QUICK_BASELINE_DRUG_IDS = [
   "apixaban",
@@ -448,9 +477,14 @@ const NARRATIVE_EXAMPLES = {
     setting: "ward",
     text: "Gestante de 10 semanas con vómitos incoercibles embarazo pérdida peso mayor 5 por ciento hiperémesis gravídica, embarazada deshidratada con cetonuria e hipokalemia hiperémesis gravídica y PUQE de 14; toma amiodarona.",
   },
+  oncologyPalbo: {
+    label: "Ej: Oncología (Palbociclib + Diarrea)",
+    setting: "emergency",
+    text: "Paciente con diarrea aguda, en tratamiento con palbociclib para cáncer de seno metastásico, en el momento se evidencia signos de deshidratación, mucosas orales secas e hipotensión ortostática.",
+  },
 };
 
-const FEATURED_NARRATIVE_EXAMPLE_KEYS = ["dyspnea", "stroke", "sepsis"];
+const FEATURED_NARRATIVE_EXAMPLE_KEYS = ["dyspnea", "stroke", "sepsis", "oncologyPalbo"];
 
 function createEmptyNarrativeOwned() {
   return {
@@ -460,6 +494,7 @@ function createEmptyNarrativeOwned() {
     demo: new Set(),
     modifiers: new Set(),
     drugs: new Set(),
+    externalDrugs: new Set(),
     tempoOwned: false,
   };
 }
@@ -480,6 +515,8 @@ function createEmptyPatientState() {
     narrativeSuggestedCcs: [],
     narrativeAppendRefinements: true,
     narrativeOwned: createEmptyNarrativeOwned(),
+    secondLookSuggestions: [],
+    secondLookDismissed: new Set(),
     onsetTempo: "unknown",
     informantReliability: "reliable",
     demographics: {},
@@ -491,6 +528,7 @@ function createEmptyPatientState() {
     patientModifiers: { host_immune_status: "unknown" },
     perDiseaseCriteria: {},
     baselineDrugIds: new Set(),
+    baselineExternalDrugs: new Map(),
     allergies: new Set(),
   };
 }
@@ -541,11 +579,25 @@ const SEMIO_CONTEXT_REFINEMENTS = {
     { label: "+ hemoptisis", text: "hemoptisis" },
     { label: "+ crepitantes focales", text: "crepitantes focales" },
   ],
+  concept_dehydration_signs: [
+    { label: "+ mucosas secas", text: "mucosas orales secas" },
+    { label: "+ signo del pliegue", text: "signo del pliegue positivo" },
+    { label: "+ ortostatismo", text: "hipotensión ortostática" },
+    { label: "+ oliguria", text: "oliguria" },
+  ],
+  concept_diarrhea_acute: [
+    { label: "+ mucosas secas", text: "mucosas orales secas" },
+    { label: "+ ortostatismo", text: "hipotensión ortostática" },
+    { label: "+ hematoquecia", text: "hematoquecia" },
+    { label: "+ fiebre", text: "fiebre" },
+  ],
 };
 
-// Transient UI state for Clinical IntelliSense v2.1 (never persisted into patient clinical state)
+// Transient UI state for Clinical Co-Pilot 3-Layer Editor (never persisted into patient clinical state)
 const intellisense = {
   open: false,
+  activeEditorOverlay: "none", // "none" | "intellisense" | "semio_pull" | "second_look"
+  pullSession: null, // { clusterId, anchorStart, anchorEnd, insertedCount, redFlagsOnly }
   suppressedUntilDelimiter: false,
   mobileNegate: false,
   userNavigated: false,
@@ -584,6 +636,7 @@ function claimManualOwnership(bucket, id, cleared = false) {
     demo: "demographic",
     modifiers: "modifier",
     drugs: "drug",
+    externalDrugs: "external_drug",
     tempo: "tempo",
   };
   if (bucket === "tempo") {
@@ -615,7 +668,36 @@ function syncNarrativeToState(rawText) {
   state.narrativeLastParsedKeys = currentParsedKeys;
   state.narrativeSuggestedCcs = parsed.suggested_chief_complaint_ids ?? [];
 
-  // 1. Remove previously narrative-owned items that vanished or were dismissed
+  // 1. Remove previously narrative-owned items that vanished or were dismissed (AND unconditionally purge dismissed ghost findings!)
+  for (const dKey of Array.from(dismissed)) {
+    if (dKey.startsWith("finding:")) {
+      const fid = dKey.slice(8);
+      delete state.conceptFindings[fid];
+      owned.findings.delete(fid);
+    } else if (dKey.startsWith("test:")) {
+      const tid = dKey.slice(5);
+      delete state.conceptTests[tid];
+      delete state.numericInputs[tid];
+      owned.tests.delete(tid);
+    } else if (dKey.startsWith("drug:")) {
+      const did = dKey.slice(5);
+      state.baselineDrugIds.delete(did);
+      owned.drugs.delete(did);
+    } else if (dKey.startsWith("external_drug:")) {
+      const edid = dKey.slice(14);
+      state.baselineExternalDrugs.delete(edid);
+      owned.externalDrugs.delete(edid);
+    } else if (dKey.startsWith("modifier:")) {
+      const mkRaw = dKey.slice(9);
+      const mk = mkRaw.includes(":") ? mkRaw.split(":")[0] : mkRaw;
+      if (mk === "host_immune_status") state.patientModifiers.host_immune_status = "unknown";
+      else delete state.patientModifiers[mk];
+      owned.modifiers.delete(mk);
+    } else if (dKey.startsWith("tempo:")) {
+      state.onsetTempo = "unknown";
+      owned.tempoOwned = false;
+    }
+  }
   for (const fid of Array.from(owned.findings)) {
     if (!(fid in parsed.concept_findings) || dismissed.has(`finding:${fid}`)) {
       delete state.conceptFindings[fid];
@@ -643,7 +725,10 @@ function syncNarrativeToState(rawText) {
     }
   }
   for (const mk of Array.from(owned.modifiers)) {
-    if (!(mk in parsed.patient_modifiers) || dismissed.has(`modifier:${mk}`)) {
+    const dismissModKey = mk === "antineoplastic_therapy"
+      ? `modifier:${mk}:${String(state.patientModifiers[mk] ?? "")}`
+      : `modifier:${mk}`;
+    if (!(mk in parsed.patient_modifiers) || dismissed.has(`modifier:${mk}`) || dismissed.has(dismissModKey)) {
       if (mk === "host_immune_status") state.patientModifiers.host_immune_status = "unknown";
       else delete state.patientModifiers[mk];
       owned.modifiers.delete(mk);
@@ -654,6 +739,13 @@ function syncNarrativeToState(rawText) {
     if (!parsedDrugSet.has(did) || dismissed.has(`drug:${did}`)) {
       state.baselineDrugIds.delete(did);
       owned.drugs.delete(did);
+    }
+  }
+  const parsedExtMap = new Map((parsed.baseline_external_drugs ?? []).map((x) => [x.drug_id, x]));
+  for (const edid of Array.from(owned.externalDrugs)) {
+    if (!parsedExtMap.has(edid) || dismissed.has(`external_drug:${edid}`)) {
+      state.baselineExternalDrugs.delete(edid);
+      owned.externalDrugs.delete(edid);
     }
   }
   if (owned.tempoOwned && (!parsed.onset_tempo || dismissed.has(`tempo:${parsed.onset_tempo}`))) {
@@ -693,8 +785,11 @@ function syncNarrativeToState(rawText) {
     }
   }
   for (const [mk, val] of Object.entries(parsed.patient_modifiers)) {
-    if (dismissed.has(`modifier:${mk}`)) continue;
-    const isUnset = mk === "host_immune_status" ? state.patientModifiers.host_immune_status === "unknown" : !(mk in state.patientModifiers);
+    if (dismissed.has(`modifier:${mk}`) || dismissed.has(`modifier:${mk}:${String(val)}`)) continue;
+    const isUnset =
+      mk === "host_immune_status"
+        ? state.patientModifiers.host_immune_status === "unknown"
+        : !(mk in state.patientModifiers) || state.patientModifiers[mk] === "unknown";
     if (isUnset || owned.modifiers.has(mk)) {
       state.patientModifiers[mk] = val;
       owned.modifiers.add(mk);
@@ -707,6 +802,13 @@ function syncNarrativeToState(rawText) {
       owned.drugs.add(did);
     }
   }
+  for (const [edid, spec] of parsedExtMap.entries()) {
+    if (dismissed.has(`external_drug:${edid}`)) continue;
+    if (!state.baselineExternalDrugs.has(edid) || owned.externalDrugs.has(edid)) {
+      state.baselineExternalDrugs.set(edid, spec);
+      owned.externalDrugs.add(edid);
+    }
+  }
   if (parsed.onset_tempo && !dismissed.has(`tempo:${parsed.onset_tempo}`)) {
     if (state.onsetTempo === "unknown" || owned.tempoOwned) {
       state.onsetTempo = parsed.onset_tempo;
@@ -717,6 +819,7 @@ function syncNarrativeToState(rawText) {
   state.narrativeMatches = parsed.matches.filter((mt) => {
     if (dismissed.has(`${mt.kind}:${mt.id}`)) return false;
     if (mt.kind === "finding" && !(mt.id in state.conceptFindings)) return false;
+    if (mt.kind === "external_drug" && !state.baselineExternalDrugs.has(mt.id)) return false;
     return true;
   });
   state.narrativeGlossaryTerms = parsed.recorded_glossary_terms ?? [];
@@ -724,7 +827,15 @@ function syncNarrativeToState(rawText) {
     if (sp.kind === "semiology_glossary") return true;
     if (dismissed.has(`${sp.kind}:${sp.id}`)) return false;
     if (sp.kind === "finding" && !sp.superseded_by_vital && !(sp.id in state.conceptFindings)) return false;
+    if (sp.kind === "external_drug" && !state.baselineExternalDrugs.has(sp.id)) return false;
     return true;
+  });
+
+  // Layer 2: Confirmable Offline "Second Look" (strictly non-auto-applied — NEVER mutates H-CCLR!)
+  state.secondLookSuggestions = scanNarrativeSecondLook(rawText, parsed, ENGINE_CUBE, {
+    narrativeIndex: NARRATIVE_INDEX,
+    dismissedIds: state.secondLookDismissed,
+    maxSuggestions: 5,
   });
 }
 
@@ -844,6 +955,7 @@ function buildConcomitantDeepLink(disease, pkg) {
       sex: state.demographics.sex ?? "unknown",
       allergies: Array.from(state.allergies),
       modifiers: state.patientModifiers,
+      external_baseline_drugs: Array.from(state.baselineExternalDrugs.values()),
     },
     orders: pkg.combined_regimen_orders,
   };
@@ -1735,6 +1847,18 @@ function renderExplorerStepPanel(res) {
           </select>
         </div>
 
+        <div style="margin-bottom:10px;">
+          <label class="small" style="display:block;font-weight:700;margin-bottom:4px;">Terapia antineoplásica activa (terreno oncológico):</label>
+          <select id="sel-onco-therapy" class="select-input" style="font-size:0.84rem;padding:8px 10px;">
+            ${Object.entries(ANTINEOPLASTIC_THERAPY_LABELS)
+              .map(([k, lbl]) => {
+                const cur = state.patientModifiers.antineoplastic_therapy ?? "unknown";
+                return `<option value="${esc(k)}" ${cur === k ? "selected" : ""}>${esc(lbl)}</option>`;
+              })
+              .join("")}
+          </select>
+        </div>
+
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">
           ${ANTECEDENT_FLAGS.map((af) => {
             const rawV = state.patientModifiers[af.key];
@@ -2549,13 +2673,18 @@ function renderHoverCloud(spanIdx, anchorRect) {
       ${cueEs ? `<div class="shc-cue"><strong>Clínica / Maniobra:</strong> ${esc(cueEs)}</div>` : ""}
       ${rfNote ? `<div class="is-doc-rf" style="margin-top:4px;"><strong>🔴 Bandera roja:</strong> ${esc(rfNote)}</div>` : ""}
       ${
-        refinements.length > 0
+        refinements.length > 0 || (sp.kind === "finding" && getSemiologyPullClusterForConcept(sp.id))
           ? `<div class="shc-refine">
                <div class="shc-refine-lbl">Precisar en el relato (1 clic):</div>
                <div class="shc-refine-row">
                  ${refinements
                    .map((r) => `<button type="button" class="shc-refine-btn" data-shc-append="${esc(r.text)}" tabindex="-1">${esc(r.label)}</button>`)
                    .join("")}
+                 ${
+                   sp.kind === "finding" && getSemiologyPullClusterForConcept(sp.id)
+                     ? `<button type="button" class="shc-refine-btn shc-pull-launch" data-shc-open-pull="${esc(getSemiologyPullClusterForConcept(sp.id).cluster_id)}" data-shc-span-start="${sp.start}" data-shc-span-end="${sp.end}" tabindex="-1">🩺 Pull de signos (${getSemiologyPullClusterForConcept(sp.id).items.length})</button>`
+                     : ""
+                 }
                </div>
              </div>`
           : ""
@@ -2592,6 +2721,18 @@ function renderHoverCloud(spanIdx, anchorRect) {
     cloudEl.querySelector("#btn-close-hover-cloud")?.addEventListener("click", () => closeHoverCloud());
     cloudEl.querySelectorAll("[data-shc-append]").forEach((btn) => {
       btn.addEventListener("click", () => appendPhraseToNarrativeEditor(btn.dataset.shcAppend));
+    });
+    cloudEl.querySelectorAll("[data-shc-open-pull]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.dataset.shcOpenPull;
+        const sStart = Number(btn.dataset.shcSpanStart);
+        const sEnd = Number(btn.dataset.shcSpanEnd);
+        closeHoverCloud();
+        openSemiologyPullForCluster(cid, {
+          replaceStart: Number.isFinite(sStart) ? sStart : null,
+          replaceEnd: Number.isFinite(sEnd) ? sEnd : null,
+        });
+      });
     });
     cloudEl.querySelectorAll("[data-shc-flip]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2650,8 +2791,197 @@ function maybeOpenCaretHoverCloud(el) {
   if (!intellisense.hoverPinnedByPointer) closeHoverCloud();
 }
 
+function applyNarrativeTextEdit(el, start, end, replacement, opts = {}) {
+  if (!el) return;
+  const curVal = el.value;
+  const s = Math.max(0, Math.min(curVal.length, start));
+  const e = Math.max(s, Math.min(curVal.length, end));
+  const savedScroll = el.scrollTop;
+  const prevCaret = el.selectionStart ?? curVal.length;
+  const delta = replacement.length - (e - s);
+
+  if (typeof el.setRangeText === "function") {
+    el.setRangeText(replacement, s, e, opts.focusEnd ? "end" : "preserve");
+  } else {
+    el.value = curVal.slice(0, s) + replacement + curVal.slice(e);
+    const nextCaret = opts.focusEnd ? s + replacement.length : prevCaret >= e ? prevCaret + delta : prevCaret;
+    if (typeof el.setSelectionRange === "function") {
+      el.setSelectionRange(nextCaret, nextCaret);
+    }
+  }
+  el.scrollTop = savedScroll;
+  state.narrativeText = el.value;
+}
+
+function openSemiologyPullForCluster(clusterId, opts = {}) {
+  const el = document.getElementById("clinical-narrative-input");
+  if (!el) return;
+  closeHoverCloud();
+  const ctx = buildIntelliSenseContext(false, { maxResults: 14 });
+  const resp = clusterId
+    ? getPullSuggestionsForCluster(clusterId, ENGINE_CUBE, ctx)
+    : {
+        query: "signos +",
+        replace_start: el.selectionStart ?? el.value.length,
+        replace_end: el.selectionEnd ?? el.value.length,
+        in_negation_scope: false,
+        scope_used: "semiology_dict",
+        pull_mode: "cluster_picker",
+        active_pull_cluster: null,
+        pull_clusters: listAllPullClusterSummaries(),
+        pull_red_flags_only: false,
+        suggestions: [],
+      };
+  const liveCaret = el.selectionStart ?? el.value.length;
+  const repStart = typeof opts.replaceStart === "number" ? opts.replaceStart : liveCaret;
+  const repEnd = typeof opts.replaceEnd === "number" ? opts.replaceEnd : liveCaret;
+  intellisense.response = {
+    ...resp,
+    replace_start: repStart,
+    replace_end: repEnd,
+  };
+  intellisense.open = true;
+  intellisense.activeEditorOverlay = "semio_pull";
+  intellisense.pullSession = clusterId
+    ? {
+        clusterId,
+        anchorStart: repStart,
+        anchorEnd: repEnd,
+        insertedCount: 0,
+        redFlagsOnly: Boolean(resp.pull_red_flags_only),
+      }
+    : null;
+  intellisense.userNavigated = false;
+  intellisense.activeIdx = 0;
+  intellisense.previewIdx = 0;
+  intellisense.mobilePreviewIdx = null;
+  renderIntelliSenseHost();
+  renderSecondLookStrip();
+}
+
+function renderSecondLookStrip() {
+  const host = document.getElementById("narrative-second-look-host");
+  if (!host) return;
+  const items = state.secondLookSuggestions ?? [];
+  // Single Active Assist Surface: hide Second Look whenever IntelliSense or Semiology Pull is open!
+  if (intellisense.open || items.length === 0) {
+    host.innerHTML = "";
+    if (!intellisense.open) intellisense.activeEditorOverlay = "none";
+    return;
+  }
+  intellisense.activeEditorOverlay = "second_look";
+  const maxVisible = isMobileIntelliSenseMode() ? 2 : 3;
+  const visible = items.slice(0, maxVisible);
+  const moreCount = Math.max(0, items.length - visible.length);
+
+  host.innerHTML = `
+    <div class="second-look-strip" role="region" aria-label="Segunda mirada offline (sugerencias por confirmar)">
+      <div class="sl-head">
+        <span class="sl-title">💡 Segunda mirada <span class="sl-sub">(sin sumar aún — 1 clic para confirmar)</span></span>
+        ${moreCount > 0 ? `<span class="sl-more">+${moreCount} más</span>` : ""}
+      </div>
+      <div class="sl-items">
+        ${visible
+          .map((s, idx) => {
+            const kindIcon =
+              s.target_kind === "external_drug" || s.target_kind === "drug"
+                ? "💊"
+                : s.target_kind === "modifier"
+                  ? "👤"
+                  : s.polarity === "absent"
+                    ? "−No"
+                    : "🩺";
+            const polTag = s.polarity === "absent" ? " (negado)" : "";
+            return `
+              <span class="sl-chip" title="${esc(s.explanation_es)}">
+                <span class="sl-raw">“${esc(s.raw_span)}”</span>
+                <span class="sl-arrow">→</span>
+                <strong class="sl-target">${kindIcon} ${esc(s.suggested_label_es)}${polTag}</strong>
+                <button type="button" class="sl-btn-accept" data-sl-accept="${idx}" tabindex="-1">+ Usar</button>
+                <button type="button" class="sl-btn-dismiss" data-sl-dismiss="${idx}" tabindex="-1" aria-label="Descartar sugerencia para ${esc(s.raw_span)}">×</button>
+              </span>`;
+          })
+          .join("")}
+      </div>
+    </div>
+  `;
+
+  // Prevent textarea blur on Android/iOS/Desktop!
+  host.querySelectorAll("button").forEach((b) => {
+    b.addEventListener("mousedown", (e) => e.preventDefault());
+  });
+  host.querySelectorAll("[data-sl-accept]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const idx = Number(btn.dataset.slAccept);
+      const sug = visible[idx];
+      if (!sug) return;
+      acceptSecondLookSuggestion(sug);
+    });
+  });
+  host.querySelectorAll("[data-sl-dismiss]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const idx = Number(btn.dataset.slDismiss);
+      const sug = visible[idx];
+      if (!sug) return;
+      state.secondLookDismissed.add(sug.id);
+      state.secondLookDismissed.add(`${sug.target_kind}:${sug.target_id}`);
+      state.secondLookSuggestions = state.secondLookSuggestions.filter(
+        (x) => x.id !== sug.id && `${x.target_kind}:${x.target_id}` !== `${sug.target_kind}:${sug.target_id}`,
+      );
+      renderSecondLookStrip();
+      syncNarrativeBackdrop();
+    });
+  });
+}
+
+function acceptSecondLookSuggestion(sug) {
+  const el = document.getElementById("clinical-narrative-input");
+  if (!el || !sug) return;
+  const curVal = el.value;
+  // Verify span still matches raw_span (in case user kept typing); fall back to indexOf near span_start
+  let repStart = sug.span_start;
+  let repEnd = sug.span_end;
+  if (curVal.slice(repStart, repEnd).toLowerCase() !== sug.raw_span.toLowerCase()) {
+    const found = curVal.toLowerCase().indexOf(sug.raw_span.toLowerCase(), Math.max(0, repStart - 20));
+    if (found >= 0) {
+      repStart = found;
+      repEnd = found + sug.raw_span.length;
+    } else {
+      // Safe end-append fallback
+      const trimmed = curVal.trimEnd();
+      const sep = trimmed.length === 0 ? "" : /[,;:.]\s*$/.test(trimmed) ? " " : ", ";
+      repStart = trimmed.length;
+      repEnd = curVal.length;
+      applyNarrativeTextEdit(el, repStart, repEnd, sep + sug.insert_text_es, { focusEnd: false });
+      state.narrativeDismissed.delete(`${sug.target_kind}:${sug.target_id}`);
+      syncNarrativeToState(el.value);
+      renderExplorerDynamicZones();
+      return;
+    }
+  }
+  const repText = sug.insert_text_es;
+  applyNarrativeTextEdit(el, repStart, repEnd, repText, { focusEnd: false });
+  state.narrativeDismissed.delete(`${sug.target_kind}:${sug.target_id}`);
+  if (sug.modifier_patch) {
+    for (const [mk, mv] of Object.entries(sug.modifier_patch)) {
+      state.patientModifiers[mk] = mv;
+      state.narrativeOwned.modifiers.add(mk);
+    }
+  }
+  if (sug.external_drug) {
+    state.baselineExternalDrugs.set(sug.external_drug.drug_id, sug.external_drug);
+    state.narrativeOwned.externalDrugs.add(sug.external_drug.drug_id);
+  }
+  syncNarrativeToState(el.value);
+  renderExplorerDynamicZones();
+}
+
 function closeIntelliSense(suppressUntilDelimiter = false) {
   intellisense.open = false;
+  intellisense.activeEditorOverlay = "none";
+  intellisense.pullSession = null;
   intellisense.response = null;
   intellisense.userNavigated = false;
   intellisense.activeIdx = 0;
@@ -2666,6 +2996,7 @@ function closeIntelliSense(suppressUntilDelimiter = false) {
     el.removeAttribute("aria-activedescendant");
     el.removeAttribute("aria-controls");
   }
+  renderSecondLookStrip();
 }
 
 function updateDesktopIntelliSenseSelection(scrollIntoView = false) {
@@ -2711,11 +3042,103 @@ function renderIntelliSenseHost() {
   const el = document.getElementById("clinical-narrative-input");
   if (!host || !el) return;
   const resp = intellisense.response;
-  if (!intellisense.open || !resp || !resp.suggestions || resp.suggestions.length === 0) {
+  const isClusterPicker = resp?.pull_mode === "cluster_picker" && (resp.pull_clusters?.length ?? 0) > 0;
+  const isDomainPull = resp?.pull_mode === "domain_pull" && Boolean(resp.active_pull_cluster);
+  if (!intellisense.open || !resp || (!isClusterPicker && (!resp.suggestions || resp.suggestions.length === 0))) {
     host.innerHTML = "";
     el.setAttribute("aria-expanded", "false");
     el.removeAttribute("aria-activedescendant");
     el.removeAttribute("aria-controls");
+    return;
+  }
+
+  // Layer 3 Mode A: Semiology Pull Cluster Picker (`signos `, `signos + `, or 🩺 Signos + button)
+  if (isClusterPicker) {
+    closeHoverCloud();
+    el.setAttribute("aria-expanded", "true");
+    const clusters = resp.pull_clusters ?? [];
+    host.innerHTML = `
+      <div class="semio-pull-panel" role="region" aria-label="Selector de Pull Semiológico por dominio">
+        <div class="sp-head">
+          <div class="sp-title">🩺 <strong>Signos + dominio</strong> <span class="sp-sub">Elegí el dominio para desplegar signos objetivos de cabecera</span></div>
+          <button type="button" class="sp-done-btn" id="btn-sp-close" tabindex="-1">× Cerrar</button>
+        </div>
+        <div class="sp-cluster-grid">
+          ${clusters
+            .map(
+              (c) => `
+                <button type="button" class="sp-cluster-chip" data-sp-pick-cluster="${esc(c.cluster_id)}" tabindex="-1" title="${esc(c.description_es)}">
+                  <span>${esc(c.icon)} ${esc(c.short_label_es)}</span>
+                  <span class="sp-cluster-cnt">${c.item_count}</span>
+                </button>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+    bindIntelliSenseHostEvents(host, el);
+    return;
+  }
+
+  // Layer 3 Mode B: Active Domain Pull (`signos + cefalea`, `signos de deshidratacion`, etc.) with rapid multi-insert session!
+  if (isDomainPull) {
+    closeHoverCloud();
+    el.setAttribute("aria-expanded", "true");
+    const cluster = resp.active_pull_cluster;
+    const list = resp.suggestions;
+    const altClusters = (resp.pull_clusters ?? []).slice(0, 6);
+    const effectiveNeg = Boolean(resp.in_negation_scope);
+    const insertedCount = intellisense.pullSession?.insertedCount ?? 0;
+    host.innerHTML = `
+      <div class="semio-pull-panel" role="region" aria-label="Pull de signos objetivos: ${esc(cluster.label_es)}">
+        <div class="sp-head">
+          <div class="sp-title">
+            <span>${esc(cluster.icon)} <strong>${esc(cluster.label_es)}</strong></span>
+            ${effectiveNeg ? `<span class="is-neg-badge">ámbito negado (−No)</span>` : ""}
+            ${insertedCount > 0 ? `<span class="pill pill-teal">${insertedCount} insertado(s)</span>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="sp-switch-btn" id="btn-sp-all-clusters" tabindex="-1">Todos los dominios</button>
+            <button type="button" class="sp-done-btn primary" id="btn-sp-done" tabindex="-1">✓ Listo</button>
+          </div>
+        </div>
+        ${
+          altClusters.length > 1
+            ? `<div class="sp-alt-row">
+                 ${altClusters
+                   .map(
+                     (c) =>
+                       `<button type="button" class="sp-alt-pill ${c.cluster_id === cluster.cluster_id ? "active" : ""}" data-sp-pick-cluster="${esc(c.cluster_id)}" tabindex="-1">${esc(c.icon)} ${esc(c.short_label_es)}</button>`,
+                   )
+                   .join("")}
+               </div>`
+            : ""
+        }
+        <div class="sp-items-grid" id="is-listbox" role="listbox">
+          ${list
+            .map((s, idx) => {
+              const canNeg = s.negatable !== false && (s.kind === "finding" || s.kind === "semiology");
+              return `
+                <div class="sp-item-card ${s.is_red_flag ? "rf" : ""} ${s.already_entered ? "entered" : ""}">
+                  <div class="sp-item-main">
+                    <div class="sp-item-name">
+                      ${s.is_red_flag ? `<span class="is-rf-badge">Alarma</span> ` : ""}
+                      <strong>${esc(s.label_es)}</strong>
+                      ${s.already_entered ? `<span class="is-neg-badge">✓</span>` : ""}
+                    </div>
+                    ${s.brief_def_es ? `<div class="sp-item-def">${esc(s.brief_def_es)}</div>` : ""}
+                  </div>
+                  <div class="sp-item-btns">
+                    <button type="button" class="sp-act yes" data-sp-insert="${idx}" data-sp-neg="0" tabindex="-1" title="Insertar positivo (+Sí)">+Sí</button>
+                    ${canNeg ? `<button type="button" class="sp-act no" data-sp-insert="${idx}" data-sp-neg="1" tabindex="-1" title="Insertar negado (−No)">−No</button>` : ""}
+                  </div>
+                </div>`;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+    bindIntelliSenseHostEvents(host, el);
     return;
   }
 
@@ -2887,10 +3310,47 @@ function renderIntelliSenseHost() {
 }
 
 function bindIntelliSenseHostEvents(host, el) {
-  // Prevent any click inside popover/ribbon from blurring <textarea> (preserves mobile keyboard & desktop focus!)
-  host.querySelectorAll("button, .is-mobile-preview, .is-mobile-cloud-peek, .is-doc-pane").forEach((node) => {
+  // Prevent any click inside popover/ribbon/pull from blurring <textarea> (preserves mobile keyboard & desktop focus!)
+  host.querySelectorAll("button, .is-mobile-preview, .is-mobile-cloud-peek, .is-doc-pane, .semio-pull-panel").forEach((node) => {
     node.addEventListener("mousedown", (e) => {
       e.preventDefault();
+    });
+  });
+
+  // Layer 3 Semiology Pull events (Cluster picker, domain switch, rapid multi-insert +Sí/−No, ✓ Listo)
+  host.querySelector("#btn-sp-close")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeIntelliSense(true);
+  });
+  host.querySelector("#btn-sp-done")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeIntelliSense(false);
+  });
+  host.querySelector("#btn-sp-all-clusters")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const curResp = intellisense.response;
+    openSemiologyPullForCluster(null, {
+      replaceStart: curResp?.replace_start,
+      replaceEnd: curResp?.replace_end,
+    });
+  });
+  host.querySelectorAll("[data-sp-pick-cluster]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const cid = btn.dataset.spPickCluster;
+      const curResp = intellisense.response;
+      openSemiologyPullForCluster(cid, {
+        replaceStart: curResp?.replace_start,
+        replaceEnd: curResp?.replace_end,
+      });
+    });
+  });
+  host.querySelectorAll("[data-sp-insert]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const idx = Number(btn.dataset.spInsert);
+      const forceNeg = btn.dataset.spNeg === "1";
+      acceptIntelliSenseSuggestion(el, idx, forceNeg, true);
     });
   });
 
@@ -3006,9 +3466,12 @@ function updateIntelliSenseFromInput(el, forceProactive = false) {
   }
 
   const resp = suggestClinicalTerms(val, start, ENGINE_CUBE, buildIntelliSenseContext(forceProactive));
+  const isPull =
+    resp.pull_mode === "cluster_picker" ||
+    (resp.pull_mode === "domain_pull" && resp.suggestions.length > 0);
   const shouldShow =
-    resp.suggestions.length > 0 &&
-    (forceProactive || resp.query.length >= 3);
+    isPull ||
+    (resp.suggestions.length > 0 && (forceProactive || resp.query.length >= 3));
 
   if (!shouldShow) {
     closeIntelliSense(false);
@@ -3016,33 +3479,50 @@ function updateIntelliSenseFromInput(el, forceProactive = false) {
   }
   intellisense.response = resp;
   intellisense.open = true;
+  intellisense.activeEditorOverlay = isPull ? "semio_pull" : "intellisense";
+  if (resp.pull_mode === "domain_pull" && resp.active_pull_cluster) {
+    const prevSame = intellisense.pullSession?.clusterId === resp.active_pull_cluster.cluster_id;
+    intellisense.pullSession = {
+      clusterId: resp.active_pull_cluster.cluster_id,
+      anchorStart: resp.replace_start,
+      anchorEnd: resp.replace_end,
+      insertedCount: prevSame ? intellisense.pullSession.insertedCount : 0,
+      redFlagsOnly: Boolean(resp.pull_red_flags_only),
+    };
+  } else if (!isPull) {
+    intellisense.pullSession = null;
+  }
   intellisense.userNavigated = false;
   intellisense.activeIdx = 0;
   intellisense.previewIdx = 0;
   intellisense.mobilePreviewIdx = null;
   renderIntelliSenseHost();
+  renderSecondLookStrip();
 }
 
-function acceptIntelliSenseSuggestion(el, idx, forceNegate = false) {
+function acceptIntelliSenseSuggestion(el, idx, forceNegate = false, keepPullOpen = false) {
   const resp = intellisense.response;
   if (!el || !resp || !resp.suggestions[idx]) return;
   const s = resp.suggestions[idx];
   const curVal = el.value;
+  const isPullInsert = Boolean(keepPullOpen && resp.pull_mode === "domain_pull" && intellisense.pullSession);
 
   // Gboard IME reconciliation: clamp replace bounds safely against live textarea value
-  const repStart = Math.max(0, Math.min(curVal.length, resp.replace_start));
   const liveCaret = el.selectionStart ?? curVal.length;
-  const repEnd = Math.max(repStart, Math.min(curVal.length, Math.max(resp.replace_end, liveCaret)));
+  const repStart =
+    isPullInsert && intellisense.pullSession.insertedCount > 0
+      ? liveCaret
+      : Math.max(0, Math.min(curVal.length, resp.replace_start));
+  const repEnd =
+    isPullInsert && intellisense.pullSession.insertedCount > 0
+      ? liveCaret
+      : Math.max(repStart, Math.min(curVal.length, Math.max(resp.replace_end, liveCaret)));
 
   // Case 1: Numeric template with explicit cursor_offset (e.g. "SpO2 |" inside "SpO2 %", "Temp | °C")
   if (s.insert_template_es && typeof s.cursor_offset === "number") {
     const tpl = String(s.insert_template_es);
     const caretOffset = Math.max(0, Math.min(tpl.length, s.cursor_offset));
-    if (typeof el.setRangeText === "function") {
-      el.setRangeText(tpl, repStart, repEnd, "end");
-    } else {
-      el.value = curVal.slice(0, repStart) + tpl + curVal.slice(repEnd);
-    }
+    applyNarrativeTextEdit(el, repStart, repEnd, tpl, { focusEnd: true });
     const targetCaret = repStart + caretOffset;
     if (typeof el.setSelectionRange === "function") {
       el.setSelectionRange(targetCaret, targetCaret);
@@ -3076,20 +3556,20 @@ function acceptIntelliSenseSuggestion(el, idx, forceNegate = false) {
       phrase = phrase.charAt(0).toUpperCase() + phrase.slice(1);
     }
 
+    // Natural Spanish joining inside rapid Pull session (comma or " ni " inside negation scope)
+    let leadSep = "";
+    if (isPullInsert && intellisense.pullSession.insertedCount > 0 && prefixBefore.length > 0 && !/[\s,;:(]$/.test(prefixBefore)) {
+      leadSep = resp.in_negation_scope ? " ni " : ", ";
+    } else if (isPullInsert && intellisense.pullSession.insertedCount === 0 && prefixBefore.length > 0 && !/[\s,;:(]$/.test(prefixBefore)) {
+      leadSep = " ";
+    }
+
     const afterChar = curVal[repEnd] ?? "";
     const hasFollowingPunct = /^[,;:.!?\n)]/.test(afterChar);
     const suffix = isNumericSuffix ? " " : hasFollowingPunct ? "" : ", ";
-    const fullInsert = phrase + suffix;
+    const fullInsert = leadSep + phrase + suffix;
 
-    if (typeof el.setRangeText === "function") {
-      el.setRangeText(fullInsert, repStart, repEnd, "end");
-    } else {
-      el.value = curVal.slice(0, repStart) + fullInsert + curVal.slice(repEnd);
-      const nextPos = repStart + fullInsert.length;
-      if (typeof el.setSelectionRange === "function") {
-        el.setSelectionRange(nextPos, nextPos);
-      }
-    }
+    applyNarrativeTextEdit(el, repStart, repEnd, fullInsert, { focusEnd: true });
   }
 
   // Clear any stale dismissal for this concept so it immediately activates
@@ -3098,7 +3578,6 @@ function acceptIntelliSenseSuggestion(el, idx, forceNegate = false) {
   }
   intellisense.mobileNegate = false;
   intellisense.suppressedUntilDelimiter = false;
-  closeIntelliSense(false);
 
   // Immediate Tier 2 parse + dynamic zones update (zero textarea DOM destruction!)
   if (narrativeDebounceTimer) {
@@ -3107,6 +3586,26 @@ function acceptIntelliSenseSuggestion(el, idx, forceNegate = false) {
   }
   syncNarrativeToState(el.value);
   renderExplorerDynamicZones();
+
+  // Keep Semiology Pull open during rapid multi-insert session (updating already_entered checkmarks!)
+  if (isPullInsert && intellisense.pullSession) {
+    intellisense.pullSession.insertedCount += 1;
+    const refreshed = getPullSuggestionsForCluster(
+      intellisense.pullSession.clusterId,
+      ENGINE_CUBE,
+      buildIntelliSenseContext(false, { maxResults: 14 }),
+    );
+    const newCaret = el.selectionStart ?? el.value.length;
+    intellisense.response = {
+      ...refreshed,
+      replace_start: newCaret,
+      replace_end: newCaret,
+      in_negation_scope: resp.in_negation_scope,
+    };
+    renderIntelliSenseHost();
+  } else {
+    closeIntelliSense(false);
+  }
 }
 
 function syncNarrativeBackdropGeometry() {
@@ -3134,16 +3633,30 @@ function syncNarrativeBackdrop() {
     return;
   }
   const rawSpans = state.narrativeHighlightSpans.length > 0 ? state.narrativeHighlightSpans : state.narrativeMatches;
-  const indexedSpans = rawSpans
-    .map((sp, idx) => ({ sp, idx }))
+  const combinedSpans = rawSpans.map((sp, idx) => ({ sp, idx, isSecondLook: false }));
+  for (const sl of state.secondLookSuggestions ?? []) {
+    if (Number.isFinite(sl.span_start) && Number.isFinite(sl.span_end) && sl.span_end > sl.span_start && sl.span_end <= text.length) {
+      combinedSpans.push({
+        sp: { kind: "second_look", id: sl.id, start: sl.span_start, end: sl.span_end },
+        idx: -1,
+        isSecondLook: true,
+      });
+    }
+  }
+  const indexedSpans = combinedSpans
     .filter(({ sp }) => Number.isFinite(sp.start) && Number.isFinite(sp.end) && sp.end > sp.start && sp.end <= text.length)
-    .sort((a, b) => a.sp.start - b.sp.start || b.sp.end - a.sp.end);
+    .sort((a, b) => a.sp.start - b.sp.start || (a.isSecondLook ? 1 : 0) - (b.isSecondLook ? 1 : 0) || b.sp.end - a.sp.end);
 
   let html = "";
   let pos = 0;
-  for (const { sp, idx } of indexedSpans) {
+  for (const { sp, idx, isSecondLook } of indexedSpans) {
     if (sp.start < pos) continue;
     if (sp.start > pos) html += esc(text.slice(pos, sp.start));
+    if (isSecondLook) {
+      html += `<span class="nhl nhl-second-look">${esc(text.slice(sp.start, sp.end))}</span>`;
+      pos = sp.end;
+      continue;
+    }
     const curVal = sp.kind === "finding" ? (state.conceptFindings[sp.id] ?? sp.polarity) : sp.value;
     const hlCls =
       sp.kind === "semiology_glossary"
@@ -3160,7 +3673,9 @@ function syncNarrativeBackdrop() {
               ? "nhl nhl-test"
               : sp.kind === "drug"
                 ? "nhl nhl-drug"
-                : "nhl nhl-meta";
+                : sp.kind === "external_drug"
+                  ? "nhl nhl-ext-drug"
+                  : "nhl nhl-meta";
     html += `<span class="${hlCls}" data-span-idx="${idx}">${esc(text.slice(sp.start, sp.end))}</span>`;
     pos = sp.end;
   }
@@ -3208,10 +3723,11 @@ function renderNarrativeHeaderMeta(_res, totalEntered) {
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
           <strong style="font-size:1rem;color:#0f172a;">✍️ Enfermedad Actual</strong>
-          <span class="pill pill-teal">Diccionario Semiológico · 733 términos</span>
+          <span class="pill pill-teal">Co-Piloto 3 Capas · 743 términos</span>
+          <button type="button" class="chip chip-pull-btn" id="btn-open-semio-pull" title="Abrir pull de signos objetivos por dominio (también escribiendo: signos + cefalea, signos de deshidratación)">🩺 Signos +</button>
         </div>
         <div class="small muted" style="margin-top:2px;">
-          Captura centrada en <strong>síntomas y signos</strong>: escribí <strong>≥3 letras</strong> para abrir la nube semiológica (<span class="is-kbd">Tab</span> inserta · <span class="is-kbd">↵</span> salta de línea) o pasá el cursor sobre cualquier término subrayado.
+          Escribí <strong>≥3 letras</strong> para el diccionario, <code>signos + cefalea</code> / <code>signos de deshidratación</code> para desplegar signos objetivos, o confirmá sugerencias en <strong>💡 Segunda mirada</strong>.
         </div>
       </div>
       <div class="examples-bar">
@@ -3234,15 +3750,45 @@ function renderNarrativeHeaderMeta(_res, totalEntered) {
 function renderNarrativeFeedbackTray(res) {
   const activeMatches = state.narrativeMatches.filter((mt) => {
     if (mt.kind === "finding" && !(mt.id in state.conceptFindings)) return false;
+    if (mt.kind === "external_drug" && !state.baselineExternalDrugs.has(mt.id)) return false;
     return true;
   });
 
+  const narrativeFindingIds = new Set(activeMatches.filter((m) => m.kind === "finding").map((m) => m.id));
+  const manualFindings = Object.entries(state.conceptFindings)
+    .filter(([fid]) => !narrativeFindingIds.has(fid))
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
   const narrativeDrugIds = new Set(activeMatches.filter((m) => m.kind === "drug").map((m) => m.id));
   const manualDrugs = Array.from(state.baselineDrugIds)
     .filter((d) => !narrativeDrugIds.has(d) && Boolean(PASCAL_RX_DRUG_CATALOG[d]))
     .sort();
+  const narrativeExtDrugIds = new Set(activeMatches.filter((m) => m.kind === "external_drug").map((m) => m.id));
+  const manualExtDrugs = Array.from(state.baselineExternalDrugs.values())
+    .filter((x) => !narrativeExtDrugIds.has(x.drug_id))
+    .sort((a, b) => (a.drug_id < b.drug_id ? -1 : 1));
+  const narrativeModIds = new Set(
+    activeMatches
+      .filter((m) => m.kind === "modifier")
+      .map((m) => (m.id.includes(":") ? m.id.split(":")[0] : m.id)),
+  );
+  const manualModifiers = Object.entries(state.patientModifiers)
+    .filter(([mk, mv]) => {
+      if (narrativeModIds.has(mk)) return false;
+      if (typeof mv === "boolean") return mv === true;
+      return typeof mv === "string" && mv !== "" && mv !== "unknown" && mv !== "none" && mv !== "immunocompetent";
+    })
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const hasNarrativeTempo = activeMatches.some((m) => m.kind === "tempo");
+  const manualTempo = !hasNarrativeTempo && state.onsetTempo && state.onsetTempo !== "unknown" ? state.onsetTempo : null;
   const manualAllergies = Array.from(state.allergies).sort();
-  const totalChipCount = activeMatches.length + manualDrugs.length + manualAllergies.length;
+  const totalChipCount =
+    activeMatches.length +
+    manualFindings.length +
+    manualDrugs.length +
+    manualExtDrugs.length +
+    manualModifiers.length +
+    (manualTempo ? 1 : 0) +
+    manualAllergies.length;
 
   const liveSummaryPill =
     totalChipCount > 0
@@ -3275,7 +3821,9 @@ function renderNarrativeFeedbackTray(res) {
                         ? "nchip nchip-test"
                         : mt.kind === "drug"
                           ? "nchip nchip-drug"
-                          : "nchip nchip-meta";
+                          : mt.kind === "external_drug"
+                            ? "nchip nchip-ext-drug"
+                            : "nchip nchip-meta";
                 const icon =
                   mt.kind === "finding"
                     ? curVal === "absent"
@@ -3287,7 +3835,7 @@ function renderNarrativeFeedbackTray(res) {
                       ? "🩺"
                       : mt.kind === "test"
                         ? "🧪"
-                        : mt.kind === "drug"
+                        : mt.kind === "drug" || mt.kind === "external_drug"
                           ? "💊"
                           : mt.kind === "tempo"
                             ? "⏱"
@@ -3310,6 +3858,10 @@ function renderNarrativeFeedbackTray(res) {
                 const infoBtn = hasDoc
                   ? `<button type="button" class="nchip-info ${isInspected ? "active" : ""}" data-inspect-kind="${esc(mt.kind)}" data-inspect-id="${esc(mt.id)}" data-inspect-label="${esc(mt.label_es)}" data-inspect-text="${esc(uniqueMentions.join(" · "))}" aria-label="Ver definición semiológica de ${esc(shortLbl)}" title="Ver explicación semiológica">ⓘ</button>`
                   : "";
+                const pullCluster = isCoarse ? getSemiologyPullClusterForConcept(mt.id) : null;
+                const pullQuickBtn = pullCluster
+                  ? `<button type="button" class="nchip-pull" data-open-pull-cluster="${esc(pullCluster.cluster_id)}" data-pull-span-start="${mt.start}" data-pull-span-end="${mt.end}" title="Precisar con signos objetivos de ${esc(pullCluster.short_label_es)}">🩺 Precisar</button>`
+                  : "";
                 return `
                   <span class="${cls}">
                     <button type="button" class="nchip-main" ${flipAttr}>
@@ -3317,11 +3869,71 @@ function renderNarrativeFeedbackTray(res) {
                       <span>${esc(shortLbl)}${conflictBadge}</span>
                       <span class="nchip-quote">${quoteText}</span>
                     </button>
+                    ${pullQuickBtn}
                     ${infoBtn}
                     <button type="button" class="nchip-x" data-dismiss-narrative="${esc(key)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar de la evaluación">×</button>
                   </span>`;
               })
               .join("")}
+            ${manualFindings
+              .map(([fid, fval]) => {
+                const lbl = CATALOG_BY_ID.get(fid)?.label_es ?? fid;
+                const shortLbl = lbl.length > 42 ? `${lbl.slice(0, 40)}…` : lbl;
+                const fCls = fval === "absent" ? "nchip nchip-absent" : "nchip nchip-present";
+                return `
+                  <span class="${fCls}" title="Hallazgo cargado manualmente en checklist">
+                    <button type="button" class="nchip-main" data-narrative-flip="${esc(fid)}">
+                      <span class="nchip-tag">${fval === "absent" ? "−No" : "+Sí"}</span>
+                      <span>${esc(shortLbl)}</span>
+                    </button>
+                    <button type="button" class="nchip-x" data-remove-manual-finding="${esc(fid)}" aria-label="Quitar ${esc(shortLbl)}" title="Quitar hallazgo">×</button>
+                  </span>`;
+              })
+              .join("")}
+            ${manualExtDrugs
+              .map((ext) => {
+                const atcLbl = ext.atc?.[0] ? ` · ${ext.atc[0]}` : "";
+                return `
+                  <span class="nchip nchip-ext-drug" title="Fármaco basal externo Tier-2 ATC (acoplado a matriz ATC)">
+                    <span class="nchip-main" style="cursor:default;">
+                      <span class="nchip-tag">💊 ATC</span>
+                      <span>${esc(ext.name_es || ext.drug_id)}${esc(atcLbl)}</span>
+                    </span>
+                    <button type="button" class="nchip-x" data-remove-ext-drug="${esc(ext.drug_id)}" aria-label="Quitar ${esc(ext.name_es || ext.drug_id)}" title="Quitar fármaco basal">×</button>
+                  </span>`;
+              })
+              .join("")}
+            ${manualModifiers
+              .map(([mk, mv]) => {
+                const mLbl =
+                  mk === "antineoplastic_therapy"
+                    ? `Terapia: ${ANTINEOPLASTIC_THERAPY_LABELS[mv] ?? mv}`
+                    : mk === "active_cancer"
+                      ? "Cáncer activo"
+                      : mk === "metastatic_cancer"
+                        ? "Enfermedad metastásica"
+                        : ANTECEDENT_FLAGS.find((a) => a.key === mk)?.label ?? `${mk}: ${mv}`;
+                return `
+                  <span class="nchip nchip-meta" title="Antecedente / terreno activo en Paso 1">
+                    <span class="nchip-main" style="cursor:default;">
+                      <span class="nchip-tag">👤 Terreno</span>
+                      <span>${esc(mLbl)}</span>
+                    </span>
+                    <button type="button" class="nchip-x" data-remove-manual-mod="${esc(mk)}" aria-label="Quitar ${esc(mLbl)}" title="Quitar antecedente">×</button>
+                  </span>`;
+              })
+              .join("")}
+            ${
+              manualTempo
+                ? `<span class="nchip nchip-meta" title="Curso temporal ALICIA activo">
+                     <span class="nchip-main" style="cursor:default;">
+                       <span class="nchip-tag">⏱ Curso</span>
+                       <span>${esc(ONSET_TEMPOS.find((t) => t.tempo_id === manualTempo)?.label_es ?? manualTempo)}</span>
+                     </span>
+                     <button type="button" class="nchip-x" data-remove-manual-tempo="1" aria-label="Quitar curso temporal" title="Quitar curso temporal">×</button>
+                   </span>`
+                : ""
+            }
             ${manualDrugs
               .map((did) => {
                 const nameEs = PASCAL_RX_DRUG_CATALOG[did]?.name_es ?? did;
@@ -3480,6 +4092,7 @@ function mountExplorerShell(root) {
             >${esc(state.narrativeText)}</textarea>
           </div>
           <div id="narrative-intellisense-host"></div>
+          <div id="narrative-second-look-host"></div>
           <div id="semio-hover-cloud-host"></div>
         </div>
         <div id="narrative-feedback-tray"></div>
@@ -3528,6 +4141,7 @@ function renderExplorerDynamicZones() {
     onsetTempo: state.onsetTempo,
     informantReliability: state.informantReliability,
     baselineDrugIds: Array.from(state.baselineDrugIds),
+    baselineExternalDrugs: Array.from(state.baselineExternalDrugs.values()),
     allergies: Array.from(state.allergies),
     compiledIndex: COMPILED_INDEX,
     useFastIndex: true,
@@ -3598,6 +4212,7 @@ function renderExplorerDynamicZones() {
   renderNarrativeTermInspector();
 
   syncNarrativeBackdrop();
+  renderSecondLookStrip();
 
   // 3. Context header & Omnibox results (NEVER destroys #explorer-omnibox!)
   const ctxHost = document.getElementById("explorer-context-header");
@@ -4158,6 +4773,7 @@ function renderDiseaseDetail(disease) {
       scenario && line
         ? compileTreatmentLineForPascalRx(disease, scenario.scenario_id, line.line_id, {
             baselineOrders,
+            baselineExternalDrugs: Array.from(state.baselineExternalDrugs.values()),
             patientWeightKg: effWeight,
             cube: ENGINE_CUBE,
           })
@@ -5172,6 +5788,66 @@ function bindDynamicExplorerEvents() {
     });
   }
 
+  const btnOpenPull = document.getElementById("btn-open-semio-pull");
+  if (btnOpenPull) {
+    btnOpenPull.addEventListener("mousedown", (e) => e.preventDefault());
+    btnOpenPull.addEventListener("click", () => {
+      openSemiologyPullForCluster(null);
+    });
+  }
+
+  root.querySelectorAll("[data-open-pull-cluster]").forEach((btn) => {
+    btn.addEventListener("mousedown", (e) => e.preventDefault());
+    btn.addEventListener("click", () => {
+      const cid = btn.dataset.openPullCluster;
+      const sStart = Number(btn.dataset.pullSpanStart);
+      const sEnd = Number(btn.dataset.pullSpanEnd);
+      openSemiologyPullForCluster(cid, {
+        replaceStart: Number.isFinite(sStart) ? sStart : null,
+        replaceEnd: Number.isFinite(sEnd) ? sEnd : null,
+      });
+    });
+  });
+
+  root.querySelectorAll("[data-remove-manual-finding]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const fid = btn.dataset.removeManualFinding;
+      if (!fid) return;
+      delete state.conceptFindings[fid];
+      claimManualOwnership("findings", fid, true);
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-remove-ext-drug]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const edid = btn.dataset.removeExtDrug;
+      if (!edid) return;
+      state.baselineExternalDrugs.delete(edid);
+      claimManualOwnership("externalDrugs", edid, true);
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-remove-manual-mod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mk = btn.dataset.removeManualMod;
+      if (!mk) return;
+      if (mk === "host_immune_status") state.patientModifiers.host_immune_status = "unknown";
+      else delete state.patientModifiers[mk];
+      claimManualOwnership("modifiers", mk, true);
+      render();
+    });
+  });
+
+  root.querySelectorAll("[data-remove-manual-tempo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.onsetTempo = "unknown";
+      claimManualOwnership("tempo", "onset_tempo", true);
+      render();
+    });
+  });
+
   root.querySelectorAll("[data-dismiss-narrative]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.dataset.dismissNarrative;
@@ -5349,6 +6025,20 @@ function bindDynamicExplorerEvents() {
     selImmune.addEventListener("change", () => {
       state.patientModifiers.host_immune_status = selImmune.value;
       claimManualOwnership("modifiers", "host_immune_status", selImmune.value === "unknown");
+      render();
+    });
+  }
+
+  const selOnco = document.getElementById("sel-onco-therapy");
+  if (selOnco) {
+    selOnco.addEventListener("change", () => {
+      if (selOnco.value === "unknown") {
+        delete state.patientModifiers.antineoplastic_therapy;
+        claimManualOwnership("modifiers", "antineoplastic_therapy", true);
+      } else {
+        state.patientModifiers.antineoplastic_therapy = selOnco.value;
+        claimManualOwnership("modifiers", "antineoplastic_therapy", false);
+      }
       render();
     });
   }
@@ -5616,6 +6306,11 @@ if (
       .then((reg) => reg.update().catch(() => {}))
       .catch(() => {});
   });
+}
+
+// Request persistent offline storage quota cleanly when supported (prevents LRU eviction on mobile)
+if (navigator.storage && typeof navigator.storage.persist === "function") {
+  navigator.storage.persist().catch(() => {});
 }
 
 // Bootstrap

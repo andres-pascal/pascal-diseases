@@ -171,6 +171,16 @@ export type TreatmentLineKind =
 
 export type ConcomitantLinkStatus = "linked_verified" | "pending_rx_monograph";
 
+export type AntineoplasticTherapyClass =
+  | "none"
+  | "cytotoxic_chemo"
+  | "cdk4_6_inhibitor"
+  | "checkpoint_inhibitor"
+  | "targeted_tki_her2_vegf"
+  | "endocrine_only"
+  | "other_antineoplastic"
+  | "unknown";
+
 export interface PatientModifiers {
   readonly age_ge_75_or_frail?: boolean;
   readonly obesity_bmi_ge_30?: boolean;
@@ -185,6 +195,9 @@ export interface PatientModifiers {
   readonly ckd_gfr_lt_30?: boolean;
   readonly atrial_fibrillation?: boolean;
   readonly pregnancy?: boolean;
+  readonly active_cancer?: boolean;
+  readonly metastatic_cancer?: boolean;
+  readonly antineoplastic_therapy?: AntineoplasticTherapyClass;
   readonly [key: string]: boolean | string | undefined;
 }
 
@@ -1394,4 +1407,73 @@ export interface SemiologyDictionaryV1 {
   readonly description_es: string;
   readonly entry_count: number;
   readonly entries: readonly SemiologyDictionaryEntry[];
+}
+
+export interface ExternalRxLexiconEntry {
+  readonly drug_id: string;
+  readonly name_es: string;
+  readonly inn_en: string;
+  readonly atc: readonly string[];
+  readonly drug_class_es: string;
+  readonly aliases_es: readonly string[];
+  readonly implied_antineoplastic_therapy?: Exclude<AntineoplasticTherapyClass, "none" | "unknown">;
+  readonly implies_active_cancer?: boolean;
+  readonly extra_tags?: readonly string[];
+  readonly clinical_watch_es: string;
+}
+
+export interface SemiologyPullItemSpec {
+  readonly dictionary_id: string;
+  readonly role: "core" | "red_flag" | "severity" | "mimic_ruleout";
+  readonly priority: number;
+}
+
+export interface SemiologyPullCluster {
+  readonly cluster_id: string;
+  readonly label_es: string;
+  readonly short_label_es: string;
+  readonly icon: string;
+  readonly clinical_domain: string;
+  readonly trigger_aliases_es: readonly string[];
+  readonly parent_concept_ids: readonly string[];
+  readonly description_es: string;
+  readonly items: readonly SemiologyPullItemSpec[];
+}
+
+export interface ClinicalPullClusterSummary {
+  readonly cluster_id: string;
+  readonly label_es: string;
+  readonly short_label_es: string;
+  readonly icon: string;
+  readonly description_es: string;
+  readonly item_count: number;
+  readonly red_flag_count: number;
+  readonly parent_concept_ids: readonly string[];
+}
+
+export type SecondLookMatchChannel =
+  | "phonetic_es"
+  | "symspell_dl1"
+  | "compositional_frame"
+  | "colloquial_es"
+  | "rx_external_typo";
+
+export type SecondLookTargetKind = "finding" | "test" | "modifier" | "drug" | "external_drug" | "semiology";
+
+export interface SecondLookSuggestion {
+  readonly id: string;
+  readonly raw_span: string;
+  readonly span_start: number;
+  readonly span_end: number;
+  readonly suggested_label_es: string;
+  readonly insert_text_es: string;
+  readonly target_kind: SecondLookTargetKind;
+  readonly target_id: string;
+  readonly dictionary_id?: string | null;
+  readonly polarity: "present" | "absent";
+  readonly confidence: number;
+  readonly match_channel: SecondLookMatchChannel;
+  readonly explanation_es: string;
+  readonly external_drug?: ExternalBaselineDrugSpec | null;
+  readonly modifier_patch?: Readonly<Record<string, boolean | string>> | null;
 }
