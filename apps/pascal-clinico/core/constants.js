@@ -1,7 +1,7 @@
 import rxContractRaw from "./rx_contract_v21.js";
 export const ENGINE_VERSION = "2.2.0";
 export const SCHEMA_VERSION = "2.0.0";
-export const CUBE_VERSION = "9.0.0-ola8-p2-complete";
+export const CUBE_VERSION = "10.0.0-full-cube-1211-complete";
 export const PASCAL_RX_CONTRACT_VERSION = "2.1.0";
 export const LOG_ODDS_CLAMP = 20.0;
 export const KAPPA_LAMBDA_CLU = 1.0;
