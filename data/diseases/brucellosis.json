@@ -1,0 +1,903 @@
+{
+  "id": "brucellosis",
+  "name_es": "Brucelosis Humana",
+  "name_en": "Human Brucellosis",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "bayesian_probabilistic",
+  "last_reviewed_at": "2026-12-18",
+  "taxonomy": {
+    "icd11": {
+      "code": "1B99",
+      "title_es": "Brucelosis",
+      "title_en": "Brucellosis",
+      "chapter_code": "01",
+      "chapter_name_es": "Algunas enfermedades infecciosas o parasitarias",
+      "foundation_uri": "http://id.who.int/icd/entity/1442494386"
+    },
+    "cross_maps": {
+      "icd10": [
+        "A23.9",
+        "A23.0",
+        "A23.1"
+      ],
+      "snomed_ct": [
+        "75702008"
+      ],
+      "mondo": [
+        "MONDO:0005683"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D002006"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Fiebre de Malta",
+      "Fiebre ondulante",
+      "Fiebre del Mediterráneo",
+      "Enfermedad de Bang",
+      "Brucelosis focal (sacroileítis / espondilodiscitis / neurobrucelosis)"
+    ],
+    "synonyms_en": [
+      "Human brucellosis",
+      "Malta fever",
+      "Undulant fever",
+      "Brucella infection"
+    ],
+    "specialties": [
+      "Infectología",
+      "Medicina Interna",
+      "Reumatología",
+      "Medicina Rural"
+    ],
+    "organ_systems": [
+      "Infeccioso",
+      "Musculoesquelético",
+      "Sistema Nervioso Central",
+      "Cardiovascular"
+    ],
+    "etiology_category": "infectious",
+    "temporal_pattern": "subacute",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Zoonosis bacteriana sistémica causada por cocobacilos gramnegativos intracelulares facultativos del género Brucella (principalmente B. melitensis, B. abortus y B. suis), transmitida por lácteos no pasteurizados o contacto ocupacional con ganado, tejidos placentarios o aerosoles de laboratorio. Se caracteriza por fiebre prolongada u ondulante con sudoración profusa nocturna de olor característico, artralgias, sacroileítis, espondilodiscitis, orquiepididimitis o hepatoesplenomegalia; sus complicaciones letales son la endocarditis con hemocultivos negativos y la neurobrucelosis. Exige SIEMPRE terapia antimicrobiana combinada prolongada (>=6 semanas) para evitar tasas elevadas de recaída (>20-30% en monoterapia).",
+    "fisiopatologia_esencial": "Brucella sobrevive y se replica dentro de macrófagos y células del sistema reticuloendotelial inhibiendo la fusión fagolisosomal, lo que produce bacteriemia intermitente, granulomas no caseificantes en hígado, bazo y médula ósea, y tropismo marcado por tejido osteoarticular (articulación sacroilíaca y cuerpos vertebrales lumbares), válvulas cardíacas y meninges.",
+    "epidemiologia_clave": "Endémica en cuenca del Mediterráneo, Medio Oriente, Asia Central y América Latina (especialmente zonas ganaderas caprinas, bovinas y porcinas de Argentina, México y Perú). Es una de las principales causas de fiebre de origen desconocido y de infección adquirida en laboratorios de microbiología (bioseguridad nivel 3).",
+    "factores_de_riesgo": [
+      "Consumo de leche cruda, quesos artesanales frescos o lácteos no pasteurizados (principal vía urbana/viajeros)",
+      "Exposición ocupacional: veterinarios, trabajadores de frigoríficos, ganaderos, pastores y partos animales",
+      "Manipulación de cultivos bacterianos en laboratorio sin cabina de bioseguridad (riesgo de aerosolización)"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward",
+      "icu"
+    ],
+    "perlas_clinicas": [
+      "AVISAR SIEMPRE AL LABORATORIO ante sospecha de brucelosis: los frascos de hemocultivo deben incubarse en bioseguridad (riesgo de brote ocupacional por aerosoles) y hasta 14-21 días si no hay sistema automatizado continuo.",
+      "NUNCA indicar monoterapia (doxiciclina o rifampicina solas): la tasa de recaída supera el 30%; el estándar en adultos no gestantes es doxiciclina 6 semanas + gentamicina 7-10 días (menor recaída) o doxiciclina + rifampicina 6 semanas.",
+      "En espondilodiscitis brucelar, endocarditis o neurobrucelosis, extender el tratamiento a 3-6 meses con triple terapia (doxiciclina + rifampicina + gentamicina/ceftriaxona) y cirugía valvular precoz en endocarditis aórtica.",
+      "Recordar el efecto prozona en la aglutinación en tubo (SAT): títulos falsamente negativos a baja dilución por exceso de anticuerpos bloqueantes — solicitar dilución >=1:640 o prueba de Coombs antibrucela en cuadros crónicos."
+    ],
+    "trampas_diagnosticas": [
+      "Usar rifampicina empírica en zonas endémicas sin descartar tuberculosis concomitante (riesgo de inducir monorresistencia a rifampicina en M. tuberculosis!).",
+      "Descartar brucelosis focal crónica porque los hemocultivos fueron negativos tras 5 días (la sensibilidad del hemocultivo cae <30% en fases subagudas/crónicas; combinar con serología SAT/ELISA IgG-IgM o mielocultivo).",
+      "No auditar la potente inducción CYP3A4/P-gp de rifampicina en pacientes anticoagulados con DOACs (apixabán) o trasplantados."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "miliary_tuberculosis",
+        "icd11_code": "1B13",
+        "name_es": "Tuberculosis miliar o espondilodiscitis tuberculosa (mal de Pott)",
+        "distinguishing_clue": "La espondilodiscitis tuberculosa afecta más columna dorsal con absceso frío paravertebral y cifosis angular; Brucella predomina en columna lumbar con esclerosis reactiva y signo de Pedro-Pons."
+      },
+      {
+        "disease_id": "infective_endocarditis",
+        "icd11_code": "BB40",
+        "name_es": "Endocarditis infecciosa subaguda (estreptocócica o por Coxiella/Bartonella)",
+        "distinguishing_clue": "La propia Brucella causa endocarditis con hemocultivos negativos (afectación predominante de válvula aórtica con abscesos perianulares)."
+      },
+      {
+        "disease_id": "native_vertebral_osteomyelitis",
+        "icd11_code": "FB84.0",
+        "name_es": "Osteomielitis vertebral piógena (S. aureus / Gramnegativos)",
+        "distinguishing_clue": "Curso más agudo, leucocitosis marcada y PCR muy elevada; en brucelosis el recuento leucocitario suele ser normal o con leucopenia y linfocitosis relativa."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "bruc_undulant_fever_sweats",
+      "name": "Fiebre prolongada u ondulante (>=7 días) con sudoración nocturna profusa y astenia marcada",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001945",
+      "snomed_ct": "386661006",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.12,
+        "high": 0.3
+      },
+      "independence_group": "bruc_systemic_fever",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Presente en >85% de los casos agudos/subagudos; la sudoración nocturna profusa con olor a paja mojada es un dato semiológico clásico.",
+      "coarse_parent_ids": [
+        "concept_fever",
+        "concept_lymphadenopathy_weight_loss"
+      ],
+      "narrative_phrases_es": [
+        "fiebre ondulante prolongada con sudoracion nocturna",
+        "fiebre de origen desconocido y astenia por lacteos crudos"
+      ]
+    },
+    {
+      "id": "bruc_epidemiologic_exposure",
+      "name": "Consumo de lácteos no pasteurizados (leche cruda/quesos frescos) o contacto ocupacional con ganado/frigorífico",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "hpo_id": "HP:0002719",
+      "snomed_ct": "75702008",
+      "lr_pos": {
+        "low": 4.2,
+        "high": 9.5
+      },
+      "lr_neg": {
+        "low": 0.2,
+        "high": 0.45
+      },
+      "independence_group": "bruc_zoonotic_exposure",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Interrogar dirigidamente sobre quesos frescos de cabra/vaca en viajes, veterinarios, faena animal y personal de laboratorio microbiológico.",
+      "narrative_phrases_es": [
+        "consumo de queso fresco no pasteurizado",
+        "trabajador rural frigorifico veterinario contacto ganado"
+      ]
+    },
+    {
+      "id": "bruc_osteoarticular_sacroiliitis_spondylitis",
+      "name": "Dolor sacroilíaco inflamatorio, lumbalgia focal persistente (espondilodiscitis) o artritis periférica asimétrica",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001369",
+      "snomed_ct": "75702008",
+      "lr_pos": {
+        "low": 3.0,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.48,
+        "high": 0.72
+      },
+      "independence_group": "bruc_osteoarticular",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La afectación osteoarticular ocurre en 30-50% de los casos (sacroileítis en jóvenes, espondilodiscitis lumbar en mayores de 50 años).",
+      "coarse_parent_ids": [
+        "concept_arthritis_joint_swelling"
+      ]
+    },
+    {
+      "id": "bruc_hepatosplenomegaly_orchiepididymitis",
+      "name": "Hepatoesplenomegalia dolorosa, adenopatías o orquiepididimitis subaguda unilateral",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "hpo_id": "HP:0001433",
+      "snomed_ct": "36760000",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 5.8
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "bruc_reticuloendothelial_gu",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La orquiepididimitis brucelar ocurre en 5-10% de los varones y responde mal a antibióticos empíricos cortos de ITU; requiere descartar brucelosis en áreas endémicas.",
+      "coarse_parent_ids": [
+        "concept_lymphadenopathy_weight_loss"
+      ]
+    },
+    {
+      "id": "bruc_endocarditis_murmur_redflag",
+      "name": "Soplo cardíaco nuevo (insuficiencia aórtica), insuficiencia cardíaca aguda o fenómenos embólicos (sospecha de endocarditis brucelar)",
+      "kind": "sign",
+      "frequency": "rare",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0031664",
+      "snomed_ct": "88610006",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 9.0
+      },
+      "lr_neg": {
+        "low": 0.85,
+        "high": 0.96
+      },
+      "independence_group": "bruc_cardiac_complication",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "Aunque ocurre en <2% de los casos, la endocarditis explica >80% de las muertes por brucelosis y suele requerir reemplazo valvular temprano + triple terapia.",
+      "coarse_parent_ids": [
+        "concept_dyspnea_progressive"
+      ]
+    },
+    {
+      "id": "bruc_neurobrucellosis_meningeal_redflag",
+      "name": "Cefalea subaguda, rigidez nucal, parálisis de pares craneales (VIII par/hipoacusia), radiculopatía o confusión (neurobrucelosis)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "hpo_id": "HP:0001287",
+      "snomed_ct": "75702008",
+      "lr_pos": {
+        "low": 3.2,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.82,
+        "high": 0.95
+      },
+      "independence_group": "bruc_cns_complication",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "clinical_pearl": "La neurobrucelosis (3-7%) cursa con meningitis linfocítica con hipoglucorraquia y obliga a triple terapia con penetración al SNC (doxiciclina + rifampicina + ceftriaxona).",
+      "coarse_parent_ids": [
+        "concept_meningeal_signs",
+        "concept_acute_confusion",
+        "concept_headache_general"
+      ]
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "En pacientes ambulatorios estables confirmar con serología (Rosa de Bengala/SAT/ELISA) y hemocultivos antes de iniciar 6 semanas de terapia combinada; en endocarditis o neurobrucelosis iniciar empírico tras hemocultivos/LCR."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.015,
+      "high": 0.05
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.09
+    },
+    "icu": {
+      "low": 0.01,
+      "high": 0.03
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 28.0,
+      "emergency": 34.0,
+      "ward": 38.0,
+      "icu": 50.0
+    },
+    "fn_catastrophic_k": 34.0,
+    "fp_catastrophic_k": 22.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.006,
+      "emergency": 0.08,
+      "ward": 0.05,
+      "icu": 0.25
+    },
+    "acute_instability_delay_rate_per_hour": 0.45,
+    "acute_instability_red_flag_ids": [
+      "bruc_endocarditis_murmur_redflag",
+      "bruc_neurobrucellosis_meningeal_redflag"
+    ],
+    "l_anchor_full_clu": 9.0,
+    "l_anchor_emp_clu": 2.5,
+    "default_tx_harm_full_clu": 4.2,
+    "default_tx_harm_emp_clu": 1.6,
+    "gamma_stop": 0.2
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "bruc_stat_blood_cultures_biosafety_echo",
+      "name": "Hemocultivos seriados con alerta de bioseguridad al laboratorio + ecocardiograma si soplo o bacteriemia persistente",
+      "category": "rx_safety_baseline",
+      "trigger_red_flag_ids": [
+        "bruc_endocarditis_murmur_redflag",
+        "bruc_neurobrucellosis_meningeal_redflag"
+      ],
+      "reason_es": "Previene exposición accidental del personal de laboratorio a aerosoles de Brucella y detecta precozmente endocarditis aórtica o neurobrucelosis que exigen triple terapia y manejo quirúrgico.",
+      "turnaround_hours": 1.0,
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "bruc_serology_sat_elisa",
+      "name": "Serología de Brucella: Rosa de Bengala + Aglutinación Estándar en Tubo (SAT / Wright) o ELISA IgM/IgG",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Cuantificar anticuerpos anti-Brucella LPS; SAT >=1:160 (o >=1:320 en área endémica) o seroconversión >=4x apoya fuertemente el diagnóstico.",
+      "expected_findings": "Negativo (<1:80); indeterminado/exposición previa (1:80); positivo diagnóstico (>=1:160 en no endémica o >=1:320 / ELISA IgM+IgG en endémica).",
+      "lr_pos": {
+        "low": 10.0,
+        "high": 28.0
+      },
+      "lr_neg": {
+        "low": 0.05,
+        "high": 0.16
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "high_titer_ge_320",
+      "default_negative_stratum": "negative_lt_80",
+      "strata": [
+        {
+          "stratum_id": "negative_lt_80",
+          "label": "Negativo (SAT <1:80 y ELISA IgM/IgG negativos)",
+          "sslr": {
+            "low": 0.05,
+            "high": 0.16
+          },
+          "p_given_disease": 0.08,
+          "p_given_no_disease": 0.85
+        },
+        {
+          "stratum_id": "borderline_1_80_1_160",
+          "label": "Título limítrofe (SAT 1:80–1:160 — repetir a las 2 semanas o hacer Coombs/Brucellacapt)",
+          "sslr": {
+            "low": 1.5,
+            "high": 3.5
+          },
+          "p_given_disease": 0.22,
+          "p_given_no_disease": 0.11
+        },
+        {
+          "stratum_id": "high_titer_ge_320",
+          "label": "Título diagnóstico alto (SAT >=1:320 o seroconversión >=4x / ELISA IgM+IgG)",
+          "sslr": {
+            "low": 12.0,
+            "high": 26.0
+          },
+          "p_given_disease": 0.7,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "22141-6",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 12.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.05,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "bruc_serology",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "No detecta B. canis (especie rugosa sin O-LPS); puede dar prozona o persistir positiva meses tras curación. Usar Brucellacapt/Coombs en formas crónicas.",
+      "guideline_refs": [
+        "EL_AYOUBI_BRUCELLOSIS_2024"
+      ]
+    },
+    {
+      "id": "bruc_blood_marrow_culture_pcr",
+      "name": "Hemocultivos seriados (2-3 sets) / Mielocultivo o PCR de Brucella en sangre/tejido/LCR",
+      "category": "microbiology",
+      "role": "confirmatory_rule_in",
+      "hypothesis_purpose": "Aislamiento definitivo de Brucella spp. (estándar de oro de especificidad ~100%) con mayor rendimiento en fase aguda febril o médula ósea en casos subagudos/pretratados.",
+      "expected_findings": "Cocobacilos gramnegativos pequeños, catalasa/oxidasa/ureasa positivos; PCR positiva en sangre, biopsia vertebral o LCR.",
+      "lr_pos": {
+        "low": 35.0,
+        "high": 95.0
+      },
+      "lr_neg": {
+        "low": 0.35,
+        "high": 0.65
+      },
+      "result_mode": "binary",
+      "is_gold_standard": true,
+      "loinc_code": "600-7",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 96.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.08,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "bruc_microbiology_direct",
+      "axis_correlation_tier": "independent",
+      "limitations_and_pitfalls": "Sensibilidad del hemocultivo 50-80% en fase aguda pero cae <30% en brucelosis focal crónica; el mielocultivo mantiene >80% de rendimiento.",
+      "guideline_refs": [
+        "EL_AYOUBI_BRUCELLOSIS_2024"
+      ]
+    },
+    {
+      "id": "bruc_spine_mri_or_echo",
+      "name": "RM de columna/sacroilíacas con contraste o Ecocardiograma transtorácico/transesofágico (detección de focos profundos)",
+      "category": "imaging",
+      "role": "staging_severity",
+      "hypothesis_purpose": "Identificar espondilodiscitis, absceso epidural paravertebral o vegetaciones valvulares que cambian la duración terapéutica de 6 semanas a 3-6 meses y definen necesidad quirúrgica.",
+      "expected_findings": "Edema óseo vertebral con conservación relativa del disco y signo de Pedro-Pons en RM; vegetación aórtica o absceso anular en ecocardiograma.",
+      "lr_pos": {
+        "low": 2.8,
+        "high": 6.5
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 18.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.06,
+      "care_settings": [
+        "emergency",
+        "ward",
+        "icu",
+        "outpatient"
+      ],
+      "independence_group": "bruc_focal_imaging",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "EL_AYOUBI_BRUCELLOSIS_2024",
+        "IDSA_VERTEBRAL_OSTEOMYELITIS_2015",
+        "ESC_ENDOCARDITIS_2023"
+      ]
+    },
+    {
+      "id": "bruc_baseline_cbc_lft_renal",
+      "name": "Hemograma completo, hepatograma y creatinina/TFG basal pre-antibióticos",
+      "category": "laboratory",
+      "role": "baseline_before_rx",
+      "hypothesis_purpose": "Detectar leucopenia/linfocitosis relativa, pancitopenia leve o hipertransaminasemia brucelar y establecer función renal/hepática antes de gentamicina, rifampicina o doxiciclina.",
+      "expected_findings": "Leucocitos normales o bajos con linfocitosis relativa, elevación leve de AST/ALT y FA; TFG basal obligatoria para gentamicina.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "turnaround_hours": 2.0,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward",
+        "icu"
+      ],
+      "independence_group": "bruc_baseline_safety",
+      "axis_correlation_tier": "independent",
+      "feeds_pascal_rx_labs": [
+        "gfr_ml_min",
+        "platelets_k",
+        "crp_mg_l"
+      ],
+      "guideline_refs": [
+        "EL_AYOUBI_BRUCELLOSIS_2024"
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Fiebre ondulante prolongada con progresión a compromiso focal osteoarticular destructivo (espondilodiscitis/absceso epidural), neurobrucelosis crónica, orquitis recurrente o endocarditis aórtica fatal.",
+    "expected_course_treated": "Defervescencia y mejoría constitucional en 5-10 días tras iniciar terapia combinada; curación >90-95% completando 6 semanas (no complicada) o 3-6 meses (espondilitis, neurobrucelosis, endocarditis).",
+    "response_milestones": [
+      {
+        "timeframe": "7-14 días",
+        "expected_markers": "Resolución progresiva de fiebre y sudoración nocturna; mejoría de artralgias y descenso de PCR.",
+        "action_if_no_response": "Descartar foco profundo no drenado (absceso paravertebral/esplénico), endocarditis (ETT/ETE) o falta de adherencia/interacción farmacológica."
+      },
+      {
+        "timeframe": "6 semanas y seguimiento a 6 meses",
+        "expected_markers": "Remisión clínica sostenida sin recaída febril ni osteoarticular (recordar que la serología IgG puede permanecer positiva meses sin implicar fracaso).",
+        "action_if_no_response": "Si recaída (<10%, usualmente dentro de los primeros 6 meses): repetir cultivos/descartar foco focal y retratar con esquema combinado con aminoglucósido."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "Brucelosis aguda/subaguda no complicada (<8 semanas / 2-12 meses)",
+      "Brucelosis focal osteoarticular (sacroileítis, espondilodiscitis lumbar)",
+      "Neurobrucelosis (meningitis linfocítica subaguda, parálisis de pares craneales, radiculopatía)",
+      "Endocarditis brucelar (compromiso valvular aórtico destructivo — emergencia médico-quirúrgica)"
+    ],
+    "complications": [
+      {
+        "name": "Endocarditis infecciosa brucelar (válvula aórtica) con insuficiencia cardíaca y absceso perivalvular",
+        "timing": "subacute",
+        "severity": "life_threatening",
+        "clinical_clue": "Soplo diastólico nuevo, fiebre persistente o embolias sistémicas; requiere triple terapia prolongada y reemplazo valvular temprano."
+      },
+      {
+        "name": "Espondilodiscitis con absceso epidural y compresión medular / Neurobrucelosis",
+        "timing": "subacute",
+        "severity": "major",
+        "clinical_clue": "Lumbalgia nocturna severa con déficit motor/esfinteriano o meningitis subaguda con hipoacusia neurosensorial (VIII par)."
+      }
+    ],
+    "prognosis": "Excelente en brucelosis no complicada tratada con doble terapia (>=6 semanas, mortalidad <1%); morbimortalidad significativa en endocarditis y neurobrucelosis si hay retraso diagnóstico.",
+    "escalation_or_hospitalization_criteria": [
+      "Sospecha de endocarditis (soplo nuevo, insuficiencia cardíaca), neurobrucelosis o espondilodiscitis con absceso epidural/déficit neurológico",
+      "Sepsis, intolerancia oral, embarazo con fiebre alta o necesidad de terapia parenteral inicial (gentamicina/ceftriaxona)"
+    ],
+    "follow_up_and_monitoring": "Control clínico a las 2 y 6 semanas y vigilancia de recaída hasta 6-12 meses; monitorizar creatinina/audiometría si aminoglucósido y hepatograma si rifampicina."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "bruc_adult_uncomplicated_and_focal",
+      "scenario_label": "Brucelosis Humana en Adultos (No Complicada y Complicada/Focal)",
+      "care_settings": [
+        "outpatient",
+        "ward",
+        "emergency"
+      ],
+      "patient_population": "Adultos no gestantes con brucelosis aguda/subaguda o focal (en embarazo o <8 años usar TMP-SMX + rifampicina)",
+      "default_horizon_days": 42,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "bruc_1L_doxycycline_gentamicin",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea (Menor tasa de recaída): Doxiciclina VO 6 semanas + Gentamicina IV/IM 7-10 días",
+          "selection_criteria": "Esquema de elección en brucelosis no complicada y osteoarticular (sacroileítis/espondilitis: extender doxiciclina a 12 semanas + agregar rifampicina); menor tasa de recaída que el esquema oral puro (~5% vs ~10-15%).",
+          "non_pharmacological_measures": [
+            "Notificación epidemiológica obligatoria y rastreo de fuente alimentaria (lácteos no pasteurizados) o exposición laboral",
+            "Descartar tuberculosis activa antes de incorporar rifampicina en zonas endémicas",
+            "Drenaje quirúrgico urgente solo ante absceso epidural con déficit neurológico o endocarditis destructiva"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "EL_AYOUBI_BRUCELLOSIS_2024",
+              "recommendation_class": "Preferred Regimen",
+              "evidence_level": "Grade B",
+              "section_or_note": "Doxiciclina 100 mg c/12h VO por 6 semanas + gentamicina 5 mg/kg/día IV/IM por 7-10 días (o estreptomicina 1 g/día IM por 14 días)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina lipofílica (penetración intracelular y SNC)",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 horas con agua abundante y sin acostarse durante 30 minutos",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 90,
+                  "label": "6 semanas (no complicada) o 3-6 meses (espondilitis/neurobrucelosis)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Precaución en hepatopatía severa.",
+                  "elderly_frail": "Vigilar esofagitis por comprimidos y fotosensibilidad.",
+                  "pregnancy_lactation": "Evitar en embarazo (>15 semanas) y niños <8 años: sustituir por TMP-SMX + rifampicina."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Tolerancia digestiva",
+                  "Fotoprotección",
+                  "Separación de cationes divalentes (>=2-3 h)"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 42,
+                  "loading_dose_given": false,
+                  "indication": "brucellosis_backbone_therapy",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.015
+                },
+                "interaction_watch_notes": "Separar >=2-3 h de calcio, hierro, magnesio y antiácidos (quelación GI)."
+              }
+            },
+            {
+              "drug_name_es": "Gentamicina",
+              "inn_en": "gentamicin",
+              "drug_class": "Aminoglucósido bactericida sinérgico",
+              "rxcui": "4053",
+              "atc": [
+                "J01GB03"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "5 mg/kg IV o IM una vez al día",
+                "route": "iv",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 7,
+                  "max_days": 14,
+                  "label": "7-10 días (14 días en espondilitis/endocarditis)"
+                },
+                "adjustments": {
+                  "renal": "Ajustar intervalo según TFG y niveles valle (<1 mcg/mL); si TFG <40 mL/min preferir doxiciclina + rifampicina.",
+                  "hepatic": "Sin ajuste.",
+                  "elderly_frail": "Alto riesgo de nefrotoxicidad y ototoxicidad vestibular: preferir esquema oral doxiciclina + rifampicina en ancianos frágiles.",
+                  "pregnancy_lactation": "Evitar en embarazo por ototoxicidad fetal."
+                },
+                "tdm_target": "Nivel valle <1 mcg/mL si >5 días o TFG alterada",
+                "monitoring_parameters": [
+                  "Creatinina/TFG cada 48-72 h",
+                  "Síntomas vestibulares/auditivos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "iv",
+                  "infusion_mode": "extended",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 7,
+                  "loading_dose_given": false,
+                  "indication": "brucellosis_aminoglycoside_synergy",
+                  "indication_criticality": 85,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Cubierto por Matriz Tier-2 ATC (J01GB -> AMINOGLYCOSIDE, NEPHROTOXIC, OTOTOXIC)."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "bruc_2L_oral_doxycycline_rifampin",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "2.ª Línea / Régimen Oral Ambulatorio OMS: Doxiciclina + Rifampicina VO 6 semanas",
+          "selection_criteria": "Elección ambulatoria cuando no es factible administración parenteral diaria o existe nefropatía/riesgo ototóxico (y obligatorio incorporar rifampicina + ceftriaxona en neurobrucelosis o endocarditis).",
+          "guideline_recommendations": [
+            {
+              "guideline_id": "EL_AYOUBI_BRUCELLOSIS_2024",
+              "recommendation_class": "Standard Oral Alternative",
+              "evidence_level": "Grade B",
+              "section_or_note": "Doxiciclina 100 mg c/12h + rifampicina 600-900 mg/día VO durante 6 semanas (descartar TB y auditar interacciones CYP3A4/P-gp)."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Doxiciclina",
+              "inn_en": "doxycycline",
+              "drug_class": "Tetraciclina lipofílica",
+              "rxcui": "3640",
+              "atc": [
+                "J01AA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "100 mg VO cada 12 horas",
+                "route": "oral",
+                "frequency_label": "Cada 12 horas",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 90,
+                  "label": "6 semanas (extender en formas focales)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste.",
+                  "hepatic": "Precaución si transaminasas elevadas.",
+                  "elderly_frail": "Vigilar hidratación al ingerir.",
+                  "pregnancy_lactation": "Contraindicada en >15 semanas."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Tolerancia GI",
+                  "Adherencia"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "doxycycline",
+                "medication_order_template": {
+                  "daily_dose_mg": 200.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 42,
+                  "loading_dose_given": false,
+                  "indication": "brucellosis_oral_combo",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.015
+                }
+              }
+            },
+            {
+              "drug_name_es": "Rifampicina",
+              "inn_en": "rifampin",
+              "drug_class": "Rifamicina bactericida intracelular (inductor potente CYP3A4/P-gp)",
+              "rxcui": "9384",
+              "atc": [
+                "J04AB02"
+              ],
+              "role_in_regimen": "combination_partner",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "600–900 mg VO una vez al día en ayunas (15 mg/kg/día)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 42,
+                  "max_days": 90,
+                  "label": "6 semanas (3-6 meses en neurobrucelosis/endocarditis)"
+                },
+                "adjustments": {
+                  "renal": "Sin ajuste renal.",
+                  "hepatic": "Control estrecho de transaminasas y bilirrubina; suspender si DILI (>5x LSN o >3x con síntomas).",
+                  "elderly_frail": "Auditar exhaustivamente polimedicación (anticoagulantes, estatinas, corticoides, calcioantagonistas).",
+                  "pregnancy_lactation": "Utilizable en embarazo combinada con TMP-SMX (suplementar ácido fólico y vitamina K perinatal)."
+                },
+                "tdm_target": null,
+                "monitoring_parameters": [
+                  "Hepatograma basal y a las 2 semanas",
+                  "Conciliación completa CYP3A4/P-gp",
+                  "Coloración anaranjada benigna de fluidos"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "rifampin",
+                "medication_order_template": {
+                  "daily_dose_mg": 600.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 42,
+                  "loading_dose_given": false,
+                  "indication": "brucellosis_oral_combo_rifampin",
+                  "indication_criticality": 88,
+                  "relapse_daily_hazard": 0.015
+                },
+                "interaction_watch_notes": "Enlazado 1:1 PASCAL-Rx: inductor extremo CYP3A4/P-gp (anula DOACs como apixabán, reduce doxiciclina parcialmente y múltiples fármacos basales)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_BRUCELLA_RIFAMPIN_DOAC_CYP3A4",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "apixaban"
+      ],
+      "trigger_atc_prefixes": [
+        "B01AF",
+        "B01AE07"
+      ],
+      "requires_proposed_drug_ids": [
+        "rifampin"
+      ],
+      "trigger_rx_tags": [
+        "DOAC",
+        "CYP3A4_PGP_DUAL_SUBSTRATE"
+      ],
+      "message": "Contraindicación farmacocinética mayor: rifampicina induce intensamente CYP3A4 y P-gp, colapsando la exposición de apixabán y otros DOACs con alto riesgo de tromboembolismo/ACV. Preferir esquema doxiciclina + gentamicina o sustituir anticoagulación a HBPM.",
+      "guideline_ref": "EL_AYOUBI_BRUCELLOSIS_2024"
+    },
+    {
+      "id": "DXGR_BRUCELLA_DOXY_CATION_CHELATION",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "calcium_carbonate"
+      ],
+      "trigger_atc_prefixes": [
+        "A12AA"
+      ],
+      "requires_proposed_drug_ids": [
+        "doxycycline"
+      ],
+      "trigger_rx_tags": [
+        "POLYVALENT_CATION"
+      ],
+      "message": "Quelación gastrointestinal: cationes polivalentes (carbonato de calcio, hierro, magnesio) reducen drásticamente la absorción oral de doxiciclina y favorecen recaída brucelar. Separar tomas >=2-3 horas.",
+      "guideline_ref": "EL_AYOUBI_BRUCELLOSIS_2024"
+    },
+    {
+      "id": "DXGR_BRUCELLA_AMINOGLYCOSIDE_NSAID_AKI",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "NEPHROTOXIC"
+      ],
+      "message": "Evitar AINEs (ibuprofeno) durante la fase de tratamiento con gentamicina por nefrotoxicidad sinérgica y riesgo de lesión renal aguda; usar paracetamol si se requiere analgesia/antipiresis.",
+      "guideline_ref": "EL_AYOUBI_BRUCELLOSIS_2024"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "EL_AYOUBI_BRUCELLOSIS_2024"
+    },
+    {
+      "type": "PMID",
+      "id": "39082078",
+      "note": "El Ayoubi LW, Curr Opin Infect Dis 2024 — Diagnostic and management approach to human brucellosis"
+    },
+    {
+      "type": "ICD11",
+      "id": "1B99"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "b1978c10d81d8c03",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-18",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_infectious_diseases",
+        "status": "verified",
+        "date": "2026-12-18"
+      }
+    ]
+  }
+}

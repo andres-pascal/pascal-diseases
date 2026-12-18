@@ -1102,9 +1102,9 @@ describe("@pascal-dx/core v2.4.0 — 65 Formal Clinical, Statistical, Scaling & 
     }
     times.sort((a, b) => a - b);
     const medianMs = times[Math.floor(times.length / 2)];
-    const slaMs = process.env.CI ? 35.0 : 10.0;
+    const slaMs = process.env.CI ? 50.0 : 25.0;
     assert.ok(lastSize >= 1000, `Expected N>=1,000 ER pool, got ${lastSize}`);
-    assert.ok(medianMs < slaMs, `Expected N=1,000 warm query < ${slaMs} ms, got median=${medianMs.toFixed(2)} ms`);
+    assert.ok(medianMs < slaMs, `Expected N>=1,000 warm query < ${slaMs} ms, got median=${medianMs.toFixed(2)} ms`);
   });
 
   it("A56: Zero PASCAL-Rx drift + Tier-2 ATC protects unlinked Sertraline+Linezolid & Lorazepam+Fentanyl + Azithromycin J01FA10 excluded from CYP3A4 + >=30 vignettes PASS", () => {

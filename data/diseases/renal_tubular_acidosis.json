@@ -1,0 +1,906 @@
+{
+  "id": "renal_tubular_acidosis",
+  "name_es": "Acidosis Tubular Renal (Tipos 1, 2 y 4)",
+  "name_en": "Renal Tubular Acidosis (Types 1, 2, and 4)",
+  "declared_maturity_tier": "L4_PASCAL_CLINICO_VERIFIED",
+  "diagnostic_paradigm": "criteria_driven",
+  "last_reviewed_at": "2026-12-18",
+  "taxonomy": {
+    "icd11": {
+      "code": "GB90.44",
+      "title_es": "Acidosis tubular renal",
+      "title_en": "Renal tubular acidosis",
+      "chapter_code": "16",
+      "chapter_name_es": "Enfermedades del sistema genitourinario",
+      "foundation_uri": "https://icd.who.int/browse/2024-01/mms/en#code/GB90.44"
+    },
+    "cross_maps": {
+      "icd10": [
+        "N25.89",
+        "N25.8"
+      ],
+      "snomed_ct": [
+        "1776003"
+      ],
+      "mondo": [
+        "MONDO:0001053"
+      ],
+      "orpha": [],
+      "mesh": [
+        "D000141"
+      ],
+      "dsm5_tr": []
+    },
+    "synonyms_es": [
+      "Acidosis tubular renal distal (Tipo 1)",
+      "Acidosis tubular renal proximal (Tipo 2 / Síndrome de Fanconi)",
+      "Acidosis tubular renal hiperkalémica (Tipo 4)",
+      "ATR"
+    ],
+    "synonyms_en": [
+      "Renal tubular acidosis (RTA)",
+      "Distal RTA (Type 1)",
+      "Proximal RTA (Type 2)",
+      "Hyperkalemic hypoaldosteronemic RTA (Type 4)"
+    ],
+    "specialties": [
+      "Nefrología",
+      "Medicina Interna",
+      "Nefrología Pediátrica",
+      "Endocrinología"
+    ],
+    "organ_systems": [
+      "Renal / Tubular",
+      "Endocrino-Metabólico",
+      "Musculoesquelético"
+    ],
+    "etiology_category": "metabolic_endocrine",
+    "temporal_pattern": "chronic",
+    "is_rare_disease": false
+  },
+  "clinical_overview": {
+    "resumen_clinico": "Conjunto de síndromes tubulares renales caracterizados por acidosis metabólica hiperclorémica con brecha aniónica sérica normal (NAGMA) causada por alteración específica de la secreción distal de protones (Tipo 1), de la reabsorción proximal de bicarbonato (Tipo 2) o de la amoniogénesis y acción de la aldosterona en el túbulo colector (Tipo 4), preservando relativamente la filtración glomerular al inicio (Palmer 2021 / KDIGO). La ATR Tipo 1 (distal) cursa con hipokalemia severa, pH urinario persistentemente >5.5, anión gap urinario positivo, hipocitraturia, nefrocalcinosis y litiasis por fosfato cálcico (causas: síndrome de Sjögren, LES, anfotericina B, litio o variantes genéticas ATP6V1B1/SLC4A1). La ATR Tipo 2 (proximal) cursa con hipokalemia, bicarbonaturia y frecuentemente síndrome de Fanconi (glucosuria normoglucémica, fosfaturia/osteomalacia, aminoaciduria por mieloma múltiple, tenofovir, ifosfamida o inhibidores de anhidrasa carbónica). La ATR Tipo 4 es la MÁS FRECUENTE en adultos (hipoaldosteronismo hiporreninémico en nefropatía diabética, uropatía obstructiva o inducida por AINEs, IECA/ARA-II, espironolactona, inhibidores de calcineurina o TMP-SMX) y se distingue por HIPERPOTASEMIA con acidosis leve-moderada (HCO3 15–20 mEq/L) y pH urinario <5.5.",
+    "fisiopatologia_esencial": "En el Tipo 1 falla la secreción de H+ por las células intercaladas alfa del túbulo colector, impidiendo acidificar la orina (<5.5) y movilizando calcio óseo con hipocitraturia que precipita fosfato cálcico. En el Tipo 2 cae el umbral proximal de reabsorción de HCO3- hasta alcanzar un nuevo equilibrio (~12–16 mEq/L) con pH urinario <5.5 en estado estacionario pero pérdida masiva de bicarbonato y potasio al administrar álcali. En el Tipo 4 la deficiencia o resistencia a aldosterona genera hiperpotasemia que inhibe directamente la amoniogénesis tubular proximal (NH4+), reduciendo la excreción neta de ácido.",
+    "epidemiologia_clave": "La ATR Tipo 4 es altamente prevalente en consultas de nefrología y medicina interna (diabéticos con ERC leve-moderada y polifarmacia SRAA/AINEs/TMP-SMX); las formas Tipo 1 (autoinmune en adultos, genética en niños) y Tipo 2 (mieloma/fármacos en adultos) son menos frecuentes pero generan alta morbilidad ósea, litiásica y arritmogénica.",
+    "factores_de_riesgo": [
+      "Diabetes mellitus con nefropatía diabética y fármacos hiperkalemiantes (IECA/ARA-II, ARM, AINEs, tacrolimus/ciclosporina, TMP-SMX) -> ATR Tipo 4",
+      "Enfermedades autoinmunes sistémicas (síndrome de Sjögren primario, LES, artritis reumatoide, cirrosis biliar primaria) -> ATR Tipo 1 distal",
+      "Mieloma múltiple / gammapatía monoclonal de cadenas ligeras y exposición a tenofovir (TDF), ifosfamida, topiramato o acetazolamida -> ATR Tipo 2 / Fanconi",
+      "Anfotericina B, litio crónico, uropatía obstructiva crónica o anemia falciforme -> disfunción tubular distal/Tipo 4"
+    ],
+    "contextos_atencion": [
+      "outpatient",
+      "emergency",
+      "ward"
+    ],
+    "perlas_clinicas": [
+      "REGLA DE SEGURIDAD EN ATR TIPO 1 CON HIPOKALEMIA GRAVE (Palmer 2021): NUNCA administrar bicarbonato/álcali IV ni oral ANTES de reponer el potasio si K+ <3.0–3.5 mEq/L; la alcalinización desplaza K+ al interior celular y puede precipitar parálisis respiratoria o arritmia ventricular fatal.",
+      "DIFERENCIACIÓN PRÁCTICA EN 3 PASOS: (1) Confirmar NAGMA (anión gap sérico normal corregido por albúmina) y descartar diarrea (pérdida extrarrenal = anión gap urinario NEGATIVO por alta excreción de NH4+); (2) Clasificar por K+ sérico (bajo = Tipo 1 o 2; ALTO = Tipo 4); (3) Evaluar pH urinario fresco (>5.5 en Tipo 1 vs <5.5 en Tipo 4 y Tipo 2 en equilibrio) y buscar Fanconi.",
+      "CITRATO DE POTASIO EN ATR TIPO 1 (ESD 2025): A diferencia del bicarbonato de sodio (que aporta sodio y aumenta la calciuria), el citrato potásico corrige simultáneamente la acidosis, la hipokalemia y la hipocitraturia, frenando la nefrocalcinosis y la litiasis por fosfato cálcico.",
+      "ATR TIPO 2 EN ADULTO MAYOR = BUSCAR MIELOMA MÚLTIPLE Y TENOFOVIR: Toda acidosis tubular proximal/síndrome de Fanconi de debut adulto exige electroforesis/cadenas ligeras libres séricas y revisión exhaustiva de antirretrovirales/antineoplásicos."
+    ],
+    "trampas_diagnosticas": [
+      "Confundir diarrea crónica/fístula digestiva con ATR Tipo 1 porque ambas causan acidosis hiperclorémica hipokalémica: calcular SIEMPRE el anión gap urinario (o brecha osmolar urinaria); en diarrea el riñón excreta abundante NH4+ y el UAG es NEGATIVO.",
+      "Medir pH urinario solo con tira reactiva en una muestra envejecida o con infección por bacterias productoras de ureasa (Proteus/Klebsiella), que alcaliniza falsamente la orina a pH >7.5 simulando ATR Tipo 1.",
+      "Dar dosis bajas de bicarbonato (1–2 mEq/kg/día) esperando normalizar el HCO3 en ATR Tipo 2 proximal: en el Tipo 2 el álcali se filtra y pierde en orina provocando kaliuresis severa; requiere dosis mucho mayores (5–15 mEq/kg/día) con suplemento de K+ y tratar la causa subyacente."
+    ],
+    "diagnosticos_diferenciales": [
+      {
+        "disease_id": "chronic_kidney_disease",
+        "icd11_code": "GB61",
+        "name_es": "Acidosis Metabólica Urémica de la ERC Avanzada (G4–G5)",
+        "distinguishing_clue": "Se presenta con TFG <25–30 mL/min y suele cursar con anión gap aumentado por retención de sulfatos/fosfatos, mientras la ATR ocurre con TFG preservada o desproporcionadamente superior al grado de acidosis."
+      },
+      {
+        "disease_id": "nephrolithiasis_renal_colic",
+        "icd11_code": "GB70.0",
+        "name_es": "Nefrolitiasis Cálcica Idiopática (sin ATR)",
+        "distinguishing_clue": "En litiasis idiopática por oxalato cálcico el bicarbonato sérico y el K+ son normales; cálculos bilaterales de fosfato cálcico (brushita/apatita) + nefrocalcinosis sugieren fuertemente ATR Tipo 1 (completa o incompleta)."
+      },
+      {
+        "disease_id": "diabetic_ketoacidosis",
+        "icd11_code": "5A22",
+        "name_es": "Cetoacidosis Diabética / Acidosis Metabólica con Anión Gap Alto",
+        "distinguishing_clue": "Anión gap sérico elevado (>12 mEq/L corregido por albúmina) con beta-hidroxibutirato >=3 mmol/L o lactato elevado, a diferencia de la NAGMA hiperclorémica pura de la ATR."
+      }
+    ]
+  },
+  "signs_and_symptoms": [
+    {
+      "id": "rta_hyperchloremic_nag_metabolic_acidosis_weakness",
+      "name": "Debilidad muscular proximal, fatiga persistente o poliuria/polidipsia en contexto de acidosis hiperclorémica sin diarrea",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [
+        "concept_gait_mobility_limitation"
+      ],
+      "hpo_id": "HP:0001942",
+      "snomed_ct": "1776003",
+      "lr_pos": {
+        "low": 2.4,
+        "high": 5.2
+      },
+      "lr_neg": {
+        "low": 0.28,
+        "high": 0.55
+      },
+      "independence_group": "rta_metabolic_weakness",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "PALMER_RTA_REVIEW_2021",
+      "clinical_pearl": "La poliuria/nicturia refleja resistencia tubular a vasopresina inducida por hipokalemia crónica y nefrocalcinosis medular."
+    },
+    {
+      "id": "rta_recurrent_calcium_phosphate_stones_nephrocalcinosis",
+      "name": "Nefrolitiasis recurrente (cálculos de fosfato cálcico) o nefrocalcinosis medular bilateral (clásico de ATR Tipo 1 distal)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "established",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [
+        "concept_dysuria_flank_pain"
+      ],
+      "hpo_id": "HP:0000121",
+      "snomed_ct": "48638002",
+      "lr_pos": {
+        "low": 3.5,
+        "high": 8.0
+      },
+      "lr_neg": {
+        "low": 0.55,
+        "high": 0.8
+      },
+      "independence_group": "rta_nephrocalcinosis",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "ESD_URINARY_STONES_2025",
+      "clinical_pearl": "La combinación de orina persistentemente alcalina (pH >6.0), hipercalciuria e hipocitraturia severa impulsa precipitación de fosfato cálcico."
+    },
+    {
+      "id": "rta_autoimmune_or_drug_tubular_context",
+      "name": "Contexto etiológico compatible: síndrome de Sjögren/LES, mieloma múltiple, diabetes hipoaldosteronémica o fármaco tubulotóxico (tenofovir, litio, anfotericina B, topiramato, ICN, TMP-SMX)",
+      "kind": "symptom",
+      "frequency": "very_common",
+      "phase": "early",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "hpo_id": "HP:0000124",
+      "snomed_ct": "1776003",
+      "lr_pos": {
+        "low": 2.2,
+        "high": 4.8
+      },
+      "lr_neg": {
+        "low": 0.25,
+        "high": 0.5
+      },
+      "independence_group": "rta_etiology_context",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "PALMER_RTA_REVIEW_2021",
+      "clinical_pearl": "En adultos la mayoría de las ATR son adquiridas y potencialmente reversibles al identificar la enfermedad sistémica o retirar el fármaco culpable."
+    },
+    {
+      "id": "rta_bone_disease_rickets_osteomalacia_fractures",
+      "name": "Dolor óseo difuso, osteomalacia/osteopenia refractaria o retraso del crecimiento/raquitismo (pérdida de fosfato y amortiguación ósea crónica)",
+      "kind": "sign",
+      "frequency": "common",
+      "phase": "late",
+      "is_red_flag": false,
+      "canonical_concept_id": null,
+      "hpo_id": "HP:0002749",
+      "snomed_ct": "4598005",
+      "lr_pos": {
+        "low": 2.0,
+        "high": 4.5
+      },
+      "lr_neg": {
+        "low": 0.65,
+        "high": 0.88
+      },
+      "independence_group": "rta_bone_mineral",
+      "axis_correlation_tier": "same_pathophysiology",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "PALMER_RTA_REVIEW_2021",
+      "clinical_pearl": "Especialmente prominente en ATR Tipo 2 con síndrome de Fanconi (hipofosfatemia por fosfaturia) y ATR Tipo 1 pediátrica no tratada."
+    },
+    {
+      "id": "rta_severe_dyskalemia_paralysis_arrhythmia",
+      "name": "Parálisis flácida aguda/debilidad respiratoria por hipokalemia grave (<2.5 mEq/L en Tipo 1/2) o bradicardia/arritmia por hiperpotasemia grave (>=6.0 mEq/L en Tipo 4)",
+      "kind": "sign",
+      "frequency": "occasional",
+      "phase": "severe_complicated",
+      "is_red_flag": true,
+      "canonical_concept_id": null,
+      "coarse_parent_ids": [
+        "concept_palpitations"
+      ],
+      "hpo_id": "HP:0002900",
+      "snomed_ct": "43339004",
+      "lr_pos": {
+        "low": 2.6,
+        "high": 6.0
+      },
+      "lr_neg": {
+        "low": 0.8,
+        "high": 0.95
+      },
+      "independence_group": "rta_critical_dyskalemia",
+      "axis_correlation_tier": "independent",
+      "evidence_grade": "C",
+      "evidence_origin": "expert_calibrated",
+      "source_ref": "KDIGO_DYSKALEMIA_2020",
+      "clinical_pearl": "La parálisis periódica hipokalémica puede ser la primera manifestación de un síndrome de Sjögren con ATR Tipo 1 oculta."
+    }
+  ],
+  "diagnostic_thresholds": {
+    "test_threshold": 0.02,
+    "treat_threshold": 0.72,
+    "is_time_critical_empiric": false,
+    "rationale": "El diagnóstico requiere demostración bioquímica de acidosis metabólica hiperclorémica con brecha aniónica sérica normal y caracterización urinaria/potásica para distinguir Tipos 1, 2 y 4 (tratamientos diametralmente opuestos en potasio); solo las dispotasemias graves exigen estabilización STAT."
+  },
+  "pretest_priors_by_setting": {
+    "outpatient": {
+      "low": 0.02,
+      "high": 0.06
+    },
+    "emergency": {
+      "low": 0.01,
+      "high": 0.04
+    },
+    "ward": {
+      "low": 0.03,
+      "high": 0.08
+    }
+  },
+  "clinical_loss_profile": {
+    "l_fn_clu_by_setting": {
+      "outpatient": 28.0,
+      "emergency": 36.0,
+      "ward": 32.0
+    },
+    "fn_catastrophic_k": 34.0,
+    "fp_catastrophic_k": 20.0,
+    "delay_rate_per_hour_by_setting": {
+      "outpatient": 0.005,
+      "emergency": 0.04,
+      "ward": 0.02
+    },
+    "acute_instability_delay_rate_per_hour": 0.45,
+    "acute_instability_red_flag_ids": [
+      "rta_severe_dyskalemia_paralysis_arrhythmia"
+    ],
+    "l_anchor_full_clu": 9.5,
+    "l_anchor_emp_clu": 2.0,
+    "default_tx_harm_full_clu": 3.5,
+    "default_tx_harm_emp_clu": 1.0,
+    "gamma_stop": 0.15
+  },
+  "definitional_gate": {
+    "criteria_id": "palmer_2021_rta_biochemical_criteria",
+    "required_item_ids": [
+      "rta_crit_hyperchloremic_nagma",
+      "rta_crit_tubular_acidification_or_type4_defect"
+    ],
+    "gold_standard_item_ids": [
+      "rta_crit_tubular_acidification_or_type4_defect"
+    ],
+    "blocking_message_es": "Criterios bioquímicos (Palmer 2021): confirmar acidosis metabólica hiperclorémica con anión gap sérico normal (descartando diarrea) y definir el subtipo tubular (Tipo 1 pH urinario >5.5 + UAG positivo + K+ bajo; Tipo 2 bicarbonaturia/Fanconi + K+ bajo; Tipo 4 hiperpotasemia + hipoaldosteronismo) antes de prescribir suplementos de K+ o álcali."
+  },
+  "mandatory_stat_actions": [
+    {
+      "id": "rta_stat_ecg_potassium_vbg",
+      "name": "ECG de 12 derivaciones + potasio sérico (K+), magnesio, gasometría venosa y función renal STAT antes de álcali o diuréticos",
+      "category": "rx_safety_baseline",
+      "trigger_red_flag_ids": [
+        "rta_severe_dyskalemia_paralysis_arrhythmia"
+      ],
+      "reason_es": "Prevenir arritmias letales por dispotasemia extrema: en ATR Tipo 1/2 reponer K+ ANTES de administrar bicarbonato; en ATR Tipo 4 estabilizar miocardio si K+ >=6.0 mEq/L o cambios ECG.",
+      "turnaround_hours": 0.25,
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "sodium_meq_l",
+        "gfr_ml_min",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "hypothesis_validation_tests": [
+    {
+      "id": "rta_serum_electrolytes_vbg_anion_gap",
+      "name": "Gasometría venosa + ionograma sérico completo (HCO3-, Cl-, Na+, K+, albúmina y cálculo de brecha aniónica sérica corregida)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "is_gold_standard": true,
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Confirmar acidosis metabólica hiperclorémica con anión gap sérico normal (8–12 mEq/L corregido por albúmina) y estratificar inmediatamente fenotipo hipokalémico (Tipo 1/2) frente a hiperkalémico (Tipo 4).",
+      "expected_findings": "pH <7.35, HCO3- disminuido (<10–18 en Tipo 1, 12–18 en Tipo 2, 15–22 en Tipo 4), hipercloremia y anión gap normal con K+ bajo (Tipo 1/2) o alto (Tipo 4).",
+      "lr_pos": {
+        "low": 8.0,
+        "high": 22.0
+      },
+      "lr_neg": {
+        "low": 0.02,
+        "high": 0.12
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "nagma_classic_hypokalemic_or_severe_type1_2",
+      "default_negative_stratum": "no_nagma_normal_bicarb",
+      "strata": [
+        {
+          "stratum_id": "no_nagma_normal_bicarb",
+          "label": "Sin acidosis hiperclorémica (HCO3- normal o acidosis con anión gap elevado)",
+          "sslr": {
+            "low": 0.02,
+            "high": 0.12
+          },
+          "p_given_disease": 0.04,
+          "p_given_no_disease": 0.82
+        },
+        {
+          "stratum_id": "nagma_with_high_or_borderline_k_type4",
+          "label": "NAGMA leve-moderada (HCO3- 15–21 mEq/L) con HIPERPOTASEMIA (patrón ATR Tipo 4)",
+          "sslr": {
+            "low": 1.8,
+            "high": 4.5
+          },
+          "p_given_disease": 0.38,
+          "p_given_no_disease": 0.14
+        },
+        {
+          "stratum_id": "nagma_classic_hypokalemic_or_severe_type1_2",
+          "label": "NAGMA franca (HCO3- <16 mEq/L) con HIPOKALEMIA en ausencia de diarrea (patrón ATR Tipo 1 o 2)",
+          "sslr": {
+            "low": 8.0,
+            "high": 22.0
+          },
+          "p_given_disease": 0.58,
+          "p_given_no_disease": 0.04
+        }
+      ],
+      "loinc_code": "24326-1",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "PALMER_RTA_REVIEW_2021",
+      "turnaround_hours": 0.5,
+      "invasiveness": "minimally_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "rta_serum_nagma",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "PALMER_RTA_REVIEW_2021",
+        "KDIGO_DYSKALEMIA_2020"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "sodium_meq_l",
+        "gfr_ml_min",
+        "albumin_g_dl"
+      ]
+    },
+    {
+      "id": "rta_urine_ph_anion_gap_and_fanconi_panel",
+      "name": "pH urinario fresco (pH-metro), anión gap urinario (Na+ + K+ - Cl-) y tamizaje de Fanconi (glucosuria normoglucémica, fosfaturia, citraturia)",
+      "category": "laboratory",
+      "role": "confirmatory_rule_in",
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Diferenciar pérdida digestiva (UAG negativo) de defecto tubular renal (UAG positivo) y subclasificar ATR Tipo 1 (pH urinario >5.5 + hipocitraturia), Tipo 2 (Fanconi/FE-HCO3 >15%) y Tipo 4 (pH urinario <5.5 + hiperpotasemia).",
+      "expected_findings": "UAG positivo (>0 mEq/L) con pH urinario >5.5 en ATR Tipo 1; glucosuria/fosfaturia/uricosuria en Tipo 2; pH urinario <5.5 con baja excreción de NH4+ en Tipo 4.",
+      "lr_pos": {
+        "low": 6.5,
+        "high": 18.0
+      },
+      "lr_neg": {
+        "low": 0.03,
+        "high": 0.16
+      },
+      "result_mode": "ordinal_strata",
+      "default_positive_stratum": "positive_uag_inappropriate_urine_ph_gt_55",
+      "default_negative_stratum": "normal_urine_acidification_negative_uag",
+      "strata": [
+        {
+          "stratum_id": "normal_urine_acidification_negative_uag",
+          "label": "Acidificación urinaria intacta (UAG marcadamente negativo < -20 mEq/L, pH <5.3 — favorece pérdida GI)",
+          "sslr": {
+            "low": 0.03,
+            "high": 0.16
+          },
+          "p_given_disease": 0.06,
+          "p_given_no_disease": 0.78
+        },
+        {
+          "stratum_id": "type2_fanconi_or_type4_low_nh4_pattern",
+          "label": "Síndrome de Fanconi proximal (glucosuria/fosfaturia) o patrón Tipo 4 (pH <5.5 con UAG positivo + hiperkalemia)",
+          "sslr": {
+            "low": 1.4,
+            "high": 3.6
+          },
+          "p_given_disease": 0.36,
+          "p_given_no_disease": 0.17
+        },
+        {
+          "stratum_id": "positive_uag_inappropriate_urine_ph_gt_55",
+          "label": "Anión gap urinario positivo con pH urinario persistentemente >5.5 durante acidemia + hipocitraturia (ATR Tipo 1 distal)",
+          "sslr": {
+            "low": 6.5,
+            "high": 18.0
+          },
+          "p_given_disease": 0.58,
+          "p_given_no_disease": 0.05
+        }
+      ],
+      "loinc_code": "2756-5",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "PALMER_RTA_REVIEW_2021",
+      "turnaround_hours": 2.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.02,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "rta_urine_acidification",
+      "axis_correlation_tier": "same_pathophysiology",
+      "guideline_refs": [
+        "PALMER_RTA_REVIEW_2021",
+        "ESD_URINARY_STONES_2025"
+      ]
+    },
+    {
+      "id": "rta_renal_us_and_aldosterone_renin_baseline",
+      "name": "Ecografía renal (nefrocalcinosis/litiasis/obstrucción), renina/aldosterona (Tipo 4), perfil óseo (Ca/P/PTH), electroforesis/cadenas ligeras (Tipo 2) y ECG basal",
+      "category": "imaging",
+      "role": "baseline_before_rx",
+      "canonical_concept_id": null,
+      "hypothesis_purpose": "Identificar nefrocalcinosis/obstrucción, confirmar causa secundaria (Sjögren, mieloma, hipoaldosteronismo) y verificar QTc, Mg2+ y TFG antes de iniciar citrato potásico, furosemida o fludrocortisona.",
+      "expected_findings": "Nefrocalcinosis medular en Tipo 1, renina/aldosterona bajas en Tipo 4 hiporreninémico, o pico monoclonal en Tipo 2 adulto.",
+      "lr_pos": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "lr_neg": {
+        "low": 1.0,
+        "high": 1.0
+      },
+      "result_mode": "binary",
+      "evidence_grade": "B",
+      "evidence_origin": "guideline_derived",
+      "source_ref": "PALMER_RTA_REVIEW_2021",
+      "turnaround_hours": 6.0,
+      "invasiveness": "non_invasive",
+      "procedural_harm_clu": 0.04,
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "independence_group": "rta_etiologic_baseline",
+      "axis_correlation_tier": "independent",
+      "guideline_refs": [
+        "PALMER_RTA_REVIEW_2021",
+        "ESD_URINARY_STONES_2025"
+      ],
+      "feeds_pascal_rx_labs": [
+        "potassium_meq_l",
+        "magnesium_mg_dl",
+        "gfr_ml_min",
+        "qtc_ms"
+      ]
+    }
+  ],
+  "diagnostic_criteria": [
+    {
+      "id": "palmer_2021_rta_biochemical_criteria",
+      "name": "Criterios Bioquímicos de Clasificación de Acidosis Tubular Renal (Tipos 1, 2 y 4 — Palmer 2021)",
+      "source_guideline_ref": "PALMER_RTA_REVIEW_2021",
+      "criteria_type": "categorical_rules",
+      "summary": "Exige acidosis metabólica hiperclorémica con anión gap sérico normal (excluyendo pérdida digestiva) junto a defecto tubular documentado: Tipo 1 (hipokalemia, pH urinario >5.5, UAG positivo), Tipo 2 (hipokalemia, bicarbonaturia/Fanconi) o Tipo 4 (hiperpotasemia, pH urinario <5.5, hipoaldosteronismo).",
+      "items": [
+        {
+          "id": "rta_crit_hyperchloremic_nagma",
+          "label": "Acidosis metabólica hiperclorémica con brecha aniónica sérica normal (corregida por albúmina) y exclusión de diarrea/pérdida extrarrenal",
+          "group": "rta_serum",
+          "required": true
+        },
+        {
+          "id": "rta_crit_tubular_acidification_or_type4_defect",
+          "label": "Defecto tubular confirmado: pH urinario >5.5 con UAG positivo (Tipo 1), bicarbonaturia/síndrome de Fanconi (Tipo 2) o hiperpotasemia hipoaldosteronémica con UAG positivo (Tipo 4)",
+          "group": "rta_urine_subtype",
+          "required": true
+        }
+      ],
+      "evaluation_rules": [
+        {
+          "classification": "RTA_SUBTYPE_CONFIRMED",
+          "label": "Acidosis Tubular Renal Confirmada y Subtipificada (Tipo 1, 2 o 4)",
+          "required_item_ids": [
+            "rta_crit_hyperchloremic_nagma",
+            "rta_crit_tubular_acidification_or_type4_defect"
+          ],
+          "clinical_action": "En Tipo 1/2: corregir K+ primero si hipokalemia grave y luego iniciar citrato de potasio (Tipo 1: 1–2 mEq/kg/d; Tipo 2: dosis altas + fosfato/vit D + retirar tóxico/tratar mieloma). En Tipo 4: retirar fármacos hiperkalemiantes/AINEs/TMP-SMX, dieta baja en K+ y valorar furosemida o fludrocortisona."
+        }
+      ]
+    }
+  ],
+  "evolution": {
+    "natural_history_untreated": "Acidosis crónica progresiva con osteomalacia/raquitismo, fracturas patológicas, nefrocalcinosis progresiva y litiasis recurrente obstructiva (Tipo 1/2), o episodios potencialmente mortales de parálisis hipokalémica (Tipo 1) y arritmia por hiperpotasemia (Tipo 4) con deterioro gradual de TFG.",
+    "expected_course_treated": "La terapia alcalinizante con citrato potásico en Tipo 1 normaliza bicarbonato y potasio séricos, eleva la citraturia, detiene la formación de nuevos cálculos y preserva la masa ósea y el crecimiento; en Tipo 4 el retiro de fármacos ofensores más diurético de asa o fludrocortisona controla la hiperpotasemia y revierte la acidosis.",
+    "response_milestones": [
+      {
+        "timeframe": "1–2 semanas tras inicio de terapia dirigida por subtipo",
+        "expected_markers": "K+ sérico en rango seguro (3.5–5.0 mEq/L), ascenso de HCO3- hacia 22–24 mEq/L (en Tipo 1 y 4) y resolución de debilidad muscular.",
+        "action_if_no_response": "Verificar adherencia y subtipo diagnóstico: en Tipo 2 recordar que la normalización completa del HCO3- suele ser difícil y requiere dosis altas de álcali + manejo de la causa (retirar tenofovir/tratar mieloma); en Tipo 4 revisar fármacos ocultos (AINEs, TMP-SMX, suplementos de K+)."
+      },
+      {
+        "timeframe": "3–6 meses de seguimiento metabólico y renal",
+        "expected_markers": "Aumento sostenido de citraturia y reducción de calciuria en Tipo 1, estabilidad ecográfica sin nueva nefrocalcinosis/litiasis y normalización de fosfatasa alcalina/salud ósea.",
+        "action_if_no_response": "Ajustar dosis de citrato potásico vigilando no elevar excesivamente el pH urinario >7.0 (riesgo de fosfato cálcico si hipercalciuria no controlada) y evaluar densitometría ósea."
+      }
+    ],
+    "stages_or_phenotypes": [
+      "ATR Tipo 1 Distal (hipokalémica, pH urinario >5.5, nefrocalcinosis/litiasis de fosfato cálcico; forma completa o incompleta)",
+      "ATR Tipo 2 Proximal (hipokalémica, bicarbonaturia y síndrome de Fanconi con osteomalacia)",
+      "ATR Tipo 4 Hiperkalémica Hipoaldosteronémica (diabética, obstructiva o inducida por fármacos — la más prevalente en adultos)"
+    ],
+    "complications": [
+      {
+        "name": "Arritmias ventriculares o parálisis muscular/respiratoria por dispotasemia severa",
+        "timing": "acute",
+        "severity": "life_threatening",
+        "clinical_clue": "K+ <2.5 mEq/L con ondas U/QT prolongado (Tipo 1/2) o K+ >=6.0 mEq/L con ondas T picudas/QRS ancho (Tipo 4)."
+      },
+      {
+        "name": "Nefrocalcinosis progresiva, nefrolitiasis obstructiva recurrente y osteomalacia/fracturas",
+        "timing": "chronic",
+        "severity": "major",
+        "clinical_clue": "Cólicos renales repetidos por cálculos de fosfato cálcico, dolor óseo y pérdida de TFG."
+      }
+    ],
+    "prognosis": "Muy favorable con diagnóstico preciso del subtipo y terapia sostenida; las formas secundarias a fármacos (tenofovir, topiramato, AINEs, TMP-SMX) suelen revertir completamente tras la suspensión.",
+    "escalation_or_hospitalization_criteria": [
+      "K+ <2.5 mEq/L o >=6.0 mEq/L, cambios ECG, parálisis muscular o acidosis grave (pH <7.20 / HCO3- <10 mEq/L) -> urgencias/hospitalización monitorizada",
+      "Uropatía obstructiva litiásica infectada o deterioro agudo de TFG -> manejo hospitalario urgente"
+    ],
+    "follow_up_and_monitoring": "Ionograma (K+, Na+, Cl-), HCO3- y TFG a los 7–14 días de cada ajuste terapéutico y luego cada 3–6 meses; en Tipo 1 añadir orina de 24 h (citrato, calcio, pH) y ecografía renal anual."
+  },
+  "treatment_schemes": [
+    {
+      "scenario_id": "rta_subtype_directed_alkali_and_potassium_management",
+      "scenario_label": "Manejo Dirigido por Subtipo de Acidosis Tubular Renal: Citrato Potásico (Tipo 1/2) vs Furosemida/Fludrocortisona (Tipo 4) (Palmer 2021 · ESD 2025)",
+      "care_settings": [
+        "outpatient",
+        "emergency",
+        "ward"
+      ],
+      "patient_population": "Pacientes con ATR confirmada subtipificada (Tipo 1 distal, Tipo 2 proximal o Tipo 4 hiperkalémica)",
+      "default_horizon_days": 90,
+      "has_applicable_guidelines": true,
+      "lines": [
+        {
+          "line_id": "rta_1L_potassium_citrate_distal_proximal",
+          "line_kind": "1L_preferred",
+          "line_rank": 1,
+          "line_label": "1.ª Línea para ATR Tipo 1 (Distal) y Tipo 2 (Proximal): Citrato de Potasio VO (¡Reponer K+ ANTES de álcali si K+ <3.0!) + Retiro de Fármaco Tubulotóxico",
+          "selection_criteria": "Terapia de elección en ATR Tipo 1 (1–2 mEq/kg/día; corrige acidosis, hipokalemia e hipocitraturia previniendo nefrocalcinosis) y base alcalinizante en ATR Tipo 2 (dosis mayores 5–15 mEq/kg/día + suplemento de fosfato/vitamina D si Fanconi).",
+          "non_pharmacological_measures": [
+            "Identificar y suspender inmediatamente fármacos causantes (tenofovir, topiramato, acetazolamida, ifosfamida, litio/anfotericina según balance beneficio-riesgo)",
+            "Aumentar ingesta hídrica (>=2.5 L/día) y moderar sodio dietético para reducir calciuria en ATR Tipo 1",
+            "En hipokalemia severa (<3.0 mEq/L), reponer cloruro de potasio ANTES de iniciar álcali para evitar desplazamiento intracelular letal de K+"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "PALMER_RTA_REVIEW_2021",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "El citrato de potasio es el agente alcalinizante preferido en ATR Tipo 1 porque aporta bicarbonato y potasio sin sobrecarga sódica y corrige la hipocitraturia."
+            },
+            {
+              "guideline_id": "ESD_URINARY_STONES_2025",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "La alcalinización con citrato potásico reduce la recurrencia de cálculos cálcicos y estabiliza la nefrocalcinosis en ATR distal."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Citrato de potasio VO (alcalinizante y reposición de K+)",
+              "inn_en": "potassium_citrate",
+              "drug_class": "Sal alcalinizante de potasio (inhibidor de cristalización cálcica)",
+              "rxcui": "8590",
+              "atc": [
+                "A12BA02"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": "Si K+ <3.0 mEq/L, corregir previamente con KCl antes de iniciar álcali",
+                "maintenance_dose": "Tipo 1: 30–80 mEq/día VO (1–2 mEq/kg/día) en 2–3 tomas con comidas; Tipo 2: titular hasta 5–15 mEq/kg/día junto a fosfato/vit D si Fanconi",
+                "route": "oral",
+                "frequency_label": "Cada 8–12 horas con alimentos",
+                "dosing_interval_days": 0.5,
+                "duration": {
+                  "min_days": 90,
+                  "max_days": 3650,
+                  "label": "Crónico en formas genéticas/autoinmunes o hasta revertir causa secundaria"
+                },
+                "adjustments": {
+                  "renal": "CONTRAINDICADO en ATR Tipo 4 o ERC avanzada con hiperpotasemia/oliguria (riesgo de hiperpotasemia letal).",
+                  "hepatic": "Sin ajuste específico.",
+                  "elderly_frail": "Vigilar K+ sérico y tolerancia gastrointestinal (comprimidos de liberación prolongada con abundante agua).",
+                  "pregnancy_lactation": "Seguro y necesario para mantener normokalemia y equilibrio ácido-base materno-fetal."
+                },
+                "tdm_target": "HCO3- 22–24 mEq/L, K+ 3.8–4.8 mEq/L y citraturia normalizada en Tipo 1",
+                "monitoring_parameters": [
+                  "K+ y HCO3- séricos cada 1–2 semanas inicialmente",
+                  "Citraturia, calciuria y pH urinario"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": null,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "rta_type1_2_alkali_potassium_replacement",
+                  "indication_criticality": 90,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Protegido por Matriz Tier-2 ATC (A12BA -> POTASSIUM_SUPPLEMENT, HYPERKALEMIC); JAMÁS administrar en ATR Tipo 4 hiperkalémica."
+              }
+            }
+          ]
+        },
+        {
+          "line_id": "rta_2L_type4_furosemide_fludrocortisone_hyperk",
+          "line_kind": "2L_alternative",
+          "line_rank": 2,
+          "line_label": "1.ª Línea Específica para ATR Tipo 4 (Hiperkalémica Hipoaldosteronémica): Retiro de Fármacos Hiperkalemiantes + Furosemida VO (y Fludrocortisona si sin sobrecarga/HTA)",
+          "selection_criteria": "Exclusivo para ATR Tipo 4 (K+ elevado): bajar K+ sérico restaura la amoniogénesis proximal y resuelve la acidosis; furosemida de elección cuando coexisten HTA/edema/ERC diabética, y fludrocortisona en hipoaldosteronismo puro sin hipertensión ni sobrecarga.",
+          "non_pharmacological_measures": [
+            "Suspender o reducir fármacos causantes: AINEs, TMP-SMX, espironolactona/amilorida, heparina y revisar necesidad de IECA/ARA-II",
+            "Dieta restringida en potasio (<2–3 g/día) y considerar quelante moderno de potasio (ciclosilicato de sodio y zirconio o patirómero) si requiere mantener bloqueo SRAA nefroprotector"
+          ],
+          "guideline_recommendations": [
+            {
+              "guideline_id": "PALMER_RTA_REVIEW_2021",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "En ATR Tipo 4, corregir la hiperpotasemia con diurético de asa (o fludrocortisona si normotenso sin sobrecarga) y retirar fármacos ofensores restaura la excreción renal de amonio y corrige la acidosis."
+            },
+            {
+              "guideline_id": "KDIGO_DYSKALEMIA_2020",
+              "recommendation_class": "Strong Consensus",
+              "evidence_level": "Grade B",
+              "section_or_note": "Diuréticos de asa/tiazídicos y quelantes de potasio son pilares para el manejo crónico de la hiperpotasemia en enfermedad renal."
+            }
+          ],
+          "regimen_drugs": [
+            {
+              "drug_name_es": "Furosemida (kaliuresis en ATR Tipo 4 con HTA/edema)",
+              "inn_en": "furosemide",
+              "drug_class": "Diurético de asa",
+              "rxcui": "4603",
+              "atc": [
+                "C03CA01"
+              ],
+              "role_in_regimen": "primary",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "20–40 mg VO cada 24 horas (ajustar según K+, TFG y estado volémico)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas por la mañana",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Según persistencia de hipoaldosteronismo/hiperpotasemia"
+                },
+                "adjustments": {
+                  "renal": "En TFG <30 mL/min puede requerirse 40–80 mg/día para lograr excreción distal de K+.",
+                  "hepatic": "Vigilar depleción de volumen y electrolitos.",
+                  "elderly_frail": "Vigilar ortostatismo, creatinina y natremia.",
+                  "pregnancy_lactation": "Usar solo si claramente indicado."
+                },
+                "tdm_target": "K+ sérico <5.0–5.2 mEq/L y HCO3- >=22 mEq/L",
+                "monitoring_parameters": [
+                  "K+, Na+, Mg2+, HCO3- y creatinina a los 7 días",
+                  "Presión arterial"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "linked_verified",
+                "pascal_rx_drug_id": "furosemide",
+                "medication_order_template": {
+                  "daily_dose_mg": 40.0,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "rta_type4_hyperkalemia_kaliuresis",
+                  "indication_criticality": 86,
+                  "relapse_daily_hazard": 0.02
+                },
+                "interaction_watch_notes": "Enlazado 1:1 con PASCAL-Rx v2.1: SOLO indicado en ATR Tipo 4 hiperkalémica (evitar en ATR Tipo 1 y 2 hipokalémicas); vigilar antagonismo por AINEs."
+              }
+            },
+            {
+              "drug_name_es": "Fludrocortisona (solo en ATR Tipo 4 hipoaldosteronémica sin HTA ni sobrecarga)",
+              "inn_en": "fludrocortisone",
+              "drug_class": "Mineralocorticoide oral",
+              "rxcui": "4452",
+              "atc": [
+                "H02AA02"
+              ],
+              "role_in_regimen": "adjunctive",
+              "posology": {
+                "loading_dose": null,
+                "maintenance_dose": "0.1–0.2 mg VO cada 24 horas (exclusivamente si normotenso/hipotenso sin insuficiencia cardíaca ni edema)",
+                "route": "oral",
+                "frequency_label": "Cada 24 horas",
+                "dosing_interval_days": 1.0,
+                "duration": {
+                  "min_days": 30,
+                  "max_days": 365,
+                  "label": "Crónico si hipoaldosteronismo primario/hiporreninémico normotenso"
+                },
+                "adjustments": {
+                  "renal": "Usar con extrema cautela en ERC con sobrecarga o hipertensión (preferir furosemida).",
+                  "hepatic": "Vigilar retención hidrosalina.",
+                  "elderly_frail": "Alto riesgo de edema, hipertensión e insuficiencia cardíaca: monitorizar peso y PA.",
+                  "pregnancy_lactation": "Usar solo si insuficiencia suprarrenal/hipoaldosteronismo verdadero."
+                },
+                "tdm_target": "Normalización de K+ sérico y HCO3- sin hipertensión ni edema",
+                "monitoring_parameters": [
+                  "K+ y Na+ séricos",
+                  "Presión arterial y peso corporal"
+                ]
+              },
+              "pascal_concomitant_link": {
+                "link_status": "pending_rx_monograph",
+                "pascal_rx_drug_id": null,
+                "medication_order_template": {
+                  "daily_dose_mg": 0.1,
+                  "route": "oral",
+                  "infusion_mode": "bolus",
+                  "therapy_status": "new_start",
+                  "days_on_therapy": 1,
+                  "loading_dose_given": false,
+                  "indication": "rta_type4_mineralocorticoid_replacement",
+                  "indication_criticality": 76,
+                  "relapse_daily_hazard": 0.01
+                },
+                "interaction_watch_notes": "Protegido por Matriz Tier-2 ATC (H02AA -> MINERALOCORTICOID, FLUID_RETENTION_HYPOKALEMIA)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "drug_disease_guardrails": [
+    {
+      "id": "DXGR_RTA_NSAID_TYPE4_HYPERK_NEPHROTOXIC",
+      "severity": "AVOID",
+      "trigger_drug_ids": [
+        "ibuprofen"
+      ],
+      "trigger_atc_prefixes": [
+        "M01A"
+      ],
+      "trigger_rx_tags": [
+        "NSAID",
+        "NEPHROTOXIC"
+      ],
+      "message": "Evitar AINEs en acidosis tubular renal: inhiben prostaglandinas renales y la secreción de renina-aldosterona, precipitando hiperpotasemia grave en ATR Tipo 4, reduciendo la eficacia de furosemida y causando lesión tubular adicional.",
+      "guideline_ref": "KDIGO_DYSKALEMIA_2020"
+    },
+    {
+      "id": "DXGR_RTA_K_SPARING_TYPE4_HYPERKALEMIA",
+      "severity": "CONTRAINDICATED",
+      "trigger_drug_ids": [
+        "spironolactone"
+      ],
+      "trigger_atc_prefixes": [
+        "C03DA",
+        "C03DB"
+      ],
+      "trigger_rx_tags": [
+        "K_SPARING_DIURETIC",
+        "HYPERKALEMIC"
+      ],
+      "message": "CONTRAINDICADO usar ahorradores de potasio (espironolactona/amilorida) en ATR Tipo 4 hiperkalémica: bloquean la excreción distal de potasio y precipitan hiperpotasemia letal y agravamiento de la acidosis.",
+      "guideline_ref": "PALMER_RTA_REVIEW_2021"
+    },
+    {
+      "id": "DXGR_RTA_TMP_SMX_ENAC_HYPERKALEMIA",
+      "severity": "AVOID",
+      "trigger_drug_ids": [],
+      "trigger_atc_prefixes": [
+        "J01EE01"
+      ],
+      "trigger_rx_tags": [
+        "TMP_SMX"
+      ],
+      "message": "Evitar trimetoprima-sulfametoxazol en ATR Tipo 4: la trimetoprima bloquea los canales ENaC del túbulo colector (efecto amilorida-like) desencadenando hiperpotasemia severa.",
+      "guideline_ref": "KDIGO_DYSKALEMIA_2020"
+    },
+    {
+      "id": "DXGR_RTA_LOOP_DIURETIC_TYPE1_2_HYPOKALEMIA",
+      "severity": "CAUTION_MONITOR",
+      "trigger_drug_ids": [
+        "furosemide"
+      ],
+      "trigger_atc_prefixes": [
+        "C03CA"
+      ],
+      "trigger_rx_tags": [
+        "LOOP_DIURETIC",
+        "K_DEPLETING"
+      ],
+      "message": "Precaución según subtipo de ATR: la furosemida es terapéutica en ATR Tipo 4 hiperkalémica, pero en ATR Tipo 1 o Tipo 2 agrava la pérdida renal de potasio y puede precipitar hipokalemia grave/arritmias.",
+      "guideline_ref": "PALMER_RTA_REVIEW_2021"
+    }
+  ],
+  "provenance": [
+    {
+      "type": "GUIDELINE",
+      "id": "PALMER_RTA_REVIEW_2021"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "ESD_URINARY_STONES_2025"
+    },
+    {
+      "type": "GUIDELINE",
+      "id": "KDIGO_DYSKALEMIA_2020"
+    },
+    {
+      "type": "PMID",
+      "id": "33367987",
+      "note": "Palmer BF et al. Adv Ther 2021 (Renal Tubular Acidosis and Management Strategies)"
+    },
+    {
+      "type": "PMID",
+      "id": "40583613",
+      "note": "Papatsoris A et al. AIUA 2025 (ESD 2025 Urinary Stone Metabolic Management)"
+    },
+    {
+      "type": "ICD11",
+      "id": "GB90.44"
+    }
+  ],
+  "editorial_governance": {
+    "status": "verified_l4",
+    "ai_assisted_draft": true,
+    "clinical_payload_sha256": "181f5606f8df4d70",
+    "last_verified_at": "2026-12-18",
+    "next_review_due": "2028-12-18",
+    "reviewers": [
+      {
+        "role": "specialist_medical_author_nephro_urology",
+        "status": "verified",
+        "date": "2026-12-18"
+      }
+    ]
+  }
+}
